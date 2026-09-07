@@ -15,6 +15,14 @@ Status: IN PROGRESS — EV1 and EV2 reviewed, approved and frozen PASS; STOP bef
 
 ## EV-GATE 3 — execution, 2026-09-06
 
+### Recovery continuation — 2026-09-07
+
+- Initial recovery snapshot published: `a6ac9944c9d489600467197409aab56e80b11467`, verified identical to remote `main`. Subsequent increments will be committed and pushed under the user's standing authorization.
+- Four source-only product files synchronized by path/hash to the provisioned operational checkout. Fresh quality `quality-2026-09-07T16-09-26.823Z`: all five checks exit 0, 164 tests passed / 3 existing opt-in skips. Renderer JS462.00/143.93gzip kB; CSS53.53/9.28gzip kB.
+- Native capture `2026-09-07T16-12-54.870Z` PASS: keyboard minimap, durable node arrows, creation/Undo/Redo, Frames, project settings, 3 themes × 3 densities × expanded/rail, narrow/focus/reduced-motion and restart. Pure Light/Graphite/True Black screenshots opened and inspected. Native interactions `interactions-2026-09-07T16-13-20.225Z` PASS includes repeated arrows, pointer resize, SQLite failure/retry, rectangle selection, alignment, multiple Frames and membership Undo.
+- Independent follow-up review reproduced additional cases: modified arrows on focused multi-selection bypass structural history (`interactions-2026-09-07T16-16-06.092Z`, +5px unexpected); releasing drag after Undo restores a discarded snapshot (unit RED). These are open until their corrective tests pass.
+- Exploratory pan hit-testing probe `benchmark-2026-09-07T16-14-58.483Z` proved native dragging activation and hit-testing restoration with all320/640 visible. It did not support the proposed optimization: pan11.79fps, zoom26.17, Frame30.76. No probe CSS shipped. Next diagnosis inspects layer paint/compositing; EV3 remains IN PROGRESS.
+
 - User approved EV2 and authorized only EV3. EV1/EV2 PASS and their historical evidence remain frozen. Original Gate 10 remains PARTIAL: GitHub integration, packaging, final polish.
 - Baseline rerun: `pnpm test --maxWorkers=4`, exit 0, 49 files / 139 tests passed, 3 existing live opt-in tests skipped, 27.99 s. No external calls.
 - Fresh pre-EV3 backup: `C:\Users\gabriel\AppData\Local\Temp\nodus-ev3-baseline-38e7b019a67642509ecd23811e647e35` (313 files including historical evidence).

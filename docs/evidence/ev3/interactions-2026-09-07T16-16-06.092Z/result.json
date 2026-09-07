@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-interactions-jc3SY3",
+  "checks": [
+    "SQLite failure retains local structure and blocks missing-row inspector; explicit retry persists and opens usable Diagram",
+    "Shift nudge persists; View pan does not move structure; Note works in View; editor Undo is not Canvas Undo; mode preserves draft",
+    "real pointer resize is durable and Undo restores exact dimensions"
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: Control+ArrowRight must not move selection outside structural commands\n+ actual - expected\n\n  [\n    {\n      id: '86839d3c-33ad-4225-a578-1859762d6165',\n+     transform: 'translate(435px, 80px)'\n-     transform: 'translate(430px, 80px)'\n    },\n    {\n      id: 'c2780e8a-16fb-4194-8288-0651e936b564',\n+     transform: 'translate(85px, 80px)'\n-     transform: 'translate(80px, 80px)'\n    }\n  ]\n",
+  "stack": "AssertionError [ERR_ASSERTION]: Control+ArrowRight must not move selection outside structural commands\n+ actual - expected\n\n  [\n    {\n      id: '86839d3c-33ad-4225-a578-1859762d6165',\n+     transform: 'translate(435px, 80px)'\n-     transform: 'translate(430px, 80px)'\n    },\n    {\n      id: 'c2780e8a-16fb-4194-8288-0651e936b564',\n+     transform: 'translate(85px, 80px)'\n-     transform: 'translate(80px, 80px)'\n    }\n  ]\n\n    at file:///C:/Dev/Nodus/apps/desktop/scripts/interactions-ev3.mjs:78:12"
+}
