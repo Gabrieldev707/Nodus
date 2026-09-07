@@ -1,0 +1,98 @@
+import { EventEmitter } from 'node:events'
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+import { describe, expect, it } from 'vitest'
+
+import { ProcessManager, type PtyProcess } from './process-manager.js'
+
+class FakePty extends EventEmitter implements PtyProcess {
+  readonly pid = 4242
+  readonly process = 'fake-shell'
+  readonly writes: string[] = []
+  readonly resizes: Array<readonly [number, number]> = []
+  killed = false
+
+  write(data: string): void { this.writes.push(data) }
+  resize(columns: number, rows: number): void { this.resizes.push([columns, rows]) }
+  kill(): void { this.killed = true }
+  pause(): void {}
+  resume(): void {}
+  onData(listener: (data: string) => void) { this.on('data', listener); return { dispose: () => this.off('data', listener) } }
+  onExit(listener: (event: { exitCode: number; signal?: number }) => void) { this.on('exit', listener); return { dispose: () => this.off('exit', listener) } }
+  output(data: string): void { this.emit('data', data) }
+  exit(exitCode = 0): void { this.emit('exit', { exitCode }) }
+}
+
+function fixture(maxScrollbackLines = 3) {
+  const pty = new FakePty()
+  const root = mkdtempSync(join(tmpdir(), 'nodus-terminal-'))
+  const manager = new ProcessManager({
+    logRoot: join(root, 'logs'),
+    maxScrollbackLines,
+    createId: () => 'session-1',
+    clock: () => '2026-09-04T12:00:00.000Z',
+    ptyFactory: { spawn: () => pty },
+  })
+  return { manager, pty, root }
+}
+
+describe('ProcessManager', () => {
+  it('does not advertise output-flow pause as process suspension', () => {
+    const { manager, root } = fixture()
+    const session = manager.spawn({ projectId: 'project-1', cwd: root })
+    expect(() => manager.suspend(session.id)).toThrow('unavailable')
+    expect(manager.getStatus(session.id)).toBe('ACTIVE')
+    expect(manager.getCapabilities().processSuspension).toBe(false)
+  })
+  it('owns a session, streams output, writes input, resizes, and logs to disk', async () => {
+    const { manager, pty, root } = fixture()
+    const session = manager.spawn({ projectId: 'project-1', cwd: root })
+    const observed: string[] = []
+    const unsubscribe = manager.observe(session.id, (event) => observed.push(event.data))
+
+    pty.output('one\ntwo\n')
+    manager.write(session.id, 'echo hello\r')
+    manager.resize(session.id, 120, 40)
+    await manager.flush(session.id)
+
+    expect(observed).toEqual(['one\ntwo\n'])
+    expect(pty.writes).toEqual(['echo hello\r'])
+    expect(pty.resizes).toEqual([[120, 40]])
+    expect(readFileSync(session.logPath!, 'utf8')).toBe('one\ntwo\n')
+    unsubscribe()
+  })
+
+  it('caps in-memory scrollback without truncating the disk log', async () => {
+    const { manager, pty, root } = fixture(3)
+    const session = manager.spawn({ projectId: 'project-1', cwd: root })
+    pty.output('one\ntwo\nthree\nfour\nfive\n')
+    await manager.flush(session.id)
+
+    expect(manager.getScrollback(session.id)).toBe('three\nfour\nfive\n')
+    expect(readFileSync(session.logPath!, 'utf8')).toContain('one\ntwo\nthree\nfour\nfive\n')
+  })
+
+  it('interrupts, terminates, removes live ownership on exit, and reports resources', () => {
+    const { manager, pty, root } = fixture()
+    const session = manager.spawn({ projectId: 'project-1', cwd: root })
+    const sample = manager.sampleResources(session.id)
+    expect(sample.processId).toBe(4242)
+    expect(sample.runtimeMs).toBeGreaterThanOrEqual(0)
+    manager.interrupt(session.id)
+    expect(pty.writes.at(-1)).toBe('\u0003')
+    manager.terminate(session.id)
+    expect(pty.killed).toBe(true)
+    pty.exit(0)
+    expect(manager.getStatus(session.id)).toBe('STOPPED')
+    expect(manager.listLive()).toHaveLength(0)
+  })
+
+  it('rejects a missing project directory before spawning', () => {
+    const { manager } = fixture()
+    expect(() => manager.spawn({ projectId: 'project-1', cwd: 'Z:\\definitely-missing-nodus' })).toThrow(
+      /directory/i,
+    )
+  })
+})

@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "checks": [
+    "approved sections; no Sessions/Favorites page",
+    "title / pin / new session / restore draft without canonical save"
+  ],
+  "errors": [],
+  "message": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await page.locator('.navigation-sidebar').evaluate(el => el.getBoundingClientRect().width < 80))\n"
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@nodus/domain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    "./canvas-constants": {
+      "types": "./src/canvas-constants.ts",
+      "development": "./src/canvas-constants.ts",
+      "default": "./dist/canvas-constants.js"
+    },
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser-policy": {
+      "types": "./src/browser-policy.ts",
+      "development": "./src/browser-policy.ts",
+      "default": "./dist/browser-policy.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.5.4"
+  }
+}

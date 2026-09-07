@@ -1,0 +1,233 @@
+{
+  "status": "BELOW_TARGET",
+  "methodology": "Native Electron production build, real mouse/wheel input and RAF frame intervals. Approximate 60fps accepts 57fps (5% scheduler tolerance); stress floor 30fps. Latencies include automation overhead. No FPS inferred from unit-test timing.",
+  "hardware": {
+    "cpu": "AMD Ryzen 5 5625U with Radeon Graphics         ",
+    "logicalCpus": 12,
+    "memoryGiB": 15.40481185913086,
+    "platform": "win32",
+    "node": "v24.17.0",
+    "compositingProbe": false,
+    "edgeHitTestProbe": false,
+    "profiled": false
+  },
+  "results": [
+    {
+      "label": "stress",
+      "count": 320,
+      "edgeCount": 640,
+      "readyMs": 5005.7735,
+      "viewport": {
+        "width": 1442,
+        "height": 912,
+        "dpr": 1.25,
+        "concurrency": 12
+      },
+      "complexity": "Shipped six-type Nodus custom cards: SVG icon, title, type, description, runtime footer, ports, selection/resizer; semantic bezier edges with representative state labels/motion. Not 100 embedded terminal/editor instances.",
+      "segments": [
+        {
+          "name": "pan",
+          "elapsedMs": 6650.0790000000015,
+          "timing": {
+            "TaskDuration": 2.740783,
+            "ScriptDuration": 0.741149,
+            "LayoutDuration": 0.095667,
+            "RecalcStyleDuration": 0.028418
+          },
+          "viewportTransforms": 91,
+          "frames": 93,
+          "fps": 14.091336101093974,
+          "medianFrameMs": 66.70000000000027,
+          "p95FrameMs": 100,
+          "framesOver33ms": 88,
+          "heapBefore": 23855804,
+          "heapAfter": 24116532,
+          "before": {
+            "surface": 2,
+            "nodeRenders": 640,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          },
+          "after": {
+            "surface": 2,
+            "nodeRenders": 640,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          }
+        },
+        {
+          "name": "pinch-wheel-zoom",
+          "elapsedMs": 5640.604499999998,
+          "timing": {
+            "TaskDuration": 1.7385279999999999,
+            "ScriptDuration": 0.44101,
+            "LayoutDuration": 0.015559,
+            "RecalcStyleDuration": 0.013215
+          },
+          "viewportTransforms": 31,
+          "frames": 201,
+          "fps": 36.217717130619825,
+          "medianFrameMs": 16.700000000000728,
+          "p95FrameMs": 50.69999999999891,
+          "framesOver33ms": 62,
+          "heapBefore": 28515396,
+          "heapAfter": 21101024,
+          "before": {
+            "surface": 2,
+            "nodeRenders": 640,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          },
+          "after": {
+            "surface": 2,
+            "nodeRenders": 640,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          }
+        },
+        {
+          "name": "frame-drag-with-children",
+          "elapsedMs": 5736.002199999999,
+          "timing": {
+            "TaskDuration": 2.220728,
+            "ScriptDuration": 0.94132,
+            "LayoutDuration": 0.128135,
+            "RecalcStyleDuration": 0.061859
+          },
+          "viewportTransforms": 1,
+          "frames": 213,
+          "fps": 37.47888513513513,
+          "medianFrameMs": 16.700000000000728,
+          "p95FrameMs": 50.099999999998545,
+          "framesOver33ms": 57,
+          "heapBefore": 24814060,
+          "heapAfter": 50499600,
+          "before": {
+            "surface": 3,
+            "nodeRenders": 1280,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          },
+          "after": {
+            "surface": 63,
+            "nodeRenders": 1634,
+            "mountedNodes": 320,
+            "mountedEdges": 621
+          }
+        }
+      ],
+      "operations": {
+        "fitMs": 492.1029000000017,
+        "multiSelectMs": 504.29449999999997,
+        "createRemoveMs": 316.5666000000019
+      },
+      "rendered": {
+        "surface": 69,
+        "nodeRenders": 1636,
+        "mountedNodes": 320,
+        "mountedEdges": 640
+      },
+      "appMetrics": [
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 6.665381,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 26668,
+          "type": "Browser",
+          "creationTime": 1788758354154.795,
+          "memory": {
+            "workingSetSize": 259592,
+            "peakWorkingSetSize": 278904,
+            "privateBytes": 145824
+          },
+          "integrityLevel": "medium",
+          "sandboxed": false
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 19.724491,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 42136,
+          "type": "GPU",
+          "creationTime": 1788758357041.035,
+          "serviceName": "GPU",
+          "memory": {
+            "workingSetSize": 211924,
+            "peakWorkingSetSize": 226440,
+            "privateBytes": 211184
+          },
+          "integrityLevel": "low",
+          "sandboxed": true
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 0.201268,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 20660,
+          "type": "Utility",
+          "creationTime": 1788758357050.678,
+          "serviceName": "network.mojom.NetworkService",
+          "name": "Network Service",
+          "memory": {
+            "workingSetSize": 100480,
+            "peakWorkingSetSize": 100528,
+            "privateBytes": 12336
+          },
+          "integrityLevel": "medium",
+          "sandboxed": false
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 14.717538,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 45676,
+          "type": "Tab",
+          "creationTime": 1788758357185.788,
+          "memory": {
+            "workingSetSize": 432788,
+            "peakWorkingSetSize": 434616,
+            "privateBytes": 336436
+          },
+          "integrityLevel": "untrusted",
+          "sandboxed": true
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 1.101511,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 18072,
+          "type": "Utility",
+          "creationTime": 1788758359179.292,
+          "serviceName": "tracing.mojom.TracingService",
+          "name": "Tracing Service",
+          "memory": {
+            "workingSetSize": 113468,
+            "peakWorkingSetSize": 147912,
+            "privateBytes": 12120
+          },
+          "integrityLevel": "untrusted",
+          "sandboxed": true
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "targets": [
+    {
+      "label": "stress",
+      "minimumInteractionFps": 14.091336101093974,
+      "referenceFps": 30
+    }
+  ],
+  "failures": []
+}

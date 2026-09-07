@@ -1,0 +1,35 @@
+/* EV3 layout composes EV1 primitives/tokens; no independent palette or density. */
+.canvas-flow-surface { position: absolute; inset: 0; }
+.canvas-mode-tools { position: absolute; z-index: 10; top: var(--space-3); left: var(--space-3); display: flex; gap: var(--space-1); align-items: center; }
+.canvas-mode-tools .segmented-control { background: var(--surface); }
+.canvas-workspace .canvas-toolbar { top: auto; bottom: var(--space-4); left: 50%; transform: translateX(-50%); max-width: calc(100% - var(--space-8)); overflow-x: auto; padding: var(--space-2); }
+.canvas-toolbar button { flex: none; }
+.canvas-toolbar button:disabled { opacity: .5; cursor: default; }
+.canvas-structure-tools { position: absolute; z-index: 10; top: calc(var(--control-height) + var(--space-6)); left: var(--space-3); max-width: calc(100% - var(--space-6)); display: flex; align-items: center; gap: var(--space-1); overflow-x: auto; padding: var(--space-1); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-control); }
+.canvas-structure-tools > * { flex: none; }
+.canvas-structure-tools span { color: var(--text-secondary); font-size: var(--type-meta); padding: 0 var(--space-2); }
+.canvas-structure-tools select { max-width: 150px; min-width: 0; height: var(--control-small); font-size: var(--type-meta); }
+.canvas-save-status { position: absolute; top: var(--space-4); right: var(--space-4); pointer-events: none; color: var(--text-muted); font-size: var(--type-meta); }
+.canvas-workspace .canvas-error { top: calc(var(--control-height) * 2 + var(--space-8)); left: var(--space-3); }
+.canvas-error button { margin-left: var(--space-2); }
+.canvas-minimap { opacity: .3; transition: opacity var(--motion-hover) var(--motion-ease); }
+.canvas-minimap:hover, .canvas-minimap:focus-within { opacity: 1; }
+.canvas-minimap-region { position: absolute; right: var(--space-4); bottom: var(--space-4); z-index: 5; border-radius: var(--radius-control); }
+.canvas-minimap-region:focus .canvas-minimap { opacity: 1; }
+.react-flow__node-frame { pointer-events: none !important; }
+.canvas-frame { width: 100%; height: 100%; border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-surface); background: color-mix(in srgb, var(--surface-secondary) 25%, transparent); }
+.canvas-frame.is-selected { border-color: var(--text); }
+.canvas-frame__title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); height: var(--control-height); padding: var(--space-1) var(--space-3); font-size: var(--type-meta); color: var(--text-secondary); pointer-events: auto; }
+.canvas-frame__title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.canvas-frame__title button { font-size: var(--type-meta); min-height: var(--control-small); padding: 0 var(--space-2); }
+.canvas-frame__title input { width: 100%; }
+.canvas-frame .react-flow__resize-control { pointer-events: auto; }
+.canvas-guides { position: absolute; inset: 0; pointer-events: none; z-index: 9; }
+.canvas-guides i { position: absolute; border-color: var(--text-secondary); opacity: .55; }
+.canvas-guide-x { top: 0; bottom: 0; border-left: var(--border-width) dashed; }
+.canvas-guide-y { left: 0; right: 0; border-top: var(--border-width) dashed; }
+.canvas-toggle { display: flex !important; flex-direction: row; align-items: center; gap: var(--space-2); }
+.canvas-toggle input { width: auto; }
+.react-flow__nodesselection-rect, .react-flow__selection { border-color: var(--text-secondary) !important; background: color-mix(in srgb, var(--text) 5%, transparent) !important; }
+@media (max-width: 1200px) { .canvas-toolbar button span { display: none; } .canvas-workspace .canvas-toolbar { bottom: var(--space-3); } .canvas-minimap { width: 140px; height: 100px; } }
+@media (max-width: 800px) { .canvas-save-status { display: none; } .canvas-minimap-region { bottom: calc(var(--control-height) + var(--space-8)); } }

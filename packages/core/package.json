@@ -1,0 +1,26 @@
+{
+  "name": "@nodus/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@nodus/domain": "workspace:*",
+    "@nodus/events": "workspace:*",
+    "@nodus/graphql": "workspace:*",
+    "@nodus/orchestration": "workspace:*",
+    "@nodus/persistence": "workspace:*",
+    "@nodus/terminal-runtime": "workspace:*"
+  }
+}

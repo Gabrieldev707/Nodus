@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "checks": [
+    "View denies creation; Edit creates node; durable Undo/Redo preserves identity",
+    "Shift multi-select, frame create/name/move children exactly once, keyboard structural Undo/Redo"
+  ],
+  "errors": [],
+  "error": "Error: locator.fill: Error: strict mode violation: getByRole('combobox') resolved to 3 elements:\n    1) <select aria-label=\"Align or distribute selection\">…</select> aka getByLabel('Align or distribute selection')\n    2) <select aria-label=\"Frame membership\">…</select> aka getByLabel('Frame membership')\n    3) <input value=\"\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"command-results\" aria-activedescendant=\"command-0\" aria-label=\"Search commands, projects and sessions\" placeholder=\"Search commands, projects and sessions…\"/> aka getByRole('combobox', { name: 'Search commands, projects and' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('combobox')\u001b[22m\n",
+  "stack": "locator.fill: Error: strict mode violation: getByRole('combobox') resolved to 3 elements:\n    1) <select aria-label=\"Align or distribute selection\">…</select> aka getByLabel('Align or distribute selection')\n    2) <select aria-label=\"Frame membership\">…</select> aka getByLabel('Frame membership')\n    3) <input value=\"\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"command-results\" aria-activedescendant=\"command-0\" aria-label=\"Search commands, projects and sessions\" placeholder=\"Search commands, projects and sessions…\"/> aka getByRole('combobox', { name: 'Search commands, projects and' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('combobox')\u001b[22m\n\n    at command (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\capture-ev3.mjs:23:106)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/capture-ev3.mjs:64:3",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-ui-iAxvw8"
+}

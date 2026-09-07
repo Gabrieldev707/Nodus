@@ -1,0 +1,48 @@
+import { z } from 'zod'
+import type { Project, Run } from './entities.js'
+import { entityIdSchema, diagramElementSchema, diagramEdgeSchema } from './schemas.js'
+
+// Core-owned references are append-only; an arbitrary cap would block durable saves.
+const ids = z.array(entityIdSchema)
+const baseVersion = z.number().int().nonnegative().nullable()
+export const sessionVisualSchema = z.object({
+  viewport: z.object({ x: z.number().finite().min(-1e7).max(1e7), y: z.number().finite().min(-1e7).max(1e7), zoom: z.number().min(.05).max(2.2) }).strict().nullable(),
+  selectedNodeId: entityIdSchema.nullable(),
+  selectedNodeIds: z.array(entityIdSchema).max(5000).optional(),
+  selectedFrameIds: z.array(entityIdSchema).max(1000).optional(),
+  noteDrafts: z.record(entityIdSchema, z.object({ markdown: z.string().max(100000), baseVersion }).strict()),
+  diagramDrafts: z.record(entityIdSchema, z.object({ title: z.string().max(200), elements: z.array(diagramElementSchema).max(500), edges: z.array(diagramEdgeSchema).max(1000), baseVersion }).strict()),
+}).strict().refine(value => JSON.stringify(value).length <= 500000, 'Session visual state exceeds limit')
+export type SessionVisual = z.infer<typeof sessionVisualSchema>
+export const emptySessionVisual = (): SessionVisual => ({ viewport: null, selectedNodeId: null, noteDrafts: {}, diagramDrafts: {} })
+export const workSessionSchema = z.object({
+  id: entityIdSchema, projectId: entityIdSchema, title: z.string().min(1).max(200), pinned: z.boolean(), version: z.number().int().nonnegative(),
+  visual: sessionVisualSchema, runIds: ids, handoffIds: ids,
+  createdAt: z.string().datetime(), updatedAt: z.string().datetime(), lastOpenedAt: z.string().datetime(),
+})
+export type WorkSession = z.infer<typeof workSessionSchema>
+export type WorkSessionSummary = Omit<WorkSession, 'visual' | 'runIds' | 'handoffIds'>
+export const localProfileSchema = z.object({ name: z.string().trim().min(1).max(100), avatar: z.string().max(350000).regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/).nullable() }).strict()
+export const navigationPreferencesSchema = z.object({ collapsed: z.boolean(), activeSessionId: entityIdSchema.nullable(), profile: localProfileSchema }).strict()
+export type NavigationPreferences = z.infer<typeof navigationPreferencesSchema>
+export const defaultNavigationPreferences = (): NavigationPreferences => ({ collapsed: false, activeSessionId: null, profile: { name: 'Nodus User', avatar: null } })
+export const saveWorkSessionSchema = z.object({ id: entityIdSchema, expectedVersion: z.number().int().nonnegative(), visual: sessionVisualSchema }).strict()
+export const navigationCommandSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('CREATE'), projectId: entityIdSchema }).strict(),
+  z.object({ type: z.literal('OPEN_PROJECT'), projectId: entityIdSchema }).strict(),
+  z.object({ type: z.literal('SAVE'), input: saveWorkSessionSchema }).strict(),
+  z.object({ type: z.literal('RESTORE'), id: entityIdSchema }).strict(),
+  z.object({ type: z.literal('RENAME'), id: entityIdSchema, title: z.string().trim().max(200) }).strict(),
+  z.object({ type: z.literal('PIN'), id: entityIdSchema, pinned: z.boolean() }).strict(),
+  z.object({ type: z.literal('PREFERENCES'), patch: navigationPreferencesSchema.partial().strict() }).strict(),
+  z.object({ type: z.literal('HIDE_PROJECT'), id: entityIdSchema }).strict(),
+  z.object({ type: z.literal('SHOW_PROJECT'), id: entityIdSchema }).strict(),
+])
+export type NavigationCommand = z.infer<typeof navigationCommandSchema>
+export interface NavigationSnapshot { projects: Project[]; sessions: WorkSessionSummary[]; preferences: NavigationPreferences }
+export interface SessionRestore { session: WorkSession; runtime: { id: string; nodeId: string | null; kind: 'TERMINAL' | 'BROWSER'; status: string }[]; runs: Pick<Run, 'id' | 'status' | 'handoffId' | 'startedAt' | 'completedAt'>[] }
+export type NavigationResult = NavigationSnapshot | WorkSession | SessionRestore
+
+export function sessionFallbackTitle(project: string, createdAt: string): string {
+  return `${project.slice(0, 150)} — ${createdAt.slice(0, 16).replace('T', ' ')} UTC`
+}
