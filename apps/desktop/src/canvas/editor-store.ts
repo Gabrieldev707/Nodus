@@ -60,22 +60,26 @@ export class CanvasEditor {
   }
   perform = (operation: (structure: CanvasStructure) => CanvasStructure) => {
     if (this.store.getState().mode !== 'EDIT') return
+    this.finishGesture()
     this.commit(operation(this.structure))
   }
-  configure = (patch: Partial<CanvasStructure['preferences']>) => this.commit({ ...this.structure, preferences: { ...this.structure.preferences, ...patch } })
+  configure = (patch: Partial<CanvasStructure['preferences']>) => { this.finishGesture(); this.commit({ ...this.structure, preferences: { ...this.structure.preferences, ...patch } }) }
   private commit(next: CanvasStructure) {
     next = containFrames(next)
     if (!this.history.commit(next)) return
     this.project(next); this.changed()
   }
   private changed() { this.store.setState(state => ({ dirty: true, structureRevision: state.structureRevision + 1 })); this.onChanged() }
-  undo = () => { if (this.store.getState().mode === 'EDIT' && this.history.canUndo) { this.project(this.history.undo()); this.changed() } }
-  redo = () => { if (this.store.getState().mode === 'EDIT' && this.history.canRedo) { this.project(this.history.redo()); this.changed() } }
+  undo = () => { if (this.store.getState().mode !== 'EDIT') return; this.finishGesture(); if (this.history.canUndo) { this.project(this.history.undo()); this.changed() } }
+  redo = () => { if (this.store.getState().mode !== 'EDIT') return; this.finishGesture(); if (this.history.canRedo) { this.project(this.history.redo()); this.changed() } }
   beginGesture = () => { if (this.store.getState().mode === 'EDIT') this.gesture ??= this.structure }
   changes = (changes: NodeChange<EditorNode>[]) => {
     const state = this.store.getState()
     const accepted = changes.filter(change => change.type === 'select' || change.type === 'dimensions' && !change.resizing || state.mode === 'EDIT' && ['position', 'dimensions'].includes(change.type))
     if (!accepted.length) return
+    const activeGesture = state.mode === 'EDIT' && accepted.some(change => change.type === 'position' && change.dragging || change.type === 'dimensions' && change.resizing)
+    // A checkpoint or command may finish the prior segment while the pointer remains down.
+    if (activeGesture) this.beginGesture()
     let adjusted = accepted
     const resizing = new Set(accepted.filter(change => change.type === 'dimensions' && change.resizing).map(change => 'id' in change ? change.id : ''))
     const movingFrames = new Set(accepted.filter(change => change.type === 'position' && !resizing.has(change.id) && this.structure.frames.some(frame => frame.id === change.id)).map(change => 'id' in change ? change.id : ''))
@@ -89,7 +93,7 @@ export class CanvasEditor {
       nodes = nodes.map(node => children.has(node.id) ? { ...node, position: { x: node.position.x + delta.x, y: node.position.y + delta.y } } : node)
     }
     const selectedIds = nodes.filter(node => node.selected).map(node => node.id)
-    this.store.setState({ nodes, selectedIds: sameIds(selectedIds, state.selectedIds) ? state.selectedIds : selectedIds })
+    this.store.setState({ nodes, selectedIds: sameIds(selectedIds, state.selectedIds) ? state.selectedIds : selectedIds, ...(activeGesture ? { canUndo: true, canRedo: false } : {}) })
     if (!sameIds(selectedIds, state.selectedIds)) this.onSelection(selectedIds)
   }
   snap = (id: string) => {
@@ -112,7 +116,7 @@ export class CanvasEditor {
       const node = [...next.nodes, ...next.frames].find(item => item.id === first)
       if (node) { const result = snapPosition(next, first, node.position, this.zoom, state.selectedIds); next = moveItems(next, state.selectedIds, { x: result.position.x - node.position.x, y: result.position.y - node.position.y }) }
     }
-    this.gesture = null; this.commit(next); this.store.setState({ guides: {} })
+    this.gesture = null; this.commit(next); this.store.setState({ guides: {}, canUndo: this.history.canUndo, canRedo: this.history.canRedo })
   }
   updateRuntime(items: CanvasRuntimeItem[]) {
     const old = this.runtime.getState(); const next: Record<string, CanvasRuntimeItem> = {}

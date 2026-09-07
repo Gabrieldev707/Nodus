@@ -59,6 +59,20 @@ try {
   const newSize = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').size; assert.ok(newSize.width > oldSize.width); assert.ok(newSize.height > oldSize.height)
   await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await saved(); assert.deepEqual((await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').size, oldSize)
   checks.push('real pointer resize is durable and Undo restores exact dimensions')
+  const checkpointStart = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position
+  const dragBox = await conversation.boundingBox()
+  await page.mouse.move(dragBox.x + 50, dragBox.y + 45); await page.mouse.down()
+  await page.mouse.move(dragBox.x + 80, dragBox.y + 75, { steps: 8 }); await saved()
+  const midDrag = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position
+  assert.notDeepEqual(midDrag, checkpointStart, 'Ctrl+S must checkpoint geometry while pointer remains down')
+  await page.mouse.move(dragBox.x + 115, dragBox.y + 105, { steps: 8 }); await page.mouse.up(); await saved()
+  const endDrag = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position
+  assert.notDeepEqual(endDrag, midDrag, 'continued pointer movement after checkpoint must persist')
+  await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await saved()
+  assert.deepEqual((await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position, midDrag)
+  await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await saved()
+  assert.deepEqual((await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position, checkpointStart)
+  checks.push('Ctrl+S checkpoints an active pointer drag; continued drag persists and both segments undo exactly')
   await page.getByRole('button', { name: 'Fit Canvas', exact: true }).click()
   const terminalCard = page.locator('.react-flow__node-nodus').filter({ has: page.getByRole('article', { name: 'Terminal node', exact: true }) })
   const a = await conversation.boundingBox(); const b = await terminalCard.boundingBox()
@@ -67,6 +81,20 @@ try {
   const rectangleIds = await page.locator('.react-flow__node.selected').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id')))
   await page.getByLabel('Align or distribute selection', { exact: true }).selectOption('canvas.align.top'); await saved()
   const aligned = (await canvas()).structure.nodes.filter(node => rectangleIds.includes(node.id)); assert.equal(new Set(aligned.map(node => node.position.y)).size, 1)
+  const selectionRect = page.locator('.react-flow__nodesselection-rect')
+  const selectionProjection = () => page.locator('.react-flow__node.selected').evaluateAll(nodes => nodes.map(node => ({ id: node.getAttribute('data-id'), transform: node.style.transform })).sort((left, right) => left.id.localeCompare(right.id)))
+  const beforeSelectionArrows = { projection: await selectionProjection(), structure: (await canvas()).structure }
+  for (const modifier of ['Control', 'Meta', 'Alt']) {
+    await selectionRect.focus()
+    assert.equal(await selectionRect.evaluate(element => document.activeElement === element), true, 'modifier-arrow regression must exercise the focused selection rectangle')
+    await page.keyboard.press(`${modifier}+ArrowRight`)
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    assert.deepEqual(await selectionProjection(), beforeSelectionArrows.projection, `${modifier}+ArrowRight must not move selection outside structural commands`)
+    await saved()
+    assert.deepEqual((await canvas()).structure, beforeSelectionArrows.structure, `${modifier}+ArrowRight must not change persisted selection geometry`)
+    assert.deepEqual(await selectionProjection(), beforeSelectionArrows.projection, `${modifier}+ArrowRight must not leave unsaved projection changes after checkpoint`)
+  }
+  checks.push('focused selection rectangle rejects Control/Meta/Alt arrows without changing projected or persisted geometry')
   await page.getByRole('button', { name: 'Frame selection', exact: true }).click(); await saved()
   const firstFrame = (await canvas()).structure.frames[0]
   await page.getByRole('button', { name: 'Fit Canvas', exact: true }).click()

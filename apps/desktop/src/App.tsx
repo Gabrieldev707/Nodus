@@ -66,7 +66,7 @@ export function App() {
       const target = event.target
       const editable = target instanceof HTMLElement && Boolean(target.closest('input, textarea, select, [contenteditable="true"], .xterm, [data-canvas-keyboard-owner]'))
       const command = registry.shortcut(event, editable)
-      const nodeArrow = !editable && target instanceof HTMLElement && Boolean(target.closest('.react-flow__node')) && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)
+      const nodeArrow = !editable && target instanceof HTMLElement && Boolean(target.closest('.react-flow__node, .react-flow__nodesselection-rect')) && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)
       if (event.repeat && command?.scope !== 'Canvas') { if (nodeArrow) { event.preventDefault(); event.stopPropagation() } return }
       if (command?.scope === 'Canvas' && !(target instanceof HTMLElement && target.closest('.canvas-workspace'))) return
       if (command) { event.preventDefault(); if (command.scope === 'Canvas') event.stopPropagation(); execute(command.id) }

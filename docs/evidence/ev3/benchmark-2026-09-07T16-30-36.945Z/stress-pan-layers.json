@@ -1,0 +1,180 @@
+{
+  "status": "CAPTURED",
+  "exploratory": true,
+  "scope": "Native pan only; observation does not change product content or style.",
+  "methodology": "LayerTree events during measured pan; DOM.describeNode and compositing reasons resolved afterward. At most 20 layers: 12 largest cumulative paint clips plus 8 largest bounds. Paint-count deltas start at first observed count; newly observed layers have no pre-measurement baseline. Clip areas are summed in layer coordinates, can overlap and do not represent GPU time or unique screen pixels. LayerTree does not supply per-paint durations; correlate TRACE for pipeline timings.",
+  "costs": {
+    "enableMs": 2.2884999999987485,
+    "eventHandlerMs": 3.3734999999942374,
+    "postMeasurementResolutionMs": 11.644599999999627,
+    "protocolAndBrowserOverheadMs": null,
+    "perLayerPaintDurationMs": null
+  },
+  "totals": {
+    "treeEvents": 92,
+    "paintEvents": 0,
+    "peakConcurrentLayers": 5,
+    "observedLayers": 5,
+    "reportedLayers": 5,
+    "paintedClipArea": 0,
+    "paintCountDelta": 91
+  },
+  "topLayers": [
+    {
+      "layerId": "6",
+      "parentLayerId": "2",
+      "backendNodeId": 2,
+      "node": {
+        "nodeName": "#document",
+        "localName": "",
+        "id": null,
+        "className": null
+      },
+      "width": 1802,
+      "height": 1140,
+      "maxWidth": 1802,
+      "maxHeight": 1140,
+      "maximumBoundsArea": 2054280,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 1,
+      "latestPaintCount": 92,
+      "paintCountDelta": 91,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Is the document.rootScroller.",
+        "Is a scrollable overflow element using accelerated scrolling."
+      ],
+      "compositingReasonIds": [
+        "RootScroller",
+        "OverflowScrolling"
+      ],
+      "queryElapsedMs": 6.993899999997666,
+      "queryErrors": []
+    },
+    {
+      "layerId": "2",
+      "parentLayerId": null,
+      "backendNodeId": null,
+      "node": null,
+      "width": 0,
+      "height": 0,
+      "maxWidth": 0,
+      "maxHeight": 0,
+      "maximumBoundsArea": 0,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [],
+      "compositingReasonIds": [],
+      "queryElapsedMs": 6.798900000001595,
+      "queryErrors": []
+    },
+    {
+      "layerId": "5",
+      "parentLayerId": "2",
+      "backendNodeId": 2,
+      "node": {
+        "nodeName": "#document",
+        "localName": "",
+        "id": null,
+        "className": null
+      },
+      "width": 1802,
+      "height": 1140,
+      "maxWidth": 1802,
+      "maxHeight": 1140,
+      "maximumBoundsArea": 2054280,
+      "drawsContent": false,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Is for the visual viewport.",
+        "Is a scrollable overflow element using accelerated scrolling."
+      ],
+      "compositingReasonIds": [
+        "Viewport",
+        "OverflowScrolling"
+      ],
+      "queryElapsedMs": 7.3682000000007974,
+      "queryErrors": []
+    },
+    {
+      "layerId": "3",
+      "parentLayerId": "2",
+      "backendNodeId": 2,
+      "node": {
+        "nodeName": "#document",
+        "localName": "",
+        "id": null,
+        "className": null
+      },
+      "width": 1802,
+      "height": 1140,
+      "maxWidth": 1802,
+      "maxHeight": 1140,
+      "maximumBoundsArea": 2054280,
+      "drawsContent": false,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Is a scrollable overflow element using accelerated scrolling."
+      ],
+      "compositingReasonIds": [
+        "OverflowScrolling"
+      ],
+      "queryElapsedMs": 7.516900000002352,
+      "queryErrors": []
+    },
+    {
+      "layerId": "1",
+      "parentLayerId": "2",
+      "backendNodeId": null,
+      "node": null,
+      "width": 1802,
+      "height": 1140,
+      "maxWidth": 1802,
+      "maxHeight": 1140,
+      "maximumBoundsArea": 2054280,
+      "drawsContent": false,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Is for the visual viewport."
+      ],
+      "compositingReasonIds": [
+        "Viewport"
+      ],
+      "queryElapsedMs": 7.305000000000291,
+      "queryErrors": []
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,587 @@
+{
+  "status": "CAPTURED",
+  "exploratory": true,
+  "scope": "Native pan only; observation does not change product content or style.",
+  "methodology": "LayerTree events during measured pan; DOM.describeNode and compositing reasons resolved afterward. At most 20 layers: 12 largest cumulative paint clips plus 8 largest bounds. Paint-count deltas start at first observed count; newly observed layers have no pre-measurement baseline. Clip areas are summed in layer coordinates, can overlap and do not represent GPU time or unique screen pixels. LayerTree does not supply per-paint durations; correlate TRACE for pipeline timings.",
+  "costs": {
+    "enableMs": 1.8209999999999127,
+    "eventHandlerMs": 50.28370000000905,
+    "postMeasurementResolutionMs": 28.17229999999836,
+    "protocolAndBrowserOverheadMs": null,
+    "perLayerPaintDurationMs": null
+  },
+  "totals": {
+    "treeEvents": 92,
+    "paintEvents": 0,
+    "peakConcurrentLayers": 332,
+    "observedLayers": 336,
+    "reportedLayers": 17,
+    "paintedClipArea": 0,
+    "paintCountDelta": 472
+  },
+  "topLayers": [
+    {
+      "layerId": "5",
+      "parentLayerId": "2",
+      "backendNodeId": 2,
+      "node": {
+        "nodeName": "#document",
+        "localName": "",
+        "id": null,
+        "className": null
+      },
+      "width": 1802,
+      "height": 1140,
+      "maxWidth": 1802,
+      "maxHeight": 1140,
+      "maximumBoundsArea": 2054280,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 91,
+      "paintCountDelta": 91,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Is the document.rootScroller.",
+        "Is a scrollable overflow element using accelerated scrolling."
+      ],
+      "compositingReasonIds": [
+        "RootScroller",
+        "OverflowScrolling"
+      ],
+      "queryElapsedMs": 13.972100000002683,
+      "queryErrors": []
+    },
+    {
+      "layerId": "335",
+      "parentLayerId": "2",
+      "backendNodeId": 8223,
+      "node": {
+        "nodeName": "DIV",
+        "localName": "div",
+        "id": null,
+        "className": "canvas-minimap-region"
+      },
+      "width": 1512,
+      "height": 957,
+      "maxWidth": 1512,
+      "maxHeight": 957,
+      "maximumBoundsArea": 1446984,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 1,
+      "latestPaintCount": 25,
+      "paintCountDelta": 24,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": null,
+      "compositingReasonIds": null,
+      "queryElapsedMs": 15.7599999999984,
+      "queryErrors": [
+        {
+          "operation": "LayerTree.compositingReasons",
+          "error": "Error: cdpSession.send: Protocol error (LayerTree.compositingReasons): No layer matching given id found"
+        }
+      ]
+    },
+    {
+      "layerId": "10",
+      "parentLayerId": "2",
+      "backendNodeId": 179,
+      "node": {
+        "nodeName": "svg",
+        "localName": "svg",
+        "id": null,
+        "className": null
+      },
+      "width": 9618,
+      "height": 4211,
+      "maxWidth": 9619,
+      "maxHeight": 4211,
+      "maximumBoundsArea": 40505609,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 19,
+      "paintCountDelta": 19,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 16.21179999999731,
+      "queryErrors": []
+    },
+    {
+      "layerId": "333",
+      "parentLayerId": "2",
+      "backendNodeId": 8223,
+      "node": {
+        "nodeName": "DIV",
+        "localName": "div",
+        "id": null,
+        "className": "canvas-minimap-region"
+      },
+      "width": 1512,
+      "height": 957,
+      "maxWidth": 1512,
+      "maxHeight": 957,
+      "maximumBoundsArea": 1446984,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 1,
+      "latestPaintCount": 14,
+      "paintCountDelta": 13,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": null,
+      "compositingReasonIds": null,
+      "queryElapsedMs": 16.91070000000036,
+      "queryErrors": [
+        {
+          "operation": "LayerTree.compositingReasons",
+          "error": "Error: cdpSession.send: Protocol error (LayerTree.compositingReasons): No layer matching given id found"
+        }
+      ]
+    },
+    {
+      "layerId": "176",
+      "parentLayerId": "2",
+      "backendNodeId": 5107,
+      "node": {
+        "nodeName": "STRONG",
+        "localName": "strong",
+        "id": null,
+        "className": null
+      },
+      "width": 489,
+      "height": 120,
+      "maxWidth": 489,
+      "maxHeight": 120,
+      "maximumBoundsArea": 58680,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 3,
+      "paintCountDelta": 3,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 17.30489999999918,
+      "queryErrors": []
+    },
+    {
+      "layerId": "332",
+      "parentLayerId": "2",
+      "backendNodeId": 134,
+      "node": {
+        "nodeName": "DIV",
+        "localName": "div",
+        "id": null,
+        "className": "canvas-mode-tools"
+      },
+      "width": 231,
+      "height": 55,
+      "maxWidth": 231,
+      "maxHeight": 55,
+      "maximumBoundsArea": 12705,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 1,
+      "latestPaintCount": 3,
+      "paintCountDelta": 2,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 17.759099999999307,
+      "queryErrors": []
+    },
+    {
+      "layerId": "8",
+      "parentLayerId": "2",
+      "backendNodeId": 160,
+      "node": {
+        "nodeName": "DIV",
+        "localName": "div",
+        "id": null,
+        "className": "react-flow__node react-flow__node-frame selectable"
+      },
+      "width": 2664,
+      "height": 325,
+      "maxWidth": 2664,
+      "maxHeight": 325,
+      "maximumBoundsArea": 865800,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 1,
+      "paintCountDelta": 1,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 18.21310000000085,
+      "queryErrors": []
+    },
+    {
+      "layerId": "11",
+      "parentLayerId": "2",
+      "backendNodeId": 1633,
+      "node": {
+        "nodeName": "DIV",
+        "localName": "div",
+        "id": null,
+        "className": "react-flow__edgelabel-renderer"
+      },
+      "width": 1512,
+      "height": 958,
+      "maxWidth": 1512,
+      "maxHeight": 958,
+      "maximumBoundsArea": 1448496,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 1,
+      "paintCountDelta": 1,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 18.608699999997043,
+      "queryErrors": []
+    },
+    {
+      "layerId": "12",
+      "parentLayerId": "2",
+      "backendNodeId": 1636,
+      "node": {
+        "nodeName": "SPAN",
+        "localName": "span",
+        "id": null,
+        "className": "semantic-edge__label"
+      },
+      "width": 793,
+      "height": 225,
+      "maxWidth": 793,
+      "maxHeight": 225,
+      "maximumBoundsArea": 178425,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 1,
+      "paintCountDelta": 1,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 18.67540000000008,
+      "queryErrors": []
+    },
+    {
+      "layerId": "13",
+      "parentLayerId": "2",
+      "backendNodeId": 1638,
+      "node": {
+        "nodeName": "SPAN",
+        "localName": "span",
+        "id": null,
+        "className": "semantic-edge__label"
+      },
+      "width": 793,
+      "height": 225,
+      "maxWidth": 793,
+      "maxHeight": 225,
+      "maximumBoundsArea": 178425,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 1,
+      "paintCountDelta": 1,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 18.913400000001275,
+      "queryErrors": []
+    },
+    {
+      "layerId": "14",
+      "parentLayerId": "2",
+      "backendNodeId": 1702,
+      "node": {
+        "nodeName": "SPAN",
+        "localName": "span",
+        "id": null,
+        "className": "semantic-edge__label"
+      },
+      "width": 788,
+      "height": 225,
+      "maxWidth": 788,
+      "maxHeight": 225,
+      "maximumBoundsArea": 177300,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 1,
+      "paintCountDelta": 1,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 19.32459999999992,
+      "queryErrors": []
+    },
+    {
+      "layerId": "15",
+      "parentLayerId": "2",
+      "backendNodeId": 1704,
+      "node": {
+        "nodeName": "SPAN",
+        "localName": "span",
+        "id": null,
+        "className": "semantic-edge__label"
+      },
+      "width": 793,
+      "height": 225,
+      "maxWidth": 793,
+      "maxHeight": 225,
+      "maximumBoundsArea": 178425,
+      "drawsContent": true,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 1,
+      "paintCountDelta": 1,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 19.693599999998696,
+      "queryErrors": []
+    },
+    {
+      "layerId": "6",
+      "parentLayerId": "2",
+      "backendNodeId": 2,
+      "node": {
+        "nodeName": "#document",
+        "localName": "",
+        "id": null,
+        "className": null
+      },
+      "width": 1802,
+      "height": 1140,
+      "maxWidth": 1802,
+      "maxHeight": 1140,
+      "maximumBoundsArea": 2054280,
+      "drawsContent": false,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Is for the visual viewport.",
+        "Is a scrollable overflow element using accelerated scrolling."
+      ],
+      "compositingReasonIds": [
+        "Viewport",
+        "OverflowScrolling"
+      ],
+      "queryElapsedMs": 20.08469999999943,
+      "queryErrors": []
+    },
+    {
+      "layerId": "3",
+      "parentLayerId": "2",
+      "backendNodeId": 2,
+      "node": {
+        "nodeName": "#document",
+        "localName": "",
+        "id": null,
+        "className": null
+      },
+      "width": 1802,
+      "height": 1140,
+      "maxWidth": 1802,
+      "maxHeight": 1140,
+      "maximumBoundsArea": 2054280,
+      "drawsContent": false,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Is a scrollable overflow element using accelerated scrolling."
+      ],
+      "compositingReasonIds": [
+        "OverflowScrolling"
+      ],
+      "queryElapsedMs": 20.277099999999336,
+      "queryErrors": []
+    },
+    {
+      "layerId": "1",
+      "parentLayerId": "2",
+      "backendNodeId": null,
+      "node": null,
+      "width": 1802,
+      "height": 1140,
+      "maxWidth": 1802,
+      "maxHeight": 1140,
+      "maximumBoundsArea": 2054280,
+      "drawsContent": false,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Is for the visual viewport."
+      ],
+      "compositingReasonIds": [
+        "Viewport"
+      ],
+      "queryElapsedMs": 20.418099999998958,
+      "queryErrors": []
+    },
+    {
+      "layerId": "7",
+      "parentLayerId": "2",
+      "backendNodeId": 9,
+      "node": {
+        "nodeName": "DIV",
+        "localName": "div",
+        "id": null,
+        "className": "react-flow__viewport xyflow__viewport react-flow__container"
+      },
+      "width": 1512,
+      "height": 958,
+      "maxWidth": 1512,
+      "maxHeight": 958,
+      "maximumBoundsArea": 1448496,
+      "drawsContent": false,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Has a will-change: transform compositing hint."
+      ],
+      "compositingReasonIds": [
+        "WillChangeTransform"
+      ],
+      "queryElapsedMs": 20.91609999999855,
+      "queryErrors": []
+    },
+    {
+      "layerId": "330",
+      "parentLayerId": "2",
+      "backendNodeId": 8222,
+      "node": {
+        "nodeName": "DIV",
+        "localName": "div",
+        "id": null,
+        "className": "react-flow__viewport-portal"
+      },
+      "width": 1512,
+      "height": 958,
+      "maxWidth": 1512,
+      "maxHeight": 958,
+      "maximumBoundsArea": 1448496,
+      "drawsContent": false,
+      "invisible": null,
+      "presentBeforeMeasurement": false,
+      "initialPaintCount": 0,
+      "latestPaintCount": 0,
+      "paintCountDelta": 0,
+      "paintedEvents": 0,
+      "paintedClipArea": 0,
+      "maximumPaintClipArea": 0,
+      "compositingReasons": [
+        "Overlaps other composited content."
+      ],
+      "compositingReasonIds": [
+        "Overlap"
+      ],
+      "queryElapsedMs": 21.20850000000064,
+      "queryErrors": []
+    }
+  ],
+  "errors": []
+}

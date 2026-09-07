@@ -44,7 +44,11 @@ export function useNavigation() {
     queue.current = pending.catch(() => undefined)
     return pending
   }
-  const flush = () => serialize(async () => {
+  const flush = () => {
+    // An explicit durability boundary supersedes the queued debounce. A stale
+    // timer must not split a Canvas gesture that starts after this checkpoint.
+    if (timer.current) { clearTimeout(timer.current); timer.current = null }
+    return serialize(async () => {
     await flushers.current.drain()
     await mutations.current.drain()
     const state = currentRef.current; const captured = visual.current; const rev = revision.current
@@ -54,7 +58,8 @@ export function useNavigation() {
       if (currentRef.current?.session.id === saved.id) { currentRef.current = { ...state, session: saved }; persisted.current = rev; setCurrent(currentRef.current) }
       setError(null)
     } catch { setError('Session could not be saved. Your draft stays open; switching is blocked. Retry saving.'); throw new Error('Session persistence failed') }
-  })
+    })
+  }
   const changeVisual = (patch: Partial<SessionVisual>) => {
     if (!visual.current) return
     visual.current = { ...visual.current, ...patch }; revision.current++
