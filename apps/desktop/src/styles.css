@@ -37,7 +37,7 @@ button:focus-visible { outline: var(--focus-width) solid var(--text); outline-of
 .workspace-shell--collapsed .runtime-foot { grid-template-columns: 1fr; justify-items: center; }
 .workspace-shell--collapsed .sidebar-collapse { right: 18px; }
 
-.project-space { min-width: 0; min-height: 0; display: grid; grid-template-rows: var(--header-height) var(--tabs-height) minmax(0, 1fr); }
+.project-space { min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--header-height) var(--tabs-height) minmax(0, 1fr); }
 .usage-local-only { display: flex; align-items: center; padding: 0 var(--space-6); color: var(--text-secondary); border-bottom: 1px solid var(--border); font-size: var(--type-meta); }
 .usage-view { min-height: 0; overflow: auto; padding: var(--space-6); color: var(--text); }
 .usage-toolbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); margin-bottom: var(--space-8); }

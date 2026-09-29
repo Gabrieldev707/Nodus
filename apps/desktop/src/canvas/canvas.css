@@ -127,5 +127,6 @@
 .node-browser__page small { color: var(--text-muted); font-size: 8px; }
 .react-flow__nodesselection-rect, .react-flow__selection { border-color: var(--text-secondary) !important; background: color-mix(in srgb, var(--text) 5%, transparent) !important; }
 @media (max-width: 1200px) { .canvas-toolbar button span { display: none; } .canvas-workspace .canvas-toolbar { bottom: var(--space-3); } .canvas-minimap { width: 140px; height: 100px; } }
-@media (max-width: 800px) { .canvas-save-status { display: none; } .canvas-minimap-region { bottom: calc(var(--control-height) + var(--space-8)); } }
+@media (max-width: 800px) { .canvas-save-status { top: auto; right: var(--space-3); bottom: var(--space-3); padding: 2px var(--space-1); background: var(--surface); border-radius: var(--radius-control); } .canvas-minimap-region { bottom: calc(var(--control-height) + var(--space-8)); } }
 @media (max-width: 800px) { .canvas-spatial-tools button { font-size: 0; } .canvas-spatial-tools button svg { width: var(--icon-default); height: var(--icon-default); } }
+@media (max-width: 680px) { .canvas-workspace .canvas-spatial-tools { left: auto; right: var(--space-3); transform: none; } }
