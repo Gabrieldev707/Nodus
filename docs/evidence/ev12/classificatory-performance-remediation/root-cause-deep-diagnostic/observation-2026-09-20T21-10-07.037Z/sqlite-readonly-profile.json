@@ -1,0 +1,223 @@
+{
+  "diagnosticOnly": true,
+  "readOnly": true,
+  "source": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\classificatory-performance-remediation\\root-cause-deep-diagnostic\\observation-2026-09-20T21-10-07.037Z",
+  "databases": [
+    {
+      "metric": "permissionCenterOpen+pendingRequestRender",
+      "ordinal": 1,
+      "databasePath": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-LjQncJ\\primary\\nodus.sqlite",
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "journalMode": {
+        "journal_mode": "wal"
+      },
+      "files": {
+        "db": 1183744,
+        "-wal": 160712,
+        "-shm": 32768
+      },
+      "counts": {
+        "activityEvents": 1002,
+        "permissionRequests": 41,
+        "permissionRules": 100,
+        "projectActivityEvents": 336
+      },
+      "activityQuery": {
+        "rows": 336,
+        "durationMs": 8.213100000000004,
+        "explain": [
+          {
+            "id": 5,
+            "parent": 0,
+            "notused": 62,
+            "detail": "SEARCH activity_events USING INDEX activity_project_time_idx (project_id=?)"
+          }
+        ]
+      },
+      "recoveryEvents": 0,
+      "pendingRequest": {
+        "id": "d75f4004-ca19-48d0-8b23-590ddbd82e46",
+        "created_at": "2026-09-20T21:10:11.464Z",
+        "status": "GRANTED"
+      }
+    },
+    {
+      "metric": "activityAfterRecovery",
+      "ordinal": 1,
+      "databasePath": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-AHcoMu\\recovery\\nodus.sqlite",
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "journalMode": {
+        "journal_mode": "wal"
+      },
+      "files": {
+        "db": 1183744,
+        "-wal": 156592,
+        "-shm": 32768
+      },
+      "counts": {
+        "activityEvents": 1001,
+        "permissionRequests": 40,
+        "permissionRules": 100,
+        "projectActivityEvents": 335
+      },
+      "activityQuery": {
+        "rows": 335,
+        "durationMs": 10.680699999999995,
+        "explain": [
+          {
+            "id": 5,
+            "parent": 0,
+            "notused": 62,
+            "detail": "SEARCH activity_events USING INDEX activity_project_time_idx (project_id=?)"
+          }
+        ]
+      },
+      "recoveryEvents": 1,
+      "pendingRequest": null
+    },
+    {
+      "metric": "permissionCenterOpen+pendingRequestRender",
+      "ordinal": 2,
+      "databasePath": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-r0X7yI\\primary\\nodus.sqlite",
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "journalMode": {
+        "journal_mode": "wal"
+      },
+      "files": {
+        "db": 1183744,
+        "-wal": 160712,
+        "-shm": 32768
+      },
+      "counts": {
+        "activityEvents": 1002,
+        "permissionRequests": 41,
+        "permissionRules": 100,
+        "projectActivityEvents": 336
+      },
+      "activityQuery": {
+        "rows": 336,
+        "durationMs": 9.150300000000001,
+        "explain": [
+          {
+            "id": 5,
+            "parent": 0,
+            "notused": 62,
+            "detail": "SEARCH activity_events USING INDEX activity_project_time_idx (project_id=?)"
+          }
+        ]
+      },
+      "recoveryEvents": 0,
+      "pendingRequest": {
+        "id": "f37110fe-1a75-4cd6-bee5-cd86b0f7ef4b",
+        "created_at": "2026-09-20T21:10:24.077Z",
+        "status": "GRANTED"
+      }
+    },
+    {
+      "metric": "activityAfterRecovery",
+      "ordinal": 2,
+      "databasePath": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-vjc5UL\\recovery\\nodus.sqlite",
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "journalMode": {
+        "journal_mode": "wal"
+      },
+      "files": {
+        "db": 1183744,
+        "-wal": 156592,
+        "-shm": 32768
+      },
+      "counts": {
+        "activityEvents": 1001,
+        "permissionRequests": 40,
+        "permissionRules": 100,
+        "projectActivityEvents": 335
+      },
+      "activityQuery": {
+        "rows": 335,
+        "durationMs": 10.277699999999996,
+        "explain": [
+          {
+            "id": 5,
+            "parent": 0,
+            "notused": 62,
+            "detail": "SEARCH activity_events USING INDEX activity_project_time_idx (project_id=?)"
+          }
+        ]
+      },
+      "recoveryEvents": 1,
+      "pendingRequest": null
+    },
+    {
+      "metric": "permissionCenterOpen+pendingRequestRender",
+      "ordinal": 3,
+      "databasePath": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-tRnaYz\\primary\\nodus.sqlite",
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "journalMode": {
+        "journal_mode": "wal"
+      },
+      "files": {
+        "db": 1183744,
+        "-wal": 160712,
+        "-shm": 32768
+      },
+      "counts": {
+        "activityEvents": 1002,
+        "permissionRequests": 41,
+        "permissionRules": 100,
+        "projectActivityEvents": 336
+      },
+      "activityQuery": {
+        "rows": 336,
+        "durationMs": 8.9195,
+        "explain": [
+          {
+            "id": 5,
+            "parent": 0,
+            "notused": 62,
+            "detail": "SEARCH activity_events USING INDEX activity_project_time_idx (project_id=?)"
+          }
+        ]
+      },
+      "recoveryEvents": 0,
+      "pendingRequest": {
+        "id": "1ca2da19-33f9-40c6-ae74-645d841a3ae8",
+        "created_at": "2026-09-20T21:10:36.488Z",
+        "status": "GRANTED"
+      }
+    },
+    {
+      "metric": "activityAfterRecovery",
+      "ordinal": 3,
+      "databasePath": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-Xxf1Fy\\recovery\\nodus.sqlite",
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "journalMode": {
+        "journal_mode": "wal"
+      },
+      "files": {
+        "db": 1183744,
+        "-wal": 156592,
+        "-shm": 32768
+      },
+      "counts": {
+        "activityEvents": 1001,
+        "permissionRequests": 40,
+        "permissionRules": 100,
+        "projectActivityEvents": 335
+      },
+      "activityQuery": {
+        "rows": 335,
+        "durationMs": 9.303600000000017,
+        "explain": [
+          {
+            "id": 5,
+            "parent": 0,
+            "notused": 62,
+            "detail": "SEARCH activity_events USING INDEX activity_project_time_idx (project_id=?)"
+          }
+        ]
+      },
+      "recoveryEvents": 1,
+      "pendingRequest": null
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "seriesId": "EV10-NOTIFICATIONS-PERF-V1-2026-09-11T21:50:37.584Z",
+  "sourceFingerprint": "6ed757a278f24fa1dad49080a50b2e5ff63f10ae2bfc096bc94fc0761540c706",
+  "buildFingerprint": "14b1197e86d5ce661450e5e811b8870629e299e8eb6c9f9c3ffe99dbf6a33f13",
+  "harnessVersion": "EV10-NOTIFICATIONS-HARNESS-V1",
+  "validityContract": "WINDOW_VALIDITY_CONTRACT_V2",
+  "workload": {
+    "ignoredRunOutputEvents": 800,
+    "groupedWaitingEvents": 200,
+    "totalEvents": 1000,
+    "centerRecords": 1
+  },
+  "sequence": [
+    "burst-1",
+    "center-open",
+    "ev9-managed-log-baseline"
+  ],
+  "runs": 1,
+  "automaticRetry": false,
+  "experimentalFlags": [],
+  "thresholds": {
+    "burstTotalMs": 1500,
+    "burstP95EventMs": 20,
+    "centerOpenMs": 750,
+    "maximumEventLoopStallMs": 250,
+    "maximumCanvasRendersAdded": 0,
+    "maximumPresentations": 1,
+    "ev9ManagedLogMs": 500
+  },
+  "classification": {
+    "invalid": "any Window Validity Contract failure invalidates the center-open segment and series",
+    "fail": "any valid threshold, storm bound, grouping, ignored-output or Canvas-render miss",
+    "pass": "all preregistered checks pass with no discarded measurements"
+  },
+  "createdAt": "2026-09-11T21:50:37.640Z"
+}

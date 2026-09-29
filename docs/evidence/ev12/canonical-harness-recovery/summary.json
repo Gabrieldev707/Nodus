@@ -1,0 +1,43 @@
+{
+  "STATUS": "CANONICAL HARNESS VALID AGAIN",
+  "HARNESS_ROOT_CAUSE": "Playwright 1.63.0 threw an internal CRSession invariant assertion while dispatching a CDP response id for which no callback remained. The websocket callback is scheduled with setImmediate, outside the controller's awaited Promise boundary, so the same-process controller could terminate before persisting evidence.",
+  "CLASSIFICATION": "C. PLAYWRIGHT INTERNAL DEFECT / VERSION INTERACTION",
+  "CONFIDENCE": "MEDIUM",
+  "DIAGNOSTIC_ATTEMPTS": [
+    {
+      "attempt": 1,
+      "assertionReproduced": false,
+      "cdpConnected": true,
+      "result": "NODUS_DESKTOP_READY timeout during READINESS_WAIT",
+      "evidence": "diagnostic-01/result.json"
+    },
+    {
+      "attempt": 2,
+      "assertionReproduced": false,
+      "cdpConnected": true,
+      "result": "NODUS_DESKTOP_READY timeout during READINESS_WAIT",
+      "evidence": "diagnostic-02/result.json"
+    }
+  ],
+  "FIX": "Run the canonical native control in one isolated Node worker and make the parent atomically persist HARNESS_FAILURE if the worker exits without a valid artifact. Worker cleanup is invoked at most once.",
+  "PRODUCTION_CHANGED": false,
+  "CANONICAL_LAUNCHER_CHANGED": false,
+  "GPU_POLICY_CHANGED": false,
+  "SELF_TEST_RESULT": "PASS — 8/8",
+  "SINGLE_NATIVE_VALIDATION_RESULT": "STARTUP_FAILURE",
+  "SINGLE_NATIVE_VALIDATION_DETAIL": {
+    "canonicalLauncher": "launchEv12ViaCdp",
+    "cdpConnected": true,
+    "ready": false,
+    "failure": "NODUS_DESKTOP_READY timeout",
+    "cleanupInvocations": 1,
+    "cleanupResolved": true,
+    "workerExitCode": 0,
+    "durableParentArtifact": true
+  },
+  "RESIDUAL_PROCESS_RESULT": "PASS — zero Electron/Nodus residual processes",
+  "NEXT_ALLOWED_ACTION": "STOP. The five-run startup matrix requires a separate explicit human decision. Do not run functional EV12 acceptance from this result.",
+  "EV12": "FAIL / PENDING CERTIFICATION",
+  "EV13": "NOT STARTED",
+  "EV14": "NOT STARTED"
+}

@@ -1,0 +1,30 @@
+{
+  "seriesId": "EV8-EV9-RECON-PERF-POST-FIX-2026-09-11T16:36:00Z",
+  "status": "PRE_REGISTERED",
+  "changeUnderTest": "Render the bounded Terminal log as the sole Processes body instead of retaining and reflowing every process card underneath it.",
+  "preservedAttempts": [
+    "docs/evidence/ev9/benchmark-2026-09-11T16-18-23.497Z",
+    "docs/evidence/ev9/benchmark-2026-09-11T16-28-22.359Z"
+  ],
+  "preconditions": {
+    "typecheck": "PASS",
+    "build": "PASS",
+    "nativeAcceptance": "docs/evidence/ev9/native-2026-09-11T16-34-11.669Z PASS",
+    "visualReview": "PASS at original resolution"
+  },
+  "protocol": {
+    "command": "node apps/desktop/scripts/benchmark-ev9.mjs",
+    "workload": "EV9-ENVIRONMENT-PERF-V1 frozen workload",
+    "thresholds": "EV9-ENVIRONMENT-PERF-V1 frozen thresholds",
+    "validityContract": "WINDOW_VALIDITY_CONTRACT_V2",
+    "experimentalFlags": [],
+    "runs": 1,
+    "automaticRetry": false,
+    "replacement": false
+  },
+  "decision": {
+    "PASS": "Proceed to reconciliation audits and complete regression.",
+    "PERFORMANCE_FAIL": "Keep EV9 reopened and investigate the remaining product path before any further benchmark.",
+    "BENCHMARK_INVALID": "Stop performance certification for human/environment decision."
+  }
+}

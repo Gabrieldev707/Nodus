@@ -1,0 +1,220 @@
+import { randomUUID } from 'node:crypto'
+
+import type { Handoff, Run, RunExecutionConfigSnapshot, RunResult, TerminalSession } from '@nodus/domain'
+
+import type { ContextSelection, ContextSnapshot } from './context-service.js'
+import type { ExecuteRunInput } from './run-service.js'
+
+export type StructuredRunSource = Readonly<{
+  kind: 'PROJECT' | 'NOTE' | 'HANDOFF'
+  id: string
+}>
+
+export interface StructuredRunContextSummary {
+  readonly itemCount: number
+  readonly characters: number
+  readonly bytes: number
+  readonly estimatedTokens: number
+  readonly sourceTypes: readonly string[]
+}
+
+export interface StructuredRunPreview {
+  readonly previewId: string
+  readonly projectId: string
+  readonly instruction: string
+  readonly source: StructuredRunSource
+  readonly profileName: string
+  readonly executorLabel: string
+  readonly executionConfig: RunExecutionConfigSnapshot
+  readonly context: StructuredRunContextSummary
+  readonly scope: Readonly<{ kind: 'PROJECT'; workspacePath: string }>
+  readonly expiresAt: string
+}
+
+export interface PreviewStructuredRunInput {
+  readonly projectId: string
+  readonly profileId: string
+  readonly instruction: string
+  readonly source: StructuredRunSource
+  readonly snapshot: ContextSnapshot
+  readonly workspacePath: string
+}
+
+export interface StartStructuredRunInput {
+  readonly projectId: string
+  readonly previewId: string
+}
+
+export interface StructuredRunHandle {
+  readonly runId: string
+  readonly handoffId: string
+  readonly terminalSessionId: string
+}
+
+export interface StructuredRunDetail {
+  readonly run: Run
+  readonly result: RunResult | null
+  readonly profileName: string | null
+  readonly executorLabel: string
+  readonly context: StructuredRunContextSummary | null
+  readonly actions: Readonly<{
+    viewDiff: boolean
+    viewLog: boolean
+    openTerminal: boolean
+    openFiles: boolean
+    continueInConversation: boolean
+  }>
+}
+
+interface PreviewRecord {
+  readonly value: StructuredRunPreview
+  readonly snapshot: ContextSnapshot
+}
+
+interface AdapterDescriptor {
+  readonly available: boolean
+  readonly label: string
+}
+
+export class StructuredRunService {
+  private readonly previews = new Map<string, PreviewRecord>()
+  private readonly contextByRun = new Map<string, StructuredRunContextSummary>()
+  private readonly createId: () => string
+  private readonly clock: () => string
+
+  constructor(private readonly dependencies: {
+    readonly profileSnapshot: (profileId: string) => Promise<RunExecutionConfigSnapshot>
+    readonly profileName: (profileId: string) => string | null
+    readonly adapterDescriptor: (executorId: string) => Promise<AdapterDescriptor | null>
+    readonly createHandoff: (input: Readonly<{
+      projectId: string
+      source: Handoff['source']
+      destination: Handoff['destination']
+      instruction: string
+      context: readonly ContextSelection[]
+    }>) => Promise<Readonly<{ handoff: Handoff; snapshot: ContextSnapshot }>>
+    readonly createSession: (projectId: string, executorId: string, cwd: string) => Promise<TerminalSession>
+    readonly authorize: (projectId: string, executorId: string) => Promise<void>
+    readonly execute: (executorId: string, input: ExecuteRunInput) => Promise<RunResult>
+    readonly getRun: (id: string) => Run | null
+    readonly getResult: (runId: string) => RunResult | null
+    readonly getSession: (id: string) => TerminalSession | null
+    readonly hasFilesNode?: (projectId: string) => boolean
+    readonly hasConversationTarget?: (projectId: string) => boolean
+    readonly createId?: () => string
+    readonly clock?: () => string
+  }) {
+    this.createId = dependencies.createId ?? randomUUID
+    this.clock = dependencies.clock ?? (() => new Date().toISOString())
+  }
+
+  async preview(input: PreviewStructuredRunInput): Promise<StructuredRunPreview> {
+    if (!input.instruction.trim()) throw new Error('Run instruction is required')
+    const executionConfig = await this.dependencies.profileSnapshot(input.profileId)
+    if (!['codex', 'claude', 'gemini'].includes(executionConfig.executorId)) throw new Error('Structured Runs require an AI CLI Execution Profile')
+    const adapter = await this.requireAvailableAdapter(executionConfig.executorId)
+    const profileName = this.dependencies.profileName(input.profileId)
+    if (!profileName) throw new Error('Execution profile not found')
+    const context = this.summarize(input.snapshot)
+    const previewId = this.createId()
+    const value: StructuredRunPreview = {
+      previewId,
+      projectId: input.projectId,
+      instruction: input.instruction,
+      source: input.source,
+      profileName,
+      executorLabel: adapter.label,
+      executionConfig,
+      context,
+      scope: { kind: 'PROJECT', workspacePath: input.workspacePath },
+      expiresAt: new Date(Date.parse(this.clock()) + 10 * 60_000).toISOString(),
+    }
+    this.previews.set(previewId, { value, snapshot: input.snapshot })
+    return value
+  }
+
+  async start(input: StartStructuredRunInput): Promise<StructuredRunHandle> {
+    const record = this.previews.get(input.previewId)
+    if (!record || record.value.projectId !== input.projectId) throw new Error('Structured Run preview not found in project')
+    if (Date.parse(record.value.expiresAt) <= Date.parse(this.clock())) {
+      this.previews.delete(input.previewId)
+      throw new Error('Structured Run preview expired; preview again')
+    }
+    const adapter = await this.requireAvailableAdapter(record.value.executionConfig.executorId)
+    void adapter
+    const currentConfig = await this.dependencies.profileSnapshot(record.value.executionConfig.profileId)
+    if (currentConfig.profileVersion !== record.value.executionConfig.profileVersion) throw new Error('Execution Profile changed; preview again')
+    this.previews.delete(input.previewId)
+    await this.dependencies.authorize(input.projectId, record.value.executionConfig.executorId)
+    const created = await this.dependencies.createHandoff({
+      projectId: input.projectId,
+      source: { kind: record.value.source.kind, id: record.value.source.id },
+      destination: { kind: record.value.executionConfig.executorId.toUpperCase(), id: null },
+      instruction: record.value.instruction,
+      context: record.snapshot.items.map(item => ({ ...item, included: true })),
+    })
+    const session = await this.dependencies.createSession(
+      input.projectId,
+      record.value.executionConfig.executorId,
+      record.value.scope.workspacePath,
+    )
+    let resolveCreated!: (handle: StructuredRunHandle) => void
+    let rejectCreated!: (cause: unknown) => void
+    const handle = new Promise<StructuredRunHandle>((resolve, reject) => { resolveCreated = resolve; rejectCreated = reject })
+    let observedCreated = false
+    const execution = this.dependencies.execute(record.value.executionConfig.executorId, {
+      projectId: input.projectId,
+      terminalSessionId: session.id,
+      handoffId: created.handoff.id,
+      cwd: record.value.scope.workspacePath,
+      instruction: record.value.instruction,
+      contextSerialization: created.snapshot.serialization,
+      executionConfig: record.value.executionConfig,
+      onCreated: run => {
+        observedCreated = true
+        this.contextByRun.set(run.id, record.value.context)
+        resolveCreated({ runId: run.id, handoffId: created.handoff.id, terminalSessionId: session.id })
+      },
+    })
+    void execution.catch(cause => { if (!observedCreated) rejectCreated(cause) })
+    return handle
+  }
+
+  detail(projectId: string, runId: string): StructuredRunDetail | null {
+    const run = this.dependencies.getRun(runId)
+    if (!run || run.projectId !== projectId) return null
+    const result = this.dependencies.getResult(runId)
+    const session = this.dependencies.getSession(run.terminalSessionId)
+    return {
+      run,
+      result,
+      profileName: run.executionConfig ? this.dependencies.profileName(run.executionConfig.profileId) : null,
+      executorLabel: run.executionConfig?.capabilities['label'] as string | undefined ?? run.adapterId,
+      context: this.contextByRun.get(run.id) ?? null,
+      actions: {
+        viewDiff: Boolean(result?.diffArtifact),
+        viewLog: Boolean(run.logPath),
+        openTerminal: Boolean(session?.nodeId),
+        openFiles: Boolean(result?.changedFiles.length && this.dependencies.hasFilesNode?.(projectId)),
+        continueInConversation: Boolean(result && this.dependencies.hasConversationTarget?.(projectId)),
+      },
+    }
+  }
+
+  private summarize(snapshot: ContextSnapshot): StructuredRunContextSummary {
+    return {
+      itemCount: snapshot.metrics.itemCount,
+      characters: snapshot.metrics.characters,
+      bytes: snapshot.metrics.bytes,
+      estimatedTokens: snapshot.metrics.estimatedTokens,
+      sourceTypes: [...new Set(snapshot.items.map(item => item.type))].sort(),
+    }
+  }
+
+  private async requireAvailableAdapter(executorId: string): Promise<AdapterDescriptor> {
+    const adapter = await this.dependencies.adapterDescriptor(executorId)
+    if (!adapter) throw new Error(`Execution adapter is not registered: ${executorId}`)
+    if (!adapter.available) throw new Error(`${adapter.label} is unavailable`)
+    return adapter
+  }
+}

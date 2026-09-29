@@ -11,7 +11,7 @@ export const workSessions = sqliteTable('work_sessions', {
   runIds: text('run_ids', { mode: 'json' }).$type<string[]>().notNull(), handoffIds: text('handoff_ids', { mode: 'json' }).$type<string[]>().notNull(),
   createdAt: text('created_at').notNull(), updatedAt: text('updated_at').notNull(), lastOpenedAt: text('last_opened_at').notNull(),
 })
-const navigationState = sqliteTable('navigation_state', { id: integer('id').primaryKey(), value: text('value', { mode: 'json' }).$type<NavigationPreferences>().notNull() })
+export const navigationState = sqliteTable('navigation_state', { id: integer('id').primaryKey(), value: text('value', { mode: 'json' }).$type<NavigationPreferences>().notNull() })
 const hiddenProjects = sqliteTable('hidden_projects', { projectId: text('project_id').primaryKey().references(() => projects.id) })
 
 export class NavigationRepository {
@@ -28,6 +28,10 @@ export class NavigationRepository {
   }
   pinCount(): number { return this.db.select({ total: count() }).from(workSessions).where(eq(workSessions.pinned, true)).get()!.total }
   latest(projectId: string): string | null { return this.db.select({ id: workSessions.id }).from(workSessions).where(eq(workSessions.projectId, projectId)).orderBy(desc(workSessions.lastOpenedAt), desc(workSessions.id)).limit(1).get()?.id ?? null }
+  forEntity(projectId: string, input: Readonly<{ runId: string | null; handoffId: string | null }>): string | null {
+    return this.db.select().from(workSessions).where(eq(workSessions.projectId, projectId)).orderBy(desc(workSessions.lastOpenedAt), desc(workSessions.id)).all()
+      .find(session => input.runId && session.runIds.includes(input.runId) || input.handoffId && session.handoffIds.includes(input.handoffId))?.id ?? null
+  }
   preferences(): NavigationPreferences { const row = this.db.select().from(navigationState).where(eq(navigationState.id, 1)).get(); return row ? navigationPreferencesSchema.parse(row.value) : defaultNavigationPreferences() }
   savePreferences(value: NavigationPreferences): void { this.db.insert(navigationState).values({ id: 1, value: navigationPreferencesSchema.parse(value) }).onConflictDoUpdate({ target: navigationState.id, set: { value } }).run() }
   hidden(): string[] { return this.db.select().from(hiddenProjects).all().map(row => row.projectId) }

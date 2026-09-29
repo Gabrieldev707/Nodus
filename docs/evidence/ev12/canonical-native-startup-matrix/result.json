@@ -1,0 +1,287 @@
+{
+  "STATUS": "COMPLETE",
+  "CLASSIFICATION": "C. CANONICAL STARTUP BLOCKED",
+  "VALID_RUNS": 5,
+  "READY_COUNT": 0,
+  "STARTUP_FAILURE_COUNT": 5,
+  "HARNESS_FAILURE_COUNT": 0,
+  "HOST_FAILURE_COUNT": 0,
+  "READY_TIMEOUT_COUNT": 5,
+  "GPU_FATAL_COUNT": 0,
+  "0xC0000135_COUNT": 0,
+  "CDP_CONNECTED_COUNT": 5,
+  "CLEAN_SHUTDOWN_COUNT": 5,
+  "RESIDUAL_PROCESS_COUNT": 0,
+  "HOST_SANITY_BEFORE": {
+    "timestamp": "2026-09-14T18:55:57.820Z",
+    "command": "cmd.exe /d /c exit 0",
+    "exitCode": 0,
+    "spawnError": null,
+    "nodusElectronResidualCount": 0,
+    "processQueryError": null,
+    "pass": true
+  },
+  "HOST_SANITY_AFTER": {
+    "timestamp": "2026-09-14T19:02:41.178Z",
+    "command": "cmd.exe /d /c exit 0",
+    "exitCode": 0,
+    "spawnError": null,
+    "nodusElectronResidualCount": 0,
+    "processQueryError": null,
+    "pass": true
+  },
+  "STOP_REASON": null,
+  "ROOT_CAUSE": "The normal canonical EV12 environment sets NODUS_SMOKE_TEST to an empty value, while main emits NODUS_DESKTOP_READY only when that variable equals '1'. Responsive fully loaded renderer milestones show that stdout-marker absence is not equivalent to renderer startup failure.",
+  "ROOT_CAUSE_CONFIDENCE": "HIGH_FOR_READY_TIMEOUT_ORACLE_MISMATCH; UNPROVEN_FOR_HISTORICAL_GPU_FAILURE",
+  "NEXT_ALLOWED_ACTION": "EV12 NATIVE CERTIFICATION REMAINS BLOCKED.",
+  "EV12": "FAIL / PENDING CERTIFICATION",
+  "EV13": "NOT STARTED",
+  "EV14": "NOT STARTED",
+  "RUNS": [
+    {
+      "RUN_ID": "RUN-01",
+      "START_TIMESTAMP": "2026-09-14T18:55:57.834Z",
+      "END_TIMESTAMP": "2026-09-14T18:57:18.825Z",
+      "PARENT_PID": 10572,
+      "WORKER_PID": 35372,
+      "ELECTRON_PID": 34596,
+      "GPU_PIDS": [
+        24752
+      ],
+      "RENDERER_PIDS": [
+        31684
+      ],
+      "UTILITY_PIDS": [
+        29920
+      ],
+      "CDP_CONNECTED": true,
+      "CDP_CONNECT_TIME_MS": 3690.2729999999997,
+      "NODUS_DESKTOP_READY": false,
+      "READY_TIME_MS": null,
+      "GPU_EXIT_COUNT": 0,
+      "GPU_EXIT_CODES": [],
+      "STATUS_DLL_NOT_FOUND": false,
+      "ELECTRON_EXIT_CODE": null,
+      "PAGE_CRASH": false,
+      "PAGE_ERRORS": [],
+      "CONSOLE_ERRORS": [],
+      "RENDERER_MILESTONE": {
+        "rendererExists": true,
+        "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+        "rendererResponsive": true,
+        "domReadyState": "complete",
+        "domLoaded": true,
+        "preloadInitialized": true,
+        "appShellExists": true,
+        "rootChildCount": 3,
+        "error": null
+      },
+      "READY_SIGNAL_REGISTRATION": "NOT_RUNTIME_OBSERVABLE; source contract inspected separately",
+      "TIMEOUT_STAGE": "READINESS_WAIT",
+      "STARTUP_FAILURE_SUBCLASS": "READY_TIMEOUT",
+      "CLEANUP_CALLED": true,
+      "CLEANUP_COUNT": 1,
+      "CLEANUP_RESULT": "PASS",
+      "RESIDUAL_PROCESS_COUNT": 0,
+      "RESIDUAL_BEFORE_CLEANUP": [],
+      "FINAL_RESULT": "STARTUP_FAILURE",
+      "RAW_RESULT": "run-01/result.json"
+    },
+    {
+      "RUN_ID": "RUN-02",
+      "START_TIMESTAMP": "2026-09-14T18:57:18.834Z",
+      "END_TIMESTAMP": "2026-09-14T18:58:42.276Z",
+      "PARENT_PID": 10572,
+      "WORKER_PID": 29900,
+      "ELECTRON_PID": 14064,
+      "GPU_PIDS": [
+        28020
+      ],
+      "RENDERER_PIDS": [
+        33712
+      ],
+      "UTILITY_PIDS": [
+        31600
+      ],
+      "CDP_CONNECTED": true,
+      "CDP_CONNECT_TIME_MS": 2983.5766000000003,
+      "NODUS_DESKTOP_READY": false,
+      "READY_TIME_MS": null,
+      "GPU_EXIT_COUNT": 0,
+      "GPU_EXIT_CODES": [],
+      "STATUS_DLL_NOT_FOUND": false,
+      "ELECTRON_EXIT_CODE": null,
+      "PAGE_CRASH": false,
+      "PAGE_ERRORS": [],
+      "CONSOLE_ERRORS": [],
+      "RENDERER_MILESTONE": {
+        "rendererExists": true,
+        "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+        "rendererResponsive": true,
+        "domReadyState": "complete",
+        "domLoaded": true,
+        "preloadInitialized": true,
+        "appShellExists": true,
+        "rootChildCount": 3,
+        "error": null
+      },
+      "READY_SIGNAL_REGISTRATION": "NOT_RUNTIME_OBSERVABLE; source contract inspected separately",
+      "TIMEOUT_STAGE": "READINESS_WAIT",
+      "STARTUP_FAILURE_SUBCLASS": "READY_TIMEOUT",
+      "CLEANUP_CALLED": true,
+      "CLEANUP_COUNT": 1,
+      "CLEANUP_RESULT": "PASS",
+      "RESIDUAL_PROCESS_COUNT": 0,
+      "RESIDUAL_BEFORE_CLEANUP": [],
+      "FINAL_RESULT": "STARTUP_FAILURE",
+      "RAW_RESULT": "run-02/result.json"
+    },
+    {
+      "RUN_ID": "RUN-03",
+      "START_TIMESTAMP": "2026-09-14T18:58:42.281Z",
+      "END_TIMESTAMP": "2026-09-14T19:00:00.759Z",
+      "PARENT_PID": 10572,
+      "WORKER_PID": 32164,
+      "ELECTRON_PID": 22848,
+      "GPU_PIDS": [
+        9144
+      ],
+      "RENDERER_PIDS": [
+        12960
+      ],
+      "UTILITY_PIDS": [
+        19152
+      ],
+      "CDP_CONNECTED": true,
+      "CDP_CONNECT_TIME_MS": 1907.6040000000003,
+      "NODUS_DESKTOP_READY": false,
+      "READY_TIME_MS": null,
+      "GPU_EXIT_COUNT": 0,
+      "GPU_EXIT_CODES": [],
+      "STATUS_DLL_NOT_FOUND": false,
+      "ELECTRON_EXIT_CODE": null,
+      "PAGE_CRASH": false,
+      "PAGE_ERRORS": [],
+      "CONSOLE_ERRORS": [],
+      "RENDERER_MILESTONE": {
+        "rendererExists": true,
+        "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+        "rendererResponsive": true,
+        "domReadyState": "complete",
+        "domLoaded": true,
+        "preloadInitialized": true,
+        "appShellExists": true,
+        "rootChildCount": 3,
+        "error": null
+      },
+      "READY_SIGNAL_REGISTRATION": "NOT_RUNTIME_OBSERVABLE; source contract inspected separately",
+      "TIMEOUT_STAGE": "READINESS_WAIT",
+      "STARTUP_FAILURE_SUBCLASS": "READY_TIMEOUT",
+      "CLEANUP_CALLED": true,
+      "CLEANUP_COUNT": 1,
+      "CLEANUP_RESULT": "PASS",
+      "RESIDUAL_PROCESS_COUNT": 0,
+      "RESIDUAL_BEFORE_CLEANUP": [],
+      "FINAL_RESULT": "STARTUP_FAILURE",
+      "RAW_RESULT": "run-03/result.json"
+    },
+    {
+      "RUN_ID": "RUN-04",
+      "START_TIMESTAMP": "2026-09-14T19:00:00.775Z",
+      "END_TIMESTAMP": "2026-09-14T19:01:19.503Z",
+      "PARENT_PID": 10572,
+      "WORKER_PID": 23032,
+      "ELECTRON_PID": 34564,
+      "GPU_PIDS": [
+        10748
+      ],
+      "RENDERER_PIDS": [
+        34716
+      ],
+      "UTILITY_PIDS": [
+        33304
+      ],
+      "CDP_CONNECTED": true,
+      "CDP_CONNECT_TIME_MS": 1755.3416000000002,
+      "NODUS_DESKTOP_READY": false,
+      "READY_TIME_MS": null,
+      "GPU_EXIT_COUNT": 0,
+      "GPU_EXIT_CODES": [],
+      "STATUS_DLL_NOT_FOUND": false,
+      "ELECTRON_EXIT_CODE": null,
+      "PAGE_CRASH": false,
+      "PAGE_ERRORS": [],
+      "CONSOLE_ERRORS": [],
+      "RENDERER_MILESTONE": {
+        "rendererExists": true,
+        "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+        "rendererResponsive": true,
+        "domReadyState": "complete",
+        "domLoaded": true,
+        "preloadInitialized": true,
+        "appShellExists": true,
+        "rootChildCount": 3,
+        "error": null
+      },
+      "READY_SIGNAL_REGISTRATION": "NOT_RUNTIME_OBSERVABLE; source contract inspected separately",
+      "TIMEOUT_STAGE": "READINESS_WAIT",
+      "STARTUP_FAILURE_SUBCLASS": "READY_TIMEOUT",
+      "CLEANUP_CALLED": true,
+      "CLEANUP_COUNT": 1,
+      "CLEANUP_RESULT": "PASS",
+      "RESIDUAL_PROCESS_COUNT": 0,
+      "RESIDUAL_BEFORE_CLEANUP": [],
+      "FINAL_RESULT": "STARTUP_FAILURE",
+      "RAW_RESULT": "run-04/result.json"
+    },
+    {
+      "RUN_ID": "RUN-05",
+      "START_TIMESTAMP": "2026-09-14T19:01:19.509Z",
+      "END_TIMESTAMP": "2026-09-14T19:02:39.003Z",
+      "PARENT_PID": 10572,
+      "WORKER_PID": 29800,
+      "ELECTRON_PID": 21172,
+      "GPU_PIDS": [
+        11376
+      ],
+      "RENDERER_PIDS": [
+        34880
+      ],
+      "UTILITY_PIDS": [
+        6044
+      ],
+      "CDP_CONNECTED": true,
+      "CDP_CONNECT_TIME_MS": 1918.5822999999996,
+      "NODUS_DESKTOP_READY": false,
+      "READY_TIME_MS": null,
+      "GPU_EXIT_COUNT": 0,
+      "GPU_EXIT_CODES": [],
+      "STATUS_DLL_NOT_FOUND": false,
+      "ELECTRON_EXIT_CODE": null,
+      "PAGE_CRASH": false,
+      "PAGE_ERRORS": [],
+      "CONSOLE_ERRORS": [],
+      "RENDERER_MILESTONE": {
+        "rendererExists": true,
+        "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+        "rendererResponsive": true,
+        "domReadyState": "complete",
+        "domLoaded": true,
+        "preloadInitialized": true,
+        "appShellExists": true,
+        "rootChildCount": 3,
+        "error": null
+      },
+      "READY_SIGNAL_REGISTRATION": "NOT_RUNTIME_OBSERVABLE; source contract inspected separately",
+      "TIMEOUT_STAGE": "READINESS_WAIT",
+      "STARTUP_FAILURE_SUBCLASS": "READY_TIMEOUT",
+      "CLEANUP_CALLED": true,
+      "CLEANUP_COUNT": 1,
+      "CLEANUP_RESULT": "PASS",
+      "RESIDUAL_PROCESS_COUNT": 0,
+      "RESIDUAL_BEFORE_CLEANUP": [],
+      "FINAL_RESULT": "STARTUP_FAILURE",
+      "RAW_RESULT": "run-05/result.json"
+    }
+  ]
+}

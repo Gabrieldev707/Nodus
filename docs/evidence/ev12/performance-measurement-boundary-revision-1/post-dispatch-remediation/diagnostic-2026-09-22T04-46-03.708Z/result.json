@@ -1,0 +1,21 @@
+{
+  "diagnosticOnly": true,
+  "classificatory": false,
+  "revision1BoundaryChanged": false,
+  "activityReopened": false,
+  "productionChanged": false,
+  "createdAt": "2026-09-22T04:46:03.732Z",
+  "count": 1,
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\post-dispatch-remediation\\diagnostic-2026-09-22T04-46-03.708Z",
+  "observations": [
+    {
+      "ordinal": 1,
+      "diagnosticOnly": true,
+      "fixtureRoot": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-uffigS",
+      "mainOutput": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\post-dispatch-remediation\\diagnostic-2026-09-22T04-46-03.708Z\\observation-1-main.json",
+      "status": "DIAGNOSTIC_STOP",
+      "error": "Error: Electron exited 1\nC:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-post-dispatch-diagnostic-hook.cjs:49\r\n  const originalHandle = ipcMain.handle.bind(ipcMain)\r\n                                 ^\r\n\r\nTypeError: Cannot read properties of undefined (reading 'handle')\r\n    at Object.<anonymous> (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-post-dispatch-diagnostic-hook.cjs:49:34)\r\n    at Module._compile (node:internal/modules/cjs/loader:1937:14)\r\n    at Object..js (node:internal/modules/cjs/loader:2070:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1658:32)\r\n    at node:internal/modules/cjs/loader:1450:12\r\n    at Module._load (node:electron/js2c/node_init:2:18263)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:268:19)\r\n    at Module.require (node:internal/modules/cjs/loader:1681:12)\r\n    at node:internal/modules/cjs/loader:2231:12\r\n    at loadPreloadModules (node:internal/process/pre_execution:733:5)\r\n\r\nNode.js v24.20.0\r\n\n    at ChildProcess.<anonymous> (file:///C:/Dev/Nodus/apps/desktop/scripts/ev12-cdp-launch.mjs:30:67)\n    at Object.onceWrapper (node:events:631:26)\n    at ChildProcess.emit (node:events:509:28)\n    at ChildProcess._handle.onexit (node:internal/child_process:295:12)"
+    }
+  ],
+  "status": "DIAGNOSTIC_STOP"
+}

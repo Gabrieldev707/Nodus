@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev5-3hNc2J",
+  "checks": [
+    "six type-specific structures render before title and expose only approved tabs",
+    "Note, Files and Diagram show persisted real service data; Diagram remains read-only in EV5",
+    "Conversation reports provider/capture absence truthfully and requires explicit selection",
+    "Browser chrome renders actual explicit observation as untrusted content without privileged embedding"
+  ],
+  "errors": [],
+  "error": "TimeoutError: locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('article', { name: 'Terminal node', exact: true }).getByText('/NODUS_EV5_REAL_PTY/u') to be visible\u001b[22m\n",
+  "stack": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('article', { name: 'Terminal node', exact: true }).getByText('/NODUS_EV5_REAL_PTY/u') to be visible\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\capture-ev5.mjs:59:51"
+}

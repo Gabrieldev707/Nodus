@@ -1,4 +1,4 @@
-/* global Buffer, process, window, document, requestAnimationFrame */
+/* global Buffer, process, window, document, requestAnimationFrame, getComputedStyle */
 import assert from 'node:assert/strict'
 import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
 import { DatabaseSync } from 'node:sqlite'
@@ -42,8 +42,13 @@ try {
   await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await saved()
   await page.getByRole('button', { name: 'View', exact: true }).click()
   const beforeView = (await canvas()).structure
-  const viewBox = await conversation.boundingBox(); await page.mouse.move(viewBox.x + 45, viewBox.y + 40); await page.mouse.down(); await page.mouse.move(viewBox.x + 100, viewBox.y + 85, { steps: 8 }); await page.mouse.up(); await saved()
+  const viewBox = await conversation.locator('.canvas-node__header').boundingBox(); await page.mouse.move(viewBox.x + 45, viewBox.y + viewBox.height / 2); await page.mouse.down(); await page.mouse.move(viewBox.x + 100, viewBox.y + viewBox.height / 2 + 45, { steps: 8 })
+  assert.equal(await conversation.evaluate(el => getComputedStyle(el).pointerEvents), 'none', 'captured pan suspends node hit targets')
+  await page.mouse.up()
+  assert.notEqual(await conversation.evaluate(el => getComputedStyle(el).pointerEvents), 'none', 'ending pan restores node hit targets')
+  await saved()
   assert.deepEqual((await canvas()).structure, beforeView)
+  await page.getByRole('button', { name: 'Close inspector', exact: true }).click()
   await page.getByRole('button', { name: 'Fit Canvas', exact: true }).click()
   await page.getByRole('article', { name: 'Note node', exact: true }).click()
   const note = page.getByRole('textbox', { name: 'Note Markdown', exact: true }); await note.fill('EV3 retained content'); await note.press('End'); await note.press('!')
@@ -55,17 +60,21 @@ try {
   await page.getByRole('button', { name: 'Edit', exact: true }).click(); await page.getByRole('button', { name: 'Fit Canvas', exact: true }).click(); await conversation.click()
   const oldSize = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').size
   const handle = conversation.locator('.react-flow__resize-control.handle.bottom.right'); const sizeBox = await handle.boundingBox()
-  await page.mouse.move(sizeBox.x + sizeBox.width / 2, sizeBox.y + sizeBox.height / 2); await page.mouse.down(); await page.mouse.move(sizeBox.x + 140, sizeBox.y + 90, { steps: 12 }); await page.mouse.up(); await saved()
+  await page.mouse.move(sizeBox.x + sizeBox.width / 2, sizeBox.y + sizeBox.height / 2); await page.mouse.down(); await page.mouse.move(sizeBox.x + 140, sizeBox.y + 90, { steps: 12 }); await page.mouse.up()
+  await page.waitForFunction(async ({ id, width, height }) => { const project = (await window.nodus.canvas.listProjects())[0]; const current = (await window.nodus.canvasStructure.snapshot(project.id)).structure.nodes.find(node => node.id === id); return current.size.width > width && current.size.height > height }, { id: beforeKey.id, width: oldSize.width, height: oldSize.height })
+  await saved()
   const newSize = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').size; assert.ok(newSize.width > oldSize.width); assert.ok(newSize.height > oldSize.height)
-  await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await saved(); assert.deepEqual((await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').size, oldSize)
+  await page.getByRole('button', { name: 'Undo structure', exact: true }).click()
+  await page.waitForFunction(async ({ id, width, height }) => { const project = (await window.nodus.canvas.listProjects())[0]; const current = (await window.nodus.canvasStructure.snapshot(project.id)).structure.nodes.find(node => node.id === id); return current.size.width === width && current.size.height === height }, { id: beforeKey.id, width: oldSize.width, height: oldSize.height })
+  await saved(); assert.deepEqual((await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').size, oldSize)
   checks.push('real pointer resize is durable and Undo restores exact dimensions')
   const checkpointStart = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position
-  const dragBox = await conversation.boundingBox()
-  await page.mouse.move(dragBox.x + 50, dragBox.y + 45); await page.mouse.down()
-  await page.mouse.move(dragBox.x + 80, dragBox.y + 75, { steps: 8 }); await saved()
+  const dragBox = await conversation.locator('.canvas-node__header').boundingBox()
+  await page.mouse.move(dragBox.x + 50, dragBox.y + dragBox.height / 2); await page.mouse.down()
+  await page.mouse.move(dragBox.x + 80, dragBox.y + dragBox.height / 2 + 30, { steps: 8 }); await saved()
   const midDrag = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position
   assert.notDeepEqual(midDrag, checkpointStart, 'Ctrl+S must checkpoint geometry while pointer remains down')
-  await page.mouse.move(dragBox.x + 115, dragBox.y + 105, { steps: 8 }); await page.mouse.up(); await saved()
+  await page.mouse.move(dragBox.x + 115, dragBox.y + dragBox.height / 2 + 60, { steps: 8 }); await page.mouse.up(); await saved()
   const endDrag = (await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position
   assert.notDeepEqual(endDrag, midDrag, 'continued pointer movement after checkpoint must persist')
   await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await saved()
@@ -73,6 +82,7 @@ try {
   await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await saved()
   assert.deepEqual((await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').position, checkpointStart)
   checks.push('Ctrl+S checkpoints an active pointer drag; continued drag persists and both segments undo exactly')
+  await page.getByRole('button', { name: 'Close inspector', exact: true }).click()
   await page.getByRole('button', { name: 'Fit Canvas', exact: true }).click()
   const terminalCard = page.locator('.react-flow__node-nodus').filter({ has: page.getByRole('article', { name: 'Terminal node', exact: true }) })
   const a = await conversation.boundingBox(); const b = await terminalCard.boundingBox()
@@ -97,6 +107,7 @@ try {
   checks.push('focused selection rectangle rejects Control/Meta/Alt arrows without changing projected or persisted geometry')
   await page.getByRole('button', { name: 'Frame selection', exact: true }).click(); await saved()
   const firstFrame = (await canvas()).structure.frames[0]
+  await page.getByRole('button', { name: 'Close inspector', exact: true }).click()
   await page.getByRole('button', { name: 'Fit Canvas', exact: true }).click()
   await page.getByRole('article', { name: 'Browser node', exact: true }).click(); await page.getByRole('button', { name: 'Close inspector', exact: true }).click()
   await page.getByRole('button', { name: 'Frame selection', exact: true }).click(); await saved(); assert.equal((await canvas()).structure.frames.length, 2)
@@ -105,6 +116,7 @@ try {
   assert.equal((await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').frameId, null)
   await page.getByRole('button', { name: 'Undo structure', exact: true }).click(); await saved(); assert.equal((await canvas()).structure.nodes.find(node => node.type === 'CONVERSATION').frameId, firstFrame.id)
   const childrenBefore = (await canvas()).structure.nodes
+  await page.getByRole('button', { name: 'Close inspector', exact: true }).click()
   await page.locator(`.react-flow__node-frame[data-id="${firstFrame.id}"] .canvas-frame__title`).click()
   await page.getByRole('button', { name: 'Remove selected visual items', exact: true }).click(); await saved()
   assert.equal((await canvas()).structure.frames.length, 1); assert.deepEqual((await canvas()).structure.nodes.map(node => node.position), childrenBefore.map(node => node.position))

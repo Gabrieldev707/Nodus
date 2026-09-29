@@ -1,0 +1,12 @@
+import type { Handoff, Note } from '@nodus/domain'
+import type { ExecuteWithSource } from './ExecuteWithDialog.js'
+
+export function noteExecutionEntry(note: Note, editorMarkdown: string): ExecuteWithSource | null {
+  if (editorMarkdown !== note.markdown) return null
+  return { source: { kind: 'NOTE', id: note.id }, instruction: 'Execute the saved Note context.', label: 'Saved Note' }
+}
+
+export function handoffExecutionEntry(handoff: Handoff): ExecuteWithSource | null {
+  if (handoff.status !== 'READY') return null
+  return { source: { kind: 'HANDOFF', id: handoff.id }, instruction: handoff.instruction, label: 'Confirmed Handoff' }
+}

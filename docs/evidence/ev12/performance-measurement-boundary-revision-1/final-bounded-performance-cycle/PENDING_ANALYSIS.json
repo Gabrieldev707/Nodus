@@ -1,0 +1,40 @@
+{
+  "metric": "Pending Request",
+  "boundary": "UNCHANGED_REVISION_1_SEMANTIC_BOUNDARY",
+  "thresholdMs": 250,
+  "sourceIdentity": "971108280fc8b5eecb8189a0eeb3ae078ff107f18ce221d46b3d1c48b8298780",
+  "samples": [
+    { "attempt": "permission-ui-002", "totalMs": 150.5358, "result": "PASS", "accountedMs": 0, "unaccountedMs": 150.5358 },
+    { "attempt": "permission-ui-003", "totalMs": 181.0929, "result": "PASS", "accountedMs": 0, "unaccountedMs": 181.0929 },
+    { "attempt": "permission-ui-004", "totalMs": 247.9024, "result": "PASS", "accountedMs": 0, "unaccountedMs": 247.9024 },
+    { "attempt": "permission-ui-005", "totalMs": 290.3817, "result": "FAIL", "accountedMs": 0, "unaccountedMs": 290.3817 },
+    { "attempt": "permission-ui-006", "totalMs": 261.3938, "result": "FAIL", "accountedMs": 0, "unaccountedMs": 261.3938 }
+  ],
+  "passingSamplesMs": [150.5358, 181.0929, 247.9024],
+  "failingSamplesMs": [290.3817, 261.3938],
+  "passingMedianMs": 181.0929,
+  "failingMedianMs": 275.8878,
+  "medianDeltaMs": 94.7949,
+  "stageAccounting": {
+    "eventInputDelivery": "NOT_SEPARATELY_OBSERVED",
+    "handlerEntry": "NOT_OBSERVED",
+    "synchronousHandlerWork": "NOT_OBSERVED",
+    "ipcRequest": "NOT_SEPARATELY_OBSERVED",
+    "persistence": "CREATED_AT_WALL_CLOCK_NOT_SUBTRACTABLE_FROM_NODE_MONOTONIC_CLOCK",
+    "eventBusPublication": "STATIC_ORDER_IDENTIFIED_DURATION_NOT_OBSERVED",
+    "transport": "NOT_OBSERVED",
+    "rendererReceive": "NOT_OBSERVED",
+    "storeUpdate": "NOT_OBSERVED",
+    "selectorSubscription": "FROZEN_COLLECTOR_POLLS_SNAPSHOT_NO_SEPARATE_SELECTOR_TIMESTAMP",
+    "reactScheduling": "NOT_OBSERVED",
+    "render": "NOT_OBSERVED",
+    "commit": "NOT_OBSERVED",
+    "browserFramePresentation": "NOT_OBSERVED",
+    "requiredVisibleStateObservation": "IDENTITY_KNOWN_NO_LATER_THAN_T1_SEPARATE_INSTANT_NOT_OBSERVED"
+  },
+  "candidate": "Persist request, publish PERMISSION_REQUESTED, then observe identity through a production permissions.snapshot poll",
+  "candidateCorrelation": "NO_SAME_CLOCK_FAST_SLOW_STAGE_MEASUREMENTS",
+  "rootCause": "UNPROVEN",
+  "confidence": "LOW",
+  "newDiagnosticObservations": 0
+}

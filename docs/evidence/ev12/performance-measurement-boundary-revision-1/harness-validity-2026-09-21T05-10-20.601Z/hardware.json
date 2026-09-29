@@ -1,0 +1,19 @@
+{
+  "hostname": "DESKTOP-GBRLL5E",
+  "platform": "win32",
+  "release": "10.0.26200",
+  "arch": "x64",
+  "logicalCpuCount": 12,
+  "cpuModel": "AMD Ryzen 5 5625U with Radeon Graphics         ",
+  "totalMemoryBytes": 16540790784,
+  "freeMemoryBytes": 2829586432,
+  "node": "v24.17.0",
+  "gpu": {
+    "unavailable": true,
+    "error": "Error: Command failed: powershell.exe -NoProfile -Command Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion,AdapterRAM,VideoProcessor | ConvertTo-Json -Compress\nGet-CimInstance : Acesso negado \r\nNo linha:1 caractere:1\r\n+ Get-CimInstance Win32_VideoController | Select-Object Name,DriverVers ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : PermissionDenied: (root\\cimv2:Win32_VideoController:String) [Get-CimInstance], CimExcept \r\n   ion\r\n    + FullyQualifiedErrorId : HRESULT 0x80041003,Microsoft.Management.Infrastructure.CimCmdlets.GetCimInstanceCommand\r\n \r\n"
+  },
+  "displayScaling": {
+    "unavailable": true,
+    "error": "Error: Command failed: powershell.exe -NoProfile -Command Get-ItemProperty -LiteralPath 'HKCU:\\Control Panel\\Desktop' -Name LogPixels -ErrorAction SilentlyContinue | Select-Object LogPixels | ConvertTo-Json -Compress\n"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "diagnosticOnly": true,
+  "classificatory": false,
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\classificatory-performance-remediation\\profile-2026-09-20T20-40-53.799Z",
+  "createdAt": "2026-09-20T20:40:53.836Z",
+  "scenarios": {
+    "recovery": {
+      "timings": {
+        "cleanReadyMs": 25654.1064,
+        "cleanCleanup": {
+          "called": true,
+          "started": true,
+          "completed": true,
+          "failed": false,
+          "count": 1,
+          "result": "PASS",
+          "exitObserved": true,
+          "exitCode": null,
+          "signalCode": "SIGTERM"
+        },
+        "noticeVisibleMs": 242.73349999999846,
+        "viewActivityClickMs": 455.47390000000087,
+        "activityDialogVisibleMs": 28.049699999999575,
+        "recoveryActivityVisibleMs": 3420.978500000001,
+        "totalActivityMs": 4147.9511999999995,
+        "warmedEnvironmentSnapshotMs": 72.25909999999931
+      },
+      "activityCount": 335,
+      "recoveryActivityCount": 1,
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true
+    }
+  },
+  "status": "DIAGNOSTIC_STOP",
+  "error": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-Y77ucA\\recovery'"
+}

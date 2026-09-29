@@ -1,0 +1,21 @@
+
+C:\Dev\Nodus\apps\desktop\scripts\benchmark-ev4-series.mjs
+  35:91  error  Empty block statement  no-empty
+
+C:\Dev\Nodus\apps\desktop\scripts\benchmark-ev4.mjs
+  1:1  error  'process' is not defined  no-undef
+
+C:\Dev\Nodus\apps\desktop\scripts\benchmark-window-observer.mjs
+    9:54  error  'setTimeout' is not defined                                                       no-undef
+  148:13  error  Empty block statement                                                             no-empty
+  174:9   error  The value assigned to 'diagnostics' is not used in subsequent statements          no-useless-assignment
+  175:9   error  The value assigned to 'rendererDiagnostics' is not used in subsequent statements  no-useless-assignment
+
+C:\Dev\Nodus\apps\desktop\scripts\diagnose-ev4-window.mjs
+   1:11  error  'Buffer' is defined but never used          @typescript-eslint/no-unused-vars
+   1:51  error  'clearInterval' is defined but never used   @typescript-eslint/no-unused-vars
+  18:7   error  'graph' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 9 problems (9 errors, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.

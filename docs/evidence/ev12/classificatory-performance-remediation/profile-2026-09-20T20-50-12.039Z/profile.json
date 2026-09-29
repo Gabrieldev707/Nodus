@@ -1,0 +1,72 @@
+{
+  "diagnosticOnly": true,
+  "classificatory": false,
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\classificatory-performance-remediation\\profile-2026-09-20T20-50-12.039Z",
+  "createdAt": "2026-09-20T20:50:12.062Z",
+  "scenarios": {
+    "recovery": {
+      "timings": {
+        "cleanReadyMs": 6849.005,
+        "cleanCleanup": {
+          "called": true,
+          "started": true,
+          "completed": true,
+          "failed": false,
+          "count": 1,
+          "result": "PASS",
+          "exitObserved": true,
+          "exitCode": null,
+          "signalCode": "SIGTERM"
+        },
+        "noticeVisibleMs": 427.9894999999997,
+        "viewActivityClickMs": 540.7511999999988,
+        "activityDialogVisibleMs": 17.415899999999965,
+        "recoveryActivityVisibleMs": 39.54360000000088,
+        "totalActivityMs": 1026.7147999999997,
+        "rendererMarkers": {
+          "markers": [
+            {
+              "event": "observer-start",
+              "at": 643.1000000014901
+            },
+            {
+              "event": "notice-dom",
+              "at": 643.2000000029802
+            },
+            {
+              "event": "view-activity-click-dispatched",
+              "at": 1383
+            },
+            {
+              "event": "dialog-dom",
+              "at": 1424.2999999970198
+            },
+            {
+              "event": "activity-section-dom",
+              "at": 1555.2000000029802
+            },
+            {
+              "event": "recovery-activity-dom",
+              "at": 1555.3999999985099
+            },
+            {
+              "event": "recovery-activity-painted-frame",
+              "at": 1605.7999999970198
+            }
+          ],
+          "initialCanvasNodes": 0,
+          "initialNoticeVisible": true
+        },
+        "productMarks": [],
+        "warmedEnvironmentSnapshotMs": 3755.8425000000007
+      },
+      "activityCount": 335,
+      "recoveryActivityCount": 1,
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true
+    }
+  },
+  "status": "DIAGNOSTIC_STOP",
+  "error": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-01waQy\\recovery'"
+}

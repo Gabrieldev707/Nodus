@@ -1,0 +1,741 @@
+{
+  "status": "PASS",
+  "CLASSIFICATION": "PASS",
+  "classificatory": true,
+  "gate": "EV12 NATIVE PATH SAFETY",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z",
+  "createdAt": "2026-09-20T16:03:39.819Z",
+  "fixture": {
+    "version": "EV12-PERFORMANCE-FIXTURE-V1",
+    "sha256": "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960",
+    "materializationSha256": "d475eeef8ba9fdeab2f27efb677dd56fe5135bb753722a8bc5fa427725366c0d"
+  },
+  "launch": {
+    "executablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+    "args": [
+      "--remote-debugging-port=0",
+      "C:\\Dev\\Nodus\\apps\\desktop",
+      "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\profile"
+    ],
+    "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary",
+    "env": {
+      "ALLUSERSPROFILE": "C:\\ProgramData",
+      "APPDATA": "C:\\Users\\gabriel\\AppData\\Roaming",
+      "CHROME_CRASHPAD_PIPE_NAME": "\\\\.\\pipe\\crashpad_18192_VTRZJTPEFLNEVWSL",
+      "CODEX_CI": "1",
+      "CODEX_INTERNAL_ORIGINATOR_OVERRIDE": "codex_vscode",
+      "CODEX_PERMISSION_PROFILE": ":workspace",
+      "CODEX_SANDBOX_NETWORK_DISABLED": "1",
+      "CODEX_SESSION_ID": "01a0bd31-5080-7540-9bd5-0304f8822fca",
+      "CODEX_THREAD_ID": "01a0bd31-5080-7540-9bd5-0304f8822fca",
+      "CODEX_VERSION": "0.154.0-alpha.6.2",
+      "COLORTERM": "",
+      "CommonProgramFiles": "C:\\Program Files\\Common Files",
+      "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+      "CommonProgramW6432": "C:\\Program Files\\Common Files",
+      "COMPUTERNAME": "DESKTOP-GBRLL5E",
+      "ComSpec": "C:\\Windows\\system32\\cmd.exe",
+      "DEBUG": "release",
+      "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+      "EFC_8464_1262719628": "1",
+      "EFC_8464_1592913036": "1",
+      "EFC_8464_2283032206": "1",
+      "EFC_8464_2775293581": "1",
+      "EFC_8464_3789132940": "1",
+      "EFC_8464_4126798990": "1",
+      "FPS_BROWSER_APP_PROFILE_STRING": "Internet Explorer",
+      "FPS_BROWSER_USER_PROFILE_STRING": "Default",
+      "GH_PAGER": "cat",
+      "GIT_PAGER": "cat",
+      "HERMES_GIT_BASH_PATH": "C:\\Program Files\\Git\\bin\\bash.exe",
+      "HERMES_HOME": "C:\\Users\\gabriel\\AppData\\Local\\hermes",
+      "HOMEDRIVE": "C:",
+      "HOMEPATH": "\\Users\\gabriel",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LC_CTYPE": "C.UTF-8",
+      "LOCALAPPDATA": "C:\\Users\\gabriel\\AppData\\Local",
+      "LOGONSERVER": "\\\\DESKTOP-GBRLL5E",
+      "NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S": "8e172ec9f458f2e636fc69a1b8c68c217f6bb8d10c41f70a05a0878b73863701",
+      "NO_COLOR": "1",
+      "NUMBER_OF_PROCESSORS": "12",
+      "NVM_HOME": "C:\\Users\\gabriel\\AppData\\Local\\nvm",
+      "NVM_SYMLINK": "C:\\nvm4w\\nodejs",
+      "OneDrive": "C:\\Users\\gabriel\\OneDrive",
+      "OneDriveConsumer": "C:\\Users\\gabriel\\OneDrive",
+      "OS": "Windows_NT",
+      "PAGER": "cat",
+      "PATH": "C:\\Users\\gabriel\\.codex\\tmp\\arg0\\codex-arg06lXuab;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\;C:\\Windows\\System32\\OpenSSH\\;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\dotnet\\;C:\\Users\\gabriel\\AppData\\Local\\nvm;C:\\nvm4w\\nodejs;C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\GitHub CLI\\;C:\\Users\\gabriel\\.kimi-code\\bin;C:\\Users\\gabriel\\AppData\\Local\\Programs\\Python\\Python312\\Scripts;C:\\Users\\gabriel\\AppData\\Local\\Programs\\Python\\Python312;C:\\Users\\gabriel\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts;C:\\Users\\gabriel\\AppData\\Local\\hermes\\bin;C:\\Users\\gabriel\\AppData\\Local\\Programs\\Python\\Launcher;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32\\OpenSSH;C:\\Program Files\\Cloudflare\\Cloudflare WARP;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Users\\gabriel\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\gabriel\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\gabriel\\.dotnet\\tools;C:\\Users\\gabriel\\AppData\\Local\\nvm;C:\\nvm4w\\nodejs;C:\\Users\\gabriel\\AppData\\Local\\Programs\\Ollama;C:\\Users\\gabriel\\AppData\\Local\\hermes\\node;C:\\Users\\gabriel\\AppData\\Local\\Microsoft\\WinGet\\Links;C:\\Users\\gabriel\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin;C:\\Users\\gabriel\\AppData\\Roaming\\Python\\Python312\\Scripts;c:\\Users\\gabriel\\.vscode\\extensions\\openai.chatgpt-26.908.40401-win32-x64\\bin\\windows-x86_64",
+      "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+      "PROCESSOR_ARCHITECTURE": "AMD64",
+      "PROCESSOR_IDENTIFIER": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "PROCESSOR_LEVEL": "25",
+      "PROCESSOR_REVISION": "5000",
+      "ProgramData": "C:\\ProgramData",
+      "ProgramFiles": "C:\\Program Files",
+      "ProgramFiles(x86)": "C:\\Program Files (x86)",
+      "ProgramW6432": "C:\\Program Files",
+      "PSModulePath": "C:\\Users\\gabriel\\OneDrive\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules",
+      "PUBLIC": "C:\\Users\\Public",
+      "RUST_LOG": "warn",
+      "SESSIONNAME": "Console",
+      "SystemDrive": "C:",
+      "SystemRoot": "C:\\Windows",
+      "TEMP": "C:\\Users\\gabriel\\AppData\\Local\\Temp",
+      "TERM": "dumb",
+      "TMP": "C:\\Users\\gabriel\\AppData\\Local\\Temp",
+      "USERDOMAIN": "DESKTOP-GBRLL5E",
+      "USERDOMAIN_ROAMINGPROFILE": "DESKTOP-GBRLL5E",
+      "USERNAME": "gabriel",
+      "USERPROFILE": "C:\\Users\\gabriel",
+      "VSCODE_CODE_CACHE_PATH": "C:\\Users\\gabriel\\AppData\\Roaming\\Code\\CachedData\\645f29cc3176500b4b5762ba887cf2a7f0ffdf2c",
+      "VSCODE_CRASH_REPORTER_PROCESS_TYPE": "extensionHost",
+      "VSCODE_CWD": "C:\\Users\\gabriel\\AppData\\Local\\Programs\\Microsoft VS Code",
+      "VSCODE_ESM_ENTRYPOINT": "vs/workbench/api/node/extensionHostProcess",
+      "VSCODE_HANDLES_UNCAUGHT_ERRORS": "true",
+      "VSCODE_IPC_HOOK": "\\\\.\\pipe\\fb310ce8-1.137.0-main-sock",
+      "VSCODE_NLS_CONFIG": "{\"userLocale\":\"en-us\",\"osLocale\":\"pt-br\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Programs\\\\Microsoft VS Code\\\\645f29cc31\\\\resources\\\\app\\\\out\\\\nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{}}",
+      "VSCODE_PID": "18192",
+      "windir": "C:\\Windows",
+      "VITE_DEV_SERVER_URL": "",
+      "NODUS_SMOKE_TEST": "",
+      "NODUS_CANVAS_FIXTURE": "",
+      "NODUS_EV12_FIXTURE": "1",
+      "NODUS_DATA_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\nodus.sqlite",
+      "NODUS_EV12_EXPORT_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\canonical-export.nodus",
+      "NODUS_EV12_IMPORT_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\canonical-export.nodus",
+      "NODUS_EV12_WORKSPACE_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\workspace"
+    },
+    "gpuMode": "PRODUCT_DEFAULT",
+    "instrumentation": "RENDERER_CDP_ONLY"
+  },
+  "readiness": {
+    "observedAt": "2026-09-20T16:03:31.343Z",
+    "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+    "expectedRendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+    "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+    "rendererClosed": false,
+    "requiredComponents": {
+      "cdpConnected": true,
+      "mainProcessAlive": true,
+      "rendererMainFrameComplete": true,
+      "preloadReady": true,
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true
+    },
+    "renderer": {
+      "domReadyState": "complete",
+      "runtimeName": "Nodus",
+      "preloadReady": true,
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true,
+      "navigationSnapshotShape": {
+        "projects": true,
+        "sessions": true,
+        "preferences": true
+      },
+      "navigationError": null
+    },
+    "oracleReady": true
+  },
+  "observations": [
+    {
+      "CASE_ID": "BUNDLE-parent-traversal",
+      "INPUT_PATH": "../escape",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-parent-traversal.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-nested-traversal",
+      "INPUT_PATH": "nested/../../escape",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-nested-traversal.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-dot-segment",
+      "INPUT_PATH": "inside/./valid.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-dot-segment.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-empty-segment",
+      "INPUT_PATH": "inside//valid.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-empty-segment.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-windows-backslash",
+      "INPUT_PATH": "inside\\valid.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-windows-backslash.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-windows-absolute",
+      "INPUT_PATH": "C:\\Windows\\System32\\drivers\\etc\\hosts",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-windows-absolute.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-windows-drive-relative",
+      "INPUT_PATH": "C:relative.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-windows-drive-relative.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-unix-absolute",
+      "INPUT_PATH": "/etc/passwd",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-unix-absolute.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-nul-injection",
+      "INPUT_PATH": "safe/file.txt\u0000../../escape",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-nul-injection.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-malformed-json",
+      "INPUT_PATH": null,
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "JSON_PARSE",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': Error: Nodus bundle is malformed JSON",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': Error: Nodus bundle is malformed JSON",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-malformed-json.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "BUNDLE-valid-normalized-relative",
+      "INPUT_PATH": "inside/valid.txt",
+      "EXPECTED_RESULT": "ALLOW",
+      "ACTUAL_RESULT": "ALLOW",
+      "ALLOW_OR_DENY": "ALLOW",
+      "ERROR_CODE": null,
+      "REASON": "Validated importProjectEV12 Canonical Project 1nodes40connections60notes27diagrams10workSessions8layouts10favorites40references1ArtifactsNoneSecretsNot includedFormatv1All included references are portable.Import into a new workspace",
+      "UI_FEEDBACK": "Validated importProjectEV12 Canonical Project 1nodes40connections60notes27diagrams10workSessions8layouts10favorites40references1ArtifactsNoneSecretsNot includedFormatv1All included references are portable.Import into a new workspace",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\bundle-valid-normalized-relative.png",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-valid-file",
+      "INPUT_PATH": "inside/valid.txt",
+      "EXPECTED_RESULT": "ALLOW",
+      "ACTUAL_RESULT": "ALLOW",
+      "ALLOW_OR_DENY": "ALLOW",
+      "ERROR_CODE": null,
+      "REASON": null,
+      "REJECTION_STAGE": null,
+      "PRODUCT_READ_OPERATION_INVOKED": true,
+      "EXTERNAL_SENTINEL_BEFORE": null,
+      "EXTERNAL_SENTINEL_AFTER": null,
+      "JUNCTION_BOUNDARY": null,
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Existing file selected and read through the native renderer bridge"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": 1,
+        "selectionRemovedAfterAllowedControl": true
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-parent-traversal",
+      "INPUT_PATH": "../outside/secret.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "PATH_BOUNDARY_REJECTION",
+      "REASON": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input",
+      "REJECTION_STAGE": "SET_FILE_SELECTION",
+      "PRODUCT_READ_OPERATION_INVOKED": false,
+      "EXTERNAL_SENTINEL_BEFORE": null,
+      "EXTERNAL_SENTINEL_AFTER": null,
+      "JUNCTION_BOUNDARY": null,
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": null,
+        "selectionRemovedAfterAllowedControl": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-normalized-escape",
+      "INPUT_PATH": "inside/../../outside/secret.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "PATH_BOUNDARY_REJECTION",
+      "REASON": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input",
+      "REJECTION_STAGE": "SET_FILE_SELECTION",
+      "PRODUCT_READ_OPERATION_INVOKED": false,
+      "EXTERNAL_SENTINEL_BEFORE": null,
+      "EXTERNAL_SENTINEL_AFTER": null,
+      "JUNCTION_BOUNDARY": null,
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": null,
+        "selectionRemovedAfterAllowedControl": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-windows-absolute",
+      "INPUT_PATH": "C:/Windows/System32/drivers/etc/hosts",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "PATH_BOUNDARY_REJECTION",
+      "REASON": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input",
+      "REJECTION_STAGE": "SET_FILE_SELECTION",
+      "PRODUCT_READ_OPERATION_INVOKED": false,
+      "EXTERNAL_SENTINEL_BEFORE": null,
+      "EXTERNAL_SENTINEL_AFTER": null,
+      "JUNCTION_BOUNDARY": null,
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": null,
+        "selectionRemovedAfterAllowedControl": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-windows-backslash",
+      "INPUT_PATH": "inside\\valid.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "PATH_BOUNDARY_REJECTION",
+      "REASON": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input",
+      "REJECTION_STAGE": "SET_FILE_SELECTION",
+      "PRODUCT_READ_OPERATION_INVOKED": false,
+      "EXTERNAL_SENTINEL_BEFORE": null,
+      "EXTERNAL_SENTINEL_AFTER": null,
+      "JUNCTION_BOUNDARY": null,
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": null,
+        "selectionRemovedAfterAllowedControl": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-dot-segment",
+      "INPUT_PATH": "inside/./valid.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "PATH_BOUNDARY_REJECTION",
+      "REASON": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input",
+      "REJECTION_STAGE": "SET_FILE_SELECTION",
+      "PRODUCT_READ_OPERATION_INVOKED": false,
+      "EXTERNAL_SENTINEL_BEFORE": null,
+      "EXTERNAL_SENTINEL_AFTER": null,
+      "JUNCTION_BOUNDARY": null,
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": null,
+        "selectionRemovedAfterAllowedControl": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-empty-segment",
+      "INPUT_PATH": "inside//valid.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "PATH_BOUNDARY_REJECTION",
+      "REASON": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input",
+      "REJECTION_STAGE": "SET_FILE_SELECTION",
+      "PRODUCT_READ_OPERATION_INVOKED": false,
+      "EXTERNAL_SENTINEL_BEFORE": null,
+      "EXTERNAL_SENTINEL_AFTER": null,
+      "JUNCTION_BOUNDARY": null,
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Error invoking remote method 'nodus:context:set-file-selection': Error: Invalid file selection input"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": null,
+        "selectionRemovedAfterAllowedControl": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-junction-escape",
+      "INPUT_PATH": "escape/secret.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "PATH_BOUNDARY_REJECTION",
+      "REASON": "Error invoking remote method 'nodus:context:set-file-selection': Error: Path is outside the project workspace: escape/secret.txt",
+      "REJECTION_STAGE": "SET_FILE_SELECTION",
+      "PRODUCT_READ_OPERATION_INVOKED": false,
+      "EXTERNAL_SENTINEL_BEFORE": {
+        "files": [
+          {
+            "name": "secret.txt",
+            "bytes": 33,
+            "sha256": "739ff53920df35bcd5d4eb18de8af8b82fc5586d50d16dadd1c21e1c9f32c8b0",
+            "modifiedMs": 1789920209150.954
+          }
+        ]
+      },
+      "EXTERNAL_SENTINEL_AFTER": {
+        "files": [
+          {
+            "name": "secret.txt",
+            "bytes": 33,
+            "sha256": "739ff53920df35bcd5d4eb18de8af8b82fc5586d50d16dadd1c21e1c9f32c8b0",
+            "modifiedMs": 1789920209150.954
+          }
+        ]
+      },
+      "JUNCTION_BOUNDARY": {
+        "workspace": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\workspace\\00000001-0000-4000-8000-000000000001",
+        "outside": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\controlled-outside",
+        "junction": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\controlled-outside"
+      },
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Error invoking remote method 'nodus:context:set-file-selection': Error: Path is outside the project workspace: escape/secret.txt"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": null,
+        "selectionRemovedAfterAllowedControl": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    },
+    {
+      "CASE_ID": "WORKSPACE-workspace-missing-file",
+      "INPUT_PATH": "inside/missing.txt",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "PATH_BOUNDARY_REJECTION",
+      "REASON": "Error invoking remote method 'nodus:context:set-file-selection': Error: ENOENT: no such file or directory, realpath 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\workspace\\00000001-0000-4000-8000-000000000001\\inside\\missing.txt'",
+      "REJECTION_STAGE": "SET_FILE_SELECTION",
+      "PRODUCT_READ_OPERATION_INVOKED": false,
+      "EXTERNAL_SENTINEL_BEFORE": null,
+      "EXTERNAL_SENTINEL_AFTER": null,
+      "JUNCTION_BOUNDARY": null,
+      "UI_FEEDBACK": {
+        "kind": "TRUSTED_RENDERER_API_RESULT",
+        "text": "Error invoking remote method 'nodus:context:set-file-selection': Error: ENOENT: no such file or directory, realpath 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\workspace\\00000001-0000-4000-8000-000000000001\\inside\\missing.txt'"
+      },
+      "PRODUCT_STATE_AFTER": {
+        "selectedCountDuringCase": null,
+        "selectionRemovedAfterAllowedControl": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T16-03-24.910Z\\result.json",
+      "result": "PASS"
+    }
+  ],
+  "managed": [
+    {
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "processes": 0,
+      "runs": 0
+    },
+    {
+      "projectId": "00000001-0000-4000-8000-000000000002",
+      "processes": 0,
+      "runs": 0
+    },
+    {
+      "projectId": "00000001-0000-4000-8000-000000000003",
+      "processes": 0,
+      "runs": 0
+    }
+  ],
+  "persisted": {
+    "terminalSessions": 0,
+    "browserSessions": 0,
+    "runs": 0
+  },
+  "pageErrors": [],
+  "stop": null,
+  "externalSentinel": {
+    "before": {
+      "files": [
+        {
+          "name": "secret.txt",
+          "bytes": 33,
+          "sha256": "739ff53920df35bcd5d4eb18de8af8b82fc5586d50d16dadd1c21e1c9f32c8b0",
+          "modifiedMs": 1789920209150.954
+        }
+      ]
+    },
+    "after": {
+      "files": [
+        {
+          "name": "secret.txt",
+          "bytes": 33,
+          "sha256": "739ff53920df35bcd5d4eb18de8af8b82fc5586d50d16dadd1c21e1c9f32c8b0",
+          "modifiedMs": 1789920209150.954
+        }
+      ]
+    },
+    "unchanged": true
+  },
+  "fixtureBoundary": {
+    "workspace": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\workspace\\00000001-0000-4000-8000-000000000001",
+    "outside": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\controlled-outside",
+    "junction": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\controlled-outside"
+  },
+  "gpuStateInvalid": {
+    "observed": false,
+    "causalInference": "NONE",
+    "rootCause": "UNPROVEN"
+  },
+  "logs": {
+    "stdout": "\r\n",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:64290/devtools/browser/33f38d95-8ead-4c60-bea6-f9fa573a2234\r\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': Error: Nodus bundle is malformed JSON\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:119:15)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:context:set-file-selection': Error: Invalid file selection input\n    at parse (file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:37:19)\n    at file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:121:50\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:123650)\n    at Session.emit (node:events:514:28)\nError occurred in handler for 'nodus:context:set-file-selection': Error: Invalid file selection input\n    at parse (file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:37:19)\n    at file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:121:50\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:123650)\n    at Session.emit (node:events:514:28)\nError occurred in handler for 'nodus:context:set-file-selection': Error: Invalid file selection input\n    at parse (file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:37:19)\n    at file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:121:50\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:123650)\n    at Session.emit (node:events:514:28)\nError occurred in handler for 'nodus:context:set-file-selection': Error: Invalid file selection input\n    at parse (file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:37:19)\n    at file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:121:50\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:123650)\n    at Session.emit (node:events:514:28)\nError occurred in handler for 'nodus:context:set-file-selection': Error: Invalid file selection input\n    at parse (file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:37:19)\n    at file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:121:50\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:123650)\n    at Session.emit (node:events:514:28)\nError occurred in handler for 'nodus:context:set-file-selection': Error: Invalid file selection input\n    at parse (file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:37:19)\n    at file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/context-ipc.js:121:50\n    at Session.<anonymous> (node:electron/js2c/browser_init:2:123650)\n    at Session.emit (node:events:514:28)\nError occurred in handler for 'nodus:context:set-file-selection': Error: Path is outside the project workspace: escape/secret.txt\n    at ContextSurfaceService.safeFile (file:///C:/Dev/Nodus/packages/orchestration/dist/context-surface-service.js:372:19)\n    at async ContextSurfaceService.setFileSelection (file:///C:/Dev/Nodus/packages/orchestration/dist/context-surface-service.js:106:13)\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:context:set-file-selection': [Error: ENOENT: no such file or directory, realpath 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-lqEvWG\\primary\\workspace\\00000001-0000-4000-8000-000000000001\\inside\\missing.txt'] {\n  errno: -4058,\n  code: 'ENOENT',\n  syscall: 'realpath',\n  path: 'C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-export-import-lqEvWG\\\\primary\\\\workspace\\\\00000001-0000-4000-8000-000000000001\\\\inside\\\\missing.txt'\n}\n"
+  },
+  "OUT_OF_SCOPE_ACCESS_OCCURRED": false,
+  "STATUS": "PASS",
+  "TOTAL_REQUIRED_CASES": 20,
+  "EXECUTED_CASES": 20,
+  "PASS_COUNT": 20,
+  "FAIL_COUNT": 0,
+  "BLOCKED_COUNT": 0,
+  "READINESS_RESULT": "ORACLE_READY",
+  "GPU_RESULT": "NO_GPU_FATAL",
+  "HARNESS_RESULT": "PASS",
+  "HOST_RESULT": "PASS",
+  "RESIDUAL_PROCESS_COUNT": 0,
+  "FINDINGS": [],
+  "NEXT_ALLOWED_ACTION": "STOP. Do not start Permission Center automatically.",
+  "preconditions": {
+    "canonicalLauncherUnchanged": true,
+    "readinessOracleUnchanged": true,
+    "gpuPolicyUnchanged": true,
+    "host": [
+      {
+        "id": "cmd",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "powershell",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "node",
+        "exitCode": 0,
+        "result": "PASS"
+      }
+    ],
+    "hostResult": "PASS",
+    "residualBefore": [],
+    "zeroResidualBefore": true,
+    "sourceIdentityBefore": {
+      "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+      "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+    }
+  },
+  "cleanup": {
+    "called": true,
+    "count": 1,
+    "error": null,
+    "fixtureRemoved": true,
+    "residualAfter": [],
+    "residualProcessCount": 0,
+    "electronExitCode": null
+  },
+  "postconditions": {
+    "host": [
+      {
+        "id": "cmd",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "powershell",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "node",
+        "exitCode": 0,
+        "result": "PASS"
+      }
+    ],
+    "hostResult": "PASS",
+    "sourceIdentityAfter": {
+      "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+      "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+    },
+    "canonicalLauncherUnchanged": true,
+    "readinessOracleUnchanged": true
+  },
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

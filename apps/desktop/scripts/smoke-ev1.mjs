@@ -12,10 +12,12 @@ await mkdir(evidence, { recursive: true })
 const results = []
 for (let attempt = 0; attempt < 3; attempt++) {
   const profile = await mkdtemp(join(tmpdir(), 'nodus-ev1-smoke-'))
+  const environment = { ...process.env, VITE_DEV_SERVER_URL: '', NODUS_CANVAS_FIXTURE: '', NODUS_SMOKE_TEST: '1', NODUS_DATA_PATH: ':memory:' }
+  delete environment.ELECTRON_RUN_AS_NODE
   const result = await new Promise((resolveRun, reject) => {
     const child = spawn(join(desktop, 'node_modules/electron/dist/electron.exe'), [desktop, `--user-data-dir=${profile}`], {
       cwd: profile, windowsHide: true,
-      env: { ...process.env, VITE_DEV_SERVER_URL: '', NODUS_CANVAS_FIXTURE: '', NODUS_SMOKE_TEST: '1', NODUS_DATA_PATH: ':memory:' },
+      env: environment,
       timeout: 30000,
     })
     let stdout = ''; let stderr = ''

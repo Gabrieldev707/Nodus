@@ -1,0 +1,41 @@
+{
+  "createdAt": "2026-09-09T05:51:54.707Z",
+  "frozenWorkload": {
+    "normal": [
+      24,
+      48
+    ],
+    "reference": [
+      100,
+      200
+    ],
+    "stress": [
+      320,
+      640
+    ]
+  },
+  "runs": [
+    {
+      "id": "full-1",
+      "scenario": null,
+      "requiredStatus": "PASS"
+    },
+    {
+      "id": "stress-1",
+      "scenario": "stress",
+      "requiredStatus": "SCOPED_TARGET_MET"
+    },
+    {
+      "id": "stress-2",
+      "scenario": "stress",
+      "requiredStatus": "SCOPED_TARGET_MET"
+    },
+    {
+      "id": "stress-3",
+      "scenario": "stress",
+      "requiredStatus": "SCOPED_TARGET_MET"
+    }
+  ],
+  "automaticRetry": false,
+  "experimentalFlags": false
+}

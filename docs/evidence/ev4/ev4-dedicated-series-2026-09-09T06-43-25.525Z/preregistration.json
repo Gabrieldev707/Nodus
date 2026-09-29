@@ -1,0 +1,108 @@
+﻿{
+    "schema":  "EV4_PRE_REGISTERED_PERFORMANCE_SERIES_V1",
+    "seriesId":  "ev4-dedicated-series-2026-09-09T06-43-25.525Z",
+    "registeredAt":  "2026-09-09T06:43:26.8300816Z",
+    "immutableAfterRegistration":  true,
+    "trigger":  "Dedicated graphical-session certification after the previously invalid post-fix series.",
+    "sourceFingerprint":  {
+                              "head":  "f935c052ca9eb3e417301c039127c8c0ec172573",
+                              "manifestSha256":  "58B74DB6119C2D02C6CA558DDBD55557DF26C04B81DD97FEED8BD0738711376A",
+                              "comparedFiles":  217,
+                              "operationalParityMismatches":  0,
+                              "operationalCopy":  "C:\\Dev\\Nodus"
+                          },
+    "buildFingerprint":  {
+                             "status":  "PASS",
+                             "qualityEvidence":  "docs/evidence/ev4/quality-2026-09-09T06-28-45.256Z",
+                             "manifestSha256":  "DC78FC25E7EF5BDC2980526BB0CF3B9338BD1E8C42B26F3E57A7F762A81A7BBC",
+                             "artifactFiles":  7
+                         },
+    "engineeringFixes":  {
+                             "reaudit":  "PASS",
+                             "reauditPath":  "docs/evidence/ev4/engineering-reaudit-2026-09-09/engineering-reaudit.md",
+                             "reauditSha256":  "6F6FD9803C822BD7489CFA5354D79AD30705BEB3E69D82DAA225E9A9EB4E0BB4",
+                             "EV4_ENG_001":  "RESOLVED",
+                             "EV4_ENG_002":  "RESOLVED",
+                             "targetedTests":  "3 files / 7 tests PASS",
+                             "productionChangedAfterQuality":  false
+                         },
+    "workload":  {
+                     "normal":  {
+                                    "nodes":  24,
+                                    "connections":  48
+                                },
+                     "reference":  {
+                                       "nodes":  100,
+                                       "connections":  200
+                                   },
+                     "stress":  {
+                                    "nodes":  320,
+                                    "connections":  640
+                                }
+                 },
+    "thresholds":  {
+                       "normal":  {
+                                      "targetFps":  60,
+                                      "minimumFps":  57
+                                  },
+                       "reference":  {
+                                         "targetFps":  60,
+                                         "minimumFps":  57
+                                     },
+                       "stress":  {
+                                      "minimumFps":  30
+                                  },
+                       "modificationAuthorized":  false
+                   },
+    "order":  [
+                  "full-1",
+                  "stress-1",
+                  "stress-2",
+                  "stress-3"
+              ],
+    "runCount":  4,
+    "automaticRetry":  false,
+    "replacementRuns":  false,
+    "experimentalFlags":  false,
+    "harness":  {
+                    "version":  "EV4_PERFORMANCE_HARNESS_BASELINE_2026-09-09",
+                    "seriesRunnerSha256":  "2725209F0CB60C26964162394083D264888C4C5DA0BBC87F5A0DA740C9005B48",
+                    "wrapperSha256":  "2DD706086DD964ACD2A69708FEE9F87D415D1A70D43C7B33672D3BF01D0454CD",
+                    "benchmarkSha256":  "36C4D5102B072D29BC1BDA0C34BD3A68292A9A3AB1CC0A6B685F9B62406001A0",
+                    "observerSha256":  "9B0D6A1DAC0DEB6F374C69D9E54A9E6774FC9E9CD2006E8EAF27A6405490CF72"
+                },
+    "validityContract":  {
+                             "version":  "EV4_WINDOW_VALIDITY_CONTRACT_BASELINE_2026-09-09",
+                             "contractSha256":  "C4D96F1CB6415CC28C45545278CF192B2200B76D73195EF0347A32F7AFF4774F",
+                             "testsSha256":  "A6E379AC828B3FCEAA8888ABC4D9AA871E95E27FFF47774B07D8E00DD3E5CCA7",
+                             "recovery":  "explicit and recorded before measurement only",
+                             "recoveryDuringMeasurement":  false
+                         },
+    "criteria":  {
+                     "pass":  "All four planned runs complete, every required segment remains valid, and every valid result meets its frozen threshold.",
+                     "performanceFail":  "The series is fully valid and at least one valid scenario is below its frozen threshold.",
+                     "invalid":  "Any planned run or required segment violates the Window Validity Contract, has invalid output, or fails to complete; no retry or replacement is permitted."
+                 },
+    "graphicalEnvironment":  {
+                                 "inventory":  "graphical-environment-before.json",
+                                 "dedicatedSessionRequired":  true,
+                                 "externalForegroundLossTerminalStatus":  "EV4 FAIL — EXTERNAL VALIDATION ENVIRONMENT NOT RELIABLE"
+                             },
+    "preservation":  {
+                         "historicalInvalidFps":  [
+                                                      6.38,
+                                                      51.21
+                                                  ],
+                         "priorValidStress3Fps":  [
+                                                      58.93,
+                                                      60,
+                                                      46.16
+                                                  ],
+                         "ev3HistoricalAnomalyFps":  19.62,
+                         "ev3HistoricalAnomalyCausality":  "UNPROVEN",
+                         "ev14MultiRun320x640":  true,
+                         "ev1ThroughEv3":  "PASS",
+                         "originalGate10":  "PARTIAL",
+                         "ev5Started":  false
+                     }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "EV12-SEQUENCE-WAIVER-001",
+  "date": "2026-09-26",
+  "authority": "EXPLICIT_HUMAN_OWNER_DECISION",
+  "status": "ACTIVE",
+  "formalGateState": "FAIL / PENDING CERTIFICATION",
+  "sequenceAdvancementToEv13": "AUTHORIZED",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED",
+  "ownerAcceptedDocumentedDebtForSequence": true,
+  "doesNotCreatePass": true,
+  "doesNotAlterThresholds": true,
+  "doesNotReclassifyHistoricalEvidence": true,
+  "doesNotWaiveEv14Verification": true,
+  "debts": [
+    {"id": "EV12-DEBT-PERF-PERMISSION", "status": "OPEN", "carryForward": "EV13 Performance / Polish", "verification": "EV14"},
+    {"id": "EV12-DEBT-PERF-PENDING", "status": "OPEN", "carryForward": "EV13 Performance / Polish", "verification": "EV14"},
+    {"id": "EV12-DEBT-CERT-NATIVE-EXIT", "status": "OPEN", "classification": "CERTIFICATION_INFRASTRUCTURE_DEBT", "rootCause": "UNPROVEN", "carryForward": "Certification-infrastructure review before or during EV14"}
+  ],
+  "resolvedFindingPreserved": "EV12-UX-CLOSURE-001",
+  "productionChangesAuthorized": false,
+  "nativeOrPerformanceExecutionAuthorized": false,
+  "ev13ImplementationAuthorizedInThisTurn": false,
+  "sourceDecision": "Human owner instruction in the 2026-09-26 EV12 HUMAN SEQUENCE WAIVER turn"
+}

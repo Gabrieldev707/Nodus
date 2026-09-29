@@ -1,0 +1,749 @@
+{
+  "status": "BELOW_TARGET",
+  "methodology": "Native Electron production build, real mouse/wheel input and RAF frame intervals. Approximate 60fps accepts 57fps (5% scheduler tolerance); stress floor 30fps. Latencies include automation overhead. No FPS inferred from unit-test timing.",
+  "hardware": {
+    "cpu": "AMD Ryzen 5 5625U with Radeon Graphics         ",
+    "logicalCpus": 12,
+    "memoryGiB": 15.40481185913086,
+    "platform": "win32",
+    "node": "v24.17.0",
+    "compositingProbe": false,
+    "edgeHitTestProbe": false,
+    "edgeLayerProbe": false,
+    "profiled": false,
+    "exploratory": false,
+    "panHitTestProbe": false,
+    "layersDiagnostic": false,
+    "fixtureOrdering": "Fixed synthetic IDs; row-major nodes and source-order edges. Original random-ID runs retained.",
+    "windowPolicy": "Synthetic benchmark window shown, focused and kept above other windows during measurement to avoid native occlusion throttling. Product backgroundThrottling is unchanged.",
+    "gpu": {
+      "features": {
+        "2d_canvas": "enabled",
+        "direct_rendering_display_compositor": "disabled_off_ok",
+        "gpu_compositing": "enabled",
+        "multiple_raster_threads": "enabled_on",
+        "opengl": "enabled_on",
+        "rasterization": "enabled",
+        "raw_draw": "disabled_off_ok",
+        "skia_graphite": "disabled_off",
+        "trees_in_viz": "disabled_off",
+        "video_decode": "enabled",
+        "video_encode": "enabled",
+        "webgl": "enabled",
+        "webgpu": "enabled",
+        "webnn": "disabled_off"
+      },
+      "info": {
+        "auxAttributes": {
+          "amdSwitchable": false,
+          "canSupportThreadedTextureMailbox": false,
+          "directMLFeatureLevel": "Not supported",
+          "dx12FeatureLevel": "Not supported",
+          "glImplementationParts": "(gl=none,angle=none)",
+          "glResetNotificationStrategy": 0,
+          "inProcessGpu": true,
+          "initializationTime": 0,
+          "isAsan": false,
+          "isClangCoverage": false,
+          "jpegDecodeAcceleratorSupported": false,
+          "optimus": false,
+          "overlayInfo": {
+            "bgra8OverlaySupport": "NONE",
+            "directComposition": false,
+            "nv12OverlaySupport": "NONE",
+            "p010OverlaySupport": "NONE",
+            "rgb10a2OverlaySupport": "NONE",
+            "supportsOverlays": false,
+            "yuy2OverlaySupport": "NONE"
+          },
+          "passthroughCmdDecoder": false,
+          "sandboxed": false,
+          "skiaBackendType": "None",
+          "subpixelFontRendering": true,
+          "supportsD3dSharedImages": false,
+          "supportsDirectML": false,
+          "supportsDx12": false,
+          "supportsVulkan": false,
+          "targetCpuBits": 64,
+          "visibilityCallbackCallCount": 0,
+          "vulkanVersion": "Not supported"
+        },
+        "gpuDevice": [
+          {
+            "active": false,
+            "deviceId": 5607,
+            "deviceString": "AMD Radeon (TM) Graphics",
+            "driverVersion": "31.0.12042.4",
+            "gpuPreference": 0,
+            "revision": 194,
+            "subSysId": 285222786,
+            "vendorId": 4098
+          },
+          {
+            "active": false,
+            "deviceId": 140,
+            "deviceString": "Microsoft Basic Render Driver",
+            "driverVersion": "10.0.26100.8972",
+            "gpuPreference": 0,
+            "revision": 0,
+            "subSysId": 0,
+            "vendorId": 5140
+          }
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "label": "normal",
+      "count": 24,
+      "edgeCount": 48,
+      "readyMs": 3049.6177999999995,
+      "viewport": {
+        "width": 1442,
+        "height": 912,
+        "dpr": 1.25,
+        "concurrency": 12
+      },
+      "complexity": "Shipped six-type Nodus custom cards: SVG icon, title, type, description, runtime footer, ports, selection/resizer; semantic bezier edges with representative state labels/motion. Not 100 embedded terminal/editor instances.",
+      "segments": [
+        {
+          "name": "pan",
+          "elapsedMs": 3490.9601000000002,
+          "timing": {
+            "TaskDuration": 0.682698,
+            "ScriptDuration": 0.177323,
+            "LayoutDuration": 0.02376,
+            "RecalcStyleDuration": 0.042496
+          },
+          "windowState": {
+            "visible": true,
+            "minimized": false,
+            "focused": true,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 91,
+          "frames": 206,
+          "fps": 59.140442473861945,
+          "medianFrameMs": 16.699999999999818,
+          "p95FrameMs": 17.200000000000045,
+          "framesOver33ms": 1,
+          "heapBefore": 8481300,
+          "heapAfter": 10098216,
+          "before": {
+            "surface": 2,
+            "nodeRenders": 48,
+            "mountedNodes": 24,
+            "mountedEdges": 48
+          },
+          "after": {
+            "surface": 2,
+            "nodeRenders": 48,
+            "mountedNodes": 24,
+            "mountedEdges": 48
+          }
+        },
+        {
+          "name": "pinch-wheel-zoom",
+          "elapsedMs": 3457.249399999999,
+          "timing": {
+            "TaskDuration": 0.440873,
+            "ScriptDuration": 0.116909,
+            "LayoutDuration": 0.015874,
+            "RecalcStyleDuration": 0.019773
+          },
+          "windowState": {
+            "visible": true,
+            "minimized": false,
+            "focused": true,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 31,
+          "frames": 207,
+          "fps": 60.00288709543706,
+          "medianFrameMs": 16.699999999999818,
+          "p95FrameMs": 17,
+          "framesOver33ms": 0,
+          "heapBefore": 10649464,
+          "heapAfter": 10160000,
+          "before": {
+            "surface": 2,
+            "nodeRenders": 48,
+            "mountedNodes": 24,
+            "mountedEdges": 48
+          },
+          "after": {
+            "surface": 2,
+            "nodeRenders": 48,
+            "mountedNodes": 24,
+            "mountedEdges": 48
+          }
+        },
+        {
+          "name": "frame-drag-with-children",
+          "elapsedMs": 3040.6062999999995,
+          "timing": {
+            "TaskDuration": 0.781801,
+            "ScriptDuration": 0.427426,
+            "LayoutDuration": 0.030514,
+            "RecalcStyleDuration": 0.041876
+          },
+          "windowState": {
+            "visible": true,
+            "minimized": false,
+            "focused": true,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 1,
+          "frames": 182,
+          "fps": 59.67800111486374,
+          "medianFrameMs": 16.69999999999891,
+          "p95FrameMs": 16.899999999999636,
+          "framesOver33ms": 1,
+          "heapBefore": 9284052,
+          "heapAfter": 11011980,
+          "before": {
+            "surface": 3,
+            "nodeRenders": 96,
+            "mountedNodes": 24,
+            "mountedEdges": 48
+          },
+          "after": {
+            "surface": 65,
+            "nodeRenders": 450,
+            "mountedNodes": 24,
+            "mountedEdges": 48
+          }
+        }
+      ],
+      "operations": {
+        "fitMs": 72.10319999999956,
+        "multiSelectMs": 174.93299999999908,
+        "createRemoveMs": 87.86000000000058
+      },
+      "rendered": {
+        "surface": 72,
+        "nodeRenders": 459,
+        "mountedNodes": 24,
+        "mountedEdges": 48
+      },
+      "appMetrics": [
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 3.715771,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 46776,
+          "type": "Browser",
+          "creationTime": 1788905837701.297,
+          "memory": {
+            "workingSetSize": 245824,
+            "peakWorkingSetSize": 248340,
+            "privateBytes": 162448
+          },
+          "integrityLevel": "medium",
+          "sandboxed": false
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 3.90099,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 27280,
+          "type": "GPU",
+          "creationTime": 1788905839624.06,
+          "serviceName": "GPU",
+          "memory": {
+            "workingSetSize": 144876,
+            "peakWorkingSetSize": 160928,
+            "privateBytes": 205600
+          },
+          "integrityLevel": "low",
+          "sandboxed": true
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 0.12834,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 14908,
+          "type": "Utility",
+          "creationTime": 1788905839632.915,
+          "serviceName": "network.mojom.NetworkService",
+          "name": "Network Service",
+          "memory": {
+            "workingSetSize": 54044,
+            "peakWorkingSetSize": 54052,
+            "privateBytes": 12452
+          },
+          "integrityLevel": "medium",
+          "sandboxed": false
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 3.893235,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 41284,
+          "type": "Tab",
+          "creationTime": 1788905839738.499,
+          "memory": {
+            "workingSetSize": 184020,
+            "peakWorkingSetSize": 184596,
+            "privateBytes": 120292
+          },
+          "integrityLevel": "untrusted",
+          "sandboxed": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "label": "reference",
+      "count": 100,
+      "edgeCount": 200,
+      "readyMs": 2643.1327999999994,
+      "viewport": {
+        "width": 1442,
+        "height": 912,
+        "dpr": 1.25,
+        "concurrency": 12
+      },
+      "complexity": "Shipped six-type Nodus custom cards: SVG icon, title, type, description, runtime footer, ports, selection/resizer; semantic bezier edges with representative state labels/motion. Not 100 embedded terminal/editor instances.",
+      "segments": [
+        {
+          "name": "pan",
+          "elapsedMs": 3453.6173000000017,
+          "timing": {
+            "TaskDuration": 0.949372,
+            "ScriptDuration": 0.221872,
+            "LayoutDuration": 0.01864,
+            "RecalcStyleDuration": 0.0534
+          },
+          "windowState": {
+            "visible": true,
+            "minimized": false,
+            "focused": true,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 91,
+          "frames": 206,
+          "fps": 60.001141769299686,
+          "medianFrameMs": 16.699999999999818,
+          "p95FrameMs": 16.800000000000182,
+          "framesOver33ms": 0,
+          "heapBefore": 11688724,
+          "heapAfter": 16238840,
+          "before": {
+            "surface": 2,
+            "nodeRenders": 200,
+            "mountedNodes": 100,
+            "mountedEdges": 200
+          },
+          "after": {
+            "surface": 2,
+            "nodeRenders": 200,
+            "mountedNodes": 100,
+            "mountedEdges": 200
+          }
+        },
+        {
+          "name": "pinch-wheel-zoom",
+          "elapsedMs": 3190.9087,
+          "timing": {
+            "TaskDuration": 0.6024550000000001,
+            "ScriptDuration": 0.15152500000000002,
+            "LayoutDuration": 0.013428,
+            "RecalcStyleDuration": 0.014665
+          },
+          "windowState": {
+            "visible": true,
+            "minimized": false,
+            "focused": true,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 31,
+          "frames": 191,
+          "fps": 60.001872309732796,
+          "medianFrameMs": 16.699999999999818,
+          "p95FrameMs": 16.800000000000182,
+          "framesOver33ms": 0,
+          "heapBefore": 11275720,
+          "heapAfter": 10899620,
+          "before": {
+            "surface": 2,
+            "nodeRenders": 200,
+            "mountedNodes": 100,
+            "mountedEdges": 200
+          },
+          "after": {
+            "surface": 2,
+            "nodeRenders": 200,
+            "mountedNodes": 100,
+            "mountedEdges": 200
+          }
+        },
+        {
+          "name": "frame-drag-with-children",
+          "elapsedMs": 3167.562099999999,
+          "timing": {
+            "TaskDuration": 1.180042,
+            "ScriptDuration": 0.681382,
+            "LayoutDuration": 0.043742,
+            "RecalcStyleDuration": 0.030328
+          },
+          "windowState": {
+            "visible": true,
+            "minimized": false,
+            "focused": true,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 1,
+          "frames": 189,
+          "fps": 60.0019048223753,
+          "medianFrameMs": 16.69999999999891,
+          "p95FrameMs": 16.80000000000109,
+          "framesOver33ms": 0,
+          "heapBefore": 12920572,
+          "heapAfter": 21053040,
+          "before": {
+            "surface": 3,
+            "nodeRenders": 400,
+            "mountedNodes": 100,
+            "mountedEdges": 200
+          },
+          "after": {
+            "surface": 66,
+            "nodeRenders": 760,
+            "mountedNodes": 100,
+            "mountedEdges": 200
+          }
+        }
+      ],
+      "operations": {
+        "fitMs": 74.19570000000022,
+        "multiSelectMs": 181.17959999999948,
+        "createRemoveMs": 128.17799999999988
+      },
+      "rendered": {
+        "surface": 73,
+        "nodeRenders": 769,
+        "mountedNodes": 100,
+        "mountedEdges": 200
+      },
+      "appMetrics": [
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 3.364294,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 40424,
+          "type": "Browser",
+          "creationTime": 1788905852247.516,
+          "memory": {
+            "workingSetSize": 247680,
+            "peakWorkingSetSize": 251284,
+            "privateBytes": 164820
+          },
+          "integrityLevel": "medium",
+          "sandboxed": false
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 3.888574,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 30892,
+          "type": "GPU",
+          "creationTime": 1788905853877.688,
+          "serviceName": "GPU",
+          "memory": {
+            "workingSetSize": 146784,
+            "peakWorkingSetSize": 162840,
+            "privateBytes": 235236
+          },
+          "integrityLevel": "low",
+          "sandboxed": true
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 0.115821,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 2536,
+          "type": "Utility",
+          "creationTime": 1788905853886.789,
+          "serviceName": "network.mojom.NetworkService",
+          "name": "Network Service",
+          "memory": {
+            "workingSetSize": 54184,
+            "peakWorkingSetSize": 54280,
+            "privateBytes": 12196
+          },
+          "integrityLevel": "medium",
+          "sandboxed": false
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 5.576445,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 15556,
+          "type": "Tab",
+          "creationTime": 1788905853979.795,
+          "memory": {
+            "workingSetSize": 254828,
+            "peakWorkingSetSize": 255072,
+            "privateBytes": 189620
+          },
+          "integrityLevel": "untrusted",
+          "sandboxed": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "label": "stress",
+      "count": 320,
+      "edgeCount": 640,
+      "readyMs": 4498.631099999999,
+      "viewport": {
+        "width": 1442,
+        "height": 912,
+        "dpr": 1.25,
+        "concurrency": 12
+      },
+      "complexity": "Shipped six-type Nodus custom cards: SVG icon, title, type, description, runtime footer, ports, selection/resizer; semantic bezier edges with representative state labels/motion. Not 100 embedded terminal/editor instances.",
+      "segments": [
+        {
+          "name": "pan",
+          "elapsedMs": 4391.1538,
+          "timing": {
+            "TaskDuration": 2.694103,
+            "ScriptDuration": 0.591678,
+            "LayoutDuration": 0.016975,
+            "RecalcStyleDuration": 0.223321
+          },
+          "windowState": {
+            "visible": true,
+            "minimized": false,
+            "focused": true,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 91,
+          "frames": 232,
+          "fps": 52.92936667275052,
+          "medianFrameMs": 16.699999999999818,
+          "p95FrameMs": 33.399999999999636,
+          "framesOver33ms": 12,
+          "heapBefore": 23905556,
+          "heapAfter": 20553240,
+          "before": {
+            "surface": 2,
+            "nodeRenders": 640,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          },
+          "after": {
+            "surface": 2,
+            "nodeRenders": 640,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          }
+        },
+        {
+          "name": "pinch-wheel-zoom",
+          "elapsedMs": 3589.9308999999994,
+          "timing": {
+            "TaskDuration": 1.47521,
+            "ScriptDuration": 0.335023,
+            "LayoutDuration": 0.014221,
+            "RecalcStyleDuration": 0.011359
+          },
+          "windowState": {
+            "visible": true,
+            "minimized": false,
+            "focused": true,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 31,
+          "frames": 213,
+          "fps": 59.16939503321541,
+          "medianFrameMs": 16.699999999999818,
+          "p95FrameMs": 17.100000000000364,
+          "framesOver33ms": 2,
+          "heapBefore": 24972036,
+          "heapAfter": 32809352,
+          "before": {
+            "surface": 2,
+            "nodeRenders": 640,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          },
+          "after": {
+            "surface": 2,
+            "nodeRenders": 640,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          }
+        },
+        {
+          "name": "frame-drag-with-children",
+          "elapsedMs": 28792.310699999995,
+          "timing": {
+            "TaskDuration": 4.931761,
+            "ScriptDuration": 3.252627,
+            "LayoutDuration": 0.152216,
+            "RecalcStyleDuration": 0.050595
+          },
+          "windowState": {
+            "visible": false,
+            "minimized": true,
+            "focused": false,
+            "alwaysOnTop": true,
+            "backgroundThrottling": true
+          },
+          "viewportTransforms": 7,
+          "frames": 172,
+          "fps": 6.000118606995721,
+          "medianFrameMs": 16.799999999999272,
+          "p95FrameMs": 1016.5,
+          "framesOver33ms": 57,
+          "heapBefore": 23705680,
+          "heapAfter": 48113780,
+          "before": {
+            "surface": 3,
+            "nodeRenders": 1280,
+            "mountedNodes": 320,
+            "mountedEdges": 640
+          },
+          "after": {
+            "surface": 82,
+            "nodeRenders": 1454,
+            "mountedNodes": 320,
+            "mountedEdges": 621
+          }
+        }
+      ],
+      "operations": {
+        "fitMs": 3973.971900000004,
+        "multiSelectMs": 4530.7976999999955,
+        "createRemoveMs": 3650.0084999999963
+      },
+      "rendered": {
+        "surface": 90,
+        "nodeRenders": 1463,
+        "mountedNodes": 320,
+        "mountedEdges": 640
+      },
+      "appMetrics": [
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 5.466029,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 11852,
+          "type": "Browser",
+          "creationTime": 1788905867172.063,
+          "memory": {
+            "workingSetSize": 150576,
+            "peakWorkingSetSize": 237820,
+            "privateBytes": 72576
+          },
+          "integrityLevel": "medium",
+          "sandboxed": false
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 9.053086,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 18096,
+          "type": "GPU",
+          "creationTime": 1788905869443.338,
+          "serviceName": "GPU",
+          "memory": {
+            "workingSetSize": 148784,
+            "peakWorkingSetSize": 181456,
+            "privateBytes": 261600
+          },
+          "integrityLevel": "low",
+          "sandboxed": true
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 0.119223,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 28336,
+          "type": "Utility",
+          "creationTime": 1788905869451.107,
+          "serviceName": "network.mojom.NetworkService",
+          "name": "Network Service",
+          "memory": {
+            "workingSetSize": 37520,
+            "peakWorkingSetSize": 54340,
+            "privateBytes": 12168
+          },
+          "integrityLevel": "medium",
+          "sandboxed": false
+        },
+        {
+          "cpu": {
+            "cumulativeCPUUsage": 18.273525,
+            "percentCPUUsage": 0,
+            "idleWakeupsPerSecond": 0
+          },
+          "pid": 9400,
+          "type": "Tab",
+          "creationTime": 1788905869547.565,
+          "memory": {
+            "workingSetSize": 236044,
+            "peakWorkingSetSize": 486228,
+            "privateBytes": 180020
+          },
+          "integrityLevel": "untrusted",
+          "sandboxed": true
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "targets": [
+    {
+      "label": "normal",
+      "minimumInteractionFps": 59.140442473861945,
+      "referenceFps": 60
+    },
+    {
+      "label": "reference",
+      "minimumInteractionFps": 60.001141769299686,
+      "referenceFps": 60
+    },
+    {
+      "label": "stress",
+      "minimumInteractionFps": 6.000118606995721,
+      "referenceFps": 30
+    }
+  ],
+  "failures": []
+}

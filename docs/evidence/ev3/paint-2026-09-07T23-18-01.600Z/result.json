@@ -1,0 +1,143 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE",
+  "methodology": "Same synthetic graph/window, paired before/after full drawing around isolated drawing omissions. No hidden-drawing condition is a performance PASS. No product modifications.",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-paint-Y7pbH6",
+  "results": [
+    {
+      "condition": "all-before",
+      "css": "",
+      "elapsedMs": 5718.507000000001,
+      "fps": 10.860984033641273,
+      "p95FrameMs": 116.69999999999982,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-edge-paint",
+      "css": ".react-flow__edges, .react-flow__edges *, .react-flow__edgelabel-renderer, .react-flow__edgelabel-renderer * { visibility: hidden !important; }",
+      "elapsedMs": 3860.872599999999,
+      "fps": 16.726394941513373,
+      "p95FrameMs": 83.39999999999964,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-node-paint",
+      "css": ".canvas-node, .canvas-node * { visibility: hidden !important; }",
+      "elapsedMs": 3090.2065999999977,
+      "fps": 57.38068892037581,
+      "p95FrameMs": 17.399999999999636,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "composited-node-cards",
+      "css": ".canvas-node { will-change: transform; }",
+      "elapsedMs": 3652.3978000000025,
+      "fps": 17.77859756866567,
+      "p95FrameMs": 67.29999999999927,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "composited-complete-nodes",
+      "css": ".react-flow__node-nodus { will-change: transform; }",
+      "elapsedMs": 2959.7562999999973,
+      "fps": 28.97760201820476,
+      "p95FrameMs": 50.10000000000218,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-card-content",
+      "css": ".canvas-node > header, .canvas-node > p, .canvas-node > footer { visibility: hidden !important; }",
+      "elapsedMs": 3049.983800000002,
+      "fps": 30.676211575516735,
+      "p95FrameMs": 50.099999999998545,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-card-surfaces",
+      "css": ".canvas-node, .canvas-node__icon { background: transparent !important; border-color: transparent !important; border-radius: 0 !important; }",
+      "elapsedMs": 6233.6831999999995,
+      "fps": 13.0298399420896,
+      "p95FrameMs": 283.3999999999978,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "all-after",
+      "css": "",
+      "elapsedMs": 2472.3210000000036,
+      "fps": 54.697583591378134,
+      "p95FrameMs": 17.099999999998545,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    }
+  ]
+}

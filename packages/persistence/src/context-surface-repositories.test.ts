@@ -72,7 +72,7 @@ describe('Gate 7 context-surface repositories', () => {
     const repository = new DiagramRepository(database.db)
     const diagram: Diagram = {
       id: '10000000-0000-4000-8000-000000000006', projectId: project.id, nodeId: diagramNodeId,
-      title: 'Flow', elements: [{ id: 'a', kind: 'CONCEPT', label: 'Context' }], edges: [], version: 1,
+      title: 'Flow', elements: [{ id: 'a', kind: 'CONCEPT', label: 'Context' }], edges: [], formatVersion: 2, version: 1,
       createdAt: '2026-09-04T23:01:00.000Z', updatedAt: '2026-09-04T23:01:00.000Z',
     }
     repository.insert(diagram)
@@ -81,6 +81,7 @@ describe('Gate 7 context-surface repositories', () => {
       updatedAt: '2026-09-04T23:02:00.000Z',
     }, 1)
     expect(updated.elements.map((item) => item.id)).toEqual(['a', 'b'])
+    expect(updated.formatVersion).toBe(2)
     expect(() => repository.update({ ...updated, version: 3 }, 1)).toThrow('Diagram version conflict')
     expect(repository.getByNode(project.id, diagramNodeId)).toEqual(updated)
   })

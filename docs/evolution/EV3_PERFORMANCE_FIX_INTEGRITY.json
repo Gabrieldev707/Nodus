@@ -1,0 +1,1864 @@
+{
+  "gate": "EV-GATE 3",
+  "status": "PASS",
+  "basis": "Five predeclared complete normal-build invocations PASS plus full regression; no causal repair claim",
+  "historicalBaselinePanFps": 19.620041701160478,
+  "historicalEvidenceCount": 396,
+  "historicalEvidenceMismatches": 0,
+  "preLoopFiles": 203,
+  "preLoopFileChanges": 0,
+  "sourceCount": 204,
+  "operationalMismatches": 0,
+  "frozen": [
+    {
+      "path": "MASTER_SPEC.md",
+      "sha256": "30B6280881BFE450509CC5B288C3DFF74F20ED5FCB6C76B8A46563B7BD60D98C",
+      "matchesPreEV3": true
+    },
+    {
+      "path": "NODUS_POST_MASTER_EVOLUTION_SPEC.md",
+      "sha256": "9E65916B8779D418EC5045A512D2C11DD4572E4DBFE8D4C964C915D9CB5F3254",
+      "matchesPreEV3": true
+    },
+    {
+      "path": "docs/evolution/EV_GATE1_REPORT.md",
+      "sha256": "5F40BD8BA75AAB6E528D8A7B2E40C0B0CEBC915FC1E8C8554399A738C60107B1",
+      "matchesPreEV3": true
+    },
+    {
+      "path": "docs/evolution/EV_GATE1_INTEGRITY.json",
+      "sha256": "AB573DCDA8D741C8D47C6EAAAEF856D9765A415CD90993CD4B207905752C3D1D",
+      "matchesPreEV3": true
+    },
+    {
+      "path": "docs/evolution/EV_GATE2_REPORT.md",
+      "sha256": "69BDDC21A7ADBEFE53D549C19FF4D6845876AB871374289E469AEE194B6558E2",
+      "matchesPreEV3": true
+    },
+    {
+      "path": "docs/evolution/EV_GATE2_INTEGRITY.json",
+      "sha256": "E538DB9946879C8F1D2E93EC39E7C4263C48E9BCD02767433EF4F030FDB5A3E4",
+      "matchesPreEV3": true
+    }
+  ],
+  "head": "f935c052ca9eb3e417301c039127c8c0ec172573",
+  "files": [
+    {
+      "path": "scripts\\verify-desktop-build.mjs",
+      "sha256": "11CEDD686537641EBBFB44E1B8632FDC593D2A4A47280A66F5D67D980FB316B9",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\index.html",
+      "sha256": "C2D1DF260C19636A951FD471FA09280306FE3C82439E1327431A934156E9E598",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\vite.config.ts",
+      "sha256": "4E22F7B74381C79D090371551BFDEB949B3600600B38EE5BE04AD8BAE63BBE2A",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\tsconfig.renderer.json",
+      "sha256": "90A89F300545A908C507FC15E229FC0ECFADB0148E831C6A5B55FD3E5BBC6387",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\tsconfig.json",
+      "sha256": "144E612D9684E40D3ABC5536DC0786D778F88A5BA3A825D878777D80CE618861",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\tsconfig.electron.json",
+      "sha256": "A6E828B8AC60B1F42FEAE794FEE8EB341F13D6804D049A74977F024298C9DFDE",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\tsconfig.json",
+      "sha256": "882EE4A7CEC1AAEC4F7BDF96111009A6FC42A9771BDF0A1F53A3970EFB3B1697",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\events\\tsconfig.json",
+      "sha256": "F70E82E77E96D5D16C257E282B69B8777AF356C86B9B5B4810C07F58E2512932",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\tsconfig.json",
+      "sha256": "F70E82E77E96D5D16C257E282B69B8777AF356C86B9B5B4810C07F58E2512932",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\tsconfig.json",
+      "sha256": "882EE4A7CEC1AAEC4F7BDF96111009A6FC42A9771BDF0A1F53A3970EFB3B1697",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\tsconfig.json",
+      "sha256": "882EE4A7CEC1AAEC4F7BDF96111009A6FC42A9771BDF0A1F53A3970EFB3B1697",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\package.json",
+      "sha256": "F79635F66918B6274B6FA9B962A98C81950D58EC01B7BE1A5C542B660EBF4DE8",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\package.json",
+      "sha256": "79E06BEDA3EE760EEA113A7772C10451FA8D08B50399F5C19277D8ECC73724A0",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\events\\package.json",
+      "sha256": "36BCF688939960D22B72A1585DC0B26135E13375123FB962EDA79BD31F89FDA7",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\package.json",
+      "sha256": "900ECF4927550AA47CF9DA05D26809038A15B299F35D494F98A6F7C47A97498A",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\package.json",
+      "sha256": "01846FBFAC17A8E33D2136578ED9BB1070B022075ADC6452AEBE508071007961",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\graphql\\tsconfig.json",
+      "sha256": "882EE4A7CEC1AAEC4F7BDF96111009A6FC42A9771BDF0A1F53A3970EFB3B1697",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\tsconfig.json",
+      "sha256": "882EE4A7CEC1AAEC4F7BDF96111009A6FC42A9771BDF0A1F53A3970EFB3B1697",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\events\\src\\index.ts",
+      "sha256": "79F95CB938B0124393CBAEFB329BE3B7F5C1A22851BAEF596C7742F09A24A198",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\events\\src\\event-map.ts",
+      "sha256": "DE02C78716961954F8F9813B4380D716071CA591E712CBB230E4E7DB2F07A395",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\events\\src\\event-bus.ts",
+      "sha256": "A53514010F319326969B0E19B60BBCAED045413C8FF9440AC3584611E1A562D4",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\events\\src\\event-bus.test.ts",
+      "sha256": "E2F746CF4FE75936421ADE2E8FF6C477B94FF1B65D72CA5D4C2E1462CF5F172A",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\index.ts",
+      "sha256": "4D8E6EB9129BC33C95C3852EE05511FD494A32F7709DFA336FD67B97430845B7",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\execution-adapter.ts",
+      "sha256": "C9427997F6131E6E6DA91E4F5B801790968A81ACC056B87A04C79F27CA53C121",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\codex-adapter.ts",
+      "sha256": "2B926680DFCE3D1127AB15871AA26169345CEE8D7CBB3DD4BAABB41868DF0313",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\codex-adapter.test.ts",
+      "sha256": "CEB2DB27FF4F1AD68772FB21E2E33AF91B16324D6CC84C2F95259FD328A9C37A",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\process-manager.test.ts",
+      "sha256": "8BDA06A5E96740DB210845BA97B681DF6B7EFC0F4EAE832D8776759D25FD65C0",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\live-codex.test.ts",
+      "sha256": "D160FD2D358F4DAABC994F211FBFC3C37A8E2A28EF1AE42D3E6148C704395B89",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\process-manager.ts",
+      "sha256": "F372C904E0810935798AB62EE9CCFE5C24269D3C01ADE430275E6AE0031DF14A",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\process-metrics.test.ts",
+      "sha256": "3D903A3A763DEB642A002B93F821820DB356050D8862FD7FE9A985764915C84F",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\env.d.ts",
+      "sha256": "091650DC64499A35E0729BB756B469AFEF0CAB6B1233677BCDAD34E599752DA6",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\shell-adapter.ts",
+      "sha256": "AC58EE7F2BC4E0D67FBE448C01A2DFCFE6D68AEAE114F601FC0557969F66E7BC",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\shell-adapter.test.ts",
+      "sha256": "F6DC1F9A920E670677E84ED53CFB36B295FC0A0386437F7DE38422643CED2E26",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\real-pty.test.ts",
+      "sha256": "6AD80547978E792C136401449C26AA02310357C0A005BD875D81532A37EC4143",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\terminal-runtime\\src\\process-metrics.ts",
+      "sha256": "8899DC7F1C0CA681078828CABA4512F6A46D509D3DC19698ACBEFAF1431F98E8",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\main.tsx",
+      "sha256": "C0CB41AEE62B35C860287AC2E49DD616184F2C83139C5CD736FB532D84B3B7AB",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\icons.tsx",
+      "sha256": "B8AC1E90ED1B36922797D6C28D80E8F843549C869C654DA9A8DC5634ABF51D6F",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\work-session.test.ts",
+      "sha256": "3349C0517B946C605232D08A1D5E5D76EA8F4B7F546F26C2AEFE16037C7DD4A0",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\runtime.ts",
+      "sha256": "0450F2A6F8ABA7AF62557B4E4AE0C3BFF677AAC21BFFDCDF05C309C895500943",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\runtime.test.ts",
+      "sha256": "3D08465B9E06DC396C4DD792A0F8C7CA41235AC42414D49A5F716DE86F96142C",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\live-conversation-bridge-roundtrip.test.ts",
+      "sha256": "05F08E472F059ABE9B3EAFFDF3586B1739B584B04FA825EC9EA27F16F8AE40F7",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\live-codex-roundtrip.test.ts",
+      "sha256": "DA6D9F2229836C4AE17CE65808B10BB16764130DF6A58E1F14223DDFD9D6E0EB",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\index.ts",
+      "sha256": "21DC29357F69A4B1EFA4F8D38D9836F6A043982C4EBC009976BA2215E94847E0",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\gate9-usage.test.ts",
+      "sha256": "1F447CB304A1C8B5A8880DDF67FD339037DEACE8B0AF50E66D2238E15DC142E7",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\gate8-browser-roundtrip.test.ts",
+      "sha256": "DE6EA5E0A641E6D74618557B227CDD74EFA9D44458B4028DFEDEEDFDC04DF6A5",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\gate7-context-roundtrip.test.ts",
+      "sha256": "D32E048C9AA20D748D79C3692EFB5A25C6441DA9580D7F855C98319D995FCA0C",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\gate6-canvas-roundtrip.test.ts",
+      "sha256": "C41AEC0C729A4ADE691F9FFD2DD908E231DFF8CF0DFBEA680EABCD17A4795D4C",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\gate3-roundtrip.test.ts",
+      "sha256": "8E3C36FC40C974D2C02840CB01E3F21F7257F5685A204060F9971F5AD36D5C84",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\verify-ev2-faults.mjs",
+      "sha256": "B3C4E432FA672FADE9136FE3DA29F1C5BEB16A480D07B2A43CF31A33A4F7C2AA",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\smoke-ev1.mjs",
+      "sha256": "F67AB87BD162C700D2685A18F7B904181EACE6F0725BF978BBB4EA0D2DE40B7B",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\runtime-ev3.mjs",
+      "sha256": "D8F64CADA2760E7910497921E38FD98AED7426099F1868E6E427311D5981ADFF",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\quality-ev3.mjs",
+      "sha256": "516495E80F3F5A76306AB384638DC970E5645976E0EEF26B0CF8A8621C5DAE9C",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\profile-ev3.mjs",
+      "sha256": "E94EE631AD3410F3A6A08449C327AD398993706E473624A5D50F441D9D4316EC",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\interactions-ev3.mjs",
+      "sha256": "019B2EC80683F7466D2D688594FFFDCD37F57DAB93D47525AE8EA22BF7FE52D2",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\ev3-fixture.mjs",
+      "sha256": "5DE6A6FAA90CDFF97D3AE02C7B50613ADAFA1A1A136753776F5F1E5B32949C1D",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\diagnose-ev3-paint.mjs",
+      "sha256": "E1EBBB4980027EDF4400C990FE2CCBD9FF69261A94DF4B874FE8B323C0DBDE7F",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\capture-gate9.mjs",
+      "sha256": "D56D2EF46548FE2F50E0C260EC24D2E2E3A416A8610D4C55519DB5D748D14920",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\capture-gate8.mjs",
+      "sha256": "62AC9486D17772C2AE25D780DBA83A87B529EF114872627D1201219F6B2E8C58",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\capture-gate7.mjs",
+      "sha256": "6CACFD45137FCA40D5BA19F193E181105A9017293987900B0E92BCB74108A613",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\capture-gate6.mjs",
+      "sha256": "8D2D5194E3E81753628710F48446C79327C074C2C2AE6589F21E9CBD7CD3309D",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\capture-ev3.mjs",
+      "sha256": "E01FF0B0D3ADBEA2C14AE895510F27E8D535004C3A8620633A5D414736CE4071",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\capture-ev2.mjs",
+      "sha256": "E58FFE69D1C882A27F6A99A601E2E0BBB4948051EAEC69CBF90D621AFF7AE2E3",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\capture-ev1.mjs",
+      "sha256": "1A04C6036E0314E2158450EB5A273B7F7146D280145ACF2380B9FF993FE2D1BF",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\scripts\\benchmark-ev3.mjs",
+      "sha256": "915CCF1F3171A2A17243B5CBC30A165FEBF4913298487985625357A0A155A2C3",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\application.test.ts",
+      "sha256": "96AE4F722DC15E9D040D9D646C83067156E4B92D7F0D90091E7E04C8005A7479",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\activity-projector.ts",
+      "sha256": "A4EEFEBDD1209BBEF21104039CC05FD3BC75BEE4502DA5677F0B744F70356DEA",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\activity-projector.test.ts",
+      "sha256": "82D5F0266438548541E8F14B89D76D997E1C02ECB31D7FCC0F467AA4761215DE",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\application.ts",
+      "sha256": "842D7F7DC016BA1DE5C5FD109917CDDA71B33BAD148B83D362DD3AAEC221A959",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\ev3-canvas-structure.test.ts",
+      "sha256": "6A7F9CE8DB4974B3312A5A701233EEFF4CB5F6810BBE8F0249E311C7B8AA815B",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\handoff-state.ts",
+      "sha256": "3D1879CBA2DEF9E1B0CE68E895BB7D34A899CBB487004FD5988A8238C0A99463",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\gate7-schemas.test.ts",
+      "sha256": "C9013F6502080AC404BA20E51B7E30BEF4958C21467F1DF70356E1DE256881AC",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\entities.ts",
+      "sha256": "F202BC1858E854536A32822EBE1811E9F4B8BA63E478E21B3F2CDFAE2C401B7C",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\canvas-structure.ts",
+      "sha256": "CA45D2BE1C369F5985593C68709D3C53B8F1C7BFB9C4CD010570FA0AC3240E61",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\canvas-schemas.test.ts",
+      "sha256": "CEA40CEB6DECBFE4E79CFF8F50C08E6FEB9DF066A0231C46D2EB260B741ADC38",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\canvas-constants.ts",
+      "sha256": "D0499CDAC692192C5BD8FFE0362B70D54A3A80BFED97FBF65AF41BFA1BD41495",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\browser-policy.ts",
+      "sha256": "A326743AF8CCA77509E8286E948F0F37B6E1BD47D719A9AC564F9D065E06A9D0",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\browser-policy.test.ts",
+      "sha256": "52A1BFA16D0E58610F3177536493EE7FD7ECDA14EDDA0276D00796843B60CEEC",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\schemas.ts",
+      "sha256": "743DE046A30D5FB606CAE9C928CE6A0341985E33E74F6B39AEEE686D9B80C0E1",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\schemas.test.ts",
+      "sha256": "B09D2C2E5AE82B52AFEECA9BF3D8B2F169B417F24A55E4BA432CCF3123ADCB41",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\run-state.ts",
+      "sha256": "BA9E99149C16F34D24274A77F5518E0453BABB40D9F32D87A81624C946E8A05E",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\index.ts",
+      "sha256": "C86CC4A47BBBF941B171796207BBE9F682B9D2E08406D21FC4A3B77D2F6280FB",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\state-machines.test.ts",
+      "sha256": "B630401FFB75D046EAF3822316179894DA718C0D9E4DB07AEE8CC28F16B3DCBA",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\session-state.ts",
+      "sha256": "34441CB922CA3872AA7D51278B0C78CE159DD51E918CD725AC978FCC01E9A49F",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\usage.ts",
+      "sha256": "77F91A1CA5F70C365CAAC5ED6F559E6EB13743C7E1C2CCF4AB387DC98A894801",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\domain\\src\\work-session.ts",
+      "sha256": "0EF401F03E3B7A72957466D9E94D9217A41209C550D25BD6AA47F3B64B2E2DF2",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\graphql\\src\\index.ts",
+      "sha256": "BDF887E72CFFCE87F3649CCC1D3739C3FCD73638AC59CAB916C78B55E608B899",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\graphql\\src\\gate7-api.test.ts",
+      "sha256": "A986335F504BAEF59BFC8DC7672D0D59C6C15CFD919ED52CDE7D8DB54BFCE706",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\graphql\\src\\api.ts",
+      "sha256": "EDCC61DFA38478D86AAF523FEF3D57D361DDBFD5871AF09CF6D0FCE8E75EC4CD",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\graphql\\src\\api.test.ts",
+      "sha256": "ED5B650FA6318548C2944B991C37893EF45D09479CD65407B692699B57625C2F",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\graphql\\package.json",
+      "sha256": "ACA17058C00E052EDA8C583969B1809377492D3E78C12119E05EDFCDC9234A96",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\canvas-structure-repository.ts",
+      "sha256": "4467825FCF6E4C44E7C1C4289AA1369089504E1575C24ABB676509EE53E158E4",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\canvas-repositories.test.ts",
+      "sha256": "8CEA9189883D2D99A18067AC870CF794E261A2A013CC0E4AFC2F0D1FBC1BCD99",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\browser-repositories.test.ts",
+      "sha256": "B73F2179093A51ABCC0003DC755A24848247DF3D155ACA9BFEED3B202A7805E7",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\package.json",
+      "sha256": "17AAEDB46EAA85A9CA52CEAC92934A0E274B5CFC637661BA829263B889FC4C8A",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\context\\ContextInspector.tsx",
+      "sha256": "03DAFED55C1AC1ACFD6563954FB08BA1AFE8D3D7FD84B05F412D804A75E547AC",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\context\\ContextHandoff.tsx",
+      "sha256": "6DFC70F2F89E0ED3B713B4340B23F3EE41523F96485BD0B30D4883FB157ED387",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\context\\context-model.ts",
+      "sha256": "1D9B9C107017AB94428A67D93B585E73D0C98C6E762DC96C1D0B18E55E3C6A31",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\context\\context-model.test.ts",
+      "sha256": "D0DF6FAF3B00696C7EE0DDCBE2D9F7D8408BE0B30CEDA4635788FE6FDC60A1B5",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\context\\BrowserInspector.tsx",
+      "sha256": "7D9D182DD1381C8202FAFCE65E964DB6160951FFDB7017716F2E65685B62E7C7",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\command-registry.ts",
+      "sha256": "729C646A85C7C697459FF0907EF16F77E368EB79786CC3483D7F465FEA4E4845",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\command-registry.test.ts",
+      "sha256": "42D1051BC5E4E4360F9B04AC9B36B6291C43DAA1C41E110E81D1C1C4A75BA62D",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\navigation.css",
+      "sha256": "F31C8D1516933D1A32830E34E6B214988BC8C2C21F1EDB78F0B183984A876701",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\schema.ts",
+      "sha256": "F8DF0964F1A9987FC742FF317D981B628FA49A817B6A2ABEA918A20B30148EA0",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\styles.css",
+      "sha256": "16137EDA8C8218B8D5146C8C4915453A59BBA8253F83DF1F917EAB374BE01BDB",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\repositories.ts",
+      "sha256": "0C0F7064E769FA7B475481282ED67875062C1B62DF292BCA34E6722820BADAD3",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\persistence.test.ts",
+      "sha256": "B980C0CAF4860F5CC3A3BDB0B8F96C0FA71944889949DD4362D1EBC1DF616ECD",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\index.ts",
+      "sha256": "C3DD98C72AB8FF948856C9550ADAB1AB298124C3A6D815CBF38535629F266FD6",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\navigation-repository.ts",
+      "sha256": "3339838E76679FA900B888955D20E762E2A2B221333F1088D89DD0B3F118FA3F",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\database.ts",
+      "sha256": "688DE2B2D6A7E16E9205321AA98649C019403B5B37275E7BF3DB24E00D010493",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\migrations.ts",
+      "sha256": "A7B1A42CD7FB16D3047710A9861D56675C49DEF3BD75DD7BB1F664F8C838DAF7",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\src\\context-surface-repositories.test.ts",
+      "sha256": "DA04ECDEAFDACD01E65B823AADEF8C9D62EA10B34D6AA917BD1A0618793F64EA",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\package.json",
+      "sha256": "BE3E962E428998389CC6DC7DA86BBFA71419571ABEA264C191ADE584CF02F242",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\browser-security.ts",
+      "sha256": "29EFC50FF48629AC73DF7055A9726E0583A7CF7A6F2F1D3D55353CD073614ADD",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\browser-security.test.ts",
+      "sha256": "9023D20F5ABCD7A15085D4C4EA4C03BD5C22DB50D07E92CBE5163ECC6973CBDB",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\browser-runtime.ts",
+      "sha256": "41BFAC9844DABB0B46897132286CB4D6CB711A7F205C04C539D0D27CDF74E00E",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\browser-ipc.ts",
+      "sha256": "66D0AAF27C6A57FA1F2B6BD6F0902E14FC72219271C163ED969CBDAA543EE88F",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\browser-ipc.test.ts",
+      "sha256": "DE00D1DDEE4B3C32F99A7C8D0D14ACB9DDBD9FFAD2FED032D2464A14C48B11DF",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\appearance-ipc.ts",
+      "sha256": "C2586DF05F3999D27E59630CEDFCD5B4E1E201081F8BFBCF32F316E361F64B84",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\appearance-ipc.test.ts",
+      "sha256": "1E6D616DD25CCC78860CB104D97DCA72F7B118C1F73DBEBE5072C01DF49F8FDF",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\canvas-ipc.ts",
+      "sha256": "11EEA8FB0AA4F5630F969CE783B8A08888FF699AA1906D945E4C9368B8319EA7",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\canvas-ipc.test.ts",
+      "sha256": "CE3DA79AD345A5387952A7901F3467F48663B1F0E33EED4DFA073365DFA74CF7",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\canvas-structure-ipc.ts",
+      "sha256": "2F8A7773D16EA733C1A34012C991C07B01A199DC93B2F3946DD34EA676C3F754",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\canvas-fixture.ts",
+      "sha256": "57FC41EA7EBDA3534EC9E9B6CCD5164CDB988D973B791E7E8D71DCCC3898F548",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\canvas-structure-ipc.test.ts",
+      "sha256": "0648937CA3935FAD2E35ECD59BF32282A41811E8C1F808ABEF8C7B95495537BE",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\canvas-fixture.test.ts",
+      "sha256": "F3F68691666F5D068F31BEF34C9421FDE9105A574A4B72AEC143C189325F3E88",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\shared\\theme-palette.ts",
+      "sha256": "BEC6FB50860C66563F0E50239CF19BA3DEB9C84401EFD05179F3257DBFC7E614",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\NavigationDialogs.tsx",
+      "sha256": "79370B63251D9B40C0F3CDEE14FFD685B39E89121A14C36D4CF81A0C8703A810",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\session-flushers.test.ts",
+      "sha256": "F5DB40F24CE3993DBB4B1BB8B8D7AD2F42507E56260535958A04E12CAE8BF894",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\context-ipc.test.ts",
+      "sha256": "8FBEDB5E526577AE2EE7812B559784AF0F6A9883B9B3ECA6C7A5A60B621A2DCE",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\context-ipc.ts",
+      "sha256": "2A374BA6C220575CA722B05DE98F81C1E2D6AF0B3C2BC44F7BC6430DD0D20774",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\App.tsx",
+      "sha256": "F47A7BAE808007E8FEB815DBE41DA6092CEB95A571881BD428553DE105706A37",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\continuity-close.test.ts",
+      "sha256": "47C665DCDBA4B10179C15C45D1C5E806974A9D749DF909C055EB84211F309A90",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\useNavigation.ts",
+      "sha256": "DC1755A22B594E7EBBB6427F168F6CFFB2D61B7B26448C18E458CB513835B765",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\Sidebar.tsx",
+      "sha256": "0A8043A967A34E3DF775EF8C4D7BC76276366784697FEE9FCE9C889D96267FDC",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\SessionContext.tsx",
+      "sha256": "C39DB10881FAC23BE710D74D625BEB8B357E0C4407FFEDA91A9063C00A694C82",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\session-mutations.ts",
+      "sha256": "C32A3F81A82C0E014E60F92C8828403EA08155283B901B0D89BD539C9D3D4546",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\session-mutations.test.ts",
+      "sha256": "326DE76D28D45553DFEA8B2E62B305CD362C7F4D3120372E7677B2FACFD48AF3",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\navigation\\session-flushers.ts",
+      "sha256": "03E6A35992EBADDEC24C3701AEA85F76E4C5FDD33A3CB96537D7F189C8D0483E",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\index.ts",
+      "sha256": "31F66E9141A0C0DCF4D261409E17AA6B79F1DD749BFB3546D075DD22A6B20D6A",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\ev3-runtime-fixture.ts",
+      "sha256": "F2DB79E4845F9FE23683B81E46608C8C73258139D31DB330211FBCD99011E2C6",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\ev3-runtime-fixture.test.ts",
+      "sha256": "99E9F05092EDB2913D6BAE76B22F877D6C7200C3C71DECC57283AAE08377336A",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\continuity-close.ts",
+      "sha256": "F51E75F0415A6807A6BC23D9073112E1165D52683949338C8D9EEF806E0ED9DF",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\navigation-ipc.ts",
+      "sha256": "B839E880C5F18AE693565ACA67BE49AC9EF07F57EF2BAA36B7636C6345916DEB",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\navigation-ipc.test.ts",
+      "sha256": "477F2CBC97656FF9C70456C896C93D4092AF900D110E1163A0994B46D794CC2A",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\usage-ipc.test.ts",
+      "sha256": "CEB1230930DA7C227D138C12D0C4DE9D1878D32FD6E5128E297FB062366CDCC9",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\usage-ipc.ts",
+      "sha256": "9B482FCC2E783C7BB74698FC0C851B86438BAF7B980AD6CE64033ABA54FFD00C",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\window-options.ts",
+      "sha256": "F33A5C284F55FD51968D38B57B701795DF59268BAAC4226A6DA7CB27A024DB84",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\main\\window-options.test.ts",
+      "sha256": "28A7EECD37AA4ED8B0257E2A6B1E0A72DC0E8A2D19E6CCC3EE99AD5E13B3638A",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\appearance\\useAppearance.ts",
+      "sha256": "7DFBA8B078D1481D40C5600AD668E9581E7B9B511424030F58AFFECE1EEEC04C",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\appearance\\tokens.css",
+      "sha256": "A23790670DCC748C8EC5AC31D789147D0C36B67CD54995DCAD092BCDB4BE9E35",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\appearance\\primitives.css",
+      "sha256": "0383625348452084D18265C8BF085CEE9BF86600F3A43EB576FE9C4F13F097D8",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\appearance\\fonts.css",
+      "sha256": "EC0F24F3F0A18548710251ED8A83953FCD8AC17F03EF39FF6CBF2C057EE01E70",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\appearance\\AppearanceSettings.tsx",
+      "sha256": "C08887E4BE7DF9561E3B10535C0AAFDC6F18DA56FEE02C6925DD8D88E9A4A7A9",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\appearance\\appearance.ts",
+      "sha256": "E36C3D0CB6AA36EBD02B54A198518723F506468B15C165F2713633A99B48B87E",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\appearance\\appearance.test.ts",
+      "sha256": "F2B9AE70B1B21D8D5498ADE3D17F7A391DE7D1B322317F1D366731FE7A2AFF34",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\core\\src\\fixtures\\ev1-schema.sql",
+      "sha256": "DD217E144ADC98AFD6CE53FFF41E68C69FDC2F66C2228BE38CB65B76C02C68D7",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\canvas-service.ts",
+      "sha256": "EFBF336ACB5E08565A8132DDAA17E7273BB44E74D3D982207D7DCE00887A2B50",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\canvas-service.test.ts",
+      "sha256": "E01925F1682CF5015A15D10959FB1E44EC080BEB08388247ED8F9DC89EB1EA72",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\browser-service.ts",
+      "sha256": "069A909B08EA6CD0DB6ADCEAFB2BA00561DF7608D44C95B200D5DEA23EE40BF4",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\browser-service.test.ts",
+      "sha256": "2F619A10E870D088945B170CCE7E9133D459662569E3988DABBDA2146B2DB504",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\context-handoff-service.ts",
+      "sha256": "A1EA4518AFEF83F404A3BC9FD24095EE873B2589BDF3211981E5235E821CDD68",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\canvas-structure-service.ts",
+      "sha256": "5E4E30259E81F93DADA49F35B7A2E22E6D8632A1888DC00330C8D2B64C8037CF",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\context-service.test.ts",
+      "sha256": "AD38CA383A67BB0BA205CBDF7A0C96DF9286C0FBE36F0ED209F135992460EC98",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\context-service.ts",
+      "sha256": "E536F32B9634706359D4A32653356C75C53DA2E696498785813D7E0A75F813D3",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\context-surface-service.test.ts",
+      "sha256": "DFECDDD4111817C2467D30DDCA566002CE1441949EB552B07A1FAC5AB80D75FF",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\persistence\\drizzle\\0000_gate_1_foundation.sql",
+      "sha256": "FBD66C2BB9519E5537BC98BF2BAB8CAEA688FAED72BF0B49E30ADC5F2D927041",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\structure-commands.ts",
+      "sha256": "CCD35EF427FBA7D38FF1CE62FA3330C9FE24657EE1B6DEE4E4844ED0BDAB8B91",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\structure-commands.test.ts",
+      "sha256": "12C334AE715B6329FF3705068E3B713046669B4FE710740B15478C94385A6C6E",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\SemanticEdge.tsx",
+      "sha256": "C46E2ADF59CEE33660109CA0540AD7D0CFC508EF760662666FF3EBC6CCFB9BDE",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\NodusNode.tsx",
+      "sha256": "7CD148088AB88ACBE7ABE62ED1C6BB5058B319F719ADB3B834B3BA94E4473DDD",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\EditorContext.tsx",
+      "sha256": "7DAEB6586AA1A15B82A44B689863D550F7C0EE4E2D1D7C6BEC90F3CC4C5C5175",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\editor-store.ts",
+      "sha256": "123767633DDE229A6A6AA27FF57D6CE66E584B62679C5C02F3935F57103812D6",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\editor-store.test.ts",
+      "sha256": "AADEA1228C92FC89732D3CD77FA6978A96AEE28A22FCD5FB23CE27D0FD358524",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\CanvasWorkspace.tsx",
+      "sha256": "C14E39D29BBAB3FDB450C325C5B4AF7E494453F19599CF74D1CD4176355A75ED",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\CanvasTools.tsx",
+      "sha256": "E1FF53D77F9FBA44DE10DD25BE7756C505503B9C72367D1F9D20AC0D86F15747",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\CanvasSurface.tsx",
+      "sha256": "2FF4AA66CA48839EC39C0CEF23414543BAE58B5D62932454188FD744885BF410",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\CanvasMinimap.tsx",
+      "sha256": "FB3DD7A04A19B280D918FEE832D87D7B07A498A928D95D50912909F879D5AA5D",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\CanvasFrame.tsx",
+      "sha256": "E603618F0B229601C53B2BB28F6170BB0820A7888B7BAC3D3EB9A1F92443C337",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\canvas.css",
+      "sha256": "53154582F8D2F649A552AF580E8037C447C0FD4F6D2D08EA5027072966C6289A",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\canvas-model.ts",
+      "sha256": "CF8B8AB2EB0EF12C183D75EB7614998A72725EBB79C441BA9A04A16AA69AA751",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\canvas-model.test.ts",
+      "sha256": "FBF9DFBB9A0BF6B70A7847580381082254D2DD5929C8D305D9AB3BCE9F1580A6",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\canvas-autosave.ts",
+      "sha256": "8BAA3C47CB10AA83A35711552CF20DA981BFA2965F85E93201DFD4F16F131065",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\canvas-autosave.test.ts",
+      "sha256": "564FB8927EDE276E85FFF28678A13226949766CD47F42580ADB8A396AA9B6853",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\background-grid.ts",
+      "sha256": "6C827F305A3E264405C61AB1A4599782E64CF2D5972EF24F833E0309786A4767",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\canvas\\background-grid.test.ts",
+      "sha256": "6EE25D0817D17C4914ECB1847113367E468BAE22D0804825EEF35925FCC90F72",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\run-service.ts",
+      "sha256": "82809FF55C922308EB5F393EE79F56C94506E7D1750952B89DF86C54DC80C887",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\index.ts",
+      "sha256": "2FBB7BF0B0A643A96D9ABC4758B4F560400B6A93CB2E5BD56A557EC5F8F8374B",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\handoff-service.ts",
+      "sha256": "1ABABE8D5984192D7DDA60E3E91F9E4E10207BBC7874881F4B154683F3D9392C",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\git-service.ts",
+      "sha256": "5E367F8742FC8808D258CE9D872D00DBC937573288C9A11FB3403219352DBB1C",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\usage-service.test.ts",
+      "sha256": "FAE4F637BA975963914FC5A9B4C852495FAC08A0398AC6A789462D262E0740BC",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\services.test.ts",
+      "sha256": "CBC3EDA70845002C940F70219FFBABFC5F7A866B4143434F04FB63B25616E490",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\usage-service.ts",
+      "sha256": "5542674ED729A6E752B6CA461FBC394DA2125DE9725F379D3F10340FE4D6754C",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\work-session-service.ts",
+      "sha256": "0CF99B7DC9A55BA7585C01947D431389ECA488F8EED869C013460D9953578655",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\git-service.test.ts",
+      "sha256": "7DA2F818A65DF67AE781AAA7E3F3E4C0B081DDDE7F974C7ADE9A2B4A01EC9029",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\conversation-bridge-service.ts",
+      "sha256": "3F6D3A5E8181DBE2D23238175D13389F8D67BEDCAE054CA5E942BAF4C95E7355",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\conversation-bridge-service.test.ts",
+      "sha256": "517EDB2EC84D3FFD79FBB1D07C7E54FA88EC77F01D455702A1A315CB86C9C589",
+      "operationalMatch": true
+    },
+    {
+      "path": "packages\\orchestration\\src\\context-surface-service.ts",
+      "sha256": "C92324FE38D8EFE7603661FE9C4BC8A035976F7D90390648132046F953A11A0E",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\src\\usage\\UsageView.tsx",
+      "sha256": "11F571E2AB808BC990E7BDE6A5CE367ABF9F570FFB6775274F4E4C1BDE9AC3A3",
+      "operationalMatch": true
+    },
+    {
+      "path": "apps\\desktop\\electron\\preload\\index.cts",
+      "sha256": "A2C55DCD93ED77A5E6CAA528341B3954609DEEDABB28E0C46AE64B4F9F26264C",
+      "operationalMatch": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "68035DC426BE6DC8CEDC86ABD02C0D8FB3866CC3C9E031830FEA581887FD739C",
+      "operationalMatch": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "84FC1DF78234C4BECBBA8C09F3C513549D1C9E61221D84C242B39EC95810C16C",
+      "operationalMatch": true
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "sha256": "C89AF133A21EA92F97279B9A596C4BB0DE864F87F80CEB649455068C0B667C61",
+      "operationalMatch": true
+    },
+    {
+      "path": "tsconfig.base.json",
+      "sha256": "50D7DE842C8A6BFD7F12503C1EAF226010F7075EF070C3BDBA4CC55D6614A82F",
+      "operationalMatch": true
+    },
+    {
+      "path": "eslint.config.mjs",
+      "sha256": "336D5AE8514BAC2CAD85B9D42589181BD8512BDD1D724080F3CBDA2F0D208DB1",
+      "operationalMatch": true
+    }
+  ],
+  "build": [
+    {
+      "path": "apps\\desktop\\dist\\index.html",
+      "sha256": "2DCE08FC9903CD7850326D627AE7596B8D23FCB9223171425E8DB90B01AC95B9"
+    },
+    {
+      "path": "apps\\desktop\\dist\\assets\\geist-latin-ext-wght-normal-DC-KSUi6.woff2",
+      "sha256": "824F485B5D26E2F2DA3C2B236132ECE1BC8E4E43373452950BB0E40548B4313F"
+    },
+    {
+      "path": "apps\\desktop\\dist\\assets\\geist-latin-wght-normal-BgDaEnEv.woff2",
+      "sha256": "19F9C92546AA300C312235E3125AF1B81394D8DB9A4BC4A425CD5B641D2D54E1"
+    },
+    {
+      "path": "apps\\desktop\\dist\\assets\\index-C2VuHXpZ.js",
+      "sha256": "DDA0B069AB15BDD2226619C723C1AC85107611DC81C3C99132AFE4F62B9FC1C3"
+    },
+    {
+      "path": "apps\\desktop\\dist\\assets\\index-Dm98vH5e.css",
+      "sha256": "F4936B19F5F6371BA160047444F5C6CC19AA1D3A98E74ADE4AF807B6173EFF7D"
+    },
+    {
+      "path": "apps\\desktop\\dist\\assets\\jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2",
+      "sha256": "79BFDAB9BA467E26EEA4122E6F2567E188DD8A09A8C730D501FC487C4AB99C6E"
+    },
+    {
+      "path": "apps\\desktop\\dist\\assets\\jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2",
+      "sha256": "18BE452724BFDC236C074CA94A249A7F41A86752C7D04AB258CE9ED5651F6A7E"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\appearance-ipc.d.ts",
+      "sha256": "7F34F98DE350A3E804984816546DC81AAEABA7F4818FA7EA7DABB257DFDFA4E9"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\appearance-ipc.js",
+      "sha256": "FFF7499AA11F8327752F1CE56D0D0DA5F7241DBFC48878B6883381945C43846E"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\appearance-ipc.js.map",
+      "sha256": "5D06D96297B676C5A9DE21EC1EA3A945DA1BA6869C6F80F999552F3EFEAD14B7"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-ipc.d.ts",
+      "sha256": "CDD69F689E4A7E2A6C976A27C00D763149D6F2DAD8FF54C968B2291FAF199FC1"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-ipc.js",
+      "sha256": "2B0B8D7BC676823028CACAA887EC7ADE698FC774246F199D3C573C09FB0B77D5"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-ipc.js.map",
+      "sha256": "EEF91489F934976064D9DB5F16B305C5FE4D35F33478FB60B89C0C3ACFDCE1D6"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-runtime.d.ts",
+      "sha256": "FC5EA1B57AC017FAAFCD9979EAB078374440299DF703D1322E8882259BDFED5C"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-runtime.js",
+      "sha256": "DCFF00739A3E1015CC66A4A441661E866D46FB52E93E727FB1E913246F52271B"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-runtime.js.map",
+      "sha256": "B8FF3DDB1EFA63379C5CAE77DABD4CB147754A09D29278C205E3798A4B69B889"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-security.d.ts",
+      "sha256": "5E7AE14E04684595975AB471C99D5631948E2D20D7117D22E4BCDBE41AF7ABD3"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-security.js",
+      "sha256": "A6DCD2A043161FD33CCFE05916B5C4AA3EFA90690FE8A84F7BB6C01621DF3D15"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\browser-security.js.map",
+      "sha256": "E9BE53C4C85DC5ACC2A559E3ED976BA87906D9BCFE930C87979C842399257DAF"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-fixture.d.ts",
+      "sha256": "189D0003547111C4C14057AC4371666981989EE4C1618E4DAE2DBADAC3D3BF5B"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-fixture.js",
+      "sha256": "6FFA297C1DE3E4D767E1A3028738608062679492A2BEFD18FA1B465B639F554D"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-fixture.js.map",
+      "sha256": "ACB0CF87693EF38F4EB7CC47653E42168EF35837A2260BACB0ABB121EDDE08B5"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-ipc.d.ts",
+      "sha256": "1DF69FA674C3E95431989379A52249B753670B5EC76FDE566F857F14A0969F56"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-ipc.js",
+      "sha256": "47E1201AF1D997DC07E7D7BD19A8A084DF6978B13B344706FA9843D01B4F2EEB"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-ipc.js.map",
+      "sha256": "EFDCB696815AD247AA9A78FF8D6291F85D56778979ACDE76A2F166AD3A03AD70"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-structure-ipc.d.ts",
+      "sha256": "9B766DD5CEE701ACE2FB113FD7C6F171028DF80845DB5A7A4B33F4A21AE6C868"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-structure-ipc.js",
+      "sha256": "CA47DFB7305B1C6256BE7E630C7F27DC18738159E65BBDB9A48F9D7544C8E785"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\canvas-structure-ipc.js.map",
+      "sha256": "AB13559B6BE6D4ABB915FF82DFACD4B734E356A2F7AF92869329B25E4FFFFE2B"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\context-ipc.d.ts",
+      "sha256": "5A1FA42B84846E4737FEE5E54CE5B01C774863ACA476356EAAF7E59700F86A34"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\context-ipc.js",
+      "sha256": "8A93BD4672ECC48F48BA1D2F5A64ED902B995DF9564837E1888FECEEBB380B4D"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\context-ipc.js.map",
+      "sha256": "EA2A316BF43DD99708191131F51B8C89866C2F16EADAC169903398157F48DFCE"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\continuity-close.d.ts",
+      "sha256": "962BCF8C8F5CBB5236DC6B067C6ECDE761082686EA415D6491E477AC554CECFA"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\continuity-close.js",
+      "sha256": "DFF7D3CEC3ABAF240A963A7F6A84196806266FAD9DC53F6E86E039150DCFB443"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\continuity-close.js.map",
+      "sha256": "331D9F397DE79EF468FCB4301ED5D2FB6A80F7D97B543E235B7EFE38A480F0CE"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\ev3-runtime-fixture.d.ts",
+      "sha256": "A1675D026D32FE74D1E75AB9DFA1D5292CC867B9BF75F4D706D2B2FDFA11F91F"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\ev3-runtime-fixture.js",
+      "sha256": "285C10185CD67C0B7AD2F764E234D911787B906EBABBCC3833F51BD4466CF5CB"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\ev3-runtime-fixture.js.map",
+      "sha256": "8DB9A5A0260E5E2BD23620DC9E7B56D253AEF50AB0F3E7273757A11FD6C7AA35"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\index.d.ts",
+      "sha256": "8E609BB71C20B858C77F0E9F90BB1319DB8477B13F9F965F1A1E18524BF50881"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\index.js",
+      "sha256": "634F1AE00F8E37B3A349137AA5668423A2E4D80F57DE8F316BBB3E90039DF033"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\index.js.map",
+      "sha256": "F3FABBF4CB20611340DF73ADF22B716E4E69714CE710F0A6C7521CB2A6116643"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\navigation-ipc.d.ts",
+      "sha256": "8CC11EE490097BE2646330C6F640344D2C37102A6C3C9DDE0883635673E0282C"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\navigation-ipc.js",
+      "sha256": "4826D6E2B2A0EEDD7D7FE39A8993371C40778CFC395BB624B9E632EF30B08DD7"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\navigation-ipc.js.map",
+      "sha256": "6F0BDD86C96FC1A6CE3796125D048210C6A6512ED74D072672D99808E11B42D3"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\usage-ipc.d.ts",
+      "sha256": "9A4F14D57E7E0726FEFE1BFB65BB583ECD36AD4121919095BDDB5387ED1D544D"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\usage-ipc.js",
+      "sha256": "0FF8278493214F7C00B562CD3F60AA28DE4A36B763384F7F86A53BDB79532D73"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\usage-ipc.js.map",
+      "sha256": "DB877AFBA4DF8DDF149ED556D9EFC0C22FCA3D078EDC40D836800365ED4ACD95"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\window-options.d.ts",
+      "sha256": "0A6AD2E33939F6429686C2E25A99A66F267A77957DDCD2CCBA0A7923ECD7A5F6"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\window-options.js",
+      "sha256": "A036D12F3D67B475A0CC33E6E5656158136A5B1CF4ECDEF2DF42CDC17A59DC78"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\main\\window-options.js.map",
+      "sha256": "934FF0FE13FE9C5A5D8A9BC306F1163CCEAB4329F8A3971CFF282AAEF7FB0AA9"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\preload\\index.cjs",
+      "sha256": "F9EB51713487D005756E519E0754C1665E691D31DF82889A1B7D199BD64FDBFD"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\preload\\index.cjs.map",
+      "sha256": "5F5183917D3BBE568F6B38F10E6295D70FD766F0B5FFA16F471BB727A938981E"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\preload\\index.d.cts",
+      "sha256": "8E609BB71C20B858C77F0E9F90BB1319DB8477B13F9F965F1A1E18524BF50881"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\preload\\index.d.ts",
+      "sha256": "8E609BB71C20B858C77F0E9F90BB1319DB8477B13F9F965F1A1E18524BF50881"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\preload\\index.js",
+      "sha256": "E024CE5B454B2444CA653A87708DFEB84B70A0F47AC269DACF82312AB6D57D7C"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\preload\\index.js.map",
+      "sha256": "50C1E0AABB2CB311B304054189FE5E26DD990D8DDDFC51176C56031A14533592"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\shared\\theme-palette.d.ts",
+      "sha256": "C56FEA78C1A3B8980307F3A30593D5ECB7188E17B96E4F8BD2F2786C5A6068A3"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\shared\\theme-palette.js",
+      "sha256": "12252ACF21BE90E92462826FC988E1B860D348A48F95DEFBEF1339099B168802"
+    },
+    {
+      "path": "apps\\desktop\\dist-electron\\shared\\theme-palette.js.map",
+      "sha256": "65F471BCB43A40A046268275F48287C8055C7A23A446EC411B60D53F5BB5986E"
+    }
+  ],
+  "documents": [
+    {
+      "path": "IMPLEMENTATION_LEDGER.md",
+      "sha256": "A7573A8F59AFE5C57B5179394C1DBC5C9AAAD766BA80F20EE15D856F6C204AD5"
+    },
+    {
+      "path": "docs/evolution/EV_GATE3_REPORT.md",
+      "sha256": "0C1363C559CA4AC79B2C64B65F4D79E895B994A8AC746AD440BD8CE4DBFB8BBB"
+    },
+    {
+      "path": "docs/evolution/EV_GATE3_PROGRESS.md",
+      "sha256": "1FEB200A0D86FEE84454A8F48DBC48CED94371191075F3BFD1081539CE23BD6B"
+    },
+    {
+      "path": "docs/evolution/EV_GATE3_PLAN.md",
+      "sha256": "8C26AAEF14B5B26D3FA328CC986AEDD0B90F1D744ADD20063A8C9F7E89BE5ADC"
+    },
+    {
+      "path": "docs/evolution/EV3_PERFORMANCE_FIX.md",
+      "sha256": "AD26C225D1285D12226586B3780332C5E42FC343F2404A16E5122AF42B21BA0D"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\frame-selection.png",
+      "sha256": "033EAC70DCAD8C43C14190DBD89D111C2D3771810A92FDFEF47CC90A8E43D42A"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\graphite-comfortable-expanded.png",
+      "sha256": "EA9DC219EF33F1657EF10FFCD8663D0B90EC8FE00B2694F1143F7D3C323E9754"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\graphite-comfortable-rail.png",
+      "sha256": "F37AFC75307701DB7ABFFC422EDFC290DE0EC250DBD4AB1C79429EF5234DC82B"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\graphite-compact-expanded.png",
+      "sha256": "F86D6F8BDE4D08A2C0D08DB3234B59DD89AEF7E0AEAB6DBCAFDCE7FDF5BC2347"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\graphite-compact-rail.png",
+      "sha256": "9242D3A37FA3351523FB15CC9987DA734B112790B8A19D36012E49275A983A96"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\graphite-spacious-expanded.png",
+      "sha256": "C0FA1FB1EA57BA52164CD330BB30E276287E47F368ABD069928407240E567669"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\graphite-spacious-rail.png",
+      "sha256": "A1264E55B7A07236D98A90D2A1530F28E0B2A3F9E68A09A58FFFA4631658FAE5"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\light-comfortable-expanded.png",
+      "sha256": "033EAC70DCAD8C43C14190DBD89D111C2D3771810A92FDFEF47CC90A8E43D42A"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\light-comfortable-rail.png",
+      "sha256": "0399F26C47AFD2F25D754B8A65D95EC5A9318047149CBCA266E0D22B7530C33A"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\light-compact-expanded.png",
+      "sha256": "AA20051F8151C1EC3D05B0485F7B9132395149EC3A4CE7F1612A5DCCACE8AFC9"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\light-compact-rail.png",
+      "sha256": "7EA020D932CEC728708773D816E2B46B95A0A4A0874FCEAC795527083144F156"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\light-spacious-expanded.png",
+      "sha256": "302F6D3DB8F2565C603C81E36406599F9000B67A7485B49EA6D10F782CE346A0"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\light-spacious-rail.png",
+      "sha256": "F75A803A290166E58C1A9C4E7A9E9D6DC532EB44530BE54C45FAFEA9FF0DDC9B"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\narrow.png",
+      "sha256": "2C3AB62C0B40E5955DCD85ABF0CB044B7A7F973D62105C79D5D3E59A087B74DF"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\reduced-motion-focus.png",
+      "sha256": "33BB0FE26C3F8F32062060E9D1EE62439DF1BEBFCA7D731B2F16261D22BE4A05"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\restart.png",
+      "sha256": "130EB7F3D6A5D778CA8C2F967F2877B254F5F764E2797FC67358CE00F8780FF8"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\result.json",
+      "sha256": "95500F7C04E31C26DC59218C1DFB68782080C8AB77E6A355513AFE6B2CEFBBAB"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\true-black-comfortable-expanded.png",
+      "sha256": "C9B349FB7A77E8E9B53EC1844C2278733809B38AB4A3A915F100CD71BF19F7BA"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\true-black-comfortable-rail.png",
+      "sha256": "E73B73939ABE34FAC327233E67657B53B19D3B92314E443706764275C74E4F27"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\true-black-compact-expanded.png",
+      "sha256": "A2660ED5A9571A6EB8279B08F0817F1015ACD426D037215A58515A35433A834C"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\true-black-compact-rail.png",
+      "sha256": "5EC89A57CBD3C1EAF139D3347F91DFA9A3C9547D289E403E63B454DC4BC900A4"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\true-black-spacious-expanded.png",
+      "sha256": "4F909EB2E7D100F490DCF2C07E1BF4DA674220AA34AC7C9E4956ADC7107AE1B2"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\2026-09-08T09-27-47.254Z\\true-black-spacious-rail.png",
+      "sha256": "E9109DD8C92EAFC76C219856E7E7341988430665D6A290EBBDB1CE7F621A58F6"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\normal-before-frame.png",
+      "sha256": "96482F6CD3F782B35182DBDA5588DF2BBD63A8A57DF0204ADE0578A9409475E9"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\normal-frame-target.json",
+      "sha256": "2A3D6472358739D7294142FE10C74ABDED07D980A60BDDA8416A39B4B32CF1E8"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\normal.png",
+      "sha256": "90D441A5BCDDE04C8C57A49C591138FCAB14FBEEDEF48DEBA3EB4E32AA659729"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\reference-before-frame.png",
+      "sha256": "BFEBA2C5421D57DABA70E8398A5C33C7413B3D025848DEA85599D0FAE2627F3B"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\reference-frame-target.json",
+      "sha256": "97DF8F023BE018E949A7DBF313170BF403DB04D10965645D587EB02EAAEC5FE5"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\reference.png",
+      "sha256": "7A3B4D9F6D6AD3807C190D11DFEED6C0890590CF52872A02568100736F7B4232"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\result.json",
+      "sha256": "0713A86AF66C4AEFA106AF518233419B35BCC519482F99A5F4FA966DCA71BFED"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\stress-before-frame.png",
+      "sha256": "75347383C34787A6A8166A6E34E97F904C9E5E40FD5F09079131B0F1FC0989B7"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\stress-frame-target.json",
+      "sha256": "8884A23EB8948106561821BAC693CE8263F38BCBAFBC3426F3D3AF6C5853A72A"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T04-49-20.251Z\\stress.png",
+      "sha256": "D4CA84EF1DC87D83E722AF1B05F3E46C9CDC13CC3376338064E25DF8BE6FEA23"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\normal-before-frame.png",
+      "sha256": "8FBEC3CDA2C39206B749BF04DD41711ED0EDB0E8BF088259FAB7616C567BB034"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\normal-frame-target.json",
+      "sha256": "2F1EF7A193F91A0BE338C1D05EF812780D064666E32C6BA870B688AE9CE8A61D"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\normal.png",
+      "sha256": "C7F827E323F39FCA848A39B9EC6C12728CD908EAB45CAEA94F9F0F2C1D3A2865"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\reference-before-frame.png",
+      "sha256": "564853B887A2274D91D3BA337104082EE7C36E7565209765848C0E7B1398AD02"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\reference-frame-target.json",
+      "sha256": "7A71F1A474A91ED887CB49D24F47EF77D337844C3197E83B1F7C273AF58A183E"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\reference.png",
+      "sha256": "3DC1DB522AE9E4B8E7F89A75745848356434E0E00A8D6DFBDDB4D0894224BB32"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\result.json",
+      "sha256": "A8F6CC31C175B4BC78AC063BEED7B60D2DE9BD0EDBCD31C9A64F2A7F1DCF1342"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\stress-before-frame.png",
+      "sha256": "3AF52A8439343FA8C550D45AAF9198CDF807DEEDF891E859B3A7562DF74A33FC"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\stress-frame-target.json",
+      "sha256": "5CEFC71CAC667667B6583F236332602DA814EA42E570AA62101FC542B99FF8B2"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-28-27.036Z\\stress.png",
+      "sha256": "AF1DD2D8B3A6490D58CCDA982F8FF8FCA170F08CD774A9A4EE8B4EA04C198B90"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\normal-before-frame.png",
+      "sha256": "E93B1B13B8814EC5735F99D6B2F1C9FDE7A9D50DDA3A454B40AEA8692C7406EB"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\normal-frame-target.json",
+      "sha256": "D3FCD13F3DD169727D567F7D4ECA83AB45A94ECE8D74A70F9EA97F4F5D60C633"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\normal.png",
+      "sha256": "27FD0C71273874CE0741388FFB38BB77E3DA96CEBD58E6C044CAA6157AADFC07"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\reference-before-frame.png",
+      "sha256": "73631BBA9E62B91F9E97B3FC1DBC92A87157B8DF031F3383C4A3F080BC9AEA26"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\reference-frame-target.json",
+      "sha256": "D636753A9DED2BC5D25B40938664EAA67EBA9FE1B78439F5D80942D62255A3F8"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\reference.png",
+      "sha256": "A1977F0DD99FEF6B29D9C4AB88758D94C848905469777AB0EADFEB05C4209D92"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\result.json",
+      "sha256": "634456D1B989628E17EEECDD7261BBD4BDE47B5675744AEFF0F4163AAB6AF67F"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\stress-before-frame.png",
+      "sha256": "928C1E1FB2E61EECDA888D9D31550CD3266F18A12632B893ED603E6CAAC491E9"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\stress-frame-target.json",
+      "sha256": "93E4AC99E97DE436AA9A932763516965E56ADFC08FA279E9F1269C0AE16DFBB7"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-29-25.728Z\\stress.png",
+      "sha256": "5E5F75716129F7484C75CF3788B290293B2D18FEFD823EF968A4D2A7D5286655"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\normal-before-frame.png",
+      "sha256": "30E878609A2E8E46E0426C8DEAA56BA88318B2286F2E7614023A81D70A092E8A"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\normal-frame-target.json",
+      "sha256": "26D41CBCB138182D59994EEF9F98ECF187E0240EADB55258B8094FBDBA1C1EF2"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\normal.png",
+      "sha256": "68AF26CBB63B6513106A339DB18BA7818EB4E46EC5FE0D3BCD376F1E7B530B4E"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\reference-before-frame.png",
+      "sha256": "F2EE4EA0E149B57B24521C764FE91131F86C1166E8782EFA2571EDE20AE63923"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\reference-frame-target.json",
+      "sha256": "1E95DCB792E612F54DF1C2730ACD0E3254343FEC5D8FB7BFA19032F46A836CCF"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\reference.png",
+      "sha256": "F1CD74D8CA6B8F7FD2E4FC0FF78D6108CE173D1CFA303173F5706286E9C608CC"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\result.json",
+      "sha256": "4AA7EF546E9590B26DC879D3D6837F873BFE0792B88A7C394B7E314F1B419124"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\stress-before-frame.png",
+      "sha256": "E6F7A4F2A777F810507A2B3E417D6CAB5F241D58C519E4FE1F40D551874147B9"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\stress-frame-target.json",
+      "sha256": "F3327A26C05C73E254837EC30D814D9C4A6DB1D65C9159847E06E7B7746879E7"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-30-20.718Z\\stress.png",
+      "sha256": "C28682DD96BF8730779AA7ED4E5FF84659BFB5941195A6E840244F8418AE32DB"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\normal-before-frame.png",
+      "sha256": "716B51F2556F61BF54F6DDB58DB8B98A9CE81C66D7012C65B75A15E2586B78ED"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\normal-frame-target.json",
+      "sha256": "6A03913DA95FB74D5DCF314CD2FC055355A4A6821ECD61D67CDB9665FEDF709D"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\normal.png",
+      "sha256": "3CC575565E0356C2F8342C965AB2D7C8D3D03EB1B7AE22E1282C3EF8E94FEB1F"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\reference-before-frame.png",
+      "sha256": "944D25597F5FBFE44D23A8302D4B3B9B93BFB1841DF16DB59654EBFB830156BA"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\reference-frame-target.json",
+      "sha256": "0E4E04018D1C5CF0306D4838B2344F5BFFE87AB67E28A7EF09910462A64475F9"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\reference.png",
+      "sha256": "5A00D587F7A86AED055E594604CCB5E721B79176824807ECFBBD549A6A8A210B"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\result.json",
+      "sha256": "4593AB85CBCAC51B58FABBF2233DC6548A2DBAF2AC8D5F8FD574B47D79D2A7FD"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\stress-before-frame.png",
+      "sha256": "F24004ECF899581BBDBC90110DBA36EC181BC75A65398945C097BF0C19CDE605"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\stress-frame-target.json",
+      "sha256": "ECEC17E5CD4C148EEC56B480A6DA5638E6A7B12B96782F7608E7A1F517B4B27C"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-31-15.426Z\\stress.png",
+      "sha256": "2B40ECCF2AD36A614C29D63CEDC1CD96B8E0ECD96039D860C9742A6D396D3BD2"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\normal-before-frame.png",
+      "sha256": "96EE4C94BA64E005C3EB79FA02FA1898D58B6B7583784FC0F9DFF7360DE86584"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\normal-frame-target.json",
+      "sha256": "BFB1AC14BD428E265BFFBCB470929E3A7A44D545D9A9BE992FAE5B5F89473F9B"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\normal.png",
+      "sha256": "F4E15B2D76EC0DAC6190308A2E44D46EA1B7B3B7BEF3E8EFEB312D55F254F68E"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\reference-before-frame.png",
+      "sha256": "22D1031A174167890FF86456C0F1EA0BEFDB9743DF5F2B645CB7A9AF2F80776F"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\reference-frame-target.json",
+      "sha256": "BE64154BBC0C015157296D1323B23ABEE24FF8A34366108227B97AC146149C0E"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\reference.png",
+      "sha256": "BF85D2DAFC20EBF3557B95523125EFF1634E673FA51C0B02E597908CBA3142B8"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\result.json",
+      "sha256": "6A439681A3938ACEB5F6737ED5ADEF8673D62476864DC3102F417AB8CF0B4103"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\stress-before-frame.png",
+      "sha256": "E09D8FD5C2E07330E6585E97638BABF107E4FD19E5B2B8A45E2872DC087675BB"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\stress-frame-target.json",
+      "sha256": "9D09A3134EF35617B87B2EA36763F51EF9185DB283CD3A2E2ECABE320BC5199B"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\benchmark-2026-09-08T09-32-10.236Z\\stress.png",
+      "sha256": "92BC5216A30F1EC1EC084B1753E63468924FFCDCB037DF627D6DCC4D62F6C89C"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\interactions-2026-09-08T09-27-37.782Z\\interaction-checks.png",
+      "sha256": "60610E9EAE2251B1E0BB41D3D2A272DA7D23EE6C9E8093D9A21E156C8664E789"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\interactions-2026-09-08T09-27-37.782Z\\multiple-frames.png",
+      "sha256": "A42E5C1EBD2CAAF2385D65C908B6DA4395005D833F3929E947898E92896BB7A9"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\interactions-2026-09-08T09-27-37.782Z\\result.json",
+      "sha256": "6A43D5E7CE26C6B9252E0266B2B6A008802D2C1FB2842B18837BA56F8B2A787E"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\0-interactions-ev3.log",
+      "sha256": "D3988336E37F31DC4FCBF06AD019862D9206F70B2A2385AD152E18E0F372C250"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\1-capture-ev3.log",
+      "sha256": "BAFC64D658A314A465948808F54D1F085026E7AB76E749D65A34E56EA155F15D"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\2-runtime-ev3.log",
+      "sha256": "AE838AB43323DA5796050AA1BD2C77135EB2D219B138C8D2C5C865E2692D829C"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\3-benchmark-ev3.log",
+      "sha256": "36E9895B31030C65C4FA76208F0F90D035CF11D385484024BDF8E209D2D994EE"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\4-benchmark-ev3.log",
+      "sha256": "55588A0F7F1BB3BF449A34A9B36709967C2B43CD81875E9158B3AF37B70E6690"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\5-benchmark-ev3.log",
+      "sha256": "1E3EEFBEFB1AA9739C3D8C11AB32E2634A954EDFE723E67E8FF6C72C3B5C10B5"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\6-benchmark-ev3.log",
+      "sha256": "825069CF90BB156D29B08DDFA7889DE43AF2714108A64BB10EA269696D47A6E5"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\7-benchmark-ev3.log",
+      "sha256": "1B6C59A3580618348C80B689D7B2124F9DCD6C2246609229DD663106DE8379B2"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-final-2026-09-08\\runs.json",
+      "sha256": "9128800CA1FD11D256843912BC6008F8CEDA19DBBAE63D9412205E6F30CFD8DE"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\canvas.css.before",
+      "sha256": "53154582F8D2F649A552AF580E8037C447C0FD4F6D2D08EA5027072966C6289A"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\EV_GATE3_INTEGRITY.json.before",
+      "sha256": "66954F26375812E88A14DB534924AB415C185703FE340B23E78217F0152F80A7"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\EV_GATE3_REPORT.md.before",
+      "sha256": "C9E2CE969B49D5A62DD6C8E37E40B9A01B04975E5DC605013E92867E30E604AB"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\final-summary.json",
+      "sha256": "ED22C628E92BC25C82317C5C85C55BD0AC029B624DF732B5793C46D716A28341"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\historical-hashes.json",
+      "sha256": "DE0989A288FC3430057619243112B734AA0A777772F3EC3BABC70BDEC7A73B74"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\IMPLEMENTATION_LEDGER.md.before",
+      "sha256": "40999B060216E4C5C7B6B93F94FD90E44EB1E033C921B6D755B288A7A87D0D38"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\independent-review.md",
+      "sha256": "193A1CE18477EE0EDAF91690D59D62C2C89E7D64D4C40EC5BB014899308B4701"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\perf-edge-build-2026-09-08.log",
+      "sha256": "AF920F4F817DE17D8F15F3D2359375F5AECCA9FD10E60D4E86BE55203219ED85"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\performance-fix-2026-09-08\\electron-smoke\\roundtrip.json",
+      "sha256": "DF5842670B302FD12A213BAC32CFBBA6DBCC1BCA3D950F4B51EADF3F62EFE2B4"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-38-25.560Z\\layers.json",
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-38-25.560Z\\renderer.cpuprofile",
+      "sha256": "B3A12DAFF2EBAD75737D74EDD8AFE9D4D87003FABA18C534F4F4AB7769BC8FFD"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-38-25.560Z\\renderer.trace.json",
+      "sha256": "2B0642EC76CCF859D6A7836BECE9B140C5ADB99D614DB111DFE3DACFEAA65C12"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-38-25.560Z\\restored.png",
+      "sha256": "F390289C69CCB2CF534C26B108076CF952B6D996E9B455A913F02986F257CD23"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-38-25.560Z\\result.json",
+      "sha256": "F87B31A1617553292E98FD1804173827F374419B76295D69261CACA070FFD586"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-38-25.560Z\\trace-summary.json",
+      "sha256": "4D6D96E233F878D001ABC5154AEB1CECCAF3D0B6A07F1FF0516746E87216C4E8"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-41-58.399Z\\result.json",
+      "sha256": "2A1246C1B7CA7DC28BC764FB3FE51CBD381743E017977677B21CE4F9815E02E7"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-44-51.929Z\\layers.json",
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-44-51.929Z\\renderer.cpuprofile",
+      "sha256": "C2BD61F90B5BB135B5B979A4833D4498C32951F414B433697070F1F1B7D850EC"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-44-51.929Z\\renderer.trace.json",
+      "sha256": "6F36363C8E6C28CE382BB34627E3B875B54021531F75271BA4944AAA17E08DD6"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-44-51.929Z\\restored.png",
+      "sha256": "0CAFA7086CDCF0A4335AC02DD2FBD90757DA576735EE359B168EBC7568EC3366"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-44-51.929Z\\result.json",
+      "sha256": "081CB41D90C40894903AB2953EE2500ED346D8BC5F27F493FA2FED8688D783FF"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T04-44-51.929Z\\trace-summary.json",
+      "sha256": "C33EA467CDC517493FA1CA139D4A0571B685E2B5628C8EA0E1A8D1DF4C6CE945"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T09-18-49.962Z\\restored.png",
+      "sha256": "62F9BD33817BDBE002619A330BDDDF65493E9A144E572EBB8587FAB35B2EA055"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T09-18-49.962Z\\result.json",
+      "sha256": "16AB2B3F07479EA07E758D24319A279A1D4E1A08E60F2A89F811422817325407"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T09-21-37.652Z\\restored.png",
+      "sha256": "1F229EF5C5D224C1952DD0912764F19F522B01A707B7551BAFFCD43628ECCCAC"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\profile-2026-09-08T09-21-37.652Z\\result.json",
+      "sha256": "20CC833543D74E463AA7DB4460533CFAF5BF2B844F9457DB9FAD07D827AA0A17"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\build.stderr.log",
+      "sha256": "C00D92B1F26B6694754E10A3F1B9BD13BE06537F1E4F2499D30B74AECA99EF24"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\build.stdout.log",
+      "sha256": "3812077899975B2DEDC857CA684C6A78ABFEE5E1CE9D9B8B7C3EA0E045369584"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\lint.stderr.log",
+      "sha256": "B543827CE56A63357C629028555ECEC2CC964DDA33DBBF2A9A2872B1A2AB20F8"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\lint.stdout.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\result.json",
+      "sha256": "BDD3CCF8502AC0CA69C17928D3E85977AE5F157B5097D573785B865010C5152D"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\smoke.stderr.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\smoke.stdout.log",
+      "sha256": "887BB3CDDF043C78A22ED732368BC38B11395127ABC36C078A00CCE99B1C7C34"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\tests.stderr.log",
+      "sha256": "576EAF3324E6B99E8AEA9358AE5E850AB02EE5B7EC844E7C9E311DEE7EC083BF"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\tests.stdout.log",
+      "sha256": "9F9476ED1BEC333A3740594DE39EC1C13EF6826A2CEB81BF8C95A92198567312"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\typecheck.stderr.log",
+      "sha256": "D04AB58FABF5ADC66936D34447150C83BEC5D5FA2DCCA0B05D08B2756DCD5494"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\quality-2026-09-08T09-23-38.227Z\\typecheck.stdout.log",
+      "sha256": "3028ADD304F8BF94F90CE7FE38E6B67CF1C87CDB26458257552B52EF04E5C4DE"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\runtime-2026-09-08T09-28-07.828Z\\result.json",
+      "sha256": "D6FC773DE7898B165695D5D754B3E621E11DC9786F5B03D8A8533461CA560602"
+    },
+    {
+      "path": "docs\\evidence\\ev3\\runtime-2026-09-08T09-28-07.828Z\\stopped-restored.png",
+      "sha256": "8C92DB002887271FE70021A70D00C4CA5B9CAD5128ED29EA5025DE5351593145"
+    }
+  ],
+  "summary": "docs/evidence/ev3/performance-fix-2026-09-08/final-summary.json",
+  "remainingLimit": "Historical temporal variation unexplained; no new optimization retained; no cross-device/long-duration guarantee",
+  "ev4Started": false
+}

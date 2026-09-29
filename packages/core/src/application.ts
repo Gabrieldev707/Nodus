@@ -1,15 +1,19 @@
 import { randomUUID } from 'node:crypto'
+import { readFile, stat } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
-import { dirname, join } from 'node:path'
+import { dirname, join, relative, resolve } from 'node:path'
 
 import {
   transitionTerminalSession,
   type CreateHandoffInput,
   type CreateProjectInput,
+  type ActivityEvent,
   type Project,
   type ProcessMetricsPort,
   type TerminalSession,
   type CanvasRuntimeItem,
+  type CaptureConversationSelectionInput,
+  type NotificationCapabilities,
 } from '@nodus/domain'
 import { EventBus } from '@nodus/events'
 import { createNodusGraphQLApi } from '@nodus/graphql'
@@ -19,6 +23,9 @@ import {
   CanvasStructureService,
   ContextSurfaceService,
   ContextHandoffService,
+  ContextService,
+  type ContextSelection,
+  SourceService,
   BrowserService,
   UsageService,
   WorkSessionService,
@@ -27,7 +34,15 @@ import {
   GitService,
   HandoffService,
   RunService,
-  type NotificationPort,
+  StructuredRunService,
+  ExecutionProfileService,
+  ExecutableNoteService,
+  NotificationService,
+  PermissionService,
+  RecoveryService,
+  ProjectBundleService,
+  type ProjectBundleSource,
+  type NotificationPresentationPort,
 } from '@nodus/orchestration'
 import {
   ActivityRepository,
@@ -49,9 +64,19 @@ import {
   TerminalSessionRepository,
   NavigationRepository,
   CanvasStructureRepository,
+  SourceRepository,
+  ExecutionProfileRepository,
+  ExecutableNoteRepository,
+  NotificationRepository,
+  PermissionRequestRepository,
+  PermissionRuleRepository,
+  RecoveryRepository,
+  ProjectBundleRepository,
 } from '@nodus/persistence'
 import {
+  ClaudeAdapter,
   CodexAdapter,
+  GeminiAdapter,
   ProcessManager,
   WindowsProcessMetrics,
   ShellAdapter,
@@ -60,6 +85,7 @@ import {
 } from '@nodus/terminal-runtime'
 
 import { attachActivityProjector } from './activity-projector.js'
+import { EnvironmentService } from './environment-service.js'
 import { createCoreRuntime } from './runtime.js'
 
 export interface CoreApplicationOptions {
@@ -70,10 +96,21 @@ export interface CoreApplicationOptions {
     readonly logRoot?: string
   }
   readonly artifactsRoot?: string
-  readonly notifications?: NotificationPort
+  /** Legacy native host port retained for Gate 3/4 compatibility; delivery is invoked only by NotificationService. */
+  readonly notifications?: Readonly<{ notify(input: Readonly<{ title: string; body: string; projectId: string; runId: string | null }>): void | Promise<void> }>
+  readonly notificationPresentation?: NotificationPresentationPort
+  readonly notificationCapabilities?: NotificationCapabilities
   readonly codex?: CodexAdapterOptions
   readonly browser?: BrowserRuntimePort
   readonly processMetrics?: ProcessMetricsPort
+}
+
+function deepFreeze<Value>(value: Value): Value {
+  if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
+    for (const child of Object.values(value)) deepFreeze(child)
+    Object.freeze(value)
+  }
+  return value
 }
 
 export function createCoreApplication(options: CoreApplicationOptions) {
@@ -100,7 +137,16 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     results: new RunResultRepository(database.db),
     navigation: new NavigationRepository(database.db),
     canvasDocuments: new CanvasStructureRepository(database.db),
+    sources: new SourceRepository(database.db),
+    executionProfiles: new ExecutionProfileRepository(database.db),
+    executableNotes: new ExecutableNoteRepository(database.db),
+    notifications: new NotificationRepository(database.db),
+    permissionRequests: new PermissionRequestRepository(database.db),
+    permissionRules: new PermissionRuleRepository(database.db),
+    recovery: new RecoveryRepository(database.db),
+    bundles: new ProjectBundleRepository(database.db),
   }
+  const permissionService = new PermissionService({ requests: repositories.permissionRequests, rules: repositories.permissionRules, events, clock, createId })
   let detachActivity: (() => void) | null = null
   const usageService = new UsageService({
     listProjects: () => repositories.projects.list(),
@@ -109,11 +155,13 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     browserProcesses: () => options.browser?.managedProcesses?.() ?? [],
     listHandoffs: (projectId) => repositories.handoffs.listByProject(projectId),
     contextMetrics: (handoffId) => repositories.handoffs.listContextMetrics(handoffId),
+    listRuns: (projectId) => repositories.runs.listByProject(projectId),
     sampler: options.processMetrics ?? new WindowsProcessMetrics(), logicalCpuCount: availableParallelism(),
   })
+  const terminalLogRoot = options.terminal?.logRoot ?? join(dirname(options.databasePath), 'terminal-logs')
   const terminals = new ProcessManager({
     ...options.terminal,
-    logRoot: options.terminal?.logRoot ?? join(dirname(options.databasePath), 'terminal-logs'),
+    logRoot: terminalLogRoot,
     clock,
     createId,
     onSessionChanged(session) {
@@ -145,10 +193,28 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
   const shell = new ShellAdapter(terminals, clock)
   const codex = new CodexAdapter({ ...options.codex, clock })
+  const claude = new ClaudeAdapter({ clock })
+  const gemini = new GeminiAdapter({ clock })
+  const executionAdapters = [shell, codex, claude, gemini] as const
+  const executionAdaptersById = new Map(executionAdapters.map(adapter => [adapter.id, adapter]))
   const handoffService = new HandoffService({
     handoffs: repositories.handoffs, events, clock, createId,
+    artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'),
   })
   const conversationBridge = new ConversationBridgeService({ handoffs: handoffService, createId })
+  const conversationNodes = {
+    capture: (input: CaptureConversationSelectionInput & { readonly nodeId: string }) => {
+      const source = repositories.nodes.get(input.nodeId)
+      const destination = input.destination.id ? repositories.nodes.get(input.destination.id) : null
+      if (!source || source.projectId !== input.projectId || source.type !== 'CONVERSATION') throw new Error('Conversation node not found in project')
+      if (!destination || destination.projectId !== input.projectId || destination.type !== input.destination.kind) throw new Error('Conversation capture destination not found in project')
+      const connection = repositories.connections.listByProject(input.projectId).find(candidate => candidate.capabilities.includes('HANDOFF') && candidate.contextPolicy['explicit'] === true && (
+        candidate.sourceNodeId === source.id && candidate.targetNodeId === destination.id || candidate.direction === 'BIDIRECTIONAL' && candidate.targetNodeId === source.id && candidate.sourceNodeId === destination.id
+      ))
+      if (!connection) throw new Error('Conversation capture requires an eligible explicit Connection')
+      return conversationBridge.captureSelection(input, connection.id)
+    },
+  }
   const canvasService = new CanvasService({
     persistNode: (node, created) => canvasStructure.persistLegacyNode(node, created),
     projects: repositories.projects,
@@ -168,8 +234,15 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     diagrams: repositories.diagrams,
     git: new GitService(),
     events,
+    artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'),
     clock,
     createId,
+  })
+  const sources = new SourceService({
+    projects: repositories.projects, sources: repositories.sources, notes: repositories.notes,
+    diagrams: repositories.diagrams, results: repositories.results, git: new GitService(),
+    exportDiagram: (diagram) => contextSurfaces.exportDiagram(diagram), handoffs: handoffService, events,
+    artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), clock, createId,
   })
   const runService = new RunService({
     runs: repositories.runs,
@@ -178,13 +251,12 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     adapter: shell,
     artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'),
     git: new GitService(),
-    notifications: options.notifications ?? { notify() {} },
     clock,
     createId,
   })
   const contextHandoffs = new ContextHandoffService({
     nodes: repositories.nodes, connections: repositories.connections,
-    surfaces: contextSurfaces, handoffs: handoffService,
+    surfaces: contextSurfaces, sources, handoffs: handoffService,
   })
   const browserService = new BrowserService({
     projects: repositories.projects, nodes: repositories.nodes, sessions: repositories.browsers,
@@ -198,24 +270,73 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     adapter: codex,
     artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'),
     git: new GitService(),
-    notifications: options.notifications ?? { notify() {} },
     clock,
     createId,
   })
+  const claudeRunService = new RunService({
+    runs: repositories.runs, results: repositories.results, events, adapter: claude,
+    artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), git: new GitService(),
+    clock, createId,
+  })
+  const geminiRunService = new RunService({
+    runs: repositories.runs, results: repositories.results, events, adapter: gemini,
+    artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), git: new GitService(),
+    clock, createId,
+  })
+  const executionProfiles = new ExecutionProfileService({ repository: repositories.executionProfiles, adapters: executionAdapters, clock, createId,
+    permissionPolicy: (_projectId, executorId) => {
+      const capabilities = executionAdaptersById.get(executorId)?.getCapabilities()
+      return capabilities ? { sandboxModes: capabilities.sandboxModes, permissionModes: capabilities.permissionModes } : { sandboxModes: [], permissionModes: [] }
+    },
+  })
+  const executableNotes = new ExecutableNoteService({ store: repositories.executableNotes, events, clock, createId })
+  const executionContext = new ContextService()
+  const executionPreviews = new Map<string, {
+    readonly projectId: string
+    readonly noteId: string
+    readonly noteVersion: number
+    readonly itemId: string
+    readonly itemIdentityKey: string
+    readonly itemText: string
+    readonly noteConfigUpdatedAt: string
+    readonly advancePolicy: 'MANUAL' | 'ON_SUCCESS'
+    readonly config: Awaited<ReturnType<ExecutionProfileService['snapshot']>>
+    readonly snapshot: ReturnType<ContextService['compile']>
+    readonly expiresAt: string
+  }>()
+  const runServices = new Map([
+    ['shell', runService], ['codex', codexRunService], ['claude', claudeRunService], ['gemini', geminiRunService],
+  ])
 
   const reconcileProject = (projectId: string) => {
     const live = new Set(terminals.listLive().map(session => session.id))
     for (const session of repositories.terminals.listByProject(projectId)) {
-      if (['CREATED', 'STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status) && !live.has(session.id) && !codexRunService.ownsSession(session.id)) {
+      if (['CREATED', 'STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status) && !live.has(session.id) && ![...runServices.values()].some(service => service.ownsSession(session.id))) {
         repositories.terminals.update({ ...session, status: transitionTerminalSession(session.status, session.status === 'CREATED' ? 'STOPPED' : 'ORPHANED'), processId: null, updatedAt: clock() })
       }
     }
     browserService.reconcile(projectId)
     for (const run of repositories.runs.listByProject(projectId)) {
-      if (!runService.ownsSession(run.terminalSessionId) && !codexRunService.ownsSession(run.terminalSessionId)) runService.reconcileOrphan(run)
+      if (![...runServices.values()].some(service => service.ownsSession(run.terminalSessionId))) runService.reconcileOrphan(run)
     }
   }
   const workSessions = new WorkSessionService({ store: repositories.navigation, projects: repositories.projects, nodes: repositories.nodes, runs: repositories.runs, handoffs: repositories.handoffs, terminals: repositories.terminals, browsers: repositories.browsers, reconcile: reconcileProject, frameIds: projectId => repositories.canvasDocuments.get(projectId)?.structure.frames.map(frame => frame.id) ?? [], clock, createId })
+  const notificationCapabilities: NotificationCapabilities = options.notificationCapabilities ?? {
+    nativeSupported: Boolean(options.notifications), soundSupported: false, osDndObservable: false,
+    conversationResponseSupported: false, localOnly: true,
+  }
+  const notificationPresentation: NotificationPresentationPort = options.notificationPresentation ?? {
+    changed() {}, toast() {},
+    native(value) { return options.notifications?.notify({ title: value.title, body: value.body, projectId: value.deepLink.projectId, runId: value.deepLink.runId }) },
+  }
+  const notificationService = new NotificationService({
+    events, store: repositories.notifications, projects: repositories.projects, runs: repositories.runs,
+    results: repositories.results, terminals: repositories.terminals, handoffs: repositories.handoffs,
+    checklist: { get: id => repositories.executableNotes.getItem(id) }, notes: repositories.notes, nodes: repositories.nodes,
+    workSessions: { forEntity: (projectId, input) => repositories.navigation.forEntity(projectId, input) },
+    activity: { find: (projectId, eventType, occurredAt, entityId) => repositories.activity.findProjection(projectId, eventType, occurredAt, entityId)?.id ?? null },
+    presentation: notificationPresentation, capabilities: notificationCapabilities, clock, createId,
+  })
   const canvasStructure = new CanvasStructureService({
     store: repositories.canvasDocuments, nodes: repositories.nodes, projects: repositories.projects, clock,
     runtime: projectId => {
@@ -236,6 +357,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       return [...grouped.values()]
     },
     stop: async (projectId, nodeId) => {
+      await permissionService.authorize({ projectId, workSessionId: null, nodeId, runId: null, terminalSessionId: null, capability: 'PROCESS_TERMINATE', resource: `node:${nodeId}`, action: 'Stop processes attached to Canvas node', reason: 'User requested a bounded stop for this project-owned node' })
       reconcileProject(projectId)
       if (repositories.browsers.listByProject(projectId).some(session => session.nodeId === nodeId && session.status === 'CREATED') || repositories.terminals.listByProject(projectId).some(session => session.nodeId === nodeId && ['CREATED', 'STARTING'].includes(session.status))) throw new Error('Process is still starting; safe stop is not available yet')
       const sessions = terminals.listLive().filter(session => session.projectId === projectId && session.nodeId === nodeId)
@@ -268,6 +390,282 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     return updated
   }
 
+  const structuredRuns = new StructuredRunService({
+    clock,
+    createId,
+    profileSnapshot: profileId => executionProfiles.snapshot(profileId).then(deepFreeze),
+    profileName: profileId => repositories.executionProfiles.get(profileId)?.name ?? null,
+    adapterDescriptor: async executorId => {
+      const adapter = executionAdaptersById.get(executorId)
+      if (!adapter) return null
+      const capabilities = adapter.getCapabilities()
+      const availability = 'detectAvailability' in adapter && typeof adapter.detectAvailability === 'function'
+        ? await adapter.detectAvailability()
+        : { available: true }
+      return { available: availability.available, label: capabilities.label }
+    },
+    createHandoff: input => handoffService.create(input),
+    createSession: async (projectId, executorId, cwd) => {
+      if (!runServices.has(executorId)) throw new Error(`Run service unavailable: ${executorId}`)
+      const createdAt = clock()
+      let session: TerminalSession = { id: createId(), projectId, nodeId: null, status: 'CREATED', cwd, processId: null, logPath: null, createdAt, updatedAt: createdAt }
+      repositories.terminals.insert(session)
+      session = updateManagedSession(session, 'STARTING', null)
+      return session
+    },
+    authorize: (projectId, executorId) => permissionService.authorize({
+      projectId, workSessionId: null, nodeId: null, runId: null, terminalSessionId: null,
+      capability: 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${executorId}`,
+      action: `Execute structured Run with ${executorId}`, reason: 'Dispatch confirmed work to an external AI CLI integration',
+    }).then(() => undefined),
+    execute: async (executorId, input) => {
+      const service = runServices.get(executorId)
+      if (!service) throw new Error(`Run service unavailable: ${executorId}`)
+      let session = repositories.terminals.get(input.terminalSessionId)
+      if (!session) throw new Error('Structured Run terminal session not found')
+      try {
+        const result = await service.execute({ ...input, onDispatched: async event => {
+          session = updateManagedSession(session!, 'ACTIVE', event.processId ?? null)
+          if (input.handoffId) await handoffService.markSent(input.handoffId)
+          await input.onDispatched?.(event)
+        } })
+        session = updateManagedSession(session, 'STOPPING', session.processId)
+        updateManagedSession(session, 'STOPPED', null)
+        return result
+      } catch (cause) {
+        if (['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)) session = updateManagedSession(session, 'FAILED', null)
+        if (input.handoffId && repositories.handoffs.get(input.handoffId)?.status === 'READY') await handoffService.markFailed(input.handoffId, cause instanceof Error ? cause.message : String(cause))
+        throw cause
+      }
+    },
+    getRun: id => repositories.runs.get(id),
+    getResult: runId => repositories.results.getByRun(runId),
+    getSession: id => repositories.terminals.get(id),
+    hasFilesNode: projectId => repositories.nodes.listByProject(projectId).some(node => node.type === 'FILES'),
+    hasConversationTarget: projectId => repositories.nodes.listByProject(projectId).some(node => node.type === 'CONVERSATION'),
+  })
+
+  const execution = {
+    catalog: async () => (await executionProfiles.catalog()).map(({ capabilities, availability }) => ({ capabilities, availability })),
+    listProfiles: (projectId: string) => executionProfiles.list(projectId),
+    saveProfile: (input: Parameters<ExecutionProfileService['save']>[0]) => executionProfiles.save(input),
+    deleteProfile: (projectId: string, profileId: string) => executionProfiles.delete(projectId, profileId),
+    previewRun: async (input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string }) => {
+      const project = repositories.projects.get(input.projectId)
+      if (!project) throw new Error('Project not found')
+      let instruction = input.instruction
+      let snapshot
+      if (input.source.kind === 'HANDOFF') {
+        const handoff = repositories.handoffs.get(input.source.id)
+        if (!handoff || handoff.projectId !== input.projectId || handoff.status !== 'READY') throw new Error('Confirmed local Handoff not found in project')
+        instruction = handoff.instruction
+        snapshot = handoffService.snapshot(handoff.id)
+      } else {
+        const compilation = await sources.compile(input.projectId)
+        if (compilation.excluded.length) throw new Error(`Context compilation blocked: ${compilation.excluded.map(value => value.reasonCode).join(', ')}`)
+        const selections: ContextSelection[] = [{ id: createId(), type: 'USER_INSTRUCTION', ordinal: 0, included: true, content: instruction, source: { inclusionReason: 'EXPLICIT_RUN_INSTRUCTION' } }]
+        if (input.source.kind === 'NOTE') {
+          const note = repositories.notes.get(input.source.id)
+          if (!note || note.projectId !== input.projectId) throw new Error('Saved Note not found in project')
+          selections.push({ id: note.id, type: 'NOTE' as const, ordinal: selections.length, included: true, content: note.markdown, source: { noteId: note.id, inclusionReason: 'SAVED_NOTE' } })
+        } else if (input.source.id !== input.projectId) throw new Error('Project Run source does not match project')
+        snapshot = executionContext.compile([...selections, ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: selections.length + index }))])
+      }
+      return structuredRuns.preview({ ...input, instruction, snapshot, workspacePath: project.workspacePath })
+    },
+    startRun: (projectId: string, previewId: string) => structuredRuns.start({ projectId, previewId }),
+    runDetail: (projectId: string, runId: string) => structuredRuns.detail(projectId, runId),
+    runDiff: async (projectId: string, runId: string) => {
+      const run = repositories.runs.get(runId)
+      if (!run || run.projectId !== projectId) throw new Error('Run not found in project')
+      const artifact = repositories.results.getByRun(runId)?.diffArtifact
+      if (!artifact) return null
+      const root = resolve(options.artifactsRoot ?? join(dirname(options.databasePath), '.data'))
+      const target = resolve(artifact)
+      const location = relative(root, target)
+      if (location.startsWith('..') || location.includes(':')) throw new Error('Run diff artifact is outside artifact storage')
+      const info = await stat(target)
+      if (!info.isFile() || info.size > 2 * 1024 * 1024) throw new Error('Run diff artifact exceeds the bounded reader limit')
+      return readFile(target, 'utf8')
+    },
+    formatRunResult: (projectId: string, runId: string) => {
+      const run = repositories.runs.get(runId)
+      if (!run || run.projectId !== projectId) throw new Error('Run not found in project')
+      const result = repositories.results.getByRun(runId)
+      if (!result) throw new Error('RunResult not found')
+      return conversationBridge.formatResult(result)
+    },
+    note: (projectId: string, noteId: string) => {
+      const note = repositories.notes.get(noteId)
+      if (!note || note.projectId !== projectId) throw new Error('Note not found in project')
+      return { config: repositories.executableNotes.getConfig(noteId), items: executableNotes.reconcile(projectId, noteId, note.markdown) }
+    },
+    configureNote: (projectId: string, noteId: string, enabled: boolean, profileId: string | null, advancePolicy: 'MANUAL' | 'ON_SUCCESS') => {
+      const note = repositories.notes.get(noteId)
+      if (!note || note.projectId !== projectId) throw new Error('Note not found in project')
+      if (profileId && repositories.executionProfiles.get(profileId)?.projectId !== projectId) throw new Error('Execution profile not found in project')
+      const config = executableNotes.configure(projectId, noteId, enabled, profileId, advancePolicy)
+      return { config, items: executableNotes.reconcile(projectId, noteId, note.markdown) }
+    },
+    transitionItem: (projectId: string, noteId: string, itemId: string, status: 'TODO' | 'RUNNING' | 'DONE' | 'BLOCKED' | 'SKIPPED', reason: string | null = null) => {
+      const note = repositories.notes.get(noteId)
+      if (!note || note.projectId !== projectId) throw new Error('Note not found in project')
+      return executableNotes.transition(itemId, noteId, status, reason)
+    },
+    previewItem: async (projectId: string, noteId: string, itemId: string) => {
+      const now = Date.parse(clock())
+      for (const [id, entry] of executionPreviews) if (Date.parse(entry.expiresAt) <= now) executionPreviews.delete(id)
+      if (executionPreviews.size >= 100) executionPreviews.delete(executionPreviews.keys().next().value!)
+      const note = repositories.notes.get(noteId)
+      if (!note || note.projectId !== projectId) throw new Error('Note not found in project')
+      const item = executableNotes.reconcile(projectId, noteId, note.markdown).find(candidate => candidate.id === itemId && candidate.active)
+      if (!item) throw new Error('Executable checklist item not found in current Note')
+      const noteConfig = repositories.executableNotes.getConfig(noteId)
+      if (!noteConfig?.enabled || !noteConfig.profileId) throw new Error('Executable Note requires an explicit Execution Profile')
+      const config = deepFreeze(await executionProfiles.snapshot(noteConfig.profileId))
+      const compilation = await sources.compile(projectId)
+      if (compilation.excluded.length) throw new Error(`Context compilation blocked: ${compilation.excluded.map(value => value.reasonCode).join(', ')}`)
+      const snapshot = executionContext.compile([{ id: item.id, type: 'USER_INSTRUCTION', ordinal: 0, included: true, content: item.text,
+        source: { noteId, checklistItemId: item.id, executable: true, inclusionReason: 'EXPLICIT_CHECKLIST_ITEM' } },
+      ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: index + 1 }))])
+      const previewId = createId()
+      const expiresAt = new Date(now + 10 * 60_000).toISOString()
+      executionPreviews.set(previewId, { projectId, noteId, noteVersion: note.version, itemId, itemIdentityKey: item.identityKey, itemText: item.text,
+        noteConfigUpdatedAt: noteConfig.updatedAt, advancePolicy: noteConfig.advancePolicy, config, snapshot, expiresAt })
+      return { previewId, projectId, noteId, itemId, instruction: item.text, snapshot, executionConfig: config, advancePolicy: noteConfig.advancePolicy, expiresAt,
+        warnings: ['Confirmation uses this immutable context and execution snapshot.', 'Changes to the Note or selected Profile require a new preview.'] }
+    },
+    executeItem: async (projectId: string, noteId: string, itemId: string, previewId: string) => {
+      const entry = executionPreviews.get(previewId)
+      if (!entry || entry.projectId !== projectId || entry.noteId !== noteId || entry.itemId !== itemId) throw new Error('Execution Handoff preview not found in scope')
+      executionPreviews.delete(previewId)
+      if (Date.parse(entry.expiresAt) <= Date.parse(clock())) throw new Error('Execution Handoff preview expired; preview again')
+      const note = repositories.notes.get(noteId)
+      if (!note || note.projectId !== projectId || note.version !== entry.noteVersion) throw new Error('Note changed; preview again')
+      const noteConfig = repositories.executableNotes.getConfig(noteId)
+      if (!noteConfig?.enabled || noteConfig.profileId !== entry.config.profileId || noteConfig.advancePolicy !== entry.advancePolicy || noteConfig.updatedAt !== entry.noteConfigUpdatedAt) throw new Error('Execution configuration changed; preview again')
+      const profile = repositories.executionProfiles.get(entry.config.profileId)
+      if (!profile || profile.version !== entry.config.profileVersion) throw new Error('Execution Profile changed; preview again')
+      await permissionService.authorize({ projectId, workSessionId: null, nodeId: repositories.notes.get(noteId)?.nodeId ?? null, runId: null, terminalSessionId: null, capability: entry.config.executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${entry.config.executorId}`, action: 'Execute confirmed checklist item', reason: entry.config.executorId === 'shell' ? 'Start a project-owned shell process' : 'Dispatch work to an external CLI integration' })
+      const currentItem = executableNotes.reconcile(projectId, noteId, note.markdown).find(candidate => candidate.id === itemId && candidate.active)
+      if (!currentItem || currentItem.identityKey !== entry.itemIdentityKey || currentItem.text !== entry.itemText) throw new Error('Checklist item changed; preview again')
+      return executableNotes.execute(itemId, noteId, async (item) => {
+        const project = repositories.projects.get(projectId)
+        if (!project) throw new Error('Project not found')
+        const config = entry.config
+        const instructionContext = {
+          ...entry.snapshot.items[0]!, id: item.id, content: item.text,
+          source: { noteId, checklistItemId: item.id, executable: true, inclusionReason: 'EXPLICIT_CHECKLIST_ITEM' },
+        }
+        const created = await handoffService.create({ projectId, source: { kind: 'NOTE_CHECKLIST_ITEM', id: item.id },
+          destination: { kind: config.executorId.toUpperCase(), id: null }, instruction: item.text,
+          context: [instructionContext, ...entry.snapshot.items.slice(1)].map(contextItem => ({ ...contextItem, included: true })) })
+        const service = runServices.get(config.executorId)
+        if (!service) throw new Error(`Run service unavailable: ${config.executorId}`)
+        const interactive = executionProfiles.getAdapter(config.executorId).getCapabilities().supportsInteractiveInput
+        let session: TerminalSession
+        if (interactive) session = terminals.spawn({ projectId, nodeId: null, cwd: project.workspacePath, columns: 120, rows: 30 })
+        else {
+          const now = clock()
+          session = { id: createId(), projectId, nodeId: null, status: 'CREATED', cwd: project.workspacePath, processId: null, logPath: null, createdAt: now, updatedAt: now }
+          repositories.terminals.insert(session)
+          session = updateManagedSession(session, 'STARTING', null)
+        }
+        try {
+          const result = await service.execute({ projectId, terminalSessionId: session.id, handoffId: created.handoff.id,
+            cwd: project.workspacePath, instruction: item.text, contextSerialization: created.snapshot.serialization, executionConfig: config,
+            onCreated: async run => {
+              await events.publish({ type: 'VALIDATION_STARTED', occurredAt: clock(), payload: { projectId, runId: run.id } })
+            },
+            onDispatched: async event => {
+              if (!interactive) session = updateManagedSession(session, 'ACTIVE', event.processId ?? null)
+              await handoffService.markSent(created.handoff.id)
+            } })
+          if (interactive) terminals.terminate(session.id)
+          else { session = updateManagedSession(session, 'STOPPING', session.processId); updateManagedSession(session, 'STOPPED', null) }
+          await events.publish(result.status === 'COMPLETED'
+            ? { type: 'VALIDATION_PASSED', occurredAt: clock(), payload: { projectId, runId: result.runId } }
+            : { type: 'VALIDATION_FAILED', occurredAt: clock(), payload: { projectId, runId: result.runId, reason: `Exit code ${result.exitCode}` } })
+          return { runId: result.runId, handoffId: created.handoff.id, success: result.status === 'COMPLETED', ...(result.status === 'COMPLETED' ? {} : { reason: `Exit code ${result.exitCode}` }) }
+        } catch (error) {
+          if (interactive) {
+            if (terminals.listLive().some(live => live.id === session.id)) terminals.terminate(session.id)
+          } else if (['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)) {
+            session = updateManagedSession(session, 'FAILED', null)
+          }
+          if (repositories.handoffs.get(created.handoff.id)?.status === 'READY') await handoffService.markFailed(created.handoff.id, error instanceof Error ? error.message : String(error))
+          throw error
+        }
+      }, entry.config.profileId)
+    },
+  }
+
+  const environmentService = new EnvironmentService({
+    platform: process.platform,
+    shell: terminals.getCapabilities().shell,
+    getProject: id => repositories.projects.get(id),
+    git: new GitService(),
+    catalog: () => execution.catalog(),
+    listProfiles: projectId => executionProfiles.list(projectId),
+    listTerminals: projectId => repositories.terminals.listByProject(projectId),
+    listBrowsers: projectId => repositories.browsers.listByProject(projectId),
+    listRuns: projectId => repositories.runs.listByProject(projectId),
+    listRunResults: projectId => repositories.results.listByProject(projectId),
+    listChecklistItems: projectId => repositories.executableNotes.listByProject(projectId, true),
+    getNote: noteId => repositories.notes.get(noteId),
+    listRecentActivity: (projectId, limit) => repositories.activity.listRecentByProject(projectId, limit),
+    snapshotUsage: () => usageService.latest(),
+    interruptTerminal: async sessionId => {
+      const session = repositories.terminals.get(sessionId); if (!session) throw new Error('Terminal session not found')
+      await permissionService.authorize({ projectId: session.projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: session.id, capability: 'PROCESS_INTERRUPT', resource: `terminal:${session.id}`, action: 'Interrupt managed terminal', reason: 'User requested interruption of a project-owned process' })
+      terminals.interrupt(sessionId)
+    },
+    stopTerminal: async sessionId => {
+      const session = repositories.terminals.get(sessionId); if (!session) throw new Error('Terminal session not found')
+      await permissionService.authorize({ projectId: session.projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: session.id, capability: 'PROCESS_TERMINATE', resource: `terminal:${session.id}`, action: 'Stop managed terminal', reason: 'User requested termination of a project-owned process' })
+      terminals.terminate(sessionId)
+    },
+    stopBrowser: async (projectId, sessionId) => {
+      await permissionService.authorize({ projectId, workSessionId: null, nodeId: repositories.browsers.get(sessionId)?.nodeId ?? null, runId: null, terminalSessionId: null, capability: 'PROCESS_TERMINATE', resource: `browser:${sessionId}`, action: 'Stop isolated Browser session', reason: 'User requested termination of a project-owned Browser process' })
+      return browserService.close(projectId, sessionId)
+    },
+    logRoot: terminalLogRoot,
+    activityTargetNodes: (activity: readonly ActivityEvent[]) => {
+      const projectId = activity[0]?.projectId
+      if (!projectId) return new Map<string, string>()
+      const nodeIds = new Set(repositories.nodes.listByProject(projectId).map(node => node.id))
+      const terminalsById = new Map(repositories.terminals.listByProject(projectId).map(session => [session.id, session]))
+      const browsersById = new Map(repositories.browsers.listByProject(projectId).map(session => [session.id, session]))
+      const runsById = new Map(repositories.runs.listByProject(projectId).map(run => [run.id, run]))
+      const handoffsById = new Map(repositories.handoffs.listByProject(projectId).map(handoff => [handoff.id, handoff]))
+      const checklistItems = repositories.executableNotes.listByProject(projectId, true)
+      const checklistById = new Map(checklistItems.map(item => [item.id, item]))
+      const checklistByRun = new Map(checklistItems.flatMap(item => item.runId ? [[item.runId, item] as const] : []))
+      const checklistByHandoff = new Map(checklistItems.flatMap(item => item.handoffId ? [[item.handoffId, item] as const] : []))
+      const noteTarget = (noteId: string | null | undefined) => noteId ? repositories.notes.get(noteId)?.nodeId ?? null : null
+      const checklistTarget = (item: typeof checklistItems[number] | undefined) => noteTarget(item?.noteId)
+      const targets = new Map<string, string>()
+      for (const event of activity) {
+        if (!event.entityId) continue
+        let target: string | null = null
+        if (event.entityType === 'Node' || event.entityType === 'Note' || event.entityType === 'Diagram') target = nodeIds.has(event.entityId) ? event.entityId : null
+        else if (event.entityType === 'TerminalSession') target = terminalsById.get(event.entityId)?.nodeId ?? null
+        else if (event.entityType === 'BrowserSession') target = browsersById.get(event.entityId)?.nodeId ?? null
+        else if (event.entityType === 'Run') {
+          const run = runsById.get(event.entityId)
+          target = run ? terminalsById.get(run.terminalSessionId)?.nodeId ?? checklistTarget(checklistByRun.get(run.id) ?? (run.handoffId ? checklistByHandoff.get(run.handoffId) : undefined)) : null
+        } else if (event.entityType === 'Handoff') {
+          const handoff = handoffsById.get(event.entityId); const candidate = handoff?.destination.id ?? handoff?.source.id ?? null
+          target = candidate && nodeIds.has(candidate) ? candidate : checklistTarget(checklistByHandoff.get(event.entityId) ?? (handoff?.source.kind === 'NOTE_CHECKLIST_ITEM' && handoff.source.id ? checklistById.get(handoff.source.id) : undefined))
+        } else if (event.entityType === 'ExecutableChecklistItem') {
+          target = checklistTarget(checklistById.get(event.entityId))
+        }
+        if (target && nodeIds.has(target)) targets.set(event.id, target)
+      }
+      return targets
+    },
+  })
+
   const projectService = {
     list: () => repositories.projects.list(),
     create: async (input: CreateProjectInput): Promise<Project> => {
@@ -289,23 +687,100 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     },
   }
 
+  const withinWorkspace = (workspacePath: string, targetPath: string) => {
+    const location = relative(resolve(workspacePath), resolve(targetPath))
+    return location === '' || (!location.startsWith('..') && !location.includes(':'))
+  }
+  const terminalActions = {
+    start: async (input: { readonly projectId: string; readonly cwd: string; readonly nodeId?: string | null | undefined; readonly columns?: number | undefined; readonly rows?: number | undefined }) => {
+      const project = repositories.projects.get(input.projectId)
+      if (!project) throw new Error(`Project not found: ${input.projectId}`)
+      if (input.nodeId) { const node = repositories.nodes.get(input.nodeId); if (!node || node.projectId !== input.projectId || node.type !== 'TERMINAL') throw new Error('Terminal node not found in project') }
+      if (!withinWorkspace(project.workspacePath, input.cwd)) await permissionService.authorize({ projectId: input.projectId, workSessionId: null, nodeId: input.nodeId ?? null, runId: null, terminalSessionId: null, capability: 'OUTSIDE_WORKSPACE_ACCESS', resource: input.cwd, action: 'Start terminal outside project workspace', reason: 'The requested terminal working directory is outside the managed project boundary' })
+      await permissionService.authorize({ projectId: input.projectId, workSessionId: null, nodeId: input.nodeId ?? null, runId: null, terminalSessionId: null, capability: 'PROCESS_START', resource: `workspace:${project.workspacePath}`, action: 'Start managed terminal', reason: 'Start a project-owned local shell process' })
+      return terminals.spawn({ projectId: input.projectId, cwd: input.cwd, ...(input.nodeId === undefined ? {} : { nodeId: input.nodeId }), ...(input.columns === undefined ? {} : { columns: input.columns }), ...(input.rows === undefined ? {} : { rows: input.rows }) })
+    },
+    interrupt: async (sessionId: string) => {
+      const session = repositories.terminals.get(sessionId); if (!session) throw new Error('Terminal session not found')
+      await permissionService.authorize({ projectId: session.projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: sessionId, capability: 'PROCESS_INTERRUPT', resource: `terminal:${sessionId}`, action: 'Interrupt managed terminal', reason: 'Interrupt a project-owned process' })
+      terminals.interrupt(sessionId); return terminals.getSession(sessionId)
+    },
+    stop: async (sessionId: string) => {
+      const session = repositories.terminals.get(sessionId); if (!session) throw new Error('Terminal session not found')
+      await permissionService.authorize({ projectId: session.projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: sessionId, capability: 'PROCESS_TERMINATE', resource: `terminal:${sessionId}`, action: 'Stop managed terminal', reason: 'Terminate a project-owned process' })
+      terminals.terminate(sessionId); return terminals.getSession(sessionId)
+    },
+  }
+  const browserActions = {
+    snapshot: (projectId: string, nodeId: string) => browserService.snapshot(projectId, nodeId),
+    create: async (input: Parameters<BrowserService['create']>[0]) => {
+      await permissionService.authorize({ projectId: input.projectId, workSessionId: null, nodeId: input.nodeId, runId: null, terminalSessionId: null, capability: 'NETWORK_ACCESS', resource: input.url, action: 'Open isolated Browser page', reason: 'The Browser requires network access to the requested origin' })
+      await permissionService.authorize({ projectId: input.projectId, workSessionId: null, nodeId: input.nodeId, runId: null, terminalSessionId: null, capability: 'BROWSER_NAVIGATE', resource: input.url, action: 'Navigate isolated Browser', reason: 'Navigate within the explicit Browser origin policy' })
+      return browserService.create(input)
+    },
+    navigate: async (input: Parameters<BrowserService['navigate']>[0]) => {
+      const session = repositories.browsers.get(input.sessionId)
+      await permissionService.authorize({ projectId: input.projectId, workSessionId: null, nodeId: session?.nodeId ?? null, runId: null, terminalSessionId: null, capability: 'NETWORK_ACCESS', resource: input.url, action: 'Navigate isolated Browser page', reason: 'The Browser requires network access to the requested origin' })
+      await permissionService.authorize({ projectId: input.projectId, workSessionId: null, nodeId: session?.nodeId ?? null, runId: null, terminalSessionId: null, capability: 'BROWSER_NAVIGATE', resource: input.url, action: 'Navigate isolated Browser', reason: 'Navigate within the explicit Browser origin policy' })
+      return browserService.navigate(input)
+    },
+    reload: async (projectId: string, sessionId: string) => {
+      const session = repositories.browsers.get(sessionId); if (!session?.currentUrl) throw new Error('Browser session has no URL to reload')
+      await permissionService.authorize({ projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: null, capability: 'NETWORK_ACCESS', resource: session.currentUrl, action: 'Reload isolated Browser page', reason: 'The Browser requires network access to reload the current origin' })
+      return browserService.reload(projectId, sessionId)
+    },
+    observe: async (input: Parameters<BrowserService['observe']>[0]) => {
+      const session = repositories.browsers.get(input.sessionId)
+      await permissionService.authorize({ projectId: input.projectId, workSessionId: null, nodeId: session?.nodeId ?? null, runId: input.runId, terminalSessionId: null, capability: 'BROWSER_INTERACT', resource: `browser:${input.sessionId}`, action: 'Read isolated Browser observation', reason: 'Capture explicitly requested untrusted page content' })
+      return browserService.observe(input)
+    },
+    close: async (projectId: string, sessionId: string) => {
+      const session = repositories.browsers.get(sessionId)
+      await permissionService.authorize({ projectId, workSessionId: null, nodeId: session?.nodeId ?? null, runId: null, terminalSessionId: null, capability: 'PROCESS_TERMINATE', resource: `browser:${sessionId}`, action: 'Stop isolated Browser session', reason: 'Terminate a project-owned Browser process' })
+      return browserService.close(projectId, sessionId)
+    },
+  }
+  const projectBundleService = new ProjectBundleService({
+    load: projectId => repositories.bundles.load(projectId) as ProjectBundleSource,
+    persist: (bundle, workspacePath, id, occurredAt) => repositories.bundles.import(bundle, workspacePath, id, occurredAt),
+    permissions: permissionService, clock, createId,
+  })
+  const recoveryService = new RecoveryService({
+    store: repositories.recovery, events, clock,
+    reconcile: () => {
+      const projects = repositories.projects.list()
+      const terminalSessions = projects.flatMap(project => repositories.terminals.listByProject(project.id).filter(session => ['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)))
+      const browserSessions = projects.flatMap(project => repositories.browsers.listByProject(project.id).filter(session => ['CREATED', 'ACTIVE', 'IDLE'].includes(session.status)))
+      const activeRuns = projects.flatMap(project => repositories.runs.listByProject(project.id).filter(run => ['STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status)))
+      const pending = repositories.permissionRequests.pending()
+      const runningChecklist = projects.flatMap(project => repositories.executableNotes.listRunning(project.id))
+      const recoveredAt = clock()
+      repositories.terminals.markLiveAsOrphaned(recoveredAt); repositories.browsers.markLiveAsStopped(recoveredAt)
+      for (const session of terminalSessions) void events.publish({ type: 'TERMINAL_SESSION_STATUS_CHANGED', occurredAt: recoveredAt, payload: { projectId: session.projectId, sessionId: session.id, status: 'ORPHANED' } })
+      for (const session of browserSessions) void events.publish({ type: 'BROWSER_STOPPED', occurredAt: recoveredAt, payload: { projectId: session.projectId, sessionId: session.id } })
+      for (const run of activeRuns) runService.reconcileOrphan(run)
+      let checklistItems = 0
+      for (const project of projects) checklistItems += executableNotes.reconcileRestart(project.id)
+      const permissionRequests = permissionService.expirePending(recoveredAt)
+      const affected = terminalSessions[0]?.projectId ?? browserSessions[0]?.projectId ?? activeRuns[0]?.projectId ?? pending[0]?.projectId ?? runningChecklist[0]?.projectId ?? null
+      return { projectId: affected, terminalSessions: terminalSessions.length, browserSessions: browserSessions.length, runs: activeRuns.length, permissionRequests, checklistItems }
+    },
+  })
+
   const graphql = createNodusGraphQLApi({
     canvasStructure,
     navigation: workSessions,
     usage: usageService,
-    browser: browserService,
+    browser: browserActions,
     listProjects: () => projectService.list(),
     listActivity: (projectId) => repositories.activity.listByProject(projectId),
     createProject: (input: CreateProjectInput) => projectService.create(input),
     terminals: {
       list: (projectId) => repositories.terminals.listByProject(projectId),
-      start: (input) => {
-        if (!repositories.projects.get(input.projectId)) throw new Error(`Project not found: ${input.projectId}`)
-        return terminals.spawn(input)
-      },
+      start: (input) => terminalActions.start(input),
       write: (sessionId, data) => { terminals.write(sessionId, data); return terminals.getSession(sessionId) },
-      interrupt: (sessionId) => { terminals.interrupt(sessionId); return terminals.getSession(sessionId) },
-      stop: (sessionId) => { terminals.terminate(sessionId); return terminals.getSession(sessionId) },
+      interrupt: (sessionId) => terminalActions.interrupt(sessionId),
+      stop: (sessionId) => terminalActions.stop(sessionId),
       sample: async (sessionId) => {
         const sample = terminals.sampleResources(sessionId)
         repositories.resources.insert(sample)
@@ -342,6 +817,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
           if (terminalSessionId) throw new Error('Codex Handoff creates its own managed session')
           const project = repositories.projects.get(handoff.projectId)
           if (!project) throw new Error(`Project not found: ${handoff.projectId}`)
+          await permissionService.authorize({ projectId: project.id, workSessionId: null, nodeId: null, runId: null, terminalSessionId: null, capability: 'EXTERNAL_INTEGRATION_ACTION', resource: 'executor:codex', action: 'Dispatch Handoff to Codex CLI', reason: 'This operation starts an external provider CLI integration' })
           const now = clock()
           let session: TerminalSession = {
             id: createId(), projectId: project.id, nodeId: null, status: 'CREATED', cwd: project.workspacePath,
@@ -396,8 +872,11 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       createNode: (input) => canvasService.createNode(input),
       updateNodeGeometry: (input) => canvasService.updateNodeGeometry(input),
       createConnection: (input) => canvasService.createConnection(input),
+      updateConnection: (input) => canvasService.updateConnection(input),
     },
     contextSurfaces: {
+      previewHandoff: (input) => contextHandoffs.preview(input),
+      confirmHandoff: (input) => contextHandoffs.confirm(input),
       createHandoff: async (input) => (await contextHandoffs.create(input)).handoff,
       filesSnapshot: (projectId, nodeId) => contextSurfaces.filesSnapshot(projectId, nodeId),
       setFileSelection: (input) => contextSurfaces.setFileSelection(input),
@@ -409,6 +888,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       contextForNode: (projectId, nodeId, ordinal) => contextSurfaces.contextForNode(projectId, nodeId, ordinal),
       exportDiagram: (diagram) => contextSurfaces.exportDiagram(diagram),
     },
+    sources,
   })
 
   return {
@@ -420,33 +900,52 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     codex,
     handoffService,
     conversationBridge,
+    conversationNodes,
     canvasService,
     canvasStructure,
     contextSurfaces,
     contextHandoffs,
+    sources,
     browserService,
     usageService,
+    environmentService,
     workSessions,
     projectService,
     runService,
     codexRunService,
+    claudeRunService,
+    geminiRunService,
+    executionProfiles,
+    executableNotes,
+    notificationService,
+    permissionService,
+    recoveryService,
+    projectBundleService,
+    terminalActions,
+    browserActions,
+    execution,
     repositories,
     graphql,
     start() {
       migrate(database)
-      repositories.terminals.markLiveAsOrphaned(clock())
-      repositories.browsers.markLiveAsStopped(clock())
       detachActivity = attachActivityProjector(events, repositories.activity)
+      notificationService.attach()
+      recoveryService.start()
       for (const project of repositories.projects.list()) reconcileProject(project.id)
       return runtime.start()
     },
     async stop() {
       await browserService.shutdown()
+      notificationService.detach()
       detachActivity?.()
       detachActivity = null
       const snapshot = runtime.stop()
       codex.shutdown()
+      claude.shutdown()
+      gemini.shutdown()
+      executionPreviews.clear()
       await terminals.shutdown()
+      recoveryService.markClean()
       database.close()
       return snapshot
     },

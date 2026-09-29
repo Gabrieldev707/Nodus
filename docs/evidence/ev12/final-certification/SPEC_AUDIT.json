@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 2,
+  "status": "PASS",
+  "scope": "Resumed closure after the authorized repair of EV12-UX-CLOSURE-001",
+  "independentAudit": "PASS",
+  "conclusion": "The narrow repair complies with the authorization. EV12 cannot be PASS while the three frozen debts remain; a human sequence waiver may authorize EV13 while preserving EV12 FAIL / PENDING CERTIFICATION.",
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED",
+  "initialStoppedAuditPreserved": {"status": "FAIL", "state": "EV12_FINAL_CLOSURE_BLOCKED", "finding": "EV12-UX-CLOSURE-001"},
+  "historicalEvidenceReclassified": false,
+  "postAuditHumanDecision": {"id": "EV12-SEQUENCE-WAIVER-001", "status": "ACTIVE", "sequenceAdvancementToEv13": "AUTHORIZED", "ev13": "NOT STARTED"}
+}

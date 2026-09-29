@@ -1,0 +1,55 @@
+{
+  "finalState": "REVISION_1 HARNESS VALIDITY PASS / CLASSIFICATORY PERFORMANCE FAIL — STOP",
+  "status": "FAIL",
+  "classificatory": true,
+  "measurementContractRevision": 1,
+  "executionValidity": "PASS",
+  "normativeStop": null,
+  "invalidAttempts": 0,
+  "warmups": 2,
+  "classificatorySamples": 15,
+  "sampleReplacement": false,
+  "harnessSha256": "971108280fc8b5eecb8189a0eeb3ae078ff107f18ce221d46b3d1c48b8298780",
+  "productSha256": "b58422caed98c67cf67642abe873a16514cfce4b0a790a252a5919b04eb4883b",
+  "buildSha256": "f905ecb2cfffb2735a9f87f1c598c50f8feb42b0f67917c07bb31930b05d0c9e",
+  "runtimePackagesSha256": "97e8997b6ead6658ec1d648ec8844cb5e1a4c04efa13f71b2a7fdb2cf20801c5",
+  "sourceEvidence": "docs/evidence/ev12/performance-measurement-boundary-revision-1/classificatory-2026-09-22T03-53-21.276Z/",
+  "metrics": {
+    "permissionCenterOpen": {
+      "boundary": "INPUT_DISPATCH -> PERMISSION_CENTER_REQUIRED_VISIBLE_STATE",
+      "thresholdMs": 250,
+      "samplesMs": [242.1296, 208.384, 260.8303, 351.1361, 291.2738],
+      "failedSampleIndexesZeroBased": [2, 3, 4],
+      "status": "FAIL"
+    },
+    "pendingRequestRender": {
+      "boundary": "UNCHANGED",
+      "thresholdMs": 250,
+      "samplesMs": [150.5358, 181.0929, 247.9024, 290.3817, 261.3938],
+      "failedSampleIndexesZeroBased": [3, 4],
+      "status": "FAIL"
+    },
+    "activityAfterRecovery": {
+      "boundary": "INPUT_DISPATCH -> RECOVERY_ACTIVITY_REQUIRED_VISIBLE_STATE",
+      "thresholdMs": 500,
+      "samplesMs": [208.8397, 232.7114, 265.7616, 236.2937, 273.1863],
+      "failedSampleIndexesZeroBased": [],
+      "status": "PASS"
+    }
+  },
+  "automationPreparationMs": {
+    "permissionCenterOpenClassificatory": [351.7142, 478.6322, 500.4164, 314.4961, 413.1061],
+    "activityAfterRecoveryClassificatory": [702.8396, 898.0065, 639.6377, 960.7441, 716.153]
+  },
+  "productResponseMs": {
+    "permissionCenterOpenClassificatory": [242.1296, 208.384, 260.8303, 351.1361, 291.2738],
+    "activityAfterRecoveryClassificatory": [208.8397, 232.7114, 265.7616, 236.2937, 273.1863]
+  },
+  "cleanup": "PASS for all 12 native attempts",
+  "gpuFatalObserved": false,
+  "affectedRegressionsStarted": false,
+  "productionChanged": false,
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

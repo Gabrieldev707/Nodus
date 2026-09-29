@@ -1,0 +1,79 @@
+{
+  "status": "HARNESS_FAILURE",
+  "classificatory": false,
+  "attempt": 1,
+  "versions": {
+    "node": "v24.17.0",
+    "playwright": "1.63.0",
+    "electron": "44.2.0"
+  },
+  "outcome": {
+    "kind": "REJECTION"
+  },
+  "fatal": null,
+  "operationError": {
+    "name": "Error",
+    "message": "NODUS_DESKTOP_READY timeout",
+    "stack": "Error: NODUS_DESKTOP_READY timeout\n    at waitForDesktopReady (file:///C:/Dev/Nodus/apps/desktop/scripts/ev12-performance-native.mjs:73:23)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/diagnose-ev12-canonical-cdp-assertion.mjs:59:5\n    at async runCdpAssertionDiagnostic (file:///C:/Dev/Nodus/apps/desktop/scripts/diagnose-ev12-canonical-cdp-assertion.mjs:78:15)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/diagnose-ev12-canonical-cdp-assertion.mjs:114:16",
+    "phase": "READINESS_WAIT"
+  },
+  "phaseAtEnd": "FAILURE_CLEANUP",
+  "electron": {
+    "pid": 8772,
+    "aliveAtEnd": true,
+    "exitCode": null
+  },
+  "timeline": [
+    {
+      "at": "2026-09-14T18:32:40.461Z",
+      "event": "CANONICAL_LAUNCHER_CALL",
+      "phase": "CONNECT_TARGET_DISCOVERY_PAGE_ACQUISITION",
+      "sequence": [
+        "spawn Electron",
+        "discover DevTools websocket",
+        "chromium.connectOverCDP",
+        "acquire first context",
+        "acquire first page"
+      ]
+    },
+    {
+      "at": "2026-09-14T18:32:42.971Z",
+      "event": "CANONICAL_LAUNCHER_RETURNED",
+      "phase": "CONNECT_TARGET_DISCOVERY_PAGE_ACQUISITION",
+      "electronPid": 8772,
+      "cdpEndpoint": "ws://127.0.0.1:65475/devtools/browser/96ab8075-e54b-4c07-94f8-3b0e46cf2d47"
+    },
+    {
+      "at": "2026-09-14T18:33:42.972Z",
+      "event": "CANONICAL_CLOSE_CALLED_AFTER_FAILURE",
+      "phase": "FAILURE_CLEANUP"
+    }
+  ],
+  "logs": {
+    "stdout": "\r\n",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:65475/devtools/browser/96ab8075-e54b-4c07-94f8-3b0e46cf2d47\r\n"
+  },
+  "processTreeAtEnd": [
+    {
+      "ProcessId": 28988,
+      "ParentProcessId": 24932,
+      "Name": "node.exe",
+      "ExecutablePath": "C:\\nvm4w\\nodejs\\node.exe",
+      "CommandLine": "\"C:\\nvm4w\\nodejs\\node.exe\" apps/desktop/scripts/diagnose-ev12-canonical-cdp-assertion.mjs 1"
+    },
+    {
+      "ProcessId": 33816,
+      "ParentProcessId": 28988,
+      "Name": "powershell.exe",
+      "ExecutablePath": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -NoProfile -Command \"$rows=@(Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,Name,ExecutablePath,CommandLine);$ids=@(28988);$changed=$true;while($changed){$changed=$false;foreach($row in $rows){if($row.ParentProcessId -in $ids -and $row.ProcessId -notin $ids){$ids+=[int]$row.ProcessId;$changed=$true}}};@($rows|Where-Object{$_.ProcessId -in $ids})|ConvertTo-Json -Depth 4\""
+    },
+    {
+      "ProcessId": 34484,
+      "ParentProcessId": 33816,
+      "Name": "conhost.exe",
+      "ExecutablePath": "C:\\Windows\\system32\\conhost.exe",
+      "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0x4"
+    }
+  ]
+}

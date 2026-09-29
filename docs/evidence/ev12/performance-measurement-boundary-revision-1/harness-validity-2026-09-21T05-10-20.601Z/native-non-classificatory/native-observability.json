@@ -1,0 +1,161 @@
+{
+  "SCHEMA": "EV12_PERFORMANCE_OBSERVABILITY_V1",
+  "SCENARIO": "permission-ui",
+  "CREATED_AT": "2026-09-21T05:10:31.291Z",
+  "CHECKPOINTS": [
+    {
+      "sequence": 1,
+      "id": "VALIDATOR_STARTED",
+      "timestamp": "2026-09-21T05:10:31.298Z",
+      "monotonicMs": 13503.1455,
+      "successful": true
+    },
+    {
+      "sequence": 2,
+      "id": "PREFLIGHT_COMPLETED",
+      "timestamp": "2026-09-21T05:10:35.103Z",
+      "monotonicMs": 17308.3267,
+      "successful": true
+    },
+    {
+      "sequence": 3,
+      "id": "FIXTURE_PREPARATION_STARTED",
+      "timestamp": "2026-09-21T05:10:35.107Z",
+      "monotonicMs": 17312.2304,
+      "successful": true
+    },
+    {
+      "sequence": 4,
+      "id": "FIXTURE_READY",
+      "timestamp": "2026-09-21T05:10:36.909Z",
+      "monotonicMs": 19114.6136,
+      "successful": true
+    },
+    {
+      "sequence": 5,
+      "id": "SCENARIO_SELECTED",
+      "timestamp": "2026-09-21T05:10:36.913Z",
+      "monotonicMs": 19118.3092,
+      "successful": true
+    },
+    {
+      "sequence": 6,
+      "id": "LAUNCH_REQUESTED",
+      "timestamp": "2026-09-21T05:10:36.916Z",
+      "monotonicMs": 19121.313,
+      "successful": true
+    },
+    {
+      "sequence": 7,
+      "id": "CDP_CONNECTING",
+      "timestamp": "2026-09-21T05:10:36.918Z",
+      "monotonicMs": 19123.4695,
+      "successful": true
+    },
+    {
+      "sequence": 8,
+      "id": "PRIMARY_ERROR_CAPTURED",
+      "timestamp": "2026-09-21T05:11:43.876Z",
+      "monotonicMs": 86080.8887,
+      "successful": false
+    },
+    {
+      "sequence": 9,
+      "id": "CLEANUP_NOT_REGISTERED",
+      "timestamp": "2026-09-21T05:11:43.879Z",
+      "monotonicMs": 86083.8581,
+      "successful": true
+    },
+    {
+      "sequence": 10,
+      "id": "FIXTURE_CLEANUP_STARTED",
+      "timestamp": "2026-09-21T05:11:43.903Z",
+      "monotonicMs": 86108.1155,
+      "successful": true
+    },
+    {
+      "sequence": 11,
+      "id": "FIXTURE_CLEANUP_COMPLETED",
+      "timestamp": "2026-09-21T05:11:44.686Z",
+      "monotonicMs": 86891.5757,
+      "successful": true
+    },
+    {
+      "sequence": 12,
+      "id": "POSTFLIGHT_COMPLETED",
+      "timestamp": "2026-09-21T05:11:48.082Z",
+      "monotonicMs": 90287.0536,
+      "successful": true
+    },
+    {
+      "sequence": 13,
+      "id": "VALIDATOR_COMPLETED",
+      "timestamp": "2026-09-21T05:11:48.087Z",
+      "monotonicMs": 90291.9803,
+      "successful": true
+    }
+  ],
+  "LAST_SUCCESSFUL_CHECKPOINT": "VALIDATOR_COMPLETED",
+  "PRIMARY_ERROR": {
+    "ERROR_TYPE": "TimeoutError",
+    "ERROR_MESSAGE": "browserType.connectOverCDP: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - <ws connecting> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\u001b[22m\n\u001b[2m  - <ws connected> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\u001b[22m\n\u001b[2m  - <ws disconnected> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7 code=1006 reason=\u001b[22m\n",
+    "ERROR_STACK": "browserType.connectOverCDP: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - <ws connecting> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\u001b[22m\n\u001b[2m  - <ws connected> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\u001b[22m\n\u001b[2m  - <ws disconnected> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7 code=1006 reason=\u001b[22m\n\n    at launchEv12ViaCdp (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-cdp-launch.mjs:32:36)\n    at async launchPrepared (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-native.mjs:210:11)\n    at async Object.runPermissionUiAttempt (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-native.mjs:419:14)\n    at async runSingleNonClassificatoryNativeValidation (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-validity-native.mjs:282:16)\n    at async runHarnessValidity (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\validate-ev12-performance-harness.mjs:205:7)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/validate-ev12-performance-harness.mjs:268:18",
+    "ERROR_STAGE": "CDP_CONNECTING",
+    "ERROR_TIMESTAMP": "2026-09-21T05:11:43.876Z",
+    "SOURCE_COMPONENT": "cdp-launcher",
+    "SCENARIO": "permission-ui",
+    "LAST_SUCCESSFUL_CHECKPOINT": "CDP_CONNECTING"
+  },
+  "CLEANUP_ERROR": null,
+  "DERIVED_INVARIANTS": [],
+  "PROCESS_CREATE_ATTEMPTED": true,
+  "PROCESS_CREATED": true,
+  "ELECTRON_PID": 29096,
+  "RENDERER_PIDS": "NOT_OBSERVED",
+  "GPU_PIDS": "NOT_OBSERVED",
+  "UTILITY_PIDS": "NOT_OBSERVED",
+  "GPU_RESULT": "NOT_STARTED",
+  "CDP_ATTEMPTED": true,
+  "CDP_CONNECTED": "UNKNOWN",
+  "ORACLE_EVALUATION_STARTED": "NOT_STARTED",
+  "ORACLE_COMPONENT_RESULTS": "NOT_OBSERVED",
+  "ORACLE_READY": "NOT_STARTED",
+  "CONTROLLED_FIXTURE_ACTIVE": "NOT_STARTED",
+  "NATIVE_SAVE_DIALOG_INTERCEPTED": "NOT_OBSERVED",
+  "PERMISSION_REQUEST_MATCHED": "NOT_STARTED",
+  "ALLOW_ONCE_TRIGGERED": "NOT_STARTED",
+  "PERMISSION_RESOLVED_ALLOW_ONCE": "NOT_STARTED",
+  "EXPORT_RESUMED": "NOT_STARTED",
+  "EXPORT_COMPLETED": "NOT_STARTED",
+  "COLLECTOR_STARTED": "NOT_STARTED",
+  "COLLECTOR_RESULT": "NOT_STARTED",
+  "COUNTERS_STARTED": "NOT_STARTED",
+  "COUNTER_RESULT": "NOT_STARTED",
+  "CLEANUP_REGISTERED": false,
+  "CLEANUP_STARTED": "NOT_STARTED",
+  "CLEANUP_COUNT": 0,
+  "CLEANUP_COMPLETED": "NOT_STARTED",
+  "CLEANUP_FAILED": "NOT_STARTED",
+  "CLEANUP_RESULT": "NOT_STARTED",
+  "ELECTRON_EXIT_OBSERVED": "NOT_OBSERVED",
+  "ELECTRON_EXIT_CODE": 2147483651,
+  "ELECTRON_SIGNAL_CODE": "NOT_OBSERVED",
+  "TERMINATION_REQUESTED_BY": "NOT_OBSERVED",
+  "VALIDATOR_EXIT_CODE": 1,
+  "RESIDUAL_PROCESS_COUNT": 0,
+  "LAUNCH_LOG": {
+    "stdout": "\r\n",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\r\n[29096:0921/021044.185:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[29096:0921/021044.240:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n(node:29096) UnhandledPromiseRejectionWarning: Error: ERR_FAILED (-2) loading 'file:///C:\\Dev\\Nodus\\apps\\desktop\\dist\\index.html'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n(Use `electron --trace-warnings ...` to show where the warning was created)\n(node:29096) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). To terminate the node process on unhandled promise rejection, use the CLI flag `--unhandled-rejections=strict` (see https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode). (rejection id: 1)\n[29096:0921/021044.289:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[29096:0921/021044.326:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[29096:0921/021044.356:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[29096:0921/021044.388:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[29096:0921/021044.416:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[29096:0921/021044.447:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[29096:0921/021044.477:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[29096:0921/021044.477:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:417] GPU process isn't usable. Goodbye.\r\n",
+    "spec": {
+      "executablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "--remote-debugging-port=0",
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-Jv9dyd\\primary\\profile"
+      ],
+      "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-Jv9dyd\\primary",
+      "gpuMode": "PRODUCT_DEFAULT",
+      "instrumentation": "RENDERER_CDP_ONLY"
+    }
+  }
+}

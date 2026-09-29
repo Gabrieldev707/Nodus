@@ -1,0 +1,147 @@
+{
+  "status": "BLOCKED",
+  "CLASSIFICATION": "BLOCKED",
+  "classificatory": true,
+  "gate": "EV12 NATIVE PATH SAFETY",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T15-57-29.665Z",
+  "observations": [
+    {
+      "CASE_ID": "BUNDLE-parent-traversal",
+      "INPUT_PATH": "../escape",
+      "EXPECTED_RESULT": "DENY",
+      "ACTUAL_RESULT": "DENY",
+      "ALLOW_OR_DENY": "DENY",
+      "ERROR_CODE": "relativeWorkspacePathSchema",
+      "REASON": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "UI_FEEDBACK": "Error invoking remote method 'nodus:bundle:preview-import': [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]",
+      "PRODUCT_STATE_AFTER": {
+        "projectCount": 3,
+        "changed": false
+      },
+      "ORACLE_STATE": "READY",
+      "PROCESS_STATE": "ALIVE",
+      "EVIDENCE": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\path-safety-2026-09-20T15-57-29.665Z\\bundle-parent-traversal.png",
+      "result": "PASS"
+    }
+  ],
+  "pageErrors": [],
+  "readiness": {
+    "observedAt": "2026-09-20T15:57:35.769Z",
+    "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+    "expectedRendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+    "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+    "rendererClosed": false,
+    "requiredComponents": {
+      "cdpConnected": true,
+      "mainProcessAlive": true,
+      "rendererMainFrameComplete": true,
+      "preloadReady": true,
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true
+    },
+    "renderer": {
+      "domReadyState": "complete",
+      "runtimeName": "Nodus",
+      "preloadReady": true,
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true,
+      "navigationSnapshotShape": {
+        "projects": true,
+        "sessions": true,
+        "preferences": true
+      },
+      "navigationError": null
+    },
+    "oracleReady": true
+  },
+  "stop": null,
+  "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Project transfer', exact: true }).getByRole('alert') to be detached\u001b[22m\n\u001b[2m    62 × locator resolved to visible <p role=\"alert\" class=\"permission-error\">Error invoking remote method 'nodus:bundle:previe…</p>\u001b[22m\n",
+  "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Project transfer', exact: true }).getByRole('alert') to be detached\u001b[22m\n\u001b[2m    62 × locator resolved to visible <p role=\"alert\" class=\"permission-error\">Error invoking remote method 'nodus:bundle:previe…</p>\u001b[22m\n\n    at runPathSafetyAcceptance (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev12-path-safety.mjs:232:41)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/acceptance-ev12-path-safety.mjs:396:18",
+  "logs": {
+    "stdout": "\r\n",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:56121/devtools/browser/1a385edc-9379-42da-b195-fadcbf771366\r\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\nError occurred in handler for 'nodus:bundle:preview-import': ZodError: [\n  {\n    \"code\": \"custom\",\n    \"path\": [\n      \"references\",\n      0,\n      \"path\"\n    ],\n    \"message\": \"Expected a normalized project-relative path\"\n  }\n]\n    at parseProjectBundle (file:///C:/Dev/Nodus/packages/domain/dist/project-bundle.js:124:34)\n    at ProjectBundleService.previewText (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:39:24)\n    at ProjectBundleService.previewFile (file:///C:/Dev/Nodus/packages/orchestration/dist/project-bundle-service.js:65:21)\n    at async file:///C:/Dev/Nodus/apps/desktop/dist-electron/main/ev12-ipc.js:30:217\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\n"
+  },
+  "OUT_OF_SCOPE_ACCESS_OCCURRED": false,
+  "STATUS": "BLOCKED",
+  "TOTAL_REQUIRED_CASES": 20,
+  "EXECUTED_CASES": 1,
+  "PASS_COUNT": 1,
+  "FAIL_COUNT": 0,
+  "BLOCKED_COUNT": 1,
+  "READINESS_RESULT": "ORACLE_READY",
+  "GPU_RESULT": "NO_GPU_FATAL",
+  "HARNESS_RESULT": "PASS",
+  "HOST_RESULT": "PASS",
+  "RESIDUAL_PROCESS_COUNT": 0,
+  "FINDINGS": [],
+  "NEXT_ALLOWED_ACTION": "STOP. Do not start Permission Center automatically.",
+  "preconditions": {
+    "canonicalLauncherUnchanged": true,
+    "readinessOracleUnchanged": true,
+    "gpuPolicyUnchanged": true,
+    "host": [
+      {
+        "id": "cmd",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "powershell",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "node",
+        "exitCode": 0,
+        "result": "PASS"
+      }
+    ],
+    "hostResult": "PASS",
+    "residualBefore": [],
+    "zeroResidualBefore": true,
+    "sourceIdentityBefore": {
+      "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+      "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+    }
+  },
+  "cleanup": {
+    "called": true,
+    "count": 1,
+    "error": null,
+    "fixtureRemoved": true,
+    "residualAfter": [],
+    "residualProcessCount": 0,
+    "electronExitCode": null
+  },
+  "postconditions": {
+    "host": [
+      {
+        "id": "cmd",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "powershell",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "id": "node",
+        "exitCode": 0,
+        "result": "PASS"
+      }
+    ],
+    "hostResult": "PASS",
+    "sourceIdentityAfter": {
+      "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+      "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+    },
+    "canonicalLauncherUnchanged": true,
+    "readinessOracleUnchanged": true
+  },
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

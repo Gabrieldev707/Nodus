@@ -114,7 +114,7 @@ try {
   await page.keyboard.press('Escape')
   const sidebar = await page.getByRole('button', { name: 'Settings', exact: true }).evaluate(el => ({ bottom: el.getBoundingClientRect().bottom, viewport: window.innerHeight }))
   assert.ok(sidebar.bottom <= sidebar.viewport, 'Settings remains visible with long project navigation')
-  const navigation = await page.locator('.sidebar nav').evaluate(el => ({ client: el.clientHeight, scroll: el.scrollHeight, overflow: getComputedStyle(el).overflowY }))
+  const navigation = await page.getByRole('navigation', { name: 'Nodus navigation', exact: true }).evaluate(el => ({ client: el.clientHeight, scroll: el.scrollHeight, overflow: getComputedStyle(el).overflowY }))
   assert.ok(navigation.scroll > navigation.client && navigation.overflow === 'auto')
   await page.getByRole('button', { name: 'Settings', exact: true }).click()
   await page.getByRole('button', { name: 'Comfortable', exact: true }).click()

@@ -1,4 +1,4 @@
-import type { RunStatus, TerminalSessionStatus } from '@nodus/domain'
+import type { RecoverySummary, RunStatus, TerminalSessionStatus } from '@nodus/domain'
 
 export interface EventPayloadMap {
   PROJECT_CREATED: { readonly projectId: string; readonly name: string }
@@ -6,6 +6,7 @@ export interface EventPayloadMap {
   NODE_CREATED: { readonly projectId: string; readonly nodeId: string }
   NODE_GEOMETRY_CHANGED: { readonly projectId: string; readonly nodeId: string }
   CONNECTION_CREATED: { readonly projectId: string; readonly connectionId: string }
+  CONNECTION_DELETED: { readonly projectId: string; readonly connectionId: string }
   SESSION_CREATED: { readonly projectId: string; readonly sessionId: string }
   SESSION_STARTED: { readonly projectId: string; readonly sessionId: string }
   SESSION_IDLE: { readonly projectId: string; readonly sessionId: string }
@@ -15,6 +16,13 @@ export interface EventPayloadMap {
   HANDOFF_CREATED: { readonly projectId: string; readonly handoffId: string }
   HANDOFF_SENT: { readonly projectId: string; readonly handoffId: string }
   HANDOFF_FAILED: { readonly projectId: string; readonly handoffId: string; readonly reason: string }
+  CHECKLIST_ITEM_STARTED: { readonly projectId: string; readonly noteId: string; readonly itemId: string }
+  CHECKLIST_ITEM_COMPLETED: { readonly projectId: string; readonly noteId: string; readonly itemId: string; readonly runId: string }
+  CHECKLIST_ITEM_BLOCKED: { readonly projectId: string; readonly noteId: string; readonly itemId: string; readonly reason: string }
+  CHECKLIST_ITEM_SKIPPED: { readonly projectId: string; readonly noteId: string; readonly itemId: string }
+  VALIDATION_STARTED: { readonly projectId: string; readonly runId: string }
+  VALIDATION_PASSED: { readonly projectId: string; readonly runId: string }
+  VALIDATION_FAILED: { readonly projectId: string; readonly runId: string; readonly reason: string }
   RUN_CREATED: { readonly projectId: string; readonly runId: string; readonly status: RunStatus }
   RUN_STARTED: { readonly projectId: string; readonly runId: string }
   RUN_OUTPUT: { readonly projectId: string; readonly runId: string; readonly byteLength: number }
@@ -27,6 +35,9 @@ export interface EventPayloadMap {
   FILE_SELECTION_CHANGED: { readonly projectId: string; readonly nodeId: string; readonly path: string; readonly selected: boolean }
   NOTE_UPDATED: { readonly projectId: string; readonly noteId: string; readonly version: number }
   DIAGRAM_UPDATED: { readonly projectId: string; readonly diagramId: string; readonly version: number }
+  SOURCE_CREATED: { readonly projectId: string; readonly sourceId: string; readonly sourceType: string }
+  SOURCE_SELECTION_CHANGED: { readonly projectId: string; readonly sourceId: string; readonly selected: boolean }
+  SOURCE_REMOVED: { readonly projectId: string; readonly sourceId: string }
   GIT_STATE_CHANGED: { readonly projectId: string }
   BROWSER_SESSION_CREATED: { readonly projectId: string; readonly sessionId: string }
   BROWSER_NAVIGATED: { readonly projectId: string; readonly sessionId: string; readonly url: string }
@@ -37,6 +48,7 @@ export interface EventPayloadMap {
   PERMISSION_REQUESTED: { readonly projectId: string; readonly permissionRequestId: string }
   PERMISSION_GRANTED: { readonly projectId: string; readonly permissionRequestId: string }
   PERMISSION_DENIED: { readonly projectId: string; readonly permissionRequestId: string }
+  WORKSPACE_RECOVERED: { readonly projectId: string; readonly summary: RecoverySummary }
   RESOURCE_SAMPLE_RECORDED: { readonly projectId: string; readonly resourceSampleId: string }
   TERMINAL_SESSION_STATUS_CHANGED: {
     readonly projectId: string

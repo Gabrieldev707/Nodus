@@ -1,0 +1,22 @@
+{
+  "status": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-48-03.235Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev10-acceptance-GUgF1w",
+  "checks": [
+    "background delivery preserved minimized state; native capability=true",
+    "bounded toast projected from the authoritative execution event stream",
+    "Center exposes severity, grouping, project, timestamp and source event lineage",
+    "deep link opened the exact project Note/Run context without executing anything",
+    "read and mark-all state update deterministically",
+    "global/project settings persist and Use Global removes the override"
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-48-03.235Z\\toast-background-delivery.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-48-03.235Z\\center-graphite-comfortable.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-48-03.235Z\\center-light-compact.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-48-03.235Z\\failure.png"
+  ],
+  "pageErrors": [],
+  "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Notifications', exact: true }).getByRole('button', { name: 'Close', exact: true })\u001b[22m\n",
+  "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Notifications', exact: true }).getByRole('button', { name: 'Close', exact: true })\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev10.mjs:159:68"
+}

@@ -1,0 +1,21 @@
+{
+  "status": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T18-29-02.734Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-ev11-acceptance-mt1Ck3",
+  "checks": [
+    "Canvas → Focus → Canvas restores exact viewport and selection; unsaved Note draft remains attached to the same node",
+    "Conversation Focus is provider-neutral, preserves its explicit-selection draft and editor ownership prevents Space from opening Quick Look",
+    "Terminal Focus attaches to the same live PTY; session id and PID remain unchanged while output advances",
+    "Browser Focus reuses the same isolated Browser session and observation without reload",
+    "Files Focus uses the live workspace and Diagram Focus preserves the same unsaved structured draft",
+    "Quick Look is read-mostly, opens only when safe, closes with Space or Esc and exposes no mutation action"
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T18-29-02.734Z\\focus-note-graphite-comfortable.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T18-29-02.734Z\\quick-look-note-graphite.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T18-29-02.734Z\\failure.png"
+  ],
+  "pageErrors": [],
+  "error": "TypeError: Cannot read properties of undefined (reading 'length')",
+  "stack": "TypeError: Cannot read properties of undefined (reading 'length')\n    at file:///C:/Dev/Nodus/apps/desktop/scripts/acceptance-ev11.mjs:143:167"
+}

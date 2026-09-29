@@ -1,0 +1,25 @@
+
+C:\Dev\Nodus\apps\desktop\scripts\acceptance-ev7.mjs
+  52:36  error  'document' is not defined  no-undef
+  58:36  error  'document' is not defined  no-undef
+
+C:\Dev\Nodus\apps\desktop\scripts\benchmark-ev7.mjs
+   1:19   error  'document' is defined but never used  @typescript-eslint/no-unused-vars
+  60:371  error  'TextEncoder' is not defined          no-undef
+
+C:\Dev\Nodus\packages\domain\src\schemas.ts
+  51:67  error  Unnecessary escape character: \/  no-useless-escape
+
+C:\Dev\Nodus\packages\graphql\src\ev7-sources-api.test.ts
+  23:27  error  '_input' is defined but never used  @typescript-eslint/no-unused-vars
+  27:47  error  '_input' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Dev\Nodus\packages\orchestration\src\source-service.ts
+  79:47  error  Unnecessary escape character: \/  no-useless-escape
+
+C:\Dev\Nodus\packages\persistence\src\repositories.ts
+  237:9  error  There is no `cause` attached to the symptom error being thrown  preserve-caught-error
+
+✖ 9 problems (9 errors, 0 warnings)
+
+[ELIFECYCLE] Command failed with exit code 1.

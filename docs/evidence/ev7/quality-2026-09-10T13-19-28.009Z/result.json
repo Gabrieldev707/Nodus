@@ -1,0 +1,27 @@
+{
+  "status": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev7\\quality-2026-09-10T13-19-28.009Z",
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "durationMs": 33561,
+      "error": null
+    },
+    {
+      "name": "lint",
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "durationMs": 10764,
+      "error": null
+    },
+    {
+      "name": "tests",
+      "command": "pnpm test --maxWorkers=4",
+      "exitCode": 1,
+      "durationMs": 35213,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+EV12 CANONICAL NATIVE STARTUP CONTROL - PRESERVED HARNESS FAILURE
+
+Command:
+node apps/desktop/scripts/ev12-canonical-native-startup-control.mjs
+
+Observed parent exit: 1
+Observed Node: v24.17.0
+
+Exact terminal failure:
+C:\Dev\Nodus\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:838
+    throw new Error(message || "Assertion error");
+          ^
+
+Error: Assertion error
+    at assert (C:\Dev\Nodus\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:838:11)
+    at _CRSession._onMessage (C:\Dev\Nodus\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:35014:11)
+    at CRConnection._onMessage (C:\Dev\Nodus\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:34951:20)
+    at Immediate.<anonymous> (C:\Dev\Nodus\node_modules\.pnpm\playwright-core@1.63.0\node_modules\playwright-core\lib\coreBundle.js:39526:32)
+    at process.processImmediate (node:internal/timers:504:21)
+
+STOP applied immediately when this harness-invalidating failure became observable.
+No fourth or fifth launch was attempted.
+No GPU workaround or production change was applied.

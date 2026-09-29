@@ -1,0 +1,63 @@
+{
+  "status": "DIAGNOSIS_COMPLETE_STOP",
+  "primaryClassification": "F. ENVIRONMENTAL / HOST INTERACTION CAUSAL",
+  "confidence": {
+    "causalBoundary": "HIGH",
+    "exactExternalMechanism": "LOW"
+  },
+  "rootCause": "The GPU loader failure is reproducibly selected by launching apps/desktop/scripts/smoke-ev1.mjs as the parent Node entrypoint. Executing the exact same smoke module through a neutral importing entrypoint passes. The Electron child configuration and Nodus build are unchanged; the external mechanism that distinguishes the parent entrypoint identity is unproven.",
+  "results": {
+    "minimalElectron": { "status": "PASS", "ready": true, "gpuExitCodes": [] },
+    "nodusNormal": { "status": "PASS", "desktopReady": true, "gpuExitCodes": [] },
+    "nodusDevelopment": { "status": "NOT_RUN_STOP_CONTRACT", "exists": true },
+    "nodusBuiltControlledMatrices": { "status": "PASS", "attempts": 7, "passes": 7 },
+    "smokeDirectEntrypoint": { "status": "FAIL", "attempts": 12, "passes": 0, "gpuExitCode": -1073741515, "gpuExitHex": "0xC0000135", "gpuExitsPerAttempt": 9, "mainExitCode": 2147483651, "mainExitHex": "0x80000003" },
+    "sameSmokeImportedByNeutralEntrypoint": { "status": "PASS", "attempts": 6, "passes": 6, "gpuExitCodes": [] }
+  },
+  "factors": {
+    "productCodeInvolved": "NO_AS_DIFFERENTIAL_TRIGGER",
+    "smokeHarnessInvolved": "YES_DIRECT_PARENT_ENTRYPOINT_IDENTITY_ONLY",
+    "nativeAddonInvolved": "UNPROVEN",
+    "userDataInvolved": "NO",
+    "environmentInvolved": "YES",
+    "sandboxBoundaryInvolved": "NO"
+  },
+  "exitInterpretation": {
+    "0xC0000135": "STATUS_DLL_NOT_FOUND in each GPU subprocess; the missing module remains unidentified.",
+    "0x80000003": "SECONDARY. The Electron main process returns STATUS_BREAKPOINT only after nine GPU 0xC0000135 exits and Chromium's fatal GPU-process-not-usable path. The precise internal breakpoint site was not independently traced."
+  },
+  "commands": {
+    "directEntrypoint": [
+      "node apps/desktop/scripts/smoke-ev1.mjs",
+      "node .\\apps\\desktop\\scripts\\smoke-ev1.mjs"
+    ],
+    "neutralImportEntrypoint": "node apps/desktop/scripts/diagnose-ev12-entrypoint.mjs",
+    "cwdMatrix": "node apps/desktop/scripts/diagnose-ev12-cwd-matrix.mjs",
+    "profilePathMatrix": "node apps/desktop/scripts/diagnose-ev12-profile-path-matrix.mjs"
+  },
+  "evidence": {
+    "directFailures": [
+      "docs/evidence/ev1/smoke-2026-09-14T06-26-52.235Z/roundtrip.json",
+      "docs/evidence/ev1/smoke-2026-09-14T06-41-30.831Z/roundtrip.json",
+      "docs/evidence/ev1/smoke-2026-09-14T06-45-48.046Z/roundtrip.json",
+      "docs/evidence/ev1/smoke-2026-09-14T06-49-24.683Z/roundtrip.json"
+    ],
+    "importedPasses": [
+      "docs/evidence/ev1/smoke-2026-09-14T06-46-35.365Z/roundtrip.json",
+      "docs/evidence/ev1/smoke-2026-09-14T06-48-09.568Z/roundtrip.json"
+    ],
+    "cwdMatrix": "docs/evidence/ev12/startup-differential/cwd-matrix-2026-09-14T06-43-13.679Z/result.json",
+    "profilePathMatrix": "docs/evidence/ev12/startup-differential/profile-path-matrix-2026-09-14T06-44-43.443Z/result.json",
+    "minimalAfterFailure": "docs/evidence/ev12/native-certification-recovery/diagnostic-2026-09-14T06-39-47.725Z/result.json",
+    "normalBeforeSmoke": "docs/evidence/ev12/native-certification-recovery/diagnostic-2026-09-14T06-40-09.550Z/result.json",
+    "normalAfterSmoke": "docs/evidence/ev12/native-certification-recovery/diagnostic-2026-09-14T06-41-59.121Z/result.json"
+  },
+  "constraints": {
+    "productionChanged": false,
+    "gpuWorkaroundUsed": false,
+    "dependencyInstalled": false,
+    "ev12CertificationAttempted": false,
+    "ev13Started": false,
+    "ev14Started": false
+  }
+}

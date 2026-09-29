@@ -1,0 +1,27 @@
+# EV12 lint gate reconciliation
+
+## Authoritative contract
+
+**AUTHORITATIVE_LINT_CONTRACT: SCOPED_LINT_REQUIRED** for the current EV12 performance harness revalidation. `MASTER_SPEC.md` section 60 requires lint to have **zero new errors** before an implementation gate can pass. `NODUS_POST_MASTER_EVOLUTION_SPEC.md` names lint among deterministic EV gates but does not prescribe a repository-wide command for this harness phase. The frozen `EV12_PERFORMANCE_PROTOCOL_ADDENDUM.md` section 8 defines the harness-validity gate through automated tests and one non-classificatory native validation; it does not name `pnpm lint` as a prerequisite. The executable validator runs its enumerated 11-file Node test suite and does not invoke lint.
+
+EV12 certification evidence establishes the operational lint command for changed harness code. `docs/evidence/ev12/allow-once-harness-alignment/result.json` records `pnpm exec eslint` with the four changed script/test paths and exit code 0. `docs/evolution/EV12_PERMISSION_UI_HARNESS_REPAIR.md` and `EV12_PERFORMANCE_HARNESS_OBSERVABILITY_REPAIR.md` likewise record focused ESLint of changed harness/test files, followed by identity freeze. The later passing performance-harness report records ESLint on changed JS. This supports linting the current Path Safety script and its test without inventing an exclusion from an EV12-specific global command.
+
+`package.json` defines `pnpm lint` as repository-wide `eslint . --max-warnings=0`. `MASTER_SPEC.md` Gate 0 lists it for initial monorepo acceptance. The EV12 recovery implementation plan lists `pnpm lint` under its later Task 7 final regression/integrity work, which this authorization explicitly leaves pending. Neither source makes repository-wide lint a frozen prerequisite of the present performance-harness revalidation. **GLOBAL_LINT_REQUIRED: false for this phase. SCOPED_LINT_REQUIRED: true.** This decision does not waive the 49 global errors or classify final EV12 closure as passing.
+
+## Historical baseline and current error inventory
+
+The most recent relevant harness `PASS` evidence records scoped lint `EXECUTED_PASS`. A global lint execution is **NOT_RECORDED** in that PASS bundle; its exact error count at the instant of PASS is **UNPROVEN**, and no global PASS is inferred. After Path Safety changed the aggregate identity, the prior revalidation preflight executed repository-wide `pnpm lint` and observed `EXECUTED_FAIL`, 49 errors. It also recorded targeted lint `PASS`. No certification source bytes changed between that preflight and this reconciliation.
+
+The deterministic 49-error inventory is `docs/evidence/ev12/lint-gate-reconciliation/reconciliation-2026-09-20T17-37-37Z/error-inventory.json`. Each row records file, line, column, message, rule, file ownership and temporal ownership. Counts: **10** in unchanged EV12 certification infrastructure, **7** in the frozen readiness oracle, **32** in four historical GPU diagnostic fixtures, **0** in production and **0** in the current Path Safety change. Every reported file is outside the single changed aggregate file, `acceptance-ev12-path-safety.mjs`; that file and its focused test lint cleanly. **NEW_CURRENT_SCOPE_ERRORS: 0. PREEXISTING_ERRORS: 49. UNKNOWN_ERRORS: 0. CURRENT_CHANGE_INTRODUCED_LINT_REGRESSION: NO.** This is independent of the global command's nonzero exit.
+
+## Decision
+
+**DECISION: CASE C — use the proven scoped EV12 lint gate for the current changed certification script and test. DECISION_CONFIDENCE: HIGH. WAIVER_USED: false.** The prior Phase A report's promotion of repository-wide `pnpm lint` to a mandatory harness gate was an unsupported interpretation; its failed command and 49 errors remain preserved. The root lint debt remains open for its own repository/final-regression context. No ESLint configuration, oracle, production source, historical fixture, threshold, launcher or GPU policy was changed to obtain this decision.
+
+The current authoritative command is `pnpm exec eslint apps/desktop/scripts/acceptance-ev12-path-safety.mjs apps/desktop/scripts/acceptance-ev12-path-safety.test.mjs`. This follows the historical changed-file command shape and tests the only changed aggregate script plus its associated regression test. Further automated and native gate outcomes are recorded in the subsequent performance-harness and classificatory reports.
+
+## Completed continuation
+
+The reconciled scoped lint gate passed. The unchanged aggregate manifest contains 28 files and hashes to `2c8b234a0ac3958569fb30b170f076cc93fb00ec92e0fe17a0aceca2a446e024`; its freeze is preserved in `docs/evidence/ev12/lint-gate-reconciliation/reconciliation-2026-09-20T17-37-37Z/freeze.json`. The harness and Path Safety Node tests passed 116/116, permission/IPC tests passed 10/10, and desktop typecheck passed. One non-classificatory native harness revalidation passed with zero retries. Path Safety remained PASS, so `classificatory-entry.json` recorded `CLASSIFICATORY_ENTRY_GATE=PASS` before the first benchmark warmup.
+
+The single classificatory benchmark completed as `FAIL` because three valid measured metrics exceeded their frozen thresholds. Its entry, all attempts, raw evidence, samples, and result are in `docs/evidence/ev12/native-certification-recovery/performance-2026-09-20T17-43-19.554Z/`. This outcome does not revise the lint decision, the preceding Path Safety PASS, or the harness-validity PASS. EV12 remains `FAIL / PENDING CERTIFICATION`; EV13 and EV14 remain `NOT STARTED`.

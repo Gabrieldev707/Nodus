@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, renameSync, writeFileSync } from 'node:fs'
 import { rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -35,6 +35,18 @@ describe('GitService', () => {
       ['tracked.txt', 'MODIFIED'],
     ]))
     expect(execFileSync('git', ['status', '--porcelain'], { cwd: directory, encoding: 'utf8' })).toContain('new.txt')
+  })
+
+  it('reports repository root, branch, revision and counts a rename as one changed file', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'nodus-git-info-'))
+    temporaryDirectories.push(directory)
+    const run = (...args: string[]) => execFileSync('git', args, { cwd: directory, stdio: 'ignore' })
+    run('init'); run('config', 'user.email', 'nodus@example.invalid'); run('config', 'user.name', 'Nodus Test')
+    writeFileSync(join(directory, 'before.txt'), 'tracked'); run('add', 'before.txt'); run('commit', '-m', 'base')
+    renameSync(join(directory, 'before.txt'), join(directory, 'after.txt')); run('add', '-A')
+    const info = await new GitService().projectInfo(directory)
+    expect(info).toMatchObject({ available: true, root: directory.replaceAll('\\', '/'), changedFiles: 1 })
+    expect(info.branch).toBeTruthy(); expect(info.revision).toMatch(/^[0-9a-f]{40}$/u)
   })
 
   it('reports non-Git directories as unavailable rather than failing a Run', async () => {

@@ -25,10 +25,22 @@ export interface ContextUsageTotals {
   readonly bytes: number
   readonly estimatedTokens: number | null
 }
+export interface RunUsageSummary {
+  readonly projectId: string
+  readonly projectName: string
+  readonly total: number
+  readonly active: number
+  readonly completed: number
+  readonly failed: number
+  readonly interrupted: number
+  readonly durationMs: number
+  readonly executors: readonly string[]
+}
 export interface UsageSnapshot {
   readonly sampledAt: string
   readonly metricsAvailable: boolean
   readonly sessions: readonly UsageSession[]
+  readonly runs: readonly RunUsageSummary[]
   readonly context: readonly {
     readonly projectId: string
     readonly projectName: string

@@ -40,7 +40,7 @@ function environment(): Record<string, string> {
 
 export async function resolveCodexLaunch(): Promise<CodexLaunch> {
   if (process.platform !== 'win32') return { file: 'codex', argsPrefix: [] }
-  const located = await executeFile('where.exe', ['codex.cmd'], { encoding: 'utf8', windowsHide: true })
+  const located = await executeFile('where.exe', ['codex.cmd'], { encoding: 'utf8', windowsHide: true, timeout: 5_000 })
   const shim = located.stdout.split(/\r?\n/u).find(Boolean)
   if (!shim) throw new Error('Codex CLI shim was not found on PATH')
   return {
@@ -107,23 +107,42 @@ export class CodexAdapter implements RunExecutionAdapter {
     this.detectOverride = options.detect
   }
 
+  getCapabilities() {
+    return {
+      adapterId: this.id, label: 'Codex', adapterVersion: '1', models: [], reasoningOptions: [],
+      sandboxModes: ['read-only', 'workspace-write'], permissionModes: ['deny', 'ask'],
+      supportsResume: false, supportsInteractiveInput: false, supportsModelSelection: true,
+    } as const
+  }
+
   async detectAvailability(): Promise<CodexAvailabilityResult> {
     try {
       const detected = this.detectOverride
         ? await this.detectOverride()
         : await this.detectInstalledVersion()
-      return { available: true, version: detected.version, metadata: { officialAuthentication: 'preserved' } }
+      return { available: true, status: 'AVAILABLE', version: detected.version, metadata: { officialAuthentication: 'preserved' } }
     } catch (error) {
-      return { available: false, reason: error instanceof Error ? error.message : 'Codex CLI detection failed' }
+      const timedOut = typeof error === 'object' && error !== null && 'killed' in error && error.killed === true
+      return { available: false, status: timedOut ? 'DEGRADED' : 'UNAVAILABLE', reason: error instanceof Error ? error.message : 'Codex CLI detection failed' }
     }
   }
 
   async *execute(input: RunExecutionInput): AsyncIterable<RunExecutionEvent> {
     const launch = await this.launchResolver()
     const prompt = `${input.instruction}\n\nNodus immutable context snapshot: ${input.contextPath}\nUse that file as explicit supporting context.`
+    const selection = input.config
+    const sandbox = selection?.sandboxMode ?? this.sandbox
+    if (selection && selection.executorId !== this.id) throw new Error(`Execution config does not target ${this.id}`)
+    if (selection?.reasoningMode) throw new Error('Codex adapter does not expose reasoning selection in this contract')
+    if (selection?.sandboxMode && !this.getCapabilities().sandboxModes.includes(selection.sandboxMode as 'read-only' | 'workspace-write')) throw new Error(`Unsupported Codex sandbox: ${selection.sandboxMode}`)
+    if (selection?.permissionMode && !this.getCapabilities().permissionModes.includes(selection.permissionMode as 'deny' | 'ask')) throw new Error(`Unsupported Codex permission mode: ${selection.permissionMode}`)
     const args = [
       ...launch.argsPrefix,
-      'exec', '--ephemeral', '--json', '--color', 'never', '--sandbox', this.sandbox, '-C', input.cwd, prompt,
+      ...(selection?.permissionMode ? ['--ask-for-approval', selection.permissionMode === 'deny' ? 'never' : 'on-request'] : []),
+      'exec', '--ephemeral', '--json', '--color', 'never',
+      ...(selection?.model ? ['--model', selection.model] : []),
+      '--sandbox', sandbox,
+      '-C', input.cwd, prompt,
     ]
     const cli = this.processFactory.spawn(launch.file, args, { cwd: input.cwd, env: environment() })
     const sessionId = `codex-${cli.pid}`
@@ -163,7 +182,7 @@ export class CodexAdapter implements RunExecutionAdapter {
 
   private async detectInstalledVersion(): Promise<{ version: string }> {
     const launch = await this.launchResolver()
-    const result = await executeFile(launch.file, [...launch.argsPrefix, '--version'], { encoding: 'utf8', windowsHide: true })
+    const result = await executeFile(launch.file, [...launch.argsPrefix, '--version'], { encoding: 'utf8', windowsHide: true, timeout: 5_000 })
     return { version: result.stdout.trim() }
   }
 }

@@ -7,15 +7,21 @@ import { NodeTypeIcon } from '../icons.js'
 import type { NodusFlowNode } from './canvas-model.js'
 import { runtimeStatus } from './canvas-model.js'
 import { useEditor, useEditorSlice } from './EditorContext.js'
+import { NodeVisualSurface } from './NodeVisualSurface.js'
+import { canConnect } from './connection-actions.js'
 
 export const NodusNode = memo(function NodusNode({ id, data, selected }: NodeProps<NodusFlowNode>) {
   const editor = useEditor()
   const editing = useEditorSlice(state => state.mode === 'EDIT')
   const runtime = useStore(editor.runtime, state => state[id])
+  const compatible = useEditorSlice(state => Boolean(state.connectDragging && state.connectSource && canConnect(editor, state.connectSource, id)))
+  const acquired = useEditorSlice(state => state.connectTarget === id)
+  const destinationKey = useEditorSlice(state => state.edges.filter(edge => edge.source === id || edge.data?.direction === 'BIDIRECTIONAL' && edge.target === id).map(edge => edge.source === id ? edge.target : edge.source).sort().join('|'))
+  const destinations = destinationKey ? destinationKey.split('|').map(destinationId => editor.store.getState().nodes.find(node => node.id === destinationId)).filter(node => node?.type === 'nodus').map(node => ({ id: node!.id, type: node!.data.nodeType, title: node!.data.title })) : []
   const status = runtime ? runtimeStatus(runtime.status) : data.operationalStatus
   const renders = useRef(0); renders.current++
   return (
-    <article className={`canvas-node canvas-node--${status.toLowerCase()}`} aria-label={`${data.title} node`} data-render-count={renders.current}>
+    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={`${data.title} node`} data-render-count={renders.current}>
       <NodeResizer
         color="var(--border-strong)"
         isVisible={selected && editing}
@@ -30,7 +36,7 @@ export const NodusNode = memo(function NodusNode({ id, data, selected }: NodePro
         <strong>{data.title}</strong>
         <span className="canvas-node__type">{data.nodeType.toLowerCase()}</span>
       </header>
-      <p>{data.detail}</p>
+      <NodeVisualSurface data={data} destinations={destinations} id={id} selected={selected} status={status} />
       <footer>
         <span className="status-mark" aria-hidden="true" />
         <span>{runtime?.status.toLowerCase() ?? status.toLowerCase()}</span>

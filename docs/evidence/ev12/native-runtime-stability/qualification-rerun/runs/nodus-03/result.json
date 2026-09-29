@@ -1,0 +1,358 @@
+{
+  "status": "READY",
+  "classificatory": false,
+  "ready": true,
+  "phaseAtEnd": "CLEANUP",
+  "launcher": "launchEv12ViaCdp",
+  "canonicalLaunch": {
+    "executablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+    "args": [
+      "--remote-debugging-port=0",
+      "C:\\Dev\\Nodus\\apps\\desktop",
+      "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\profile"
+    ],
+    "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary",
+    "env": {
+      "keys": [
+        "ALLUSERSPROFILE",
+        "APPDATA",
+        "CHROME_CRASHPAD_PIPE_NAME",
+        "CODEX_CI",
+        "CODEX_INTERNAL_ORIGINATOR_OVERRIDE",
+        "CODEX_PERMISSION_PROFILE",
+        "CODEX_SANDBOX_NETWORK_DISABLED",
+        "CODEX_SESSION_ID",
+        "CODEX_THREAD_ID",
+        "CODEX_VERSION",
+        "COLORTERM",
+        "COMPUTERNAME",
+        "ComSpec",
+        "CommonProgramFiles",
+        "CommonProgramFiles(x86)",
+        "CommonProgramW6432",
+        "DEBUG",
+        "DriverData",
+        "EFC_8716_1262719628",
+        "EFC_8716_1592913036",
+        "EFC_8716_2283032206",
+        "EFC_8716_2775293581",
+        "EFC_8716_3789132940",
+        "EFC_8716_4126798990",
+        "FPS_BROWSER_APP_PROFILE_STRING",
+        "FPS_BROWSER_USER_PROFILE_STRING",
+        "GH_PAGER",
+        "GIT_PAGER",
+        "HERMES_GIT_BASH_PATH",
+        "HERMES_HOME",
+        "HOMEDRIVE",
+        "HOMEPATH",
+        "LANG",
+        "LC_ALL",
+        "LC_CTYPE",
+        "LOCALAPPDATA",
+        "LOGONSERVER",
+        "NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S",
+        "NODUS_CANVAS_FIXTURE",
+        "NODUS_DATA_PATH",
+        "NODUS_EV12_EXPORT_PATH",
+        "NODUS_EV12_FIXTURE",
+        "NODUS_EV12_IMPORT_PATH",
+        "NODUS_EV12_WORKSPACE_PATH",
+        "NODUS_SMOKE_TEST",
+        "NO_COLOR",
+        "NUMBER_OF_PROCESSORS",
+        "NVM_HOME",
+        "NVM_SYMLINK",
+        "OS",
+        "OneDrive",
+        "PAGER",
+        "PATH",
+        "PATHEXT",
+        "PROCESSOR_ARCHITECTURE",
+        "PROCESSOR_IDENTIFIER",
+        "PROCESSOR_LEVEL",
+        "PROCESSOR_REVISION",
+        "PSModulePath",
+        "PUBLIC",
+        "ProgramData",
+        "ProgramFiles",
+        "ProgramFiles(x86)",
+        "ProgramW6432",
+        "RUST_LOG",
+        "SESSIONNAME",
+        "SystemDrive",
+        "SystemRoot",
+        "TEMP",
+        "TERM",
+        "TMP",
+        "USERDOMAIN",
+        "USERDOMAIN_ROAMINGPROFILE",
+        "USERNAME",
+        "USERPROFILE",
+        "VITE_DEV_SERVER_URL",
+        "VSCODE_CODE_CACHE_PATH",
+        "VSCODE_CRASH_REPORTER_PROCESS_TYPE",
+        "VSCODE_CWD",
+        "VSCODE_ESM_ENTRYPOINT",
+        "VSCODE_HANDLES_UNCAUGHT_ERRORS",
+        "VSCODE_IPC_HOOK",
+        "VSCODE_NLS_CONFIG",
+        "VSCODE_PID",
+        "windir"
+      ],
+      "values": {
+        "NODUS_CANVAS_FIXTURE": "",
+        "NODUS_DATA_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\nodus.sqlite",
+        "NODUS_EV12_EXPORT_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\canonical-export.nodus",
+        "NODUS_EV12_FIXTURE": "1",
+        "NODUS_EV12_IMPORT_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\canonical-export.nodus",
+        "NODUS_EV12_WORKSPACE_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\workspace",
+        "NODUS_SMOKE_TEST": "",
+        "PROCESSOR_ARCHITECTURE": "AMD64",
+        "SystemRoot": "C:\\Windows",
+        "TEMP": "C:\\Users\\gabriel\\AppData\\Local\\Temp",
+        "TMP": "C:\\Users\\gabriel\\AppData\\Local\\Temp",
+        "VITE_DEV_SERVER_URL": ""
+      }
+    },
+    "gpuMode": "PRODUCT_DEFAULT",
+    "instrumentation": "RENDERER_CDP_ONLY"
+  },
+  "cdpConnected": true,
+  "cdpConnectTimeMs": 1540.7395999999999,
+  "readyTimeMs": 21.074800000000323,
+  "readinessObservation": {
+    "observedAt": "2026-09-22T20:09:12.798Z",
+    "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+    "expectedRendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+    "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+    "rendererClosed": false,
+    "requiredComponents": {
+      "cdpConnected": true,
+      "mainProcessAlive": true,
+      "rendererMainFrameComplete": true,
+      "preloadReady": true,
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true
+    },
+    "renderer": {
+      "domReadyState": "complete",
+      "runtimeName": "Nodus",
+      "preloadReady": true,
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true,
+      "navigationSnapshotShape": {
+        "projects": true,
+        "sessions": true,
+        "preferences": true
+      },
+      "navigationError": null
+    },
+    "oracleReady": true
+  },
+  "startTimestamp": "2026-09-22T20:09:09.251Z",
+  "endTimestamp": "2026-09-22T20:09:17.846Z",
+  "totalTimeMs": 8595.4,
+  "electron": {
+    "pid": 708,
+    "exitCode": null
+  },
+  "processSnapshot": [
+    {
+      "ProcessId": 708,
+      "ParentProcessId": 26464,
+      "Name": "electron.exe",
+      "ExecutablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "CommandLine": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe --remote-debugging-port=0 C:\\Dev\\Nodus\\apps\\desktop --user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\profile",
+      "CreationDate": "/Date(1790107750224)/",
+      "kind": "ELECTRON_MAIN"
+    },
+    {
+      "ProcessId": 6464,
+      "ParentProcessId": 708,
+      "Name": "electron.exe",
+      "ExecutablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "CommandLine": "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\profile\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1888,i,8182869994881989195,15032060570252265058,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1892,i,286098466949857963,6779171980171411703,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1884 /prefetch:2",
+      "CreationDate": "/Date(1790107751507)/",
+      "kind": "GPU"
+    },
+    {
+      "ProcessId": 23672,
+      "ParentProcessId": 708,
+      "Name": "electron.exe",
+      "ExecutablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "CommandLine": "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\profile\" --field-trial-handle=1888,i,8182869994881989195,15032060570252265058,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1892,i,286098466949857963,6779171980171411703,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=1820 /prefetch:11",
+      "CreationDate": "/Date(1790107751511)/",
+      "kind": "UTILITY"
+    },
+    {
+      "ProcessId": 10992,
+      "ParentProcessId": 708,
+      "Name": "electron.exe",
+      "ExecutablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "CommandLine": "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=renderer --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs\\primary\\profile\" --app-path=\"C:\\Dev\\Nodus\\apps\\desktop\" --enable-sandbox --remote-debugging-port=0 --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=57263521588 --field-trial-handle=1888,i,8182869994881989195,15032060570252265058,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1892,i,286098466949857963,6779171980171411703,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2584 /prefetch:1",
+      "CreationDate": "/Date(1790107751639)/",
+      "kind": "RENDERER"
+    },
+    {
+      "ProcessId": 22936,
+      "ParentProcessId": 708,
+      "Name": "where.exe",
+      "ExecutablePath": null,
+      "CommandLine": null,
+      "CreationDate": "/Date(1790107752393)/",
+      "kind": "OTHER"
+    },
+    {
+      "ProcessId": 2704,
+      "ParentProcessId": 22936,
+      "Name": "conhost.exe",
+      "ExecutablePath": null,
+      "CommandLine": null,
+      "CreationDate": "/Date(1790107752402)/",
+      "kind": "OTHER"
+    },
+    {
+      "ProcessId": 28608,
+      "ParentProcessId": 708,
+      "Name": "where.exe",
+      "ExecutablePath": null,
+      "CommandLine": null,
+      "CreationDate": "/Date(1790107752405)/",
+      "kind": "OTHER"
+    },
+    {
+      "ProcessId": 32244,
+      "ParentProcessId": 28608,
+      "Name": "conhost.exe",
+      "ExecutablePath": null,
+      "CommandLine": null,
+      "CreationDate": "/Date(1790107752415)/",
+      "kind": "OTHER"
+    },
+    {
+      "ProcessId": 17552,
+      "ParentProcessId": 708,
+      "Name": "where.exe",
+      "ExecutablePath": null,
+      "CommandLine": null,
+      "CreationDate": "/Date(1790107752415)/",
+      "kind": "OTHER"
+    },
+    {
+      "ProcessId": 19508,
+      "ParentProcessId": 17552,
+      "Name": "conhost.exe",
+      "ExecutablePath": null,
+      "CommandLine": null,
+      "CreationDate": "/Date(1790107752425)/",
+      "kind": "OTHER"
+    }
+  ],
+  "processIds": {
+    "gpu": [
+      6464
+    ],
+    "renderer": [
+      10992
+    ],
+    "utility": [
+      23672
+    ]
+  },
+  "gpu": {
+    "exitCount": 0,
+    "exitCodes": [],
+    "statusDllNotFound": false
+  },
+  "page": {
+    "crashed": false,
+    "errors": [],
+    "consoleErrors": [],
+    "milestone": {
+      "rendererExists": true,
+      "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+      "rendererResponsive": true,
+      "domReadyState": "complete",
+      "domLoaded": true,
+      "preloadInitialized": true,
+      "appShellExists": true,
+      "rootChildCount": 3,
+      "error": null
+    }
+  },
+  "timeoutStage": null,
+  "startupSubclass": null,
+  "cleanup": {
+    "called": true,
+    "count": 1,
+    "result": "PASS"
+  },
+  "failure": null,
+  "error": null,
+  "cleanupError": null,
+  "timeline": [
+    {
+      "event": "LAUNCHER_INVOKED",
+      "phase": "CANONICAL_LAUNCH",
+      "at": "2026-09-22T20:09:10.218Z"
+    },
+    {
+      "event": "CDP_CONNECTED",
+      "phase": "READINESS_WAIT",
+      "at": "2026-09-22T20:09:11.759Z"
+    },
+    {
+      "event": "READY_AND_RENDERER_ALIVE",
+      "phase": "RENDERER_CHECK",
+      "at": "2026-09-22T20:09:12.820Z"
+    },
+    {
+      "event": "CLOSE_INVOKED",
+      "phase": "CLEANUP",
+      "at": "2026-09-22T20:09:12.820Z"
+    },
+    {
+      "event": "CLOSE_RESOLVED",
+      "phase": "CLEANUP",
+      "at": "2026-09-22T20:09:17.845Z"
+    }
+  ],
+  "logs": {
+    "stdout": "\r\n",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:58017/devtools/browser/32ab0db8-2679-4633-8d90-a2a956d9d159\r\n"
+  },
+  "matrix": "NODUS",
+  "fixtureCleanup": {
+    "attempted": true,
+    "removed": true,
+    "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-export-import-GK0vvs",
+    "error": null
+  },
+  "worker": {
+    "exitCode": 0,
+    "signal": null,
+    "stdout": "{\"status\":\"READY\",\"matrix\":\"NODUS\",\"artifactFile\":\"C:\\\\Dev\\\\Nodus\\\\docs\\\\evidence\\\\ev12\\\\native-runtime-stability\\\\qualification-rerun\\\\runs\\\\nodus-03\\\\worker-result.json\"}\n",
+    "stderr": ""
+  },
+  "runId": "nodus-03",
+  "startedAt": "2026-09-22T20:09:07.438Z",
+  "endedAt": "2026-09-22T20:09:18.874Z",
+  "parentPid": 3692,
+  "workerPid": 26464,
+  "createdAt": "2026-09-22T20:09:18.874Z",
+  "isolation": "ONE_NODE_WORKER_PER_NATIVE_CONTROL",
+  "workerScriptName": "ev12-native-runtime-stability-worker.mjs",
+  "spawnError": null,
+  "residualProcessResult": {
+    "beforeCleanup": [],
+    "cleanup": [],
+    "afterCleanup": [],
+    "zeroResidual": true
+  },
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

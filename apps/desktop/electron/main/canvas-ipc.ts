@@ -1,10 +1,14 @@
 import {
+  updateCanvasConnectionInputSchema,
+  type UpdateCanvasConnectionInput,
   createCanvasConnectionInputSchema,
+  deleteCanvasConnectionInputSchema,
   createCanvasNodeInputSchema,
   entityIdSchema,
   updateCanvasNodeGeometryInputSchema,
   type Connection,
   type CreateCanvasConnectionInput,
+  type DeleteCanvasConnectionInput,
   type CreateCanvasNodeInput,
   type Node,
   type Project,
@@ -19,6 +23,8 @@ export const canvasIpcChannels = Object.freeze({
   createNode: 'nodus:canvas:create-node',
   updateNodeGeometry: 'nodus:canvas:update-node-geometry',
   createConnection: 'nodus:canvas:create-connection',
+  deleteConnection: 'nodus:canvas:delete-connection',
+  updateConnection: 'nodus:canvas:update-connection',
 })
 
 export interface CanvasIpcMain {
@@ -33,6 +39,8 @@ export interface CanvasIpcServices {
   createNode(input: CreateCanvasNodeInput): Node | Promise<Node>
   updateNodeGeometry(input: UpdateCanvasNodeGeometryInput): Node | Promise<Node>
   createConnection(input: CreateCanvasConnectionInput): Connection | Promise<Connection>
+  deleteConnection(input: DeleteCanvasConnectionInput): boolean | Promise<boolean>
+  updateConnection?(input: UpdateCanvasConnectionInput): Connection | Promise<Connection>
 }
 
 export function registerCanvasIpc(
@@ -44,6 +52,13 @@ export function registerCanvasIpc(
     if (!isTrustedSender(event)) throw new Error('Untrusted Canvas IPC sender')
   }
   const handlers: ReadonlyArray<readonly [string, (event: unknown, input?: unknown) => unknown]> = [
+    [canvasIpcChannels.updateConnection, (event, input) => {
+      authorize(event)
+      const parsed = updateCanvasConnectionInputSchema.safeParse(input)
+      if (!parsed.success) throw new Error('Invalid Canvas connection settings')
+      if (!services.updateConnection) throw new Error('Connection settings unavailable')
+      return services.updateConnection(parsed.data)
+    }],
     [canvasIpcChannels.listProjects, (event) => { authorize(event); return services.listProjects() }],
     [canvasIpcChannels.openProject, (event) => { authorize(event); return services.openProject() }],
     [canvasIpcChannels.snapshot, (event, input) => {
@@ -70,8 +85,13 @@ export function registerCanvasIpc(
       if (!parsed.success) throw new Error('Invalid Canvas connection input')
       return services.createConnection(parsed.data)
     }],
+    [canvasIpcChannels.deleteConnection, (event, input) => {
+      authorize(event)
+      const parsed = deleteCanvasConnectionInputSchema.safeParse(input)
+      if (!parsed.success) throw new Error('Invalid Canvas connection deletion')
+      return services.deleteConnection(parsed.data)
+    }],
   ]
   for (const [channel, handler] of handlers) ipcMain.handle(channel, handler)
   return () => { for (const [channel] of handlers) ipcMain.removeHandler(channel) }
 }
-

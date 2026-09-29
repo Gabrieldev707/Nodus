@@ -1,0 +1,37 @@
+Scope: 8 of 9 workspace projects
+packages/domain build$ tsc -p tsconfig.json
+packages/domain build: Done
+packages/events build$ tsc -p tsconfig.json
+packages/graphql build$ tsc -p tsconfig.json
+packages/persistence build$ tsc -p tsconfig.json
+packages/terminal-runtime build$ tsc -p tsconfig.json
+packages/events build: Done
+packages/terminal-runtime build: Done
+packages/graphql build: Done
+packages/persistence build: Done
+packages/orchestration build$ tsc -p tsconfig.json
+packages/orchestration build: Done
+packages/core build$ tsc -p tsconfig.json
+packages/core build: Done
+apps/desktop build$ tsc -b tsconfig.electron.json --clean && tsc -p tsconfig.electron.json && vite build && node ../../scripts/verify-desktop-build.mjs
+apps/desktop build: vite v8.2.2 building client environment for production...
+apps/desktop build: transforming...
+apps/desktop build: ✓ 2038 modules transformed.
+apps/desktop build: rendering chunks...
+apps/desktop build: computing gzip size...
+apps/desktop build: dist/index.html                                                    0.72 kB │ gzip:   0.41 kB
+apps/desktop build: dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB
+apps/desktop build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2            16.51 kB
+apps/desktop build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2                29.40 kB
+apps/desktop build: dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+apps/desktop build: dist/assets/index-BUkBH0XD.css                                    77.93 kB │ gzip:  13.62 kB
+apps/desktop build: dist/assets/xterm-Cdv2YimG.js                                    287.20 kB │ gzip:  67.83 kB
+apps/desktop build: dist/assets/index-CMGHMOE3.js                                    549.73 kB │ gzip: 167.18 kB
+apps/desktop build: ✓ built in 831ms
+apps/desktop build: [plugin builtin:vite-reporter] 
+apps/desktop build: (!) Some chunks are larger than 500 kB after minification. Consider:
+apps/desktop build: - Using dynamic import() to code-split the application
+apps/desktop build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+apps/desktop build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+apps/desktop build: Verified Electron main, CommonJS preload, renderer, and CSP artifacts.
+apps/desktop build: Done

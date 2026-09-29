@@ -1,0 +1,709 @@
+{
+  "diagnosticOnly": true,
+  "classificatory": false,
+  "createdAt": "2026-09-20T21:10:07.052Z",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\classificatory-performance-remediation\\root-cause-deep-diagnostic\\observation-2026-09-20T21-10-07.037Z",
+  "count": 3,
+  "observations": [
+    {
+      "metric": "permissionCenterOpen+pendingRequestRender",
+      "ordinal": 1,
+      "fixtureRoot": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-LjQncJ",
+      "diagnosticOnly": true,
+      "clock": {
+        "nodeMidpointEpochMs": 1789938610772.8018,
+        "rendererEpochMs": 1789938610775.1,
+        "roundTripMs": 20.711669921875,
+        "rendererMinusNodeMs": 2.29833984375
+      },
+      "probeInstallation": {
+        "wrappers": {
+          "permissionSnapshot": false,
+          "environmentActivity": false,
+          "environmentSnapshot": false,
+          "bundleExport": false
+        },
+        "errors": [],
+        "initial": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "noticeVisible": false
+        }
+      },
+      "openTimeline": {
+        "startEpochMs": 1789938610823.8018,
+        "buttonClickReturnedEpochMs": 1789938611381.268,
+        "dialogWaitReturnedEpochMs": 1789938611417.8955,
+        "policyWaitReturnedEpochMs": 1789938611433.7148,
+        "visibleReadyEpochMs": 1789938611459.739
+      },
+      "pendingTimeline": {
+        "startEpochMs": 1789938611459.7847,
+        "exportDispatchedEpochMs": 1789938611491.114,
+        "identitySeenEpochMs": 1789938611561.5776,
+        "polls": 1,
+        "matchingCardResolvedEpochMs": 1789938611610.141,
+        "visibleReadyEpochMs": 1789938611645.2676,
+        "requestId": "d75f4004-ca19-48d0-8b23-590ddbd82e46",
+        "pendingCards": 41
+      },
+      "probe": {
+        "markers": [
+          {
+            "event": "probe-installed",
+            "epochMs": 1789938610821.5
+          },
+          {
+            "event": "permission-click-dispatched",
+            "epochMs": 1789938611227.2
+          },
+          {
+            "event": "dialog-dom",
+            "epochMs": 1789938611262.2
+          },
+          {
+            "event": "first-card-dom",
+            "epochMs": 1789938611290.8
+          },
+          {
+            "event": "first-card-painted-frame",
+            "epochMs": 1789938611381.8
+          }
+        ],
+        "calls": [],
+        "longTasks": [
+          {
+            "start": 1789938611214.8,
+            "duration": 58
+          },
+          {
+            "start": 1789938611290.9001,
+            "duration": 88
+          }
+        ],
+        "errors": [],
+        "initial": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "noticeVisible": false
+        },
+        "domMutationCounts": {
+          "canvas": 0,
+          "shell": 4,
+          "permission": 143,
+          "activity": 0
+        },
+        "maxRendererTimerDriftMs": 55.5,
+        "final": {
+          "canvasNodes": 40,
+          "permissionCards": 41,
+          "activityRows": 0
+        }
+      },
+      "permissionStatus": "GRANTED",
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true,
+      "status": "CAPTURED",
+      "cleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      }
+    },
+    {
+      "metric": "activityAfterRecovery",
+      "ordinal": 1,
+      "fixtureRoot": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-AHcoMu",
+      "diagnosticOnly": true,
+      "cleanReadyEpochMs": 1789938616795.5105,
+      "cleanCleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      },
+      "recoveryReadyEpochMs": 1789938618762.8918,
+      "clock": {
+        "nodeMidpointEpochMs": 1789938618777.8882,
+        "rendererEpochMs": 1789938618792.2,
+        "roundTripMs": 29.919677734375,
+        "rendererMinusNodeMs": 14.311767578125
+      },
+      "probeInstallation": {
+        "wrappers": {
+          "permissionSnapshot": false,
+          "environmentActivity": false,
+          "environmentSnapshot": false,
+          "bundleExport": false
+        },
+        "errors": [],
+        "initial": {
+          "canvasNodes": 0,
+          "permissionCards": 0,
+          "noticeVisible": true
+        }
+      },
+      "activityTimeline": {
+        "startEpochMs": 1789938618762.8918,
+        "noticeWaitReturnedEpochMs": 1789938619041.7617,
+        "clickReturnedEpochMs": 1789938619573.9917,
+        "dialogWaitReturnedEpochMs": 1789938619603.477,
+        "visibleReadyEpochMs": 1789938619621.9753
+      },
+      "probe": {
+        "markers": [
+          {
+            "event": "notice-dom",
+            "epochMs": 1789938618802.8
+          },
+          {
+            "event": "probe-installed",
+            "epochMs": 1789938618802.8
+          },
+          {
+            "event": "activity-click-dispatched",
+            "epochMs": 1789938619433
+          },
+          {
+            "event": "dialog-dom",
+            "epochMs": 1789938619460.5
+          },
+          {
+            "event": "activity-section-dom",
+            "epochMs": 1789938619531.4001
+          },
+          {
+            "event": "recovery-row-dom",
+            "epochMs": 1789938619531.5
+          },
+          {
+            "event": "recovery-row-painted-frame",
+            "epochMs": 1789938619590.8
+          }
+        ],
+        "calls": [],
+        "longTasks": [
+          {
+            "start": 1789938618877.1,
+            "duration": 73
+          }
+        ],
+        "errors": [],
+        "initial": {
+          "canvasNodes": 0,
+          "permissionCards": 0,
+          "noticeVisible": true
+        },
+        "domMutationCounts": {
+          "canvas": 73,
+          "shell": 4,
+          "permission": 0,
+          "activity": 2
+        },
+        "maxRendererTimerDriftMs": 154.09999999403954,
+        "final": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "activityRows": 100
+        }
+      },
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true,
+      "status": "CAPTURED",
+      "cleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      }
+    },
+    {
+      "metric": "permissionCenterOpen+pendingRequestRender",
+      "ordinal": 2,
+      "fixtureRoot": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-r0X7yI",
+      "diagnosticOnly": true,
+      "clock": {
+        "nodeMidpointEpochMs": 1789938623306.3164,
+        "rendererEpochMs": 1789938623310.4,
+        "roundTripMs": 9.426513671875,
+        "rendererMinusNodeMs": 4.08349609375
+      },
+      "probeInstallation": {
+        "wrappers": {
+          "permissionSnapshot": false,
+          "environmentActivity": false,
+          "environmentSnapshot": false,
+          "bundleExport": false
+        },
+        "errors": [],
+        "initial": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "noticeVisible": false
+        }
+      },
+      "openTimeline": {
+        "startEpochMs": 1789938623326.5396,
+        "buttonClickReturnedEpochMs": 1789938623980.8645,
+        "dialogWaitReturnedEpochMs": 1789938624028.0432,
+        "policyWaitReturnedEpochMs": 1789938624050.8767,
+        "visibleReadyEpochMs": 1789938624072.8003
+      },
+      "pendingTimeline": {
+        "startEpochMs": 1789938624072.8335,
+        "exportDispatchedEpochMs": 1789938624098.7227,
+        "identitySeenEpochMs": 1789938624160.7776,
+        "polls": 1,
+        "matchingCardResolvedEpochMs": 1789938624209.2715,
+        "visibleReadyEpochMs": 1789938624255.3105,
+        "requestId": "f37110fe-1a75-4cd6-bee5-cd86b0f7ef4b",
+        "pendingCards": 41
+      },
+      "probe": {
+        "markers": [
+          {
+            "event": "probe-installed",
+            "epochMs": 1789938623319.5
+          },
+          {
+            "event": "permission-click-dispatched",
+            "epochMs": 1789938623812.2998
+          },
+          {
+            "event": "dialog-dom",
+            "epochMs": 1789938623842.5
+          },
+          {
+            "event": "first-card-dom",
+            "epochMs": 1789938623882
+          },
+          {
+            "event": "first-card-painted-frame",
+            "epochMs": 1789938623996.5999
+          }
+        ],
+        "calls": [],
+        "longTasks": [
+          {
+            "start": 1789938623882.2,
+            "duration": 96
+          }
+        ],
+        "errors": [],
+        "initial": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "noticeVisible": false
+        },
+        "domMutationCounts": {
+          "canvas": 5,
+          "shell": 4,
+          "permission": 143,
+          "activity": 0
+        },
+        "maxRendererTimerDriftMs": 87.5,
+        "final": {
+          "canvasNodes": 40,
+          "permissionCards": 41,
+          "activityRows": 0
+        }
+      },
+      "permissionStatus": "GRANTED",
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true,
+      "status": "CAPTURED",
+      "cleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      }
+    },
+    {
+      "metric": "activityAfterRecovery",
+      "ordinal": 2,
+      "fixtureRoot": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-vjc5UL",
+      "diagnosticOnly": true,
+      "cleanReadyEpochMs": 1789938629012.204,
+      "cleanCleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      },
+      "recoveryReadyEpochMs": 1789938631028.9907,
+      "clock": {
+        "nodeMidpointEpochMs": 1789938631042.6577,
+        "rendererEpochMs": 1789938631055.9,
+        "roundTripMs": 27.3232421875,
+        "rendererMinusNodeMs": 13.2421875
+      },
+      "probeInstallation": {
+        "wrappers": {
+          "permissionSnapshot": false,
+          "environmentActivity": false,
+          "environmentSnapshot": false,
+          "bundleExport": false
+        },
+        "errors": [],
+        "initial": {
+          "canvasNodes": 0,
+          "permissionCards": 0,
+          "noticeVisible": true
+        }
+      },
+      "activityTimeline": {
+        "startEpochMs": 1789938631028.9907,
+        "noticeWaitReturnedEpochMs": 1789938631305.0269,
+        "clickReturnedEpochMs": 1789938631985.9248,
+        "dialogWaitReturnedEpochMs": 1789938631998.2886,
+        "visibleReadyEpochMs": 1789938632011.0015
+      },
+      "probe": {
+        "markers": [
+          {
+            "event": "notice-dom",
+            "epochMs": 1789938631063.5999
+          },
+          {
+            "event": "probe-installed",
+            "epochMs": 1789938631063.5999
+          },
+          {
+            "event": "activity-click-dispatched",
+            "epochMs": 1789938631842
+          },
+          {
+            "event": "dialog-dom",
+            "epochMs": 1789938631861.7998
+          },
+          {
+            "event": "activity-section-dom",
+            "epochMs": 1789938631940.7
+          },
+          {
+            "event": "recovery-row-dom",
+            "epochMs": 1789938631940.7998
+          },
+          {
+            "event": "recovery-row-painted-frame",
+            "epochMs": 1789938631985.2998
+          }
+        ],
+        "calls": [],
+        "longTasks": [
+          {
+            "start": 1789938631140.0999,
+            "duration": 88
+          },
+          {
+            "start": 1789938631234.7998,
+            "duration": 54
+          }
+        ],
+        "errors": [],
+        "initial": {
+          "canvasNodes": 0,
+          "permissionCards": 0,
+          "noticeVisible": true
+        },
+        "domMutationCounts": {
+          "canvas": 73,
+          "shell": 4,
+          "permission": 0,
+          "activity": 2
+        },
+        "maxRendererTimerDriftMs": 176.39999999850988,
+        "final": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "activityRows": 100
+        }
+      },
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true,
+      "status": "CAPTURED",
+      "cleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      }
+    },
+    {
+      "metric": "permissionCenterOpen+pendingRequestRender",
+      "ordinal": 3,
+      "fixtureRoot": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-tRnaYz",
+      "diagnosticOnly": true,
+      "clock": {
+        "nodeMidpointEpochMs": 1789938635788.9531,
+        "rendererEpochMs": 1789938635792.6,
+        "roundTripMs": 7.751220703125,
+        "rendererMinusNodeMs": 3.64697265625
+      },
+      "probeInstallation": {
+        "wrappers": {
+          "permissionSnapshot": false,
+          "environmentActivity": false,
+          "environmentSnapshot": false,
+          "bundleExport": false
+        },
+        "errors": [],
+        "initial": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "noticeVisible": false
+        }
+      },
+      "openTimeline": {
+        "startEpochMs": 1789938635807.3652,
+        "buttonClickReturnedEpochMs": 1789938636365.36,
+        "dialogWaitReturnedEpochMs": 1789938636420.753,
+        "policyWaitReturnedEpochMs": 1789938636446.6733,
+        "visibleReadyEpochMs": 1789938636482.833
+      },
+      "pendingTimeline": {
+        "startEpochMs": 1789938636482.8806,
+        "exportDispatchedEpochMs": 1789938636522.8994,
+        "identitySeenEpochMs": 1789938636591.6965,
+        "polls": 1,
+        "matchingCardResolvedEpochMs": 1789938636640.1897,
+        "visibleReadyEpochMs": 1789938636659.2983,
+        "requestId": "1ca2da19-33f9-40c6-ae74-645d841a3ae8",
+        "pendingCards": 41
+      },
+      "probe": {
+        "markers": [
+          {
+            "event": "probe-installed",
+            "epochMs": 1789938635799.9001
+          },
+          {
+            "event": "permission-click-dispatched",
+            "epochMs": 1789938636214.5
+          },
+          {
+            "event": "dialog-dom",
+            "epochMs": 1789938636242.4001
+          },
+          {
+            "event": "first-card-dom",
+            "epochMs": 1789938636275.4001
+          },
+          {
+            "event": "first-card-painted-frame",
+            "epochMs": 1789938636364.8
+          }
+        ],
+        "calls": [],
+        "longTasks": [
+          {
+            "start": 1789938636275.4001,
+            "duration": 88
+          }
+        ],
+        "errors": [],
+        "initial": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "noticeVisible": false
+        },
+        "domMutationCounts": {
+          "canvas": 5,
+          "shell": 4,
+          "permission": 143,
+          "activity": 0
+        },
+        "maxRendererTimerDriftMs": 60,
+        "final": {
+          "canvasNodes": 40,
+          "permissionCards": 41,
+          "activityRows": 0
+        }
+      },
+      "permissionStatus": "GRANTED",
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true,
+      "status": "CAPTURED",
+      "cleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      }
+    },
+    {
+      "metric": "activityAfterRecovery",
+      "ordinal": 3,
+      "fixtureRoot": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-Xxf1Fy",
+      "diagnosticOnly": true,
+      "cleanReadyEpochMs": 1789938641595.284,
+      "cleanCleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      },
+      "recoveryReadyEpochMs": 1789938644335.9556,
+      "clock": {
+        "nodeMidpointEpochMs": 1789938644354.1765,
+        "rendererEpochMs": 1789938644341,
+        "roundTripMs": 36.43212890625,
+        "rendererMinusNodeMs": -13.176513671875
+      },
+      "probeInstallation": {
+        "wrappers": {
+          "permissionSnapshot": false,
+          "environmentActivity": false,
+          "environmentSnapshot": false,
+          "bundleExport": false
+        },
+        "errors": [],
+        "initial": {
+          "canvasNodes": 0,
+          "permissionCards": 0,
+          "noticeVisible": true
+        }
+      },
+      "activityTimeline": {
+        "startEpochMs": 1789938644335.9556,
+        "noticeWaitReturnedEpochMs": 1789938644973.1733,
+        "clickReturnedEpochMs": 1789938645410.9866,
+        "dialogWaitReturnedEpochMs": 1789938645478.4902,
+        "visibleReadyEpochMs": 1789938645511.0798
+      },
+      "probe": {
+        "markers": [
+          {
+            "event": "notice-dom",
+            "epochMs": 1789938644394.8
+          },
+          {
+            "event": "probe-installed",
+            "epochMs": 1789938644394.8
+          },
+          {
+            "event": "activity-click-dispatched",
+            "epochMs": 1789938645265
+          },
+          {
+            "event": "dialog-dom",
+            "epochMs": 1789938645307.9001
+          },
+          {
+            "event": "activity-section-dom",
+            "epochMs": 1789938645402.1
+          },
+          {
+            "event": "recovery-row-dom",
+            "epochMs": 1789938645402.2
+          },
+          {
+            "event": "recovery-row-painted-frame",
+            "epochMs": 1789938645507.4001
+          }
+        ],
+        "calls": [],
+        "longTasks": [
+          {
+            "start": 1789938644426.5,
+            "duration": 94
+          },
+          {
+            "start": 1789938644704.9001,
+            "duration": 75
+          },
+          {
+            "start": 1789938644780.9001,
+            "duration": 92
+          },
+          {
+            "start": 1789938645402.9001,
+            "duration": 50
+          }
+        ],
+        "errors": [],
+        "initial": {
+          "canvasNodes": 0,
+          "permissionCards": 0,
+          "noticeVisible": true
+        },
+        "domMutationCounts": {
+          "canvas": 73,
+          "shell": 46,
+          "permission": 0,
+          "activity": 2
+        },
+        "maxRendererTimerDriftMs": 428.80000000447035,
+        "final": {
+          "canvasNodes": 40,
+          "permissionCards": 0,
+          "activityRows": 100
+        }
+      },
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true,
+      "status": "CAPTURED",
+      "cleanup": {
+        "called": true,
+        "started": true,
+        "completed": true,
+        "failed": false,
+        "count": 1,
+        "result": "PASS",
+        "exitObserved": true,
+        "exitCode": null,
+        "signalCode": "SIGTERM"
+      }
+    }
+  ],
+  "productionChanged": false,
+  "status": "DIAGNOSTIC_CAPTURED"
+}

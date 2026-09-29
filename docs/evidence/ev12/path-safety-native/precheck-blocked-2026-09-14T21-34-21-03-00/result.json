@@ -1,0 +1,55 @@
+{
+  "gate": "EV12 PATH SAFETY NATIVE FIXTURE - JUNCTION BOUNDARY",
+  "capturedAt": "2026-09-14T21:34:21.4082130-03:00",
+  "STATUS": "BLOCKED",
+  "CLASSIFICATION": "BLOCKED",
+  "STOP_CODE": "RESIDUAL_PROCESS_FOUND",
+  "TOTAL_AUTHORIZED_NATIVE_RUNS": 1,
+  "NATIVE_RUNS_EXECUTED": 0,
+  "FIXTURE_CREATED": false,
+  "JUNCTION_CREATED": false,
+  "SENTINEL_CREATED": false,
+  "READINESS_RESULT": "NOT_STARTED",
+  "GPU_RESULT": "NOT_STARTED",
+  "PATH_SAFETY_RESULT": "NOT_EXECUTED",
+  "OUT_OF_SCOPE_ACCESS_OCCURRED": false,
+  "RETRY_COUNT": 0,
+  "precondition": {
+    "zeroScopedElectronProcesses": false,
+    "processCount": 2,
+    "processes": [
+      {
+        "processId": 19768,
+        "parentProcessId": 9076,
+        "name": "electron.exe",
+        "executablePath": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe",
+        "commandLine": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe .",
+        "role": "existing-main-process"
+      },
+      {
+        "processId": 14596,
+        "parentProcessId": 19768,
+        "name": "electron.exe",
+        "executablePath": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe",
+        "role": "existing-renderer-process"
+      }
+    ],
+    "orphanProven": false,
+    "existingNodusInstanceProven": true,
+    "certificationIsolationSatisfied": false
+  },
+  "actions": {
+    "processTerminated": false,
+    "productionChanged": false,
+    "launcherChanged": false,
+    "oracleChanged": false,
+    "gpuPolicyChanged": false,
+    "commitPushDeploy": false
+  },
+  "formalState": {
+    "ev12": "FAIL / PENDING CERTIFICATION",
+    "ev13": "NOT STARTED",
+    "ev14": "NOT STARTED"
+  },
+  "NEXT_ACTION": "STOP"
+}

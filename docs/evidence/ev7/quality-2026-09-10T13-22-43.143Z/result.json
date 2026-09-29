@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev7\\quality-2026-09-10T13-22-43.143Z",
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "durationMs": 24890,
+      "error": null
+    },
+    {
+      "name": "lint",
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "durationMs": 10132,
+      "error": null
+    },
+    {
+      "name": "tests",
+      "command": "pnpm test --maxWorkers=4",
+      "exitCode": 0,
+      "durationMs": 32932,
+      "error": null
+    },
+    {
+      "name": "build",
+      "command": "pnpm build",
+      "exitCode": 0,
+      "durationMs": 27886,
+      "error": null
+    },
+    {
+      "name": "smoke",
+      "command": "node apps/desktop/scripts/smoke-ev1.mjs",
+      "exitCode": 0,
+      "durationMs": 10320,
+      "error": null
+    }
+  ]
+}

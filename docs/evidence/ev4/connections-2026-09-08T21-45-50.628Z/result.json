@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev4-connections-7zymUV",
+  "checks": [
+    "Connect tool creates persisted directed edge and highlights eligible targets",
+    "native context menu creates connection",
+    "Inspector creates a saved connection without automatic dispatch",
+    "real handle drag saves compatible edge",
+    "empty Canvas destination flow creates and connects real persisted node"
+  ],
+  "errors": [],
+  "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Inspect connection · Terminal', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\">Inspect connection · Terminal</button> aka getByRole('button', { name: 'Inspect connection · Terminal' }).first()\n    2) <button type=\"button\">Inspect connection · Terminal</button> aka getByRole('button', { name: 'Inspect connection · Terminal' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Inspect connection · Terminal', exact: true })\u001b[22m\n",
+  "stack": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Inspect connection · Terminal', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\">Inspect connection · Terminal</button> aka getByRole('button', { name: 'Inspect connection · Terminal' }).first()\n    2) <button type=\"button\">Inspect connection · Terminal</button> aka getByRole('button', { name: 'Inspect connection · Terminal' }).nth(1)\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Inspect connection · Terminal', exact: true })\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\connections-ev4.mjs:36:382"
+}

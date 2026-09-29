@@ -1,0 +1,37 @@
+Scope: 8 of 9 workspace projects
+packages/domain build$ tsc -p tsconfig.json
+packages/domain build: Done
+packages/events build$ tsc -p tsconfig.json
+packages/graphql build$ tsc -p tsconfig.json
+packages/persistence build$ tsc -p tsconfig.json
+packages/terminal-runtime build$ tsc -p tsconfig.json
+packages/events build: Done
+packages/terminal-runtime build: Done
+packages/graphql build: Done
+packages/persistence build: Done
+packages/orchestration build$ tsc -p tsconfig.json
+packages/orchestration build: Done
+packages/core build$ tsc -p tsconfig.json
+packages/core build: Done
+apps/desktop build$ tsc -b tsconfig.electron.json --clean && tsc -p tsconfig.electron.json && vite build && node ../../scripts/verify-desktop-build.mjs
+apps/desktop build: vite v8.2.2 building client environment for production...
+apps/desktop build: transforming...
+apps/desktop build: ✓ 2027 modules transformed.
+apps/desktop build: rendering chunks...
+apps/desktop build: computing gzip size...
+apps/desktop build: dist/index.html                                                    0.72 kB │ gzip:   0.41 kB
+apps/desktop build: dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB
+apps/desktop build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2            16.51 kB
+apps/desktop build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2                29.40 kB
+apps/desktop build: dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+apps/desktop build: dist/assets/index-YYTI3E4N.css                                    56.98 kB │ gzip:   9.89 kB
+apps/desktop build: dist/assets/index-Drjym68a.js                                    482.06 kB │ gzip: 148.85 kB
+apps/desktop build: ✓ built in 22.56s
+apps/desktop build: [33m[PLUGIN_TIMINGS] [0mPlugin hooks ran for 5.5s of this 22.5s build (25%).
+apps/desktop build: The slowest hooks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+apps/desktop build:   - vite:css transform (17%, 3.8s, 4 calls)
+apps/desktop build:   - vite:css-post renderChunk (7%, 1.5s, 1 call)
+apps/desktop build: Additional hook time came from hooks under 1s.
+apps/desktop build: See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+apps/desktop build: Verified Electron main, CommonJS preload, renderer, and CSP artifacts.
+apps/desktop build: Done

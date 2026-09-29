@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev6-dwPeyz",
+  "checks": [
+    "compact Diagram inspector uses documentary Relationship terminology and preserves EV6 element/relationship metadata",
+    "expanded editor loads structured shapes, relationship and safe referenced image in one document",
+    "rectangle, ellipse, diamond, frame, free text editing and freehand create real structured elements",
+    "internal labeled arrow references Diagram ids while operational Connection count remains unchanged",
+    "shift multiselect, align, grouping, duplicate and undo/redo operate on one local history",
+    "move handles persist resize/rotation and explicit save confirms monotonic version",
+    "persistence is explicit/versioned and deterministic export contains elements, relationships and asset reference without OCR semantics",
+    "expanded technical whiteboard resolves distinct real appearance tokens and is captured in Pure Light, Graphite and True Black"
+  ],
+  "errors": [],
+  "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: /Diagram editor$/ }) to be detached\u001b[22m\n\u001b[2m    62 × locator resolved to visible <div role=\"dialog\" aria-modal=\"true\" class=\"diagram-focus\" aria-label=\"Diagram Diagram editor\">…</div>\u001b[22m\n",
+  "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: /Diagram editor$/ }) to be detached\u001b[22m\n\u001b[2m    62 × locator resolved to visible <div role=\"dialog\" aria-modal=\"true\" class=\"diagram-focus\" aria-label=\"Diagram Diagram editor\">…</div>\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\capture-ev6.mjs:78:100"
+}

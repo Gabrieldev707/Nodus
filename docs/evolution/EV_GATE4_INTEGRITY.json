@@ -1,0 +1,596 @@
+﻿{
+    "gate":  "EV-GATE 4",
+    "decision":  "FAIL",
+    "date":  "2026-09-09",
+    "head":  "f935c052ca9eb3e417301c039127c8c0ec172573",
+    "provenance":  "Working tree contains the preserved EV3 delta and the uncommitted EV4 implementation; no commit or publication was created",
+    "sourceOperationalComparison":  {
+                                        "roots":  [
+                                                      "apps",
+                                                      "packages",
+                                                      "scripts"
+                                                  ],
+                                        "files":  209,
+                                        "mismatches":  0,
+                                        "operationalCopy":  "C:\\Dev\\Nodus"
+                                    },
+    "frozen":  [
+                   {
+                       "path":  "MASTER_SPEC.md",
+                       "sha256":  "30B6280881BFE450509CC5B288C3DFF74F20ED5FCB6C76B8A46563B7BD60D98C"
+                   },
+                   {
+                       "path":  "NODUS_POST_MASTER_EVOLUTION_SPEC.md",
+                       "sha256":  "9E65916B8779D418EC5045A512D2C11DD4572E4DBFE8D4C964C915D9CB5F3254"
+                   },
+                   {
+                       "path":  "docs/evolution/EV_GATE1_REPORT.md",
+                       "sha256":  "5F40BD8BA75AAB6E528D8A7B2E40C0B0CEBC915FC1E8C8554399A738C60107B1"
+                   },
+                   {
+                       "path":  "docs/evolution/EV_GATE2_REPORT.md",
+                       "sha256":  "69BDDC21A7ADBEFE53D549C19FF4D6845876AB871374289E469AEE194B6558E2"
+                   }
+               ],
+    "preservedApprovedDelta":  [
+                                   {
+                                       "path":  "docs/evolution/EV_GATE3_REPORT.md",
+                                       "sha256":  "B5E1DC64F56CC476CA1189B542F9C38FAE4E4DE0F432E5849386B05FD8DA85DE",
+                                       "decision":  "PASS",
+                                       "historicalAnomalyFps":  19.62,
+                                       "cause":  null
+                                   },
+                                   {
+                                       "path":  "docs/evolution/EV_GATE14_APPROVED_REQUIREMENT.md",
+                                       "sha256":  "82DBA88832F6352E15A8FE745C38AEC828A4F9D39434557D56A671091A0D2D8B",
+                                       "requiresMultipleStressRuns":  true,
+                                       "stressNodes":  320,
+                                       "stressConnections":  640
+                                   }
+                               ],
+    "finalEvidence":  [
+                          {
+                              "path":  "docs/evidence/ev4/quality-2026-09-09T02-40-01.777Z/result.json",
+                              "sha256":  "5132F52737892801D78AE17D3779F236865CDDEA7BFF78A5A01933AEC3FFAB82",
+                              "status":  "PASS"
+                          },
+                          {
+                              "path":  "docs/evidence/ev4/inspector-2026-09-09T02-42-23.380Z/result.json",
+                              "sha256":  "0852F15A34A657B1FADFBCF98AB98A0E4E3E49CAF90A112D4A1AEE8D89034194",
+                              "status":  "PASS"
+                          },
+                          {
+                              "path":  "docs/evidence/ev4/connections-2026-09-09T02-42-45.348Z/result.json",
+                              "sha256":  "EFBF9AA03F5AC7C15DBC8799B29A584A7DA84F3AF3935A4713F2908025D38E42",
+                              "status":  "PASS"
+                          },
+                          {
+                              "path":  "docs/evidence/ev4/regression/interactions-2026-09-09T02-43-08.621Z/result.json",
+                              "sha256":  "4896C9DD07F8DC5C9376745F7D77D076D88ED7466249B4EE4167DE8FB498B90C",
+                              "status":  "PASS"
+                          },
+                          {
+                              "path":  "docs/evidence/ev4/regression/runtime-2026-09-09T02-43-32.246Z/result.json",
+                              "sha256":  "F5461634FF48C3B8DA3C0BDC1C922287798067946E9B9A6B323623C88B79671F",
+                              "status":  "PASS"
+                          },
+                          {
+                              "path":  "docs/evidence/ev4/performance/benchmark-2026-09-09T03-01-33.088Z/result.json",
+                              "sha256":  "49DA3EC801CA54DC6FE027DB3D053F6B85029593A932AC152810E37F33423E1F",
+                              "status":  "INVALID_WINDOW_STATE",
+                              "exitCode":  1
+                          }
+                      ],
+    "performance":  {
+                        "experimentalFlags":  false,
+                        "normalMinimumFps":  59.38131509404632,
+                        "referenceMinimumFps":  59.40054298729853,
+                        "stressPanFps":  6.3795228489335205,
+                        "stressPanValidity":  "INVALID_WINDOW_STATE",
+                        "stressZoomFps":  51.209201707181876,
+                        "stressZoomValidity":  "INVALID_WINDOW_STATE",
+                        "stressFrameFps":  39.722445695897015,
+                        "stressFrameValidity":  "VALID",
+                        "finding":  "EV4-PERF-001: no complete valid full benchmark; host minimized the stress window and native focus was absent after pan and zoom",
+                        "causeAttribution":  null
+                    },
+    "audits":  {
+                   "spec":  "NOT_RUN_DETERMINISTIC_GATE_FAILED",
+                   "engineering":  "NOT_RUN_DETERMINISTIC_GATE_FAILED",
+                   "ux":  "NOT_RUN_DETERMINISTIC_GATE_FAILED"
+               },
+    "ev5Started":  false,
+    "originalGate10":  "PARTIAL",
+    "harnessReliabilityContinuation":  {
+                                           "date":  "2026-09-09",
+                                           "decision":  "BENCHMARK_INVALID",
+                                           "ev4DecisionUnchanged":  "FAIL",
+                                           "sourceOperationalComparison":  {
+                                                                               "roots":  [
+                                                                                             "apps",
+                                                                                             "packages",
+                                                                                             "scripts"
+                                                                                         ],
+                                                                               "files":  217,
+                                                                               "mismatches":  0,
+                                                                               "operationalCopy":  "C:\\Dev\\Nodus"
+                                                                           },
+                                           "preservedExistingEv4PerformanceDirectories":  9,
+                                           "quality":  {
+                                                           "path":  "docs/evidence/ev4/quality-2026-09-09T04-25-51.374Z/result.json",
+                                                           "sha256":  "921E8C2D1A0A0B17A07EDA3F90C23EB34E97AEFCC628531231DF36D32B7897BC",
+                                                           "status":  "PASS",
+                                                           "testFilesPassed":  61,
+                                                           "testsPassed":  193,
+                                                           "preservedFunctionalTests":  173,
+                                                           "newHarnessContractTests":  20,
+                                                           "skippedExistingOptInTests":  3
+                                                       },
+                                           "reproduction":  [
+                                                                {
+                                                                    "path":  "docs/evidence/ev4/harness-reliability/diagnostic-2026-09-09T03-53-29.906Z/result.json",
+                                                                    "sha256":  "41AA57862FC428BC8F294ABEE4CB1220D9F7A645989092D73664F53B94C9045D",
+                                                                    "status":  "INVALID_STATE_REPRODUCED",
+                                                                    "invalidPhase":  "idle"
+                                                                },
+                                                                {
+                                                                    "path":  "docs/evidence/ev4/harness-reliability/diagnostic-2026-09-09T04-05-23.408Z/result.json",
+                                                                    "sha256":  "6687A39716A827365095CB69702B07084F676DA7FEC0776599235362C088D0F8",
+                                                                    "status":  "NO_INVALID_STATE_REPRODUCED",
+                                                                    "performanceContractRun":  false
+                                                                }
+                                                            ],
+                                           "series":  {
+                                                          "path":  "docs/evidence/ev4/performance-series-2026-09-09T04-29-43.666Z/result.json",
+                                                          "sha256":  "95F84F0A1B53EF6BAFC43944EE670DB0D23403DD6F14D8AC704205C31B338F4A",
+                                                          "status":  "BENCHMARK_INVALID",
+                                                          "automaticRetry":  false,
+                                                          "experimentalFlags":  false,
+                                                          "plan":  [
+                                                                       "full-1",
+                                                                       "stress-1",
+                                                                       "stress-2",
+                                                                       "stress-3"
+                                                                   ],
+                                                          "validRuns":  [
+                                                                            "stress-3"
+                                                                        ],
+                                                          "invalidRuns":  [
+                                                                              "full-1",
+                                                                              "stress-2"
+                                                                          ],
+                                                          "executionFailedRuns":  [
+                                                                                      "stress-1"
+                                                                                  ],
+                                                          "performanceFailedRuns":  [
+
+                                                                                    ],
+                                                          "validStressFps":  {
+                                                                                 "pan":  58.93225469448983,
+                                                                                 "zoom":  60.002330187580085,
+                                                                                 "frame":  46.156428331654936
+                                                                             }
+                                                      },
+                                           "rootCause":  {
+                                                             "classification":  "EXTERNAL_ACTIVE_DESKTOP_FOREGROUND_AND_MINIMIZE_INTERACTION_PLUS_INSUFFICIENT_PRIOR_FOCUS_ORACLE",
+                                                             "foregroundProcessesObserved":  [
+                                                                                                 "chrome",
+                                                                                                 "ChatGPT",
+                                                                                                 "claude"
+                                                                                             ],
+                                                             "exactMinimizeIssuer":  null,
+                                                             "productCauseAttributed":  false
+                                                         },
+                                           "invalidMeasurements":  [
+                                                                       6.3795228489335205,
+                                                                       51.209201707181876
+                                                                   ],
+                                           "performanceRegressionConfirmed":  false,
+                                           "audits":  {
+                                                          "spec":  "NOT_RUN_DETERMINISTIC_GATE_FAILED",
+                                                          "engineering":  "NOT_RUN_DETERMINISTIC_GATE_FAILED",
+                                                          "ux":  "NOT_RUN_DETERMINISTIC_GATE_FAILED"
+                                                      },
+                                           "ev5Started":  false
+                                       },
+    "controlledValidationContinuation":  {
+                                             "date":  "2026-09-09",
+                                             "finalDecision":  "FAIL_VALIDATION_ENVIRONMENT_UNSTABLE",
+                                             "openFinding":  "EV4-PERF-001",
+                                             "sourceOperationalComparison":  {
+                                                                                 "roots":  [
+                                                                                               "apps",
+                                                                                               "packages",
+                                                                                               "scripts"
+                                                                                           ],
+                                                                                 "files":  217,
+                                                                                 "mismatches":  0,
+                                                                                 "operationalCopy":  "C:\\Dev\\Nodus"
+                                                                             },
+                                             "entrySeries":  {
+                                                                 "seriesId":  "ev4-controlled-series-2026-09-09T04-59-30.457Z",
+                                                                 "preregistrationSha256":  "CFEF306C7D78FF543917D2ECD56BC7890887A95D23D41A5E20E59A488161035B",
+                                                                 "resultPath":  "docs/evidence/ev4/performance-series-2026-09-09T05-01-51.922Z/result.json",
+                                                                 "resultSha256":  "44DFF011EAF4A7F3B84465437E1A0FE9BD73411D13C2BE546768F24CD939BA29",
+                                                                 "status":  "PASS",
+                                                                 "validRuns":  [
+                                                                                   "full-1",
+                                                                                   "stress-1",
+                                                                                   "stress-2",
+                                                                                   "stress-3"
+                                                                               ],
+                                                                 "invalidRuns":  [
+
+                                                                                 ],
+                                                                 "performanceFailedRuns":  [
+
+                                                                                           ],
+                                                                 "automaticRetry":  false,
+                                                                 "replacementRuns":  false,
+                                                                 "experimentalFlags":  false
+                                                             },
+                                             "audits":  {
+                                                            "spec":  {
+                                                                         "status":  "PASS",
+                                                                         "path":  "docs/evidence/ev4/audits-2026-09-09-controlled-series/spec-audit.md",
+                                                                         "sha256":  "5679E555C7AF8A6BEDDAC1DC5EB76B40A525B0B6B8545CC8D1D86A131853A90B",
+                                                                         "mandatoryFindings":  [
+
+                                                                                               ]
+                                                                     },
+                                                            "engineering":  {
+                                                                                "statusAtAudit":  "FAIL",
+                                                                                "path":  "docs/evidence/ev4/audits-2026-09-09-controlled-series/engineering-audit.md",
+                                                                                "sha256":  "3B4DC53BB9C07F5BACFE3A57134465EA76889C85E40A36BE27737752E01292DD",
+                                                                                "mandatoryFindings":  [
+                                                                                                          "EV4-ENG-001",
+                                                                                                          "EV4-ENG-002"
+                                                                                                      ],
+                                                                                "findingsCorrected":  true,
+                                                                                "reaudit":  "NOT_RUN_POST_FIX_PERFORMANCE_INVALID_STOP"
+                                                                            },
+                                                            "ux":  {
+                                                                       "status":  "PASS",
+                                                                       "path":  "docs/evidence/ev4/audits-2026-09-09-controlled-series/ux-audit.md",
+                                                                       "sha256":  "53A8359200ED5C033723C8F129CE90D3EFDC1EF1F179F41B907E1CACB884DA3E",
+                                                                       "mandatoryFindings":  [
+
+                                                                                             ],
+                                                                       "notes":  [
+                                                                                     "UX-01",
+                                                                                     "UX-02"
+                                                                                 ]
+                                                                   }
+                                                        },
+                                             "postAuditFixes":  {
+                                                                    "connectionHandoffLinkAtomic":  true,
+                                                                    "missingConnectionRollsBackHandoff":  true,
+                                                                    "liveEdgeProjection":  true,
+                                                                    "openInspectorDestinationReactive":  true,
+                                                                    "summaryFocusVisible":  true,
+                                                                    "performanceHarnessChanged":  false,
+                                                                    "validityContractChanged":  false
+                                                                },
+                                             "finalQuality":  {
+                                                                  "path":  "docs/evidence/ev4/quality-2026-09-09T05-48-36.887Z/result.json",
+                                                                  "sha256":  "3E22174263B8868BC6BF6EFAC68EFF7146D3AA3E9A3CB6CED1E5E6ECE10AA596",
+                                                                  "status":  "PASS",
+                                                                  "testFilesPassed":  61,
+                                                                  "testsPassed":  195,
+                                                                  "existingOptInSkipped":  3,
+                                                                  "typecheck":  "PASS",
+                                                                  "lint":  "PASS",
+                                                                  "build":  "PASS",
+                                                                  "electronSmoke":  "PASS"
+                                                              },
+                                             "finalRegression":  [
+                                                                     {
+                                                                         "gate":  "EV1",
+                                                                         "path":  "docs/evidence/ev1/2026-09-09T05-37-28.228Z/roundtrip.json",
+                                                                         "sha256":  "2E2D7D306ACF85B1D7F0A9256990E63C6AFE1895B11920AED7C317F98281833F",
+                                                                         "status":  "PASS"
+                                                                     },
+                                                                     {
+                                                                         "gate":  "EV2",
+                                                                         "path":  "docs/evidence/ev2/2026-09-09T05-44-52.000Z/result.json",
+                                                                         "sha256":  "279E23D2E14FFC46295117A58F9F43D875420E3D2F2C236E63A117EBB67CDFF7",
+                                                                         "status":  "PASS"
+                                                                     },
+                                                                     {
+                                                                         "gate":  "EV3_INTERACTIONS",
+                                                                         "path":  "docs/evidence/ev3/interactions-2026-09-09T05-45-29.628Z/result.json",
+                                                                         "sha256":  "C8A4DCAE7568529549B7453A657974CBE8BFCA0394ABD9A25339A261E7E25A0B",
+                                                                         "status":  "PASS"
+                                                                     },
+                                                                     {
+                                                                         "gate":  "EV3_RUNTIME",
+                                                                         "path":  "docs/evidence/ev3/runtime-2026-09-09T05-45-35.607Z/result.json",
+                                                                         "sha256":  "CB15F580C7471F9D10AB53361B7AC90FFB471CD5AD23434ADEFC029CFA38DD0A",
+                                                                         "status":  "PASS"
+                                                                     },
+                                                                     {
+                                                                         "gate":  "EV4_INSPECTOR",
+                                                                         "path":  "docs/evidence/ev4/inspector-2026-09-09T05-45-48.727Z/result.json",
+                                                                         "sha256":  "66C9FF733578D57675DBE7D2CEBC180B832AD8F2CCB366927E6E0BA66722774A",
+                                                                         "status":  "PASS"
+                                                                     },
+                                                                     {
+                                                                         "gate":  "EV4_CONNECTIONS",
+                                                                         "path":  "docs/evidence/ev4/connections-2026-09-09T05-48-00.397Z/result.json",
+                                                                         "sha256":  "1F94D8961E814222663437AEB25A7C6DBC7D4D4B101A000F22DF907FA13AB503",
+                                                                         "status":  "PASS"
+                                                                     }
+                                                                 ],
+                                             "postAuditPerformanceSeries":  {
+                                                                                "seriesId":  "ev4-post-audit-series-2026-09-09T05-51-02.443Z",
+                                                                                "preregistrationSha256":  "BEE3B06BF5BB0A413E76D3BBB6EEC4603AFFDC2420B9243F3C82C2B6E7F09E79",
+                                                                                "resultPath":  "docs/evidence/ev4/performance-series-2026-09-09T05-51-54.705Z/result.json",
+                                                                                "resultSha256":  "8A74F70B3B72A65615EE9F99EA797F7F2FE94A7E37D3AC83BEEBDB0B9185D7AB",
+                                                                                "status":  "BENCHMARK_INVALID",
+                                                                                "validRuns":  [
+                                                                                                  "stress-1",
+                                                                                                  "stress-2",
+                                                                                                  "stress-3"
+                                                                                              ],
+                                                                                "invalidRuns":  [
+                                                                                                    "full-1"
+                                                                                                ],
+                                                                                "performanceFailedRuns":  [
+
+                                                                                                          ],
+                                                                                "executionFailedRuns":  [
+
+                                                                                                        ],
+                                                                                "automaticRetry":  false,
+                                                                                "replacementRuns":  false,
+                                                                                "experimentalFlags":  false,
+                                                                                "invalidSegments":  [
+                                                                                                        {
+                                                                                                            "scenario":  "reference",
+                                                                                                            "segment":  "pinch-wheel-zoom",
+                                                                                                            "reasonCodes":  [
+                                                                                                                                "OS_FOREGROUND_MISMATCH",
+                                                                                                                                "WINDOW_UNFOCUSED"
+                                                                                                                            ],
+                                                                                                            "foregroundAfter":  "ChatGPT",
+                                                                                                            "fps":  null,
+                                                                                                            "rawFpsPreserved":  true
+                                                                                                        },
+                                                                                                        {
+                                                                                                            "scenario":  "stress",
+                                                                                                            "segment":  "pan",
+                                                                                                            "reasonCodes":  [
+                                                                                                                                "OS_FOREGROUND_MISMATCH",
+                                                                                                                                "WINDOW_UNFOCUSED"
+                                                                                                                            ],
+                                                                                                            "foregroundBefore":  "claude",
+                                                                                                            "fps":  null,
+                                                                                                            "actionExecuted":  false
+                                                                                                        }
+                                                                                                    ],
+                                                                                "validStressMinimumFps":  {
+                                                                                                              "stress-1":  44.7187,
+                                                                                                              "stress-2":  44.9055,
+                                                                                                              "stress-3":  46.1569
+                                                                                                          },
+                                                                                "performanceRegressionConfirmed":  false
+                                                                            },
+                                             "preserved":  {
+                                                               "historicalInvalidMeasurementsFps":  [
+                                                                                                        6.38,
+                                                                                                        51.21
+                                                                                                    ],
+                                                               "priorValidStress3Fps":  [
+                                                                                            58.93,
+                                                                                            60.00,
+                                                                                            46.16
+                                                                                        ],
+                                                               "ev3HistoricalAnomalyFps":  19.62,
+                                                               "ev3HistoricalAnomalyCause":  null,
+                                                               "currentForegroundFindingAsHistoricalConfounder":  "POSSIBLE_UNPROVEN",
+                                                               "ev14MultiRun320x640":  true,
+                                                               "ev1ThroughEv3":  "PASS",
+                                                               "originalGate10":  "PARTIAL"
+                                                           },
+                                             "report":  {
+                                                            "path":  "docs/evolution/EV_GATE4_CONTROLLED_VALIDATION_REPORT.md",
+                                                            "sha256BeforeIntegrityUpdate":  "CD7B406507DCF92C9D70B893CF21BC192D0843B074F72FAEAFC20870E4C8E198"
+                                                        },
+                                             "ev5Started":  false
+                                         },
+    "dedicatedValidationContinuation":  {
+                                            "date":  "2026-09-09",
+                                            "finalDecision":  "FAIL_EXTERNAL_VALIDATION_ENVIRONMENT_NOT_RELIABLE",
+                                            "openFinding":  "EV4-PERF-001",
+                                            "series":  {
+                                                           "seriesId":  "ev4-dedicated-series-2026-09-09T06-43-25.525Z",
+                                                           "preregistrationPath":  "docs/evidence/ev4/ev4-dedicated-series-2026-09-09T06-43-25.525Z/preregistration.json",
+                                                           "preregistrationSha256":  "2FD26DE48F1697EE6A138DA7D16D5E1F8C5812F05698577B13BB5F2DAEBAFD90",
+                                                           "sourceManifestSha256":  "58B74DB6119C2D02C6CA558DDBD55557DF26C04B81DD97FEED8BD0738711376A",
+                                                           "buildManifestSha256":  "DC78FC25E7EF5BDC2980526BB0CF3B9338BD1E8C42B26F3E57A7F762A81A7BBC",
+                                                           "sourceFiles":  217,
+                                                           "buildFiles":  7,
+                                                           "order":  [
+                                                                         "full-1",
+                                                                         "stress-1",
+                                                                         "stress-2",
+                                                                         "stress-3"
+                                                                     ],
+                                                           "automaticRetry":  false,
+                                                           "replacementRuns":  false,
+                                                           "stress4":  false,
+                                                           "experimentalFlags":  false,
+                                                           "resultPath":  "docs/evidence/ev4/performance-series-2026-09-09T15-35-12.584Z/result.json",
+                                                           "resultSha256":  "B90DD30D7AE8236D85A422BD522D4B5D1FC94FF346376CD84236FB0401492A31",
+                                                           "executionLinkPath":  "docs/evidence/ev4/ev4-dedicated-series-2026-09-09T06-43-25.525Z/execution-link.json",
+                                                           "executionLinkSha256":  "5B0B61A5823C9E19157F847B6696AA5229B1DD6038C26C9D0C88B9930F6580FF",
+                                                           "status":  "BENCHMARK_INVALID",
+                                                           "categories":  {
+                                                                              "validRuns":  [
+                                                                                                "stress-2",
+                                                                                                "stress-3"
+                                                                                            ],
+                                                                              "invalidRuns":  [
+                                                                                                  "stress-1"
+                                                                                              ],
+                                                                              "executionFailedRuns":  [
+                                                                                                          "full-1"
+                                                                                                      ],
+                                                                              "unexpectedRuns":  [
+                                                                                                     "full-1"
+                                                                                                 ],
+                                                                              "performanceFailedRuns":  [
+
+                                                                                                        ]
+                                                                          }
+                                                       },
+                                            "graphicalEnvironment":  {
+                                                                         "effectiveInventoryPath":  "docs/evidence/ev4/ev4-dedicated-series-2026-09-09T06-43-25.525Z/graphical-environment-run.json",
+                                                                         "effectiveInventorySha256":  "7386CAC360A8CCE1461A09C007F4E475AEEF643DB88AE5ED3DA22FC00005A8A6",
+                                                                         "preflightBenchmarkStarts":  0,
+                                                                         "actualRunApplicationCloseAttempted":  false,
+                                                                         "externalForeground":  {
+                                                                                                    "process":  "ChatGPT",
+                                                                                                    "pid":  16000,
+                                                                                                    "hwnd":  196820,
+                                                                                                    "targetProcess":  "electron",
+                                                                                                    "targetPid":  2988,
+                                                                                                    "targetHwnd":  1179718,
+                                                                                                    "effect":  "NODUS_MINIMIZED",
+                                                                                                    "reasonCodes":  [
+                                                                                                                        "OS_WINDOW_MINIMIZED",
+                                                                                                                        "OS_FOREGROUND_MISMATCH",
+                                                                                                                        "OS_WINDOW_BOUNDS_CHANGED",
+                                                                                                                        "WINDOW_HIDDEN",
+                                                                                                                        "WINDOW_MINIMIZED",
+                                                                                                                        "WINDOW_UNFOCUSED"
+                                                                                                                    ]
+                                                                                                }
+                                                                     },
+                                            "runs":  {
+                                                         "full1":  {
+                                                                       "status":  "RUN_OUTPUT_INVALID",
+                                                                       "exitCode":  1,
+                                                                       "normalFps":  [
+                                                                                         59.7006,
+                                                                                         60.0091,
+                                                                                         60.0107
+                                                                                     ],
+                                                                       "referenceEvaluated":  false,
+                                                                       "objectiveAutomationDefect":  "Inspector button intercepted benchmark node click until Playwright timeout",
+                                                                       "harnessChanged":  false,
+                                                                       "retried":  false,
+                                                                       "childResultSha256":  "34CE06054A509D2441D95048B58565AE077534393C791F06CA41799AE5F3B217"
+                                                                   },
+                                                         "stress1":  {
+                                                                         "status":  "BENCHMARK_INVALID",
+                                                                         "exitCode":  2,
+                                                                         "panFps":  null,
+                                                                         "panActionExecuted":  false,
+                                                                         "zoomFps":  60.0064,
+                                                                         "frameFps":  51.4979,
+                                                                         "childResultSha256":  "BC993E2AACED73E0866C1A3C536863EEE49CB6B4B9633EE360F1669FAE7E8AC5"
+                                                                     },
+                                                         "stress2":  {
+                                                                         "status":  "SCOPED_TARGET_MET",
+                                                                         "exitCode":  0,
+                                                                         "fps":  [
+                                                                                     59.1971,
+                                                                                     59.4413,
+                                                                                     52.1104
+                                                                                 ],
+                                                                         "childResultSha256":  "CBDD5DDA78C4DF1C96632A197EEA2F9853CCC607A9027427783CFB5FF16F029A"
+                                                                     },
+                                                         "stress3":  {
+                                                                         "status":  "SCOPED_TARGET_MET",
+                                                                         "exitCode":  0,
+                                                                         "fps":  [
+                                                                                     58.6836,
+                                                                                     59.9994,
+                                                                                     49.5611
+                                                                                 ],
+                                                                         "childResultSha256":  "3497EF972EBCDABC8113AC40D3F0A8A969DF1D9298129F0CA93FCA608521228F"
+                                                                     }
+                                                     },
+                                            "engineeringReaudit":  {
+                                                                       "status":  "PASS",
+                                                                       "path":  "docs/evidence/ev4/engineering-reaudit-2026-09-09/engineering-reaudit.md",
+                                                                       "sha256":  "6F6FD9803C822BD7489CFA5354D79AD30705BEB3E69D82DAA225E9A9EB4E0BB4",
+                                                                       "EV4_ENG_001":  "RESOLVED",
+                                                                       "EV4_ENG_002":  "RESOLVED",
+                                                                       "architecturalRegression":  false,
+                                                                       "specOrUxReauditRequired":  false
+                                                                   },
+                                            "finalRegression":  {
+                                                                    "status":  "PASS",
+                                                                    "qualityPath":  "docs/evidence/ev4/quality-2026-09-09T06-28-45.256Z/result.json",
+                                                                    "qualitySha256":  "B39CD84DC5888A23234331B7C2A7E0E42D37078170FE218B83494EB11D7F1AB8",
+                                                                    "testFilesPassed":  61,
+                                                                    "testsPassed":  195,
+                                                                    "existingOptInSkipped":  3,
+                                                                    "typecheck":  "PASS",
+                                                                    "lint":  "PASS",
+                                                                    "build":  "PASS",
+                                                                    "electronSmoke":  "PASS",
+                                                                    "EV1":  "PASS",
+                                                                    "EV2":  "PASS",
+                                                                    "EV3_INTERACTIONS":  "PASS",
+                                                                    "EV3_RUNTIME":  "PASS",
+                                                                    "EV4_INSPECTOR":  "PASS",
+                                                                    "EV4_CONNECTIONS_HANDOFF_PERSISTENCE":  "PASS",
+                                                                    "gitDiffCheck":  "PASS"
+                                                                },
+                                            "integrityParity":  {
+                                                                    "status":  "PASS",
+                                                                    "files":  217,
+                                                                    "mismatches":  0,
+                                                                    "harnessChanged":  false,
+                                                                    "windowValidityContractChanged":  false,
+                                                                    "harnessBaselineVerified":  true
+                                                                },
+                                            "performance":  {
+                                                                "result":  "BENCHMARK_INVALID",
+                                                                "performanceRegressionConfirmed":  false,
+                                                                "validThresholdMisses":  0,
+                                                                "EV4_PERF_001":  "OPEN"
+                                                            },
+                                            "preserved":  {
+                                                              "historicalInvalidMeasurementsFps":  [
+                                                                                                       6.38,
+                                                                                                       51.21
+                                                                                                   ],
+                                                              "historicalValidStressFps":  [
+                                                                                               58.93,
+                                                                                               60,
+                                                                                               46.16
+                                                                                           ],
+                                                              "preAuditSeriesValidSegments":  "18/18",
+                                                              "ev3HistoricalAnomalyFps":  19.62,
+                                                              "ev3HistoricalAnomalyCausality":  "UNPROVEN",
+                                                              "ev14MultiRun320x640":  true,
+                                                              "ev1ThroughEv3":  "PASS",
+                                                              "originalGate10":  "PARTIAL"
+                                                          },
+                                            "report":  {
+                                                           "path":  "docs/evolution/EV_GATE4_DEDICATED_VALIDATION_REPORT.md",
+                                                           "sha256BeforeIntegrityUpdate":  "E4247703DB11A1363C298DF3EEB9C74F5E03D30B0DFB1D20E7D5F89563BDAA35"
+                                                       },
+                                            "sequenceWaiver":  {
+                                                                    "id":  "EV4-SEQUENCE-WAIVER-001",
+                                                                    "status":  "ACTIVE",
+                                                                    "authorizedAt":  "2026-09-09",
+                                                                    "reason":  "External validation environment prevents reproducible post-fix performance certification; no product performance regression has been demonstrated.",
+                                                                    "scope":  "UNLOCK_EV5_ONLY",
+                                                                    "performanceEvidence":  false,
+                                                                    "ev4Status":  "FAIL_PENDING_CERTIFICATION",
+                                                                    "EV4_PERF_001":  "OPEN",
+                                                                    "thresholdsChanged":  false,
+                                                                    "invalidRunsReclassified":  false,
+                                                                    "priorEvidenceDiscarded":  false,
+                                                                    "mandatoryEv14Closure":  true,
+                                                                    "validThresholdMissBlocksFinalPass":  true,
+                                                                    "record":  "docs/evolution/EV4_SEQUENCE_WAIVER_001.md"
+                                                                },
+                                            "ev5Started":  false
+                                        }
+}

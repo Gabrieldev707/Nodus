@@ -1,0 +1,117 @@
+{
+  "status": "BENCHMARK_INVALID",
+  "finishedAt": "2026-09-09T15:39:23.419Z",
+  "frozenWorkload": {
+    "normal": [
+      24,
+      48
+    ],
+    "reference": [
+      100,
+      200
+    ],
+    "stress": [
+      320,
+      640
+    ]
+  },
+  "experimentalFlags": false,
+  "automaticRetry": false,
+  "runs": [
+    {
+      "id": "full-1",
+      "scenario": null,
+      "requiredStatus": "PASS",
+      "startedAt": "2026-09-09T15:35:12.588Z",
+      "finishedAt": "2026-09-09T15:37:11.942Z",
+      "exitCode": 1,
+      "summary": {
+        "status": "RUN_OUTPUT_INVALID"
+      },
+      "stdoutFile": "full-1.stdout.log",
+      "stderrFile": "full-1.stderr.log"
+    },
+    {
+      "id": "stress-1",
+      "scenario": "stress",
+      "requiredStatus": "SCOPED_TARGET_MET",
+      "startedAt": "2026-09-09T15:37:11.950Z",
+      "finishedAt": "2026-09-09T15:37:53.908Z",
+      "exitCode": 2,
+      "summary": {
+        "status": "BENCHMARK_INVALID",
+        "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev4\\benchmark-2026-09-09T15-37-13.651Z",
+        "targets": [
+          {
+            "label": "stress",
+            "minimumInteractionFps": null,
+            "referenceFps": 30,
+            "performanceEvaluated": false
+          }
+        ]
+      },
+      "stdoutFile": "stress-1.stdout.log",
+      "stderrFile": "stress-1.stderr.log"
+    },
+    {
+      "id": "stress-2",
+      "scenario": "stress",
+      "requiredStatus": "SCOPED_TARGET_MET",
+      "startedAt": "2026-09-09T15:37:53.911Z",
+      "finishedAt": "2026-09-09T15:38:38.884Z",
+      "exitCode": 0,
+      "summary": {
+        "status": "SCOPED_TARGET_MET",
+        "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev4\\benchmark-2026-09-09T15-37-55.574Z",
+        "targets": [
+          {
+            "label": "stress",
+            "minimumInteractionFps": 52.110356651402,
+            "referenceFps": 30,
+            "performanceEvaluated": true
+          }
+        ]
+      },
+      "stdoutFile": "stress-2.stdout.log",
+      "stderrFile": "stress-2.stderr.log"
+    },
+    {
+      "id": "stress-3",
+      "scenario": "stress",
+      "requiredStatus": "SCOPED_TARGET_MET",
+      "startedAt": "2026-09-09T15:38:38.888Z",
+      "finishedAt": "2026-09-09T15:39:23.417Z",
+      "exitCode": 0,
+      "summary": {
+        "status": "SCOPED_TARGET_MET",
+        "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev4\\benchmark-2026-09-09T15-38-40.584Z",
+        "targets": [
+          {
+            "label": "stress",
+            "minimumInteractionFps": 49.56106234026003,
+            "referenceFps": 30,
+            "performanceEvaluated": true
+          }
+        ]
+      },
+      "stdoutFile": "stress-3.stdout.log",
+      "stderrFile": "stress-3.stderr.log"
+    }
+  ],
+  "categories": {
+    "validRuns": [
+      "stress-2",
+      "stress-3"
+    ],
+    "invalidRuns": [
+      "stress-1"
+    ],
+    "performanceFailedRuns": [],
+    "executionFailedRuns": [
+      "full-1"
+    ],
+    "unexpectedRuns": [
+      "full-1"
+    ]
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "createdAt": "2026-09-22T06:22:55.375Z",
+  "classificatory": true,
+  "qualificationOnly": true,
+  "performanceRunsExecuted": 0,
+  "frozenQualificationHarnessSha256": "709bc610a4f020e191b06540a57fc0a0525836b6a20672d1781aacd628a109f1",
+  "frozenExecutionIdentity": "6d037385ad06f633b2e1b6490d08907f2e819b6de855694ee94a37afeee1f84c",
+  "postMatrixExecutionIdentity": "6d037385ad06f633b2e1b6490d08907f2e819b6de855694ee94a37afeee1f84c",
+  "postMatrixQualificationHarnessSha256": "709bc610a4f020e191b06540a57fc0a0525836b6a20672d1781aacd628a109f1",
+  "identityUnchanged": true,
+  "automatedGatesPass": true,
+  "primaryState": "B",
+  "classification": "HOST/ELECTRON_RUNTIME_INSTABILITY = FAIL",
+  "minimalMatrix": [
+    {
+      "runId": "minimal-01",
+      "matrix": "MINIMAL",
+      "ordinal": 1,
+      "startedAt": "2026-09-22T06:17:37.421Z",
+      "endedAt": "2026-09-22T06:18:40.054Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T06:17:37.421Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "electronPid": 30436,
+      "cdpEndpointAvailable": false,
+      "cdpConnected": false,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": false,
+      "rendererResponsive": false,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": []
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "NOT_APPLICABLE",
+        "count": 0,
+        "fixtureRemoved": false,
+        "fixtureCleanupError": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-ymWFN0'"
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T06:18:40.470Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-01/result.json",
+      "retryCount": 0,
+      "status": "FAIL",
+      "qualifyingRuntimeFailure": true,
+      "failureSignals": [
+        "CDP_ENDPOINT_NOT_AVAILABLE",
+        "CDP_NOT_CONNECTED",
+        "READINESS_NOT_PROVEN",
+        "RENDERER_NOT_RESPONSIVE",
+        "CLEAN_SHUTDOWN_FAILED",
+        "FIXTURE_CLEANUP_FAILED"
+      ]
+    },
+    {
+      "runId": "minimal-02",
+      "matrix": "MINIMAL",
+      "ordinal": 2,
+      "startedAt": "2026-09-22T06:18:40.876Z",
+      "endedAt": "2026-09-22T06:19:43.296Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T06:18:40.876Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "electronPid": 19692,
+      "cdpEndpointAvailable": false,
+      "cdpConnected": false,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": false,
+      "rendererResponsive": false,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": []
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "NOT_APPLICABLE",
+        "count": 0,
+        "fixtureRemoved": false,
+        "fixtureCleanupError": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-3e3Eay'"
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T06:19:43.724Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-02/result.json",
+      "retryCount": 0,
+      "status": "FAIL",
+      "qualifyingRuntimeFailure": true,
+      "failureSignals": [
+        "CDP_ENDPOINT_NOT_AVAILABLE",
+        "CDP_NOT_CONNECTED",
+        "READINESS_NOT_PROVEN",
+        "RENDERER_NOT_RESPONSIVE",
+        "CLEAN_SHUTDOWN_FAILED",
+        "FIXTURE_CLEANUP_FAILED"
+      ]
+    },
+    {
+      "runId": "minimal-03",
+      "matrix": "MINIMAL",
+      "ordinal": 3,
+      "startedAt": "2026-09-22T06:19:44.126Z",
+      "endedAt": "2026-09-22T06:20:46.551Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T06:19:44.125Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "electronPid": 29192,
+      "cdpEndpointAvailable": false,
+      "cdpConnected": false,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": false,
+      "rendererResponsive": false,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": []
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "NOT_APPLICABLE",
+        "count": 0,
+        "fixtureRemoved": false,
+        "fixtureCleanupError": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-aSTtrL'"
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T06:20:46.942Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-03/result.json",
+      "retryCount": 0,
+      "status": "FAIL",
+      "qualifyingRuntimeFailure": true,
+      "failureSignals": [
+        "CDP_ENDPOINT_NOT_AVAILABLE",
+        "CDP_NOT_CONNECTED",
+        "READINESS_NOT_PROVEN",
+        "RENDERER_NOT_RESPONSIVE",
+        "CLEAN_SHUTDOWN_FAILED",
+        "FIXTURE_CLEANUP_FAILED"
+      ]
+    },
+    {
+      "runId": "minimal-04",
+      "matrix": "MINIMAL",
+      "ordinal": 4,
+      "startedAt": "2026-09-22T06:20:47.354Z",
+      "endedAt": "2026-09-22T06:21:49.875Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T06:20:47.353Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "electronPid": 10056,
+      "cdpEndpointAvailable": false,
+      "cdpConnected": false,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": false,
+      "rendererResponsive": false,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": []
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "NOT_APPLICABLE",
+        "count": 0,
+        "fixtureRemoved": false,
+        "fixtureCleanupError": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-1Me2fm'"
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T06:21:50.390Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-04/result.json",
+      "retryCount": 0,
+      "status": "FAIL",
+      "qualifyingRuntimeFailure": true,
+      "failureSignals": [
+        "CDP_ENDPOINT_NOT_AVAILABLE",
+        "CDP_NOT_CONNECTED",
+        "READINESS_NOT_PROVEN",
+        "RENDERER_NOT_RESPONSIVE",
+        "CLEAN_SHUTDOWN_FAILED",
+        "FIXTURE_CLEANUP_FAILED"
+      ]
+    },
+    {
+      "runId": "minimal-05",
+      "matrix": "MINIMAL",
+      "ordinal": 5,
+      "startedAt": "2026-09-22T06:21:51.040Z",
+      "endedAt": "2026-09-22T06:22:54.097Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T06:21:51.040Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "electronPid": 23216,
+      "cdpEndpointAvailable": false,
+      "cdpConnected": false,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": false,
+      "rendererResponsive": false,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": []
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "NOT_APPLICABLE",
+        "count": 0,
+        "fixtureRemoved": false,
+        "fixtureCleanupError": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-KhAuwU'"
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T06:22:54.504Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-05/result.json",
+      "retryCount": 0,
+      "status": "FAIL",
+      "qualifyingRuntimeFailure": true,
+      "failureSignals": [
+        "CDP_ENDPOINT_NOT_AVAILABLE",
+        "CDP_NOT_CONNECTED",
+        "READINESS_NOT_PROVEN",
+        "RENDERER_NOT_RESPONSIVE",
+        "CLEAN_SHUTDOWN_FAILED",
+        "FIXTURE_CLEANUP_FAILED"
+      ]
+    }
+  ],
+  "nodusMatrix": [],
+  "normativeStop": true,
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

@@ -1,0 +1,41 @@
+{
+  "seriesId": "EV8-EXECUTION-PERF-V1-2026-09-10T20:00:07.869Z",
+  "sourceFingerprint": "7dea012b379e4f2ce4f8c079c1d5b0665672dcb3b9e42e048a3574ced182c288",
+  "buildFingerprint": "c76896d87df656d8eb643bcbc08f5b3e6f3deb166856b2627e79324780b9eb72",
+  "harnessVersion": "EV8-EXECUTION-HARNESS-V1",
+  "validityContract": "WINDOW_VALIDITY_CONTRACT_V2",
+  "workload": {
+    "adapters": 4,
+    "profiles": 40,
+    "markdownLines": 400,
+    "checklistItems": 160,
+    "sources": 48,
+    "largeSourceBytes": 1100000,
+    "shellRuns": 1
+  },
+  "sequence": [
+    "capabilities",
+    "profiles",
+    "parse-reconcile",
+    "context-preview",
+    "shell-run",
+    "history"
+  ],
+  "runs": 1,
+  "automaticRetry": false,
+  "thresholds": {
+    "capabilitiesMs": 1000,
+    "profilesMs": 1000,
+    "parseReconcileMs": 1500,
+    "contextPreviewMs": 2000,
+    "shellRunMs": 3000,
+    "historyMs": 1500,
+    "maximumEventLoopStallMs": 250,
+    "maximumCanvasRendersAdded": 1
+  },
+  "classification": {
+    "invalid": "any Window Validity Contract failure invalidates the series",
+    "fail": "any valid threshold miss",
+    "pass": "all six segments valid and within frozen thresholds"
+  }
+}

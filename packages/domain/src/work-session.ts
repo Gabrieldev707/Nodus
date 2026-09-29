@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { Project, Run } from './entities.js'
 import { entityIdSchema, diagramElementSchema, diagramEdgeSchema } from './schemas.js'
+import { favoriteReferenceSchema, workspaceLayoutSchema } from './spatial-navigation.js'
 
 // Core-owned references are append-only; an arbitrary cap would block durable saves.
 const ids = z.array(entityIdSchema)
@@ -12,9 +13,10 @@ export const sessionVisualSchema = z.object({
   selectedFrameIds: z.array(entityIdSchema).max(1000).optional(),
   noteDrafts: z.record(entityIdSchema, z.object({ markdown: z.string().max(100000), baseVersion }).strict()),
   diagramDrafts: z.record(entityIdSchema, z.object({ title: z.string().max(200), elements: z.array(diagramElementSchema).max(500), edges: z.array(diagramEdgeSchema).max(1000), baseVersion }).strict()),
+  conversationDrafts: z.record(entityIdSchema, z.object({ providerId: z.string().max(120), selection: z.string().max(100000), instruction: z.string().max(10000), destinationId: z.string().max(120) }).strict()).default({}),
 }).strict().refine(value => JSON.stringify(value).length <= 500000, 'Session visual state exceeds limit')
 export type SessionVisual = z.infer<typeof sessionVisualSchema>
-export const emptySessionVisual = (): SessionVisual => ({ viewport: null, selectedNodeId: null, noteDrafts: {}, diagramDrafts: {} })
+export const emptySessionVisual = (): SessionVisual => ({ viewport: null, selectedNodeId: null, noteDrafts: {}, diagramDrafts: {}, conversationDrafts: {} })
 export const workSessionSchema = z.object({
   id: entityIdSchema, projectId: entityIdSchema, title: z.string().min(1).max(200), pinned: z.boolean(), version: z.number().int().nonnegative(),
   visual: sessionVisualSchema, runIds: ids, handoffIds: ids,
@@ -23,9 +25,16 @@ export const workSessionSchema = z.object({
 export type WorkSession = z.infer<typeof workSessionSchema>
 export type WorkSessionSummary = Omit<WorkSession, 'visual' | 'runIds' | 'handoffIds'>
 export const localProfileSchema = z.object({ name: z.string().trim().min(1).max(100), avatar: z.string().max(350000).regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/).nullable() }).strict()
-export const navigationPreferencesSchema = z.object({ collapsed: z.boolean(), activeSessionId: entityIdSchema.nullable(), profile: localProfileSchema }).strict()
-export type NavigationPreferences = z.infer<typeof navigationPreferencesSchema>
-export const defaultNavigationPreferences = (): NavigationPreferences => ({ collapsed: false, activeSessionId: null, profile: { name: 'Nodus User', avatar: null } })
+const layoutsSchema = z.array(workspaceLayoutSchema).max(100)
+const favoritesSchema = z.array(favoriteReferenceSchema).max(200)
+const navigationPreferencesFields = {
+  collapsed: z.boolean(), activeSessionId: entityIdSchema.nullable(), profile: localProfileSchema,
+  layouts: layoutsSchema.default([]), favorites: favoritesSchema.default([]),
+}
+export const navigationPreferencesSchema = z.object(navigationPreferencesFields).strict().refine(value => JSON.stringify(value).length <= 2_000_000, 'Navigation preferences exceed limit')
+export const navigationPreferencesPatchSchema = z.object({ collapsed: z.boolean(), activeSessionId: entityIdSchema.nullable(), profile: localProfileSchema, layouts: layoutsSchema, favorites: favoritesSchema }).partial().strict()
+export type NavigationPreferences = z.input<typeof navigationPreferencesSchema>
+export const defaultNavigationPreferences = (): NavigationPreferences => ({ collapsed: false, activeSessionId: null, profile: { name: 'Nodus User', avatar: null }, layouts: [], favorites: [] })
 export const saveWorkSessionSchema = z.object({ id: entityIdSchema, expectedVersion: z.number().int().nonnegative(), visual: sessionVisualSchema }).strict()
 export const navigationCommandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('CREATE'), projectId: entityIdSchema }).strict(),
@@ -34,7 +43,7 @@ export const navigationCommandSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('RESTORE'), id: entityIdSchema }).strict(),
   z.object({ type: z.literal('RENAME'), id: entityIdSchema, title: z.string().trim().max(200) }).strict(),
   z.object({ type: z.literal('PIN'), id: entityIdSchema, pinned: z.boolean() }).strict(),
-  z.object({ type: z.literal('PREFERENCES'), patch: navigationPreferencesSchema.partial().strict() }).strict(),
+  z.object({ type: z.literal('PREFERENCES'), patch: navigationPreferencesPatchSchema }).strict(),
   z.object({ type: z.literal('HIDE_PROJECT'), id: entityIdSchema }).strict(),
   z.object({ type: z.literal('SHOW_PROJECT'), id: entityIdSchema }).strict(),
 ])

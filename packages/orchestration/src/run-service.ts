@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { appendFile, mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-import type { Run, RunResult } from '@nodus/domain'
+import type { Run, RunExecutionConfigSnapshot, RunResult } from '@nodus/domain'
 import type { EventBus } from '@nodus/events'
 import type { RunExecutionAdapter, RunExecutionEvent } from '@nodus/terminal-runtime'
 
@@ -29,10 +29,6 @@ export interface GitObservation {
 }
 
 export interface GitObserver { observe(cwd: string): Promise<GitObservation> }
-export interface NotificationPort {
-  notify(input: Readonly<{ title: string; body: string; projectId: string; runId: string }>): void | Promise<void>
-}
-
 export interface ExecuteRunInput {
   readonly projectId: string
   readonly terminalSessionId: string
@@ -40,6 +36,8 @@ export interface ExecuteRunInput {
   readonly cwd: string
   readonly instruction: string
   readonly contextSerialization: string
+  readonly executionConfig?: RunExecutionConfigSnapshot
+  readonly onCreated?: (run: Run) => void | Promise<void>
   readonly onDispatched?: (event: Extract<RunExecutionEvent, { type: 'DISPATCHED' }>) => void | Promise<void>
 }
 
@@ -51,6 +49,16 @@ export class RunService {
     if (!['STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status) || this.ownsSession(run.terminalSessionId)) return
     const at = this.clock()
     this.dependencies.runs.updateLifecycle(run.id, 'INTERRUPTED', at, { startedAt: run.startedAt, completedAt: at, exitCode: null })
+    if (!this.dependencies.results.getByRun(run.id)) {
+      const contextPath = typeof run.metadata['contextPath'] === 'string' ? run.metadata['contextPath'] : null
+      const artifacts = [...new Set([contextPath, run.logPath].filter((value): value is string => Boolean(value)))]
+      this.dependencies.results.insert({
+        id: this.createId(), runId: run.id, status: 'INTERRUPTED', changedFiles: [], diffArtifact: null,
+        testResults: null,
+        durationMs: Math.max(0, Date.parse(at) - Date.parse(run.startedAt ?? run.createdAt)),
+        exitCode: null, sourcesConsulted: [], artifacts, createdAt: at,
+      })
+    }
     void this.dependencies.events.publish({ type: 'RUN_INTERRUPTED', occurredAt: at, payload: { projectId: run.projectId, runId: run.id } })
   }
   private readonly createId: () => string
@@ -63,7 +71,6 @@ export class RunService {
     readonly adapter: RunExecutionAdapter
     readonly artifactsRoot: string
     readonly git: GitObserver
-    readonly notifications: NotificationPort
     readonly createId?: () => string
     readonly clock?: () => string
   }) {
@@ -79,6 +86,9 @@ export class RunService {
   }
 
   private async executeOwned(input: ExecuteRunInput): Promise<RunResult> {
+    if (input.executionConfig && input.executionConfig.executorId !== this.dependencies.adapter.id) {
+      throw new Error(`Run adapter ${this.dependencies.adapter.id} does not match immutable execution config ${input.executionConfig.executorId}`)
+    }
     const runId = this.createId()
     const runDirectory = join(this.dependencies.artifactsRoot, 'projects', input.projectId, 'runs', runId)
     const terminalLogPath = join(runDirectory, 'terminal.log')
@@ -95,12 +105,14 @@ export class RunService {
       handoffId: input.handoffId, adapterId: this.dependencies.adapter.id, status: 'CREATED',
       startedAt: null, completedAt: null, exitCode: null, logPath: terminalLogPath,
       metadata: { contextPath }, createdAt, updatedAt: createdAt,
+      executionConfig: input.executionConfig ?? null,
     }
     this.dependencies.runs.insert(run)
     await this.dependencies.events.publish({
       type: 'RUN_CREATED', occurredAt: createdAt,
       payload: { projectId: input.projectId, runId, status: 'CREATED' },
     })
+    await input.onCreated?.(run)
     const startedAt = this.clock()
     this.dependencies.runs.updateLifecycle(runId, 'STARTING', startedAt, {
       startedAt, completedAt: null, exitCode: null,
@@ -118,6 +130,7 @@ export class RunService {
       instruction: input.instruction,
       contextPath,
       terminalSessionId: input.terminalSessionId,
+      ...(input.executionConfig ? { config: input.executionConfig } : {}),
     })[Symbol.asyncIterator]()
     let exitCode: number | null = null
     let failureReason: string | null = null
@@ -175,14 +188,6 @@ export class RunService {
           reason: failureReason ?? `Execution adapter exited with code ${exitCode}`,
         },
       })
-    }
-    try {
-      await this.dependencies.notifications.notify({
-        title: status === 'COMPLETED' ? 'Run completed' : 'Run failed',
-        body: `${git.changedFiles.length} changed file(s)`, projectId: input.projectId, runId,
-      })
-    } catch {
-      // Native notification delivery is explicitly noncritical.
     }
     return result
   }

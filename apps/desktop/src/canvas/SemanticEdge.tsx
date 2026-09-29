@@ -1,4 +1,4 @@
-import { BaseEdge, EdgeLabelRenderer, getBezierPath, type EdgeProps } from '@xyflow/react'
+import { BaseEdge, EdgeLabelRenderer, getBezierPath, getStraightPath, getSmoothStepPath, type EdgeProps } from '@xyflow/react'
 import { memo, useRef } from 'react'
 
 import type { NodusFlowEdge } from './canvas-model.js'
@@ -7,7 +7,9 @@ import { handoffMotionMs } from '../../electron/shared/theme-palette.js'
 export const SemanticEdge = memo(function SemanticEdge({
   id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, data, markerEnd, selected,
 }: EdgeProps<NodusFlowEdge>) {
-  const [path, labelX, labelY] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition })
+  const routing = data?.connection?.contextPolicy['routing'] ?? 'SMOOTH'
+  const route = routing === 'STRAIGHT' ? getStraightPath : routing === 'STEP' ? getSmoothStepPath : getBezierPath
+  const [path, labelX, labelY] = route({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition })
   const state = data?.state ?? 'IDLE'
   const active = state === 'HANDOFF' || state === 'RESULT'
   const renders = useRef(0); renders.current++

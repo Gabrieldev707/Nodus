@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "tests": 68,
+  "passed": 68,
+  "failures": 0,
+  "command": [
+    "C:\\nvm4w\\nodejs\\node.exe",
+    "--test",
+    "apps/desktop/scripts/ev12-performance-contract.test.mjs",
+    "apps/desktop/scripts/ev12-performance-fixture.test.mjs",
+    "apps/desktop/scripts/ev12-performance-runner.test.mjs",
+    "apps/desktop/scripts/ev12-performance-native.test.mjs",
+    "apps/desktop/scripts/ev12-performance-validity-native.test.mjs",
+    "apps/desktop/scripts/validate-ev12-performance-harness.test.mjs",
+    "apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs",
+    "apps/desktop/scripts/ev12-native-launch-config.test.mjs",
+    "apps/desktop/scripts/ev12-cdp-launch.test.mjs",
+    "apps/desktop/scripts/ev12-native-gpu-policy.test.mjs"
+  ],
+  "files": [
+    "apps/desktop/scripts/ev12-performance-contract.test.mjs",
+    "apps/desktop/scripts/ev12-performance-fixture.test.mjs",
+    "apps/desktop/scripts/ev12-performance-runner.test.mjs",
+    "apps/desktop/scripts/ev12-performance-native.test.mjs",
+    "apps/desktop/scripts/ev12-performance-validity-native.test.mjs",
+    "apps/desktop/scripts/validate-ev12-performance-harness.test.mjs",
+    "apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs",
+    "apps/desktop/scripts/ev12-native-launch-config.test.mjs",
+    "apps/desktop/scripts/ev12-cdp-launch.test.mjs",
+    "apps/desktop/scripts/ev12-native-gpu-policy.test.mjs"
+  ],
+  "stdout": "✔ attaches only renderer CDP while preserving product GPU defaults (4.8874ms)\n✔ EV12 native evidence does not disable product GPU acceleration (27.4626ms)\n✔ builds the EV12 certification launch without diagnostic GPU flags (18.5345ms)\n✔ composite oracle proves normal renderer boot plus existing navigation IPC (4.4932ms)\n✔ oracle does not pass before renderer boot (0.608ms)\n✔ oracle fails when shell, interaction surface, or navigation IPC is absent (0.7194ms)\n✔ waiter is condition-driven, preserves the app lifecycle, and retains timeout evidence (15.6435ms)\n✔ normal certification environment does not enable smoke lifecycle (4.7755ms)\n✔ oracle source contains no GPU workaround or app termination (74.7329ms)\n✔ freezes the exact EV12 protocol, scenarios, thresholds and evidence root (3.2974ms)\n✔ classifies only five individually passing valid samples as PASS (0.7323ms)\n✔ keeps a slow valid sample and makes one threshold miss FAIL (1.8088ms)\n✔ rejects a missing or extra valid sample as HARNESS INVALID (9.4506ms)\n✔ does not invalidate observable performance misses (0.8727ms)\n✔ rejects GPU workarounds and wrappers (1.1227ms)\n✔ validates complete deterministic execution evidence and rejects negative cases (1.1198ms)\n✔ canonical fixture has the exact preregistered cardinalities (38.4667ms)\n✔ canonical fixture is deterministic and internally referentially sound (48.0092ms)\n✔ fixture contains all four isolated scenario descriptors and lifecycle variants (10.5116ms)\n✔ materialized artifact bytes and manifest hash are frozen (47.4719ms)\n✔ database seeder writes exact persisted counts and distinct clean/recovery lifecycle states (7163.5359ms)\n✔ validation rejects count drift and dangling relationships (13.57ms)\n✔ canonical serializer is newline-terminated and stable (56.4942ms)\n✔ native adapters expose all four scenarios and every frozen metric exactly once (4.3994ms)\n✔ attempt environment is product-default real GPU and has no wrapper flags (1.7746ms)\n✔ nearest-rank p95 is deterministic for the fixed 40-input batch (2.0272ms)\n✔ native failure classification recognizes only explicit STOP conditions (0.9705ms)\n✔ normal performance readiness uses the composite oracle without a smoke-only stdout marker (3.5126ms)\n✔ performance launch cleanup is idempotent and records exactly one close (1.3966ms)\n✔ durable launch evidence redacts secret-bearing environment values (2.0043ms)\n✔ adapter output requires every metric, same-clock markers, composite readiness and normal launch evidence (5.0042ms)\n✔ runs one warmup and exactly five valid attempts using fresh state every time (12.3509ms)\n✔ preserves invalid attempts and continues until five valid attempts exist (1.2878ms)\n✔ does not replace a slow valid sample and deterministically fails its metric (0.8947ms)\n✔ invalidates cross-clock or incomplete metric evidence (0.9206ms)\n✔ computes recovery overhead without clamping from paired startup values (1.4431ms)\n✔ a STOP result halts the complete series and remains unclassified (0.6257ms)\n✔ one structurally valid composite-oracle measurement passes instrument validation (4.375ms)\n✔ classifies host failure (0.6684ms)\n✔ classifies preexisting process (0.3013ms)\n✔ classifies readiness loss (0.3678ms)\n✔ classifies run count drift (0.2597ms)\n✔ classifies classificatory result (0.2204ms)\n✔ classifies invalid adapter output (0.2921ms)\n✔ classifies measurement before readiness (0.4591ms)\n✔ classifies cleanup repeated (0.4448ms)\n✔ classifies fixture retained (0.4759ms)\n✔ classifies material orphan (0.3311ms)\n✔ classifies launcher drift (0.32ms)\n✔ valid canonical input is the only PASS shape (4.1816ms)\n✔ automated test summary is derived from the executed node test ledger (0.92ms)\n✔ rejects fixture tamper (0.5899ms)\n✔ rejects materialization hash mismatch (0.3202ms)\n✔ rejects threshold drift (1.3225ms)\n✔ rejects missing sample (0.5149ms)\n✔ rejects GPU workaround (0.6105ms)\n✔ rejects incomplete evidence (0.9091ms)\n✔ rejects scenario gap (0.4594ms)\n✔ rejects identity drift (0.6076ms)\n✔ rejects automated test failure (0.4386ms)\n✔ rejects old readiness oracle (0.3933ms)\n✔ rejects missing native validation (0.6048ms)\n✔ rejects classificatory validation (0.8598ms)\n✔ rejects collector starts before readiness (0.3503ms)\n✔ rejects counter mismatch (0.3434ms)\n✔ rejects cleanup repeated (0.1983ms)\n✔ rejects residual process (0.2613ms)\n✔ rejects production mutation (0.2274ms)\nℹ tests 68\nℹ suites 0\nℹ pass 68\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 7776.8914\n",
+  "stderr": ""
+}

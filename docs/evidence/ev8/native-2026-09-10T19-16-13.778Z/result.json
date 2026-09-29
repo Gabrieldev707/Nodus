@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev8-native-Atg7UR",
+  "checks": [
+    "adapter availability and selected Profile are visible before execution"
+  ],
+  "pageErrors": [],
+  "error": "Error: locator.waitFor: Error: strict mode violation: getByRole('region', { name: 'Execution', exact: true }).getByText('Shell', { exact: true }) resolved to 2 elements:\n    1) <strong>Shell</strong> aka getByRole('strong').filter({ hasText: 'Shell' })\n    2) <option value=\"shell\">Shell</option> aka getByLabel('ExecutorShellCodexClaude')\n\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Execution', exact: true }).getByText('Shell', { exact: true }) to be visible\u001b[22m\n",
+  "stack": "locator.waitFor: Error: strict mode violation: getByRole('region', { name: 'Execution', exact: true }).getByText('Shell', { exact: true }) resolved to 2 elements:\n    1) <strong>Shell</strong> aka getByRole('strong').filter({ hasText: 'Shell' })\n    2) <option value=\"shell\">Shell</option> aka getByLabel('ExecutorShellCodexClaude')\n\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Execution', exact: true }).getByText('Shell', { exact: true }) to be visible\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev8.mjs:27:148"
+}

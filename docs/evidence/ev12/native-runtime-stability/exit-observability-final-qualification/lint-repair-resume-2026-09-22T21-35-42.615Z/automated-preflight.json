@@ -1,0 +1,32 @@
+{
+  "createdAt": "2026-09-22T21:35:42.615Z",
+  "status": "PASS",
+  "nodeTests": {
+    "scope": "20 EV12 test files covering exit observability, runtime qualification, fixture, STOP policy, native harness, Path Safety, and frozen validator",
+    "passed": 168,
+    "failed": 0,
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "typecheck": {
+    "command": "pnpm --filter @nodus/desktop typecheck",
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "authoritativeScopedLint": {
+    "errors": 0,
+    "warnings": 0,
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "build": {
+    "command": "pnpm --filter @nodus/desktop build",
+    "exitCode": 0,
+    "status": "PASS",
+    "verified": ["Electron main", "CommonJS preload", "renderer", "CSP artifacts"],
+    "nonBlockingOutput": "Vite emitted its existing chunk-size advisory."
+  },
+  "nativeRunsExecuted": 0,
+  "performanceRunsExecuted": 0,
+  "nativeCanaryAuthorized": true
+}

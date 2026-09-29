@@ -1,0 +1,323 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "automaticRetry": false,
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\diagnostic-2026-09-14T01-41-03.752Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv",
+  "electron": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+  "process": {
+    "execPath": "C:\\nvm4w\\nodejs\\node.exe",
+    "version": "v24.17.0",
+    "arch": "x64",
+    "platform": "win32"
+  },
+  "relevantEnvironment": {
+    "ELECTRON_RUN_AS_NODE": "1",
+    "NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S": "8e172ec9f458f2e636fc69a1b8c68c217f6bb8d10c41f70a05a0878b73863701",
+    "PATH": {
+      "sha256": "af2bf48295975e2323c04caf479f597d487e09983baa87fb5158198caf4add19",
+      "entries": [
+        "C:\\Users\\gabriel\\.codex\\tmp\\arg0\\codex-arg0MdJw7G",
+        "C:\\Windows\\system32",
+        "C:\\Windows",
+        "C:\\Windows\\System32\\Wbem",
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\",
+        "C:\\Windows\\System32\\OpenSSH\\",
+        "C:\\Program Files\\Cloudflare\\Cloudflare WARP\\",
+        "C:\\Program Files\\Git\\cmd",
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin",
+        "C:\\Program Files\\dotnet\\",
+        "C:\\Users\\gabriel\\AppData\\Local\\nvm",
+        "C:\\nvm4w\\nodejs",
+        "C:\\Program Files\\Microsoft SQL Server\\150\\Tools\\Binn\\",
+        "C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\",
+        "C:\\Program Files\\GitHub CLI\\",
+        "C:\\Users\\gabriel\\.kimi-code\\bin",
+        "C:\\Users\\gabriel\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\",
+        "C:\\Users\\gabriel\\AppData\\Local\\Programs\\Python\\Python312\\",
+        "C:\\Users\\gabriel\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts",
+        "C:\\Users\\gabriel\\AppData\\Local\\hermes\\bin",
+        "C:\\Users\\gabriel\\AppData\\Local\\Programs\\Python\\Launcher\\",
+        "C:\\Windows\\system32",
+        "C:\\Windows",
+        "C:\\Windows\\System32\\Wbem",
+        "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\",
+        "C:\\Windows\\System32\\OpenSSH\\",
+        "C:\\Program Files\\Cloudflare\\Cloudflare WARP\\",
+        "C:\\Program Files\\Git\\cmd",
+        "C:\\Program Files\\Docker\\Docker\\resources\\bin",
+        "C:\\Users\\gabriel\\AppData\\Local\\Microsoft\\WindowsApps",
+        "C:\\Users\\gabriel\\AppData\\Local\\Programs\\Microsoft VS Code\\bin",
+        "C:\\Users\\gabriel\\.dotnet\\tools",
+        "C:\\Users\\gabriel\\AppData\\Local\\nvm",
+        "C:\\nvm4w\\nodejs",
+        "C:\\Users\\gabriel\\AppData\\Local\\Programs\\Ollama",
+        "C:\\Users\\gabriel\\AppData\\Local\\hermes\\node",
+        "C:\\Users\\gabriel\\AppData\\Local\\Microsoft\\WinGet\\Links",
+        "C:\\Users\\gabriel\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin",
+        "c:\\Users\\gabriel\\.vscode\\extensions\\openai.chatgpt-26.908.40401-win32-x64\\bin\\windows-x86_64"
+      ]
+    },
+    "SystemRoot": "C:\\Windows",
+    "TEMP": "C:\\Users\\gabriel\\AppData\\Local\\Temp",
+    "TMP": "C:\\Users\\gabriel\\AppData\\Local\\Temp",
+    "windir": "C:\\Windows"
+  },
+  "results": [
+    {
+      "name": "minimal-normal-inherited-fresh",
+      "target": "minimal",
+      "flags": [],
+      "cleanEnvironment": false,
+      "cwd": "temp",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\minimal-app",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-minimal-normal-inherited-fresh"
+      ],
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-minimal-normal-inherited-fresh",
+      "startedAt": "2026-09-14T01:41:03.758Z",
+      "endedAt": "2026-09-14T01:41:04.497Z",
+      "durationMs": 739,
+      "code": 1,
+      "signedCode": 1,
+      "exitHex": "0x00000001",
+      "signal": null,
+      "desktopReady": false,
+      "minimalReady": false,
+      "gpuExitCodes": [
+        -1073741515,
+        -1073741515,
+        -1073741515
+      ],
+      "stdout": "\r\n",
+      "stderr": "[5868:0913/224104.359:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\nRENDER_PROCESS_GONE {\"reason\":\"launch-failed\",\"exitCode\":49}\n[5868:0913/224104.394:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\nMINIMAL_APP_ERROR Error: ERR_FAILED (-2) loading 'data:text/html,<title>EV12 minimal Electron</title><main>ready</main>'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n[5868:0913/224104.432:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\n"
+    },
+    {
+      "name": "nodus-normal-inherited-fresh",
+      "target": "nodus",
+      "flags": [],
+      "cleanEnvironment": false,
+      "cwd": "temp",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-nodus-normal-inherited-fresh"
+      ],
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-nodus-normal-inherited-fresh",
+      "startedAt": "2026-09-14T01:41:04.497Z",
+      "endedAt": "2026-09-14T01:41:06.701Z",
+      "durationMs": 2204,
+      "code": 2147483651,
+      "signedCode": -2147483645,
+      "exitHex": "0x80000003",
+      "signal": null,
+      "desktopReady": false,
+      "minimalReady": false,
+      "gpuExitCodes": [
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515
+      ],
+      "stdout": "\r\n",
+      "stderr": "[10684:0913/224106.329:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n(node:10684) UnhandledPromiseRejectionWarning: Error: ERR_FAILED (-2) loading 'file:///C:\\Dev\\Nodus\\apps\\desktop\\dist\\index.html'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n(Use `electron --trace-warnings ...` to show where the warning was created)\n(node:10684) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). To terminate the node process on unhandled promise rejection, use the CLI flag `--unhandled-rejections=strict` (see https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode). (rejection id: 1)\n[10684:0913/224106.440:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10684:0913/224106.478:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10684:0913/224106.505:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10684:0913/224106.533:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10684:0913/224106.564:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10684:0913/224106.591:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10684:0913/224106.618:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10684:0913/224106.645:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10684:0913/224106.645:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:417] GPU process isn't usable. Goodbye.\r\n"
+    },
+    {
+      "name": "minimal-normal-clean-fresh",
+      "target": "minimal",
+      "flags": [],
+      "cleanEnvironment": true,
+      "cwd": "temp",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\minimal-app",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-minimal-normal-clean-fresh"
+      ],
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-minimal-normal-clean-fresh",
+      "startedAt": "2026-09-14T01:41:06.701Z",
+      "endedAt": "2026-09-14T01:41:07.443Z",
+      "durationMs": 742,
+      "code": 1,
+      "signedCode": 1,
+      "exitHex": "0x00000001",
+      "signal": null,
+      "desktopReady": false,
+      "minimalReady": false,
+      "gpuExitCodes": [
+        -1073741515,
+        -1073741515
+      ],
+      "stdout": "\r\n",
+      "stderr": "[5744:0913/224107.274:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\nRENDER_PROCESS_GONE {\"reason\":\"launch-failed\",\"exitCode\":49}\nMINIMAL_APP_ERROR Error: ERR_FAILED (-2) loading 'data:text/html,<title>EV12 minimal Electron</title><main>ready</main>'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n[5744:0913/224107.334:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\n"
+    },
+    {
+      "name": "nodus-normal-clean-fresh",
+      "target": "nodus",
+      "flags": [],
+      "cleanEnvironment": true,
+      "cwd": "temp",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-nodus-normal-clean-fresh"
+      ],
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-nodus-normal-clean-fresh",
+      "startedAt": "2026-09-14T01:41:07.444Z",
+      "endedAt": "2026-09-14T01:41:09.446Z",
+      "durationMs": 2002,
+      "code": 2147483651,
+      "signedCode": -2147483645,
+      "exitHex": "0x80000003",
+      "signal": null,
+      "desktopReady": false,
+      "minimalReady": false,
+      "gpuExitCodes": [
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515
+      ],
+      "stdout": "\r\n",
+      "stderr": "[14136:0913/224109.164:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n(node:14136) UnhandledPromiseRejectionWarning: Error: ERR_FAILED (-2) loading 'file:///C:\\Dev\\Nodus\\apps\\desktop\\dist\\index.html'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n(Use `electron --trace-warnings ...` to show where the warning was created)\n(node:14136) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). To terminate the node process on unhandled promise rejection, use the CLI flag `--unhandled-rejections=strict` (see https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode). (rejection id: 1)\n[14136:0913/224109.194:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[14136:0913/224109.233:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[14136:0913/224109.253:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[14136:0913/224109.274:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[14136:0913/224109.295:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[14136:0913/224109.316:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[14136:0913/224109.342:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[14136:0913/224109.365:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[14136:0913/224109.365:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:417] GPU process isn't usable. Goodbye.\r\n"
+    },
+    {
+      "name": "minimal-disable-gpu-diagnostic",
+      "target": "minimal",
+      "flags": [
+        "--disable-gpu"
+      ],
+      "cleanEnvironment": true,
+      "cwd": "temp",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "--disable-gpu",
+        "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\minimal-app",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-minimal-disable-gpu-diagnostic"
+      ],
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-minimal-disable-gpu-diagnostic",
+      "startedAt": "2026-09-14T01:41:09.446Z",
+      "endedAt": "2026-09-14T01:41:10.114Z",
+      "durationMs": 668,
+      "code": 1,
+      "signedCode": 1,
+      "exitHex": "0x00000001",
+      "signal": null,
+      "desktopReady": false,
+      "minimalReady": false,
+      "gpuExitCodes": [
+        -1073741515,
+        -1073741515
+      ],
+      "stdout": "\r\n",
+      "stderr": "[7748:0913/224109.996:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\nRENDER_PROCESS_GONE {\"reason\":\"launch-failed\",\"exitCode\":49}\nMINIMAL_APP_ERROR Error: ERR_FAILED (-2) loading 'data:text/html,<title>EV12 minimal Electron</title><main>ready</main>'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n[7748:0913/224110.031:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\n"
+    },
+    {
+      "name": "nodus-disable-gpu-diagnostic",
+      "target": "nodus",
+      "flags": [
+        "--disable-gpu"
+      ],
+      "cleanEnvironment": true,
+      "cwd": "temp",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "--disable-gpu",
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-nodus-disable-gpu-diagnostic"
+      ],
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-nodus-disable-gpu-diagnostic",
+      "startedAt": "2026-09-14T01:41:10.114Z",
+      "endedAt": "2026-09-14T01:41:12.239Z",
+      "durationMs": 2125,
+      "code": 2147483651,
+      "signedCode": -2147483645,
+      "exitHex": "0x80000003",
+      "signal": null,
+      "desktopReady": false,
+      "minimalReady": false,
+      "gpuExitCodes": [
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515
+      ],
+      "stdout": "\r\n",
+      "stderr": "[10576:0913/224112.003:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n(node:10576) UnhandledPromiseRejectionWarning: Error: ERR_FAILED (-2) loading 'file:///C:\\Dev\\Nodus\\apps\\desktop\\dist\\index.html'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n(Use `electron --trace-warnings ...` to show where the warning was created)\n(node:10576) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). To terminate the node process on unhandled promise rejection, use the CLI flag `--unhandled-rejections=strict` (see https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode). (rejection id: 1)\n[10576:0913/224112.048:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10576:0913/224112.080:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10576:0913/224112.104:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10576:0913/224112.133:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10576:0913/224112.160:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[10576:0913/224112.160:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:417] GPU process isn't usable. Goodbye.\r\n"
+    },
+    {
+      "name": "minimal-normal-project-cwd",
+      "target": "minimal",
+      "flags": [],
+      "cleanEnvironment": true,
+      "cwd": "project",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\minimal-app",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-minimal-normal-project-cwd"
+      ],
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-minimal-normal-project-cwd",
+      "startedAt": "2026-09-14T01:41:12.239Z",
+      "endedAt": "2026-09-14T01:41:12.947Z",
+      "durationMs": 708,
+      "code": 1,
+      "signedCode": 1,
+      "exitHex": "0x00000001",
+      "signal": null,
+      "desktopReady": false,
+      "minimalReady": false,
+      "gpuExitCodes": [
+        -1073741515,
+        -1073741515
+      ],
+      "stdout": "\r\n",
+      "stderr": "[7068:0913/224112.811:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\nRENDER_PROCESS_GONE {\"reason\":\"launch-failed\",\"exitCode\":49}\nMINIMAL_APP_ERROR Error: ERR_FAILED (-2) loading 'data:text/html,<title>EV12 minimal Electron</title><main>ready</main>'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n[7068:0913/224112.845:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\nCHILD_PROCESS_GONE {\"type\":\"GPU\",\"reason\":\"crashed\",\"exitCode\":-1073741515,\"serviceName\":\"GPU\"}\n"
+    },
+    {
+      "name": "nodus-normal-project-cwd",
+      "target": "nodus",
+      "flags": [],
+      "cleanEnvironment": true,
+      "cwd": "project",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-nodus-normal-project-cwd"
+      ],
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-native-diagnostic-a8mhzv\\profile-nodus-normal-project-cwd",
+      "startedAt": "2026-09-14T01:41:12.947Z",
+      "endedAt": "2026-09-14T01:41:14.984Z",
+      "durationMs": 2037,
+      "code": 2147483651,
+      "signedCode": -2147483645,
+      "exitHex": "0x80000003",
+      "signal": null,
+      "desktopReady": false,
+      "minimalReady": false,
+      "gpuExitCodes": [
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515,
+        -1073741515
+      ],
+      "stdout": "\r\n",
+      "stderr": "[22884:0913/224114.727:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n(node:22884) UnhandledPromiseRejectionWarning: Error: ERR_FAILED (-2) loading 'file:///C:\\Dev\\Nodus\\apps\\desktop\\dist\\index.html'\n    at rejectAndCleanup (node:electron/js2c/browser_init:2:99780)\n    at finishListener (node:electron/js2c/browser_init:2:99942)\n    at WebContents.stopLoadingListener (node:electron/js2c/browser_init:2:100329)\n    at WebContents.emit (node:events:514:28)\n(Use `electron --trace-warnings ...` to show where the warning was created)\n(node:22884) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). To terminate the node process on unhandled promise rejection, use the CLI flag `--unhandled-rejections=strict` (see https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode). (rejection id: 1)\n[22884:0913/224114.755:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[22884:0913/224114.784:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[22884:0913/224114.806:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[22884:0913/224114.828:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[22884:0913/224114.852:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[22884:0913/224114.877:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[22884:0913/224114.902:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[22884:0913/224114.927:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1035] GPU process exited unexpectedly: exit_code=-1073741515\r\n[22884:0913/224114.927:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:417] GPU process isn't usable. Goodbye.\r\n"
+    }
+  ]
+}

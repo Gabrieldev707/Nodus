@@ -69,7 +69,7 @@ describe('Gate 3 deterministic roundtrip', () => {
     const result = dispatched.data?.['dispatchHandoff'] as { runId: string; status: string; changedFiles: string[]; diffArtifact: string; exitCode: number }
     expect(result).toMatchObject({ status: 'COMPLETED', changedFiles: ['gate3.txt'], exitCode: 0 })
     expect(result.diffArtifact).toContain('diff.patch')
-    expect(notifications).toEqual(['Run completed'])
+    expect(notifications).toEqual(['Shell completed'])
     expect(first.repositories.activity.listByProject(projectId).map((event) => event.type)).toEqual(
       expect.arrayContaining(['HANDOFF_CREATED', 'HANDOFF_SENT', 'RUN_CREATED', 'RUN_STARTED', 'RUN_COMPLETED']),
     )

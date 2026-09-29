@@ -1,0 +1,148 @@
+{
+  "gate": "EV12 ALLOW_ONCE HARNESS ALIGNMENT",
+  "status": "PASS",
+  "createdAt": "2026-09-15T16:32:08.385-03:00",
+  "defectConfirmed": true,
+  "defect": "The frozen permission-ui adapter observed Allow once but clicked Deny once and recorded DENY_ONCE.",
+  "filesChanged": [
+    "apps/desktop/scripts/ev12-performance-native.mjs",
+    "apps/desktop/scripts/ev12-performance-native.test.mjs",
+    "apps/desktop/scripts/ev12-performance-observability.mjs",
+    "apps/desktop/scripts/ev12-performance-observability.test.mjs",
+    "docs/evolution/EV12_ALLOW_ONCE_HARNESS_ALIGNMENT.md",
+    "docs/evidence/ev12/allow-once-harness-alignment/result.json",
+    "docs/evidence/ev12/allow-once-harness-alignment/harness-manifest.json"
+  ],
+  "testOnlyConfirmation": {
+    "status": "PASS",
+    "productionChanged": false,
+    "permissionServiceChanged": false,
+    "permissionUiChanged": false,
+    "bundleExportProductionChanged": false
+  },
+  "contracts": {
+    "allowOnceAction": {
+      "status": "PASS",
+      "evidence": "The adapter clicks role=button name=Allow once exact=true and records ALLOW_ONCE_TRIGGERED."
+    },
+    "denyOnceRejection": {
+      "status": "PASS",
+      "evidence": "A focused negative test proves a DENIED resolution and denied export cannot satisfy the helper contract; the successful adapter test fails on any Deny once selection."
+    },
+    "permissionRequestIdentity": {
+      "status": "PASS",
+      "fields": ["projectId", "capability", "resource", "workSessionId", "nodeId", "runId", "sessionId"],
+      "labelClassificatory": false,
+      "evidence": "The resolved recent request must match both request id and every canonical structural identity field."
+    },
+    "exportContinuation": {
+      "status": "PASS",
+      "evidence": "After Allow once, the pending bundle.exportProject promise must return the controlled path and preview, and the controlled export file must exist before EXPORT_COMPLETED."
+    },
+    "controlledFixtureRegression": {
+      "status": "PASS",
+      "evidence": "NODUS_EV12_FIXTURE=1 and the exact controlled export path are asserted before the scenario; completion records NATIVE_SAVE_DIALOG_INTERCEPTED=false only after the expected controlled result and file are observed."
+    },
+    "cleanupRegression": {
+      "status": "PASS",
+      "evidence": "Existing independent cleanup and Electron-exit accounting tests passed, and the full adapter simulation recorded cleanupCount=1 and CLEANUP_RESULT=PASS."
+    },
+    "observabilityRegression": {
+      "status": "PASS",
+      "evidence": "New fields default to NOT_STARTED/NOT_OBSERVED and durable checkpoints distinguish ALLOW_ONCE_TRIGGERED, PERMISSION_RESOLVED_ALLOW_ONCE, EXPORT_RESUMED and EXPORT_COMPLETED."
+    }
+  },
+  "tddRedResult": [
+    {
+      "command": "node --test apps/desktop/scripts/ev12-performance-native.test.mjs",
+      "passed": 15,
+      "failed": 2,
+      "total": 17,
+      "expectedFailure": "resolvePermissionUiExportWithAllowOnce was undefined"
+    },
+    {
+      "command": "node --test apps/desktop/scripts/ev12-performance-observability.test.mjs",
+      "passed": 20,
+      "failed": 1,
+      "total": 21,
+      "expectedFailure": "new lifecycle evidence fields were undefined instead of NOT_STARTED/NOT_OBSERVED"
+    }
+  ],
+  "tddGreenResult": {
+    "command": "node --test apps/desktop/scripts/ev12-performance-native.test.mjs apps/desktop/scripts/ev12-performance-observability.test.mjs",
+    "passed": 39,
+    "failed": 0,
+    "total": 39,
+    "exitCode": 0
+  },
+  "intermediateTestCorrection": {
+    "result": "38/39 PASS",
+    "cause": "The newly added adapter regression test omitted its writeFile test-only import.",
+    "resolution": "The missing test import was added; no harness behavior changed for this correction."
+  },
+  "verificationRegressionCorrection": {
+    "result": "102/103 PASS",
+    "cause": "The pre-existing two-poll materialization unit test used a 50 ms wall-clock budget and expired under concurrent verification load before its second poll.",
+    "resolution": "The test-local budget was raised to 1000 ms. The production/native 30000 ms request timeout and harness runtime behavior were unchanged; the sequential relevant regression then passed 103/103."
+  },
+  "focusedTestResults": {
+    "status": "PASS",
+    "passed": 39,
+    "failed": 0,
+    "total": 39,
+    "exitCode": 0
+  },
+  "relevantRegressionResults": {
+    "status": "PASS",
+    "testFiles": 11,
+    "passed": 103,
+    "failed": 0,
+    "total": 103,
+    "exitCode": 0,
+    "nativeExecution": false
+  },
+  "lintResult": {
+    "status": "PASS",
+    "command": "pnpm exec eslint apps/desktop/scripts/ev12-performance-native.mjs apps/desktop/scripts/ev12-performance-native.test.mjs apps/desktop/scripts/ev12-performance-observability.mjs apps/desktop/scripts/ev12-performance-observability.test.mjs",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "typecheckResult": {
+    "status": "PASS",
+    "command": "pnpm --filter @nodus/desktop typecheck",
+    "exitCode": 0
+  },
+  "identity": {
+    "algorithm": "sha256-path-size-content-v1",
+    "oldHarnessSha256": "337ea88d0bea8f4b8372d3e912357ae9be236c96ad03b2555732a45bcd78bfd0",
+    "newHarnessSha256": "41c6ef2d89e24a0f1465ff98df68a31e7e371bfe26f9efe452e0541e65fd0009",
+    "fixtureSha256": "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960",
+    "productSha256": "54271f6052c0e69f2fec5a1f820a4b334ed986db56b49cf06b21e2d42b51a4b0",
+    "buildSha256": "86a0d036aba74f2434a6fc807289fdb140c1b6d261a336f582f550e096d77616",
+    "launcherSha256": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracleSha256": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4",
+    "gpuPolicySha256": "a3b6272e288b930a9428b7bd1f3e852de80a37ac2878425c0952cc87f1f25738",
+    "thresholdIntegrity": "PASS",
+    "thresholdsMs": {
+      "permissionEvaluation": 10,
+      "permissionCenterOpen": 250,
+      "pendingRequestRender": 250,
+      "recoveryStartupOverhead": 500,
+      "export": 1000,
+      "importPreview": 1000,
+      "atomicImport": 1500,
+      "canvasAfterImport": 500,
+      "activityAfterRecovery": 500
+    },
+    "gpuPolicyIntegrity": "PASS"
+  },
+  "nativeExecutions": 0,
+  "classificatoryBenchmarkStarted": false,
+  "productionChanged": false,
+  "formalState": {
+    "EV12": "FAIL / PENDING CERTIFICATION",
+    "EV13": "NOT STARTED",
+    "EV14": "NOT STARTED"
+  },
+  "nextAllowedAction": "STOP. A separate explicit human authorization is required for exactly one Electron native non-classificatory validation using harness SHA-256 41c6ef2d89e24a0f1465ff98df68a31e7e371bfe26f9efe452e0541e65fd0009."
+}

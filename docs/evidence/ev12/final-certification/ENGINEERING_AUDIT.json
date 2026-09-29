@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "status": "PASS",
+  "independentAudit": "PASS",
+  "scope": "EV12-UX-CLOSURE-001 minimum repair and affected regression surface",
+  "productionChange": "apps/desktop/src/permissions/permissions.css only",
+  "sourceManifestMatches": true,
+  "automatedEvidence": {"oracleAndEvidenceContract": "8/8 PASS", "targetedPermissionGovernance": "28/28 PASS", "typescriptRepositorySuite": "315/315 PASS with 3 skips", "typecheck": "PASS", "scopedLint": "PASS", "build": "PASS"},
+  "nativeConfirmation": "BLOCKED_BY_EXISTING_CERTIFICATION_INFRASTRUCTURE_DEBT",
+  "newCriticalOrImportantProductDefects": 0,
+  "productionEditsByAuditor": false
+}

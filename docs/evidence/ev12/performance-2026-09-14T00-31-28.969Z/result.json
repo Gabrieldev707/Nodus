@@ -1,0 +1,38 @@
+{
+  "status": "CORE_PASS_NATIVE_UI_PENDING",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-2026-09-14T00-31-28.969Z",
+  "preregistration": {
+    "createdAt": "2026-09-14T00:31:28.979Z",
+    "harnessVersion": "EV12-CORE-PERSISTENCE-PERF-V1",
+    "sourceFingerprint": "a656bbee873b05bc4592533691dfb22988ecd31f64ff951c1ba430ee1aabc174",
+    "automaticRetry": false,
+    "workload": {
+      "permissionEvaluations": 10000,
+      "nodes": 240,
+      "connections": 239,
+      "bundleVersion": 1
+    },
+    "thresholds": {
+      "permissionEvaluationP95Microseconds": 250,
+      "recoveryStartupMs": 250,
+      "exportMs": 1000,
+      "importMs": 1500,
+      "canvasAfterImportMs": 100,
+      "activityAfterRecoveryMs": 100
+    },
+    "boundary": "Core and SQLite measurements only. Native Permission Center open and pending render are classified separately by native acceptance."
+  },
+  "measurements": {
+    "permissionEvaluationP95Microseconds": 223.69999999955326,
+    "recoveryStartupMs": 28.603299999999763,
+    "exportMs": 51.42059999999947,
+    "importMs": 108.54370000000017,
+    "canvasAfterImportMs": 8.701399999999921,
+    "activityAfterRecoveryMs": 2.966400000000249,
+    "exportedBytes": 220412
+  },
+  "nativeUiSegments": {
+    "permissionCenterOpen": "NOT_MEASURED_NATIVE_HOST_BLOCKED",
+    "pendingRequestRender": "NOT_MEASURED_NATIVE_HOST_BLOCKED"
+  }
+}

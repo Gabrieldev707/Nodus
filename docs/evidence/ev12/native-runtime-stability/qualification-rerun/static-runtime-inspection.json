@@ -1,0 +1,137 @@
+{
+  "createdAt": "2026-09-22T20:06:51.543Z",
+  "readOnly": true,
+  "electron": {
+    "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+    "present": true,
+    "bytes": 246201856,
+    "sha256": "07b043bf9b0a0ac14a82fac0b612b7b7ed13cde727d706d74e41a45278ab51f1",
+    "signature": {
+      "Status": "NotSigned",
+      "StatusMessage": "O arquivo C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe n�o est� assinado digitalmente. N�o � poss�vel executar este script no sistema atual. Para obter mais informa��es sobre como executar scripts e definir a pol�tica de execu��o, consulte about_Execution_Policies at https://go.microsoft.com/fwlink/?LinkID=135170",
+      "SignerSubject": null,
+      "SignerThumbprint": null
+    }
+  },
+  "payload": [
+    {
+      "path": "apps/desktop/node_modules/electron/dist/electron.exe",
+      "present": true,
+      "bytes": 246201856,
+      "sha256": "07b043bf9b0a0ac14a82fac0b612b7b7ed13cde727d706d74e41a45278ab51f1"
+    },
+    {
+      "path": "apps/desktop/node_modules/electron/dist/chrome_100_percent.pak",
+      "present": true,
+      "bytes": 719654,
+      "sha256": "ab7c4b7b6cb8832a31d44b95ec50ce52294f49422a3bdde4e21968eca2930cbe"
+    },
+    {
+      "path": "apps/desktop/node_modules/electron/dist/chrome_200_percent.pak",
+      "present": true,
+      "bytes": 1269017,
+      "sha256": "30fa4a6e27c9ff2fb0f939f01158477e621a67d86e9ecb84cf11b3947db8eb9d"
+    },
+    {
+      "path": "apps/desktop/node_modules/electron/dist/icudtl.dat",
+      "present": true,
+      "bytes": 10876560,
+      "sha256": "9f48c7f9c7c94d516a14870707e910ab94d75ae640ff6842c4af53276cd26ebe"
+    },
+    {
+      "path": "apps/desktop/node_modules/electron/dist/resources.pak",
+      "present": true,
+      "bytes": 12435436,
+      "sha256": "cdbcf9a043ddf01b0ac30d63c257131248406c3e4fe9eddc182ef6ef49a34dc5"
+    },
+    {
+      "path": "apps/desktop/node_modules/electron/dist/snapshot_blob.bin",
+      "present": true,
+      "bytes": 368776,
+      "sha256": "71985d35233bc9d298d333e1b2a9940b67f1cfd54abc1ba031667f189a044c15"
+    },
+    {
+      "path": "apps/desktop/node_modules/electron/dist/v8_context_snapshot.bin",
+      "present": true,
+      "bytes": 742208,
+      "sha256": "390aea732e1d72311c7993ccf5d6f3367ca1a56acfd71f1169e1f4eb680d8c56"
+    }
+  ],
+  "importInspection": {
+    "availableTools": {
+      "available": true,
+      "exitCode": 1,
+      "stdout": "{\"Name\":\"sxstrace.exe\",\"Source\":\"C:\\\\Windows\\\\system32\\\\sxstrace.exe\",\"CommandType\":32}",
+      "stderr": ""
+    },
+    "conclusion": "No installed static import enumerator was available; no exact missing module is inferred."
+  },
+  "dependencyAvailability": [
+    {
+      "dependency": "vcruntime140.dll",
+      "expectedResolution": "Windows loader search path; exact Electron import requirement not proven by available static tools",
+      "actualResolution": [
+        "C:\\Windows\\System32\\vcruntime140.dll",
+        "C:\\Program Files\\Cloudflare\\Cloudflare WARP\\vcruntime140.dll"
+      ],
+      "status": "AVAILABLE_ON_SEARCH_PATH"
+    },
+    {
+      "dependency": "vcruntime140_1.dll",
+      "expectedResolution": "Windows loader search path; exact Electron import requirement not proven by available static tools",
+      "actualResolution": [
+        "C:\\Windows\\System32\\vcruntime140_1.dll",
+        "C:\\Program Files\\Cloudflare\\Cloudflare WARP\\vcruntime140_1.dll"
+      ],
+      "status": "AVAILABLE_ON_SEARCH_PATH"
+    },
+    {
+      "dependency": "msvcp140.dll",
+      "expectedResolution": "Windows loader search path; exact Electron import requirement not proven by available static tools",
+      "actualResolution": [
+        "C:\\Windows\\System32\\msvcp140.dll",
+        "C:\\Program Files\\Cloudflare\\Cloudflare WARP\\msvcp140.dll"
+      ],
+      "status": "AVAILABLE_ON_SEARCH_PATH"
+    },
+    {
+      "dependency": "D3DCompiler_47.dll",
+      "expectedResolution": "Windows loader search path; exact Electron import requirement not proven by available static tools",
+      "actualResolution": [
+        "C:\\Windows\\System32\\D3DCompiler_47.dll"
+      ],
+      "status": "AVAILABLE_ON_SEARCH_PATH"
+    },
+    {
+      "dependency": "dxgi.dll",
+      "expectedResolution": "Windows loader search path; exact Electron import requirement not proven by available static tools",
+      "actualResolution": [
+        "C:\\Windows\\System32\\dxgi.dll"
+      ],
+      "status": "AVAILABLE_ON_SEARCH_PATH"
+    },
+    {
+      "dependency": "d3d11.dll",
+      "expectedResolution": "Windows loader search path; exact Electron import requirement not proven by available static tools",
+      "actualResolution": [
+        "C:\\Windows\\System32\\d3d11.dll"
+      ],
+      "status": "AVAILABLE_ON_SEARCH_PATH"
+    }
+  ],
+  "nativeAddons": [],
+  "windowsEventEvidence": {
+    "query": "$start=[datetime]'2026-09-13T00:00:00Z';$providers=@('Application Error','Windows Error Reporting','SideBySide');$rows=@();foreach($provider in $providers){try{$rows+=Get-WinEvent -FilterHashtable @{LogName='Application';ProviderName=$provider;StartTime=$start} -MaxEvents 500 -ErrorAction Stop}catch{}};$rows|Where-Object{$_.Message -match 'electron|0xc0000135|STATUS_DLL_NOT_FOUND|1073741515'}|Select-Object TimeCreated,ProviderName,Id,LevelDisplayName,Message|ConvertTo-Json -Depth 4 -Compress",
+    "result": {
+      "available": true,
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "matchingEvents": []
+  },
+  "hardRuntimeFailureProven": false,
+  "hardFailures": [],
+  "missingComponent": "UNPROVEN",
+  "prohibitedActionsPerformed": []
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "FAIL",
+  "stopTriggered": true,
+  "newProductFinding": {
+    "id": "EV12-UX-CLOSURE-001",
+    "severity": "IMPORTANT",
+    "title": "Narrow Permission Center hides all requesting-entity context for pending decisions",
+    "behavior": "At viewport width 720 px or below, .permission-card dl is display:none. That dl is the only rendering of Project, Session, Node, and Run identifiers for a pending request.",
+    "userImpact": "A user may allow or deny a permission on a narrow surface without seeing which project/session/node/run originated the request, weakening informed authorization and provenance clarity.",
+    "sourceEvidence": [
+      "apps/desktop/src/permissions/permissions.css:31",
+      "apps/desktop/src/permissions/PermissionCenter.tsx:10-12",
+      "apps/desktop/src/permissions/PermissionCenter.tsx:24-30"
+    ],
+    "visualEvidence": {
+      "narrow": "docs/evidence/ev12/native-certification-recovery/acceptance-2026-09-14T15-06-22.990Z/permission-center-narrow.png",
+      "narrowLimitation": "The accepted narrow capture contains no pending request and therefore does not exercise requesting-entity context.",
+      "normalPending": "docs/evidence/ev12/native-certification-recovery/acceptance-2026-09-14T15-06-22.990Z/permission-center-pending-context-graphite.png",
+      "normalPendingObservation": "Project and Node identifiers are visibly contained in the dl that narrow CSS hides."
+    },
+    "identityEvidence": {
+      "manifest": "docs/evidence/ev12/performance-measurement-boundary-revision-1/classificatory-2026-09-22T03-53-21.276Z/product-manifest.json",
+      "permissionCenterSha256": "a94bd5d8e6416da9660d92c462e7b4fe42761244b9efd06126524d772d8e65b5",
+      "permissionsCssSha256": "66324deb154086df2e2a9ee1131402b5d5f1871bd01b0cf8b17f13d576f5ef0a",
+      "currentHashesMatchManifest": true
+    },
+    "repairPerformed": false
+  },
+  "areas": {
+    "permissionCenterNormal": "PASS",
+    "requestingEntityClarityNarrow": "FAIL",
+    "allowDenyFeedback": "PASS",
+    "recoveryMessagingAndComprehension": "PASS",
+    "exportSummaryAndSecretExclusion": "PASS",
+    "importPreviewAndCorruptFeedback": "PASS",
+    "responsiveNarrow": "FAIL",
+    "graphite": "PASS",
+    "pureLight": "PASS",
+    "trueBlack": "PASS"
+  },
+  "nativeExecutions": 0,
+  "productionChanges": 0
+}

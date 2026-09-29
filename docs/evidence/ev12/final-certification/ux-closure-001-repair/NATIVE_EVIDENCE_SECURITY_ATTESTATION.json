@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "status": "HISTORICAL_LIMITATION_RECORDED_FUTURE_HARNESS_REPAIRED",
+  "historicalRawResults": [
+    "docs/evidence/ev12/final-certification/ux-closure-001-repair/run-2026-09-23T09-56-41.189Z/result.json",
+    "docs/evidence/ev12/final-certification/ux-closure-001-repair/run-2026-09-23T17-56-50.031Z/result.json"
+  ],
+  "limitation": "The preserved raw launch logs contain the inherited environment map and local host metadata. Review found no token/password-like key, but future secret-bearing environments could have been persisted.",
+  "historicalEvidenceRewritten": false,
+  "externalPublication": false,
+  "futureHarnessRepair": {
+    "environmentValuesPersisted": false,
+    "fixturePathsRedacted": true,
+    "exactRequestContextRequired": true,
+    "tests": "apps/desktop/scripts/ev12-ux-closure-001-evidence.test.mjs"
+  },
+  "currentDisposition": "No confirmed credential disclosure; local historical evidence retained with an explicit confidentiality limitation."
+}

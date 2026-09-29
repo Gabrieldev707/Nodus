@@ -1,0 +1,43 @@
+{
+  "gate": "EV12 PERFORMANCE HARNESS REVALIDATION PHASE A",
+  "status": "BLOCKED",
+  "reason": "ROOT_LINT_FAILED",
+  "previousValidatedHarnessSha256": "49b4bda07fc386daa9eb5cbb026c68aa0c83f54284989914e8e065ec466bae2b",
+  "currentCandidateHarnessSha256": "2c8b234a0ac3958569fb30b170f076cc93fb00ec92e0fe17a0aceca2a446e024",
+  "manifestFileCount": 28,
+  "changedFiles": [
+    {
+      "path": "apps/desktop/scripts/acceptance-ev12-path-safety.mjs",
+      "classification": "PATH_SAFETY_CERTIFICATION_CHANGE",
+      "runtimeImportedByPerformanceBenchmark": false
+    }
+  ],
+  "pathSafetyGate": "PASS",
+  "pathSafetyEvidence": "../../native-certification-recovery/path-safety-2026-09-20T16-03-24.910Z/result.json",
+  "productSha256": "54271f6052c0e69f2fec5a1f820a4b334ed986db56b49cf06b21e2d42b51a4b0",
+  "buildSha256": "86a0d036aba74f2434a6fc807289fdb140c1b6d261a336f582f550e096d77616",
+  "fixtureSha256": "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960",
+  "launcherSha256": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+  "oracleSha256": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4",
+  "thresholdsChanged": false,
+  "gpuPolicyChanged": false,
+  "automatedResults": {
+    "nodeHarnessAndPathSafetyTests": { "passed": 116, "failed": 0 },
+    "vitestPermissionAndIpcTests": { "passed": 10, "failed": 0 },
+    "desktopTypecheck": "PASS",
+    "targetedLint": "PASS",
+    "rootLint": { "status": "FAIL", "errors": 49, "warnings": 0, "evidence": "root-lint.txt" }
+  },
+  "identityFrozenForNative": false,
+  "nonClassificatoryNativeRuns": 0,
+  "classificatoryEntryGate": "NOT_REACHED",
+  "classificatoryPerformance": "NOT_STARTED",
+  "totalScenarios": 0,
+  "totalWarmups": 0,
+  "totalClassificatorySamples": 0,
+  "totalValidSamples": 0,
+  "totalInvalidSamples": 0,
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

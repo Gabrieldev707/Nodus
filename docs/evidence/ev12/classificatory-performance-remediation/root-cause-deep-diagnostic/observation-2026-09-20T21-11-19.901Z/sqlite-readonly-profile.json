@@ -1,0 +1,79 @@
+{
+  "diagnosticOnly": true,
+  "readOnly": true,
+  "source": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\classificatory-performance-remediation\\root-cause-deep-diagnostic\\observation-2026-09-20T21-11-19.901Z",
+  "databases": [
+    {
+      "metric": "permissionCenterOpen+pendingRequestRender",
+      "ordinal": 1,
+      "databasePath": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-5E1iuD\\primary\\nodus.sqlite",
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "journalMode": {
+        "journal_mode": "wal"
+      },
+      "files": {
+        "db": 1183744,
+        "-wal": 160712,
+        "-shm": 32768
+      },
+      "counts": {
+        "activityEvents": 1002,
+        "permissionRequests": 41,
+        "permissionRules": 100,
+        "projectActivityEvents": 336
+      },
+      "activityQuery": {
+        "rows": 336,
+        "durationMs": 9.280299999999997,
+        "explain": [
+          {
+            "id": 5,
+            "parent": 0,
+            "notused": 62,
+            "detail": "SEARCH activity_events USING INDEX activity_project_time_idx (project_id=?)"
+          }
+        ]
+      },
+      "recoveryEvents": 0,
+      "pendingRequest": {
+        "id": "c50b9b9c-84d5-4933-93ed-edacab8ac443",
+        "created_at": "2026-09-20T21:11:24.272Z",
+        "status": "GRANTED"
+      }
+    },
+    {
+      "metric": "activityAfterRecovery",
+      "ordinal": 1,
+      "databasePath": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-Ahqmkk\\recovery\\nodus.sqlite",
+      "projectId": "00000001-0000-4000-8000-000000000001",
+      "journalMode": {
+        "journal_mode": "wal"
+      },
+      "files": {
+        "db": 1183744,
+        "-wal": 156592,
+        "-shm": 32768
+      },
+      "counts": {
+        "activityEvents": 1001,
+        "permissionRequests": 40,
+        "permissionRules": 100,
+        "projectActivityEvents": 335
+      },
+      "activityQuery": {
+        "rows": 335,
+        "durationMs": 9.579800000000006,
+        "explain": [
+          {
+            "id": 5,
+            "parent": 0,
+            "notused": 62,
+            "detail": "SEARCH activity_events USING INDEX activity_project_time_idx (project_id=?)"
+          }
+        ]
+      },
+      "recoveryEvents": 1,
+      "pendingRequest": null
+    }
+  ]
+}

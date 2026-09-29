@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "AUTOMATED_GATE_TRANSCRIPT",
+  "finding": "EV12-UX-CLOSURE-001",
+  "status": "PASS",
+  "nativeExecutions": 0,
+  "performanceBenchmarks": 0,
+  "results": [
+    {
+      "name": "offline-oracle-and-evidence-contract",
+      "executable": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "--test",
+        "apps/desktop/scripts/ev12-ux-closure-001-evidence.test.mjs",
+        "apps/desktop/scripts/ev12-ux-closure-001-oracle.test.mjs"
+      ],
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "--test",
+        "apps/desktop/scripts/ev12-ux-closure-001-evidence.test.mjs",
+        "apps/desktop/scripts/ev12-ux-closure-001-oracle.test.mjs"
+      ],
+      "startedAt": "2026-09-27T01:34:14.645Z",
+      "completedAt": "2026-09-27T01:34:14.865Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "✔ binds every displayed context label to the exact pending request identity (1.8677ms)\n✔ removes environment values and fixture paths from persisted native launch evidence (0.7036ms)\n✔ accepts a complete narrow pending-request layout with visible context and usable actions (2.132ms)\n✔ rejects each missing requesting-context label (0.7916ms)\n✔ rejects hidden requesting entity, permission action, Allow, and Deny (1.0819ms)\n✔ rejects horizontal overflow, clipping, and context/action overlap (0.2306ms)\n✔ rejects context from a different permission request (0.2233ms)\n✔ rejects permission actions clipped outside their request card (0.2165ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 135.0188\n",
+      "stderr": "",
+      "stdoutSha256": "fe1f8364b5e2061e1bd08f3710536c2f84b6c0c10fd82352e9f1b245b993b120",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "targeted-permission-governance",
+      "executable": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "exec",
+        "vitest",
+        "run",
+        "packages/domain/src/permission.test.ts",
+        "packages/orchestration/src/permission-service.test.ts",
+        "packages/persistence/src/ev12-repositories.test.ts",
+        "packages/core/src/ev12-permission-recovery.test.ts",
+        "apps/desktop/electron/main/ev12-fixture.test.ts",
+        "apps/desktop/electron/main/ev12-ipc.test.ts",
+        "apps/desktop/src/permissions/permission-refresh.test.ts",
+        "packages/orchestration/src/notification-service.test.ts",
+        "--maxWorkers=2"
+      ],
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "exec",
+        "vitest",
+        "run",
+        "packages/domain/src/permission.test.ts",
+        "packages/orchestration/src/permission-service.test.ts",
+        "packages/persistence/src/ev12-repositories.test.ts",
+        "packages/core/src/ev12-permission-recovery.test.ts",
+        "apps/desktop/electron/main/ev12-fixture.test.ts",
+        "apps/desktop/electron/main/ev12-ipc.test.ts",
+        "apps/desktop/src/permissions/permission-refresh.test.ts",
+        "packages/orchestration/src/notification-service.test.ts",
+        "--maxWorkers=2"
+      ],
+      "startedAt": "2026-09-27T01:34:14.866Z",
+      "completedAt": "2026-09-27T01:34:21.297Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "\n RUN  v5.0.0 C:/Dev/Nodus\n\n\n Test Files  8 passed (8)\n      Tests  28 passed (28)\n   Start at  22:34:15\n   Duration  5.24s (import 79%, transform 12%, tests 8%, worker 1%)\n\n    Isolate  8 workers spawned · ~195ms startup each (spawn + environment, per file)\n             at least ~584ms faster with isolate: false — reuses workers across files instead of one per file\n\n",
+      "stderr": "",
+      "stdoutSha256": "20b357862eaaa70bc5a10ad21d368783719ea5fa0368a338e33a8f0e36195de2",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "repository-typescript-suite",
+      "executable": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "exec",
+        "vitest",
+        "run",
+        "--exclude",
+        "apps/desktop/scripts/*.test.mjs",
+        "--maxWorkers=1",
+        "--testTimeout=30000"
+      ],
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "exec",
+        "vitest",
+        "run",
+        "--exclude",
+        "apps/desktop/scripts/*.test.mjs",
+        "--maxWorkers=1",
+        "--testTimeout=30000"
+      ],
+      "startedAt": "2026-09-27T01:34:21.297Z",
+      "completedAt": "2026-09-27T01:35:51.290Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "\n RUN  v5.0.0 C:/Dev/Nodus\n\n\n Test Files  101 passed | 3 skipped (104)\n      Tests  315 passed | 3 skipped (318)\n   Start at  22:34:22\n   Duration  88.86s (import 69%, tests 27%, transform 3%, worker 1%)\n\n     Import  219 modules were evaluated 421 times · 48.66s total, 69% of tracked time\n             ~23.35s faster with isolate: false — shared modules are evaluated once per worker instead of once per file\n             learn more: https://vitest.dev/guide/improving-performance#test-isolation\n\n",
+      "stderr": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\node-pty@1.1.0\\node_modules\\node-pty\\lib\\conpty_console_list_agent.js:13\r\nvar consoleProcessList = getConsoleProcessList(shellPid);\r\n                         ^\r\n\r\nError: AttachConsole failed\r\n    at Object.<anonymous> (C:\\Dev\\Nodus\\node_modules\\.pnpm\\node-pty@1.1.0\\node_modules\\node-pty\\lib\\conpty_console_list_agent.js:13:26)\r\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v24.17.0\r\nC:\\Dev\\Nodus\\node_modules\\.pnpm\\node-pty@1.1.0\\node_modules\\node-pty\\lib\\conpty_console_list_agent.js:13\r\nvar consoleProcessList = getConsoleProcessList(shellPid);\r\n                         ^\r\n\r\nError: AttachConsole failed\r\n    at Object.<anonymous> (C:\\Dev\\Nodus\\node_modules\\.pnpm\\node-pty@1.1.0\\node_modules\\node-pty\\lib\\conpty_console_list_agent.js:13:26)\r\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v24.17.0\r\nwarning: unable to access 'C:\\Users\\gabriel/.config/git/ignore': Permission denied\nwarning: unable to access 'C:\\Users\\gabriel/.config/git/ignore': Permission denied\nC:\\Dev\\Nodus\\node_modules\\.pnpm\\node-pty@1.1.0\\node_modules\\node-pty\\lib\\conpty_console_list_agent.js:13\r\nvar consoleProcessList = getConsoleProcessList(shellPid);\r\n                         ^\r\n\r\nError: AttachConsole failed\r\n    at Object.<anonymous> (C:\\Dev\\Nodus\\node_modules\\.pnpm\\node-pty@1.1.0\\node_modules\\node-pty\\lib\\conpty_console_list_agent.js:13:26)\r\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v24.17.0\r\nC:\\Dev\\Nodus\\node_modules\\.pnpm\\node-pty@1.1.0\\node_modules\\node-pty\\lib\\conpty_console_list_agent.js:13\r\nvar consoleProcessList = getConsoleProcessList(shellPid);\r\n                         ^\r\n\r\nError: AttachConsole failed\r\n    at Object.<anonymous> (C:\\Dev\\Nodus\\node_modules\\.pnpm\\node-pty@1.1.0\\node_modules\\node-pty\\lib\\conpty_console_list_agent.js:13:26)\r\n    at Module._compile (node:internal/modules/cjs/loader:1854:14)\r\n    at Object..js (node:internal/modules/cjs/loader:1985:10)\r\n    at Module.load (node:internal/modules/cjs/loader:1577:32)\r\n    at Module._load (node:internal/modules/cjs/loader:1379:12)\r\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\r\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\r\n    at node:internal/main/run_main_module:33:47\r\n\r\nNode.js v24.17.0\r\n",
+      "stdoutSha256": "c8f6a08e88b89499508b3404f88936ac351c33e1f3fec547ecb615645420cd01",
+      "stderrSha256": "49b938a1b249801fe4489799cb1c2c8b81439a15b520fa93c8473f16563d58de"
+    },
+    {
+      "name": "typecheck",
+      "executable": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "typecheck"
+      ],
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "typecheck"
+      ],
+      "startedAt": "2026-09-27T01:35:51.290Z",
+      "completedAt": "2026-09-27T01:36:17.108Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "Scope: 8 of 9 workspace projects\npackages/domain typecheck$ tsc -p tsconfig.json --noEmit\npackages/domain typecheck: Done\npackages/events typecheck$ tsc -p tsconfig.json --noEmit\npackages/graphql typecheck$ tsc -p tsconfig.json --noEmit\npackages/persistence typecheck$ tsc -p tsconfig.json --noEmit\npackages/terminal-runtime typecheck$ tsc -p tsconfig.json --noEmit\npackages/events typecheck: Done\npackages/terminal-runtime typecheck: Done\npackages/graphql typecheck: Done\npackages/persistence typecheck: Done\npackages/orchestration typecheck$ tsc -p tsconfig.json --noEmit\npackages/orchestration typecheck: Done\npackages/core typecheck$ tsc -p tsconfig.json --noEmit\npackages/core typecheck: Done\napps/desktop typecheck$ tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.renderer.json --noEmit\napps/desktop typecheck: Done\n",
+      "stderr": "$ pnpm -r --if-present typecheck\n",
+      "stdoutSha256": "3028add304f8bf94f90ce7fe38e6b67cf1c87cdb26458257552b52ef04e5c4de",
+      "stderrSha256": "d04ab58fabf5adc66936d34447150c83bec5d5fa2dcca0b05d08b2756dcd5494"
+    },
+    {
+      "name": "authoritative-scoped-lint",
+      "executable": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "exec",
+        "eslint",
+        "apps/desktop/scripts/ev12-ux-closure-001-evidence.mjs",
+        "apps/desktop/scripts/ev12-ux-closure-001-evidence.test.mjs",
+        "apps/desktop/scripts/ev12-ux-closure-001-oracle.mjs",
+        "apps/desktop/scripts/ev12-ux-closure-001-oracle.test.mjs",
+        "apps/desktop/scripts/validate-ev12-ux-closure-001.mjs",
+        "apps/desktop/scripts/validate-ev12-ux-closure-001-deterministic.mjs",
+        "apps/desktop/scripts/fixtures/ev12-ux-closure-001-renderer.tsx",
+        "apps/desktop/scripts/record-ev12-ux-closure-001-gates.mjs",
+        "--max-warnings=0"
+      ],
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "exec",
+        "eslint",
+        "apps/desktop/scripts/ev12-ux-closure-001-evidence.mjs",
+        "apps/desktop/scripts/ev12-ux-closure-001-evidence.test.mjs",
+        "apps/desktop/scripts/ev12-ux-closure-001-oracle.mjs",
+        "apps/desktop/scripts/ev12-ux-closure-001-oracle.test.mjs",
+        "apps/desktop/scripts/validate-ev12-ux-closure-001.mjs",
+        "apps/desktop/scripts/validate-ev12-ux-closure-001-deterministic.mjs",
+        "apps/desktop/scripts/fixtures/ev12-ux-closure-001-renderer.tsx",
+        "apps/desktop/scripts/record-ev12-ux-closure-001-gates.mjs",
+        "--max-warnings=0"
+      ],
+      "startedAt": "2026-09-27T01:36:17.108Z",
+      "completedAt": "2026-09-27T01:36:19.718Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "",
+      "stderr": "",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "build",
+      "executable": "C:\\nvm4w\\nodejs\\node.exe",
+      "args": [
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "build"
+      ],
+      "command": [
+        "C:\\nvm4w\\nodejs\\node.exe",
+        "C:\\nvm4w\\nodejs\\node_modules\\corepack\\dist\\pnpm.js",
+        "build"
+      ],
+      "startedAt": "2026-09-27T01:36:19.719Z",
+      "completedAt": "2026-09-27T01:37:08.076Z",
+      "exitCode": 0,
+      "signal": null,
+      "stdout": "Scope: 8 of 9 workspace projects\npackages/domain build$ tsc -p tsconfig.json\npackages/domain build: Done\npackages/events build$ tsc -p tsconfig.json\npackages/graphql build$ tsc -p tsconfig.json\npackages/persistence build$ tsc -p tsconfig.json\npackages/terminal-runtime build$ tsc -p tsconfig.json\npackages/events build: Done\npackages/terminal-runtime build: Done\npackages/graphql build: Done\npackages/persistence build: Done\npackages/orchestration build$ tsc -p tsconfig.json\npackages/orchestration build: Done\npackages/core build$ tsc -p tsconfig.json\npackages/core build: Done\napps/desktop build$ tsc -b tsconfig.electron.json --clean && tsc -p tsconfig.electron.json && vite build && node ../../scripts/verify-desktop-build.mjs\napps/desktop build: vite v8.2.2 building client environment for production...\napps/desktop build: transforming...\napps/desktop build: ✓ 2169 modules transformed.\napps/desktop build: rendering chunks...\napps/desktop build: computing gzip size...\napps/desktop build: dist/index.html                                                    0.72 kB │ gzip:   0.41 kB\napps/desktop build: dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB\napps/desktop build: dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2            16.51 kB\napps/desktop build: dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2                29.40 kB\napps/desktop build: dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB\napps/desktop build: dist/assets/index-DYUj3Tzm.css                                   108.02 kB │ gzip:  18.29 kB\napps/desktop build: dist/assets/xterm-B6ioou_Z.js                                    287.20 kB │ gzip:  67.83 kB\napps/desktop build: dist/assets/index-xU5um4KJ.js                                    728.54 kB │ gzip: 214.08 kB\napps/desktop build: ✓ built in 11.69s\napps/desktop build: [plugin builtin:vite-reporter] \napps/desktop build: (!) Some chunks are larger than 500 kB after minification. Consider:\napps/desktop build: - Using dynamic import() to code-split the application\napps/desktop build: - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting\napps/desktop build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\napps/desktop build: \u001b[33m[PLUGIN_TIMINGS] \u001b[0mPlugin hooks ran for 2.5s of this 11.7s build (22%).\napps/desktop build: The slowest hooks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):\napps/desktop build:   - vite:css transform (13%, 1.5s, 10 calls)\napps/desktop build: Additional hook time came from hooks under 1s.\napps/desktop build: See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\napps/desktop build: Verified Electron main, CommonJS preload, renderer, and CSP artifacts.\napps/desktop build: Done\n",
+      "stderr": "$ pnpm -r --if-present build\n",
+      "stdoutSha256": "783977d46dd471068eb4ea33290c705b342ea135fc931c1e05ea182c8d0f7475",
+      "stderrSha256": "c00d92b1f26b6694754e10a3f1b9bd13be06537f1e4f2499d30b74aeca99ef24"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "gate": "EV12 PERFORMANCE HARNESS NATIVE VALIDATION — PREFLIGHT",
+  "createdAt": "2026-09-15T02:09:06.184-03:00",
+  "HARNESS_SHA256": "b96ecaec978d36e753157526142c7dbd2498a5aebf2d47c4b9390a26ec1454cb",
+  "FIXTURE_SHA256": "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960",
+  "AUTOMATED_TEST_RESULTS": "PASS — 68/68 (authorized frozen baseline)",
+  "CLASSIFICATION": "BLOCKED",
+  "NATIVE_RUNS_EXECUTED": 0,
+  "RETRY_COUNT": 0,
+  "ELECTRON_PROCESS_CREATED": false,
+  "CURRENT_SCOPED_ELECTRON_PROCESS_COUNT": 0,
+  "BLOCKER": {
+    "code": "AUTHORIZED_SCOPE_CONFLICT",
+    "stage": "PRE_NATIVE_LAUNCH",
+    "currentValidationScenario": "permission-ui",
+    "currentAdapter": "runPermissionUiAttempt",
+    "prohibitedActionsRequiredByCurrentHarness": [
+      "open Permission Center",
+      "invoke window.nodus.bundle.exportProject to create the pending request"
+    ],
+    "authorizationConflict": [
+      "Permission Center is not authorized",
+      "Import/Export is not authorized",
+      "harness changes are not authorized",
+      "the authorized harness SHA-256 must remain unchanged"
+    ],
+    "evidence": [
+      "apps/desktop/scripts/ev12-performance-validity-native.mjs:95",
+      "apps/desktop/scripts/ev12-performance-validity-native.mjs:106",
+      "apps/desktop/scripts/ev12-performance-native.mjs:250",
+      "apps/desktop/scripts/ev12-performance-native.mjs:255",
+      "apps/desktop/scripts/ev12-performance-native.mjs:265"
+    ]
+  },
+  "STOP_APPLIED": true,
+  "WORKAROUND_USED": false,
+  "PRODUCTION_CHANGED": false,
+  "LAUNCHER_CHANGED": false,
+  "ORACLE_CHANGED": false,
+  "GPU_POLICY_CHANGED": false,
+  "THRESHOLDS_CHANGED": false,
+  "FIXTURE_CHANGED": false,
+  "NEXT_ALLOWED_ACTION": "STOP — requires either authorization to repair the non-classificatory validator so it avoids prohibited functional modules, followed by new tests/hash authorization, or explicit authorization for the current permission-ui/export action",
+  "formalState": {
+    "ev12": "FAIL / PENDING CERTIFICATION",
+    "ev13": "NOT STARTED",
+    "ev14": "NOT STARTED"
+  }
+}

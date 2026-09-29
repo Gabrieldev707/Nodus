@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "finding": "EV12-UX-CLOSURE-001",
+  "productionFilesChanged": ["apps/desktop/src/permissions/permissions.css"],
+  "change": "Replace the narrow display:none rule with a one-column grid for each context row, preserving the existing definition list and wrapping behavior.",
+  "beforeSha256": "66324deb154086df2e2a9ee1131402b5d5f1871bd01b0cf8b17f13d576f5ef0a",
+  "afterSha256": "beffbac237eb6aa19e1b17272696ed94b013631d19275283d93494f532cd4037",
+  "unchangedComponentSha256": "a94bd5d8e6416da9660d92c462e7b4fe42761244b9efd06126524d772d8e65b5",
+  "semanticsPreserved": ["ALLOW_ASK_DENY", "permission authority", "permission persistence", "request identity", "request provenance", "Activity integration", "deep links", "Permission Core"],
+  "redesign": false
+}

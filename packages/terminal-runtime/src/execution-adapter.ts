@@ -1,7 +1,30 @@
 export interface AvailabilityResult {
   readonly available: boolean
+  readonly status?: 'AVAILABLE' | 'UNAVAILABLE' | 'DEGRADED' | 'UNSUPPORTED_CAPABILITY'
+  readonly version?: string
   readonly reason?: string
   readonly metadata?: Readonly<Record<string, unknown>>
+}
+
+export interface AdapterCapabilities {
+  readonly adapterId: string
+  readonly label: string
+  readonly adapterVersion: string
+  readonly models: readonly string[]
+  readonly reasoningOptions: readonly string[]
+  readonly sandboxModes: readonly string[]
+  readonly permissionModes: readonly string[]
+  readonly supportsResume: boolean
+  readonly supportsInteractiveInput: boolean
+  readonly supportsModelSelection: boolean
+}
+
+export interface RunExecutionSelection {
+  readonly executorId: string
+  readonly model: string | null
+  readonly reasoningMode: string | null
+  readonly sandboxMode: string | null
+  readonly permissionMode: string | null
 }
 
 export interface StartSessionInput {
@@ -26,6 +49,7 @@ export type AdapterEvent =
 
 export interface ExecutionAdapter {
   readonly id: string
+  getCapabilities(): AdapterCapabilities
   detectAvailability(): Promise<AvailabilityResult>
   startSession(input: StartSessionInput): Promise<SessionHandle>
   send(session: SessionHandle, input: AdapterInput): Promise<void>
@@ -41,6 +65,7 @@ export interface RunExecutionInput {
   readonly instruction: string
   readonly contextPath: string
   readonly terminalSessionId?: string
+  readonly config?: RunExecutionSelection
 }
 
 export type RunExecutionEvent =
@@ -50,6 +75,7 @@ export type RunExecutionEvent =
 
 export interface RunExecutionAdapter {
   readonly id: string
+  getCapabilities(): AdapterCapabilities
   execute(input: RunExecutionInput): AsyncIterable<RunExecutionEvent>
   interruptRun(runId: string): Promise<void>
   stopRun(runId: string): Promise<void>

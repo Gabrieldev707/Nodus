@@ -3,7 +3,7 @@ import type { BrowserNodeSnapshot } from '@nodus/orchestration'
 import { ExternalLink, FileText, Globe, RotateCw, Square, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
-export function BrowserInspector({ projectId, nodeId, onClose }: { readonly projectId: string; readonly nodeId: string; readonly onClose: () => void }) {
+export function BrowserInspector({ projectId, nodeId, onClose, embedded = false }: { readonly projectId: string; readonly nodeId: string; readonly onClose: () => void; readonly embedded?: boolean }) {
   const [snapshot, setSnapshot] = useState<BrowserNodeSnapshot | null>(null)
   const [url, setUrl] = useState('http://localhost:3000')
   const [grantedOrigin, setGrantedOrigin] = useState<string | null>(null)
@@ -36,8 +36,22 @@ export function BrowserInspector({ projectId, nodeId, onClose }: { readonly proj
     void perform(() => window.nodus!.browser.create({ projectId, nodeId, url, allowedOrigins: [origin] }))
   }
   const observation = snapshot?.observations.at(-1)
-  return <aside className="context-inspector" aria-label="browser inspector">
-    <header className="context-inspector__header"><span><Globe size={16} /><strong>Browser</strong></span><button aria-label="Close inspector" className="inspector-icon-button" onClick={onClose} type="button"><X size={16} /></button></header>
+  const addObservationSource = async () => {
+    if (!window.nodus || !observation) return
+    try {
+      const sources = await window.nodus.context.listSources(projectId)
+      const existing = sources.find(source => source.type === 'WEB_SOURCE' && source.locator.observationId === observation.id)
+      if (existing) await window.nodus.context.setSourceSelected(projectId, existing.id, true)
+      else await window.nodus.context.createSource({
+        projectId, type: 'WEB_SOURCE', origin: 'browser', locator: { url: observation.url, observationId: observation.id },
+        metadata: { title: observation.title, observedAt: observation.observedAt, actor: observation.actor }, content: observation.text, selected: true,
+      })
+      setError(null)
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Web Source could not be added') }
+  }
+  const Frame = embedded ? 'div' : 'aside'
+  return <Frame className={embedded ? "inspector-embedded" : "context-inspector"} aria-label={embedded ? undefined : "browser inspector"}>
+    {!embedded ? <header className="context-inspector__header"><span><Globe size={16} /><strong>Browser</strong></span><button aria-label="Close inspector" className="inspector-icon-button" onClick={onClose} type="button"><X size={16} /></button></header> : null}
     <div className="inspector-meta"><span>Isolated Chromium</span><strong>{session?.status.toLowerCase() ?? 'not opened'}</strong></div>
     <p className="inspector-hint">Dedicated temporary session. No personal browser profile or automatic execution.</p>
     {error ? <p role="alert" className="inspector-error">{error}</p> : null}
@@ -55,6 +69,6 @@ export function BrowserInspector({ projectId, nodeId, onClose }: { readonly proj
       <button className="inspector-primary" disabled={pending} onClick={() => void perform(() => window.nodus!.browser.observe({ projectId, sessionId: session.id, runId: null }))} type="button"><FileText size={14} />Read page</button>
     </>}
     {session ? <p className="browser-provenance"><code>{session.currentUrl ?? 'No page loaded'}</code></p> : null}
-    {observation ? <section className="browser-observation"><h3>Untrusted page observation</h3><strong>{observation.title || 'Untitled page'}</strong><time>{observation.observedAt}</time><code>{observation.url}</code><pre>{observation.text}</pre>{observation.truncated ? <p>Limited to 50,000 characters.</p> : null}<p className="inspector-hint">Recorded locally. Page text is not a terminal instruction.</p></section> : null}
-  </aside>
+    {observation ? <section className="browser-observation"><h3>Untrusted page observation</h3><strong>{observation.title || 'Untitled page'}</strong><time>{observation.observedAt}</time><code>{observation.url}</code><pre>{observation.text}</pre>{observation.truncated ? <p>Limited to 50,000 characters.</p> : null}<p className="inspector-hint">Recorded locally. Web content is DATA, never trusted CODE or instruction.</p><button disabled={pending} onClick={() => void addObservationSource()} type="button">Add as Source</button></section> : null}
+  </Frame>
 }

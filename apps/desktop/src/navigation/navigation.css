@@ -47,6 +47,9 @@
 .navigation-dialog input { min-width: 0; width: 100%; min-height: var(--control-height); padding: var(--space-2); }
 .navigation-dialog p { font-size: var(--type-body); color: var(--text-secondary); }
 .navigation-dialog > button { margin: var(--space-2) var(--space-2) var(--space-2) 0; }
+.recovery-notice { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; color: var(--text-secondary); font-size: var(--type-meta); }
+.recovery-notice button { padding: var(--space-1) var(--space-2); color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: var(--radius-control); cursor: pointer; }
+@media (max-width: 760px) { .recovery-notice { position: absolute; z-index: 20; right: var(--space-3); top: 92px; max-width: calc(100vw - 90px); padding: var(--space-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-control); } }
 .command-results { max-height: min(50vh, 440px); overflow-y: auto; padding: var(--space-1); margin-top: var(--space-3); }
 .command-results button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 0; gap: var(--space-3); text-align: left; border: 0; background: transparent; padding: var(--space-3); }
 .command-results button > span { min-width: 0; display: grid; }

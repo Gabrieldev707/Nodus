@@ -1,0 +1,52 @@
+{
+  "gate": "EV-GATE 5",
+  "status": "PASS",
+  "date": "2026-09-09",
+  "gitHead": "f935c052ca9eb3e417301c039127c8c0ec172573",
+  "sourceFingerprint": "81954f35f7a7ffdadf92feae1e9906b886216d6ff63ab7287af6d9f6628df34e",
+  "sourceFileCount": 230,
+  "reportSha256": "4a115bac77d5106078ea150831cdaaa7345cae73ee90d3cbc0002e08c51f86b4",
+  "lockSha256": "9cd9f7ced6f34e2de5d24aac686c58f6affcd512c62d46c41ceabe1ff73b1c58",
+  "operationalParity": {
+    "checked": 230,
+    "missing": 0,
+    "mismatches": 0
+  },
+  "build": {
+    "apps/desktop/dist/index.html": "1819d640cf081dad3049bab184c09f0b6a3d806e98dfeba92b127a835b6900f2",
+    "apps/desktop/dist-electron/main/index.js": "923164efe4804f9466323ef03663ab3e17bae7783d20fcf1e10a6e3972d2ff9c",
+    "apps/desktop/dist-electron/preload/index.cjs": "47dfb1a1279747c766031f8d3a3df64c7a344839b244fe1f4e6ba19e33cf0c5c"
+  },
+  "evidence": {
+    "quality": {
+      "path": "docs/evidence/ev5/quality-2026-09-09T20-54-01.954Z/result.json",
+      "sha256": "4ceb931cbe04b1af72a4e14a4d1b0889469be65b8b8b68b82beb1483c1e783b9"
+    },
+    "native": {
+      "path": "docs/evidence/ev5/native-2026-09-09T20-57-33.418Z/result.json",
+      "sha256": "adfb3cc10bd38c6c4ad25ce5062a0d4bb86d5be97c75686a163b37e4ee21929e"
+    },
+    "performance": {
+      "path": "docs/evidence/ev5/benchmark-2026-09-09T21-06-29.302Z/result.json",
+      "sha256": "7cf65ad6862bf9bdb9aa0e176424f63e1ffcb36ee31ca96fa80ab9ab559fa586"
+    },
+    "preservedHarnessFailure": {
+      "path": "docs/evidence/ev5/benchmark-2026-09-09T21-02-53.295Z/result.json",
+      "sha256": "7c0271c6c82634bd4422bd91a1272fe62063b44ffb4d6c777b0227a681e1e683"
+    },
+    "harnessFixProof": {
+      "path": "docs/evidence/ev5/harness-serialization-2026-09-09T21-04-00Z/result.json",
+      "sha256": "49200cfa894748851248f8ba9ed66ec123b01801abbae38fe84807030e567513"
+    }
+  },
+  "preserved": {
+    "ev1ThroughEv3": "PASS",
+    "ev4": "FAIL / PENDING CERTIFICATION",
+    "ev4Perf001": "OPEN",
+    "ev4SequenceWaiver001": "ACTIVE",
+    "gate10Original": "PARTIAL",
+    "ev3HistoricalFps": 19.62,
+    "ev3HistoricalCausality": "UNPROVEN"
+  },
+  "nextGateStarted": false
+}

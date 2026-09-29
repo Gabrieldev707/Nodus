@@ -26,7 +26,8 @@ export class CommandRegistry {
   }
   shortcut(event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'altKey'>, editable: boolean): Command | null {
     if (event.altKey) return null
-    const key = `${event.ctrlKey || event.metaKey ? 'mod+' : ''}${event.shiftKey ? 'shift+' : ''}${event.key.toLowerCase()}`
+    const pressed = event.key === ' ' ? 'space' : event.key.toLowerCase()
+    const key = `${event.ctrlKey || event.metaKey ? 'mod+' : ''}${event.shiftKey ? 'shift+' : ''}${pressed}`
     return this.commands.find(command => command.shortcut === key && (!editable || command.allowInInput) && command.enabled?.() !== false) ?? null
   }
 }

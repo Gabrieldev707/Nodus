@@ -1,0 +1,673 @@
+{
+  "status": "PASS",
+  "evidenceType": "DETERMINISTIC_RENDERER_EVIDENCE",
+  "finding": "EV12-UX-CLOSURE-001",
+  "renderer": {
+    "engine": "system Chrome via Playwright",
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "productionComponent": "PermissionCenter",
+    "productionStyles": [
+      "styles.css",
+      "navigation.css",
+      "permissions.css"
+    ],
+    "preloadBoundary": "deterministic local adapter only"
+  },
+  "expectedContext": {
+    "Project": "10000000-0000-4000-8000-000000000001",
+    "Session": "20000000-0000-4000-8000-000000000002",
+    "Node": "30000000-0000-4000-8000-000000000003",
+    "Run": "40000000-0000-4000-8000-000000000004"
+  },
+  "observations": [
+    {
+      "state": "graphite-normal",
+      "theme": "graphite",
+      "viewport": {
+        "width": 1200,
+        "height": 900
+      },
+      "card": {
+        "visible": true,
+        "box": {
+          "x": 344,
+          "y": 236.75,
+          "width": 512,
+          "height": 301.5,
+          "right": 856,
+          "bottom": 538.25
+        },
+        "clientWidth": 512,
+        "scrollWidth": 512
+      },
+      "requestingEntity": {
+        "visible": true,
+        "text": "10000000-0000-4000-8000-000000000001"
+      },
+      "permissionAction": {
+        "visible": true,
+        "text": "Authorize controlled UX validation"
+      },
+      "contextBlock": {
+        "visible": true,
+        "box": {
+          "x": 360,
+          "y": 363.75,
+          "width": 480,
+          "height": 90,
+          "right": 840,
+          "bottom": 453.75
+        },
+        "display": "grid",
+        "visibility": "visible"
+      },
+      "context": {
+        "Project": {
+          "visible": true,
+          "text": "10000000-0000-4000-8000-000000000001",
+          "box": {
+            "x": 360,
+            "y": 363.75,
+            "width": 480,
+            "height": 19.5,
+            "right": 840,
+            "bottom": 383.25
+          }
+        },
+        "Session": {
+          "visible": true,
+          "text": "20000000-0000-4000-8000-000000000002",
+          "box": {
+            "x": 360,
+            "y": 387.25,
+            "width": 480,
+            "height": 19.5,
+            "right": 840,
+            "bottom": 406.75
+          }
+        },
+        "Node": {
+          "visible": true,
+          "text": "30000000-0000-4000-8000-000000000003",
+          "box": {
+            "x": 360,
+            "y": 410.75,
+            "width": 480,
+            "height": 19.5,
+            "right": 840,
+            "bottom": 430.25
+          }
+        },
+        "Run": {
+          "visible": true,
+          "text": "40000000-0000-4000-8000-000000000004",
+          "box": {
+            "x": 360,
+            "y": 434.25,
+            "width": 480,
+            "height": 19.5,
+            "right": 840,
+            "bottom": 453.75
+          }
+        }
+      },
+      "expectedContext": {
+        "Project": "10000000-0000-4000-8000-000000000001",
+        "Session": "20000000-0000-4000-8000-000000000002",
+        "Node": "30000000-0000-4000-8000-000000000003",
+        "Run": "40000000-0000-4000-8000-000000000004"
+      },
+      "actions": {
+        "deny": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 656.15625,
+            "y": 465.75,
+            "width": 86.6875,
+            "height": 28,
+            "right": 742.84375,
+            "bottom": 493.75
+          }
+        },
+        "allow": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 750.84375,
+            "y": 465.75,
+            "width": 89.15625,
+            "height": 28,
+            "right": 840,
+            "bottom": 493.75
+          }
+        }
+      },
+      "assessment": {
+        "pass": true,
+        "failures": []
+      }
+    },
+    {
+      "state": "graphite-720",
+      "theme": "graphite",
+      "viewport": {
+        "width": 720,
+        "height": 900
+      },
+      "card": {
+        "visible": true,
+        "box": {
+          "x": 104,
+          "y": 142,
+          "width": 512,
+          "height": 367.5,
+          "right": 616,
+          "bottom": 509.5
+        },
+        "clientWidth": 512,
+        "scrollWidth": 512
+      },
+      "requestingEntity": {
+        "visible": true,
+        "text": "10000000-0000-4000-8000-000000000001"
+      },
+      "permissionAction": {
+        "visible": true,
+        "text": "Authorize controlled UX validation"
+      },
+      "contextBlock": {
+        "visible": true,
+        "box": {
+          "x": 120,
+          "y": 269,
+          "width": 480,
+          "height": 156,
+          "right": 600,
+          "bottom": 425
+        },
+        "display": "grid",
+        "visibility": "visible"
+      },
+      "context": {
+        "Project": {
+          "visible": true,
+          "text": "10000000-0000-4000-8000-000000000001",
+          "box": {
+            "x": 120,
+            "y": 269,
+            "width": 480,
+            "height": 36,
+            "right": 600,
+            "bottom": 305
+          }
+        },
+        "Session": {
+          "visible": true,
+          "text": "20000000-0000-4000-8000-000000000002",
+          "box": {
+            "x": 120,
+            "y": 309,
+            "width": 480,
+            "height": 36,
+            "right": 600,
+            "bottom": 345
+          }
+        },
+        "Node": {
+          "visible": true,
+          "text": "30000000-0000-4000-8000-000000000003",
+          "box": {
+            "x": 120,
+            "y": 349,
+            "width": 480,
+            "height": 36,
+            "right": 600,
+            "bottom": 385
+          }
+        },
+        "Run": {
+          "visible": true,
+          "text": "40000000-0000-4000-8000-000000000004",
+          "box": {
+            "x": 120,
+            "y": 389,
+            "width": 480,
+            "height": 36,
+            "right": 600,
+            "bottom": 425
+          }
+        }
+      },
+      "expectedContext": {
+        "Project": "10000000-0000-4000-8000-000000000001",
+        "Session": "20000000-0000-4000-8000-000000000002",
+        "Node": "30000000-0000-4000-8000-000000000003",
+        "Run": "40000000-0000-4000-8000-000000000004"
+      },
+      "actions": {
+        "deny": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 416.15625,
+            "y": 437,
+            "width": 86.6875,
+            "height": 28,
+            "right": 502.84375,
+            "bottom": 465
+          }
+        },
+        "allow": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 510.84375,
+            "y": 437,
+            "width": 89.15625,
+            "height": 28,
+            "right": 600,
+            "bottom": 465
+          }
+        }
+      },
+      "assessment": {
+        "pass": true,
+        "failures": []
+      }
+    },
+    {
+      "state": "graphite-below-720",
+      "theme": "graphite",
+      "viewport": {
+        "width": 640,
+        "height": 900
+      },
+      "card": {
+        "visible": true,
+        "box": {
+          "x": 64,
+          "y": 142,
+          "width": 512,
+          "height": 367.5,
+          "right": 576,
+          "bottom": 509.5
+        },
+        "clientWidth": 512,
+        "scrollWidth": 512
+      },
+      "requestingEntity": {
+        "visible": true,
+        "text": "10000000-0000-4000-8000-000000000001"
+      },
+      "permissionAction": {
+        "visible": true,
+        "text": "Authorize controlled UX validation"
+      },
+      "contextBlock": {
+        "visible": true,
+        "box": {
+          "x": 80,
+          "y": 269,
+          "width": 480,
+          "height": 156,
+          "right": 560,
+          "bottom": 425
+        },
+        "display": "grid",
+        "visibility": "visible"
+      },
+      "context": {
+        "Project": {
+          "visible": true,
+          "text": "10000000-0000-4000-8000-000000000001",
+          "box": {
+            "x": 80,
+            "y": 269,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 305
+          }
+        },
+        "Session": {
+          "visible": true,
+          "text": "20000000-0000-4000-8000-000000000002",
+          "box": {
+            "x": 80,
+            "y": 309,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 345
+          }
+        },
+        "Node": {
+          "visible": true,
+          "text": "30000000-0000-4000-8000-000000000003",
+          "box": {
+            "x": 80,
+            "y": 349,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 385
+          }
+        },
+        "Run": {
+          "visible": true,
+          "text": "40000000-0000-4000-8000-000000000004",
+          "box": {
+            "x": 80,
+            "y": 389,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 425
+          }
+        }
+      },
+      "expectedContext": {
+        "Project": "10000000-0000-4000-8000-000000000001",
+        "Session": "20000000-0000-4000-8000-000000000002",
+        "Node": "30000000-0000-4000-8000-000000000003",
+        "Run": "40000000-0000-4000-8000-000000000004"
+      },
+      "actions": {
+        "deny": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 376.15625,
+            "y": 437,
+            "width": 86.6875,
+            "height": 28,
+            "right": 462.84375,
+            "bottom": 465
+          }
+        },
+        "allow": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 470.84375,
+            "y": 437,
+            "width": 89.15625,
+            "height": 28,
+            "right": 560,
+            "bottom": 465
+          }
+        }
+      },
+      "assessment": {
+        "pass": true,
+        "failures": []
+      }
+    },
+    {
+      "state": "pure-light-below-720",
+      "theme": "light",
+      "viewport": {
+        "width": 640,
+        "height": 900
+      },
+      "card": {
+        "visible": true,
+        "box": {
+          "x": 64,
+          "y": 142,
+          "width": 512,
+          "height": 367.5,
+          "right": 576,
+          "bottom": 509.5
+        },
+        "clientWidth": 512,
+        "scrollWidth": 512
+      },
+      "requestingEntity": {
+        "visible": true,
+        "text": "10000000-0000-4000-8000-000000000001"
+      },
+      "permissionAction": {
+        "visible": true,
+        "text": "Authorize controlled UX validation"
+      },
+      "contextBlock": {
+        "visible": true,
+        "box": {
+          "x": 80,
+          "y": 269,
+          "width": 480,
+          "height": 156,
+          "right": 560,
+          "bottom": 425
+        },
+        "display": "grid",
+        "visibility": "visible"
+      },
+      "context": {
+        "Project": {
+          "visible": true,
+          "text": "10000000-0000-4000-8000-000000000001",
+          "box": {
+            "x": 80,
+            "y": 269,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 305
+          }
+        },
+        "Session": {
+          "visible": true,
+          "text": "20000000-0000-4000-8000-000000000002",
+          "box": {
+            "x": 80,
+            "y": 309,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 345
+          }
+        },
+        "Node": {
+          "visible": true,
+          "text": "30000000-0000-4000-8000-000000000003",
+          "box": {
+            "x": 80,
+            "y": 349,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 385
+          }
+        },
+        "Run": {
+          "visible": true,
+          "text": "40000000-0000-4000-8000-000000000004",
+          "box": {
+            "x": 80,
+            "y": 389,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 425
+          }
+        }
+      },
+      "expectedContext": {
+        "Project": "10000000-0000-4000-8000-000000000001",
+        "Session": "20000000-0000-4000-8000-000000000002",
+        "Node": "30000000-0000-4000-8000-000000000003",
+        "Run": "40000000-0000-4000-8000-000000000004"
+      },
+      "actions": {
+        "deny": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 376.15625,
+            "y": 437,
+            "width": 86.6875,
+            "height": 28,
+            "right": 462.84375,
+            "bottom": 465
+          }
+        },
+        "allow": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 470.84375,
+            "y": 437,
+            "width": 89.15625,
+            "height": 28,
+            "right": 560,
+            "bottom": 465
+          }
+        }
+      },
+      "assessment": {
+        "pass": true,
+        "failures": []
+      }
+    },
+    {
+      "state": "true-black-below-720",
+      "theme": "true-black",
+      "viewport": {
+        "width": 640,
+        "height": 900
+      },
+      "card": {
+        "visible": true,
+        "box": {
+          "x": 64,
+          "y": 142,
+          "width": 512,
+          "height": 367.5,
+          "right": 576,
+          "bottom": 509.5
+        },
+        "clientWidth": 512,
+        "scrollWidth": 512
+      },
+      "requestingEntity": {
+        "visible": true,
+        "text": "10000000-0000-4000-8000-000000000001"
+      },
+      "permissionAction": {
+        "visible": true,
+        "text": "Authorize controlled UX validation"
+      },
+      "contextBlock": {
+        "visible": true,
+        "box": {
+          "x": 80,
+          "y": 269,
+          "width": 480,
+          "height": 156,
+          "right": 560,
+          "bottom": 425
+        },
+        "display": "grid",
+        "visibility": "visible"
+      },
+      "context": {
+        "Project": {
+          "visible": true,
+          "text": "10000000-0000-4000-8000-000000000001",
+          "box": {
+            "x": 80,
+            "y": 269,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 305
+          }
+        },
+        "Session": {
+          "visible": true,
+          "text": "20000000-0000-4000-8000-000000000002",
+          "box": {
+            "x": 80,
+            "y": 309,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 345
+          }
+        },
+        "Node": {
+          "visible": true,
+          "text": "30000000-0000-4000-8000-000000000003",
+          "box": {
+            "x": 80,
+            "y": 349,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 385
+          }
+        },
+        "Run": {
+          "visible": true,
+          "text": "40000000-0000-4000-8000-000000000004",
+          "box": {
+            "x": 80,
+            "y": 389,
+            "width": 480,
+            "height": 36,
+            "right": 560,
+            "bottom": 425
+          }
+        }
+      },
+      "expectedContext": {
+        "Project": "10000000-0000-4000-8000-000000000001",
+        "Session": "20000000-0000-4000-8000-000000000002",
+        "Node": "30000000-0000-4000-8000-000000000003",
+        "Run": "40000000-0000-4000-8000-000000000004"
+      },
+      "actions": {
+        "deny": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 376.15625,
+            "y": 437,
+            "width": 86.6875,
+            "height": 28,
+            "right": 462.84375,
+            "bottom": 465
+          }
+        },
+        "allow": {
+          "visible": true,
+          "enabled": true,
+          "box": {
+            "x": 470.84375,
+            "y": 437,
+            "width": 89.15625,
+            "height": 28,
+            "right": 560,
+            "bottom": 465
+          }
+        }
+      },
+      "assessment": {
+        "pass": true,
+        "failures": []
+      }
+    }
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\final-certification\\ux-closure-001-repair\\deterministic-renderer-2026-09-23T17-55-41.652Z\\graphite-normal.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\final-certification\\ux-closure-001-repair\\deterministic-renderer-2026-09-23T17-55-41.652Z\\graphite-720.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\final-certification\\ux-closure-001-repair\\deterministic-renderer-2026-09-23T17-55-41.652Z\\graphite-below-720.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\final-certification\\ux-closure-001-repair\\deterministic-renderer-2026-09-23T17-55-41.652Z\\pure-light-below-720.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\final-certification\\ux-closure-001-repair\\deterministic-renderer-2026-09-23T17-55-41.652Z\\true-black-below-720.png"
+  ],
+  "pageErrors": [],
+  "failures": []
+}

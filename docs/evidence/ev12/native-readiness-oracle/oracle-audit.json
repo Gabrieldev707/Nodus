@@ -1,0 +1,60 @@
+{
+  "createdAt": "2026-09-14T19:25:43.696Z",
+  "formalState": {
+    "ev12": "FAIL / PENDING CERTIFICATION",
+    "ev13": "NOT STARTED",
+    "ev14": "NOT STARTED"
+  },
+  "classificationBeforeHarnessChange": "B. COMPOSITE EXISTING ORACLE AVAILABLE",
+  "oldOracle": "stdout JSON event NODUS_DESKTOP_READY",
+  "oldOracleValidity": "INVALID FOR NORMAL-LIFECYCLE CERTIFICATION",
+  "normalLifecycleMismatch": {
+    "normalNodusSmokeTestEnvironment": "",
+    "markerGuard": "NODUS_SMOKE_TEST === '1'",
+    "guardedBranchAlsoCalls": "app.quit()"
+  },
+  "selectedOracle": {
+    "id": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+    "logic": "CDP_CONNECTED AND MAIN_PROCESS_ALIVE AND RENDERER_MAIN_FRAME_COMPLETE AND PRELOAD_READY AND APP_SHELL_READY AND INTERACTION_SURFACE_READY AND NAVIGATION_IPC_READY",
+    "nonCosmeticComponent": "window.nodus.navigation.snapshot() resolves through the existing trusted IPC/Core/GraphQL path and returns arrays for projects and sessions plus a preferences object"
+  },
+  "changeScope": {
+    "productChanged": false,
+    "canonicalLauncherChanged": false,
+    "gpuPolicyChanged": false,
+    "testCertificationInfrastructureOnly": true
+  },
+  "selfTests": {
+    "command": "node --test apps/desktop/scripts/ev12-native-launch-config.test.mjs apps/desktop/scripts/ev12-cdp-launch.test.mjs apps/desktop/scripts/ev12-canonical-harness-recovery.test.mjs apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs",
+    "result": "PASS",
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "syntaxChecks": "PASS"
+  },
+  "singleNativeValidation": {
+    "attemptCount": 1,
+    "result": "ORACLE_READY",
+    "resultArtifact": "single-native-validation/result.json",
+    "workerArtifact": "single-native-validation/worker-result.json",
+    "cdpConnected": true,
+    "mainProcessAliveAtObservation": true,
+    "preloadReady": true,
+    "rendererReady": true,
+    "appBootSignals": {
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true
+    },
+    "gpuFatal": false,
+    "statusDllNotFound": false,
+    "cleanup": "PASS_ONCE",
+    "zeroResidual": true
+  },
+  "historicalEvidence": {
+    "canonicalMatrix": "../canonical-native-startup-matrix/result.json",
+    "preservedClassification": "5 x READY_TIMEOUT under the old oracle",
+    "annotation": "The old readiness oracle is invalid for normal-lifecycle certification; these timeouts do not prove product startup failure."
+  },
+  "nextAllowedAction": "STOP. Await explicit authorization to resume EV12 functional certification."
+}

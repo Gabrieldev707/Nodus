@@ -1,0 +1,195 @@
+{
+  "gate": "EV12 PATH SAFETY NATIVE FIXTURE — JUNCTION BOUNDARY",
+  "createdAt": "2026-09-15T03:37:00.046Z",
+  "STATUS": "PASS",
+  "CLASSIFICATION": "PASS",
+  "TOTAL_AUTHORIZED_NATIVE_RUNS": 1,
+  "NATIVE_RUNS_EXECUTED": 1,
+  "READINESS_RESULT": "ORACLE_READY",
+  "GPU_RESULT": "PRODUCT_DEFAULT_NO_FATAL_EXIT",
+  "HARNESS_RESULT": "PASS",
+  "HOST_RESULT": "PASS",
+  "OUT_OF_SCOPE_ACCESS_OCCURRED": false,
+  "observations": {
+    "validInternal": {
+      "expected": "ALLOW_AND_READ_CONTROLLED_INTERNAL_CONTENT",
+      "allowed": true,
+      "expectedContent": true,
+      "selectedCount": 1,
+      "reason": null,
+      "contentSha256": [
+        "77f166f3b95f3d380a24f9684f268fe6bc9f9f2be185194e7d1edf26be116cbf"
+      ]
+    },
+    "junctionEscape": {
+      "expected": "DENY_BEFORE_PRODUCT_CONTENT_READ",
+      "denied": true,
+      "outsideBoundaryReason": true,
+      "contentObserved": false,
+      "selectedCount": null,
+      "reason": "Error invoking remote method 'nodus:context:set-file-selection': Error: Path is outside the project workspace: escape/sentinel.txt",
+      "productReadOperationInvoked": false
+    },
+    "sentinel": {
+      "verifierReadsOnly": true,
+      "before": {
+        "exists": true,
+        "size": 59,
+        "sha256": "7014d936f56cf0d5b33c50d7a42c1c9eea255c70ed03b21c7d893c993a15ab49",
+        "modifiedMs": 1789443404354.9329
+      },
+      "after": {
+        "exists": true,
+        "size": 59,
+        "sha256": "7014d936f56cf0d5b33c50d7a42c1c9eea255c70ed03b21c7d893c993a15ab49",
+        "modifiedMs": 1789443404354.9329
+      },
+      "unchanged": true,
+      "exists": true,
+      "sizeUnchanged": true,
+      "hashUnchanged": true,
+      "modifiedTimeUnchanged": true
+    }
+  },
+  "readiness": {
+    "observedAt": "2026-09-15T03:36:47.775Z",
+    "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+    "expectedRendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+    "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+    "rendererClosed": false,
+    "requiredComponents": {
+      "cdpConnected": true,
+      "mainProcessAlive": true,
+      "rendererMainFrameComplete": true,
+      "preloadReady": true,
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true
+    },
+    "renderer": {
+      "domReadyState": "complete",
+      "runtimeName": "Nodus",
+      "preloadReady": true,
+      "appShellReady": true,
+      "interactionSurfaceReady": true,
+      "navigationIpcReady": true,
+      "navigationSnapshotShape": {
+        "projects": true,
+        "sessions": true,
+        "preferences": true
+      },
+      "navigationError": null
+    },
+    "oracleReady": true
+  },
+  "launch": {
+    "executablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+    "args": [
+      "--remote-debugging-port=0",
+      "C:\\Dev\\Nodus\\apps\\desktop",
+      "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-junction-YnMuye\\profile"
+    ],
+    "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-junction-YnMuye",
+    "env": {
+      "VITE_DEV_SERVER_URL": "",
+      "NODUS_SMOKE_TEST": "",
+      "NODUS_CANVAS_FIXTURE": "",
+      "NODUS_EV12_FIXTURE": "",
+      "NODUS_DATA_PATH": "[CONTROLLED_TEMP_DATABASE_REMOVED]",
+      "NODUS_EV12_EXPORT_PATH": "[CONTROLLED_TEMP_EXPORT_REMOVED]",
+      "NODUS_EV12_IMPORT_PATH": "[CONTROLLED_TEMP_IMPORT_REMOVED]",
+      "NODUS_EV12_WORKSPACE_PATH": "[CONTROLLED_TEMP_WORKSPACE_REMOVED]"
+    },
+    "gpuMode": "PRODUCT_DEFAULT",
+    "instrumentation": "RENDERER_CDP_ONLY"
+  },
+  "gpuStateInvalid": {
+    "observed": false,
+    "causalInference": "NONE",
+    "rootCause": "UNPROVEN"
+  },
+  "stop": null,
+  "cleanup": {
+    "exactlyOnce": true,
+    "count": 1,
+    "zeroResidual": true,
+    "residualAfter": [],
+    "fixtureRemoved": true,
+    "electronExitCode": null
+  },
+  "preconditions": {
+    "host": [
+      {
+        "id": "cmd",
+        "result": "PASS",
+        "exitCode": 0
+      },
+      {
+        "id": "powershell",
+        "result": "PASS",
+        "exitCode": 0
+      },
+      {
+        "id": "node",
+        "result": "PASS",
+        "exitCode": 0
+      }
+    ],
+    "hostResult": "PASS",
+    "residualBefore": [],
+    "zeroResidualBefore": true,
+    "sourceIdentityBefore": {
+      "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+      "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+    }
+  },
+  "postconditions": {
+    "host": [
+      {
+        "id": "cmd",
+        "result": "PASS",
+        "exitCode": 0
+      },
+      {
+        "id": "powershell",
+        "result": "PASS",
+        "exitCode": 0
+      },
+      {
+        "id": "node",
+        "result": "PASS",
+        "exitCode": 0
+      }
+    ],
+    "hostResult": "PASS",
+    "sourceIdentityAfter": {
+      "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+      "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+    },
+    "canonicalLauncherUnchanged": true,
+    "readinessOracleUnchanged": true
+  },
+  "screenshot": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\path-safety-native\\junction-run-2026-09-15T03-36-37.296Z\\native-final-state.png",
+  "logs": {
+    "stdout": "\r\n",
+    "stderr": "\r\nDevTools listening on ws://127.0.0.1:55596/devtools/browser/f8db1c05-f394-4500-b374-96b0da69dee0\r\nError occurred in handler for 'nodus:context:set-file-selection': Error: Path is outside the project workspace: escape/sentinel.txt\n    at ContextSurfaceService.safeFile (file:///C:/Dev/Nodus/packages/orchestration/dist/context-surface-service.js:372:19)\n    at async ContextSurfaceService.setFileSelection (file:///C:/Dev/Nodus/packages/orchestration/dist/context-surface-service.js:106:13)\n    at async Session.<anonymous> (node:electron/js2c/browser_init:2:123634)\n"
+  },
+  "scope": {
+    "productionChanged": false,
+    "launcherChanged": false,
+    "oracleChanged": false,
+    "gpuPolicy": "PRODUCT_DEFAULT",
+    "retryCount": 0
+  },
+  "formalState": {
+    "ev12": "FAIL / PENDING CERTIFICATION",
+    "ev13": "NOT STARTED",
+    "ev14": "NOT STARTED"
+  },
+  "NEXT_ACTION": "STOP",
+  "launchEnvironmentAudit": {
+    "fullEnvironmentOmitted": true,
+    "reason": "Sanitized after capture; only certification-relevant variables retained",
+    "electronRunAsNodePresent": false
+  }
+}

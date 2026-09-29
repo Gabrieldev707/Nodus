@@ -1,0 +1,214 @@
+{
+  "SCHEMA": "EV12_PERFORMANCE_OBSERVABILITY_V1",
+  "SCENARIO": "permission-ui",
+  "CREATED_AT": "2026-09-15T16:04:03.226Z",
+  "CHECKPOINTS": [
+    {
+      "sequence": 1,
+      "id": "VALIDATOR_STARTED",
+      "timestamp": "2026-09-15T16:04:03.227Z",
+      "monotonicMs": 10185.4656,
+      "successful": true
+    },
+    {
+      "sequence": 2,
+      "id": "PREFLIGHT_COMPLETED",
+      "timestamp": "2026-09-15T16:04:06.431Z",
+      "monotonicMs": 13389.386,
+      "successful": true
+    },
+    {
+      "sequence": 3,
+      "id": "FIXTURE_PREPARATION_STARTED",
+      "timestamp": "2026-09-15T16:04:06.434Z",
+      "monotonicMs": 13392.1501,
+      "successful": true
+    },
+    {
+      "sequence": 4,
+      "id": "FIXTURE_READY",
+      "timestamp": "2026-09-15T16:04:07.930Z",
+      "monotonicMs": 14888.2851,
+      "successful": true
+    },
+    {
+      "sequence": 5,
+      "id": "SCENARIO_SELECTED",
+      "timestamp": "2026-09-15T16:04:07.932Z",
+      "monotonicMs": 14889.7004,
+      "successful": true
+    },
+    {
+      "sequence": 6,
+      "id": "LAUNCH_REQUESTED",
+      "timestamp": "2026-09-15T16:04:07.943Z",
+      "monotonicMs": 14900.7329,
+      "successful": true
+    },
+    {
+      "sequence": 7,
+      "id": "CDP_CONNECTING",
+      "timestamp": "2026-09-15T16:04:07.953Z",
+      "monotonicMs": 14911.4616,
+      "successful": true
+    },
+    {
+      "sequence": 8,
+      "id": "PROCESS_CREATED",
+      "timestamp": "2026-09-15T16:04:11.326Z",
+      "monotonicMs": 18284.1904,
+      "successful": true
+    },
+    {
+      "sequence": 9,
+      "id": "CDP_CONNECTED",
+      "timestamp": "2026-09-15T16:04:11.331Z",
+      "monotonicMs": 18289.4501,
+      "successful": true
+    },
+    {
+      "sequence": 10,
+      "id": "ORACLE_STARTED",
+      "timestamp": "2026-09-15T16:04:11.350Z",
+      "monotonicMs": 18307.9706,
+      "successful": true
+    },
+    {
+      "sequence": 11,
+      "id": "ORACLE_READY",
+      "timestamp": "2026-09-15T16:04:11.414Z",
+      "monotonicMs": 18371.9991,
+      "successful": true
+    },
+    {
+      "sequence": 12,
+      "id": "CLEANUP_REGISTERED",
+      "timestamp": "2026-09-15T16:04:11.416Z",
+      "monotonicMs": 18374.2309,
+      "successful": true
+    },
+    {
+      "sequence": 13,
+      "id": "COLLECTOR_STARTED",
+      "timestamp": "2026-09-15T16:04:11.505Z",
+      "monotonicMs": 18463.3478,
+      "successful": true
+    },
+    {
+      "sequence": 14,
+      "id": "COUNTERS_STARTED",
+      "timestamp": "2026-09-15T16:04:11.507Z",
+      "monotonicMs": 18464.9111,
+      "successful": true
+    },
+    {
+      "sequence": 15,
+      "id": "SCENARIO_STARTED",
+      "timestamp": "2026-09-15T16:04:11.508Z",
+      "monotonicMs": 18466.4282,
+      "successful": true
+    },
+    {
+      "sequence": 16,
+      "id": "PRIMARY_ERROR_CAPTURED",
+      "timestamp": "2026-09-15T16:04:42.024Z",
+      "monotonicMs": 48981.6484,
+      "successful": false
+    },
+    {
+      "sequence": 17,
+      "id": "CLEANUP_STARTED",
+      "timestamp": "2026-09-15T16:04:42.025Z",
+      "monotonicMs": 48983.3595,
+      "successful": true
+    },
+    {
+      "sequence": 18,
+      "id": "CLEANUP_COMPLETED",
+      "timestamp": "2026-09-15T16:04:47.059Z",
+      "monotonicMs": 54016.6775,
+      "successful": true
+    },
+    {
+      "sequence": 19,
+      "id": "FIXTURE_CLEANUP_STARTED",
+      "timestamp": "2026-09-15T16:04:47.060Z",
+      "monotonicMs": 54018.0589,
+      "successful": true
+    },
+    {
+      "sequence": 20,
+      "id": "FIXTURE_CLEANUP_COMPLETED",
+      "timestamp": "2026-09-15T16:04:47.080Z",
+      "monotonicMs": 54037.6566,
+      "successful": true
+    },
+    {
+      "sequence": 21,
+      "id": "POSTFLIGHT_COMPLETED",
+      "timestamp": "2026-09-15T16:04:50.103Z",
+      "monotonicMs": 57061.6087,
+      "successful": true
+    },
+    {
+      "sequence": 22,
+      "id": "VALIDATOR_COMPLETED",
+      "timestamp": "2026-09-15T16:04:50.106Z",
+      "monotonicMs": 57064.5654,
+      "successful": true
+    }
+  ],
+  "LAST_SUCCESSFUL_CHECKPOINT": "VALIDATOR_COMPLETED",
+  "PRIMARY_ERROR": {
+    "ERROR_TYPE": "TimeoutError",
+    "ERROR_MESSAGE": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Permission Center', exact: true }).locator('.permission-card').filter({ hasText: 'Export project backup' }).first().getByRole('button', { name: 'Allow once', exact: true }) to be visible\u001b[22m\n",
+    "ERROR_STACK": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Permission Center', exact: true }).locator('.permission-card').filter({ hasText: 'Export project backup' }).first().getByRole('button', { name: 'Allow once', exact: true }) to be visible\u001b[22m\n\n    at Object.runPermissionUiAttempt (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-native.mjs:298:77)\n    at async runSingleNonClassificatoryNativeValidation (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-validity-native.mjs:128:16)\n    at async runHarnessValidity (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\validate-ev12-performance-harness.mjs:205:7)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/validate-ev12-performance-harness.mjs:268:18",
+    "ERROR_STAGE": "SCENARIO_STARTED",
+    "ERROR_TIMESTAMP": "2026-09-15T16:04:42.023Z",
+    "SOURCE_COMPONENT": "permission-ui-adapter",
+    "SCENARIO": "permission-ui",
+    "LAST_SUCCESSFUL_CHECKPOINT": "SCENARIO_STARTED"
+  },
+  "CLEANUP_ERROR": null,
+  "DERIVED_INVARIANTS": [],
+  "PROCESS_CREATE_ATTEMPTED": true,
+  "PROCESS_CREATED": true,
+  "ELECTRON_PID": 26108,
+  "RENDERER_PIDS": [
+    7612
+  ],
+  "GPU_PIDS": [
+    26332
+  ],
+  "UTILITY_PIDS": [
+    27224
+  ],
+  "GPU_RESULT": "NOT_STARTED",
+  "CDP_ATTEMPTED": true,
+  "CDP_CONNECTED": true,
+  "ORACLE_EVALUATION_STARTED": true,
+  "ORACLE_COMPONENT_RESULTS": {
+    "cdpConnected": true,
+    "mainProcessAlive": true,
+    "rendererMainFrameComplete": true,
+    "preloadReady": true,
+    "appShellReady": true,
+    "interactionSurfaceReady": true,
+    "navigationIpcReady": true
+  },
+  "ORACLE_READY": true,
+  "COLLECTOR_STARTED": true,
+  "COLLECTOR_RESULT": "PENDING",
+  "COUNTERS_STARTED": true,
+  "COUNTER_RESULT": "PENDING",
+  "CLEANUP_REGISTERED": true,
+  "CLEANUP_STARTED": true,
+  "CLEANUP_COUNT": 1,
+  "CLEANUP_RESULT": "FAIL",
+  "ELECTRON_EXIT_CODE": "NOT_OBSERVED",
+  "ELECTRON_SIGNAL_CODE": "NOT_OBSERVED",
+  "TERMINATION_REQUESTED_BY": "performance-adapter-finally",
+  "VALIDATOR_EXIT_CODE": 1,
+  "RESIDUAL_PROCESS_COUNT": 0,
+  "LAUNCH_LOG": "NOT_OBSERVED"
+}

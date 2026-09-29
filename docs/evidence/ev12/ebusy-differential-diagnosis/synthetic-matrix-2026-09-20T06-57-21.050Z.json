@@ -1,0 +1,498 @@
+{
+  "createdAt": "2026-09-20T06:57:21.049Z",
+  "runtime": "v24.17.0",
+  "platform": "win32",
+  "harnessCwd": "C:\\Dev\\Nodus",
+  "deleteApi": "node:fs/promises.rm",
+  "deleteOptions": {
+    "recursive": true,
+    "force": true
+  },
+  "cases": [
+    {
+      "CASE_ID": "CASE_1_BASELINE",
+      "CONDITION": "ordinary file, no retained resource",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "normal.txt"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "files": 1,
+        "openHandles": 0
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_2_OPEN_FILE_HANDLE",
+      "CONDITION": "current Node FileHandle remains open",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "open.txt"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "handleOpen": true,
+        "file": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-JK2qb5\\primary\\open.txt"
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_3_OPEN_STREAM",
+      "CONDITION": "active Node write stream remains open",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "stream.txt"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "streamOpen": true
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_4_CHILD_CWD",
+      "CONDITION": "live child process cwd inside primary",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "FAIL",
+      "ERROR_NAME": "Error",
+      "ERROR_CODE": "EBUSY",
+      "ERROR_ERRNO": -4082,
+      "ERROR_SYSCALL": "rmdir",
+      "ERROR_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-dhT1sy\\primary",
+      "ERROR_MESSAGE": "EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-dhT1sy\\primary'",
+      "TARGET_EXISTS_AFTER": true,
+      "CHILDREN_BEFORE": [],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "childPid": 9296,
+        "childCwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-dhT1sy\\primary",
+        "childExitCode": null
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": {
+        "childPid": 9296,
+        "exitCodeAtRemoval": null,
+        "signalCodeAtRemoval": "SIGTERM"
+      },
+      "RESTART_MANAGER_RESULT": {
+        "status": "NO_OWNER",
+        "ownerPids": [],
+        "registeredFiles": 0,
+        "error": null
+      },
+      "CLEANUP_REQUIRED": true,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_5_HARNESS_CWD",
+      "CONDITION": "disposable Node subprocess cwd inside primary",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "FAIL",
+      "ERROR_NAME": "Error",
+      "ERROR_CODE": "EBUSY",
+      "ERROR_ERRNO": -4082,
+      "ERROR_SYSCALL": "rmdir",
+      "ERROR_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-VDil0n\\primary",
+      "ERROR_MESSAGE": "EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-VDil0n\\primary'",
+      "TARGET_EXISTS_AFTER": true,
+      "CHILDREN_BEFORE": [],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "workerCwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-VDil0n\\primary"
+      },
+      "RESOURCE_STATE_AFTER": {
+        "workerExitCode": 0
+      },
+      "PROCESS_STATE": {
+        "workerExitCode": 0
+      },
+      "RESTART_MANAGER_RESULT": {
+        "status": "NO_OWNER",
+        "ownerPids": [],
+        "registeredFiles": 0,
+        "error": null
+      },
+      "CLEANUP_REQUIRED": true,
+      "CLEANUP_RESULT": "PASS"
+    },
+    {
+      "CASE_ID": "CASE_6_SQLITE_OPEN",
+      "CONDITION": "node:sqlite DatabaseSync connection open",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "FAIL",
+      "ERROR_NAME": "Error",
+      "ERROR_CODE": "EBUSY",
+      "ERROR_ERRNO": -4082,
+      "ERROR_SYSCALL": "unlink",
+      "ERROR_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-Ec5oOU\\primary\\synthetic.sqlite",
+      "ERROR_MESSAGE": "EBUSY: resource busy or locked, unlink 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-Ec5oOU\\primary\\synthetic.sqlite'",
+      "TARGET_EXISTS_AFTER": true,
+      "CHILDREN_BEFORE": [
+        "synthetic.sqlite"
+      ],
+      "CHILDREN_AFTER": [
+        "synthetic.sqlite"
+      ],
+      "RESOURCE_STATE_BEFORE": {
+        "sqliteOpen": true
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": {
+        "status": "PASS",
+        "ownerPids": [
+          392
+        ],
+        "registeredFiles": 1,
+        "error": null
+      },
+      "CLEANUP_REQUIRED": true,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_7_SQLITE_CLOSED",
+      "CONDITION": "node:sqlite connection explicitly closed before delete",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "synthetic.sqlite"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "sqliteOpen": false
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_8A_WAL_SHM_OPEN",
+      "CONDITION": "WAL/SHM present with live SQLite connection",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "FAIL",
+      "ERROR_NAME": "Error",
+      "ERROR_CODE": "EBUSY",
+      "ERROR_ERRNO": -4082,
+      "ERROR_SYSCALL": "unlink",
+      "ERROR_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-rRS4Dd\\primary\\synthetic.sqlite-shm",
+      "ERROR_MESSAGE": "EBUSY: resource busy or locked, unlink 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-ebusy-matrix-rRS4Dd\\primary\\synthetic.sqlite-shm'",
+      "TARGET_EXISTS_AFTER": true,
+      "CHILDREN_BEFORE": [
+        "synthetic.sqlite",
+        "synthetic.sqlite-shm",
+        "synthetic.sqlite-wal"
+      ],
+      "CHILDREN_AFTER": [
+        "synthetic.sqlite",
+        "synthetic.sqlite-shm",
+        "synthetic.sqlite-wal"
+      ],
+      "RESOURCE_STATE_BEFORE": {
+        "sqliteOpen": true,
+        "children": [
+          "synthetic.sqlite",
+          "synthetic.sqlite-shm",
+          "synthetic.sqlite-wal"
+        ]
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": {
+        "status": "PASS",
+        "ownerPids": [
+          392
+        ],
+        "registeredFiles": 3,
+        "error": null
+      },
+      "CLEANUP_REQUIRED": true,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_8B_WAL_SHM_CLOSED",
+      "CONDITION": "WAL setup cleanly closed before delete",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "synthetic.sqlite"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "sqliteOpen": false,
+        "whileOpen": [
+          "synthetic.sqlite",
+          "synthetic.sqlite-shm",
+          "synthetic.sqlite-wal"
+        ],
+        "afterClose": [
+          "synthetic.sqlite"
+        ]
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_9_FILE_WATCHER",
+      "CONDITION": "fs.watch remains active on primary",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "watcherOpen": true
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_10_READDIR_STAT",
+      "CONDITION": "readdir/stat inspection active during removal",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "observed.txt"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "scansStarted": true
+      },
+      "RESOURCE_STATE_AFTER": {
+        "scans": 7
+      },
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_11_RESTART_MANAGER",
+      "CONDITION": "Restart Manager completes inspection before removal",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "observed.txt"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "diagnostic": {
+          "status": "NO_OWNER",
+          "ownerPids": [],
+          "registeredFiles": 1,
+          "error": null
+        },
+        "probeCompletedBeforeDelete": true
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_12_EXPORT_LIKE",
+      "CONDITION": "write callback completed while synthetic export stream remains open",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "synthetic-export.nodus"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "logicalWriteCompleted": true,
+        "streamClosed": false
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    },
+    {
+      "CASE_ID": "CASE_13_FIXTURE_COPY",
+      "CONDITION": "copy of historical controlled fixture with no original processes",
+      "DELETE_API": "node:fs/promises.rm",
+      "DELETE_OPTIONS": {
+        "recursive": true,
+        "force": true
+      },
+      "RESULT": "PASS",
+      "ERROR_NAME": "NOT_APPLICABLE",
+      "ERROR_CODE": "NOT_APPLICABLE",
+      "ERROR_ERRNO": "NOT_APPLICABLE",
+      "ERROR_SYSCALL": "NOT_APPLICABLE",
+      "ERROR_PATH": "NOT_APPLICABLE",
+      "ERROR_MESSAGE": null,
+      "TARGET_EXISTS_AFTER": false,
+      "CHILDREN_BEFORE": [
+        "canonical-export.nodus",
+        "nodus.sqlite",
+        "nodus.sqlite-shm",
+        "nodus.sqlite-wal",
+        "profile",
+        "workspace"
+      ],
+      "CHILDREN_AFTER": [],
+      "RESOURCE_STATE_BEFORE": {
+        "copiedFrom": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO",
+        "childCount": 6
+      },
+      "RESOURCE_STATE_AFTER": "UNKNOWN",
+      "PROCESS_STATE": "NOT_APPLICABLE",
+      "RESTART_MANAGER_RESULT": "NOT_APPLICABLE",
+      "CLEANUP_REQUIRED": false,
+      "CLEANUP_RESULT": "PASS",
+      "RELEASE_ERROR": null
+    }
+  ]
+}

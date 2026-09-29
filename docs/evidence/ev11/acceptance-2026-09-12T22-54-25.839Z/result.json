@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T22-54-25.839Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-ev11-acceptance-eJVxfG",
+  "checks": [
+    "Canvas → Focus → Canvas restores exact viewport and selection; unsaved Note draft remains attached to the same node",
+    "Conversation Focus is provider-neutral, preserves its explicit-selection draft and editor ownership prevents Space from opening Quick Look",
+    "Terminal Focus attaches to the same live PTY; session id and PID remain unchanged while output advances",
+    "Browser Focus reuses the same isolated Browser session and observation without reload",
+    "Files Focus uses the live workspace and Diagram Focus preserves the same unsaved structured draft",
+    "Quick Look is read-mostly, opens only when safe, closes with Space or Esc and exposes no mutation action",
+    "Workspace Layout save/apply/update/rename/delete changes presentation only and never duplicates content or restarts the PTY",
+    "Favorite uses one stable target reference and is discoverable in the central Command Registry without a permanent sidebar section",
+    "Focus and Quick Look render under light/graphite/true-black, compact/comfortable/spacious, narrow and reduced-motion conditions",
+    "restart restores durable Layout/Favorite and session drafts while transient Focus/Quick Look remain closed",
+    "session switching completes with no transient spatial surface restored and no process start action",
+    "notification target optionally routes through the same stable identity into Focus Mode"
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T22-54-25.839Z\\focus-note-graphite-comfortable.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T22-54-25.839Z\\quick-look-note-graphite.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T22-54-25.839Z\\focus-conversation-light-compact-reduced-motion.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-12T22-54-25.839Z\\quick-look-browser-true-black-spacious-narrow.png"
+  ],
+  "pageErrors": []
+}

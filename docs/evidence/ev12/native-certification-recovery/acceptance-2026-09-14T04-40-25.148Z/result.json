@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z",
+  "fixture": {
+    "kind": "synthetic-local-temp",
+    "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-acceptance-WFGomf",
+    "uncleanEpoch": true,
+    "externalSideEffects": "NONE"
+  },
+  "launch": {
+    "executablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+    "args": [
+      "C:\\Dev\\Nodus\\apps\\desktop",
+      "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-acceptance-WFGomf\\profile"
+    ],
+    "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-acceptance-WFGomf",
+    "gpuMode": "PRODUCT_DEFAULT"
+  },
+  "checks": [
+    "A real unclean SQLite epoch was reconciled and surfaced non-modally",
+    "Permission Center renders contextual pending data, ALLOW/ASK/DENY policies, recent decisions and narrow layout",
+    "Export remained paused before external file I/O, then wrote a versioned secret-free bundle after Allow once",
+    "Malformed input failed safely; current v1 import retained an external reference as relink-required and created a fresh project without execution",
+    "EV12 surfaces were captured in Graphite, Pure Light and True Black"
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\recovered-workspace-graphite.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\recovery-activity.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\permission-center-pending-context-graphite.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\permission-policy-and-recent-decisions.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\permission-center-narrow.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\permission-activity-events.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\export-ui-bundle-summary.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\export-paused-before-file-access.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\invalid-import-error.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\validated-import-bundle-summary.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\import-complete-no-execution.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\recovery-notification.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\permission-center-pure-light.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\acceptance-2026-09-14T04-40-25.148Z\\permission-center-true-black.png"
+  ],
+  "pageErrors": []
+}

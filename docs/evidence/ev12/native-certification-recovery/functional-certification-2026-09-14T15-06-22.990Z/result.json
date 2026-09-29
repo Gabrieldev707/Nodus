@@ -1,0 +1,38 @@
+{
+  "gate": "EV12",
+  "status": "FAIL",
+  "stopCondition": "INVALID_PERFORMANCE_HARNESS",
+  "stoppedAt": "2026-09-14T12:09:44-03:00",
+  "nativeAcceptance": {
+    "status": "PASS",
+    "exitCode": 0,
+    "captures": 18,
+    "pageErrors": 0,
+    "gpuMode": "PRODUCT_DEFAULT",
+    "instrumentation": "RENDERER_CDP_ONLY",
+    "residualProcessesBefore": 0,
+    "residualProcessesAfter": 0,
+    "evidence": "docs/evidence/ev12/native-certification-recovery/acceptance-2026-09-14T15-06-22.990Z/result.json"
+  },
+  "performanceHarnessAudit": {
+    "requiredProtocol": "EV12-PERMISSION-RECOVERY-BUNDLE-PERF-V1",
+    "availableProtocol": "EV12-CORE-PERSISTENCE-PERF-V1",
+    "requiredSampling": "1 warmup followed by 5 valid retained samples",
+    "availableSampling": "single measurements; no warmup/five-sample series",
+    "nativePermissionCenterOpen": "NOT_IMPLEMENTED_BY_AVAILABLE_HARNESS",
+    "nativePendingRequestRender": "NOT_IMPLEMENTED_BY_AVAILABLE_HARNESS",
+    "fixtureMatchesFrozenContract": false,
+    "executed": false
+  },
+  "mandatoryUnproven": [
+    "native traversal/absolute-injection path-safety rejection",
+    "preregistered native UI performance",
+    "final pending-only UX re-audit",
+    "critical regression series including EV9 log performance at 500 ms",
+    "final regenerated integrity/parity and evidence reconciliation"
+  ],
+  "historicalFailuresReclassified": false,
+  "gpuStateInvalidReclassified": false,
+  "ev13Started": false,
+  "ev14Started": false
+}

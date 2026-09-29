@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev8-native-lfcRX3",
+  "checks": [
+    "adapter availability and selected Profile are visible before execution",
+    "Custom Profile is human-created and explicitly selects Shell",
+    "manual execution uses exit state, reaches DONE and explicit Skip remains first-class",
+    "checklist instruction and selected EV7 Source are preserved in an immutable Handoff",
+    "Run stores the exact immutable Profile snapshot"
+  ],
+  "pageErrors": [],
+  "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Execution', exact: true }).getByRole('option', { name: 'EV8 Shell', exact: true }) to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <option value=\"b2dfed46-2016-4997-a0c4-d5ba6935b03d\">EV8 Shell</option>\u001b[22m\n",
+  "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Execution', exact: true }).getByRole('option', { name: 'EV8 Shell', exact: true }) to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <option value=\"b2dfed46-2016-4997-a0c4-d5ba6935b03d\">EV8 Shell</option>\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev8.mjs:38:241"
+}

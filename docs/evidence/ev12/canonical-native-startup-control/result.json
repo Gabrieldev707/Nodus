@@ -1,0 +1,50 @@
+{
+  "STATUS": "HARNESS INVALID / UNPROVEN",
+  "CLASSIFICATORY": false,
+  "RUNS": {
+    "attempted": 3,
+    "valid": 0,
+    "budget": 5,
+    "stoppedBeforeRun": 4,
+    "note": "The controller created run-01, run-02, and run-03 before an asynchronous Playwright assertion terminated the parent. No per-run result was durably emitted."
+  },
+  "READY_COUNT": null,
+  "FAIL_COUNT": null,
+  "GPU_EXIT_COUNT": null,
+  "0xC0000135_COUNT": null,
+  "CDP_RESULTS": ["UNPROVEN", "UNPROVEN", "UNPROVEN"],
+  "SHUTDOWN_RESULTS": ["UNPROVEN", "UNPROVEN", "UNPROVEN"],
+  "ORPHAN_PROCESS_RESULTS": {
+    "postFailureNodusElectronCount": 0,
+    "postFailureMonitorCount": 0,
+    "result": "PASS_POST_FAILURE_SNAPSHOT_ONLY"
+  },
+  "HOST_PROCESS_CREATION": {
+    "before": { "command": "cmd.exe /d /c exit 0", "exitCode": 0 },
+    "after": { "command": "cmd.exe /d /c exit 0", "exitCode": 0 },
+    "classification": "HOST_REMAINED_RELIABLE_IN_OBSERVED_SANITY_CHECKS"
+  },
+  "CLASSIFICATION": "NO A-D CLASSIFICATION DEFENSIBLE — HARNESS INVALID / CANONICAL STARTUP UNPROVEN",
+  "CLASSIFICATION_RATIONALE": "A requires five valid clean READY runs; B requires a valid mixture; C requires repeated evidenced startup failure before READY; D requires host unreliability. None was established. The explicit harness-invalid STOP condition applies.",
+  "FAILURE": {
+    "parentExitCode": 1,
+    "runtime": "Node v24.17.0",
+    "component": "playwright-core 1.63.0",
+    "message": "Assertion error",
+    "location": "coreBundle.js:838",
+    "proximateObservation": "Unhandled internal Playwright CDP assertion terminated the parent process.",
+    "rootCause": "UNPROVEN"
+  },
+  "ARTIFACTS": [
+    "harness-failure.log",
+    "run-01/process-tree.json.stop",
+    "run-02/process-tree.json.stop",
+    "run-01/raw/canonical-startup-01/",
+    "run-02/raw/canonical-startup-02/",
+    "run-03/raw/canonical-startup-03/"
+  ],
+  "NEXT_ALLOWED_ACTION": "STOP. Repair/revalidate the startup-control harness only after explicit human authorization; do not run functional acceptance.",
+  "EV12": "FAIL / PENDING CERTIFICATION",
+  "EV13": "NOT STARTED",
+  "EV14": "NOT STARTED"
+}

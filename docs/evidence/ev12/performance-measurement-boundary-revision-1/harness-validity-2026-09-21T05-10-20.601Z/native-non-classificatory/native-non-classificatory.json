@@ -1,0 +1,106 @@
+{
+  "gate": "EV12 PERFORMANCE NATIVE NON-CLASSIFICATORY VALIDATION",
+  "createdAt": "2026-09-21T05:11:48.099Z",
+  "nativeRunsExecuted": 1,
+  "retryCount": 0,
+  "classificatory": false,
+  "hostResult": "PASS",
+  "residualBeforeCount": 0,
+  "oracle": "NOT_STARTED",
+  "oracleReady": "NOT_STARTED",
+  "primaryError": {
+    "ERROR_TYPE": "TimeoutError",
+    "ERROR_MESSAGE": "browserType.connectOverCDP: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - <ws connecting> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\u001b[22m\n\u001b[2m  - <ws connected> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\u001b[22m\n\u001b[2m  - <ws disconnected> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7 code=1006 reason=\u001b[22m\n",
+    "ERROR_STACK": "browserType.connectOverCDP: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - <ws connecting> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\u001b[22m\n\u001b[2m  - <ws connected> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7\u001b[22m\n\u001b[2m  - <ws disconnected> ws://127.0.0.1:60733/devtools/browser/a6f07a01-5880-4e87-968f-5bb420dbfca7 code=1006 reason=\u001b[22m\n\n    at launchEv12ViaCdp (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-cdp-launch.mjs:32:36)\n    at async launchPrepared (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-native.mjs:210:11)\n    at async Object.runPermissionUiAttempt (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-native.mjs:419:14)\n    at async runSingleNonClassificatoryNativeValidation (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-validity-native.mjs:282:16)\n    at async runHarnessValidity (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\validate-ev12-performance-harness.mjs:205:7)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/validate-ev12-performance-harness.mjs:268:18",
+    "ERROR_STAGE": "CDP_CONNECTING",
+    "ERROR_TIMESTAMP": "2026-09-21T05:11:43.876Z",
+    "SOURCE_COMPONENT": "cdp-launcher",
+    "SCENARIO": "permission-ui",
+    "LAST_SUCCESSFUL_CHECKPOINT": "CDP_CONNECTING"
+  },
+  "adapterOutputValid": false,
+  "adapterValidity": {
+    "valid": false,
+    "status": "NOT_COMPLETED",
+    "errors": []
+  },
+  "collectorValidity": "NOT_STARTED",
+  "counterValidity": "NOT_STARTED",
+  "thresholdIntegrity": "PASS",
+  "measurementStartedAfterReadiness": "NOT_STARTED",
+  "clockId": "NOT_OBSERVED",
+  "gpuResult": "NOT_STARTED",
+  "hostBefore": [
+    {
+      "id": "cmd",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "powershell",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "hostAfter": [
+    {
+      "id": "cmd",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "powershell",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "cleanupResult": "NOT_STARTED",
+  "cleanupCount": 0,
+  "fixtureRemoved": true,
+  "cleanupError": null,
+  "ebusyDiagnostic": null,
+  "diagnosticError": null,
+  "preDeleteState": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\harness-validity-2026-09-21T05-10-20.601Z\\native-non-classificatory\\PRE_DELETE_STATE.json",
+  "postEbusyState": null,
+  "stateDiff": null,
+  "stateErrors": [],
+  "residualProcessCount": 0,
+  "residualAfter": [],
+  "launcherChanged": false,
+  "oracleChanged": false,
+  "sourceIdentityBefore": {
+    "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+  },
+  "sourceIdentityAfter": {
+    "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+  },
+  "stop": {
+    "code": "STATUS_DLL_NOT_FOUND",
+    "detail": "0xC0000135 / STATUS_DLL_NOT_FOUND"
+  },
+  "observabilityEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\harness-validity-2026-09-21T05-10-20.601Z\\native-non-classificatory\\native-observability.json",
+  "checkpointCount": 12,
+  "measurement": {
+    "scenario": "permission-ui",
+    "measurementDecomposition": null,
+    "rawEvidence": null,
+    "observabilityEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\harness-validity-2026-09-21T05-10-20.601Z\\native-non-classificatory\\native-observability.json",
+    "classificatoryUse": "FORBIDDEN"
+  },
+  "status": "BLOCKED",
+  "reasons": [
+    "PRIMARY_ERROR:STATUS_DLL_NOT_FOUND"
+  ]
+}

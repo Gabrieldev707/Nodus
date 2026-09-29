@@ -1,0 +1,166 @@
+{
+  "status": "PASS",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-runtime-Ru9esr",
+  "checks": [
+    {
+      "name": "real local PTY output does not rerender Canvas, unrelated nodes or edges",
+      "before": {
+        "surface": "2",
+        "nodes": [
+          [
+            "Conversation node",
+            "2"
+          ],
+          [
+            "Terminal node",
+            "3"
+          ],
+          [
+            "Note node",
+            "2"
+          ],
+          [
+            "Diagram node",
+            "2"
+          ],
+          [
+            "Files node",
+            "2"
+          ],
+          [
+            "Browser node",
+            "2"
+          ]
+        ],
+        "edges": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "after": {
+        "surface": "2",
+        "nodes": [
+          [
+            "Conversation node",
+            "2"
+          ],
+          [
+            "Terminal node",
+            "3"
+          ],
+          [
+            "Note node",
+            "2"
+          ],
+          [
+            "Diagram node",
+            "2"
+          ],
+          [
+            "Files node",
+            "2"
+          ],
+          [
+            "Browser node",
+            "2"
+          ]
+        ],
+        "edges": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "syntheticBytesAdded": 1651,
+      "pid": 23908
+    },
+    {
+      "name": "real Usage refresh leaves mounted hidden Canvas unchanged",
+      "before": {
+        "surface": "2",
+        "nodes": [
+          [
+            "Conversation node",
+            "2"
+          ],
+          [
+            "Terminal node",
+            "3"
+          ],
+          [
+            "Note node",
+            "2"
+          ],
+          [
+            "Diagram node",
+            "2"
+          ],
+          [
+            "Files node",
+            "2"
+          ],
+          [
+            "Browser node",
+            "2"
+          ]
+        ],
+        "edges": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "after": {
+        "surface": "2",
+        "nodes": [
+          [
+            "Conversation node",
+            "2"
+          ],
+          [
+            "Terminal node",
+            "3"
+          ],
+          [
+            "Note node",
+            "2"
+          ],
+          [
+            "Diagram node",
+            "2"
+          ],
+          [
+            "Files node",
+            "2"
+          ],
+          [
+            "Browser node",
+            "2"
+          ]
+        ],
+        "edges": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "firstSample": "Sampled 02:45:41. Updates every 5 seconds while open. CPU is normalized to logical CPU capacity; its first sample is unavailable. Peaks cover observed samples in this app session. Historical Browser runtime is unavailable without a verified exit time. “—” means unavailable, not zero.",
+      "nextSample": "Sampled 02:45:46. Updates every 5 seconds while open. CPU is normalized to logical CPU capacity; its first sample is unavailable. Peaks cover observed samples in this app session. Historical Browser runtime is unavailable without a verified exit time. “—” means unavailable, not zero."
+    },
+    {
+      "name": "Cancel retains; Keep removes visual only while same PID outputs; Undo never respawns; explicit Stop exits then removes; Undo restores STOPPED",
+      "terminalId": "b25d4f59-6bd5-466f-b71f-2f4c51e8724c",
+      "nodeId": "92033daa-6b61-40fe-9fa8-5d1fba392c35"
+    }
+  ],
+  "errors": []
+}

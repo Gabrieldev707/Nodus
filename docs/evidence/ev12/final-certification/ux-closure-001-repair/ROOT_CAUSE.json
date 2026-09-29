@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "finding": "EV12-UX-CLOSURE-001",
+  "rootCause": "The <=720px media query set the pending-request definition list to display:none, removing all requesting-context rows from the accessible and visual layout.",
+  "files": ["apps/desktop/src/permissions/permissions.css", "apps/desktop/src/permissions/PermissionCenter.tsx"],
+  "selectors": ["@media (max-width: 720px)", ".permission-card dl"],
+  "breakpoint": "max-width: 720px",
+  "currentBehaviorBeforeRepair": "Project, Session, Node, and Run were not rendered in layout at or below 720px.",
+  "intendedBehavior": "All present context rows remain visible, associated with the pending request, contained by its card, and separate from Allow/Deny actions.",
+  "componentSemanticsChanged": false
+}

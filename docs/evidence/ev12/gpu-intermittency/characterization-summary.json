@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-14",
+  "status": "C_NOT_REPRODUCED",
+  "runCount": 20,
+  "failureCount": 0,
+  "passCount": 20,
+  "otherFailureCount": 0,
+  "stopReason": "TWENTY_LAUNCHES_WITHOUT_0xC0000135",
+  "controls": {
+    "minimalElectron": { "runs": 4, "ready": 4, "exitZero": 4, "gpuStateInvalid": 0 },
+    "nodusNormal": { "runs": 4, "ready": 4, "exitZero": 4, "gpuStateInvalid": 3 },
+    "canonicalDirectSmoke": { "runs": 12, "ready": 12, "exitZero": 12, "gpuStateInvalid": 10 }
+  },
+  "gpuStateInvalid": {
+    "classification": "CORRELATED_WITH_NODUS_STARTUP_IN_THIS_SAMPLE",
+    "correlationWith0xC0000135": "UNPROVEN",
+    "launches": [4, 5, 7, 8, 9, 11, 13, 14, 15, 16, 17, 18, 20]
+  },
+  "gpuDllNotFound": {
+    "decimal": -1073741515,
+    "hex": "0xC0000135",
+    "windowsStatus": "STATUS_DLL_NOT_FOUND",
+    "reproduced": false
+  },
+  "cleanup": {
+    "orphanObservationsBefore": 0,
+    "orphanObservationsAfter": 0,
+    "silentProcessTerminationUsed": false
+  },
+  "environment": {
+    "uniqueSnapshots": 1,
+    "pathSha256": "791e20648422fc11faae3419bd0b650a2beee9a1d00e413a35e313a037421f86",
+    "cwd": "C:\\Dev\\Nodus",
+    "electronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+    "architecture": "AMD64"
+  },
+  "conditionIdentified": false,
+  "rootCause": "UNPROVEN",
+  "wrapperUsed": false,
+  "gpuWorkaroundUsed": false,
+  "productChanged": false,
+  "historicalFailuresReclassified": false,
+  "nativeFunctionalCertificationStarted": false,
+  "ev12Status": "FAIL / PENDING CERTIFICATION",
+  "ev13Started": false,
+  "ev14Started": false,
+  "primaryEvidence": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/result-normalized.json",
+  "rawEvidence": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/result.json"
+}

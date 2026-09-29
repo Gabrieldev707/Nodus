@@ -1,0 +1,6440 @@
+{
+  "name": "parse-reconcile",
+  "detail": {
+    "items": 160
+  },
+  "frame": {
+    "durationMs": 175.29999999701977,
+    "frames": 10,
+    "fps": 57.045065602795255,
+    "maximumFrameMs": 16.700000000004366
+  },
+  "canvasBefore": 3,
+  "canvasAfter": 3,
+  "canvasRendersAdded": 0,
+  "validity": {
+    "expected": {
+      "osBounds": {
+        "x": 40,
+        "y": 0,
+        "width": 1494,
+        "height": 947
+      },
+      "bounds": {
+        "x": 47,
+        "y": 0,
+        "width": 1481,
+        "height": 941
+      },
+      "viewport": {
+        "width": 1480,
+        "height": 940,
+        "devicePixelRatio": 1.25
+      },
+      "surfaceBounds": {
+        "x": 232,
+        "y": 146,
+        "width": 1248,
+        "height": 794
+      }
+    },
+    "recovery": {
+      "phase": "parse-reconcile",
+      "timestamp": "2026-09-10T19:51:26.972Z",
+      "before": {
+        "timestamp": "2026-09-10T19:51:23.091Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          }
+        },
+        "renderer": {
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      "win32": {
+        "before": {
+          "timestamp": "2026-09-10T19:51:24.7540269+00:00",
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "recovery": {
+          "shown": true,
+          "raised": true,
+          "foregroundSet": true,
+          "priorFocusHwnd": 15862320,
+          "attachedForeground": true,
+          "attachedTarget": false
+        },
+        "after": {
+          "timestamp": "2026-09-10T19:51:25.0699885+00:00",
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        }
+      },
+      "after": {
+        "timestamp": "2026-09-10T19:51:26.972Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          }
+        },
+        "renderer": {
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      }
+    },
+    "before": {
+      "timestamp": "2026-09-10T19:51:28.704Z",
+      "os": {
+        "exists": true,
+        "visible": true,
+        "minimized": false,
+        "targetIsForeground": true,
+        "bounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        },
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus"
+      },
+      "native": {
+        "exists": true,
+        "destroyed": false,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "bounds": {
+          "x": 47,
+          "y": 0,
+          "width": 1481,
+          "height": 941
+        }
+      },
+      "renderer": {
+        "responsive": true,
+        "readyState": "complete",
+        "visibilityState": "visible",
+        "hasFocus": true,
+        "viewport": {
+          "width": 1480,
+          "height": 940,
+          "devicePixelRatio": 1.25
+        },
+        "surface": {
+          "exists": true,
+          "active": true,
+          "bounds": {
+            "x": 232,
+            "y": 146,
+            "width": 1248,
+            "height": 794
+          }
+        }
+      }
+    },
+    "after": {
+      "timestamp": "2026-09-10T19:51:30.872Z",
+      "os": {
+        "exists": true,
+        "visible": true,
+        "minimized": false,
+        "targetIsForeground": true,
+        "bounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        },
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus"
+      },
+      "native": {
+        "exists": true,
+        "destroyed": false,
+        "visible": true,
+        "minimized": false,
+        "focused": true,
+        "bounds": {
+          "x": 47,
+          "y": 0,
+          "width": 1481,
+          "height": 941
+        }
+      },
+      "renderer": {
+        "responsive": true,
+        "readyState": "complete",
+        "visibilityState": "visible",
+        "hasFocus": true,
+        "viewport": {
+          "width": 1480,
+          "height": 940,
+          "devicePixelRatio": 1.25
+        },
+        "surface": {
+          "exists": true,
+          "active": true,
+          "bounds": {
+            "x": 232,
+            "y": 146,
+            "width": 1248,
+            "height": 794
+          }
+        }
+      }
+    },
+    "checkpoints": [
+      {
+        "timestamp": "2026-09-10T19:51:26.995Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:26.995Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.028Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.028Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:26.995Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.028Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.105Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.105Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.121Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.121Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.105Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.121Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.215Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.215Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.230Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.230Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.215Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.230Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.325Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.325Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.325Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.420Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.435Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.420Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.435Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.435Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.420Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.529Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.544Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.529Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.544Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.544Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.529Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.621Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.652Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.621Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.652Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.652Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.621Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.730Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.761Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.730Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.761Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.761Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.730Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.824Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.871Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.824Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.871Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.871Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.824Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.918Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.871Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.918Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:27.979Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.979Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.026Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.026Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:27.979Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.026Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.087Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.087Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.119Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.119Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.087Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.119Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.196Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.196Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.229Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.229Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.196Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.229Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.305Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.305Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.321Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.321Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.305Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.321Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.414Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.414Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.429Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.429Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.414Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.429Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.524Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.524Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.525Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.525Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.524Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.525Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.620Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.634Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.620Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.634Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.634Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.620Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.717Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.634Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.717Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.7404808+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.634Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.717Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.817Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.851Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.817Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.851Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.851Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.817Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.8635363+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.851Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.817Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.929Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.960Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.929Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.960Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.960Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.929Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:28.9856043+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:28.960Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.022Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.022Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.066Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.022Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.066Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.066Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.022Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.1125090+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.066Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.128Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.128Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.176Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.128Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.176Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.176Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.223Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.223Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.176Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.223Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.2340149+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.285Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.223Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.285Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.285Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.332Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.332Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.285Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.332Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.3578010+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.393Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.332Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.393Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.393Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.425Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.425Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.393Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.425Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.4853899+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.503Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.518Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.503Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.503Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.518Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.518Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.503Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.518Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.6082770+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.610Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.626Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.610Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.610Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.626Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.626Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.610Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.626Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.719Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.719Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.719Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.7307260+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.719Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.719Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.828Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.828Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.828Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.8588643+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.828Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.828Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.920Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.935Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.920Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.935Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.935Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:29.920Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:29.9946893+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.044Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.029Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.029Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.044Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.029Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.044Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.044Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.029Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.1182217+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.150Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.120Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.120Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.150Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.120Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.150Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.150Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.120Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.230Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.261Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.230Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.2415614+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.261Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.230Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.261Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.261Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.230Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.325Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.372Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.325Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.3704839+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.372Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.325Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.372Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.372Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.325Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.419Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.372Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.419Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.482Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.482Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.529Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.4938317+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.482Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.529Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.529Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.482Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.529Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.591Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.591Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.623Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.6182186+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.591Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.623Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.623Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.591Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.623Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.700Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.700Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.731Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.731Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.700Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.731Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.7444519+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.700Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.731Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.809Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.809Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.825Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.825Z",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.809Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.825Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      },
+      {
+        "timestamp": "2026-09-10T19:51:30.8676538+00:00",
+        "os": {
+          "exists": true,
+          "visible": true,
+          "minimized": false,
+          "targetIsForeground": true,
+          "bounds": {
+            "x": 40,
+            "y": 0,
+            "width": 1494,
+            "height": 947
+          },
+          "foregroundHwnd": 15862320,
+          "foregroundPid": 44700,
+          "foregroundProcess": "electron",
+          "foregroundTitle": "Nodus"
+        },
+        "native": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.809Z",
+          "exists": true,
+          "destroyed": false,
+          "visible": true,
+          "minimized": false,
+          "focused": true,
+          "bounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1481,
+            "height": 941
+          },
+          "contentBounds": {
+            "x": 47,
+            "y": 0,
+            "width": 1480,
+            "height": 940
+          },
+          "crashed": false,
+          "loading": false
+        },
+        "renderer": {
+          "phase": "parse-reconcile",
+          "timestamp": "2026-09-10T19:51:30.825Z",
+          "responsive": true,
+          "readyState": "complete",
+          "visibilityState": "visible",
+          "hasFocus": true,
+          "viewport": {
+            "width": 1480,
+            "height": 940,
+            "devicePixelRatio": 1.25
+          },
+          "surface": {
+            "exists": true,
+            "active": true,
+            "bounds": {
+              "x": 232,
+              "y": 146,
+              "width": 1248,
+              "height": 794
+            }
+          }
+        }
+      }
+    ],
+    "events": [],
+    "osSamples": [
+      {
+        "sequence": 253,
+        "timestamp": "2026-09-10T19:51:28.7404808+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 254,
+        "timestamp": "2026-09-10T19:51:28.8635363+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 255,
+        "timestamp": "2026-09-10T19:51:28.9856043+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 256,
+        "timestamp": "2026-09-10T19:51:29.1125090+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 257,
+        "timestamp": "2026-09-10T19:51:29.2340149+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 258,
+        "timestamp": "2026-09-10T19:51:29.3578010+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 259,
+        "timestamp": "2026-09-10T19:51:29.4853899+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 260,
+        "timestamp": "2026-09-10T19:51:29.6082770+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 261,
+        "timestamp": "2026-09-10T19:51:29.7307260+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 262,
+        "timestamp": "2026-09-10T19:51:29.8588643+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 263,
+        "timestamp": "2026-09-10T19:51:29.9946893+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 264,
+        "timestamp": "2026-09-10T19:51:30.1182217+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 265,
+        "timestamp": "2026-09-10T19:51:30.2415614+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 266,
+        "timestamp": "2026-09-10T19:51:30.3704839+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 267,
+        "timestamp": "2026-09-10T19:51:30.4938317+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 268,
+        "timestamp": "2026-09-10T19:51:30.6182186+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 269,
+        "timestamp": "2026-09-10T19:51:30.7444519+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      },
+      {
+        "sequence": 270,
+        "timestamp": "2026-09-10T19:51:30.8676538+00:00",
+        "foregroundHwnd": 15862320,
+        "foregroundPid": 44700,
+        "foregroundProcess": "electron",
+        "foregroundTitle": "Nodus",
+        "targetHwnd": 15862320,
+        "targetExists": true,
+        "targetIsForeground": true,
+        "targetVisible": true,
+        "targetMinimized": false,
+        "targetBounds": {
+          "x": 40,
+          "y": 0,
+          "width": 1494,
+          "height": 947
+        }
+      }
+    ],
+    "status": "PERFORMANCE_VALID",
+    "valid": true,
+    "reasonCodes": [],
+    "fps": 57.045065602795255,
+    "rawFps": 57.045065602795255
+  },
+  "thresholdMet": true
+}

@@ -1,0 +1,92 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE",
+  "methodology": "Same synthetic graph/window, paired before/after full drawing around isolated drawing omissions. No hidden-drawing condition is a performance PASS. No product modifications.",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-paint-LbU6ck",
+  "results": [
+    {
+      "condition": "all-before",
+      "css": "",
+      "elapsedMs": 6553.140099999999,
+      "fps": 10.361303284935222,
+      "p95FrameMs": 117.20000000000027,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": false,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-edge-paint",
+      "css": ".react-flow__edges, .react-flow__edges *, .react-flow__edgelabel-renderer, .react-flow__edgelabel-renderer * { visibility: hidden !important; }",
+      "elapsedMs": 4236.635599999998,
+      "fps": 17.450755402562628,
+      "p95FrameMs": 83.39999999999964,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": false,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-node-paint",
+      "css": ".canvas-node, .canvas-node * { visibility: hidden !important; }",
+      "elapsedMs": 3553.2259999999987,
+      "fps": 48.115023208422976,
+      "p95FrameMs": 33.399999999999636,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": false,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "composited-node-cards",
+      "css": ".canvas-node { will-change: transform; }",
+      "elapsedMs": 4234.2274,
+      "fps": 15.000357151360742,
+      "p95FrameMs": 67.20000000000073,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": false,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "all-after",
+      "css": "",
+      "elapsedMs": 7389.028099999996,
+      "fps": 8.59129862190027,
+      "p95FrameMs": 149.59999999999854,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": false,
+        "visible": true,
+        "minimized": false
+      }
+    }
+  ]
+}

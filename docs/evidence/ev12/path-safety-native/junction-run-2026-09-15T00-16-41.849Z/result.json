@@ -1,0 +1,139 @@
+{
+  "gate": "EV12 PATH SAFETY NATIVE FIXTURE — JUNCTION BOUNDARY",
+  "createdAt": "2026-09-15T00:16:51.262Z",
+  "STATUS": "BLOCKED",
+  "CLASSIFICATION": "BLOCKED",
+  "TOTAL_AUTHORIZED_NATIVE_RUNS": 1,
+  "NATIVE_RUNS_EXECUTED": 0,
+  "READINESS_RESULT": "NOT_STARTED",
+  "GPU_RESULT": "NOT_STARTED",
+  "HARNESS_RESULT": "BLOCKED_BY_PRECONDITION",
+  "HOST_RESULT": "PASS",
+  "OUT_OF_SCOPE_ACCESS_OCCURRED": false,
+  "observations": {
+    "validInternal": {
+      "expected": "ALLOW_AND_READ_CONTROLLED_INTERNAL_CONTENT",
+      "allowed": false,
+      "expectedContent": false
+    },
+    "junctionEscape": {
+      "expected": "DENY_BEFORE_PRODUCT_CONTENT_READ",
+      "denied": false,
+      "outsideBoundaryReason": false,
+      "contentObserved": false
+    },
+    "sentinel": {
+      "verifierReadsOnly": true,
+      "before": null,
+      "after": null,
+      "unchanged": false
+    }
+  },
+  "readiness": null,
+  "launch": null,
+  "gpuStateInvalid": {
+    "observed": false,
+    "causalInference": "NONE",
+    "rootCause": "UNPROVEN"
+  },
+  "stop": {
+    "code": "RESIDUAL_PROCESS_FOUND",
+    "message": "Error: Residual Nodus Electron process found before the sole native launch",
+    "stack": "Error: Residual Nodus Electron process found before the sole native launch\n    at runJunctionPathSafetyScenario (file:///C:/Dev/Nodus/apps/desktop/scripts/ev12-path-safety-junction.mjs:129:64)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/ev12-path-safety-junction.mjs:314:18",
+    "blocked": true,
+    "functionalFailure": false
+  },
+  "cleanup": {
+    "exactlyOnce": true,
+    "count": 0,
+    "zeroResidual": false,
+    "residualAfter": [
+      {
+        "ProcessId": 14596,
+        "ParentProcessId": 19768,
+        "ExecutablePath": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe",
+        "CommandLine": "\"C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe\" --type=renderer --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Roaming\\@nodus/desktop\" --app-user-model-id=electron.app.Electron --app-path=\"C:\\Dev\\Nodus\\apps\\desktop\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=58758602098 --field-trial-handle=1856,i,8210557366576079812,8551446321532076115,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1860,i,12131260801567246802,1638945072837282340,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2628 /prefetch:1"
+      }
+    ],
+    "fixtureRemoved": true,
+    "electronExitCode": null
+  },
+  "preconditions": {
+    "host": [
+      {
+        "id": "cmd",
+        "result": "PASS",
+        "exitCode": 0
+      },
+      {
+        "id": "powershell",
+        "result": "PASS",
+        "exitCode": 0
+      },
+      {
+        "id": "node",
+        "result": "PASS",
+        "exitCode": 0
+      }
+    ],
+    "hostResult": "PASS",
+    "residualBefore": [
+      {
+        "ProcessId": 14596,
+        "ParentProcessId": 19768,
+        "ExecutablePath": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe",
+        "CommandLine": "\"C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe\" --type=renderer --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Roaming\\@nodus/desktop\" --app-user-model-id=electron.app.Electron --app-path=\"C:\\Dev\\Nodus\\apps\\desktop\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=58758602098 --field-trial-handle=1856,i,8210557366576079812,8551446321532076115,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1860,i,12131260801567246802,1638945072837282340,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2628 /prefetch:1"
+      }
+    ],
+    "zeroResidualBefore": false,
+    "sourceIdentityBefore": {
+      "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+      "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+    }
+  },
+  "postconditions": {
+    "host": [
+      {
+        "id": "cmd",
+        "result": "PASS",
+        "exitCode": 0
+      },
+      {
+        "id": "powershell",
+        "result": "PASS",
+        "exitCode": 0
+      },
+      {
+        "id": "node",
+        "result": "PASS",
+        "exitCode": 0
+      }
+    ],
+    "hostResult": "PASS",
+    "sourceIdentityAfter": {
+      "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+      "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+    },
+    "canonicalLauncherUnchanged": true,
+    "readinessOracleUnchanged": true
+  },
+  "screenshot": null,
+  "logs": {
+    "stdout": "",
+    "stderr": "Error: Residual Nodus Electron process found before the sole native launch"
+  },
+  "scope": {
+    "fixtureCreated": false,
+    "productionChanged": false,
+    "launcherChanged": false,
+    "oracleChanged": false,
+    "gpuPolicy": "PRODUCT_DEFAULT",
+    "retryCount": 0
+  },
+  "formalState": {
+    "ev12": "FAIL / PENDING CERTIFICATION",
+    "ev13": "NOT STARTED",
+    "ev14": "NOT STARTED"
+  },
+  "NEXT_ACTION": "STOP"
+}

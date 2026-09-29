@@ -1,0 +1,127 @@
+﻿{
+    "status":  "DIAGNOSTIC_ONLY",
+    "mode":  "wrapper",
+    "entrypoint":  "C:\\Dev\\Nodus\\apps\\desktop\\scripts\\diagnose-ev12-entrypoint.mjs",
+    "parentNode":  "C:\\nvm4w\\nodejs\\node.exe",
+    "workingDirectory":  "C:\\Dev\\Nodus",
+    "startedAt":  "2026-09-14T07:03:04.7316889Z",
+    "endedAt":  "2026-09-14T07:03:13.5002550Z",
+    "durationMs":  8769,
+    "exitCode":  0,
+    "stdout":  "{\"status\":\"PASS\",\"attempts\":3,\"evidence\":\"C:\\\\Dev\\\\Nodus\\\\docs\\\\evidence\\\\ev1\\\\smoke-2026-09-14T07-03-04.964Z\"}\n",
+    "stderr":  "",
+    "observedProcesses":  [
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:13.1398015Z",
+                                  "processId":  27028,
+                                  "parentProcessId":  13080,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-5iTiL1\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1916,i,10219668813996660055,13768655225259297988,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1920,i,10759484895078449231,16209169707953791613,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1912 /prefetch:2"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:08.4141415Z",
+                                  "processId":  28704,
+                                  "parentProcessId":  27704,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=renderer --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-LcG7eS\" --app-user-model-id=electron.app.Electron --app-path=\"C:\\Dev\\Nodus\\apps\\desktop\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=3010033471 --field-trial-handle=1884,i,5981951287695300253,2505550506272955749,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1888,i,10041467851450869746,4655985751496964376,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2632 /prefetch:1"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:09.0457124Z",
+                                  "processId":  5708,
+                                  "parentProcessId":  3312,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe C:\\Dev\\Nodus\\apps\\desktop --user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-xWFCkr"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:11.2454606Z",
+                                  "processId":  13080,
+                                  "parentProcessId":  3312,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe C:\\Dev\\Nodus\\apps\\desktop --user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-5iTiL1"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:05.7402901Z",
+                                  "processId":  27704,
+                                  "parentProcessId":  3312,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe C:\\Dev\\Nodus\\apps\\desktop --user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-LcG7eS"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:10.6609266Z",
+                                  "processId":  25256,
+                                  "parentProcessId":  5708,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-xWFCkr\" --field-trial-handle=1888,i,10344760896658258841,5286074784039454675,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1896,i,161886183403466803,17773763328485018586,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2064 /prefetch:11"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:13.1398015Z",
+                                  "processId":  28680,
+                                  "parentProcessId":  13080,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=renderer --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-5iTiL1\" --app-user-model-id=electron.app.Electron --app-path=\"C:\\Dev\\Nodus\\apps\\desktop\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=3014811492 --field-trial-handle=1916,i,10219668813996660055,13768655225259297988,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1920,i,10759484895078449231,16209169707953791613,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2664 /prefetch:1"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:10.9619453Z",
+                                  "processId":  29808,
+                                  "parentProcessId":  5708,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=renderer --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-xWFCkr\" --app-user-model-id=electron.app.Electron --app-path=\"C:\\Dev\\Nodus\\apps\\desktop\" --enable-sandbox --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=3012500250 --field-trial-handle=1888,i,10344760896658258841,5286074784039454675,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1896,i,161886183403466803,17773763328485018586,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2652 /prefetch:1"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:05.1652438Z",
+                                  "processId":  3312,
+                                  "parentProcessId":  26640,
+                                  "name":  "node.exe",
+                                  "executablePath":  "C:\\nvm4w\\nodejs\\node.exe",
+                                  "commandLine":  "\"C:\\nvm4w\\nodejs\\node.exe\" \"C:\\Dev\\Nodus\\apps\\desktop\\scripts\\diagnose-ev12-entrypoint.mjs\""
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:13.1398015Z",
+                                  "processId":  16044,
+                                  "parentProcessId":  13080,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-5iTiL1\" --field-trial-handle=1916,i,10219668813996660055,13768655225259297988,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1920,i,10759484895078449231,16209169707953791613,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2040 /prefetch:11"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:08.4130839Z",
+                                  "processId":  13124,
+                                  "parentProcessId":  27704,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-LcG7eS\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1884,i,5981951287695300253,2505550506272955749,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1888,i,10041467851450869746,4655985751496964376,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1876 /prefetch:2"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:10.6609266Z",
+                                  "processId":  29544,
+                                  "parentProcessId":  5708,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-xWFCkr\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1888,i,10344760896658258841,5286074784039454675,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1896,i,161886183403466803,17773763328485018586,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1876 /prefetch:2"
+                              },
+                              {
+                                  "firstObservedAt":  "2026-09-14T07:03:08.4136087Z",
+                                  "processId":  24596,
+                                  "parentProcessId":  27704,
+                                  "name":  "electron.exe",
+                                  "executablePath":  "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+                                  "commandLine":  "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-LcG7eS\" --field-trial-handle=1884,i,5981951287695300253,2505550506272955749,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1888,i,10041467851450869746,4655985751496964376,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2076 /prefetch:11"
+                              }
+                          ],
+    "instrumentation":  {
+                            "gpuFlagsAdded":  [
+
+                                              ],
+                            "environmentChanged":  false,
+                            "childArgumentsChanged":  false,
+                            "pollingIntervalMs":  40
+                        }
+}

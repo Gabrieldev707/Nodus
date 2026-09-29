@@ -1,0 +1,55 @@
+{
+  "diagnosticOnly": true,
+  "classificatory": false,
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\classificatory-performance-remediation\\profile-2026-09-20T20-41-52.011Z",
+  "createdAt": "2026-09-20T20:41:52.032Z",
+  "scenarios": {
+    "recovery": {
+      "timings": {
+        "cleanReadyMs": 5921.3861,
+        "cleanCleanup": {
+          "called": true,
+          "started": true,
+          "completed": true,
+          "failed": false,
+          "count": 1,
+          "result": "PASS",
+          "exitObserved": true,
+          "exitCode": null,
+          "signalCode": "SIGTERM"
+        },
+        "noticeVisibleMs": 271.14940000000024,
+        "viewActivityClickMs": 376.7448999999988,
+        "activityDialogVisibleMs": 17.693699999999808,
+        "recoveryActivityVisibleMs": 2450.5368,
+        "totalActivityMs": 3116.630799999999,
+        "rendererMarkers": [
+          {
+            "event": "dialog-dom",
+            "at": 908
+          },
+          {
+            "event": "activity-section-dom",
+            "at": 3012.10000000149
+          },
+          {
+            "event": "recovery-activity-dom",
+            "at": 3012.10000000149
+          },
+          {
+            "event": "recovery-activity-painted-frame",
+            "at": 3036.39999999851
+          }
+        ],
+        "warmedEnvironmentSnapshotMs": 56.602200000001176
+      },
+      "activityCount": 335,
+      "recoveryActivityCount": 1,
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true
+    }
+  },
+  "status": "DIAGNOSTIC_STOP",
+  "error": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-recovery-ZnfVpa\\recovery'"
+}

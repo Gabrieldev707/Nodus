@@ -1,8 +1,10 @@
 import { randomUUID } from 'node:crypto'
+import { updateCanvasConnectionInputSchema, type UpdateCanvasConnectionInput } from '@nodus/domain'
 
 import type {
   Connection,
   CreateCanvasConnectionInput,
+  DeleteCanvasConnectionInput,
   CreateCanvasNodeInput,
   Node,
   Project,
@@ -26,7 +28,9 @@ export interface CanvasNodeStore {
   ): Node
 }
 export interface CanvasConnectionStore {
+  updateSettings?(id: string, projectId: string, contextPolicy: Connection['contextPolicy'], updatedAt: string): Connection
   insert(connection: Connection): void
+  remove(id: string, projectId: string): boolean
   get(id: string): Connection | null
   listByProject(projectId: string): Connection[]
 }
@@ -145,6 +149,33 @@ export class CanvasService {
       payload: { projectId: input.projectId, connectionId: connection.id },
     })
     return connection
+  }
+
+  async deleteConnection(input: DeleteCanvasConnectionInput): Promise<boolean> {
+    this.requireProject(input.projectId)
+    const connection = this.dependencies.connections.get(input.connectionId)
+    if (!connection || connection.projectId !== input.projectId) throw new Error('Canvas connection does not belong to project')
+    if (!this.dependencies.connections.remove(input.connectionId, input.projectId)) throw new Error('Canvas connection does not belong to project')
+    const occurredAt = this.clock()
+    await this.dependencies.events.publish({
+      type: 'CONNECTION_DELETED', occurredAt,
+      payload: { projectId: input.projectId, connectionId: input.connectionId },
+    })
+    return true
+  }
+
+  async updateConnection(input: UpdateCanvasConnectionInput): Promise<Connection> {
+    const value = updateCanvasConnectionInputSchema.parse(input)
+    this.requireProject(value.projectId)
+    const connection = this.dependencies.connections.get(value.connectionId)
+    if (!connection || connection.projectId !== value.projectId) throw new Error('Canvas connection does not belong to project')
+    for (const id of [connection.sourceNodeId, connection.targetNodeId]) {
+      if (this.dependencies.nodes.get(id)?.projectId !== value.projectId) throw new Error('Canvas connection nodes must belong to project')
+    }
+    if (!this.dependencies.connections.updateSettings) throw new Error('Connection settings persistence unavailable')
+    return this.dependencies.connections.updateSettings(connection.id, value.projectId, {
+      ...connection.contextPolicy, explicit: true, routing: value.routing, eligibleContextTypes: value.eligibleContextTypes,
+    }, this.clock())
   }
 
   private requireProject(projectId: string): void {

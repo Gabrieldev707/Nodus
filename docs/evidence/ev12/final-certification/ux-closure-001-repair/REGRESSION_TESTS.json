@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS",
+  "authoritativeTranscript": "docs/evidence/ev12/final-certification/ux-closure-001-repair/AUTOMATED_GATE_TRANSCRIPT.json",
+  "authoritativeTranscriptSha256": "9f32b8847a3590bdc57e99f31bb13f15bed1a1f045f801f42e741a3221facdb4",
+  "targetedPermissionGovernance": { "files": 8, "tests": 28, "failed": 0 },
+  "offlineOracleAndEvidenceContract": { "tests": 8, "failed": 0 },
+  "typescriptRepositorySuite": { "command": "pnpm exec vitest run --exclude apps/desktop/scripts/*.test.mjs --maxWorkers=1 --testTimeout=30000", "filesPassed": 101, "testsPassed": 315, "skippedFiles": 3, "skippedTests": 3, "failed": 0 },
+  "typecheck": "PASS",
+  "authoritativeScopedLint": "PASS",
+  "build": "PASS",
+  "nonAuthoritativeBroadCommandNotes": {
+    "pnpmTest": "FAIL because Vitest collected 21 node:test .mjs files as empty suites and three Git/SQLite tests timed out under concurrent load; the three tests passed 14/14 serially and the correctly partitioned TypeScript suite passed 315/315.",
+    "pnpmLint": "FAIL on 44 pre-existing errors in unrelated EV12 native scripts and historical generated evidence; the scoped lint over every file introduced or modified by this repair passed with zero errors."
+  },
+  "performanceBenchmarksRun": 0
+}

@@ -1,0 +1,63 @@
+{
+  "gate": "EV12 AUTONOMOUS CERTIFICATION RECOVERY LOOP",
+  "investigationId": "INVESTIGATION-2026-09-20T05-48-04Z",
+  "status": "STOP_UNPROVEN_ROOT_CAUSE",
+  "sourceNativeEvidence": "docs/evidence/ev12/native-certification-recovery/harness-validity-2026-09-20T05-12-00.461Z/",
+  "sourceHarnessSha256": "41c6ef2d89e24a0f1465ff98df68a31e7e371bfe26f9efe452e0541e65fd0009",
+  "sourceResult": "FAIL",
+  "sourceReason": "CLEANUP_INVALID",
+  "rootCause": "UNPROVEN: the preserved evidence does not identify the process or handle that held the controlled primary directory at the EBUSY instant",
+  "ownership": "UNPROVEN",
+  "observations": {
+    "sourceCleanupError": "EBUSY: resource busy or locked, rmdir C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-46v493\\primary",
+    "sourceCleanupStage": "FIXTURE_CLEANUP_STARTED",
+    "sourcePrimaryError": null,
+    "sourceElectronExitSignal": "SIGTERM",
+    "sourceElectronExitCode": "NOT_OBSERVED",
+    "sourceResidualElectronProcessesAfter": 0,
+    "sourceFixtureRemoved": false,
+    "remainingControlledFixtureObserved": true,
+    "currentFixtureCommandLineOwnersObserved": 0,
+    "sourceHandleOwnerCapturedAtFailure": false,
+    "openfilesLocalTracking": "NOT_ENABLED; remote query returned ACCESS_DENIED",
+    "handleUtilityAvailableOnPathOrCheckedLocations": false
+  },
+  "codeAudit": [
+    "The controlled Electron launch sets cwd to the fixture primary directory.",
+    "The CDP launcher closes the browser connection and sends child.kill() if the main child exitCode is still null.",
+    "closePerformanceLaunch waits for the main child exitCode or signalCode, not for every Electron descendant to release fixture handles.",
+    "The native validator calls recursive fixture removal immediately after adapter cleanup.",
+    "The production before-quit path has an asynchronous core.stop() database shutdown, but evidence does not establish whether it completed before SIGTERM."
+  ],
+  "unresolvedHandleOwners": [
+    "Electron or Chromium descendant holding the fixture cwd or profile during teardown",
+    "SQLite, WAL, or SHM handle retained during interrupted application shutdown",
+    "External Windows process or filter holding a transient fixture handle"
+  ],
+  "repairIterations": 0,
+  "newHarnessIdentities": 0,
+  "newNativeExecutions": 0,
+  "retries": 0,
+  "filesChanged": [
+    "docs/evidence/ev12/autonomous-certification-recovery/investigation-2026-09-20T05-48-04Z/result.json",
+    "docs/evolution/EV12_PERFORMANCE_HARNESS_VALIDITY.md"
+  ],
+  "tddRed": "NOT_STARTED_NO_PROVEN_TEST_ONLY_DEFECT",
+  "tddGreen": "NOT_STARTED_NO_REPAIR",
+  "focusedTests": "NOT_RUN_NO_REPAIR",
+  "relevantRegression": "NOT_RUN_NO_REPAIR",
+  "lint": "NOT_RUN_NO_REPAIR",
+  "typecheck": "NOT_RUN_NO_REPAIR",
+  "historicalFailurePreserved": true,
+  "productionChanged": false,
+  "specChanged": false,
+  "thresholdsChanged": false,
+  "launcherChanged": false,
+  "oracleChanged": false,
+  "gpuPolicyChanged": false,
+  "classificatoryBenchmarkStarted": false,
+  "ev12Status": "FAIL / PENDING CERTIFICATION",
+  "ev13Status": "NOT STARTED",
+  "ev14Status": "NOT STARTED",
+  "nextAction": "STOP: determine the handle owner at the EBUSY instant before choosing a test-only repair or another native validation"
+}

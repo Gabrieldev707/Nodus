@@ -1,0 +1,75 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE",
+  "methodology": "Same synthetic graph/window, paired before/after full drawing around isolated drawing omissions. No hidden-drawing condition is a performance PASS. No product modifications.",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-paint-GfXPPw",
+  "results": [
+    {
+      "condition": "all-before",
+      "css": "",
+      "elapsedMs": 5297.425399999998,
+      "fps": 12.03867510367592,
+      "p95FrameMs": 100.10000000000036,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "complete-nodes-first-pan",
+      "css": ".react-flow__node-nodus { will-change: transform; }",
+      "elapsedMs": 3278.256900000002,
+      "fps": 35.20587785091076,
+      "p95FrameMs": 50.100000000000364,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "complete-nodes-second-pan",
+      "css": ".react-flow__node-nodus { will-change: transform; }",
+      "elapsedMs": 3026.423899999998,
+      "fps": 41.7702635504724,
+      "p95FrameMs": 49.900000000001455,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "all-after",
+      "css": "",
+      "elapsedMs": 5728.8259000000035,
+      "fps": 12.706179827033598,
+      "p95FrameMs": 116.69999999999709,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    }
+  ]
+}

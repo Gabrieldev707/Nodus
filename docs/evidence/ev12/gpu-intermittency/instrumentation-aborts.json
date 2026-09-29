@@ -1,0 +1,28 @@
+{
+  "status": "PRESERVED_INSTRUMENTATION_ABORTS",
+  "electronLaunchesCountedTowardCharacterization": 0,
+  "attempts": [
+    {
+      "evidenceDirectory": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z",
+      "stage": "before first Electron process start",
+      "error": "System.Convert.ToHexString unavailable in Windows PowerShell runtime",
+      "productObservation": "NONE"
+    },
+    {
+      "evidenceDirectory": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z",
+      "stage": "first process-tree poll after starting the first Minimal Electron control",
+      "error": "PowerShell auto-enumerated a one-item HashSet returned by Get-Descendants",
+      "postAbortScopedOrphans": 0,
+      "postAbortTrivialProcess": "PASS",
+      "productObservation": "INVALID_INSTRUMENTATION_RUN"
+    },
+    {
+      "evidenceDirectory": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z",
+      "stage": "first Minimal Electron control after process exit, while serializing its process tree",
+      "error": "OrderedDictionary records were incompatible with Select-Object property expansion",
+      "postAbortScopedOrphans": 0,
+      "postAbortTrivialProcess": "PASS",
+      "productObservation": "INVALID_INSTRUMENTATION_RUN"
+    }
+  ]
+}

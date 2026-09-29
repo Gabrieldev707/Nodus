@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev4-inspector-n1eDaD",
+  "checks": [
+    "all six node types open one centralized Inspector with actual content; close restores Canvas focus"
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await panel().boundingBox()).width > before)\n",
+  "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await panel().boundingBox()).width > before)\n\n    at file:///C:/Dev/Nodus/apps/desktop/scripts/inspector-ev4.mjs:51:65"
+}

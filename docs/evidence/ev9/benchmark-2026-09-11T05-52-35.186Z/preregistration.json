@@ -1,0 +1,43 @@
+{
+  "seriesId": "EV9-ENVIRONMENT-PERF-V1-2026-09-11T05:52:35.702Z",
+  "sourceFingerprint": "8c1984611a12ce7e495e1ae50de3dac54c9cc33d60019686717ad3689a8c8440",
+  "buildFingerprint": "c4ec7179caed6c94ea86b55bb342afd58bc07371447308b2ad826d2ce02ab038",
+  "harnessVersion": "EV9-ENVIRONMENT-HARNESS-V1",
+  "validityContract": "WINDOW_VALIDITY_CONTRACT_V2",
+  "workload": {
+    "projects": 3,
+    "changedPaths": 120,
+    "adapters": 4,
+    "profiles": 40,
+    "managedSessions": 24,
+    "terminalSessions": 12,
+    "browserSessions": 12,
+    "activityEntries": 1000
+  },
+  "sequence": [
+    "overview",
+    "processes",
+    "activity",
+    "usage",
+    "log",
+    "reopen"
+  ],
+  "runs": 1,
+  "automaticRetry": false,
+  "experimentalFlags": [],
+  "thresholds": {
+    "overviewMs": 1000,
+    "processesMs": 1000,
+    "activityMs": 1500,
+    "usageMs": 1000,
+    "logMs": 500,
+    "reopenMs": 750,
+    "maximumEventLoopStallMs": 250,
+    "maximumCanvasRendersAdded": 0
+  },
+  "classification": {
+    "invalid": "any Window Validity Contract failure invalidates the series",
+    "fail": "any valid threshold, ownership, action, truthfulness, bounded-output or Canvas-render miss",
+    "pass": "all six segments valid and within frozen thresholds"
+  }
+}

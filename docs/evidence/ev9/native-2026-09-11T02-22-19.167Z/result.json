@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev9-native-Tskly8",
+  "checks": [
+    "Overview exposes workspace, platform, shell, Git facts, adapters and project profiles",
+    "Process Center shows owned process, truthful metrics/actions and bounded log"
+  ],
+  "pageErrors": [],
+  "error": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Project environment', exact: true }).getByLabel('Category', { exact: true })\u001b[22m\n",
+  "stack": "locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Project environment', exact: true }).getByLabel('Category', { exact: true })\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev9.mjs:29:130"
+}

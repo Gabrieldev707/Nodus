@@ -1,0 +1,113 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "hypothesis": "The smoke failure is caused by pre-existing userData, cwd=userData, or their combination.",
+  "change": "Vary only userData pre-existence and cwd while holding executable, Nodus build, env, args, pipes, windowsHide and timeout constant.",
+  "expected": "A stable result split identifies which launch-context variable is associated with GPU 0xC0000135.",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\startup-differential\\cwd-matrix-2026-09-14T06-43-13.679Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15",
+  "versions": {
+    "launcherNode": "v24.17.0",
+    "arch": "x64",
+    "electron": "44.2.0",
+    "chromium": "152.0.7977.76"
+  },
+  "results": [
+    {
+      "name": "parent-cwd-profile-absent",
+      "cwdKind": "parent",
+      "precreateProfile": false,
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-parent-cwd-profile-absent"
+      ],
+      "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15",
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-parent-cwd-profile-absent",
+      "startedAt": "2026-09-14T06:43:13.683Z",
+      "endedAt": "2026-09-14T06:43:16.061Z",
+      "durationMs": 2378,
+      "code": 0,
+      "signedCode": 0,
+      "exitHex": "0x00000000",
+      "signal": null,
+      "desktopReady": true,
+      "gpuExitCodes": [],
+      "fatalGpu": false,
+      "stdout": "\r\n{\"event\":\"NODUS_DESKTOP_READY\",\"title\":\"Nodus\",\"visible\":false,\"destroyed\":false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "parent-cwd-profile-present",
+      "cwdKind": "parent",
+      "precreateProfile": true,
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-parent-cwd-profile-present"
+      ],
+      "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15",
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-parent-cwd-profile-present",
+      "startedAt": "2026-09-14T06:43:16.063Z",
+      "endedAt": "2026-09-14T06:43:18.182Z",
+      "durationMs": 2119,
+      "code": 0,
+      "signedCode": 0,
+      "exitHex": "0x00000000",
+      "signal": null,
+      "desktopReady": true,
+      "gpuExitCodes": [],
+      "fatalGpu": false,
+      "stdout": "\r\n{\"event\":\"NODUS_DESKTOP_READY\",\"title\":\"Nodus\",\"visible\":false,\"destroyed\":false}\n",
+      "stderr": "[27780:0914/034318.129:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\r\n[27780:0914/034318.131:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\r\n"
+    },
+    {
+      "name": "profile-cwd-profile-present",
+      "cwdKind": "profile",
+      "precreateProfile": true,
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-profile-cwd-profile-present"
+      ],
+      "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-profile-cwd-profile-present",
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-profile-cwd-profile-present",
+      "startedAt": "2026-09-14T06:43:18.183Z",
+      "endedAt": "2026-09-14T06:43:20.236Z",
+      "durationMs": 2053,
+      "code": 0,
+      "signedCode": 0,
+      "exitHex": "0x00000000",
+      "signal": null,
+      "desktopReady": true,
+      "gpuExitCodes": [],
+      "fatalGpu": false,
+      "stdout": "\r\n{\"event\":\"NODUS_DESKTOP_READY\",\"title\":\"Nodus\",\"visible\":false,\"destroyed\":false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "project-cwd-profile-present",
+      "cwdKind": "project",
+      "precreateProfile": true,
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-project-cwd-profile-present"
+      ],
+      "cwd": "C:\\Dev\\Nodus\\apps\\desktop",
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-cwd-matrix-fuhW15\\profile-project-cwd-profile-present",
+      "startedAt": "2026-09-14T06:43:20.237Z",
+      "endedAt": "2026-09-14T06:43:22.270Z",
+      "durationMs": 2033,
+      "code": 0,
+      "signedCode": 0,
+      "exitHex": "0x00000000",
+      "signal": null,
+      "desktopReady": true,
+      "gpuExitCodes": [],
+      "fatalGpu": false,
+      "stdout": "\r\n{\"event\":\"NODUS_DESKTOP_READY\",\"title\":\"Nodus\",\"visible\":false,\"destroyed\":false}\n",
+      "stderr": "[28700:0914/034322.210:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\r\n[28700:0914/034322.210:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\r\n"
+    }
+  ],
+  "reverted": "No product state changed; all profiles are isolated under the host temp directory."
+}

@@ -1,0 +1,53 @@
+{
+  "createdAt": "2026-09-14T16:49:18.4932079-03:00",
+  "STATUS": "BLOCKED",
+  "TOTAL_REQUIRED_CASES": 20,
+  "EXECUTED_CASES": 0,
+  "PASS_COUNT": 0,
+  "FAIL_COUNT": 0,
+  "BLOCKED_COUNT": 1,
+  "READINESS_RESULT": "NOT_STARTED",
+  "GPU_RESULT": "NOT_STARTED",
+  "HARNESS_RESULT": "BLOCKED_BY_EXECUTION_APPROVAL",
+  "HOST_RESULT": "PASS",
+  "OUT_OF_SCOPE_ACCESS_OCCURRED": false,
+  "RESIDUAL_PROCESS_COUNT": 0,
+  "FINDINGS": [
+    {
+      "id": "EV12-PATH-SAFETY-NATIVE-BLOCK-001",
+      "classification": "EXECUTION_AUTHORIZATION_BLOCKER",
+      "functionalFailure": false,
+      "detail": "The native command was rejected by the execution approval layer before CreateProcess. The reviewer considered the run outside the prior oracle-only authorization and required explicit approval after the filesystem-mutation risk is disclosed."
+    }
+  ],
+  "PRECONDITIONS": {
+    "canonicalLauncherUnchanged": true,
+    "readinessOracleUnchanged": true,
+    "gpuPolicyUnchanged": true,
+    "hostSanity": {
+      "cmd": "PASS",
+      "powershell": "PASS",
+      "node": "PASS"
+    },
+    "residualProcesses": 0,
+    "harnessSelfTests": {
+      "result": "PASS",
+      "tests": 22,
+      "passed": 22,
+      "failed": 0
+    }
+  },
+  "NATIVE_LAUNCH": {
+    "attempted": false,
+    "processCreated": false,
+    "exitCode": null,
+    "note": "null is preserved as not observed; it is not interpreted as success or failure"
+  },
+  "CLASSIFICATION": "BLOCKED",
+  "NEXT_ALLOWED_ACTION": "STOP. A new explicit authorization is required after acknowledging that the controlled native test creates temporary workspace files and a temporary junction solely inside the generated test fixture. No real user data is targeted.",
+  "formalState": {
+    "ev12": "FAIL / PENDING CERTIFICATION",
+    "ev13": "NOT STARTED",
+    "ev14": "NOT STARTED"
+  }
+}

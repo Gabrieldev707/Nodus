@@ -1,0 +1,16 @@
+
+ RUN  v5.0.0 C:/Dev/Nodus
+
+ ❯ apps/desktop/src/canvas/canvas-model.test.ts (2 tests | 1 failed) 22ms
+   ❯ Canvas renderer projection (2)
+     × maps persisted geometry and observable runtime into controlled flow nodes 18ms
+
+ Test Files  1 failed | 59 passed | 3 skipped (63)
+      Tests  1 failed | 172 passed | 3 skipped (176)
+   Start at  18:35:29
+   Duration  34.00s (import 87%, tests 10%, transform 3%, worker 1%)
+
+    Isolate  63 workers spawned · ~317ms startup each (spawn + environment, per file)
+             at least ~4.68s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

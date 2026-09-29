@@ -1,34 +1,47 @@
-import type { Project } from '@nodus/domain'
-import { memo, useCallback, useEffect, useRef, useState } from 'react'
+import type { FavoriteReference, NavigationPreferences, Project, WorkspaceLayout } from '@nodus/domain'
+import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Command } from '../navigation/command-registry.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
 import { projectCanvas } from './canvas-model.js'
 import { CanvasEditor } from './editor-store.js'
 import { CanvasAutosave } from './canvas-autosave.js'
-import { EditorContext, useEditor, useEditorSlice } from './EditorContext.js'
+import { EditorContext, useEditorSlice } from './EditorContext.js'
 import { CanvasSurface } from './CanvasSurface.js'
 import { CanvasTools } from './CanvasTools.js'
-import { ContextInspector } from '../context/ContextInspector.js'
-import { BrowserInspector } from '../context/BrowserInspector.js'
+import { CanvasInspector } from './CanvasInspector.js'
+import { DiagramFocusProvider } from '../diagram/DiagramFocusContext.js'
+import { SpatialNavigationProvider, useSpatialNavigation } from '../spatial/SpatialNavigation.js'
+import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
+import { reconcileConnectionTransition } from './connection-actions.js'
 import './canvas.css'
 
-function Inspector({ projectId, onClose }: { projectId: string; onClose: () => void }) {
-  const editor = useEditor(); const id = useEditorSlice(state => state.inspectorId)
-  const node = editor.structure.nodes.find(node => node.id === id)
-  if (!node || !['FILES', 'NOTE', 'DIAGRAM', 'BROWSER'].includes(node.type)) return null
-  return node.type === 'BROWSER' ? <BrowserInspector key={node.id} nodeId={node.id} projectId={projectId} onClose={onClose} /> : <ContextInspector key={node.id} node={{ id: node.id, type: node.type }} projectId={projectId} onClose={onClose} />
-}
 function SaveStatus({ flush }: { flush: () => Promise<void> }) {
   const dirty = useEditorSlice(state => state.dirty); const saving = useEditorSlice(state => state.saving); const error = useEditorSlice(state => state.error)
   return <>{error ? <div className="canvas-error" role="alert">{error}<button type="button" onClick={() => void flush().catch(() => undefined)}>Retry save</button></div> : null}<span className="canvas-save-status" role="status">{saving ? 'Saving…' : dirty ? 'Unsaved changes' : 'Saved locally'}</span></>
 }
-export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onCommands }: { readonly project: Project; readonly onCommands: (commands: Command[]) => void }) {
+interface Props {
+  readonly project: Project; readonly onCommands: (commands: Command[]) => void
+  readonly revealNode?: { readonly id: string; readonly request: number; readonly focus?: boolean } | null
+  readonly collapsed: boolean; readonly layouts: readonly WorkspaceLayout[]; readonly favorites: readonly FavoriteReference[]
+  readonly onPreferences: (patch: Partial<NavigationPreferences>) => Promise<boolean>; readonly onFocusChange: (active: boolean) => void
+  readonly onExecute: (request: ExecuteWithSource) => void
+}
+
+function UnifiedDiagramFocus({ projectId, children }: { readonly projectId: string; readonly children: ReactNode }) {
+  const spatial = useSpatialNavigation()
+  return <DiagramFocusProvider projectId={projectId} {...(spatial ? { onOpen: spatial.enterFocus } : {})}>{children}</DiagramFocusProvider>
+}
+
+export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onCommands, revealNode, collapsed, layouts, favorites, onPreferences, onFocusChange, onExecute }: Props) {
   const continuity = useSessionContext()
   const [initialVisual] = useState(() => continuity?.getVisual())
   const [editor, setEditor] = useState<CanvasEditor | null>(null)
+  const [toolCommands, setToolCommands] = useState<Command[]>([])
   const [error, setError] = useState<string | null>(null)
   const saver = useRef<CanvasAutosave | null>(null)
   const inspectRequest = useRef(0)
+  const workspace = useRef<HTMLElement>(null)
+  const inspectorOrigin = useRef<HTMLElement | null>(null)
   useEffect(() => () => { inspectRequest.current++ }, [])
   useEffect(() => {
     let disposed = false
@@ -54,6 +67,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
       finally { editor.store.setState({ saving: false }) }
     })
     saver.current = autosave; editor.onChanged = () => autosave.changed()
+    editor.onConnectionTransition = (before, after) => reconcileConnectionTransition(project.id, before, after)
     editor.onSelection = ids => continuity?.change({ selectedNodeIds: ids.filter(id => editor.structure.nodes.some(node => node.id === id)), selectedFrameIds: ids.filter(id => editor.structure.frames.some(frame => frame.id === id)) })
     const detach = continuity?.registerFlush(() => { editor.finishGesture(); return autosave.flush() })
     let disposed = false; let pending = false
@@ -62,26 +76,46 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
       void window.nodus!.canvasStructure.runtime(project.id).then(items => { if (!disposed) editor.updateRuntime(items) }).catch(() => { if (!disposed) editor.store.setState({ error: 'Runtime status is unavailable. No process has been restarted.' }) }).finally(() => { pending = false })
     }
     poll(); const timer = setInterval(poll, 1000)
-    return () => { disposed = true; clearInterval(timer); detach?.(); autosave.dispose(); editor.onChanged = () => undefined; editor.onSelection = () => undefined }
+    return () => { disposed = true; clearInterval(timer); detach?.(); autosave.dispose(); editor.onChanged = () => undefined; editor.onSelection = () => undefined; editor.onConnectionTransition = async (_before, after) => after }
   }, [editor, project.id, continuity])
   const flush = useCallback(async () => { editor?.finishGesture(); await saver.current?.flush() }, [editor])
-  const closeInspector = useCallback(() => { inspectRequest.current++; editor?.selectInspector(null); continuity?.change({ selectedNodeId: null }) }, [editor, continuity])
+  const closeInspector = useCallback(() => {
+    inspectRequest.current++; editor?.selectInspector(null); continuity?.change({ selectedNodeId: null })
+    const target = inspectorOrigin.current
+    if (target?.isConnected && !target.closest('.canvas-inspector')) target.focus({ preventScroll: true })
+    else workspace.current?.focus({ preventScroll: true })
+  }, [editor, continuity])
   const onViewport = useCallback((viewport: { x: number; y: number; zoom: number }) => continuity?.change({ viewport }), [continuity])
   const onInspect = useCallback((id: string | null) => {
     const request = ++inspectRequest.current
-    if (!id) { editor?.selectInspector(null); continuity?.change({ selectedNodeId: null }); return }
+    if (!id) { if (!editor?.store.getState().inspectorPinned) { editor?.selectInspector(null); continuity?.change({ selectedNodeId: null }) }; return }
+    if (document.activeElement instanceof HTMLElement && document.activeElement.closest('.canvas-workspace') && !document.activeElement.closest('.canvas-inspector')) inspectorOrigin.current = document.activeElement
+    else inspectorOrigin.current = null
     void flush().then(() => {
-      if (request !== inspectRequest.current || !editor?.structure.nodes.some(node => node.id === id)) return
-      editor.selectInspector(id); continuity?.change({ selectedNodeId: id })
+      if (request !== inspectRequest.current || !editor || ![...editor.structure.nodes, ...editor.structure.frames, ...editor.store.getState().edges].some(item => item.id === id)) return
+      editor.selectInspector(id); continuity?.change({ selectedNodeId: editor.structure.nodes.some(node => node.id === id) ? id : null })
     }).catch(() => { /* SaveStatus retains the failure and local creation; click again after retry. */ })
   }, [editor, continuity, flush])
+  const toggleInspector = useCallback(() => {
+    if (editor?.store.getState().inspectorId) closeInspector()
+    else if (editor) {
+      const last = editor.lastInspectorId
+      const validLast = last && [...editor.structure.nodes, ...editor.structure.frames, ...editor.store.getState().edges].some(item => item.id === last) ? last : null
+      const id = validLast ?? editor.store.getState().selectedIds[0]
+      if (id) onInspect(id)
+    }
+  }, [editor, closeInspector, onInspect])
   if (!editor) return <section className="canvas-workspace" aria-label={project.name + ' Canvas'}><p className="canvas-empty" role="status">{error ?? 'Loading Canvas…'}</p></section>
   return <EditorContext.Provider value={editor}>
-    <section className="canvas-workspace" aria-label={project.name + ' Canvas'} tabIndex={0}>
-      <CanvasSurface projectId={project.id} initialViewport={initialVisual?.viewport ?? null} onViewport={onViewport} onInspect={onInspect} flush={flush} />
-      <CanvasTools projectId={project.id} onCommands={onCommands} flush={flush} />
-      <SaveStatus flush={flush} />
-      <Inspector projectId={project.id} onClose={closeInspector} />
+    <section ref={workspace} className="canvas-workspace" aria-label={project.name + ' Canvas'} tabIndex={0}>
+      <SpatialNavigationProvider project={project} collapsed={collapsed} layouts={layouts} favorites={favorites} toolCommands={toolCommands} onCommands={onCommands} onPreferences={onPreferences} onFocusChange={onFocusChange} {...(revealNode !== undefined ? { revealNode } : {})} onInspect={onInspect}>
+        <UnifiedDiagramFocus projectId={project.id}>
+          <CanvasSurface projectId={project.id} initialViewport={initialVisual?.viewport ?? null} onViewport={onViewport} onInspect={onInspect} flush={flush} />
+          <CanvasTools onToggleInspector={toggleInspector} projectId={project.id} onCommands={setToolCommands} flush={flush} />
+          <SaveStatus flush={flush} />
+          <CanvasInspector projectId={project.id} onClose={closeInspector} flush={flush} onExecute={onExecute} />
+        </UnifiedDiagramFocus>
+      </SpatialNavigationProvider>
     </section>
   </EditorContext.Provider>
 })

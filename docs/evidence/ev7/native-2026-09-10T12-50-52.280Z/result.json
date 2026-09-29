@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev7-native-LYZU9A",
+  "checks": [
+    "File Source can be added contextually with an explicit line range",
+    "a stable Source drag payload adds an unselected Source to compatible Handoff context",
+    "Source drag to Canvas is accepted without dispatching work",
+    "Source details expose live state, provenance, range, size and hash; open-origin preview redacts secret forms"
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await dialog.getByText('Untrusted data', { exact: true }).count() || (await dialog.textContent()).includes('UNTRUSTED_DATA'))\n",
+  "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await dialog.getByText('Untrusted data', { exact: true }).count() || (await dialog.textContent()).includes('UNTRUSTED_DATA'))\n\n    at file:///C:/Dev/Nodus/apps/desktop/scripts/acceptance-ev7.mjs:71:10"
+}

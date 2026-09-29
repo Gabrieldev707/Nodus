@@ -1,0 +1,54 @@
+{
+  "diagnosticOnly": true,
+  "classificatory": false,
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\classificatory-performance-remediation\\profile-2026-09-20T18-32-22.863Z",
+  "createdAt": "2026-09-20T18:32:22.889Z",
+  "scenarios": {
+    "permissionUi": {
+      "timings": {
+        "buttonClickMs": 481.9470000000001,
+        "dialogVisibleMs": 39.844200000000455,
+        "policyFormVisibleMs": 12.25879999999961,
+        "initialAllowControlVisibleMs": 16.909899999999652,
+        "totalOpenMs": 551.3777,
+        "rendererMarkers": [
+          {
+            "event": "native-click-dispatched",
+            "at": 1122.3999999985099
+          },
+          {
+            "event": "dialog-dom",
+            "at": 1145.3999999985099
+          },
+          {
+            "event": "dialog-painted-frame",
+            "at": 1162
+          },
+          {
+            "event": "first-card-dom",
+            "at": 1182.7999999970198
+          },
+          {
+            "event": "card-painted-frame",
+            "at": 1244.3999999985099
+          }
+        ],
+        "submitExportMs": 27.24459999999999,
+        "pendingIdentityObservedMs": 52.45039999999972,
+        "pendingSnapshotPolls": 1,
+        "pendingSnapshotIpcTotalMs": 51.90869999999995,
+        "matchingCardLookupMs": 257.47590000000037,
+        "matchingAllowControlVisibleMs": 16.875099999999293,
+        "totalPendingMs": 354.10549999999967
+      },
+      "cssProbeRules": false,
+      "cssProbeCards": true,
+      "requestStatus": "GRANTED",
+      "pageErrors": [],
+      "gpuPolicy": "PRODUCT_DEFAULT",
+      "oracleReady": true
+    }
+  },
+  "status": "DIAGNOSTIC_STOP",
+  "error": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-kpm10n\\primary'"
+}

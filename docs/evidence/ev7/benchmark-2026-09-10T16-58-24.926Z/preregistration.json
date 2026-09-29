@@ -1,0 +1,38 @@
+{
+  "seriesId": "EV7-CONTEXT-PERF-V1-2026-09-10T16:58:25.115Z",
+  "sourceFingerprint": "6b20e7581c1c7dd52b4ae257fc1e692bd0d5acdc7fe54a558bf9238817aa93d6",
+  "buildFingerprint": "e485dd78de1069346aa7c51ce77414e1a31556cb87262052fe625ee85b777e57",
+  "harnessVersion": "EV7-CONTEXT-HARNESS-V1",
+  "validityContract": "WINDOW_VALIDITY_CONTRACT_V2",
+  "workload": {
+    "sources": 48,
+    "fileSources": 48,
+    "smallFileSources": 47,
+    "largeFileSources": 1,
+    "fileCorpusBytesAtLeast": 1100000,
+    "snapshotArtifactBackedRequired": true
+  },
+  "sequence": [
+    "list",
+    "compile",
+    "edit",
+    "confirm",
+    "history"
+  ],
+  "runs": 1,
+  "automaticRetry": false,
+  "thresholds": {
+    "listMs": 1000,
+    "compileMs": 2000,
+    "editMs": 1500,
+    "confirmMs": 2000,
+    "historyMs": 1500,
+    "maximumEventLoopStallMs": 250,
+    "maximumCanvasRendersAdded": 1
+  },
+  "classification": {
+    "invalid": "any Window Validity Contract failure invalidates the series",
+    "fail": "any valid threshold miss",
+    "pass": "all five segments valid and within frozen thresholds"
+  }
+}

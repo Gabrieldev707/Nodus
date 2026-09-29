@@ -1,0 +1,75 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE",
+  "methodology": "Same synthetic graph/window, paired before/after full drawing around isolated drawing omissions. No hidden-drawing condition is a performance PASS. No product modifications.",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-paint-UjtXWK",
+  "results": [
+    {
+      "condition": "all-before",
+      "css": "",
+      "elapsedMs": 6657.7341000000015,
+      "fps": 9.266103348344421,
+      "p95FrameMs": 133.39999999999964,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-edge-paint",
+      "css": ".react-flow__edges, .react-flow__edges *, .react-flow__edgelabel-renderer, .react-flow__edgelabel-renderer * { visibility: hidden !important; }",
+      "elapsedMs": 3948.0462999999945,
+      "fps": 22.66210746268349,
+      "p95FrameMs": 83.20000000000073,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-node-paint",
+      "css": ".canvas-node, .canvas-node * { visibility: hidden !important; }",
+      "elapsedMs": 3530.284399999997,
+      "fps": 50.57287351067171,
+      "p95FrameMs": 33.39999999999782,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "all-after",
+      "css": "",
+      "elapsedMs": 6418.012800000004,
+      "fps": 9.789988946786673,
+      "p95FrameMs": 133.20000000000073,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    }
+  ]
+}

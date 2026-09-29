@@ -72,6 +72,7 @@ function setup() {
     notes: new NoteRepository(database.db),
     diagrams: new DiagramRepository(database.db),
     git: new GitService(), events,
+    artifactsRoot: join(workspace, '.artifacts'),
     createId: (() => { let value = 0; return () => `10000000-0000-4000-8000-${String(++value).padStart(12, '0')}` })(),
     clock: () => '2026-09-04T23:01:00.000Z',
   })
@@ -109,7 +110,7 @@ describe('ContextSurfaceService', () => {
     })
     const diagramContext = service.diagramContext(project.id, nodes.diagram, 1)
     expect(diagramContext.content).toBe(
-      'NODUS_DIAGRAM_V1\ntitle=Context flow\nelement a CONCEPT Context\nelement b PROCESS Run\nedge e a -> b dispatches',
+      'NODUS_DIAGRAM_V2\nformat=2\ntitle="Context flow"\nelements:\nelement a kind=CONCEPT label="Context" x=228 y=48 width=148 height=72 rotation=0 z=1 parent=- fill="#f4f5f7" stroke="#626975" strokeWidth=1.5 textColor="#17191d"\nelement b kind=PROCESS label="Run" x=48 y=48 width=148 height=72 rotation=0 z=0 parent=- fill="#f4f5f7" stroke="#626975" strokeWidth=1.5 textColor="#17191d"\nrelationships:\nrelationship e kind=ARROW source=a target=b label="dispatches" stroke="#626975" strokeWidth=1.5',
     )
     const handoffs = new HandoffRepository(database.db)
     const handoffService = new HandoffService({ handoffs, events, createId: () => crypto.randomUUID() })
@@ -119,6 +120,30 @@ describe('ContextSurfaceService', () => {
     })
     expect(result.snapshot.items.map((item) => item.type)).toEqual(['NOTE', 'DIAGRAM_EXPORT'])
     expect(result.snapshot.serialization).toContain('- [x] verify')
+    await service.saveDiagram({
+      projectId: project.id, nodeId: nodes.diagram, title: 'Changed later', expectedVersion: 1,
+      elements: [{ id: 'future', kind: 'TEXT', label: 'Future text' }], edges: [], formatVersion: 2,
+    })
+    expect(handoffService.snapshot(result.handoff.id).items[1]?.content).toBe(diagramContext.content)
+  })
+
+  it('stores Diagram images as safe referenced artifacts and restores their bytes', async () => {
+    const { workspace, project, nodes, service } = setup()
+    const source = join(workspace, 'architecture.png')
+    const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from('deterministic-png-fixture')])
+    writeFileSync(source, png)
+    const asset = await service.importDiagramAsset(project.id, nodes.diagram, source)
+    expect(asset.artifactRef).toMatch(new RegExp(`^diagram-assets/${project.id}/[a-f0-9]{64}\\.png$`))
+    const saved = await service.saveDiagram({
+      projectId: project.id, nodeId: nodes.diagram, title: 'Assets', expectedVersion: null, formatVersion: 2,
+      elements: [{ id: 'image1', kind: 'IMAGE', label: 'Screenshot', asset }], edges: [],
+    })
+    expect(saved.elements[0]?.asset).toEqual(asset)
+    expect(await service.diagramAssetData(project.id, nodes.diagram, asset.artifactRef)).toBe(`data:image/png;base64,${png.toString('base64')}`)
+    await expect(service.diagramAssetData(project.id, nodes.diagram, `diagram-assets/not-this-project/${'0'.repeat(64)}.png`)).rejects.toThrow('another project')
+    const disguised = join(workspace, 'not-an-image.png')
+    writeFileSync(disguised, Buffer.from('plain text with a png extension'))
+    await expect(service.importDiagramAsset(project.id, nodes.diagram, disguised)).rejects.toThrow('does not match')
   })
 
   it('rejects traversal and a resolved junction escape before persisting selection', async () => {

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "status": "PASS",
+  "authoritativeTranscript": "ux-closure-001-repair/AUTOMATED_GATE_TRANSCRIPT.json",
+  "results": {"oracleAndEvidenceContract": "8/8 PASS", "targetedPermissionGovernance": "28/28 PASS", "typescriptRepositorySuite": "315/315 PASS", "typecheck": "PASS", "scopedLint": "PASS", "build": "PASS"},
+  "nativePathSafety": {"status": "PASS_PRESERVED_NO_RERUN_REQUIRED", "evidence": "../native-path-safety/final-certification-2026-09-20T16-03-24.910Z.json", "requiredCases": 20, "passedCases": 20, "reason": "The CSS-only Permission Center repair does not touch bundle import, workspace selection, path resolution, filesystem boundaries, or junction handling."},
+  "broadCommandLimitations": "The unpartitioned pnpm test and repository-wide lint are non-authoritative failures documented in REGRESSION_TESTS.json; no repository-wide success is claimed for them.",
+  "nativeRunsInTranscript": 0,
+  "performanceRuns": 0,
+  "freshNativePathSafetyRunClaimed": false
+}
