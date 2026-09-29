@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
 
 import type {
+  UpdateCanvasConnectionInput,
+  ConfirmSurfaceHandoffInput,
   CanvasDocument, CanvasCommitInput, CanvasRuntimeItem,
   Connection,
   BrowserSession,
@@ -10,11 +12,13 @@ import type {
   ObserveBrowserInput,
   CreateSurfaceHandoffInput,
   CreateCanvasConnectionInput,
+  DeleteCanvasConnectionInput,
   CreateCanvasNodeInput,
   Node,
   Project,
   UpdateCanvasNodeGeometryInput,
   Diagram,
+  DiagramAssetReference,
   FileSelection,
   Note,
   SaveDiagramInput,
@@ -22,20 +26,91 @@ import type {
   SetFileSelectionInput,
   ToggleChecklistItemInput,
   WorkspaceEntry,
+  TerminalSession,
+  Handoff,
   UsageSnapshot,
+  EnvironmentSnapshot,
+  ManagedProcessLog,
   NavigationCommand,
   NavigationResult,
   NavigationSnapshot,
+  CreateSourceInput,
+  Source,
+  SourceInspection,
+  ExecutionProfile,
+  ExecutableNoteConfig,
+  ExecutableChecklistItem,
+  SaveExecutionProfileInput,
+  ConfigureExecutableNoteInput,
+  TransitionExecutableItemInput,
+  RunExecutionConfigSnapshot,
+  NotificationDeepLink,
+  NotificationPreferences,
+  NotificationRecord,
+  NotificationSnapshot,
+  PermissionRequest,
+  PermissionRule,
+  ResolvePermissionInput,
+  SavePermissionRuleInput,
+  RecoverySnapshot,
+  ProjectBundleV1,
 } from '@nodus/domain'
-import type { BrowserNodeSnapshot, CanvasSnapshot, ContextSelection, ContextHandoffService } from '@nodus/orchestration'
+import type { NotificationPresentation } from '@nodus/orchestration'
+import type { BrowserNodeSnapshot, CanvasSnapshot, ContextSelection, ContextHandoffService, ContextSnapshot, SourceCompilation, StructuredRunDetail, StructuredRunHandle, StructuredRunPreview } from '@nodus/orchestration'
+import type { AdapterCapabilities, AvailabilityResult } from '@nodus/terminal-runtime'
 
 declare global {
   interface Window {
     readonly nodus?: {
       readonly canvasStructure: { snapshot(projectId: string): Promise<CanvasDocument>; commit(input: CanvasCommitInput): Promise<CanvasDocument>; runtime(projectId: string): Promise<CanvasRuntimeItem[]>; stopNode(input: { projectId: string; nodeId: string }): Promise<void> }
+      readonly terminal: {
+        snapshot(projectId: string, nodeId: string): Promise<{ readonly session: TerminalSession | null; readonly scrollback: string }>
+        start(input: { projectId: string; nodeId: string; columns: number; rows: number }): Promise<TerminalSession>
+        write(input: { projectId: string; nodeId: string; sessionId: string; data: string }): Promise<void>
+        resize(input: { projectId: string; nodeId: string; sessionId: string; columns: number; rows: number }): Promise<void>
+        interrupt(input: { projectId: string; nodeId: string; sessionId: string }): Promise<void>
+        stop(input: { projectId: string; nodeId: string; sessionId: string }): Promise<void>
+        attach(input: { projectId: string; nodeId: string; sessionId: string }): Promise<boolean>
+        detach(input: { projectId: string; nodeId: string; sessionId: string }): Promise<boolean>
+        onOutput(listener: (event: { sessionId: string; sequence: number; data: string; occurredAt: string }) => void): () => void
+      }
+      readonly conversation: {
+        capture(input: { projectId: string; nodeId: string; providerId: string; conversationSessionId: string | null; destination: { kind: string; id: string }; instruction: string; selectedText: string }): Promise<Handoff>
+      }
       readonly navigation: { snapshot(): Promise<NavigationSnapshot>; command(input: NavigationCommand): Promise<NavigationResult>; onFlush(flush: () => Promise<void>, onCancel: () => void): () => void }
       readonly appearance: { apply(theme: 'light' | 'graphite' | 'true-black'): Promise<void> }
       readonly usage: { snapshot(): Promise<UsageSnapshot> }
+      readonly environment: {
+        snapshot(projectId: string): Promise<EnvironmentSnapshot>
+        activity(projectId: string): Promise<EnvironmentSnapshot['activity']>
+        interrupt(projectId: string, sessionId: string): Promise<void>
+        stop(projectId: string, sessionId: string): Promise<void>
+        log(projectId: string, sessionId: string): Promise<ManagedProcessLog>
+      }
+      readonly notifications: {
+        snapshot(projectId?: string | null): Promise<NotificationSnapshot>
+        markRead(notificationId: string): Promise<NotificationRecord>
+        markAllRead(projectId?: string | null): Promise<number>
+        saveGlobal(preferences: NotificationPreferences): Promise<NotificationPreferences>
+        saveProject(projectId: string, preferences: NotificationPreferences): Promise<NotificationPreferences>
+        useGlobal(projectId: string): Promise<boolean>
+        onChanged(listener: () => void): () => void
+        onToast(listener: (value: NotificationPresentation) => void): () => void
+        onDeepLink(listener: (value: { readonly notificationId: string; readonly deepLink: NotificationDeepLink }) => void): () => void
+      }
+      readonly permissions: {
+        snapshot(projectId?: string | null): Promise<{ readonly pending: PermissionRequest[]; readonly recent: PermissionRequest[]; readonly rules: PermissionRule[] }>
+        resolve(input: ResolvePermissionInput): Promise<PermissionRequest>
+        saveRule(input: SavePermissionRuleInput): Promise<PermissionRule>
+        removeRule(id: string): Promise<boolean>
+      }
+      readonly recovery: { snapshot(): Promise<RecoverySnapshot | null> }
+      readonly bundle: {
+        summary(projectId: string): Promise<ProjectBundleV1['manifest']>
+        exportProject(projectId: string): Promise<{ readonly path: string; readonly preview: { readonly projectName: string; readonly manifest: ProjectBundleV1['manifest']; readonly relinkRequired: number } } | null>
+        previewImport(authorityProjectId: string): Promise<{ readonly path: string; readonly preview: { readonly projectName: string; readonly manifest: ProjectBundleV1['manifest']; readonly relinkRequired: number } } | null>
+        importProject(authorityProjectId: string, sourcePath: string): Promise<Project | null>
+      }
       readonly runtime: {
         readonly appName: 'Nodus'
         readonly platform: NodeJS.Platform
@@ -47,9 +122,13 @@ declare global {
         createNode(input: CreateCanvasNodeInput): Promise<Node>
         updateNodeGeometry(input: UpdateCanvasNodeGeometryInput): Promise<Node>
         createConnection(input: CreateCanvasConnectionInput): Promise<Connection>
+        deleteConnection(input: DeleteCanvasConnectionInput): Promise<boolean>
+        updateConnection(input: UpdateCanvasConnectionInput): Promise<Connection>
       }
       readonly context: {
         createHandoff(input: CreateSurfaceHandoffInput): ReturnType<ContextHandoffService['create']>
+        previewHandoff(input: CreateSurfaceHandoffInput): ReturnType<ContextHandoffService['preview']>
+        confirmHandoff(input: ConfirmSurfaceHandoffInput): ReturnType<ContextHandoffService['confirm']>
         filesSnapshot(projectId: string, nodeId: string): Promise<readonly WorkspaceEntry[]>
         setFileSelection(input: SetFileSelectionInput): Promise<readonly FileSelection[]>
         getNote(projectId: string, nodeId: string): Promise<Note | null>
@@ -57,7 +136,33 @@ declare global {
         toggleChecklistItem(input: ToggleChecklistItemInput): Promise<Note>
         getDiagram(projectId: string, nodeId: string): Promise<Diagram | null>
         saveDiagram(input: SaveDiagramInput): Promise<Diagram>
+        chooseDiagramImage(projectId: string, nodeId: string): Promise<DiagramAssetReference | null>
+        diagramAssetData(projectId: string, nodeId: string, artifactRef: string): Promise<string>
         contextForNode(projectId: string, nodeId: string, ordinal?: number): Promise<readonly ContextSelection[]>
+        listSources(projectId: string): Promise<readonly Source[]>
+        createSource(input: CreateSourceInput): Promise<Source>
+        setSourceSelected(projectId: string, sourceId: string, selected: boolean): Promise<Source>
+        removeSource(projectId: string, sourceId: string): Promise<void>
+        inspectSource(projectId: string, sourceId: string): Promise<SourceInspection>
+        compileSources(projectId: string, sourceIds: readonly string[]): Promise<SourceCompilation>
+        listHandoffs(projectId: string): Promise<readonly Handoff[]>
+        handoffSnapshot(projectId: string, handoffId: string): Promise<ContextSnapshot>
+      }
+      readonly execution: {
+        catalog(): Promise<readonly { readonly capabilities: AdapterCapabilities; readonly availability: AvailabilityResult | null }[]>
+        profiles(projectId: string): Promise<readonly ExecutionProfile[]>
+        saveProfile(input: SaveExecutionProfileInput): Promise<ExecutionProfile>
+        deleteProfile(projectId: string, profileId: string): Promise<void>
+        note(projectId: string, noteId: string): Promise<{ readonly config: ExecutableNoteConfig | null; readonly items: readonly ExecutableChecklistItem[] }>
+        configureNote(input: ConfigureExecutableNoteInput): Promise<{ readonly config: ExecutableNoteConfig; readonly items: readonly ExecutableChecklistItem[] }>
+        transitionItem(input: TransitionExecutableItemInput): Promise<ExecutableChecklistItem>
+        previewItem(projectId: string, noteId: string, itemId: string): Promise<{ readonly previewId: string; readonly projectId: string; readonly noteId: string; readonly itemId: string; readonly instruction: string; readonly snapshot: ContextSnapshot; readonly executionConfig: RunExecutionConfigSnapshot; readonly advancePolicy: 'MANUAL' | 'ON_SUCCESS'; readonly expiresAt: string; readonly warnings: readonly string[] }>
+        executeItem(projectId: string, noteId: string, itemId: string, previewId: string): Promise<readonly ExecutableChecklistItem[]>
+        previewRun(input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string }): Promise<StructuredRunPreview>
+        startRun(projectId: string, previewId: string): Promise<StructuredRunHandle>
+        runDetail(projectId: string, runId: string): Promise<StructuredRunDetail | null>
+        runDiff(projectId: string, runId: string): Promise<string | null>
+        formatRunResult(projectId: string, runId: string): Promise<string>
       }
       readonly browser: {
         snapshot(projectId: string, nodeId: string): Promise<BrowserNodeSnapshot>

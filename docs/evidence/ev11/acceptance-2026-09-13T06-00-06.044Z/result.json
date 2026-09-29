@@ -1,0 +1,15 @@
+{
+  "status": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-13T06-00-06.044Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-ev11-acceptance-G5nRW0",
+  "checks": [
+    "Canvas → Focus → Canvas restores exact viewport and selection; unsaved Note draft remains attached to the same node"
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-13T06-00-06.044Z\\focus-note-graphite-comfortable.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-13T06-00-06.044Z\\failure.png"
+  ],
+  "pageErrors": [],
+  "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('article', { name: 'Conversation node', exact: true })\u001b[22m\n",
+  "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('article', { name: 'Conversation node', exact: true })\u001b[22m\n\n    at selectNode (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev11.mjs:54:16)\n    at async enterFocus (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev11.mjs:59:36)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/acceptance-ev11.mjs:103:12"
+}

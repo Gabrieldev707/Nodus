@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "checks": [
+    "approved sections; no Sessions/Favorites page",
+    "title / pin / new session / restore draft without canonical save",
+    "3 themes × 3 densities × expanded/rail; token density, no zoom"
+  ],
+  "errors": [],
+  "message": "Error: locator.fill: Error: strict mode violation: getByRole('combobox') resolved to 2 elements:\n    1) <select disabled aria-label=\"Connection destination\">…</select> aka getByLabel('Connection destination')\n    2) <input value=\"\" role=\"combobox\" aria-expanded=\"true\" aria-controls=\"command-results\" aria-activedescendant=\"command-0\" aria-label=\"Search commands, projects and sessions\" placeholder=\"Search commands, projects and sessions…\"/> aka getByRole('combobox', { name: 'Search commands, projects and' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('combobox')\u001b[22m\n"
+}

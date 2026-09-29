@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_POST_FACTO",
+  "scope": "Two exact synthetic temporary fixtures created by EV12-UX-CLOSURE-001 pre-repair and post-repair native attempts.",
+  "safetyCheck": "Both resolved absolute paths were verified to begin with the Windows temporary-directory root before recursive deletion.",
+  "targets": [
+    { "pathLabel": "pre-repair fixture", "existedBefore": true, "existsAfter": false },
+    { "pathLabel": "post-repair fixture", "existedBefore": true, "existsAfter": false }
+  ],
+  "nativeRelaunches": 0,
+  "runtimeDiagnosis": false,
+  "recoverable": false,
+  "materialRemoved": "Generated synthetic databases, profile data, and fixture files only."
+}

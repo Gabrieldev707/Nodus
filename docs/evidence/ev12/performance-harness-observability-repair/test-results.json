@@ -1,0 +1,31 @@
+{
+  "gate": "EV12 PERFORMANCE HARNESS OBSERVABILITY REPAIR",
+  "status": "PASS",
+  "method": "TDD_OFFLINE_ONLY",
+  "redStages": [
+    { "test": "observability contract module", "result": "EXPECTED_FAIL", "evidence": "ERR_MODULE_NOT_FOUND" },
+    { "test": "explicit GPU state", "result": "EXPECTED_FAIL", "evidence": "GPU_RESULT was undefined instead of NOT_STARTED" },
+    { "test": "adapter and validators", "result": "EXPECTED_FAIL", "tests": 42, "passed": 39, "failed": 3 },
+    { "test": "process tree summarizer", "result": "EXPECTED_FAIL", "evidence": "missing export" },
+    { "test": "single primary-error checkpoint", "result": "EXPECTED_FAIL", "tests": 20, "passed": 19, "failed": 1 },
+    { "test": "preflight cascade suppression", "result": "EXPECTED_FAIL", "tests": 35, "passed": 33, "failed": 2 }
+  ],
+  "finalHarnessSuite": {
+    "command": "node --test apps/desktop/scripts/ev12-performance-contract.test.mjs apps/desktop/scripts/ev12-performance-fixture.test.mjs apps/desktop/scripts/ev12-performance-observability.test.mjs apps/desktop/scripts/ev12-performance-runner.test.mjs apps/desktop/scripts/ev12-performance-native.test.mjs apps/desktop/scripts/ev12-performance-validity-native.test.mjs apps/desktop/scripts/validate-ev12-performance-harness.test.mjs apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs apps/desktop/scripts/ev12-native-launch-config.test.mjs apps/desktop/scripts/ev12-cdp-launch.test.mjs apps/desktop/scripts/ev12-native-gpu-policy.test.mjs",
+    "exitCode": 0,
+    "tests": 93,
+    "passed": 93,
+    "failed": 0,
+    "skipped": 0
+  },
+  "focusedLint": {
+    "command": "pnpm exec eslint <eight changed harness and test files>",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "newTests": 25,
+  "nativeExecutions": 0,
+  "electronLaunched": false,
+  "classificatoryBenchmark": "NOT_STARTED"
+}

@@ -1,6 +1,6 @@
 import type {
   BrowserSession, ContextUsageTotals, Handoff, HandoffContextItem, ProcessCounters, ProcessMetricsPort,
-  Project, TerminalSession, UsageSession, UsageSnapshot,
+  Project, Run, TerminalSession, UsageSession, UsageSnapshot,
 } from '@nodus/domain'
 
 type ContextMetrics = Pick<HandoffContextItem, 'type' | 'characters' | 'bytes' | 'estimatedTokens'>
@@ -13,6 +13,7 @@ function addContext(total: ContextUsageTotals, items: readonly ContextMetrics[])
   }), { ...total, handoffs: total.handoffs + 1 })
 }
 const liveStates = new Set(['CREATED', 'STARTING', 'ACTIVE', 'IDLE', 'STOPPING'])
+const activeRunStates = new Set(['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'])
 
 /** Local aggregate, no execution authority and no provider billing claims. */
 export class UsageService {
@@ -28,6 +29,7 @@ export class UsageService {
     browserProcesses(): readonly { readonly sessionId: string; readonly processId: number }[]
     listHandoffs(projectId: string): readonly Pick<Handoff, 'id' | 'sentAt'>[]
     contextMetrics(handoffId: string): readonly ContextMetrics[]
+    listRuns?(projectId: string): readonly Pick<Run, 'adapterId' | 'executionConfig' | 'status' | 'startedAt' | 'completedAt' | 'createdAt'>[]
     readonly sampler: ProcessMetricsPort
     readonly now?: () => number
     readonly logicalCpuCount?: number
@@ -41,6 +43,13 @@ export class UsageService {
     if (this.cached && this.now() - Date.parse(this.cached.sampledAt) < 5000) return Promise.resolve(this.cached)
     this.pending = this.collect().then((snapshot) => { this.cached = snapshot; return snapshot }).finally(() => { this.pending = null })
     return this.pending
+  }
+
+  /** UI read: return the last truthful sample immediately and refresh stale data in the background. */
+  latest(): Promise<UsageSnapshot> {
+    if (!this.cached) return this.snapshot()
+    if (this.now() - Date.parse(this.cached.sampledAt) >= 5000 && !this.pending) void this.snapshot().catch(() => undefined)
+    return Promise.resolve(this.cached)
   }
 
   private async collect(): Promise<UsageSnapshot> {
@@ -70,6 +79,22 @@ export class UsageService {
       }
       return { projectId: project.id, projectName: project.name, prepared, transferred, omittedEstimatedTokens: null }
     })
+    const runs = projects.map((project) => {
+      const values = this.dependencies.listRuns?.(project.id) ?? []
+      let active = 0; let completed = 0; let failed = 0; let interrupted = 0; let durationMs = 0
+      const executors = new Set<string>()
+      for (const run of values) {
+        if (activeRunStates.has(run.status)) active += 1
+        else if (run.status === 'COMPLETED') completed += 1
+        else if (run.status === 'FAILED') failed += 1
+        else if (run.status === 'INTERRUPTED') interrupted += 1
+        executors.add(run.executionConfig?.executorId ?? run.adapterId)
+        const started = Date.parse(run.startedAt ?? run.createdAt)
+        const ended = run.completedAt ? Date.parse(run.completedAt) : now
+        if (Number.isFinite(started) && Number.isFinite(ended)) durationMs += Math.max(0, ended - started)
+      }
+      return { projectId: project.id, projectName: project.name, total: values.length, active, completed, failed, interrupted, durationMs, executors: [...executors].sort() }
+    })
     const ids = [...new Set(sessions.flatMap((session) => session.processId === null ? [] : [session.processId]))]
     let counters: readonly ProcessCounters[] = []
     try { counters = await this.dependencies.sampler.sample(ids) } catch { /* Availability is explicit, never zero-filled. */ }
@@ -91,6 +116,6 @@ export class UsageService {
       return { ...session, ramBytes: value.ramBytes, peakRamBytes, cpuPercent }
     })
     for (const key of this.baselines.keys()) if (!liveKeys.has(key)) this.baselines.delete(key)
-    return { sampledAt: new Date(measuredAt).toISOString(), metricsAvailable: byPid.size > 0, sessions: measured, context }
+    return { sampledAt: new Date(measuredAt).toISOString(), metricsAvailable: byPid.size > 0, sessions: measured, runs, context }
   }
 }

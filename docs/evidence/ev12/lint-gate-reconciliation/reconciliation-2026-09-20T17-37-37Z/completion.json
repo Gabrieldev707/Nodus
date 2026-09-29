@@ -1,0 +1,56 @@
+{
+  "state": "BENCHMARK_COMPLETED",
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED",
+  "lintContract": "SCOPED_LINT_REQUIRED",
+  "globalLintRequiredForThisPhase": false,
+  "globalLintObserved": "FAIL_49_PREEXISTING_ERRORS",
+  "waiverUsed": false,
+  "currentChangeIntroducedLintRegression": false,
+  "automatedGates": {
+    "harnessAndPathSafetyTests": "PASS_116_OF_116",
+    "permissionIpcTests": "PASS_10_OF_10",
+    "desktopTypecheck": "PASS",
+    "authoritativeScopedLint": "PASS"
+  },
+  "aggregateHarnessSha256": "2c8b234a0ac3958569fb30b170f076cc93fb00ec92e0fe17a0aceca2a446e024",
+  "manifestFileCount": 28,
+  "pathSafety": {
+    "status": "PASS",
+    "casesPassed": 20,
+    "casesTotal": 20,
+    "evidence": "docs/evidence/ev12/native-certification-recovery/path-safety-2026-09-20T16-03-24.910Z/result.json"
+  },
+  "nativeHarnessRevalidation": {
+    "status": "PASS",
+    "classificatory": false,
+    "nativeRuns": 1,
+    "retries": 0,
+    "evidence": "docs/evidence/ev12/native-certification-recovery/harness-validity-2026-09-20T17-40-58.746Z/result.json"
+  },
+  "classificatoryEntryGate": "PASS",
+  "classificatoryPerformance": {
+    "status": "FAIL",
+    "executionValidity": "PASS",
+    "scenariosCompleted": 4,
+    "warmups": 4,
+    "measuredAttempts": 20,
+    "validMeasuredAttempts": 20,
+    "invalidAttempts": 0,
+    "replacementAttempts": 0,
+    "normativeStop": null,
+    "thresholdFailures": [
+      { "metric": "permissionCenterOpen", "thresholdMs": 250, "failedSamples": 5, "samples": 5 },
+      { "metric": "pendingRequestRender", "thresholdMs": 250, "failedSamples": 5, "samples": 5 },
+      { "metric": "activityAfterRecovery", "thresholdMs": 500, "failedSamples": 5, "samples": 5 }
+    ],
+    "evidence": "docs/evidence/ev12/native-certification-recovery/performance-2026-09-20T17-43-19.554Z/result.json"
+  },
+  "sourceChangedDuringBenchmark": false,
+  "productionChangedForThisReconciliation": false,
+  "thresholdsChanged": false,
+  "launcherChanged": false,
+  "oracleChanged": false,
+  "gpuPolicyChanged": false
+}

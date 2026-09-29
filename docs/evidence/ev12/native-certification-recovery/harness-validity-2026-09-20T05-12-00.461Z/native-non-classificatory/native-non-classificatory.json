@@ -1,0 +1,111 @@
+{
+  "gate": "EV12 PERFORMANCE NATIVE NON-CLASSIFICATORY VALIDATION",
+  "createdAt": "2026-09-20T05:12:23.501Z",
+  "nativeRunsExecuted": 1,
+  "retryCount": 0,
+  "classificatory": false,
+  "hostResult": "PASS",
+  "residualBeforeCount": 0,
+  "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+  "oracleReady": true,
+  "primaryError": null,
+  "adapterOutputValid": true,
+  "adapterValidity": {
+    "valid": true,
+    "errors": []
+  },
+  "collectorValidity": "PASS",
+  "counterValidity": "PASS",
+  "thresholdIntegrity": "PASS",
+  "measurementStartedAfterReadiness": true,
+  "clockId": "node-performance",
+  "gpuResult": "PRODUCT_DEFAULT_NO_FATAL_EXIT",
+  "hostBefore": [
+    {
+      "id": "cmd",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "powershell",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "hostAfter": [
+    {
+      "id": "cmd",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "powershell",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "cleanupResult": "FAIL",
+  "cleanupCount": 1,
+  "fixtureRemoved": false,
+  "cleanupError": {
+    "ERROR_TYPE": "Error",
+    "ERROR_MESSAGE": "EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-46v493\\primary'",
+    "ERROR_STACK": "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-46v493\\primary'",
+    "ERROR_STAGE": "FIXTURE_CLEANUP_STARTED",
+    "ERROR_TIMESTAMP": "2026-09-20T05:12:20.146Z",
+    "SOURCE_COMPONENT": "cleanup",
+    "SCENARIO": "permission-ui",
+    "LAST_SUCCESSFUL_CHECKPOINT": "FIXTURE_CLEANUP_STARTED"
+  },
+  "residualProcessCount": 0,
+  "residualAfter": [],
+  "launcherChanged": false,
+  "oracleChanged": false,
+  "sourceIdentityBefore": {
+    "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+  },
+  "sourceIdentityAfter": {
+    "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+  },
+  "stop": null,
+  "observabilityEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\harness-validity-2026-09-20T05-12-00.461Z\\native-non-classificatory\\native-observability.json",
+  "checkpointCount": 29,
+  "measurement": {
+    "scenario": "permission-ui",
+    "metrics": {
+      "permissionCenterOpen": 489.17269999999917,
+      "pendingRequestRender": 298.1454999999987
+    },
+    "timingMarkers": {
+      "permissionCenterOpen": {
+        "clockId": "node-performance",
+        "t0": 21841.2238,
+        "t1": 22330.3965
+      },
+      "pendingRequestRender": {
+        "clockId": "node-performance",
+        "t0": 22331.9458,
+        "t1": 22630.0913
+      }
+    },
+    "rawEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\harness-validity-2026-09-20T05-12-00.461Z\\native-non-classificatory\\raw\\native-non-classificatory-001\\permission-ui.json",
+    "observabilityEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\harness-validity-2026-09-20T05-12-00.461Z\\native-non-classificatory\\native-observability.json",
+    "classificatoryUse": "FORBIDDEN"
+  },
+  "status": "FAIL",
+  "reasons": [
+    "CLEANUP_INVALID"
+  ]
+}

@@ -40,10 +40,14 @@ describe('Gate 1 migrations', () => {
       'browser_observations',
       'browser_policies',
       'browser_sessions',
+      'bundle_references',
       'canvas_documents',
       'connections',
       'conversation_sessions',
       'diagrams',
+      'executable_checklist_items',
+      'executable_note_configs',
+      'execution_profiles',
       'file_selections',
       'handoff_context_items',
       'handoffs',
@@ -51,14 +55,20 @@ describe('Gate 1 migrations', () => {
       'navigation_state',
       'nodes',
       'notes',
+      'notification_settings',
+      'notification_sources',
+      'notifications',
       'permission_requests',
+      'permission_rules',
       'project_settings',
       'projects',
       'provider_settings',
+      'recovery_state',
       'resource_samples',
       'run_results',
       'runs',
       'schema_migrations',
+      'sources',
       'terminal_sessions',
       'work_sessions',
     ])
@@ -141,6 +151,27 @@ describe('repositories', () => {
     activity.insert(earlier)
 
     expect(activity.listByProject(later.projectId).map((item) => item.id)).toEqual([earlier.id, later.id])
+  })
+
+  it('bounds recent Activity in SQL and returns newest entries first', () => {
+    const database = createDatabase()
+    migrate(database)
+    const projects = new ProjectRepository(database.db)
+    const activity = new ActivityRepository(database.db)
+    const projectId = '9d74067e-3df0-44d2-b214-f9debf646c95'
+    projects.insert({
+      id: projectId, name: 'Nodus', workspacePath: 'C:/work/nodus', repository: null,
+      createdAt: '2026-09-04T04:00:00.000Z', updatedAt: '2026-09-04T04:00:00.000Z',
+    })
+    for (const [index, occurredAt] of ['2026-09-04T04:01:00.000Z', '2026-09-04T04:02:00.000Z', '2026-09-04T04:03:00.000Z'].entries()) {
+      activity.insert({
+        id: `10000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`, projectId,
+        type: 'RUN_STARTED', summary: `Run ${index + 1}`, entityType: 'Run', entityId: null,
+        metadata: {}, occurredAt,
+      })
+    }
+
+    expect(activity.listRecentByProject(projectId, 2).map((item) => item.summary)).toEqual(['Run 3', 'Run 2'])
   })
 
   it('persists terminal metadata, recovers active sessions as orphaned, and records resources', () => {

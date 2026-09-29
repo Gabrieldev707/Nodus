@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-09-14",
+  "scope": "EV12 smoke harness validity only",
+  "question": "Does the neutral wrapper preserve the same smoke test semantically and operationally, changing only the identity of the parent Node entrypoint?",
+  "verdict": "UNPROVEN",
+  "formalDecision": "EV12 NATIVE CERTIFICATION REMAINS BLOCKED",
+  "ev12Status": "FAIL / PENDING CERTIFICATION",
+  "harnessEquivalence": {
+    "sourceLevel": "YES",
+    "successfulSpawnBehavior": "YES",
+    "hostCompatibilityCausalEffect": "UNPROVEN",
+    "reason": "The fresh direct launcher reached NODUS_DESKTOP_READY in 3/3 attempts, so the required direct-FAIL versus wrapper-PASS differential could not be reproduced."
+  },
+  "direct": {
+    "freshAttempts": 3,
+    "ready": 3,
+    "mainExitCodes": [0, 0, 0],
+    "gpuProcessObserved": true,
+    "gpuDllNotFoundExitObserved": false,
+    "pageErrors": "NOT_SEPARATELY_INSTRUMENTED",
+    "instrumentedDurationMs": 13065,
+    "result": "PASS_DIAGNOSTIC_ONLY",
+    "evidence": [
+      "docs/evidence/ev1/smoke-2026-09-14T07-02-51.076Z/roundtrip.json",
+      "docs/evidence/ev12/smoke-harness-validity/process-tree-direct-2026-09-14T07-02-50.626Z/result.json"
+    ]
+  },
+  "wrapper": {
+    "freshAttempts": 6,
+    "ready": 6,
+    "mainExitCodes": [0, 0, 0, 0, 0, 0],
+    "gpuProcessObserved": true,
+    "gpuDllNotFoundExitObserved": false,
+    "pageErrors": "NOT_SEPARATELY_INSTRUMENTED",
+    "instrumentedDurationMsForThreeAttempts": 8769,
+    "result": "PASS_DIAGNOSTIC_ONLY",
+    "evidence": [
+      "docs/evidence/ev1/smoke-2026-09-14T07-03-04.964Z/roundtrip.json",
+      "docs/evidence/ev1/smoke-2026-09-14T07-06-57.087Z/roundtrip.json",
+      "docs/evidence/ev12/smoke-harness-validity/process-tree-wrapper-2026-09-14T07-03-04.724Z/result.json"
+    ]
+  },
+  "processTree": {
+    "directObserved": { "node": 1, "electronMain": 3, "gpu": 3, "utility": 3, "renderer": 3, "crashpad": 0 },
+    "wrapperObserved": { "node": 1, "electronMain": 3, "gpu": 3, "utility": 3, "renderer": 3, "crashpad": 0 },
+    "directFailTreeCaptured": false,
+    "limitation": "Both captured trees were successful; no fresh direct FAIL tree was available."
+  },
+  "gpuPolicy": {
+    "status": "VALID",
+    "hardwareAccelerationDisabled": false,
+    "gpuDisableFlagsAdded": false,
+    "angleOrSwiftShaderChanged": false,
+    "chromiumFeaturesChanged": false,
+    "sandboxChanged": false,
+    "softwareRasterizationChanged": false,
+    "gpuErrorsSuppressed": false,
+    "regressionTest": "PASS"
+  },
+  "hashes": {
+    "canonicalSmokeSha256": "53962F28A8CD0E34A55DC73DD07777DAE72DFD4F092F7E041A60877BE4DDD272",
+    "neutralWrapperSha256": "81183E027BC682680F607F5E32017DF1276917E04C40375223BED87C3A7CB239"
+  },
+  "productChanged": false,
+  "canonicalHarnessChanged": false,
+  "neutralWrapperAdopted": false,
+  "historicalFailuresReclassified": false,
+  "ev13Started": false,
+  "ev14Started": false
+}

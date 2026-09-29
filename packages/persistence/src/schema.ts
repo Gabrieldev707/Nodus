@@ -7,12 +7,25 @@ import type {
   HandoffStatus,
   Handoff,
   HandoffContextItem,
+  ExecutionProfile,
+  ExecutableNoteConfig,
+  ExecutableChecklistItem,
+  Source,
   DiagramElement,
   DiagramEdge,
   NodeType,
   PermissionStatus,
+  PermissionCapability,
+  PermissionDecision,
+  PermissionScope,
+  RecoverySummary,
   RunStatus,
+  RunExecutionConfigSnapshot,
   TerminalSessionStatus,
+  NotificationDeepLink,
+  NotificationPreferences,
+  NotificationSeverity,
+  BundleReference,
 } from '@nodus/domain'
 import { integer, real, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 
@@ -88,6 +101,7 @@ export const handoffContextItems = sqliteTable('handoff_context_items', {
   source: text('source', { mode: 'json' }).$type<HandoffContextItem['source']>().notNull(),
   content: text('content').notNull(), characters: integer('characters').notNull(), bytes: integer('bytes').notNull(),
   estimatedTokens: integer('estimated_tokens'), createdAt: text('created_at').notNull(),
+  contentArtifact: text('content_artifact'), contentSha256: text('content_sha256'),
 })
 
 export const runs = sqliteTable('runs', {
@@ -97,6 +111,16 @@ export const runs = sqliteTable('runs', {
   status: text('status').$type<RunStatus>().notNull(), startedAt: text('started_at'), completedAt: text('completed_at'),
   exitCode: integer('exit_code'), logPath: text('log_path').notNull(),
   metadata: text('metadata', { mode: 'json' }).$type<Readonly<Record<string, unknown>>>().notNull(),
+  executionConfig: text('execution_config', { mode: 'json' }).$type<RunExecutionConfigSnapshot | null>(),
+  createdAt: text('created_at').notNull(), updatedAt: text('updated_at').notNull(),
+})
+
+export const executionProfiles = sqliteTable('execution_profiles', {
+  id: text('id').primaryKey(), projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
+  name: text('name').notNull(), kind: text('kind').$type<ExecutionProfile['kind']>().notNull(),
+  executorId: text('executor_id').notNull(), model: text('model'), reasoningMode: text('reasoning_mode'),
+  sandboxMode: text('sandbox_mode'), permissionMode: text('permission_mode'),
+  isDefault: integer('is_default', { mode: 'boolean' }).notNull(), version: integer('version').notNull(),
   createdAt: text('created_at').notNull(), updatedAt: text('updated_at').notNull(),
 })
 
@@ -116,8 +140,19 @@ export const activityEvents = sqliteTable('activity_events', {
 export const permissionRequests = sqliteTable('permission_requests', {
   id: text('id').primaryKey(), projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
   runId: text('run_id').references(() => runs.id, { onDelete: 'set null' }), sessionId: text('session_id').references(() => terminalSessions.id, { onDelete: 'set null' }),
-  capability: text('capability').notNull(), resource: text('resource').notNull(), reason: text('reason').notNull(),
-  status: text('status').$type<PermissionStatus>().notNull(), createdAt: text('created_at').notNull(), resolvedAt: text('resolved_at'),
+  workSessionId: text('work_session_id'), nodeId: text('node_id').references(() => nodes.id, { onDelete: 'set null' }),
+  capability: text('capability').$type<PermissionCapability>().notNull(), resource: text('resource').notNull(), action: text('action').notNull(), reason: text('reason').notNull(), intentKey: text('intent_key'),
+  status: text('status').$type<PermissionStatus>().notNull(), decisionScope: text('decision_scope').$type<PermissionScope>(), resolvedByRuleId: text('resolved_by_rule_id'), createdAt: text('created_at').notNull(), resolvedAt: text('resolved_at'),
+})
+
+export const permissionRules = sqliteTable('permission_rules', {
+  id: text('id').primaryKey(), capability: text('capability').$type<PermissionCapability>().notNull(), decision: text('decision').$type<PermissionDecision>().notNull(),
+  scope: text('scope').$type<PermissionScope>().notNull(), scopeId: text('scope_id'), scopeKey: text('scope_key').notNull(), createdAt: text('created_at').notNull(), updatedAt: text('updated_at').notNull(),
+})
+
+export const recoveryState = sqliteTable('recovery_state', {
+  id: integer('id').primaryKey(), epoch: integer('epoch').notNull(), state: text('state').$type<'RUNNING' | 'CLEAN'>().notNull(),
+  startedAt: text('started_at').notNull(), cleanAt: text('clean_at'), summary: text('summary', { mode: 'json' }).$type<RecoverySummary | null>(),
 })
 
 export const resourceSamples = sqliteTable('resource_samples', {
@@ -144,6 +179,16 @@ export const fileSelections = sqliteTable('file_selections', {
   createdAt: text('created_at').notNull(),
 }, (table) => [uniqueIndex('file_selections_scope_path_idx').on(table.projectId, table.nodeId, table.path)])
 
+export const bundleReferences = sqliteTable('bundle_references', {
+  id: text('id').primaryKey(),
+  projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
+  nodeId: text('node_id').notNull().references(() => nodes.id, { onDelete: 'cascade' }),
+  kind: text('kind').$type<BundleReference['kind']>().notNull(),
+  classification: text('classification').$type<BundleReference['classification']>().notNull(),
+  path: text('path'), externalLabel: text('external_label'),
+  relinkRequired: integer('relink_required', { mode: 'boolean' }).notNull(),
+})
+
 export const notes = sqliteTable('notes', {
   id: text('id').primaryKey(),
   projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
@@ -154,6 +199,22 @@ export const notes = sqliteTable('notes', {
   updatedAt: text('updated_at').notNull(),
 }, (table) => [uniqueIndex('notes_project_node_idx').on(table.projectId, table.nodeId)])
 
+export const executableNoteConfigs = sqliteTable('executable_note_configs', {
+  noteId: text('note_id').primaryKey().references(() => notes.id, { onDelete: 'cascade' }),
+  projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
+  enabled: integer('enabled', { mode: 'boolean' }).notNull(), profileId: text('profile_id').references(() => executionProfiles.id, { onDelete: 'set null' }),
+  advancePolicy: text('advance_policy').$type<ExecutableNoteConfig['advancePolicy']>().notNull(), updatedAt: text('updated_at').notNull(),
+})
+
+export const executableChecklistItems = sqliteTable('executable_checklist_items', {
+  id: text('id').primaryKey(), noteId: text('note_id').notNull().references(() => notes.id, { onDelete: 'cascade' }),
+  projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }), identityKey: text('identity_key').notNull(),
+  ordinal: integer('ordinal').notNull(), text: text('text').notNull(), status: text('status').$type<ExecutableChecklistItem['status']>().notNull(),
+  active: integer('active', { mode: 'boolean' }).notNull(), runId: text('run_id').references(() => runs.id, { onDelete: 'set null' }),
+  handoffId: text('handoff_id').references(() => handoffs.id, { onDelete: 'set null' }), lastReason: text('last_reason'),
+  createdAt: text('created_at').notNull(), updatedAt: text('updated_at').notNull(),
+}, (table) => [uniqueIndex('executable_items_note_identity_idx').on(table.noteId, table.identityKey)])
+
 export const diagrams = sqliteTable('diagrams', {
   id: text('id').primaryKey(),
   projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
@@ -161,13 +222,51 @@ export const diagrams = sqliteTable('diagrams', {
   title: text('title').notNull(),
   elements: text('elements', { mode: 'json' }).$type<readonly DiagramElement[]>().notNull(),
   edges: text('edges', { mode: 'json' }).$type<readonly DiagramEdge[]>().notNull(),
+  formatVersion: integer('format_version').notNull().default(1),
   version: integer('version').notNull(),
   createdAt: text('created_at').notNull(),
   updatedAt: text('updated_at').notNull(),
 }, (table) => [uniqueIndex('diagrams_project_node_idx').on(table.projectId, table.nodeId)])
 
+export const sources = sqliteTable('sources', {
+  id: text('id').primaryKey(),
+  projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
+  type: text('type').$type<Source['type']>().notNull(), origin: text('origin').notNull(), identityKey: text('identity_key').notNull(),
+  locator: text('locator', { mode: 'json' }).$type<Source['locator']>().notNull(),
+  metadata: text('metadata', { mode: 'json' }).$type<Source['metadata']>().notNull(),
+  trust: text('trust').$type<Source['trust']>().notNull(), referenceMode: text('reference_mode').$type<Source['referenceMode']>().notNull(),
+  selected: integer('selected', { mode: 'boolean' }).notNull(), payload: text('payload'), payloadArtifact: text('payload_artifact'),
+  payloadSha256: text('payload_sha256'), payloadBytes: integer('payload_bytes'), baselineSha256: text('baseline_sha256'), baselineBytes: integer('baseline_bytes'),
+  createdAt: text('created_at').notNull(), updatedAt: text('updated_at').notNull(),
+}, (table) => [uniqueIndex('sources_project_identity_idx').on(table.projectId, table.identityKey)])
+
+export const notifications = sqliteTable('notifications', {
+  id: text('id').primaryKey(),
+  projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
+  severity: text('severity').$type<NotificationSeverity>().notNull(),
+  title: text('title').notNull(), body: text('body').notNull(), readAt: text('read_at'),
+  groupKey: text('group_key').notNull(), groupCount: integer('group_count').notNull(),
+  deepLink: text('deep_link', { mode: 'json' }).$type<NotificationDeepLink>().notNull(),
+  sourceEventType: text('source_event_type').notNull(), sourceEventFingerprint: text('source_event_fingerprint').notNull(),
+  occurredAt: text('occurred_at').notNull(), updatedAt: text('updated_at').notNull(), presentedAt: text('presented_at'),
+})
+
+export const notificationSources = sqliteTable('notification_sources', {
+  fingerprint: text('fingerprint').primaryKey(),
+  notificationId: text('notification_id').notNull().references(() => notifications.id, { onDelete: 'cascade' }),
+  eventType: text('event_type').notNull(), occurredAt: text('occurred_at').notNull(),
+})
+
+export const notificationSettings = sqliteTable('notification_settings', {
+  scopeKey: text('scope_key').primaryKey(), projectId: text('project_id').references(() => projects.id, { onDelete: 'cascade' }),
+  value: text('value', { mode: 'json' }).$type<NotificationPreferences>().notNull(), updatedAt: text('updated_at').notNull(),
+})
+
 export const schema = {
   projects, nodes, connections, conversationSessions, terminalSessions, browserSessions, handoffs,
   handoffContextItems, runs, runResults, activityEvents, permissionRequests, resourceSamples,
-  projectSettings, providerSettings, fileSelections, notes, diagrams, browserPolicies, browserObservations,
+  projectSettings, providerSettings, fileSelections, bundleReferences, notes, diagrams, sources, browserPolicies, browserObservations,
+  executionProfiles, executableNoteConfigs, executableChecklistItems,
+  notifications, notificationSources, notificationSettings,
+  permissionRules, recoveryState,
 }

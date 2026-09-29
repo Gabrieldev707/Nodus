@@ -1,9 +1,10 @@
 import { createCoreApplication, type CoreApplication } from '@nodus/core'
 import { app, BrowserWindow, dialog, ipcMain, Notification, type IpcMainInvokeEvent } from 'electron'
-import { basename, dirname, join } from 'node:path'
+import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tmpdir } from 'node:os'
 import { startEv3RuntimeFixture } from './ev3-runtime-fixture.js'
+import { ensureEv12Fixture } from './ev12-fixture.js'
 
 import {
   createMainWindowOptions,
@@ -21,6 +22,13 @@ import { themePalettes } from '../shared/theme-palette.js'
 import { registerNavigationIpc } from './navigation-ipc.js'
 import { registerCanvasStructureIpc } from './canvas-structure-ipc.js'
 import { ContinuityCloseGate } from './continuity-close.js'
+import { registerTerminalIpc } from './terminal-ipc.js'
+import { registerConversationIpc } from './conversation-ipc.js'
+import { registerExecutionIpc } from './execution-ipc.js'
+import { registerEnvironmentIpc } from './environment-ipc.js'
+import { registerNotificationIpc } from './notification-ipc.js'
+import { createNativeNotificationDelivery } from './notification-native.js'
+import { registerEv12Ipc } from './ev12-ipc.js'
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url))
 const preloadPath = join(currentDirectory, '..', 'preload', 'index.cjs')
@@ -31,6 +39,16 @@ let core: CoreApplication | null = null
 let mainWindow: BrowserWindow | null = null
 let shutdownComplete = false
 let shutdownStarted = false
+
+function ev12FixtureDialogPath(key: 'NODUS_EV12_EXPORT_PATH' | 'NODUS_EV12_IMPORT_PATH' | 'NODUS_EV12_WORKSPACE_PATH'): string | null {
+  if (process.env['NODUS_EV12_FIXTURE'] !== '1') return null
+  const configured = process.env[key]
+  if (!configured) throw new Error(`Missing ${key} for synthetic EV12 fixture`)
+  const absolute = resolve(configured)
+  const local = relative(process.cwd(), absolute)
+  if (!local || local.startsWith('..') || isAbsolute(local)) throw new Error(`${key} must remain inside the synthetic EV12 workspace`)
+  return absolute
+}
 let disposeCanvasIpc: (() => void) | null = null
 let disposeContextIpc: (() => void) | null = null
 let disposeBrowserIpc: (() => void) | null = null
@@ -38,6 +56,12 @@ let disposeUsageIpc: (() => void) | null = null
 let disposeAppearanceIpc: (() => void) | null = null
 let disposeNavigationIpc: (() => void) | null = null
 let disposeCanvasStructureIpc: (() => void) | null = null
+let disposeTerminalIpc: (() => void) | null = null
+let disposeConversationIpc: (() => void) | null = null
+let disposeExecutionIpc: (() => void) | null = null
+let disposeEnvironmentIpc: (() => void) | null = null
+let disposeNotificationIpc: (() => void) | null = null
+let disposeEv12Ipc: (() => void) | null = null
 let flushBeforeClose: (() => Promise<boolean>) | null = null
 
 function requireCore(): CoreApplication {
@@ -94,9 +118,30 @@ async function createMainWindow(): Promise<BrowserWindow> {
     return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame
   })
   disposeUsageIpc?.()
-  disposeUsageIpc = registerUsageIpc(ipcMain, requireCore().usageService, (event) =>
+  disposeUsageIpc = registerUsageIpc(ipcMain, { snapshot: () => requireCore().usageService.latest() }, (event) =>
     (event as IpcMainInvokeEvent).sender === window.webContents,
   )
+  disposeEnvironmentIpc?.()
+  disposeEnvironmentIpc = registerEnvironmentIpc(ipcMain, requireCore().environmentService, event => {
+    const incoming = event as IpcMainInvokeEvent
+    return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame
+  })
+  disposeNotificationIpc?.()
+  disposeNotificationIpc = registerNotificationIpc(ipcMain, requireCore().notificationService, event => {
+    const incoming = event as IpcMainInvokeEvent
+    return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame
+  })
+  disposeEv12Ipc?.()
+  disposeEv12Ipc = registerEv12Ipc(ipcMain, { permissions: requireCore().permissionService, recovery: requireCore().recoveryService, bundles: requireCore().projectBundleService }, {
+    exportPath: async projectId => {
+      const fixturePath = ev12FixtureDialogPath('NODUS_EV12_EXPORT_PATH'); if (fixturePath) return fixturePath
+      const project = requireCore().repositories.projects.get(projectId); if (!project) throw new Error('Project not found')
+      const selected = await dialog.showSaveDialog(window, { title: 'Export Nodus project', defaultPath: `${project.name.replace(/[^A-Za-z0-9._-]+/gu, '-')}.nodus`, filters: [{ name: 'Nodus Project', extensions: ['nodus'] }] })
+      return selected.canceled ? null : selected.filePath ?? null
+    },
+    importPath: async () => { const fixturePath = ev12FixtureDialogPath('NODUS_EV12_IMPORT_PATH'); if (fixturePath) return fixturePath; const selected = await dialog.showOpenDialog(window, { title: 'Choose Nodus project bundle', properties: ['openFile'], filters: [{ name: 'Nodus Project', extensions: ['nodus'] }] }); return selected.canceled ? null : selected.filePaths[0] ?? null },
+    workspacePath: async () => { const fixturePath = ev12FixtureDialogPath('NODUS_EV12_WORKSPACE_PATH'); if (fixturePath) return fixturePath; const selected = await dialog.showOpenDialog(window, { title: 'Choose workspace for imported project', properties: ['openDirectory', 'createDirectory'] }); return selected.canceled ? null : selected.filePaths[0] ?? null },
+  }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeCanvasIpc?.()
   disposeCanvasIpc = registerCanvasIpc(ipcMain, {
     listProjects: () => requireCore().projectService.list(),
@@ -113,16 +158,69 @@ async function createMainWindow(): Promise<BrowserWindow> {
     createNode: (input) => requireCore().canvasService.createNode(input),
     updateNodeGeometry: (input) => requireCore().canvasService.updateNodeGeometry(input),
     createConnection: (input) => requireCore().canvasService.createConnection(input),
+    deleteConnection: (input) => requireCore().canvasService.deleteConnection(input),
+    updateConnection: (input) => requireCore().canvasService.updateConnection(input),
   }, (event) => (event as IpcMainInvokeEvent).sender === window.webContents)
+  const terminalScope = (projectId: string, nodeId: string, sessionId?: string) => {
+    const application = requireCore(); const project = application.repositories.projects.get(projectId); const node = application.repositories.nodes.get(nodeId)
+    if (!project || !node || node.projectId !== projectId || node.type !== 'TERMINAL') throw new Error('Terminal node not found in project')
+    const session = sessionId ? application.repositories.terminals.get(sessionId) : null
+    if (sessionId && (!session || session.projectId !== projectId || session.nodeId !== nodeId)) throw new Error('Terminal session not found for node')
+    return { application, project, session }
+  }
+  disposeTerminalIpc?.()
+  disposeTerminalIpc = registerTerminalIpc(ipcMain, {
+    snapshot: (projectId, nodeId) => {
+      const { application } = terminalScope(projectId, nodeId)
+      const sessions = application.repositories.terminals.listByProject(projectId).filter(session => session.nodeId === nodeId)
+      const session = sessions.at(-1) ?? null
+      let scrollback = ''
+      if (session && application.terminals.listLive().some(candidate => candidate.id === session.id)) scrollback = application.terminals.getScrollback(session.id)
+      return { session, scrollback }
+    },
+    start: async (projectId, nodeId, columns, rows) => {
+      const { application, project } = terminalScope(projectId, nodeId)
+      if (application.terminals.listLive().some(session => session.projectId === projectId && session.nodeId === nodeId)) throw new Error('Terminal node already has a live session')
+      return application.terminalActions.start({ projectId, nodeId, cwd: project.workspacePath, columns, rows })
+    },
+    write: (projectId, nodeId, sessionId, data) => { const { application } = terminalScope(projectId, nodeId, sessionId); application.terminals.write(sessionId, data) },
+    resize: (projectId, nodeId, sessionId, columns, rows) => { const { application } = terminalScope(projectId, nodeId, sessionId); application.terminals.resize(sessionId, columns, rows) },
+    interrupt: async (projectId, nodeId, sessionId) => { const { application } = terminalScope(projectId, nodeId, sessionId); await application.terminalActions.interrupt(sessionId) },
+    stop: async (projectId, nodeId, sessionId) => { const { application } = terminalScope(projectId, nodeId, sessionId); await application.terminalActions.stop(sessionId) },
+    observe: (projectId, nodeId, sessionId) => { const { application } = terminalScope(projectId, nodeId, sessionId); return application.terminals.outputStream(sessionId) },
+  }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
+  disposeConversationIpc?.()
+  disposeConversationIpc = registerConversationIpc(ipcMain, {
+    capture: (input) => requireCore().conversationNodes.capture(input),
+  }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
+  disposeExecutionIpc?.()
+  disposeExecutionIpc = registerExecutionIpc(ipcMain, requireCore().execution, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeContextIpc?.()
   disposeContextIpc = registerContextIpc(ipcMain, requireCore().contextSurfaces, (event) =>
     (event as IpcMainInvokeEvent).sender === window.webContents,
     (input) => requireCore().contextHandoffs.create(input),
+    requireCore().contextHandoffs,
+    async () => {
+      const selected = await dialog.showOpenDialog(window, {
+        title: 'Add image to Diagram', properties: ['openFile'],
+        filters: [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif'] }],
+      })
+      return selected.canceled ? null : selected.filePaths[0] ?? null
+    },
+    requireCore().sources,
+    {
+      list: (projectId) => requireCore().repositories.handoffs.listByProject(projectId),
+      snapshot: (projectId, handoffId) => {
+        const handoff = requireCore().repositories.handoffs.get(handoffId)
+        if (!handoff || handoff.projectId !== projectId) throw new Error('Handoff not found in project')
+        return requireCore().handoffService.snapshot(handoffId)
+      },
+    },
   )
 
   window.webContents.setWindowOpenHandler(rejectWindowOpen)
   disposeBrowserIpc?.()
-  disposeBrowserIpc = registerBrowserIpc(ipcMain, requireCore().browserService, (event) =>
+  disposeBrowserIpc = registerBrowserIpc(ipcMain, requireCore().browserActions, (event) =>
     (event as IpcMainInvokeEvent).sender === window.webContents,
   )
   window.webContents.on('will-navigate', (event, target) => {
@@ -141,6 +239,12 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeNavigationIpc = null
       disposeCanvasStructureIpc?.()
       disposeCanvasStructureIpc = null
+      disposeTerminalIpc?.()
+      disposeTerminalIpc = null
+      disposeConversationIpc?.()
+      disposeConversationIpc = null
+      disposeExecutionIpc?.()
+      disposeExecutionIpc = null
       disposeAppearanceIpc?.()
       disposeAppearanceIpc = null
       disposeCanvasIpc?.()
@@ -151,6 +255,12 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeBrowserIpc = null
       disposeUsageIpc?.()
       disposeUsageIpc = null
+      disposeEnvironmentIpc?.()
+      disposeEnvironmentIpc = null
+      disposeNotificationIpc?.()
+      disposeNotificationIpc = null
+      disposeEv12Ipc?.()
+      disposeEv12Ipc = null
     }
   })
 
@@ -182,19 +292,39 @@ async function createMainWindow(): Promise<BrowserWindow> {
 
 app.whenReady().then(async () => {
   const databasePath = process.env['NODUS_DATA_PATH'] ?? join(app.getPath('userData'), 'nodus.sqlite')
+  const syntheticEv12 = process.env['NODUS_EV12_FIXTURE'] === '1'
+  const nativeNotification = createNativeNotificationDelivery({
+    supported: () => Notification.isSupported(),
+    create: options => new Notification(options),
+    reveal: () => {
+      if (!mainWindow || mainWindow.isDestroyed()) return
+      if (mainWindow.isMinimized()) mainWindow.restore()
+      if (!mainWindow.isVisible()) mainWindow.show()
+      mainWindow.focus()
+    },
+    open: (notificationId, deepLink) => {
+      if (!mainWindow || mainWindow.isDestroyed()) return
+      mainWindow.webContents.send('nodus:notifications:deep-link', { notificationId, deepLink })
+    },
+  })
   core = createCoreApplication({
     databasePath,
     browser: new ElectronBrowserRuntime(),
-    notifications: {
-      notify({ title, body }) {
-        if (Notification.isSupported()) new Notification({ title, body }).show()
-      },
+    notificationCapabilities: {
+      nativeSupported: syntheticEv12 ? false : Notification.isSupported(), soundSupported: syntheticEv12 ? false : Notification.isSupported(),
+      osDndObservable: false, conversationResponseSupported: false, localOnly: true,
+    },
+    notificationPresentation: {
+      changed(record) { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('nodus:notifications:changed', record) },
+      toast(value) { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send('nodus:notifications:toast', value) },
+      native: syntheticEv12 ? () => undefined : nativeNotification,
     },
   })
   core.start()
   if (process.env['NODUS_CANVAS_FIXTURE'] === '1') {
     await ensureCanvasFixture(core, process.cwd())
     if (process.env['NODUS_EV3_PTY_NODE']) startEv3RuntimeFixture(core, app.isPackaged, process.cwd(), tmpdir(), process.env['NODUS_EV3_PTY_NODE'])
+    if (process.env['NODUS_EV12_FIXTURE'] === '1') await ensureEv12Fixture(core, app.isPackaged, process.cwd(), tmpdir(), databasePath)
   }
   await createMainWindow()
 
@@ -225,11 +355,21 @@ app.on('before-quit', (event) => {
       disposeCanvasIpc = null
       disposeContextIpc?.()
       disposeContextIpc = null
+      disposeTerminalIpc?.()
+      disposeTerminalIpc = null
+      disposeConversationIpc?.()
+      disposeConversationIpc = null
       shutdownComplete = true
       disposeBrowserIpc?.()
       disposeBrowserIpc = null
       disposeUsageIpc?.()
       disposeUsageIpc = null
+      disposeEnvironmentIpc?.()
+      disposeEnvironmentIpc = null
+      disposeNotificationIpc?.()
+      disposeNotificationIpc = null
+      disposeEv12Ipc?.()
+      disposeEv12Ipc = null
       app.quit()
     })()
   }

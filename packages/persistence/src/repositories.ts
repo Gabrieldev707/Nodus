@@ -14,12 +14,18 @@ import type {
   ResourceSample,
   Run,
   RunResult,
+  Source,
   RunStatus,
   TerminalSession,
   TerminalSessionStatus,
+  ExecutionProfile,
+  ExecutableNoteConfig,
+  ExecutableChecklistItem,
+  NotificationPreferences,
+  NotificationRecord,
 } from '@nodus/domain'
-import { transitionHandoff, transitionRun } from '@nodus/domain'
-import { and, asc, eq, inArray } from 'drizzle-orm'
+import { defaultNotificationPreferences, notificationDeepLinkSchema, notificationPreferencesSchema, notificationSeveritySchema, transitionHandoff, transitionRun } from '@nodus/domain'
+import { and, asc, desc, eq, gte, inArray, isNull } from 'drizzle-orm'
 
 import type { NodusOrm } from './database.js'
 import {
@@ -38,8 +44,130 @@ import {
   resourceSamples,
   runResults,
   runs,
+  sources,
   terminalSessions,
+  executionProfiles,
+  executableNoteConfigs,
+  executableChecklistItems,
+  notifications,
+  notificationSources,
+  notificationSettings,
 } from './schema.js'
+
+type StoredNotification = typeof notifications.$inferSelect
+function restoreNotification(row: StoredNotification, sourceAvailable: boolean): NotificationRecord {
+  const eventType = row.sourceEventType.trim() || 'UNKNOWN'
+  const severity = notificationSeveritySchema.safeParse(row.severity)
+  const deepLink = notificationDeepLinkSchema.safeParse(row.deepLink)
+  return {
+    ...row,
+    severity: severity.success ? severity.data : 'warning',
+    sourceEventType: eventType,
+    sourceEventAvailable: sourceAvailable && eventType !== 'UNKNOWN',
+    deepLink: deepLink.success ? deepLink.data : {
+      projectId: row.projectId, workSessionId: null, nodeId: null, runId: null, terminalSessionId: null,
+      handoffId: null, noteId: null, checklistItemId: null, permissionRequestId: null,
+      activityEventId: null, fallback: 'HISTORICAL',
+    },
+  }
+}
+
+export class NotificationRepository {
+  constructor(private readonly db: NodusOrm) {}
+
+  project(record: NotificationRecord, source: Readonly<{ fingerprint: string; eventType: string; occurredAt: string }>, groupAfter: string): Readonly<{ record: NotificationRecord; created: boolean; grouped: boolean }> {
+    return this.db.transaction(() => {
+      const seen = this.db.select().from(notificationSources).where(eq(notificationSources.fingerprint, source.fingerprint)).get()
+      if (seen) {
+        const existing = this.get(seen.notificationId)
+        if (!existing) throw new Error('Notification source points to missing notification')
+        return { record: existing, created: false, grouped: false }
+      }
+      const group = this.db.select().from(notifications).where(and(
+        eq(notifications.projectId, record.projectId), eq(notifications.groupKey, record.groupKey), gte(notifications.updatedAt, groupAfter),
+      )).orderBy(desc(notifications.updatedAt), desc(notifications.id)).limit(1).get()
+      if (group) {
+        this.db.update(notifications).set({
+          severity: record.severity, title: record.title, body: record.body,
+          groupCount: group.groupCount + 1, deepLink: record.deepLink,
+          sourceEventType: source.eventType, sourceEventFingerprint: source.fingerprint, updatedAt: record.updatedAt,
+        }).where(eq(notifications.id, group.id)).run()
+        this.db.insert(notificationSources).values({ ...source, notificationId: group.id }).run()
+        return { record: this.get(group.id)!, created: false, grouped: true }
+      }
+      const { sourceEventAvailable, ...stored } = record
+      void sourceEventAvailable
+      this.db.insert(notifications).values(stored).run()
+      this.db.insert(notificationSources).values({ ...source, notificationId: record.id }).run()
+      return { record: this.get(record.id)!, created: true, grouped: false }
+    })
+  }
+
+  get(id: string): NotificationRecord | null {
+    const row = this.db.select().from(notifications).where(eq(notifications.id, id)).get()
+    if (!row) return null
+    const source = this.db.select().from(notificationSources).where(eq(notificationSources.fingerprint, row.sourceEventFingerprint)).get()
+    return restoreNotification(row, Boolean(source && source.eventType === row.sourceEventType))
+  }
+
+  list(input: Readonly<{ projectId?: string | null; limit: number }>): NotificationRecord[] {
+    if (!Number.isSafeInteger(input.limit) || input.limit < 1 || input.limit > 500) throw new Error('Notification limit must be between 1 and 500')
+    const rows = input.projectId
+      ? this.db.select().from(notifications).where(eq(notifications.projectId, input.projectId)).orderBy(desc(notifications.updatedAt), desc(notifications.id)).limit(input.limit).all()
+      : this.db.select().from(notifications).orderBy(desc(notifications.updatedAt), desc(notifications.id)).limit(input.limit).all()
+    return rows.map(row => {
+      const source = this.db.select().from(notificationSources).where(eq(notificationSources.fingerprint, row.sourceEventFingerprint)).get()
+      return restoreNotification(row, Boolean(source && source.eventType === row.sourceEventType))
+    })
+  }
+
+  sourceCount(notificationId: string): number { return this.db.select().from(notificationSources).where(eq(notificationSources.notificationId, notificationId)).all().length }
+
+  unreadCount(projectId?: string | null): number {
+    return (projectId
+      ? this.db.select({ id: notifications.id }).from(notifications).where(and(eq(notifications.projectId, projectId), isNull(notifications.readAt))).all()
+      : this.db.select({ id: notifications.id }).from(notifications).where(isNull(notifications.readAt)).all()).length
+  }
+
+  markRead(id: string, readAt: string): NotificationRecord {
+    if (!this.db.update(notifications).set({ readAt }).where(eq(notifications.id, id)).run().changes) throw new Error('Notification not found')
+    return this.get(id)!
+  }
+
+  markAllRead(projectId: string | null, readAt: string): number {
+    const where = projectId ? and(eq(notifications.projectId, projectId), isNull(notifications.readAt)) : isNull(notifications.readAt)
+    return Number(this.db.update(notifications).set({ readAt }).where(where).run().changes)
+  }
+
+  markPresented(id: string, presentedAt: string): NotificationRecord {
+    if (!this.db.update(notifications).set({ presentedAt }).where(eq(notifications.id, id)).run().changes) throw new Error('Notification not found')
+    return this.get(id)!
+  }
+
+  globalPreferences(): NotificationPreferences {
+    const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, 'GLOBAL')).get()
+    return row ? notificationPreferencesSchema.parse(row.value) : defaultNotificationPreferences()
+  }
+  projectOverride(projectId: string): NotificationPreferences | null {
+    const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, `PROJECT:${projectId}`)).get()
+    return row ? notificationPreferencesSchema.parse(row.value) : null
+  }
+  effectivePreferences(projectId: string): Readonly<{ source: 'GLOBAL' | 'PROJECT'; preferences: NotificationPreferences }> {
+    const override = this.projectOverride(projectId)
+    return override ? { source: 'PROJECT', preferences: override } : { source: 'GLOBAL', preferences: this.globalPreferences() }
+  }
+  saveGlobalPreferences(value: NotificationPreferences, updatedAt: string): NotificationPreferences {
+    const parsed = notificationPreferencesSchema.parse(value)
+    this.db.insert(notificationSettings).values({ scopeKey: 'GLOBAL', projectId: null, value: parsed, updatedAt }).onConflictDoUpdate({ target: notificationSettings.scopeKey, set: { value: parsed, updatedAt } }).run()
+    return parsed
+  }
+  saveProjectOverride(projectId: string, value: NotificationPreferences, updatedAt: string): NotificationPreferences {
+    const parsed = notificationPreferencesSchema.parse(value)
+    this.db.insert(notificationSettings).values({ scopeKey: `PROJECT:${projectId}`, projectId, value: parsed, updatedAt }).onConflictDoUpdate({ target: notificationSettings.scopeKey, set: { value: parsed, updatedAt } }).run()
+    return parsed
+  }
+  clearProjectOverride(projectId: string): boolean { return Number(this.db.delete(notificationSettings).where(eq(notificationSettings.scopeKey, `PROJECT:${projectId}`)).run().changes) === 1 }
+}
 
 export class ProjectRepository {
   constructor(private readonly db: NodusOrm) {}
@@ -130,7 +258,19 @@ export class NodeRepository {
 export class ConnectionRepository {
   constructor(private readonly db: NodusOrm) {}
 
+  updateSettings(id: string, projectId: string, contextPolicy: Connection['contextPolicy'], updatedAt: string): Connection {
+    const result = this.db.update(connections).set({ contextPolicy, updatedAt })
+      .where(and(eq(connections.id, id), eq(connections.projectId, projectId))).run()
+    if (Number(result.changes) !== 1) throw new Error('Canvas connection not found in project')
+    return this.get(id)!
+  }
+
   insert(connection: Connection): void { this.db.insert(connections).values(connection).run() }
+
+  remove(id: string, projectId: string): boolean {
+    const result = this.db.delete(connections).where(and(eq(connections.id, id), eq(connections.projectId, projectId))).run()
+    return Number(result.changes) === 1
+  }
 
   get(id: string): Connection | null {
     return this.db.select().from(connections).where(eq(connections.id, id)).get() as Connection | undefined ?? null
@@ -185,10 +325,59 @@ export class NoteRepository {
   }
 }
 
+export class ExecutionProfileRepository {
+  constructor(private readonly db: NodusOrm) {}
+  insert(profile: ExecutionProfile): void { this.db.insert(executionProfiles).values(profile).run() }
+  insertDefault(profile: ExecutionProfile): void {
+    this.db.transaction(tx => {
+      tx.update(executionProfiles).set({ isDefault: false }).where(eq(executionProfiles.projectId, profile.projectId)).run()
+      tx.insert(executionProfiles).values(profile).run()
+    })
+  }
+  get(id: string): ExecutionProfile | null { return this.db.select().from(executionProfiles).where(eq(executionProfiles.id, id)).get() ?? null }
+  list(projectId: string): ExecutionProfile[] { return this.db.select().from(executionProfiles).where(eq(executionProfiles.projectId, projectId)).orderBy(asc(executionProfiles.createdAt), asc(executionProfiles.id)).all() }
+  clearDefault(projectId: string): void { this.db.update(executionProfiles).set({ isDefault: false }).where(eq(executionProfiles.projectId, projectId)).run() }
+  delete(id: string, projectId: string): boolean { return Number(this.db.delete(executionProfiles).where(and(eq(executionProfiles.id, id), eq(executionProfiles.projectId, projectId))).run().changes) === 1 }
+  update(profile: ExecutionProfile, expectedVersion: number): ExecutionProfile {
+    const result = this.db.update(executionProfiles).set({ name: profile.name, kind: profile.kind, executorId: profile.executorId,
+      model: profile.model, reasoningMode: profile.reasoningMode, sandboxMode: profile.sandboxMode, permissionMode: profile.permissionMode,
+      isDefault: profile.isDefault, version: profile.version, updatedAt: profile.updatedAt,
+    }).where(and(eq(executionProfiles.id, profile.id), eq(executionProfiles.projectId, profile.projectId), eq(executionProfiles.version, expectedVersion))).run()
+    if (Number(result.changes) !== 1) throw new Error(`Execution profile version conflict: ${profile.id}`)
+    return this.get(profile.id)!
+  }
+  updateDefault(profile: ExecutionProfile, expectedVersion: number): ExecutionProfile {
+    this.db.transaction(tx => {
+      const current = tx.select({ version: executionProfiles.version }).from(executionProfiles)
+        .where(and(eq(executionProfiles.id, profile.id), eq(executionProfiles.projectId, profile.projectId))).get()
+      if (!current || current.version !== expectedVersion) throw new Error(`Execution profile version conflict: ${profile.id}`)
+      tx.update(executionProfiles).set({ isDefault: false }).where(eq(executionProfiles.projectId, profile.projectId)).run()
+      const result = tx.update(executionProfiles).set({ name: profile.name, kind: profile.kind, executorId: profile.executorId,
+        model: profile.model, reasoningMode: profile.reasoningMode, sandboxMode: profile.sandboxMode, permissionMode: profile.permissionMode,
+        isDefault: true, version: profile.version, updatedAt: profile.updatedAt,
+      }).where(and(eq(executionProfiles.id, profile.id), eq(executionProfiles.projectId, profile.projectId), eq(executionProfiles.version, expectedVersion))).run()
+      if (Number(result.changes) !== 1) throw new Error(`Execution profile version conflict: ${profile.id}`)
+    })
+    return this.get(profile.id)!
+  }
+}
+
+export class ExecutableNoteRepository {
+  constructor(private readonly db: NodusOrm) {}
+  getItem(id: string): ExecutableChecklistItem | null { return this.db.select().from(executableChecklistItems).where(eq(executableChecklistItems.id, id)).get() ?? null }
+  getConfig(noteId: string): ExecutableNoteConfig | null { return this.db.select().from(executableNoteConfigs).where(eq(executableNoteConfigs.noteId, noteId)).get() ?? null }
+  saveConfig(config: ExecutableNoteConfig): ExecutableNoteConfig { this.db.insert(executableNoteConfigs).values(config).onConflictDoUpdate({ target: executableNoteConfigs.noteId, set: { enabled: config.enabled, profileId: config.profileId, advancePolicy: config.advancePolicy, updatedAt: config.updatedAt } }).run(); return this.getConfig(config.noteId)! }
+  listItems(noteId: string, includeInactive = false): ExecutableChecklistItem[] { const query = includeInactive ? eq(executableChecklistItems.noteId, noteId) : and(eq(executableChecklistItems.noteId, noteId), eq(executableChecklistItems.active, true)); return this.db.select().from(executableChecklistItems).where(query).orderBy(asc(executableChecklistItems.ordinal), asc(executableChecklistItems.id)).all() }
+  listRunning(projectId: string): ExecutableChecklistItem[] { return this.db.select().from(executableChecklistItems).where(and(eq(executableChecklistItems.projectId, projectId), eq(executableChecklistItems.status, 'RUNNING'))).orderBy(asc(executableChecklistItems.updatedAt), asc(executableChecklistItems.id)).all() }
+  listByProject(projectId: string, includeInactive = true): ExecutableChecklistItem[] { const query = includeInactive ? eq(executableChecklistItems.projectId, projectId) : and(eq(executableChecklistItems.projectId, projectId), eq(executableChecklistItems.active, true)); return this.db.select().from(executableChecklistItems).where(query).orderBy(asc(executableChecklistItems.updatedAt), asc(executableChecklistItems.id)).all() }
+  insertItem(item: ExecutableChecklistItem): void { this.db.insert(executableChecklistItems).values(item).run() }
+  updateItem(item: ExecutableChecklistItem): ExecutableChecklistItem { this.db.update(executableChecklistItems).set({ ordinal: item.ordinal, text: item.text, status: item.status, active: item.active, runId: item.runId, handoffId: item.handoffId, lastReason: item.lastReason, updatedAt: item.updatedAt }).where(eq(executableChecklistItems.id, item.id)).run(); return this.db.select().from(executableChecklistItems).where(eq(executableChecklistItems.id, item.id)).get()! }
+}
+
 export class DiagramRepository {
   constructor(private readonly db: NodusOrm) {}
 
-  insert(diagram: Diagram): void { this.db.insert(diagrams).values(diagram).run() }
+  insert(diagram: Diagram): void { this.db.insert(diagrams).values({ ...diagram, formatVersion: diagram.formatVersion ?? 1 }).run() }
 
   get(id: string): Diagram | null {
     return this.db.select().from(diagrams).where(eq(diagrams.id, id)).get() as Diagram | undefined ?? null
@@ -202,6 +391,7 @@ export class DiagramRepository {
   update(diagram: Diagram, expectedVersion: number): Diagram {
     const result = this.db.update(diagrams).set({
       title: diagram.title, elements: diagram.elements, edges: diagram.edges,
+      formatVersion: diagram.formatVersion ?? 1,
       version: diagram.version, updatedAt: diagram.updatedAt,
     }).where(and(
       eq(diagrams.id, diagram.id), eq(diagrams.projectId, diagram.projectId), eq(diagrams.version, expectedVersion),
@@ -210,6 +400,43 @@ export class DiagramRepository {
     const updated = this.get(diagram.id)
     if (!updated) throw new Error(`Diagram disappeared after update: ${diagram.id}`)
     return updated
+  }
+}
+
+export class SourceRepository {
+  constructor(private readonly db: NodusOrm) {}
+
+  insert(source: Source): void {
+    const existing = this.db.select({ id: sources.id }).from(sources).where(and(
+      eq(sources.projectId, source.projectId), eq(sources.identityKey, source.identityKey),
+    )).get()
+    if (existing) throw new Error('Duplicate Source identity in project')
+    try { this.db.insert(sources).values(source).run() }
+    catch (error) {
+      if (error instanceof Error && /UNIQUE constraint failed: sources\.project_id, sources\.identity_key/u.test(error.message)) {
+        throw new Error('Duplicate Source identity in project', { cause: error })
+      }
+      throw error
+    }
+  }
+
+  get(id: string): Source | null {
+    return this.db.select().from(sources).where(eq(sources.id, id)).get() as Source | undefined ?? null
+  }
+
+  listByProject(projectId: string): Source[] {
+    return this.db.select().from(sources).where(eq(sources.projectId, projectId))
+      .orderBy(asc(sources.createdAt), asc(sources.id)).all() as Source[]
+  }
+
+  setSelected(id: string, projectId: string, selected: boolean, updatedAt: string): Source {
+    const result = this.db.update(sources).set({ selected, updatedAt }).where(and(eq(sources.id, id), eq(sources.projectId, projectId))).run()
+    if (Number(result.changes) !== 1) throw new Error('Source not found in project')
+    return this.get(id)!
+  }
+
+  remove(id: string, projectId: string): boolean {
+    return Number(this.db.delete(sources).where(and(eq(sources.id, id), eq(sources.projectId, projectId))).run().changes) === 1
   }
 }
 
@@ -270,6 +497,23 @@ export class ActivityRepository {
       .orderBy(asc(activityEvents.occurredAt), asc(activityEvents.id))
       .all()
   }
+
+  listRecentByProject(projectId: string, limit: number): ActivityEvent[] {
+    if (!Number.isSafeInteger(limit) || limit < 1) throw new Error('Activity limit must be a positive integer')
+    return this.db
+      .select()
+      .from(activityEvents)
+      .where(eq(activityEvents.projectId, projectId))
+      .orderBy(desc(activityEvents.occurredAt), desc(activityEvents.id))
+      .limit(limit)
+      .all()
+  }
+
+  findProjection(projectId: string, type: string, occurredAt: string, entityId: string | null): ActivityEvent | null {
+    return this.db.select().from(activityEvents).where(and(
+      eq(activityEvents.projectId, projectId), eq(activityEvents.type, type), eq(activityEvents.occurredAt, occurredAt),
+    )).all().find(event => event.entityId === entityId) ?? null
+  }
 }
 
 const LIVE_TERMINAL_STATUSES: readonly TerminalSessionStatus[] = [
@@ -326,10 +570,24 @@ export class ResourceSampleRepository {
 export class HandoffRepository {
   constructor(private readonly db: NodusOrm) {}
 
-  insertWithContext(handoff: Handoff, items: readonly HandoffContextItem[]): void {
+  insertWithContext(handoff: Handoff, items: readonly HandoffContextItem[], connection?: Readonly<{
+    connectionId: string
+    projectId: string
+    lastHandoffId: string
+    state: 'HANDOFF'
+    updatedAt: string
+  }>): void {
     this.db.transaction((transaction) => {
       transaction.insert(handoffs).values(handoff).run()
       if (items.length > 0) transaction.insert(handoffContextItems).values([...items]).run()
+      if (connection) {
+        const result = transaction.update(connections).set({
+          lastHandoffId: connection.lastHandoffId,
+          state: connection.state,
+          updatedAt: connection.updatedAt,
+        }).where(and(eq(connections.id, connection.connectionId), eq(connections.projectId, connection.projectId))).run()
+        if (Number(result.changes) !== 1) throw new Error('Handoff connection not found in project')
+      }
     })
   }
 

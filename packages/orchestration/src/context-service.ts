@@ -1,4 +1,5 @@
 import type { ContextItemType } from '@nodus/domain'
+import { createHash } from 'node:crypto'
 
 export interface ContextSelection {
   readonly id: string
@@ -7,6 +8,8 @@ export interface ContextSelection {
   readonly included: boolean
   readonly source: Readonly<Record<string, unknown>>
   readonly content: string
+  readonly snapshotArtifact?: string | null
+  readonly contentSha256?: string | null
 }
 
 export interface ContextMetricGroup {
@@ -28,6 +31,34 @@ export interface ContextSnapshot {
     readonly perType: Readonly<Partial<Record<ContextItemType, ContextMetricGroup>>>
   }
   readonly serialization: string
+  readonly manifest: ContextManifest
+}
+
+export interface ContextManifestItem {
+  readonly contextItemId: string
+  readonly sourceId: string
+  readonly sourceType: string
+  readonly origin: string
+  readonly pathOrUrl: string | null
+  readonly capturedAt: string | null
+  readonly characters: number
+  readonly byteSize: number
+  readonly estimatedTokens: number
+  readonly sha256: string
+  readonly selectedRange: Readonly<{ startLine: number; endLine: number }> | null
+  readonly gitRevision: string | null
+  readonly inclusionReason: string
+  readonly snapshotArtifact: string | null
+  readonly trust: string
+}
+
+export interface ContextManifest {
+  readonly version: 1
+  readonly items: readonly ContextManifestItem[]
+  readonly itemCount: number
+  readonly byteSize: number
+  readonly estimatedTokens: number
+  readonly serializationSha256: string
 }
 
 function stableValue(value: unknown): unknown {
@@ -92,6 +123,36 @@ export class ContextService {
       `[${item.type}]\nsource=${JSON.stringify(item.source)}\n${item.content}`,
     ).join('\n\n')
 
-    return deepFreeze({ items, metrics: { ...totals, perType }, serialization })
+    const text = (value: unknown, fallback: string | null = null) => typeof value === 'string' ? value : fallback
+    const range = (value: unknown) => {
+      if (!value || typeof value !== 'object') return null
+      const candidate = value as { startLine?: unknown; endLine?: unknown }
+      return Number.isInteger(candidate.startLine) && Number.isInteger(candidate.endLine)
+        ? { startLine: candidate.startLine as number, endLine: candidate.endLine as number } : null
+    }
+    const manifestItems: ContextManifestItem[] = items.map((item) => ({
+      contextItemId: text(item.source['contextItemId'], text(item.source['sourceId'], item.id))!,
+      sourceId: text(item.source['sourceId'], item.id)!,
+      sourceType: text(item.source['sourceType'], item.type)!,
+      origin: text(item.source['origin'], 'unknown')!,
+      pathOrUrl: text(item.source['pathOrUrl'], text(item.source['path'], text(item.source['url']))),
+      capturedAt: text(item.source['capturedAt']),
+      characters: item.characters,
+      byteSize: item.bytes,
+      estimatedTokens: item.estimatedTokens,
+      sha256: item.contentSha256 ?? createHash('sha256').update(item.content).digest('hex'),
+      selectedRange: range(item.source['selectedRange'] ?? item.source['range']),
+      gitRevision: text(item.source['gitRevision'] ?? item.source['revision']),
+      inclusionReason: text(item.source['inclusionReason'], 'EXPLICIT_SELECTION')!,
+      snapshotArtifact: item.snapshotArtifact ?? null,
+      trust: text(item.source['trust'], 'TRUSTED_LOCAL')!,
+    }))
+    const manifest: ContextManifest = {
+      version: 1, items: manifestItems, itemCount: manifestItems.length,
+      byteSize: totals.bytes, estimatedTokens: totals.estimatedTokens,
+      serializationSha256: createHash('sha256').update(serialization).digest('hex'),
+    }
+
+    return deepFreeze({ items, metrics: { ...totals, perType }, serialization, manifest })
   }
 }

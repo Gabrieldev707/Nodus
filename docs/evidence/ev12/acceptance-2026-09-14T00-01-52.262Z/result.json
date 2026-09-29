@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "functionalConclusion": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\acceptance-2026-09-14T00-01-52.262Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-acceptance-lJsth1",
+  "checks": [
+    "A real unclean SQLite epoch was reconciled and surfaced non-modally"
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\acceptance-2026-09-14T00-01-52.262Z\\recovered-workspace-graphite.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\acceptance-2026-09-14T00-01-52.262Z\\recovery-activity.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\acceptance-2026-09-14T00-01-52.262Z\\failure.png"
+  ],
+  "pageErrors": [],
+  "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Permission Center', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" data-selected=\"false\" class=\"navigation-row\" title=\"Permission Center\" aria-label=\"Permission Center\">…</button> aka getByRole('button', { name: 'Permission Center', description: 'Permission Center' })\n    2) <button type=\"button\" class=\"icon-button\" aria-label=\"Permission Center\">…</button> aka locator('header').filter({ hasText: 'Local project · EV12 Recovery' }).getByLabel('Permission Center')\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Permission Center', exact: true })\u001b[22m\n",
+  "stack": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Permission Center', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" data-selected=\"false\" class=\"navigation-row\" title=\"Permission Center\" aria-label=\"Permission Center\">…</button> aka getByRole('button', { name: 'Permission Center', description: 'Permission Center' })\n    2) <button type=\"button\" class=\"icon-button\" aria-label=\"Permission Center\">…</button> aka locator('header').filter({ hasText: 'Local project · EV12 Recovery' }).getByLabel('Permission Center')\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Permission Center', exact: true })\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev12.mjs:68:78"
+}

@@ -1,0 +1,18 @@
+{
+  "status": "FAIL",
+  "classification": "DETERMINISTIC_QUALITY_PASS_NATIVE_SMOKE_FAIL",
+  "generatedAt": "2026-09-14T01:14:29.000Z",
+  "checks": {
+    "typecheck": { "status": "PASS", "packages": 8 },
+    "lint": { "status": "PASS" },
+    "tests": { "status": "PASS", "filesPassed": 101, "filesSkipped": 3, "testsPassed": 334, "testsSkipped": 3, "maxWorkers": 1 },
+    "utf8UiAudit": { "status": "PASS", "files": 70 },
+    "build": { "status": "PASS", "rendererJs": "index-Ce9cySsn.js", "rendererJsBytes": 728202, "rendererJsGzipBytes": 213990, "rendererCss": "index-DbNLs-96.css", "rendererCssBytes": 107993, "rendererCssGzipBytes": 18290 },
+    "electronSmoke": { "status": "FAIL", "attempts": 3, "ready": 0, "processExitCode": 2147483651, "gpuExitCode": -1073741515, "evidence": "docs/evidence/ev1/smoke-2026-09-14T00-31-49.465Z/roundtrip.json" }
+  },
+  "notes": [
+    "The full isolated test suite exited 0. Nonfatal node-pty AttachConsole diagnostics did not fail tests.",
+    "The production build verified Electron main, CommonJS preload, renderer and CSP artifacts; Vite emitted only the existing chunk-size warning.",
+    "Overall quality is FAIL because required production Electron smoke did not reach NODUS_DESKTOP_READY on this host."
+  ]
+}

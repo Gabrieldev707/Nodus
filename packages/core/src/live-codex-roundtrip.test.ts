@@ -61,7 +61,7 @@ describe.runIf(process.env['NODUS_LIVE_CODEX'] === '1')('Gate 4 live Codex round
       expect(run?.adapterId).toBe('codex')
       expect(application.repositories.terminals.get(run!.terminalSessionId)?.status).toBe('STOPPED')
       expect(await readFile(run!.logPath, 'utf8')).toContain('NODUS_GATE4_RUNRESULT_OK')
-      expect(notifications).toEqual(['Run completed'])
+      expect(notifications).toEqual(['Codex completed'])
     } finally {
       await application.stop()
     }

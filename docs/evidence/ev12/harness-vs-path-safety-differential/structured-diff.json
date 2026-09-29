@@ -1,0 +1,129 @@
+{
+  "analysisId": "EV12-HARNESS-VS-PATH-SAFETY-DIFFERENTIAL-2026-09-14",
+  "createdAt": "2026-09-14T17:32:48.8808640Z",
+  "newElectronLaunches": 0,
+  "classification": "D. HARNESS IMPLEMENTATION DIFFERENTIAL CAUSAL",
+  "causalScope": "Explains why Harness Validity could PASS while Path Safety hit a startup STOP. Does not identify the cause of the GPU child STATUS_DLL_NOT_FOUND.",
+  "aHarnessValidity": {
+    "entrypoint": "apps/desktop/scripts/validate-ev12-performance-harness.mjs",
+    "result": "PASS_NON_CLASSIFICATORY",
+    "resultCreatedAt": "2026-09-14T17:14:06.855Z",
+    "parentRuntime": {
+      "executable": "C:/nvm4w/nodejs/node.exe",
+      "version": "v24.17.0",
+      "architecture": "x64",
+      "historicalExactExecutableConfidence": "INFERRED_FROM_SAME_HOST_AND_CURRENT_TOOLCHAIN"
+    },
+    "electronProcessCreated": false,
+    "launchHelperCalled": false,
+    "declaredLaunchSpecOnly": true,
+    "declaredElectron": {
+      "executable": "C:/Dev/Nodus/apps/desktop/node_modules/electron/dist/electron.exe",
+      "version": "44.2.0",
+      "args": [
+        "--remote-debugging-port=0",
+        "C:/Dev/Nodus/apps/desktop",
+        "--user-data-dir=C:/Dev/Nodus/docs/evidence/ev12/native-certification-recovery/harness-validity-2026-09-14T17-14-02.640Z/nonexecuted-launch-fixture/profile"
+      ],
+      "cwd": "C:/Dev/Nodus/docs/evidence/ev12/native-certification-recovery/harness-validity-2026-09-14T17-14-02.640Z/nonexecuted-launch-fixture",
+      "env": {},
+      "gpuMode": "PRODUCT_DEFAULT",
+      "instrumentation": "RENDERER_CDP_ONLY",
+      "effective": false
+    },
+    "actualChildProcesses": [
+      "git rev-parse HEAD (awaited)",
+      "git status --short (awaited)",
+      "powershell.exe GPU metadata query (awaited; access denied)",
+      "powershell.exe display scaling query (awaited; unavailable)"
+    ],
+    "electronPidTree": "NOT_APPLICABLE",
+    "renderer": "NOT_CREATED",
+    "gpuProcess": "NOT_CREATED",
+    "cdp": "NOT_STARTED",
+    "ready": "NOT_OBSERVED_AND_NOT_REQUIRED_BY_THIS_GATE",
+    "userDataCreated": false,
+    "profilePathCreated": false,
+    "cleanup": "No Electron cleanup path existed; awaited execFile children completed before result serialization."
+  },
+  "bPathSafety": {
+    "entrypoint": "apps/desktop/scripts/acceptance-ev12-path-safety.mjs",
+    "result": "STOP",
+    "resultCreatedAt": "2026-09-14T17:15:22.428Z",
+    "parentRuntime": {
+      "executable": "C:/nvm4w/nodejs/node.exe",
+      "version": "v24.17.0",
+      "architecture": "x64",
+      "historicalExactExecutableConfidence": "INFERRED_FROM_SAME_HOST_AND_CURRENT_TOOLCHAIN"
+    },
+    "preLaunchActions": [
+      "Create a fresh temporary root",
+      "Hash-validate the canonical fixture",
+      "Seed and cleanly close a canonical SQLite database through Core",
+      "Reopen Core, serialize the base bundle, and stop Core cleanly",
+      "Materialize the malicious-case manifest",
+      "Build the effective Electron environment and launch configuration"
+    ],
+    "electronProcessCreated": true,
+    "launchHelperCalled": true,
+    "childProcessApi": "node:child_process.spawn",
+    "spawnOptions": {
+      "shell": false,
+      "detached": false,
+      "windowsHide": true,
+      "stdio": "pipe (Node default)",
+      "cwd": "C:/Users/gabriel/AppData/Local/Temp/nodus-ev12-export-import-hTMmFu/primary",
+      "environment": "Inherited parent environment plus Nodus fixture variables; ELECTRON_RUN_AS_NODE removed"
+    },
+    "electron": {
+      "executable": "C:/Dev/Nodus/apps/desktop/node_modules/electron/dist/electron.exe",
+      "version": "44.2.0",
+      "pid": 15352,
+      "args": [
+        "--remote-debugging-port=0",
+        "C:/Dev/Nodus/apps/desktop",
+        "--user-data-dir=C:/Users/gabriel/AppData/Local/Temp/nodus-ev12-export-import-hTMmFu/primary/profile"
+      ],
+      "rendererTarget": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+      "preload": "Normal built preload from apps/desktop/dist-electron/preload/index.cjs",
+      "timeoutMs": 60000,
+      "gpuMode": "PRODUCT_DEFAULT",
+      "instrumentation": "RENDERER_CDP_ONLY"
+    },
+    "observedLifecycle": [
+      "DevTools endpoint announced",
+      "CDP websocket connected",
+      "GPU child exited repeatedly with -1073741515",
+      "renderer load reported ERR_FAILED",
+      "Chromium emitted GPU process isn't usable. Goodbye.",
+      "CDP websocket disconnected with code 1006",
+      "launch helper killed the child if still alive"
+    ],
+    "desktopReady": false,
+    "pathTraversalCasesExecuted": 0,
+    "pathSafetyFunctionalStatus": "UNPROVEN"
+  },
+  "preLaunchDifferential": {
+    "decisive": "A never invokes launchEv12ViaCdp and never creates electron.exe; B invokes it after fixture/database preparation.",
+    "sameDeclaredElectronBinary": true,
+    "sameDeclaredGpuPolicy": true,
+    "sameCdpArgumentModel": true,
+    "effectiveElectronComparisonPossible": false,
+    "reason": "There is no effective Electron launch, child command line, environment, cwd, PID tree, GPU process, renderer, CDP session, or READY timing on side A."
+  },
+  "temporalState": {
+    "gapBetweenAResultAndBStampSecondsApprox": 11.745,
+    "aElectronStateLeftBehind": false,
+    "aUserDataLocksOrGpuCachePossible": false,
+    "globalResidualProcessInventoryCapturedAtBoundary": false,
+    "didHarnessValidityLeaveStateBehind": "UNPROVEN",
+    "qualification": "No Electron-specific state could be left by A because no Electron process or profile was created. A full host-level residual-process claim is unproven because no boundary process snapshot was captured."
+  },
+  "gpuFailure": {
+    "decimal": -1073741515,
+    "hexadecimal": "0xC0000135",
+    "windowsStatus": "STATUS_DLL_NOT_FOUND",
+    "rootCause": "UNPROVEN",
+    "causalInferenceFromDifferential": "NONE"
+  }
+}

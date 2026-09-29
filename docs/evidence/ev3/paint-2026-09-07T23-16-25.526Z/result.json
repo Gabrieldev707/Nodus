@@ -1,0 +1,126 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_NOT_ACCEPTANCE",
+  "methodology": "Same synthetic graph/window, paired before/after full drawing around isolated drawing omissions. No hidden-drawing condition is a performance PASS. No product modifications.",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-paint-EfnIXk",
+  "results": [
+    {
+      "condition": "all-before",
+      "css": "",
+      "elapsedMs": 6393.9102,
+      "fps": 9.947734916549555,
+      "p95FrameMs": 116.70000000000073,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-edge-paint",
+      "css": ".react-flow__edges, .react-flow__edges *, .react-flow__edgelabel-renderer, .react-flow__edgelabel-renderer * { visibility: hidden !important; }",
+      "elapsedMs": 4495.9187999999995,
+      "fps": 15.115426896299011,
+      "p95FrameMs": 83.40000000000146,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-node-paint",
+      "css": ".canvas-node, .canvas-node * { visibility: hidden !important; }",
+      "elapsedMs": 3776.5707999999977,
+      "fps": 47.89581315251316,
+      "p95FrameMs": 33.399999999999636,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "composited-node-cards",
+      "css": ".canvas-node { will-change: transform; }",
+      "elapsedMs": 4252.503800000002,
+      "fps": 14.523899433663166,
+      "p95FrameMs": 83.40000000000146,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-card-content",
+      "css": ".canvas-node > header, .canvas-node > p, .canvas-node > footer { visibility: hidden !important; }",
+      "elapsedMs": 3233.722800000003,
+      "fps": 25.71699620404435,
+      "p95FrameMs": 66.20000000000073,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "without-card-surfaces",
+      "css": ".canvas-node, .canvas-node__icon { background: transparent !important; border-color: transparent !important; border-radius: 0 !important; }",
+      "elapsedMs": 6997.060700000002,
+      "fps": 9.231079892111756,
+      "p95FrameMs": 133.39999999999782,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    },
+    {
+      "condition": "all-after",
+      "css": "",
+      "elapsedMs": 6829.005499999999,
+      "fps": 9.185500894252954,
+      "p95FrameMs": 133.09999999999854,
+      "before": {
+        "nodes": 320,
+        "edges": 640,
+        "renders": "2"
+      },
+      "windowState": {
+        "focused": true,
+        "visible": true,
+        "minimized": false
+      }
+    }
+  ]
+}

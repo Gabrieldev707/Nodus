@@ -70,6 +70,24 @@ describe('CanvasService', () => {
       .rejects.toThrow('Canvas connection already exists')
   })
 
+  it('deletes only a project-owned connection', async () => {
+    const { service, projectId } = setup()
+    const source = await service.createNode({
+      projectId, type: 'CONVERSATION', position: { x: 0, y: 0 }, size: { width: 280, height: 180 },
+    })
+    const target = await service.createNode({
+      projectId, type: 'TERMINAL', position: { x: 400, y: 0 }, size: { width: 280, height: 180 },
+    })
+    const connection = await service.createConnection({ projectId, sourceNodeId: source.id, targetNodeId: target.id })
+
+    await expect(service.deleteConnection({ projectId, connectionId: connection.id })).resolves.toBe(true)
+    expect(service.snapshot(projectId).connections).toEqual([])
+    await expect(service.deleteConnection({ projectId, connectionId: connection.id }))
+      .rejects.toThrow('Canvas connection does not belong to project')
+    await expect(service.deleteConnection({ projectId: '11111111-1111-4111-8111-111111111111', connectionId: connection.id }))
+      .rejects.toThrow('Project not found')
+  })
+
   it('projects the latest observable terminal status without storing it on the node', async () => {
     const { service, terminals, projectId } = setup()
     const node = await service.createNode({

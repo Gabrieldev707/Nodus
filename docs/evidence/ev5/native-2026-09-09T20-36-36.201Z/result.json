@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev5-F31bzU",
+  "checks": [
+    "six type-specific structures render before title and expose only approved tabs",
+    "Note, Files and Diagram show persisted real service data; Diagram remains read-only in EV5"
+  ],
+  "errors": [],
+  "error": "TimeoutError: locator.textContent: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('article', { name: 'Conversation node', exact: true }).locator('.node-visual-error')\u001b[22m\n",
+  "stack": "locator.textContent: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('article', { name: 'Conversation node', exact: true }).locator('.node-visual-error')\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\capture-ev5.mjs:52:197\n    at async waitFor (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\capture-ev5.mjs:24:117)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/capture-ev5.mjs:52:24"
+}

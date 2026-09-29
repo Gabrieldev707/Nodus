@@ -1,0 +1,155 @@
+﻿{
+    "schema":  "EV4_PRE_REGISTERED_PERFORMANCE_SERIES_V1",
+    "seriesId":  "ev4-controlled-series-2026-09-09T04-59-30.457Z",
+    "registeredAt":  "2026-09-09T04:59:31.4519956Z",
+    "immutableAfterRegistration":  true,
+    "authority":  {
+                      "masterSpecSha256":  "30B6280881BFE450509CC5B288C3DFF74F20ED5FCB6C76B8A46563B7BD60D98C",
+                      "evolutionSpecSha256":  "9E65916B8779D418EC5045A512D2C11DD4572E4DBFE8D4C964C915D9CB5F3254",
+                      "ev4StatusAtEntry":  "FAIL",
+                      "ev4Finding":  "EV4-PERF-001 OPEN",
+                      "ev5Started":  false
+                  },
+    "sourceFingerprint":  {
+                              "head":  "f935c052ca9eb3e417301c039127c8c0ec172573",
+                              "manifestSha256":  "A7F0781858D0717B85F104E5179BFE9837D7945765B1E5BD9D452762DF0D2F51",
+                              "comparedFiles":  217,
+                              "operationalParityMismatches":  0,
+                              "operationalCopy":  "C:\\Dev\\Nodus"
+                          },
+    "buildFingerprint":  {
+                             "status":  "PASS",
+                             "verifiedBy":  "pnpm build plus verify-desktop-build.mjs",
+                             "manifestSha256":  "03FF0EA26642DA2964A088E68DC18EA6B8916456F92D59A0A610A1320261F48D",
+                             "artifactFiles":  58
+                         },
+    "workload":  {
+                     "normal":  {
+                                    "nodes":  24,
+                                    "connections":  48
+                                },
+                     "reference":  {
+                                       "nodes":  100,
+                                       "connections":  200
+                                   },
+                     "stress":  {
+                                    "nodes":  320,
+                                    "connections":  640
+                                }
+                 },
+    "thresholds":  {
+                       "normal":  {
+                                      "targetFps":  60,
+                                      "minimumFps":  57
+                                  },
+                       "reference":  {
+                                         "targetFps":  60,
+                                         "minimumFps":  57
+                                     },
+                       "stress":  {
+                                      "minimumFps":  30
+                                  },
+                       "modificationAuthorized":  false
+                   },
+    "order":  [
+                  "full-1",
+                  "stress-1",
+                  "stress-2",
+                  "stress-3"
+              ],
+    "runCount":  4,
+    "automaticRetry":  false,
+    "replacementRuns":  false,
+    "experimentalFlags":  false,
+    "harness":  {
+                    "version":  "EV4_PERFORMANCE_HARNESS_BASELINE_2026-09-09",
+                    "seriesRunnerSha256":  "2725209F0CB60C26964162394083D264888C4C5DA0BBC87F5A0DA740C9005B48",
+                    "wrapperSha256":  "2DD706086DD964ACD2A69708FEE9F87D415D1A70D43C7B33672D3BF01D0454CD",
+                    "benchmarkSha256":  "36C4D5102B072D29BC1BDA0C34BD3A68292A9A3AB1CC0A6B685F9B62406001A0",
+                    "observerSha256":  "9B0D6A1DAC0DEB6F374C69D9E54A9E6774FC9E9CD2006E8EAF27A6405490CF72"
+                },
+    "validityContract":  {
+                             "version":  "EV4_WINDOW_VALIDITY_CONTRACT_BASELINE_2026-09-09",
+                             "contractSha256":  "C4D96F1CB6415CC28C45545278CF192B2200B76D73195EF0347A32F7AFF4774F",
+                             "testsSha256":  "A6E379AC828B3FCEAA8888ABC4D9AA871E95E27FFF47774B07D8E00DD3E5CCA7",
+                             "focusedTests":  "20 PASS",
+                             "recovery":  "explicit and recorded before measurement only",
+                             "recoveryDuringMeasurement":  false
+                         },
+    "criteria":  {
+                     "pass":  "All four planned runs complete, all required segments are valid, and every valid result meets its frozen threshold.",
+                     "performanceFail":  "The series is fully valid and at least one valid scenario is below its frozen threshold.",
+                     "invalid":  "Any planned run or required segment is invalid under the Window Validity Contract, has invalid output, or fails to complete; the complete series then does not satisfy the gate."
+                 },
+    "environment":  {
+                        "session":  "dedicated active Windows desktop validation",
+                        "operatingSystem":  {
+                                                "Caption":  "Microsoft Windows 11 Home Single Language",
+                                                "Version":  "10.0.26200",
+                                                "BuildNumber":  "26200"
+                                            },
+                        "cpu":  {
+                                    "Name":  "AMD Ryzen 5 5625U with Radeon Graphics         ",
+                                    "NumberOfCores":  6,
+                                    "NumberOfLogicalProcessors":  12
+                                },
+                        "totalMemoryBytes":  16540790784,
+                        "node":  "v24.17.0",
+                        "pnpm":  "11.11.0",
+                        "electron":  "44.2.0",
+                        "playwright":  "1.63.0",
+                        "preparation":  [
+                                            "Gracefully close Chrome and Claude main windows before execution",
+                                            "Do not close Visual Studio Code because it may host the development environment",
+                                            "Do not manipulate Nodus during measurements",
+                                            "Run the fixed series in one uninterrupted shell session"
+                                        ],
+                        "preCloseWindowInventory":  [
+                                                        {
+                                                            "Id":  36336,
+                                                            "ProcessName":  "ChatGPT",
+                                                            "MainWindowHandle":  132862,
+                                                            "MainWindowTitle":  "ChatGPT"
+                                                        },
+                                                        {
+                                                            "Id":  17840,
+                                                            "ProcessName":  "chrome",
+                                                            "MainWindowHandle":  133272,
+                                                            "MainWindowTitle":  "Nodus - Usar Codex E Claude Code - Google Chrome"
+                                                        },
+                                                        {
+                                                            "Id":  15536,
+                                                            "ProcessName":  "claude",
+                                                            "MainWindowHandle":  198262,
+                                                            "MainWindowTitle":  "Claude"
+                                                        },
+                                                        {
+                                                            "Id":  30732,
+                                                            "ProcessName":  "Code",
+                                                            "MainWindowHandle":  7998138,
+                                                            "MainWindowTitle":  ""
+                                                        },
+                                                        {
+                                                            "Id":  34408,
+                                                            "ProcessName":  "explorer",
+                                                            "MainWindowHandle":  6622070,
+                                                            "MainWindowTitle":  ""
+                                                        }
+                                                    ]
+                    },
+    "preservation":  {
+                         "historicalInvalidFps":  [
+                                                      6.38,
+                                                      51.21
+                                                  ],
+                         "priorValidStress3Fps":  [
+                                                      58.93,
+                                                      60,
+                                                      46.16
+                                                  ],
+                         "ev3HistoricalAnomalyFps":  19.62,
+                         "ev3HistoricalAnomalyCausality":  "UNPROVEN",
+                         "ev14MultiRun320x640":  true,
+                         "originalGate10":  "PARTIAL"
+                     }
+}

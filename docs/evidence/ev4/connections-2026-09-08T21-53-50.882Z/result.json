@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev4-connections-TVyh1l",
+  "checks": [
+    "Connect tool creates persisted directed edge and highlights eligible targets",
+    "native context menu creates connection",
+    "Inspector creates a saved connection without automatic dispatch",
+    "real handle drag saves compatible edge",
+    "empty Canvas destination flow creates and connects real persisted node"
+  ],
+  "errors": [],
+  "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Connection routing', exact: true }) to be visible\u001b[22m\n",
+  "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: 'Connection routing', exact: true }) to be visible\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\connections-ev4.mjs:40:282"
+}

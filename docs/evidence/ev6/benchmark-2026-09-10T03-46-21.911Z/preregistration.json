@@ -1,0 +1,39 @@
+{
+  "seriesId": "EV6-DIAGRAM-PERF-V1-2026-09-10T03:46:21.917Z",
+  "sourceFingerprint": "36f5c0fd6349c49dfdffeecf8658c78b7b3d036cc1fd69809f4938b00ffdaafe",
+  "buildFingerprint": "a40afcb6d16cf6ade0d2250fcfc7e87d42a3eb89bbf37653f3e6d8cfc37bbf52",
+  "harnessVersion": "EV6-DIAGRAM-HARNESS-V1.1",
+  "validityContract": "WINDOW_VALIDITY_CONTRACT_V2",
+  "workload": {
+    "elements": 96,
+    "shapes": 44,
+    "text": 16,
+    "frames": 8,
+    "freehand": 24,
+    "pointsPerFreehand": 24,
+    "images": 4,
+    "relationships": 160,
+    "labeledRelationships": 80
+  },
+  "sequence": [
+    "open",
+    "pan",
+    "zoom",
+    "move",
+    "freehand",
+    "save"
+  ],
+  "runs": 1,
+  "automaticRetry": false,
+  "thresholds": {
+    "openMs": 1500,
+    "interactionMinimumFps": 30,
+    "interactionP95FrameMs": 50,
+    "saveMs": 1000
+  },
+  "classification": {
+    "invalid": "any Window Validity Contract failure invalidates the series",
+    "fail": "any valid threshold miss",
+    "pass": "all six segments valid and within thresholds"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev4-connections-bDDhnd",
+  "checks": [
+    "Connect tool creates persisted directed edge and highlights eligible targets",
+    "native context menu creates connection",
+    "Inspector creates a saved connection without automatic dispatch and exposes its Handoff Preview immediately",
+    "real handle drag saves compatible edge",
+    "empty Canvas destination flow creates and connects real persisted node"
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await preview.innerText()).includes('estimated tokens'))\n",
+  "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok((await preview.innerText()).includes('estimated tokens'))\n\n    at file:///C:/Dev/Nodus/apps/desktop/scripts/connections-ev4.mjs:41:407"
+}

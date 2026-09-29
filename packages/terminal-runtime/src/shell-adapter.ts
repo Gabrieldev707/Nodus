@@ -67,9 +67,16 @@ export class ShellAdapter implements ExecutionAdapter, RunExecutionAdapter {
     private readonly clock: () => string = () => new Date().toISOString(),
   ) {}
 
+  getCapabilities() {
+    return {
+      adapterId: this.id, label: 'Shell', adapterVersion: '1', models: [], reasoningOptions: [], sandboxModes: [], permissionModes: [],
+      supportsResume: false, supportsInteractiveInput: true, supportsModelSelection: false,
+    } as const
+  }
+
   async detectAvailability(): Promise<AvailabilityResult> {
     const capabilities = this.manager.getCapabilities()
-    return { available: capabilities.shell.length > 0, metadata: capabilities }
+    return { available: capabilities.shell.length > 0, status: capabilities.shell.length > 0 ? 'AVAILABLE' as const : 'UNAVAILABLE' as const, metadata: capabilities }
   }
 
   async startSession(input: StartSessionInput): Promise<SessionHandle> {

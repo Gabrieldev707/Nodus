@@ -1,0 +1,622 @@
+{
+  "createdAt": "2026-09-22T20:09:46.315Z",
+  "classificatory": true,
+  "qualificationOnly": true,
+  "performanceRunsExecuted": 0,
+  "frozenQualificationHarnessSha256": "51894fff15b365d140877fe12c641a6aa5cfdf15692545d51a14fcdfbebdfd46",
+  "frozenExecutionIdentity": "5796a88b11f68190d2b3ba62888999e4871d559704eb74c89003c27c96ca48f1",
+  "postMatrixExecutionIdentity": "5796a88b11f68190d2b3ba62888999e4871d559704eb74c89003c27c96ca48f1",
+  "postMatrixQualificationHarnessSha256": "51894fff15b365d140877fe12c641a6aa5cfdf15692545d51a14fcdfbebdfd46",
+  "identityUnchanged": true,
+  "automatedGatesPass": true,
+  "primaryState": "A",
+  "classification": "NATIVE_RUNTIME_STABILITY_GATE = PASS",
+  "minimalMatrix": [
+    {
+      "runId": "minimal-01",
+      "matrix": "MINIMAL",
+      "ordinal": 1,
+      "startedAt": "2026-09-22T20:07:49.675Z",
+      "endedAt": "2026-09-22T20:07:58.937Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:07:49.674Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": "78b1bf537d19a770837b9b0f4d8853545aa979099816eef3374feec3279ef58b",
+      "expectedBuildIdentity": null,
+      "mainCjsExecutionProven": true,
+      "electronPid": 36104,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          38056
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:07:59.649Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-01/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    },
+    {
+      "runId": "minimal-02",
+      "matrix": "MINIMAL",
+      "ordinal": 2,
+      "startedAt": "2026-09-22T20:08:00.312Z",
+      "endedAt": "2026-09-22T20:08:09.125Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:08:00.311Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": "78b1bf537d19a770837b9b0f4d8853545aa979099816eef3374feec3279ef58b",
+      "expectedBuildIdentity": null,
+      "mainCjsExecutionProven": true,
+      "electronPid": 6160,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          35832
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:08:09.739Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-02/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    },
+    {
+      "runId": "minimal-03",
+      "matrix": "MINIMAL",
+      "ordinal": 3,
+      "startedAt": "2026-09-22T20:08:10.322Z",
+      "endedAt": "2026-09-22T20:08:19.289Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:08:10.322Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": "78b1bf537d19a770837b9b0f4d8853545aa979099816eef3374feec3279ef58b",
+      "expectedBuildIdentity": null,
+      "mainCjsExecutionProven": true,
+      "electronPid": 17280,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          39284
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:08:19.880Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-03/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    },
+    {
+      "runId": "minimal-04",
+      "matrix": "MINIMAL",
+      "ordinal": 4,
+      "startedAt": "2026-09-22T20:08:20.437Z",
+      "endedAt": "2026-09-22T20:08:29.375Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:08:20.437Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": "78b1bf537d19a770837b9b0f4d8853545aa979099816eef3374feec3279ef58b",
+      "expectedBuildIdentity": null,
+      "mainCjsExecutionProven": true,
+      "electronPid": 30108,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          21164
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:08:29.954Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-04/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    },
+    {
+      "runId": "minimal-05",
+      "matrix": "MINIMAL",
+      "ordinal": 5,
+      "startedAt": "2026-09-22T20:08:30.565Z",
+      "endedAt": "2026-09-22T20:08:39.658Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:08:30.565Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": "78b1bf537d19a770837b9b0f4d8853545aa979099816eef3374feec3279ef58b",
+      "expectedBuildIdentity": null,
+      "mainCjsExecutionProven": true,
+      "electronPid": 28720,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": null,
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          8572
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:08:40.279Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/minimal-05/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    }
+  ],
+  "nodusMatrix": [
+    {
+      "runId": "nodus-01",
+      "matrix": "NODUS",
+      "ordinal": 1,
+      "startedAt": "2026-09-22T20:08:40.928Z",
+      "endedAt": "2026-09-22T20:08:52.600Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:08:40.927Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": null,
+      "expectedBuildIdentity": "f905ecb2cfffb2735a9f87f1c598c50f8feb42b0f67917c07bb31930b05d0c9e",
+      "mainCjsExecutionProven": null,
+      "electronPid": 38304,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": true,
+      "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          39544
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:08:53.366Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/nodus-01/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    },
+    {
+      "runId": "nodus-02",
+      "matrix": "NODUS",
+      "ordinal": 2,
+      "startedAt": "2026-09-22T20:08:54.203Z",
+      "endedAt": "2026-09-22T20:09:06.151Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:08:54.203Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": null,
+      "expectedBuildIdentity": "f905ecb2cfffb2735a9f87f1c598c50f8feb42b0f67917c07bb31930b05d0c9e",
+      "mainCjsExecutionProven": null,
+      "electronPid": 31300,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": true,
+      "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          3840
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:09:06.774Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/nodus-02/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    },
+    {
+      "runId": "nodus-03",
+      "matrix": "NODUS",
+      "ordinal": 3,
+      "startedAt": "2026-09-22T20:09:07.438Z",
+      "endedAt": "2026-09-22T20:09:18.874Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:09:07.437Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": null,
+      "expectedBuildIdentity": "f905ecb2cfffb2735a9f87f1c598c50f8feb42b0f67917c07bb31930b05d0c9e",
+      "mainCjsExecutionProven": null,
+      "electronPid": 708,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": true,
+      "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          6464
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:09:19.605Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/nodus-03/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    },
+    {
+      "runId": "nodus-04",
+      "matrix": "NODUS",
+      "ordinal": 4,
+      "startedAt": "2026-09-22T20:09:20.272Z",
+      "endedAt": "2026-09-22T20:09:31.810Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:09:20.271Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": null,
+      "expectedBuildIdentity": "f905ecb2cfffb2735a9f87f1c598c50f8feb42b0f67917c07bb31930b05d0c9e",
+      "mainCjsExecutionProven": null,
+      "electronPid": 17288,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": true,
+      "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          38556
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:09:32.434Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/nodus-04/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    },
+    {
+      "runId": "nodus-05",
+      "matrix": "NODUS",
+      "ordinal": 5,
+      "startedAt": "2026-09-22T20:09:33.067Z",
+      "endedAt": "2026-09-22T20:09:44.620Z",
+      "hostSanityBefore": {
+        "observedAt": "2026-09-22T20:09:33.067Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "processCreated": true,
+      "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+      "expectedFixtureIdentity": null,
+      "expectedBuildIdentity": "f905ecb2cfffb2735a9f87f1c598c50f8feb42b0f67917c07bb31930b05d0c9e",
+      "mainCjsExecutionProven": null,
+      "electronPid": 38704,
+      "cdpEndpointAvailable": true,
+      "cdpConnected": true,
+      "compositeOracleReady": true,
+      "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+      "ready": true,
+      "rendererResponsive": true,
+      "gpu": {
+        "fatal": false,
+        "statusDllNotFound": false,
+        "exitCodes": [],
+        "processIds": [
+          13608
+        ]
+      },
+      "unexpectedExit": false,
+      "exitCode": null,
+      "signalCode": null,
+      "cleanup": {
+        "result": "PASS",
+        "count": 1,
+        "fixtureRemoved": true,
+        "fixtureCleanupError": null
+      },
+      "residualProcessCount": 0,
+      "residualBeforeCleanup": [],
+      "hostSanityAfter": {
+        "observedAt": "2026-09-22T20:09:45.272Z",
+        "trivialProcessExitCode": 0,
+        "trivialProcessError": null,
+        "scopedElectronProcesses": [],
+        "processQueryError": null,
+        "pass": true
+      },
+      "rawEvidence": "runs/nodus-05/result.json",
+      "retryCount": 0,
+      "status": "PASS",
+      "qualifyingRuntimeFailure": false,
+      "failureSignals": []
+    }
+  ],
+  "normativeStop": true,
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

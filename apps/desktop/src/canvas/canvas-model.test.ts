@@ -32,12 +32,14 @@ describe('Canvas renderer projection', () => {
     expect(flow.nodes[0]).toMatchObject({
       id: snapshot.nodes[0]!.id, type: 'nodus', position: { x: 40, y: 60 },
       width: 300, height: 190,
-      data: { title: 'Codex', nodeType: 'TERMINAL', operationalStatus: 'RUNNING' },
+      data: { title: 'Codex', nodeType: 'TERMINAL', projectId: snapshot.projectId, configuration: { title: 'Codex' }, operationalStatus: 'RUNNING' },
     })
     expect(flow.nodes[1]?.data.operationalStatus).toBe('IDLE')
     expect(flow.edges).toEqual([expect.objectContaining({
       id: snapshot.connections[0]!.id, source: snapshot.nodes[0]!.id, target: snapshot.nodes[1]!.id,
-      type: 'semantic', data: { state: 'HANDOFF', direction: 'FORWARD' },
+      type: 'semantic', data: expect.objectContaining({
+        state: 'HANDOFF', direction: 'FORWARD', connection: snapshot.connections[0],
+      }),
     })])
   })
 
@@ -50,4 +52,3 @@ describe('Canvas renderer projection', () => {
     })
   })
 })
-

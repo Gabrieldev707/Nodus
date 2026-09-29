@@ -1,0 +1,85 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "hypothesis": "The direct %TEMP% profile topology or nodus-ev1-smoke prefix is associated with the smoke-only GPU failure.",
+  "change": "Vary only direct-versus-nested profile topology and directory prefix; cwd remains the profile.",
+  "expected": "A split by topology or prefix identifies the remaining objective launch-path difference.",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\startup-differential\\profile-path-matrix-2026-09-14T06-44-43.443Z",
+  "versions": {
+    "launcherNode": "v24.17.0",
+    "arch": "x64",
+    "electron": "44.2.0",
+    "chromium": "152.0.7977.76"
+  },
+  "results": [
+    {
+      "name": "direct-temp-original-prefix",
+      "direct": true,
+      "prefix": "nodus-ev1-smoke-",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-4pSUOD"
+      ],
+      "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-4pSUOD",
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev1-smoke-4pSUOD",
+      "startedAt": "2026-09-14T06:44:43.447Z",
+      "endedAt": "2026-09-14T06:44:45.613Z",
+      "durationMs": 2166,
+      "code": 0,
+      "exitHex": "0x00000000",
+      "signal": null,
+      "desktopReady": true,
+      "gpuExitCodes": [],
+      "fatalGpu": false,
+      "stdout": "\r\n{\"event\":\"NODUS_DESKTOP_READY\",\"title\":\"Nodus\",\"visible\":false,\"destroyed\":false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "direct-temp-neutral-prefix",
+      "direct": true,
+      "prefix": "nodus-ev12-control-",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-control-oEVkJN"
+      ],
+      "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-control-oEVkJN",
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-control-oEVkJN",
+      "startedAt": "2026-09-14T06:44:45.616Z",
+      "endedAt": "2026-09-14T06:44:47.951Z",
+      "durationMs": 2335,
+      "code": 0,
+      "exitHex": "0x00000000",
+      "signal": null,
+      "desktopReady": true,
+      "gpuExitCodes": [],
+      "fatalGpu": false,
+      "stdout": "\r\n{\"event\":\"NODUS_DESKTOP_READY\",\"title\":\"Nodus\",\"visible\":false,\"destroyed\":false}\n",
+      "stderr": "[1240:0914/034447.862:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\r\n[1240:0914/034447.862:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\r\n"
+    },
+    {
+      "name": "nested-original-prefix",
+      "direct": false,
+      "prefix": "nodus-ev1-smoke-",
+      "executable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "C:\\Dev\\Nodus\\apps\\desktop",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-profile-root-ahhxHK\\nodus-ev1-smoke-13EUnk"
+      ],
+      "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-profile-root-ahhxHK\\nodus-ev1-smoke-13EUnk",
+      "profile": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-profile-root-ahhxHK\\nodus-ev1-smoke-13EUnk",
+      "startedAt": "2026-09-14T06:44:47.953Z",
+      "endedAt": "2026-09-14T06:44:50.292Z",
+      "durationMs": 2339,
+      "code": 0,
+      "exitHex": "0x00000000",
+      "signal": null,
+      "desktopReady": true,
+      "gpuExitCodes": [],
+      "fatalGpu": false,
+      "stdout": "\r\n{\"event\":\"NODUS_DESKTOP_READY\",\"title\":\"Nodus\",\"visible\":false,\"destroyed\":false}\n",
+      "stderr": "[368:0914/034450.217:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\r\n[368:0914/034450.217:ERROR:gpu\\ipc\\client\\command_buffer_proxy_impl.cc:490] GPU state invalid after WaitForGetOffsetInRange.\r\n"
+    }
+  ],
+  "reverted": "No product state changed; all userData directories are isolated under the host temp directory."
+}

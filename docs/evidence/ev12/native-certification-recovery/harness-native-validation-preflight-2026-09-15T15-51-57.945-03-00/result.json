@@ -1,0 +1,85 @@
+{
+  "gate": "EV12 PERFORMANCE HARNESS VALIDITY",
+  "status": "BLOCKED",
+  "phase": "PRE_CREATEPROCESS_CONTRACT_PREFLIGHT",
+  "createdAt": "2026-09-15T15:51:57.945-03:00",
+  "authorization": {
+    "nativeExecutionMaximum": 1,
+    "nativeExecutionsConsumed": 0,
+    "retries": 0,
+    "classificatoryBenchmarkStarted": false,
+    "requiredPermissionResolution": "ALLOW_ONCE",
+    "requiredContinuation": "bundle.exportProject continues through the expected controlled-fixture flow"
+  },
+  "identity": {
+    "harnessSha256Expected": "337ea88d0bea8f4b8372d3e912357ae9be236c96ad03b2555732a45bcd78bfd0",
+    "harnessSha256Observed": "337ea88d0bea8f4b8372d3e912357ae9be236c96ad03b2555732a45bcd78bfd0",
+    "harnessIdentityResult": "PASS",
+    "fixtureSha256": "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960",
+    "productSha256": "54271f6052c0e69f2fec5a1f820a4b334ed986db56b49cf06b21e2d42b51a4b0",
+    "buildSha256": "86a0d036aba74f2434a6fc807289fdb140c1b6d261a336f582f550e096d77616",
+    "launcherSha256": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracleSha256": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4",
+    "gpuPolicySha256": "a3b6272e288b930a9428b7bd1f3e852de80a37ac2878425c0952cc87f1f25738",
+    "thresholdsMs": {
+      "permissionEvaluation": 10,
+      "permissionCenterOpen": 250,
+      "pendingRequestRender": 250,
+      "recoveryStartupOverhead": 500,
+      "export": 1000,
+      "importPreview": 1000,
+      "atomicImport": 1500,
+      "canvasAfterImport": 500,
+      "activityAfterRecovery": 500
+    },
+    "samplePolicy": {
+      "warmups": 1,
+      "validSamples": 5
+    }
+  },
+  "firstDivergence": {
+    "code": "AUTHORIZATION_CONTRACT_MISMATCH",
+    "stage": "PREFLIGHT_BEFORE_CREATEPROCESS",
+    "detail": "The frozen permission-ui adapter waits for the exact Allow once control but clicks Deny once and records DENY_ONCE. The current authorization requires Allow once to resolve the structurally matched request and bundle.exportProject to continue through the expected flow.",
+    "source": {
+      "path": "apps/desktop/scripts/ev12-performance-native.mjs",
+      "allowControlObservedLine": 353,
+      "denyControlClickedLine": 361,
+      "denyResolutionRecordedLine": 362
+    }
+  },
+  "primaryError": {
+    "type": "PREFLIGHT_CONTRACT_BLOCKER",
+    "message": "The authorized frozen harness cannot demonstrate the mandatory ALLOW_ONCE resolution contract without a harness change, which this round prohibits.",
+    "stage": "PREFLIGHT_BEFORE_CREATEPROCESS"
+  },
+  "lastSuccessfulCheckpoint": "FROZEN_IDENTITY_PREFLIGHT_PASSED",
+  "automatedTestStatus": "NOT_RUN_THIS_ROUND; prior repaired-harness evidence remains 99/99 PASS",
+  "processCreated": false,
+  "electronPid": null,
+  "cdpConnected": "NOT_STARTED",
+  "oracleReady": "NOT_STARTED",
+  "controlledFixtureResult": "NOT_STARTED",
+  "permissionRequestResult": "NOT_STARTED",
+  "allowOnceResult": "NOT_STARTED",
+  "collectorResult": "NOT_STARTED",
+  "counterResult": "NOT_STARTED",
+  "scenarioResult": "NOT_STARTED",
+  "gpuResult": "NOT_STARTED",
+  "cleanupResult": "NOT_APPLICABLE_NO_PROCESS_OR_TEMP_FIXTURE_CREATED",
+  "electronExitCode": "NOT_APPLICABLE",
+  "validatorExitCode": "NOT_RUN",
+  "residualProcessCount": "NOT_MEASURED_NO_CREATEPROCESS",
+  "hostSanityBefore": "NOT_RUN_NO_CREATEPROCESS",
+  "hostSanityAfter": "NOT_RUN_NO_CREATEPROCESS",
+  "scopeIntegrity": {
+    "productionChanged": false,
+    "launcherChanged": false,
+    "oracleChanged": false,
+    "gpuPolicyChanged": false,
+    "thresholdsChanged": false,
+    "fixtureChanged": false,
+    "harnessChanged": false
+  },
+  "nextAllowedAction": "STOP. A separate authorization is required to reconcile the frozen permission-ui adapter with the mandatory ALLOW_ONCE resolution-and-continuation contract, freeze a new harness identity, and revalidate its automated tests before any native execution."
+}

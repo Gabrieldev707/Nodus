@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 2,
+  "status": "PASS_WITH_RECORDED_LIMITATIONS",
+  "independentAuditAfterReconciliation": "PASS_WITH_RECORDED_LIMITATIONS",
+  "criticalFindings": 0,
+  "importantFindings": 0,
+  "resolvedImportantFindings": ["Stale evidence manifest", "Missing and stale resumed-closure records"],
+  "controls": ["Exact Project/Session/Node/Run fail-closed oracle", "Revision 1 and repair identities remain distinct", "Frozen debts and historical classifications preserved", "No native retry or performance benchmark"],
+  "limitations": ["Future native log redaction is scoped rather than a generic secret scanner.", "Historical raw native results were not rewritten and remain local.", "Temporary-fixture cleanup and exactly-one-attempt proof are retrospective/observational rather than enforced by a consumed identity ledger."],
+  "osSandboxingClaimed": false,
+  "productionEditsByAuditor": false
+}

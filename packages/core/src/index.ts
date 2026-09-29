@@ -6,4 +6,5 @@ export {
   type CoreRuntimeState,
 } from './runtime.js'
 export { attachActivityProjector } from './activity-projector.js'
+export { EnvironmentService, readBoundedLog } from './environment-service.js'
 export { createCoreApplication, type CoreApplication, type CoreApplicationOptions } from './application.js'

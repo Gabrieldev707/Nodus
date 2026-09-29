@@ -1,0 +1,39 @@
+{
+  "createdAt": "2026-09-20T17:39:35.207Z",
+  "harnessSha256": "2c8b234a0ac3958569fb30b170f076cc93fb00ec92e0fe17a0aceca2a446e024",
+  "manifestFileCount": 28,
+  "productSha256": "54271f6052c0e69f2fec5a1f820a4b334ed986db56b49cf06b21e2d42b51a4b0",
+  "buildSha256": "86a0d036aba74f2434a6fc807289fdb140c1b6d261a336f582f550e096d77616",
+  "fixtureSha256": "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960",
+  "launcherSha256": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+  "oracleSha256": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4",
+  "thresholds": {
+    "permissionEvaluation": 10,
+    "permissionCenterOpen": 250,
+    "pendingRequestRender": 250,
+    "recoveryStartupOverhead": 500,
+    "export": 1000,
+    "importPreview": 1000,
+    "atomicImport": 1500,
+    "canvasAfterImport": 500,
+    "activityAfterRecovery": 500
+  },
+  "gpuPolicy": {
+    "gpuMode": "PRODUCT_DEFAULT",
+    "instrumentation": "RENDERER_CDP_ONLY",
+    "args": [
+      "--remote-debugging-port=0",
+      "C:\\Dev\\Nodus\\apps\\desktop",
+      "--user-data-dir=<controlled-temp-fixture>\\profile"
+    ]
+  },
+  "pathSafetyStatus": "PASS",
+  "pathSafetyCases": 20,
+  "automated": {
+    "nodeTests": "116/116 PASS",
+    "permissionIpcTests": "10/10 PASS",
+    "desktopTypecheck": "PASS",
+    "authoritativeScopedLint": "PASS",
+    "globalLint": "FAIL 49 (non-gate for harness phase)"
+  }
+}

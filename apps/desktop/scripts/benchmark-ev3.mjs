@@ -5,10 +5,14 @@ import { cpus, totalmem, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { _electron as electron } from 'playwright'
+import { createWindowValidityObserver } from './benchmark-window-observer.mjs'
 import { seedBenchmark } from './ev3-fixture.mjs'
 const desktop = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const evidence = resolve(desktop, '../../docs/evidence/ev3', `benchmark-${new Date().toISOString().replaceAll(':', '-')}`)
+const evidenceGate = process.env.NODUS_BENCHMARK_EVIDENCE_GATE ?? 'ev3'
+const evidence = resolve(desktop, `../../docs/evidence/${evidenceGate}`, `benchmark-${new Date().toISOString().replaceAll(':', '-')}`)
 await mkdir(evidence, { recursive: true })
+const electronEnvironment = { ...process.env }
+delete electronEnvironment.ELECTRON_RUN_AS_NODE
 const results = []; const failures = []
 const exploratory = ['NODUS_EV3_COMPOSITING_PROBE', 'NODUS_EV3_EDGE_HITTEST_PROBE', 'NODUS_EV3_PAN_HITTEST_PROBE', 'NODUS_EV3_EDGE_LAYER_PROBE', 'NODUS_EV3_DETAIL_PROBE', 'NODUS_EV3_SVG_BOUNDS_PROBE', 'NODUS_EV3_BACKGROUND_PROBE', 'NODUS_EV3_PROFILE', 'NODUS_EV3_TRACE', 'NODUS_EV3_LAYERS'].some(key => process.env[key] === '1')
 const panHitTestProbe = process.env.NODUS_EV3_PAN_HITTEST_PROBE === '1'
@@ -18,7 +22,7 @@ hardware.exploratory = exploratory
 hardware.panHitTestProbe = panHitTestProbe
 hardware.layersDiagnostic = process.env.NODUS_EV3_LAYERS === '1'
 hardware.fixtureOrdering = 'Fixed synthetic IDs; row-major nodes and source-order edges. Original random-ID runs retained.'
-hardware.windowPolicy = 'Synthetic benchmark window shown, focused and kept above other windows during measurement to avoid native occlusion throttling. Product backgroundThrottling is unchanged.'
+hardware.windowPolicy = 'One explicit recovery occurs before each measurement. Native Electron, renderer and Win32 foreground state are then observed without mid-measurement recovery; any invalid state produces BENCHMARK_INVALID and withholds FPS from performance evaluation. Product backgroundThrottling is unchanged.'
 
 async function beginLayerDiagnostics(cdp) {
   const currentLayers = new Map(); const observed = new Map(); const errors = []
@@ -90,13 +94,17 @@ for (const [count, edgeCount, label] of [[24, 48, 'normal'], [100, 200, 'referen
   if (process.env.NODUS_EV3_BENCH_SCENARIO && process.env.NODUS_EV3_BENCH_SCENARIO !== label) continue
   const fixture = await mkdtemp(join(tmpdir(), 'nodus-ev3-bench-')); const graph = await seedBenchmark(fixture, count, edgeCount)
   let app
+  let windowObserver
+  const lifecycleEvents = []
   const panHitTestEvidence = panHitTestProbe ? { exploratory: true, change: 'Suspend viewport descendant hit-testing only during native pane pan; identical visible nodes, edges and content.', selector: '.react-flow__pane.dragging .react-flow__viewport, .react-flow__pane.dragging .react-flow__viewport *', measurementNote: 'Probe-only native class/style/count assertions add one inspection during pan. Standard measurements are unchanged.', before: null, during: null, after: null } : null
   try {
     const started = performance.now()
-    app = await electron.launch({ executablePath: join(desktop, 'node_modules/electron/dist/electron.exe'), args: [desktop, `--user-data-dir=${join(fixture, 'profile')}`], cwd: fixture, env: { ...process.env, VITE_DEV_SERVER_URL: '', NODUS_SMOKE_TEST: '', NODUS_CANVAS_FIXTURE: '', NODUS_DATA_PATH: join(fixture, 'nodus.sqlite') }, timeout: 60000 })
+    app = await electron.launch({ executablePath: join(desktop, 'node_modules/electron/dist/electron.exe'), args: [desktop, `--user-data-dir=${join(fixture, 'profile')}`], cwd: fixture, env: { ...electronEnvironment, VITE_DEV_SERVER_URL: '', NODUS_SMOKE_TEST: '', NODUS_CANVAS_FIXTURE: '', NODUS_DATA_PATH: join(fixture, 'nodus.sqlite') }, timeout: 60000 })
     const page = await app.firstWindow(); const pageErrors = []; page.on('pageerror', error => pageErrors.push(error.message))
+    page.on('crash', () => lifecycleEvents.push({ event: 'page-crash', at: Date.now() }))
+    page.on('close', () => lifecycleEvents.push({ event: 'page-close', at: Date.now() }))
+    app.on('close', () => lifecycleEvents.push({ event: 'app-close', at: Date.now() }))
     const benchmarkWindow = await app.browserWindow(page)
-    await benchmarkWindow.evaluate(win => { win.show(); win.setAlwaysOnTop(true); win.focus() })
     hardware.gpu = await app.evaluate(async ({ app }) => ({ features: app.getGPUFeatureStatus(), info: await app.getGPUInfo('basic') }))
     await page.locator('.canvas-node').first().waitFor(); await page.getByRole('button', { name: 'Fit Canvas', exact: true }).click()
     if (hardware.layersDiagnostic) {
@@ -118,6 +126,7 @@ for (const [count, edgeCount, label] of [[24, 48, 'normal'], [100, 200, 'referen
     const readyMs = performance.now() - started
     const viewport = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight, dpr: window.devicePixelRatio, concurrency: navigator.hardwareConcurrency }))
     const surface = page.locator('.canvas-flow-surface'); const box = await surface.boundingBox()
+    windowObserver = await createWindowValidityObserver({ native: benchmarkWindow, page, desktop, evidence, scenario: label })
     const counts = () => page.evaluate(() => ({ surface: Number(document.querySelector('.canvas-flow-surface')?.getAttribute('data-render-count')), nodeRenders: [...document.querySelectorAll('.canvas-node')].reduce((sum, node) => sum + Number(node.getAttribute('data-render-count')), 0), mountedNodes: document.querySelectorAll('.canvas-node').length, mountedEdges: document.querySelectorAll('.semantic-edge').length }))
     const readPanHitTestState = () => page.evaluate(() => {
       const viewport = document.querySelector('.react-flow__viewport')
@@ -139,7 +148,16 @@ for (const [count, edgeCount, label] of [[24, 48, 'normal'], [100, 200, 'referen
     }
     const segments = []
     const measure = async (name, action) => {
-      const before = await counts(); const cdp = await page.context().newCDPSession(page); await cdp.send('Performance.enable')
+      const renderBefore = await counts()
+      const windowToken = await windowObserver.begin(name)
+      if (!windowToken.precondition.valid) {
+        const windowContract = await windowObserver.finish(windowToken, null)
+        const result = { name, actionExecuted: false, elapsedMs: 0, timing: null, measurementValidity: 'BENCHMARK_INVALID', reasonCodes: windowContract.reasonCodes, fps: null, rawFps: null, before: renderBefore, after: await counts(), windowContract }
+        failures.push({ label, name, error: 'BENCHMARK_INVALID before measurement', reasonCodes: windowContract.reasonCodes })
+        segments.push(result)
+        return result
+      }
+      const cdp = await page.context().newCDPSession(page); await cdp.send('Performance.enable')
       const memoryBefore = await cdp.send('Performance.getMetrics')
       const trace = []; const tracing = process.env.NODUS_EV3_TRACE === '1' && name === 'pan'
       if (tracing) { cdp.on('Tracing.dataCollected', event => trace.push(...event.value)); await cdp.send('Tracing.start', { categories: 'devtools.timeline,disabled-by-default-devtools.timeline,blink,cc', options: 'record-as-much-as-possible' }) }
@@ -150,6 +168,11 @@ for (const [count, edgeCount, label] of [[24, 48, 'normal'], [100, 200, 'referen
       const start = performance.now(); await action(); const elapsedMs = performance.now() - start
       const frames = await page.evaluate(() => { window.__ev3Measure = false; return window.__ev3Frames.slice(1) })
       layerDiagnostics?.stop()
+      const rawTotal = frames.reduce((sum, frame) => sum + frame, 0)
+      const rawFps = frames.length ? frames.length * 1000 / rawTotal : null
+      const windowContract = await windowObserver.finish(windowToken, rawFps)
+      const measurementValidity = windowContract.status
+      if (!windowContract.valid) failures.push({ label, name, error: 'BENCHMARK_INVALID during measurement', reasonCodes: windowContract.reasonCodes, windowStateBefore: windowContract.before, windowStateAfter: windowContract.after })
       const viewportTransforms = await page.evaluate(() => window.__ev3Transforms.size)
       if (name === 'pan' || name === 'pinch-wheel-zoom') assert.ok(viewportTransforms > 1, `${name} did not change the actual viewport`)
       const memoryAfter = await cdp.send('Performance.getMetrics')
@@ -157,11 +180,10 @@ for (const [count, edgeCount, label] of [[24, 48, 'normal'], [100, 200, 'referen
       if (process.env.NODUS_EV3_PROFILE === '1') await writeFile(join(evidence, `${label}-${name}.cpuprofile`), JSON.stringify((await cdp.send('Profiler.stop')).profile))
       if (layerDiagnostics) await writeFile(join(evidence, `${label}-${name}-layers.json`), JSON.stringify(await layerDiagnostics.report(), null, 2))
       await cdp.detach()
-      const sorted = [...frames].sort((a, b) => a - b); const total = frames.reduce((a, b) => a + b, 0)
+      const sorted = [...frames].sort((a, b) => a - b)
       const metric = metrics => metrics.metrics.find(metric => metric.name === 'JSHeapUsedSize')?.value ?? null
       const timing = Object.fromEntries(['TaskDuration', 'ScriptDuration', 'LayoutDuration', 'RecalcStyleDuration'].map(key => [key, (memoryAfter.metrics.find(item => item.name === key)?.value ?? 0) - (memoryBefore.metrics.find(item => item.name === key)?.value ?? 0)]))
-      const windowState = await benchmarkWindow.evaluate(win => ({ visible: win.isVisible(), minimized: win.isMinimized(), focused: win.isFocused(), alwaysOnTop: win.isAlwaysOnTop(), backgroundThrottling: win.webContents.getBackgroundThrottling() }))
-      const result = { name, elapsedMs, timing, windowState, viewportTransforms, frames: frames.length, fps: frames.length ? frames.length * 1000 / total : null, medianFrameMs: sorted[Math.floor(sorted.length / 2)] ?? null, p95FrameMs: sorted[Math.floor(sorted.length * .95)] ?? null, framesOver33ms: frames.filter(value => value > 33.34).length, heapBefore: metric(memoryBefore), heapAfter: metric(memoryAfter), before, after: await counts() }
+      const result = { name, actionExecuted: true, elapsedMs, timing, measurementValidity, reasonCodes: windowContract.reasonCodes, viewportTransforms, frames: frames.length, fps: windowContract.fps, rawFps, medianFrameMs: windowContract.valid ? sorted[Math.floor(sorted.length / 2)] ?? null : null, rawMedianFrameMs: sorted[Math.floor(sorted.length / 2)] ?? null, p95FrameMs: windowContract.valid ? sorted[Math.floor(sorted.length * .95)] ?? null : null, rawP95FrameMs: sorted[Math.floor(sorted.length * .95)] ?? null, framesOver33ms: windowContract.valid ? frames.filter(value => value > 33.34).length : null, rawFramesOver33ms: frames.filter(value => value > 33.34).length, heapBefore: metric(memoryBefore), heapAfter: metric(memoryAfter), before: renderBefore, after: await counts(), windowContract }
       segments.push(result); return result
     }
     const panHitTestStyle = panHitTestEvidence ? await page.addStyleTag({ content: `${panHitTestEvidence.selector} { pointer-events: none !important; }` }) : null
@@ -191,11 +213,13 @@ for (const [count, edgeCount, label] of [[24, 48, 'normal'], [100, 200, 'referen
     const frameHit = await page.evaluate(({x,y}) => document.elementFromPoint(x,y)?.outerHTML, {x: frameBox.x + frameBox.width / 2, y: frameBox.y + frameBox.height / 2})
     const debugWin = await app.browserWindow(page); await writeFile(join(evidence, `${label}-before-frame.png`), Buffer.from(await debugWin.evaluate(async win => (await win.webContents.capturePage()).toPNG().toString('base64')), 'base64'))
     await writeFile(join(evidence, `${label}-frame-target.json`), JSON.stringify({frameBox,frameHit,segments},null,2))
-    await measure('frame-drag-with-children', async () => { const title = await page.locator('.canvas-frame__title').boundingBox(); await page.mouse.move(title.x + title.width / 2, title.y + title.height / 2); await page.mouse.down(); for (let step = 1; step <= 60; step++) { await page.mouse.move(title.x + title.width / 2 + step, title.y + title.height / 2 + step / 2); await sleep(16) } await page.mouse.up() })
-    assert.notEqual(await page.locator('.react-flow__node-frame').getAttribute('style'), frameBefore, 'Frame drag must actually move its geometry')
-    // Restore the moved children before measuring selection: a 60px overview drag
-    // spans several world-space rows and can legitimately overlap other cards.
-    await page.getByRole('button', { name: 'Undo structure', exact: true }).click()
+    const frameSegment = await measure('frame-drag-with-children', async () => { const title = await page.locator('.canvas-frame__title').boundingBox(); await page.mouse.move(title.x + title.width / 2, title.y + title.height / 2); await page.mouse.down(); for (let step = 1; step <= 60; step++) { await page.mouse.move(title.x + title.width / 2 + step, title.y + title.height / 2 + step / 2); await sleep(16) } await page.mouse.up() })
+    if (frameSegment.actionExecuted) {
+      assert.notEqual(await page.locator('.react-flow__node-frame').getAttribute('style'), frameBefore, 'Frame drag must actually move its geometry')
+      // Restore the moved children before measuring selection: a 60px overview drag
+      // spans several world-space rows and can legitimately overlap other cards.
+      await page.getByRole('button', { name: 'Undo structure', exact: true }).click()
+    }
     const operations = {}
     let operationStart = performance.now(); await page.getByRole('button', { name: 'Fit Canvas', exact: true }).click(); await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))); operations.fitMs = performance.now() - operationStart
     operationStart = performance.now(); await page.locator(`.react-flow__node-nodus[data-id="${graph.nodeIds[0]}"]`).click(); await page.locator(`.react-flow__node-nodus[data-id="${graph.nodeIds[1]}"]`).click({ modifiers: ['Shift'] }); operations.multiSelectMs = performance.now() - operationStart
@@ -204,14 +228,24 @@ for (const [count, edgeCount, label] of [[24, 48, 'normal'], [100, 200, 'referen
     const win = await app.browserWindow(page); await writeFile(join(evidence, `${label}.png`), Buffer.from(await win.evaluate(async win => (await win.webContents.capturePage()).toPNG().toString('base64')), 'base64'))
     const final = await page.evaluate(async projectId => window.nodus.canvasStructure.snapshot(projectId), graph.projectId)
     assert.equal(final.structure.nodes.length, count); assert.deepEqual(pageErrors, [])
-    const result = { label, count, edgeCount, readyMs, viewport, complexity: 'Shipped six-type Nodus custom cards: SVG icon, title, type, description, runtime footer, ports, selection/resizer; semantic bezier edges with representative state labels/motion. Not 100 embedded terminal/editor instances.', segments, operations, rendered: await counts(), appMetrics: await app.evaluate(({ app }) => app.getAppMetrics()), pageErrors }
+    const result = { label, count, edgeCount, readyMs, viewport, complexity: 'Shipped six-type Nodus custom cards: SVG icon, title, type, description, runtime footer, ports, selection/resizer; semantic bezier edges with representative state labels/motion. Not 100 embedded terminal/editor instances.', segments, operations, rendered: await counts(), appMetrics: await app.evaluate(({ app }) => app.getAppMetrics()), pageErrors, lifecycleEvents, windowValidity: { initialValidity: windowObserver.initialValidity, initialRecovery: windowObserver.initialRecovery, expected: windowObserver.expected } }
     results.push(result); await writeFile(join(evidence, 'result.json'), JSON.stringify({ status: 'IN_PROGRESS', hardware, results, failures }, null, 2))
-  } catch (error) { failures.push({ label, error: String(error), stack: error.stack }); if (panHitTestEvidence) await writeFile(join(evidence, `${label}-pan-hittest-probe.json`), JSON.stringify(panHitTestEvidence, null, 2)); await writeFile(join(evidence, 'result.json'), JSON.stringify({ status: 'FAIL', hardware, results, failures }, null, 2)); throw error }
-  finally { if (app) await app.close() }
+  } catch (error) { failures.push({ label, error: String(error), stack: error.stack, lifecycleEvents }); if (panHitTestEvidence) await writeFile(join(evidence, `${label}-pan-hittest-probe.json`), JSON.stringify(panHitTestEvidence, null, 2)); await writeFile(join(evidence, 'result.json'), JSON.stringify({ status: 'FAIL', hardware, results, failures }, null, 2)); throw error }
+  finally {
+    if (windowObserver) {
+      try { await windowObserver.stop() } catch (error) { failures.push({ label, error: `Window observer cleanup failed: ${String(error)}` }) }
+    }
+    if (app) await app.close()
+  }
 }
-const targets = results.map(result => ({ label: result.label, minimumInteractionFps: Math.min(...result.segments.map(segment => segment.fps ?? 0)), referenceFps: result.label === 'stress' ? 30 : 60 }))
-const targetMet = targets.length > 0 && targets.every(target => target.minimumInteractionFps >= (target.referenceFps === 60 ? 57 : 30))
-const status = !targetMet ? 'BELOW_TARGET' : exploratory ? 'PROBE_TARGET_MET' : results.length === 3 ? 'PASS' : 'SCOPED_TARGET_MET'
-await writeFile(join(evidence, 'result.json'), JSON.stringify({ status, methodology: 'Native Electron production build, real mouse/wheel input and RAF frame intervals. Approximate 60fps accepts 57fps (5% scheduler tolerance); stress floor 30fps. Latencies include automation overhead. No FPS inferred from unit-test timing.', hardware, results, targets, failures }, null, 2))
+const targets = results.map(result => {
+  const invalid = result.segments.some(segment => segment.measurementValidity !== 'PERFORMANCE_VALID')
+  return { label: result.label, minimumInteractionFps: invalid ? null : Math.min(...result.segments.map(segment => segment.fps)), referenceFps: result.label === 'stress' ? 30 : 60, performanceEvaluated: !invalid }
+})
+const benchmarkInvalid = targets.some(target => !target.performanceEvaluated)
+const targetMet = targets.length > 0 && !benchmarkInvalid && targets.every(target => target.minimumInteractionFps >= (target.referenceFps === 60 ? 57 : 30))
+const status = benchmarkInvalid ? 'BENCHMARK_INVALID' : !targetMet ? 'PERFORMANCE_FAIL' : exploratory ? 'PROBE_TARGET_MET' : results.length === 3 ? 'PASS' : 'SCOPED_TARGET_MET'
+await writeFile(join(evidence, 'result.json'), JSON.stringify({ status, methodology: 'Native Electron production build, real mouse/wheel input and RAF frame intervals. Approximate 60fps accepts 57fps (5% scheduler tolerance); stress floor 30fps. One explicit recovery is permitted before measurement; no recovery occurs during measurement. Native Electron, renderer and Win32 foreground state are observed. Invalid measurements retain raw timing but expose no FPS for performance evaluation.', hardware, results, targets, failures }, null, 2))
 process.stdout.write(JSON.stringify({ status, evidence, targets }) + '\n')
-if (!targetMet) process.exitCode = 1
+if (status === 'BENCHMARK_INVALID') process.exitCode = 2
+else if (!targetMet) process.exitCode = 1

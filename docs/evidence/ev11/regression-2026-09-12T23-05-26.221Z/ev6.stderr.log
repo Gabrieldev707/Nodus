@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('dialog', { name: /Diagram editor$/ }) to be detached[22m
+[2m    62 × locator resolved to visible <div role="dialog" aria-modal="true" class="diagram-focus" aria-label="Diagram Diagram editor">…</div>[22m
+
+    at C:\Dev\Nodus\apps\desktop\scripts\capture-ev6.mjs:78:100 {
+  log: [
+    "  - waiting for getByRole('dialog', { name: /Diagram editor$/ }) to be detached",
+    '    62 × locator resolved to visible <div role="dialog" aria-modal="true" class="diagram-focus" aria-label="Diagram Diagram editor">…</div>'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.17.0

@@ -1,0 +1,37 @@
+{
+  "status": "FAIL",
+  "classification": "AUTOMATED_REGRESSION_PASS_NATIVE_EV12_BLOCKED",
+  "generatedAt": "2026-09-14T01:14:29.000Z",
+  "automated": {
+    "status": "PASS",
+    "filesPassed": 101,
+    "filesSkipped": 3,
+    "testsPassed": 334,
+    "testsSkipped": 3
+  },
+  "priorNativeBaseline": {
+    "status": "PASS",
+    "scope": "EV1-EV11 post-design-correction regression",
+    "evidence": "docs/evidence/ev11/regression-2026-09-13T17-17-29.280Z/result.json"
+  },
+  "ev12Native": {
+    "status": "FAIL",
+    "reason": "Required acceptance and smoke could not be completed because Electron repeatedly failed before readiness after GPU process exit -1073741515.",
+    "partialObservation": "Recovery and Activity rendered once without page errors; Permission Center and project transfer were not fully certified.",
+    "evidence": [
+      "docs/evidence/ev12/acceptance-2026-09-14T00-01-52.262Z/result.json",
+      "docs/evidence/ev12/acceptance-2026-09-14T00-18-16.889Z/result.json",
+      "docs/evidence/ev1/smoke-2026-09-14T00-31-49.465Z/roundtrip.json"
+    ]
+  },
+  "historicalStatusPreserved": {
+    "ev1ToEv3": "PASS",
+    "ev4": "FAIL / PENDING CERTIFICATION",
+    "ev4Perf001": "OPEN",
+    "ev4SequenceWaiver001": "ACTIVE",
+    "ev5ToEv11": "PASS",
+    "ev3_19_62": "UNPROVEN",
+    "ev4_6_38_51_21": "INVALID",
+    "originalGate10": "PARTIAL"
+  }
+}

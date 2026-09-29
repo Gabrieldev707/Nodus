@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "status": "EV12_SEQUENCE_ADVANCEMENT_AUTHORIZED_UNDER_HUMAN_WAIVER",
+  "rows": [
+    {"requirement": "Permission authority and persistence", "status": "PASS"},
+    {"requirement": "Narrow requesting-entity clarity", "status": "PASS", "evidence": "ux-closure-001-repair/EV12_UX_CLOSURE_001_DECISION.json"},
+    {"requirement": "Recovery", "status": "PASS"},
+    {"requirement": "Import/export safety", "status": "PASS"},
+    {"requirement": "Native Path Safety 20/20", "status": "PASS"},
+    {"requirement": "Application security boundary", "status": "PASS"},
+    {"requirement": "Permission Center performance 5/5 <=250ms", "status": "DEBT", "actual": "3/5 over threshold"},
+    {"requirement": "Pending Request performance 5/5 <=250ms", "status": "DEBT", "actual": "2/5 over threshold"},
+    {"requirement": "Activity after recovery 5/5 <=500ms", "status": "PASS", "actual": "Preserved samples 208.8397, 232.7114, 265.7616, 236.2937, 273.1863 ms"},
+    {"requirement": "EV9 log rendering <=500ms", "status": "PASS", "actual": "487.1ms authoritative result preserved; no rerun required"},
+    {"requirement": "Native Runtime Stability clean exit", "status": "DEBT", "actual": "QUALIFICATION_INCONCLUSIVE / EXIT_CODE_NOT_PROVEN"},
+    {"requirement": "Independent UX audit", "status": "PASS"},
+    {"requirement": "Critical regression and integrity reconciliation", "status": "PASS"},
+    {"requirement": "Sequence advancement authority", "status": "HUMAN_AUTHORIZED", "actual": "EV12-SEQUENCE-WAIVER-001 ACTIVE; EV13 remains NOT STARTED pending separate execution authorization"}
+  ],
+  "summary": {"pass": 10, "debt": 3, "humanAuthorized": 1, "blocked": 0},
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

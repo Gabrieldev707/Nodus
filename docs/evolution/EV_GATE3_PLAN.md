@@ -47,7 +47,7 @@ Run typecheck, lint, entire test suite (139 previous tests retained), build, Ele
 ## Progress
 
 - [x] Pre-EV3 backup and 139-test baseline
-- [ ] Task 1
-- [ ] Task 2
-- [ ] Task 3
-- [ ] Task 4
+- [x] Task 1 — implementation/regression verified; see final report
+- [x] Task 2 — implementation/native interactions verified; see final report
+- [x] Task 3 — final native/runtime regression PASS; five full normal-build performance runs PASS, stress pan min53.73/median54.86/max56.05fps. Historical19.62FAIL preserved, temporal cause unresolved.
+- [x] Task 4 — five-run verification, independent review, evidence/integrity and formal PASS recorded 2026-09-08. No new optimization retained; STOP, EV4 not started.

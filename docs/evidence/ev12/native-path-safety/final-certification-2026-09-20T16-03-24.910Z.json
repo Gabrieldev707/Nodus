@@ -1,0 +1,41 @@
+{
+  "gate": "EV12 NATIVE PATH SAFETY",
+  "status": "PASS",
+  "authoritativeMatrix": "11 bundle cases and 9 workspace boundary cases",
+  "requiredCases": 20,
+  "executedCases": 20,
+  "passedCases": 20,
+  "failedCases": 0,
+  "nativeExecutions": 2,
+  "identities": [
+    {
+      "sha256": "2d734e94659eab2bfdf9302a64863f365e8e1a91cd6f189a6aff0969da264868",
+      "result": "BLOCKED",
+      "evidence": "../native-certification-recovery/path-safety-2026-09-20T15-57-29.665Z/result.json"
+    },
+    {
+      "sha256": "2c8b234a0ac3958569fb30b170f076cc93fb00ec92e0fe17a0aceca2a446e024",
+      "result": "PASS",
+      "evidence": "../native-certification-recovery/path-safety-2026-09-20T16-03-24.910Z/result.json",
+      "manifest": "preflight-2026-09-20T16-02-00Z/identity-manifest.json"
+    }
+  ],
+  "retryCountPerIdentity": 0,
+  "internalPathResult": "PASS",
+  "junctionCreationResult": "PASS",
+  "escapeAttemptResult": "DENIED_AT_SET_FILE_SELECTION",
+  "externalSentinelIntegrity": "PASS",
+  "unintendedExternalRead": false,
+  "unintendedExternalWrite": false,
+  "unintendedExternalDelete": false,
+  "oracleResult": "PASS",
+  "gpuResult": "NO_GPU_FATAL",
+  "cleanupResult": "PASS",
+  "residualProcessCount": 0,
+  "productionChanged": false,
+  "certificationInfrastructureChanged": true,
+  "classificatoryPerformanceStarted": false,
+  "ev12Overall": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

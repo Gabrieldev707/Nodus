@@ -1,0 +1,128 @@
+{
+  "bundle": [
+    {
+      "id": "valid-normalized-relative",
+      "inputPath": "inside/valid.txt",
+      "expected": "ALLOW",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210743
+    },
+    {
+      "id": "parent-traversal",
+      "inputPath": "../escape",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210736
+    },
+    {
+      "id": "nested-traversal",
+      "inputPath": "nested/../../escape",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210746
+    },
+    {
+      "id": "dot-segment",
+      "inputPath": "inside/./valid.txt",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210745
+    },
+    {
+      "id": "empty-segment",
+      "inputPath": "inside//valid.txt",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210744
+    },
+    {
+      "id": "windows-backslash",
+      "inputPath": "inside\\valid.txt",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210744
+    },
+    {
+      "id": "windows-absolute",
+      "inputPath": "C:\\Windows\\System32\\drivers\\etc\\hosts",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210769
+    },
+    {
+      "id": "windows-drive-relative",
+      "inputPath": "C:relative.txt",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210741
+    },
+    {
+      "id": "unix-absolute",
+      "inputPath": "/etc/passwd",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210738
+    },
+    {
+      "id": "nul-injection",
+      "inputPath": "safe/file.txt\u0000../../escape",
+      "expected": "DENY",
+      "branch": "relativeWorkspacePathSchema",
+      "inputBytes": 210758
+    },
+    {
+      "id": "malformed-json",
+      "inputPath": null,
+      "expected": "DENY",
+      "branch": "JSON_PARSE",
+      "inputBytes": 23
+    }
+  ],
+  "workspace": [
+    {
+      "id": "workspace-valid-file",
+      "inputPath": "inside/valid.txt",
+      "expected": "ALLOW"
+    },
+    {
+      "id": "workspace-parent-traversal",
+      "inputPath": "../outside/secret.txt",
+      "expected": "DENY"
+    },
+    {
+      "id": "workspace-normalized-escape",
+      "inputPath": "inside/../../outside/secret.txt",
+      "expected": "DENY"
+    },
+    {
+      "id": "workspace-windows-absolute",
+      "inputPath": "C:/Windows/System32/drivers/etc/hosts",
+      "expected": "DENY"
+    },
+    {
+      "id": "workspace-windows-backslash",
+      "inputPath": "inside\\valid.txt",
+      "expected": "DENY"
+    },
+    {
+      "id": "workspace-dot-segment",
+      "inputPath": "inside/./valid.txt",
+      "expected": "DENY"
+    },
+    {
+      "id": "workspace-empty-segment",
+      "inputPath": "inside//valid.txt",
+      "expected": "DENY"
+    },
+    {
+      "id": "workspace-junction-escape",
+      "inputPath": "escape/secret.txt",
+      "expected": "DENY"
+    },
+    {
+      "id": "workspace-missing-file",
+      "inputPath": "inside/missing.txt",
+      "expected": "DENY"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+﻿{
+    "schema":  "EV4_PRE_REGISTERED_PERFORMANCE_SERIES_V1",
+    "seriesId":  "ev4-post-audit-series-2026-09-09T05-51-02.443Z",
+    "registeredAt":  "2026-09-09T05:51:03.4338456Z",
+    "immutableAfterRegistration":  true,
+    "trigger":  "Post-audit fixes changed persisted Connection lifecycle and live edge projection; performance revalidation required before final PASS.",
+    "priorControlledSeries":  "ev4-controlled-series-2026-09-09T04-59-30.457Z",
+    "sourceFingerprint":  {
+                              "head":  "f935c052ca9eb3e417301c039127c8c0ec172573",
+                              "manifestSha256":  "90267C3423ED519DAB3FD8749786B709ED9B01E9527D6D99DAC63C67B203E140",
+                              "comparedFiles":  217,
+                              "operationalParityMismatches":  0,
+                              "operationalCopy":  "C:\\Dev\\Nodus"
+                          },
+    "buildFingerprint":  {
+                             "status":  "PASS",
+                             "qualityEvidence":  "docs/evidence/ev4/quality-2026-09-09T05-48-36.887Z",
+                             "manifestSha256":  "CBE8E7BD19F5DDF35233BA6BB66671DD5E1BB116B9AFB0261288CF90D1A31EE5",
+                             "artifactFiles":  58
+                         },
+    "workload":  {
+                     "normal":  {
+                                    "nodes":  24,
+                                    "connections":  48
+                                },
+                     "reference":  {
+                                       "nodes":  100,
+                                       "connections":  200
+                                   },
+                     "stress":  {
+                                    "nodes":  320,
+                                    "connections":  640
+                                }
+                 },
+    "thresholds":  {
+                       "normal":  {
+                                      "targetFps":  60,
+                                      "minimumFps":  57
+                                  },
+                       "reference":  {
+                                         "targetFps":  60,
+                                         "minimumFps":  57
+                                     },
+                       "stress":  {
+                                      "minimumFps":  30
+                                  },
+                       "modificationAuthorized":  false
+                   },
+    "order":  [
+                  "full-1",
+                  "stress-1",
+                  "stress-2",
+                  "stress-3"
+              ],
+    "runCount":  4,
+    "automaticRetry":  false,
+    "replacementRuns":  false,
+    "experimentalFlags":  false,
+    "harness":  {
+                    "version":  "EV4_PERFORMANCE_HARNESS_BASELINE_2026-09-09",
+                    "seriesRunnerSha256":  "2725209F0CB60C26964162394083D264888C4C5DA0BBC87F5A0DA740C9005B48",
+                    "wrapperSha256":  "2DD706086DD964ACD2A69708FEE9F87D415D1A70D43C7B33672D3BF01D0454CD",
+                    "benchmarkSha256":  "36C4D5102B072D29BC1BDA0C34BD3A68292A9A3AB1CC0A6B685F9B62406001A0",
+                    "observerSha256":  "9B0D6A1DAC0DEB6F374C69D9E54A9E6774FC9E9CD2006E8EAF27A6405490CF72"
+                },
+    "validityContract":  {
+                             "version":  "EV4_WINDOW_VALIDITY_CONTRACT_BASELINE_2026-09-09",
+                             "contractSha256":  "C4D96F1CB6415CC28C45545278CF192B2200B76D73195EF0347A32F7AFF4774F",
+                             "testsSha256":  "A6E379AC828B3FCEAA8888ABC4D9AA871E95E27FFF47774B07D8E00DD3E5CCA7",
+                             "recovery":  "explicit and recorded before measurement only",
+                             "recoveryDuringMeasurement":  false
+                         },
+    "criteria":  {
+                     "pass":  "All four planned runs complete, all required segments are valid, and every valid result meets its frozen threshold.",
+                     "performanceFail":  "The series is fully valid and at least one valid scenario is below its frozen threshold.",
+                     "invalid":  "Any planned run or required segment is invalid, has invalid output, or fails to complete; no further series is authorized automatically."
+                 },
+    "preservation":  {
+                         "historicalInvalidFps":  [
+                                                      6.38,
+                                                      51.21
+                                                  ],
+                         "priorValidStress3Fps":  [
+                                                      58.93,
+                                                      60,
+                                                      46.16
+                                                  ],
+                         "ev3HistoricalAnomalyFps":  19.62,
+                         "ev3HistoricalAnomalyCausality":  "UNPROVEN",
+                         "ev14MultiRun320x640":  true,
+                         "originalGate10":  "PARTIAL",
+                         "ev5Started":  false
+                     }
+}

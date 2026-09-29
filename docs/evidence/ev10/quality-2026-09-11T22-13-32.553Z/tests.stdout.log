@@ -1,0 +1,17 @@
+
+ RUN  v5.0.0 C:/Dev/Nodus
+
+ ❯ packages/core/src/ev7-sources.test.ts (6 tests | 1 failed) 7293ms
+   ❯ EV7 first-class Sources and immutable Context Manifest (6)
+     × supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries 5016ms
+
+ Test Files  1 failed | 85 passed | 3 skipped (89)
+      Tests  1 failed | 273 passed | 3 skipped (277)
+   Start at  19:14:16
+   Duration  44.04s (import 63%, tests 33%, transform 4%, worker 1%)
+
+     Import  190 modules were evaluated 466 times · 88.66s total, 63% of tracked time
+             ~6.04s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+[ELIFECYCLE] Test failed. See above for more details.

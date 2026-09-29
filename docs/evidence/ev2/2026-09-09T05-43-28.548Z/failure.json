@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "checks": [
+    "approved sections; no Sessions/Favorites page",
+    "title / pin / new session / restore draft without canonical save",
+    "3 themes × 3 densities × expanded/rail; token density, no zoom",
+    "narrow does not overwrite preference; Settings Search, keyboard/focus",
+    "real SQLite failure blocks switching and preserves editable draft; retry succeeds",
+    "normal close flush before debounce; profile/pin/title/rail/draft after restart"
+  ],
+  "errors": [],
+  "message": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await page.getByRole('button', { name: 'Settings', exact: true }).locator('.navigation-label').evaluate(el => el.scrollWidth <= el.clientWidth))\n"
+}

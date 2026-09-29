@@ -1,0 +1,75 @@
+{
+  "audit": "EV12 PERFORMANCE HARNESS FAILURE ROOT-CAUSE AUDIT",
+  "date": "2026-09-15",
+  "mode": "FORENSIC_ONLY",
+  "sourceRun": "docs/evidence/ev12/native-certification-recovery/harness-validity-2026-09-15T05-14-45.990Z",
+  "firstDivergence": {
+    "stage": "permission-ui adapter result boundary",
+    "expected": "durable successful output or durable classified failure evidence",
+    "observed": "non-STOP unobservable output whose raw error and lifecycle evidence were not propagated",
+    "underlyingException": "UNPROVEN"
+  },
+  "rootCauseClassification": "H. EVIDENCE INSUFFICIENT / UNPROVEN",
+  "rootCauseConfidence": "HIGH_FOR_EVIDENCE_LIMITATION_LOW_FOR_SPECIFIC_MATERIAL_CAUSE",
+  "confirmedHarnessFinding": "FAILURE_PATH_EVIDENCE_PROPAGATION_AND_LIFECYCLE_ACCOUNTING_INCOMPLETE",
+  "oracle": {
+    "contract": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+    "priorCertificationReopened": false,
+    "applicationReadinessFailure": "UNPROVEN",
+    "components": {
+      "cdpConnected": "UNKNOWN",
+      "mainProcessAlive": "UNKNOWN",
+      "rendererMainFrameComplete": "UNKNOWN",
+      "preloadReady": "UNKNOWN",
+      "appShellReady": "UNKNOWN",
+      "interactionSurfaceReady": "UNKNOWN",
+      "navigationIpcReady": "UNKNOWN"
+    }
+  },
+  "reasonClassification": {
+    "COMPOSITE_ORACLE_INVALID": "CASCADE_MISLEADING_LABEL",
+    "COLLECTOR_INVALID": "CASCADE",
+    "COUNTER_INVALID": "CASCADE",
+    "GPU_VALIDATION_FAILED": "CASCADE_MISLEADING_LABEL",
+    "CLEANUP_INVALID": "CASCADE_MISLEADING_LABEL"
+  },
+  "processEvidence": {
+    "launcherInvocation": "REACHED",
+    "electronProcessCreation": "UNKNOWN",
+    "electronPid": null,
+    "electronExitCode": null,
+    "rendererCreated": "UNKNOWN",
+    "gpuProcessCreated": "UNKNOWN",
+    "utilityProcessCreated": "UNKNOWN",
+    "cdpConnection": "UNKNOWN",
+    "externalValidatorExitCode": 1,
+    "residualProcessCount": 0
+  },
+  "cleanup": {
+    "contractualAccounting": "FAIL",
+    "launchCleanupExecution": "UNKNOWN",
+    "fixtureRemoved": true,
+    "residualProcesses": 0,
+    "hostAfter": "PASS"
+  },
+  "gpu": {
+    "validatorState": "NOT_STARTED",
+    "actualFailureObserved": false,
+    "statusDllNotFoundObserved": false,
+    "historicCausality": "UNPROVEN"
+  },
+  "minimumRepair": {
+    "scope": "CERTIFICATION_TOOLING_ONLY",
+    "productionChange": false,
+    "newHarnessSha256Required": true,
+    "newNativeRecertificationRequired": true,
+    "classificatoryBenchmarkAuthorized": false
+  },
+  "formalState": {
+    "EV12": "FAIL / PENDING CERTIFICATION",
+    "EV13": "NOT STARTED",
+    "EV14": "NOT STARTED"
+  },
+  "nextAllowedAction": "HUMAN_AUTHORIZATION_FOR_MINIMUM_TEST_ONLY_EVIDENCE_REPAIR",
+  "stop": true
+}

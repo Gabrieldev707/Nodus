@@ -1,0 +1,14 @@
+{
+  "recordedAt": "2026-09-28T01:07:55.9119044-03:00",
+  "scope": "POST_EV12_PRODUCT_CHECKPOINT",
+  "command": ".\\apps\\desktop\\node_modules\\.bin\\electron.CMD apps\\desktop",
+  "workingDirectory": "C:\\Dev\\Nodus",
+  "exitCode": 1,
+  "windowCreated": false,
+  "rendererObserved": false,
+  "classification": "CURRENT_NATIVE_LAUNCH_BLOCKED_BEFORE_RENDERER",
+  "error": "SyntaxError: The requested module 'electron' does not provide an export named 'BrowserWindow' at apps/desktop/dist-electron/main/browser-runtime.js:2",
+  "additionalObservation": "Crashpad also reported access denied before process exit.",
+  "handling": "Preserved as a checkpoint limitation. No retry, environment change, runtime/GPU investigation, workaround, benchmark, or remediation was performed.",
+  "meaning": "This attempt does not establish the current rendered UI state and does not alter any EV12 certification result."
+}

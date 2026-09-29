@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev7-native-O6Ri7d",
+  "checks": [
+    "File Source can be added contextually with an explicit line range"
+  ],
+  "errors": [],
+  "error": "Error: locator.uncheck: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Project Sources', exact: true }).locator('li').filter({ hasText: 'https://example.com/research' }).getByRole('checkbox')\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"checkbox\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n",
+  "stack": "locator.uncheck: Clicking the checkbox did not change its state\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Project Sources', exact: true }).locator('li').filter({ hasText: 'https://example.com/research' }).getByRole('checkbox')\u001b[22m\n\u001b[2m    - locator resolved to <input checked type=\"checkbox\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - performing click action\u001b[22m\n\u001b[2m    - click action done\u001b[22m\n\u001b[2m    - waiting for scheduled navigations to finish\u001b[22m\n\u001b[2m    - navigations have finished\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev7.mjs:50:38"
+}

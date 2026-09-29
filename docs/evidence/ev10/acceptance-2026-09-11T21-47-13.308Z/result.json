@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-47-13.308Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev10-acceptance-a5TXfy",
+  "checks": [
+    "background delivery preserved minimized state; native capability=true",
+    "bounded toast projected from the authoritative execution event stream",
+    "Center exposes severity, grouping, project, timestamp and source event lineage",
+    "deep link opened the exact project Note/Run context without executing anything",
+    "read and mark-all state update deterministically"
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-47-13.308Z\\toast-background-delivery.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-47-13.308Z\\center-graphite-comfortable.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-47-13.308Z\\failure.png"
+  ],
+  "pageErrors": [],
+  "error": "Error: locator.selectOption: Error: strict mode violation: getByRole('dialog', { name: 'Notification settings', exact: true }).locator('.notification-settings').filter({ hasText: 'Nodus' }).getByLabel('Priority') resolved to 2 elements:\n    1) <select>…</select> aka getByLabel('PriorityNormalImportant only').first()\n    2) <select>…</select> aka locator('section').filter({ hasText: 'NodusProject overrideUse' }).getByLabel('PriorityNormalImportant only')\n\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Notification settings', exact: true }).locator('.notification-settings').filter({ hasText: 'Nodus' }).getByLabel('Priority')\u001b[22m\n",
+  "stack": "locator.selectOption: Error: strict mode violation: getByRole('dialog', { name: 'Notification settings', exact: true }).locator('.notification-settings').filter({ hasText: 'Nodus' }).getByLabel('Priority') resolved to 2 elements:\n    1) <select>…</select> aka getByLabel('PriorityNormalImportant only').first()\n    2) <select>…</select> aka locator('section').filter({ hasText: 'NodusProject overrideUse' }).getByLabel('PriorityNormalImportant only')\n\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Notification settings', exact: true }).locator('.notification-settings').filter({ hasText: 'Nodus' }).getByLabel('Priority')\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev10.mjs:143:47"
+}

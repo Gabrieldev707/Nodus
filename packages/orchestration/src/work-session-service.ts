@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { emptySessionVisual, entityIdSchema, navigationCommandSchema, navigationPreferencesSchema, saveWorkSessionSchema, sessionFallbackTitle, type NavigationCommand, type NavigationResult, type NavigationSnapshot, type SessionRestore, type SessionVisual, type WorkSession } from '@nodus/domain'
+import { emptySessionVisual, entityIdSchema, navigationCommandSchema, navigationPreferencesPatchSchema, navigationPreferencesSchema, saveWorkSessionSchema, sessionFallbackTitle, type NavigationCommand, type NavigationResult, type NavigationSnapshot, type SessionRestore, type SessionVisual, type WorkSession } from '@nodus/domain'
 import type { NavigationRepository, ProjectRepository, NodeRepository, RunRepository, HandoffRepository, TerminalSessionRepository, BrowserSessionRepository } from '@nodus/persistence'
 
 export class WorkSessionService {
@@ -54,6 +54,7 @@ export class WorkSessionService {
     if (visual.selectedFrameIds?.some(id => !frames.has(id))) throw new Error('Frame reference does not belong to Session project')
     for (const id of Object.keys(visual.noteDrafts)) check(id, 'NOTE')
     for (const id of Object.keys(visual.diagramDrafts)) check(id, 'DIAGRAM')
+    for (const id of Object.keys(visual.conversationDrafts)) check(id, 'CONVERSATION')
   }
   restore(id: string): SessionRestore {
     const session = this.require(id)
@@ -83,7 +84,7 @@ export class WorkSessionService {
     this.d.store.update(updated, session.version); return updated
   }
   preferences(patch: unknown): NavigationSnapshot {
-    const valid = navigationPreferencesSchema.partial().strict().parse(patch)
+    const valid = navigationPreferencesPatchSchema.parse(patch)
     if (valid.activeSessionId) this.require(valid.activeSessionId)
     this.d.store.savePreferences(navigationPreferencesSchema.parse({ ...this.d.store.preferences(), ...Object.fromEntries(Object.entries(valid).filter(([, value]) => value !== undefined)) })); return this.snapshot()
   }

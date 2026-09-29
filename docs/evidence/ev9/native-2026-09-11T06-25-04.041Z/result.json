@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev9-native-iFMu4N",
+  "checks": [
+    "Overview exposes workspace, platform, shell, Git facts, adapters and project profiles",
+    "Process Center shows owned process, truthful metrics/actions and bounded log",
+    "Activity is durable, concise and deterministically filterable",
+    "Activity deep link opens the existing project-owned Canvas entity without execution"
+  ],
+  "pageErrors": [],
+  "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Local Usage', exact: true }).locator('.usage-toolbar select').locator('option[value=\"58c74d70-0d05-45ee-bdab-232f972ce4db\"]') to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <option value=\"58c74d70-0d05-45ee-bdab-232f972ce4db\">Nodus</option>\u001b[22m\n",
+  "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: 'Local Usage', exact: true }).locator('.usage-toolbar select').locator('option[value=\"58c74d70-0d05-45ee-bdab-232f972ce4db\"]') to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <option value=\"58c74d70-0d05-45ee-bdab-232f972ce4db\">Nodus</option>\u001b[22m\n\n    at C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev9.mjs:31:298"
+}

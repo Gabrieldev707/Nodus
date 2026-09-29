@@ -1,9 +1,11 @@
-import { randomUUID } from 'node:crypto'
-import { open, readdir, realpath, stat } from 'node:fs/promises'
-import { isAbsolute, relative, resolve, sep } from 'node:path'
+import { createHash, randomUUID } from 'node:crypto'
+import { lstat, mkdir, open, readFile, readdir, realpath, stat, writeFile } from 'node:fs/promises'
+import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 
 import type {
   Diagram,
+  DiagramAssetReference,
+  DiagramElement,
   FileSelection,
   Node,
   Note,
@@ -41,6 +43,46 @@ interface WorkspaceGitObserver { statuses(cwd: string): Promise<ReadonlyMap<stri
 
 const excludedDirectories = new Set(['.git', '.data', 'coverage', 'dist', 'dist-electron', 'node_modules'])
 const compareIds = (left: { readonly id: string }, right: { readonly id: string }) => left.id < right.id ? -1 : left.id > right.id ? 1 : 0
+const diagramMimeTypes = new Map<string, DiagramAssetReference['mimeType']>([
+  ['.png', 'image/png'], ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'], ['.webp', 'image/webp'], ['.gif', 'image/gif'],
+] as const)
+const defaultGeometry = (index: number) => ({ x: 48 + index % 4 * 180, y: 48 + Math.floor(index / 4) * 112, width: 148, height: 72, rotation: 0 })
+const defaultStyle = { fill: '#f4f5f7', stroke: '#626975', strokeWidth: 1.5, textColor: '#17191d' } as const
+
+function assertDiagramImageBytes(bytes: Buffer, mimeType: DiagramAssetReference['mimeType']): void {
+  const matches = mimeType === 'image/png'
+    ? bytes.length >= 8 && bytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
+    : mimeType === 'image/jpeg'
+      ? bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+      : mimeType === 'image/gif'
+        ? bytes.length >= 6 && ['GIF87a', 'GIF89a'].includes(bytes.subarray(0, 6).toString('ascii'))
+        : bytes.length >= 12 && bytes.subarray(0, 4).toString('ascii') === 'RIFF' && bytes.subarray(8, 12).toString('ascii') === 'WEBP'
+  if (!matches) throw new Error('Diagram image content does not match its supported raster type')
+}
+
+export function normalizeDiagramElement(element: DiagramElement, index: number): DiagramElement {
+  const normalized: DiagramElement = {
+    ...element,
+    geometry: element.geometry ?? defaultGeometry(index),
+    style: element.style ?? defaultStyle,
+    parentId: element.parentId ?? null,
+    zIndex: element.zIndex ?? index,
+    asset: element.asset ?? null,
+  }
+  return element.kind === 'FREEHAND' ? { ...normalized, points: element.points ?? [{ x: 0, y: 0 }, { x: 1, y: 1 }] } : normalized
+}
+
+export function normalizeDiagram(diagram: Diagram): Diagram {
+  return {
+    ...diagram,
+    formatVersion: 2,
+    elements: diagram.elements.map(normalizeDiagramElement),
+    edges: diagram.edges.map((edge) => ({ ...edge, kind: edge.kind ?? 'ARROW', stroke: edge.stroke ?? '#626975', strokeWidth: edge.strokeWidth ?? 1.5 })),
+  }
+}
+
+const exportNumber = (value: number) => Number(value.toFixed(3)).toString()
+const quoted = (value: string) => JSON.stringify(value)
 
 export class ContextSurfaceService {
   private readonly createId: () => string
@@ -54,6 +96,7 @@ export class ContextSurfaceService {
     readonly diagrams: DiagramStore
     readonly git: WorkspaceGitObserver
     readonly events: EventBus
+    readonly artifactsRoot?: string
     readonly createId?: () => string
     readonly clock?: () => string
   }) {
@@ -219,17 +262,17 @@ export class ContextSurfaceService {
     let diagram: Diagram
     if (!existing) {
       if (input.expectedVersion !== null) throw new Error(`Diagram version conflict: ${input.nodeId}`)
-      diagram = {
+      diagram = normalizeDiagram({
         id: this.createId(), projectId: input.projectId, nodeId: input.nodeId,
-        title: input.title, elements: input.elements, edges: input.edges, version: 1, createdAt: now, updatedAt: now,
-      }
+        title: input.title, elements: input.elements, edges: input.edges, formatVersion: 2, version: 1, createdAt: now, updatedAt: now,
+      })
       this.dependencies.diagrams.insert(diagram)
     } else {
       if (input.expectedVersion === null) throw new Error(`Diagram version conflict: ${existing.id}`)
-      diagram = this.dependencies.diagrams.update({
+      diagram = this.dependencies.diagrams.update(normalizeDiagram({
         ...existing, title: input.title, elements: input.elements, edges: input.edges,
-        version: input.expectedVersion + 1, updatedAt: now,
-      }, input.expectedVersion)
+        formatVersion: 2, version: input.expectedVersion + 1, updatedAt: now,
+      }), input.expectedVersion)
     }
     await this.dependencies.events.publish({
       type: 'DIAGRAM_UPDATED', occurredAt: now,
@@ -240,7 +283,49 @@ export class ContextSurfaceService {
 
   getDiagram(projectId: string, nodeId: string): Diagram | null {
     this.requireNode(projectId, nodeId, 'DIAGRAM')
-    return this.dependencies.diagrams.getByNode(projectId, nodeId)
+    const diagram = this.dependencies.diagrams.getByNode(projectId, nodeId)
+    return diagram ? normalizeDiagram(diagram) : null
+  }
+
+  async importDiagramAsset(projectId: string, nodeId: string, sourcePath: string): Promise<DiagramAssetReference> {
+    this.requireNode(projectId, nodeId, 'DIAGRAM')
+    if (!this.dependencies.artifactsRoot) throw new Error('Diagram artifact storage is unavailable')
+    if (!isAbsolute(sourcePath)) throw new Error('Diagram image source must be an absolute file path')
+    const sourceStat = await lstat(sourcePath)
+    if (!sourceStat.isFile() || sourceStat.isSymbolicLink()) throw new Error('Diagram image source must be a regular file')
+    if (sourceStat.size <= 0 || sourceStat.size > 10_000_000) throw new Error('Diagram image must be between 1 byte and 10 MB')
+    const extension = extname(sourcePath).toLowerCase()
+    const mimeType = diagramMimeTypes.get(extension)
+    if (!mimeType) throw new Error('Diagram image must be PNG, JPEG, WebP or GIF')
+    const bytes = await readFile(sourcePath)
+    assertDiagramImageBytes(bytes, mimeType)
+    const digest = createHash('sha256').update(bytes).digest('hex')
+    const storedExtension = extension === '.jpeg' ? '.jpg' : extension
+    const directory = join(this.dependencies.artifactsRoot, 'diagram-assets', projectId)
+    await mkdir(directory, { recursive: true })
+    const target = join(directory, `${digest}${storedExtension}`)
+    await writeFile(target, bytes)
+    return { artifactRef: `diagram-assets/${projectId}/${digest}${storedExtension}`, mimeType, byteLength: bytes.byteLength }
+  }
+
+  async diagramAssetData(projectId: string, nodeId: string, artifactRef: string): Promise<string> {
+    this.requireNode(projectId, nodeId, 'DIAGRAM')
+    if (!this.dependencies.artifactsRoot) throw new Error('Diagram artifact storage is unavailable')
+    if (!/^diagram-assets\/[A-Za-z0-9_-]+\/[a-f0-9]{64}\.(png|jpg|jpeg|webp|gif)$/.test(artifactRef)) throw new Error('Invalid Diagram artifact reference')
+    const segments = artifactRef.split('/')
+    if (segments[1] !== projectId) throw new Error('Diagram artifact belongs to another project')
+    const target = resolve(this.dependencies.artifactsRoot, ...segments)
+    const root = resolve(this.dependencies.artifactsRoot)
+    const comparableRoot = process.platform === 'win32' ? root.toLowerCase() : root
+    const comparableTarget = process.platform === 'win32' ? target.toLowerCase() : target
+    if (!comparableTarget.startsWith(`${comparableRoot}${sep}`)) throw new Error('Diagram artifact is outside artifact storage')
+    const file = await readFile(target)
+    if (file.byteLength > 10_000_000) throw new Error('Diagram artifact exceeds the 10 MB limit')
+    const extension = extname(target).toLowerCase()
+    const mimeType = diagramMimeTypes.get(extension)
+    if (!mimeType) throw new Error('Unsupported Diagram artifact type')
+    assertDiagramImageBytes(file, mimeType)
+    return `data:${mimeType};base64,${file.toString('base64')}`
   }
 
   async contextForNode(projectId: string, nodeId: string, ordinal = 0): Promise<readonly ContextSelection[]> {
@@ -255,7 +340,8 @@ export class ContextSurfaceService {
 
   diagramContext(projectId: string, nodeId: string, ordinal = 0): ContextSelection {
     this.requireNode(projectId, nodeId, 'DIAGRAM')
-    const diagram = this.dependencies.diagrams.getByNode(projectId, nodeId)
+    const stored = this.dependencies.diagrams.getByNode(projectId, nodeId)
+    const diagram = stored ? normalizeDiagram(stored) : null
     if (!diagram) throw new Error(`Diagram not found for node: ${nodeId}`)
     return {
       id: diagram.id, type: 'DIAGRAM_EXPORT', ordinal, included: true,
@@ -264,11 +350,27 @@ export class ContextSurfaceService {
   }
 
   exportDiagram(diagram: Diagram): string {
+    const normalized = normalizeDiagram(diagram)
     return [
-      'NODUS_DIAGRAM_V1',
-      `title=${diagram.title}`,
-      ...[...diagram.elements].sort(compareIds).map((item) => `element ${item.id} ${item.kind} ${item.label}`),
-      ...[...diagram.edges].sort(compareIds).map((edge) => `edge ${edge.id} ${edge.sourceId} -> ${edge.targetId}${edge.label ? ` ${edge.label}` : ''}`),
+      'NODUS_DIAGRAM_V2',
+      'format=2',
+      `title=${quoted(normalized.title)}`,
+      'elements:',
+      ...[...normalized.elements].sort(compareIds).map((item) => {
+        const geometry = item.geometry!
+        const style = item.style!
+        const fields = [
+          `element ${item.id}`, `kind=${item.kind}`, `label=${quoted(item.label)}`,
+          `x=${exportNumber(geometry.x)}`, `y=${exportNumber(geometry.y)}`, `width=${exportNumber(geometry.width)}`, `height=${exportNumber(geometry.height)}`,
+          `rotation=${exportNumber(geometry.rotation)}`, `z=${item.zIndex}`, `parent=${item.parentId ?? '-'}`,
+          `fill=${quoted(style.fill)}`, `stroke=${quoted(style.stroke)}`, `strokeWidth=${exportNumber(style.strokeWidth)}`, `textColor=${quoted(style.textColor)}`,
+        ]
+        if (item.points?.length) fields.push(`points=${item.points.map(point => `${exportNumber(point.x)},${exportNumber(point.y)}`).join(';')}`)
+        if (item.asset) fields.push(`asset=${quoted(item.asset.artifactRef)}`, `mime=${item.asset.mimeType}`, `bytes=${item.asset.byteLength}`)
+        return fields.join(' ')
+      }),
+      'relationships:',
+      ...[...normalized.edges].sort(compareIds).map((edge) => `relationship ${edge.id} kind=${edge.kind} source=${edge.sourceId} target=${edge.targetId} label=${quoted(edge.label)} stroke=${quoted(edge.stroke!)} strokeWidth=${exportNumber(edge.strokeWidth!)}`),
     ].join('\n')
   }
 

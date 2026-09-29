@@ -1,0 +1,23 @@
+{
+  "hostname": "DESKTOP-GBRLL5E",
+  "platform": "win32",
+  "release": "10.0.26200",
+  "arch": "x64",
+  "logicalCpuCount": 12,
+  "cpuModel": "AMD Ryzen 5 5625U with Radeon Graphics         ",
+  "totalMemoryBytes": 16540790784,
+  "freeMemoryBytes": 2900246528,
+  "node": "v24.17.0",
+  "gpu": {
+    "value": {
+      "Name": "AMD Radeon (TM) Graphics",
+      "DriverVersion": "31.0.12042.4",
+      "AdapterRAM": 536870912,
+      "VideoProcessor": "AMD Radeon Graphics Processor (0x15E7)"
+    }
+  },
+  "displayScaling": {
+    "unavailable": true,
+    "error": "Error: Command failed: powershell.exe -NoProfile -Command Get-ItemProperty -LiteralPath 'HKCU:\\Control Panel\\Desktop' -Name LogPixels -ErrorAction SilentlyContinue | Select-Object LogPixels | ConvertTo-Json -Compress\n"
+  }
+}

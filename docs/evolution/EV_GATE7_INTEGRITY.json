@@ -1,0 +1,73 @@
+{
+  "gate": "EV-GATE 7",
+  "status": "PASS",
+  "closedAt": "2026-09-10",
+  "source": {
+    "path": "C:\\Users\\gabriel\\OneDrive\\Documents\\ChatGPT\\Nodus",
+    "gitHead": "f935c052ca9eb3e417301c039127c8c0ec172573",
+    "branch": "codex/ev4-ev5",
+    "workingTreeDirty": true,
+    "manifestFiles": 250,
+    "manifestSha256": "e2df53ed264c262549882251917ce45cf2bb1f96a8f3d3cde02672ac6ea19479",
+    "scope": ["apps", "packages", "scripts", "root build/config manifests"],
+    "exclusions": ["node_modules", "dist", "dist-electron", "coverage", "*.tsbuildinfo", "docs/evidence"]
+  },
+  "operationalCopy": {
+    "path": "C:\\Dev\\Nodus",
+    "comparedFiles": 250,
+    "missing": 0,
+    "mismatches": 0
+  },
+  "finalBuild": {
+    "rendererBundle": "index-DAxoWNb5.js",
+    "rendererFingerprint": "e485dd78de1069346aa7c51ce77414e1a31556cb87262052fe625ee85b777e57",
+    "qualityEvidence": "docs/evidence/ev7/quality-2026-09-10T17-15-27.250Z",
+    "status": "PASS"
+  },
+  "finalPerformance": {
+    "seriesId": "EV7-CONTEXT-PERF-V1-2026-09-10T16:58:25.115Z",
+    "sourceFingerprint": "6b20e7581c1c7dd52b4ae257fc1e692bd0d5acdc7fe54a558bf9238817aa93d6",
+    "buildFingerprint": "e485dd78de1069346aa7c51ce77414e1a31556cb87262052fe625ee85b777e57",
+    "evidence": "docs/evidence/ev7/benchmark-2026-09-10T16-58-24.926Z",
+    "status": "PASS",
+    "validSegments": 5,
+    "invalidSegments": 0,
+    "failedSegments": 0
+  },
+  "finalNative": {
+    "evidence": "docs/evidence/ev7/native-2026-09-10T13-53-42.159Z",
+    "historicalExactCapture": "historical-exact.png",
+    "status": "PASS"
+  },
+  "audits": {
+    "path": "docs/evidence/ev7/audits-2026-09-10",
+    "spec": "PASS",
+    "engineering": "PASS",
+    "ux": "PASS",
+    "mandatoryFindingsOpen": 0
+  },
+  "finalRegression": {
+    "evidence": "docs/evidence/ev7/regression-2026-09-10T17-09-31.455Z",
+    "status": "PASS",
+    "covered": ["EV1", "EV2", "EV3", "EV4 Inspector", "EV4 Connections/Handoff", "EV5", "EV6"]
+  },
+  "evidenceManifest": {
+    "files": 148,
+    "sha256": "d80a2060300827ea3a81a552a9f4bb6c49da5ce393b00791f0f3e07ac19f28f9",
+    "allAttemptsPreserved": true
+  },
+  "preservedStatus": {
+    "ev1ToEv3": "PASS",
+    "ev4": "FAIL / PENDING CERTIFICATION",
+    "ev4Perf001": "OPEN",
+    "ev4SequenceWaiver001": "ACTIVE",
+    "ev5": "PASS",
+    "ev6": "PASS",
+    "ev7": "PASS",
+    "ev3Historical19_62Fps": "UNEXPLAINED / CAUSALITY UNPROVEN",
+    "ev4InvalidMeasurements": [6.38, 51.21],
+    "ev14Ev4FinalCodePerformanceAnd320_640MultiRun": "MANDATORY",
+    "originalGate10": "PARTIAL",
+    "ev8Started": false
+  }
+}

@@ -12,7 +12,11 @@ const nodeIcons: Readonly<Record<NodeType, LucideIcon>> = {
 
 export function NodeTypeIcon({ type, size = 16 }: { readonly type: NodeType; readonly size?: number }) {
   const Icon = nodeIcons[type]
-  return <Icon aria-hidden="true" size={size} strokeWidth={1.7} />
+  return <Icon aria-hidden="true" className={`ui-icon ui-icon--${size}`} size={size} strokeWidth={1.7} />
+}
+
+export function ExecutorGlyph({ executor, size = 20 }: { readonly executor: 'codex' | 'claude' | 'api'; readonly size?: 16 | 20 | 24 }) {
+  return <span aria-hidden="true" className={`executor-glyph executor-glyph--${size}`} data-product={executor}>{executor === 'codex' ? 'C' : executor === 'claude' ? 'A' : '{ }'}</span>
 }
 
 export { Activity, ChevronsLeft, ChevronsRight, CircleGauge, FolderGit2, GitBranch, Moon, Settings, Sun }

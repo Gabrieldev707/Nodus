@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-13T05-55-03.099Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-ev11-acceptance-DHPQTI",
+  "checks": [],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev11\\acceptance-2026-09-13T05-55-03.099Z\\failure.png"
+  ],
+  "pageErrors": [],
+  "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('article', { name: 'Note node', exact: true }).getByText('Selected', { exact: true }) to be visible\u001b[22m\n",
+  "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('article', { name: 'Note node', exact: true }).getByText('Selected', { exact: true }) to be visible\u001b[22m\n\n    at selectNode (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev11.mjs:56:18)\n    at async enterFocus (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\acceptance-ev11.mjs:59:36)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/acceptance-ev11.mjs:94:16"
+}

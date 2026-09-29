@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import type { TerminalSession } from '@nodus/domain'
+import type { Run, TerminalSession } from '@nodus/domain'
 
 import { UsageService } from './usage-service.js'
 
@@ -42,6 +42,20 @@ it('separates prepared from sent context and does not invent omitted context or 
   expect(context[0]?.omittedEstimatedTokens).toBeNull()
 })
 
+it('aggregates exact persisted Run lifecycle and duration without provider billing or quality inference', async () => {
+  const run = (id: string, status: Run['status'], startedAt: string | null, completedAt: string | null, adapterId: string): Run => ({
+    id, projectId: 'p', terminalSessionId: `session-${id}`, handoffId: null, adapterId, status, startedAt, completedAt,
+    exitCode: status === 'COMPLETED' ? 0 : null, logPath: `${id}.log`, metadata: {}, executionConfig: null,
+    createdAt: '2026-09-11T10:00:00.000Z', updatedAt: completedAt ?? '2026-09-11T10:02:00.000Z',
+  })
+  const service = new UsageService({ now: () => Date.parse('2026-09-11T10:03:00.000Z'), listProjects: () => [{ id: 'p', name: 'Synthetic' }], listTerminals: () => [], listBrowsers: () => [], browserProcesses: () => [],
+    listHandoffs: () => [], contextMetrics: () => [],
+    listRuns: () => [run('done', 'COMPLETED', '2026-09-11T10:00:00.000Z', '2026-09-11T10:01:00.000Z', 'shell'), run('blocked', 'FAILED', '2026-09-11T10:01:00.000Z', '2026-09-11T10:02:00.000Z', 'codex'), run('active', 'RUNNING', '2026-09-11T10:02:00.000Z', null, 'shell')],
+    sampler: { async sample() { return [] } },
+  })
+  expect((await service.snapshot()).runs).toEqual([{ projectId: 'p', projectName: 'Synthetic', total: 3, active: 1, completed: 1, failed: 1, interrupted: 0, durationMs: 180_000, executors: ['codex', 'shell'] }])
+})
+
 it('does not report restart downtime as historical Browser runtime or missing counters as zero', async () => {
   const service = new UsageService({ listProjects: () => [{ id: 'p', name: 'Synthetic' }], listTerminals: () => [],
     listBrowsers: () => [{ id: 'b', projectId: 'p', nodeId: null, partition: 'synthetic', status: 'STOPPED', currentUrl: null, createdAt: '2026-09-01T00:00:00Z', updatedAt: '2026-09-05T00:00:00Z' }],
@@ -51,4 +65,14 @@ it('does not report restart downtime as historical Browser runtime or missing co
   const snapshot = await service.snapshot()
   expect(snapshot.metricsAvailable).toBe(false)
   expect(snapshot.sessions[0]).toMatchObject({ runtimeMs: null, ramBytes: null, peakRamBytes: null, cpuPercent: null })
+})
+
+it('returns the last real UI sample immediately while a stale refresh runs in the background', async () => {
+  let now = 0; let resolveSample!: (value: readonly []) => void; let calls = 0
+  const service = new UsageService({ now: () => now, listProjects: () => [], listTerminals: () => [], listBrowsers: () => [], browserProcesses: () => [], listHandoffs: () => [], contextMetrics: () => [],
+    sampler: { sample: async () => { calls += 1; if (calls === 1) return []; return new Promise(resolve => { resolveSample = resolve }) } } })
+  const first = await service.latest(); now = 5000
+  await expect(service.latest()).resolves.toBe(first); expect(calls).toBe(2)
+  resolveSample([]); await new Promise(resolve => setTimeout(resolve, 0))
+  expect((await service.latest()).sampledAt).toBe(new Date(5000).toISOString())
 })

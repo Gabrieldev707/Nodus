@@ -1,0 +1,44 @@
+{
+  "seriesId": "EV11-SPATIAL-PERF-V1-2026-09-12T18:43:09.716Z",
+  "createdAt": "2026-09-12T18:43:09.720Z",
+  "sourceFingerprint": "f2b795a5596b4fbacde06ee997c82b3c19a5b303b94e3a830f4ead80a103ada2",
+  "buildFingerprint": "2e9b118478b81eac39a95d356282bd03ffe10df4de5d4e5fcf7e594d1e327a78",
+  "harnessVersion": "EV11-SPATIAL-HARNESS-V1",
+  "validityContract": "WINDOW_VALIDITY_CONTRACT_V2",
+  "sequence": [
+    "palette-1",
+    "palette-2",
+    "palette-3",
+    "quick-look-1",
+    "quick-look-2",
+    "quick-look-3",
+    "focus-1",
+    "focus-2",
+    "focus-3",
+    "layouts-1",
+    "layouts-2",
+    "layouts-3"
+  ],
+  "runsPerScenario": 3,
+  "automaticRetry": false,
+  "experimentalFlags": [],
+  "workload": {
+    "fixtureNodes": 6,
+    "fixtureConnections": 5,
+    "selectedNodeType": "NOTE",
+    "measurementWindowMs": 350
+  },
+  "thresholds": {
+    "paletteOpenMs": 100,
+    "quickLookOpenMs": 100,
+    "focusOpenMs": 250,
+    "layoutsOpenMs": 100,
+    "minimumFps": 30,
+    "maximumCanvasRendersAdded": 0
+  },
+  "classification": {
+    "invalid": "any invalid segment makes the integral series BENCHMARK_INVALID",
+    "fail": "any valid latency, FPS, page-error or Canvas isolation miss makes PERFORMANCE_FAIL",
+    "pass": "all 12 preregistered segments are valid and pass; no segment is replaced or discarded"
+  }
+}

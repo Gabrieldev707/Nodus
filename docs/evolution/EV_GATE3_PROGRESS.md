@@ -1,6 +1,18 @@
 # EV-GATE 3 — recovered implementation progress
 
-Status: IN PROGRESS. EV1/EV2 remain approved and frozen PASS. Original Gate10 remains PARTIAL (GitHub integration, packaging, final polish). No EV4 work is authorized by this report.
+Current status: **PASS — five complete repeated normal-build benchmarks plus regression, 2026-09-08.** EV1/EV2 remain approved and frozen PASS. Original Gate10 remains PARTIAL (GitHub integration, packaging, final polish). STOP; EV4 not started.
+
+## Performance loop final update — 09:33 UTC
+
+Five predeclared full benchmark runs PASS without flags or workload changes: stress pan median54.86/min53.73/max56.05fps; reference minimum58.31fps. Typecheck/lint/168tests/build/threeElectronSmoke, native interactions/visual/restart and PTY/Usage isolation PASS. No new optimization retained; failed shared-edge cache reverted. Original203 product/config/test/script files unchanged. Historical19.62fps FAIL remains valid; no causal explanation for the temporal improvement is established. [Current decision and limits](EV_GATE3_REPORT.md), [profile and A/B](EV3_PERFORMANCE_FIX.md). Independent review verified raw final evidence. No EV4 implementation or implied authorization.
+
+The dated sections below retain earlier FAIL and recovery history; they do not override this current local five-run acceptance decision.
+
+## Final verification update — 2026-09-08
+
+Full quality suite passed: 168 tests, 3 existing opt-in skips, typecheck/lint/build and three Electron smoke attempts. Final interactions, visual/restart and runtime isolation checks passed. Complete production benchmark, without experimental flags, returned BELOW_TARGET (exit 1): normal minimum 58.54 fps, reference 58.64 fps, stress 19.62 fps versus the unchanged 30 fps floor. Independent scoped code review found no blocking code defect; it does not override the performance failure.
+
+The requested verification round is complete with formal FAIL; EV3 is not accepted and EV4 is not started. Full evidence, limits and finding EV3-PERF-001 are in [the final report](EV_GATE3_REPORT.md). The sections below preserve the earlier recovery/investigation record; their pending-work language is historical, superseded by this dated decision.
 
 ## Recovery and implementation
 

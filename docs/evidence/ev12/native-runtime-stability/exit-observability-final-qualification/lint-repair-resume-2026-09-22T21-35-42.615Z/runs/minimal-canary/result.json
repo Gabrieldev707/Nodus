@@ -1,0 +1,316 @@
+{
+  "status": "HARNESS_FAILURE",
+  "classificatory": false,
+  "error": {
+    "message": "Worker exited 1 after writing an artifact",
+    "stack": null
+  },
+  "worker": {
+    "exitCode": 1,
+    "signal": null,
+    "stdout": "{\"status\":\"CLEAN_SHUTDOWN_FAILURE\",\"matrix\":\"MINIMAL\",\"artifactFile\":\"docs\\\\evidence\\\\ev12\\\\native-runtime-stability\\\\exit-observability-final-qualification\\\\lint-repair-resume-2026-09-22T21-35-42.615Z\\\\runs\\\\minimal-canary\\\\worker-result.json\"}\n",
+    "stderr": ""
+  },
+  "workerArtifact": {
+    "status": "CLEAN_SHUTDOWN_FAILURE",
+    "classificatory": false,
+    "ready": true,
+    "phaseAtEnd": "CLEANUP",
+    "launcher": "launchEv12ViaCdp",
+    "canonicalLaunch": {
+      "executablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+      "args": [
+        "--remote-debugging-port=0",
+        "C:\\Dev\\Nodus\\apps\\desktop\\fixtures\\ev12-minimal-electron",
+        "--user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-xBhfoB\\profile"
+      ],
+      "cwd": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-xBhfoB",
+      "env": {
+        "keys": [
+          "ALLUSERSPROFILE",
+          "APPDATA",
+          "CHROME_CRASHPAD_PIPE_NAME",
+          "CODEX_CI",
+          "CODEX_INTERNAL_ORIGINATOR_OVERRIDE",
+          "CODEX_PERMISSION_PROFILE",
+          "CODEX_SANDBOX_NETWORK_DISABLED",
+          "CODEX_SESSION_ID",
+          "CODEX_THREAD_ID",
+          "CODEX_VERSION",
+          "COLORTERM",
+          "COMPUTERNAME",
+          "ComSpec",
+          "CommonProgramFiles",
+          "CommonProgramFiles(x86)",
+          "CommonProgramW6432",
+          "DEBUG",
+          "DriverData",
+          "EFC_8716_1262719628",
+          "EFC_8716_1592913036",
+          "EFC_8716_2283032206",
+          "EFC_8716_2775293581",
+          "EFC_8716_3789132940",
+          "EFC_8716_4126798990",
+          "FPS_BROWSER_APP_PROFILE_STRING",
+          "FPS_BROWSER_USER_PROFILE_STRING",
+          "GH_PAGER",
+          "GIT_PAGER",
+          "HERMES_GIT_BASH_PATH",
+          "HERMES_HOME",
+          "HOMEDRIVE",
+          "HOMEPATH",
+          "LANG",
+          "LC_ALL",
+          "LC_CTYPE",
+          "LOCALAPPDATA",
+          "LOGONSERVER",
+          "NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S",
+          "NODUS_SMOKE_TEST",
+          "NO_COLOR",
+          "NUMBER_OF_PROCESSORS",
+          "NVM_HOME",
+          "NVM_SYMLINK",
+          "OS",
+          "OneDrive",
+          "PAGER",
+          "PATH",
+          "PATHEXT",
+          "PROCESSOR_ARCHITECTURE",
+          "PROCESSOR_IDENTIFIER",
+          "PROCESSOR_LEVEL",
+          "PROCESSOR_REVISION",
+          "PSModulePath",
+          "PUBLIC",
+          "ProgramData",
+          "ProgramFiles",
+          "ProgramFiles(x86)",
+          "ProgramW6432",
+          "RUST_LOG",
+          "SESSIONNAME",
+          "SystemDrive",
+          "SystemRoot",
+          "TEMP",
+          "TERM",
+          "TMP",
+          "USERDOMAIN",
+          "USERDOMAIN_ROAMINGPROFILE",
+          "USERNAME",
+          "USERPROFILE",
+          "VITE_DEV_SERVER_URL",
+          "VSCODE_CODE_CACHE_PATH",
+          "VSCODE_CRASH_REPORTER_PROCESS_TYPE",
+          "VSCODE_CWD",
+          "VSCODE_ESM_ENTRYPOINT",
+          "VSCODE_HANDLES_UNCAUGHT_ERRORS",
+          "VSCODE_IPC_HOOK",
+          "VSCODE_NLS_CONFIG",
+          "VSCODE_PID",
+          "windir"
+        ],
+        "values": {
+          "NODUS_SMOKE_TEST": "",
+          "PROCESSOR_ARCHITECTURE": "AMD64",
+          "SystemRoot": "C:\\Windows",
+          "TEMP": "C:\\Users\\gabriel\\AppData\\Local\\Temp",
+          "TMP": "C:\\Users\\gabriel\\AppData\\Local\\Temp",
+          "VITE_DEV_SERVER_URL": ""
+        }
+      },
+      "gpuMode": "PRODUCT_DEFAULT",
+      "instrumentation": "RENDERER_CDP_ONLY"
+    },
+    "cdpConnected": true,
+    "cdpConnectTimeMs": 5197.311999999998,
+    "readyTimeMs": 168.01339999999618,
+    "readinessObservation": {
+      "oracle": "MINIMAL_ELECTRON_READY_V1",
+      "oracleReady": true,
+      "requiredComponents": {
+        "cdpConnected": true,
+        "mainProcessAlive": true,
+        "rendererReady": true
+      }
+    },
+    "startTimestamp": "2026-09-23T00:59:27.065Z",
+    "endTimestamp": "2026-09-23T00:59:59.085Z",
+    "totalTimeMs": 32018.262599999995,
+    "electron": {
+      "pid": 5180,
+      "exitCode": null,
+      "signalCode": "SIGTERM"
+    },
+    "lifecycle": {
+      "shutdownRequested": true,
+      "shutdownRequestedAt": "2026-09-23T00:59:51.163Z",
+      "exitObservedBeforeShutdownRequest": false,
+      "shutdownRequestError": null,
+      "processExitEventObserved": true,
+      "exitCodeObserved": false,
+      "exitCode": null,
+      "exitSignalObserved": true,
+      "signalCode": "SIGTERM",
+      "exitObservedAt": "2026-09-23T00:59:59.071Z",
+      "observationTimedOut": true,
+      "forcedTermination": true,
+      "browserCleanupError": null,
+      "cleanupComplete": true,
+      "cleanShutdownProven": false
+    },
+    "processSnapshot": [
+      {
+        "ProcessId": 5180,
+        "ParentProcessId": 14604,
+        "Name": "electron.exe",
+        "ExecutablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+        "CommandLine": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe --remote-debugging-port=0 C:\\Dev\\Nodus\\apps\\desktop\\fixtures\\ev12-minimal-electron --user-data-dir=C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-xBhfoB\\profile",
+        "CreationDate": "/Date(1790125169450)/",
+        "kind": "ELECTRON_MAIN"
+      },
+      {
+        "ProcessId": 27480,
+        "ParentProcessId": 5180,
+        "Name": "electron.exe",
+        "ExecutablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+        "CommandLine": "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=gpu-process --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-xBhfoB\\profile\" --gpu-preferences=WAAAAAAAAADgAAAEAAAAAAAAAAAAAGAAQAAAAAAAAAADAAAAAAAAADgAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAKAAAAAAAAAAoAAAAAAAAAAgAAAAAAAAAEAAAAAIAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAA= --field-trial-handle=1648,i,12101407963591201908,11979743229258248948,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1772,i,10566351363585540229,13218446380388181334,4 --trace-process-track-uuid=3190708988185955192 --mojo-platform-channel-handle=1764 /prefetch:2",
+        "CreationDate": "/Date(1790125170538)/",
+        "kind": "GPU"
+      },
+      {
+        "ProcessId": 26712,
+        "ParentProcessId": 5180,
+        "Name": "electron.exe",
+        "ExecutablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+        "CommandLine": "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=utility --utility-sub-type=network.mojom.NetworkService --lang=pt-BR --service-sandbox-type=none --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-xBhfoB\\profile\" --field-trial-handle=1648,i,12101407963591201908,11979743229258248948,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1772,i,10566351363585540229,13218446380388181334,4 --trace-process-track-uuid=3190708989122997041 --mojo-platform-channel-handle=2152 /prefetch:11",
+        "CreationDate": "/Date(1790125170590)/",
+        "kind": "UTILITY"
+      },
+      {
+        "ProcessId": 30880,
+        "ParentProcessId": 5180,
+        "Name": "electron.exe",
+        "ExecutablePath": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+        "CommandLine": "\"C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe\" --type=renderer --user-data-dir=\"C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-xBhfoB\\profile\" --app-path=\"C:\\Dev\\Nodus\\apps\\desktop\\fixtures\\ev12-minimal-electron\" --enable-sandbox --remote-debugging-port=0 --video-capture-use-gpu-memory-buffer --lang=pt-BR --device-scale-factor=1.25 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=4 --launch-time-ticks=74682799708 --field-trial-handle=1648,i,12101407963591201908,11979743229258248948,262144 --enable-features=PdfUseShowSaveFilePicker --disable-features=DropInputEventsWhilePaintHolding,LocalNetworkAccessChecks,NetworkServiceSandbox,ScreenAIOCREnabled,SpareRendererForSitePerProcess,TraceSiteInstanceGetProcessCreation --variations-seed-version --pseudonymization-salt-handle=1772,i,10566351363585540229,13218446380388181334,4 --trace-process-track-uuid=3190708990060038890 --mojo-platform-channel-handle=2520 /prefetch:1",
+        "CreationDate": "/Date(1790125170963)/",
+        "kind": "RENDERER"
+      }
+    ],
+    "processIds": {
+      "gpu": [
+        27480
+      ],
+      "renderer": [
+        30880
+      ],
+      "utility": [
+        26712
+      ]
+    },
+    "gpu": {
+      "exitCount": 0,
+      "exitCodes": [],
+      "statusDllNotFound": false
+    },
+    "page": {
+      "crashed": false,
+      "errors": [],
+      "consoleErrors": [],
+      "milestone": {
+        "rendererExists": true,
+        "rendererUrl": "file:///C:/Dev/Nodus/apps/desktop/fixtures/ev12-minimal-electron/index.html",
+        "rendererResponsive": true,
+        "domReadyState": "complete",
+        "domLoaded": true,
+        "preloadInitialized": false,
+        "appShellExists": false,
+        "rootChildCount": 0,
+        "error": null
+      }
+    },
+    "timeoutStage": null,
+    "startupSubclass": null,
+    "cleanup": {
+      "called": true,
+      "count": 1,
+      "result": "PASS"
+    },
+    "failure": null,
+    "error": null,
+    "cleanupError": null,
+    "timeline": [
+      {
+        "event": "LAUNCHER_INVOKED",
+        "phase": "CANONICAL_LAUNCH",
+        "at": "2026-09-23T00:59:27.114Z"
+      },
+      {
+        "event": "CDP_CONNECTED",
+        "phase": "READINESS_WAIT",
+        "at": "2026-09-23T00:59:32.311Z"
+      },
+      {
+        "event": "READY_AND_RENDERER_ALIVE",
+        "phase": "RENDERER_CHECK",
+        "at": "2026-09-23T00:59:51.162Z"
+      },
+      {
+        "event": "CLOSE_INVOKED",
+        "phase": "CLEANUP",
+        "at": "2026-09-23T00:59:51.162Z"
+      },
+      {
+        "event": "SHUTDOWN_REQUESTED",
+        "phase": "CLEANUP",
+        "at": "2026-09-23T00:59:59.082Z"
+      },
+      {
+        "event": "PROCESS_EXIT_EVENT_OBSERVED",
+        "phase": "CLEANUP",
+        "at": "2026-09-23T00:59:59.082Z"
+      },
+      {
+        "event": "FORCED_TERMINATION",
+        "phase": "CLEANUP",
+        "at": "2026-09-23T00:59:59.082Z"
+      },
+      {
+        "event": "EXIT_OBSERVATION_TIMEOUT",
+        "phase": "CLEANUP",
+        "at": "2026-09-23T00:59:59.082Z"
+      },
+      {
+        "event": "CLOSE_RESOLVED_WITHOUT_CLEAN_EXIT",
+        "phase": "CLEANUP",
+        "at": "2026-09-23T00:59:59.082Z"
+      }
+    ],
+    "logs": {
+      "stdout": "\r\n{\"event\":\"EV12_MINIMAL_MAIN_CJS_EXECUTED\"}\n{\"event\":\"EV12_MINIMAL_ELECTRON_READY\"}\n{\"event\":\"EV12_MINIMAL_GPU_FEATURE_STATUS\",\"gpuFeatureStatus\":{\"2d_canvas\":\"enabled\",\"direct_rendering_display_compositor\":\"disabled_off_ok\",\"gpu_compositing\":\"enabled\",\"multiple_raster_threads\":\"enabled_on\",\"opengl\":\"enabled_on\",\"rasterization\":\"enabled\",\"raw_draw\":\"disabled_off_ok\",\"skia_graphite\":\"disabled_off\",\"trees_in_viz\":\"disabled_off\",\"video_decode\":\"enabled\",\"video_encode\":\"enabled\",\"webgl\":\"enabled\",\"webgpu\":\"enabled\",\"webnn\":\"disabled_off\"}}\n",
+      "stderr": "\r\nDevTools listening on ws://127.0.0.1:51194/devtools/browser/9fb12f91-6381-4c5d-94ba-a9072cc0fd02\r\n"
+    },
+    "matrix": "MINIMAL",
+    "fixtureCleanup": {
+      "attempted": true,
+      "removed": true,
+      "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-minimal-xBhfoB",
+      "error": null
+    }
+  },
+  "runId": "minimal-canary",
+  "startedAt": "2026-09-23T00:58:48.880Z",
+  "endedAt": "2026-09-23T01:00:17.192Z",
+  "parentPid": 34632,
+  "workerPid": 14604,
+  "createdAt": "2026-09-23T01:00:17.192Z",
+  "isolation": "ONE_NODE_WORKER_PER_NATIVE_CONTROL",
+  "workerScriptName": "ev12-native-runtime-stability-worker.mjs",
+  "spawnError": null,
+  "residualProcessResult": {
+    "beforeCleanup": [],
+    "cleanup": [],
+    "afterCleanup": [],
+    "zeroResidual": true
+  },
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13": "NOT STARTED",
+  "ev14": "NOT STARTED"
+}

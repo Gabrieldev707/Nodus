@@ -1,4 +1,8 @@
 import {
+  updateCanvasConnectionInputSchema,
+  confirmSurfaceHandoffInputSchema,
+  type UpdateCanvasConnectionInput,
+  type ConfirmSurfaceHandoffInput,
   captureConversationSelectionInputSchema,
   createCanvasConnectionInputSchema,
   createCanvasNodeInputSchema,
@@ -46,6 +50,11 @@ import {
   type ToggleChecklistItemInput,
   type WorkspaceEntry,
   type UpdateCanvasNodeGeometryInput,
+  compileSourcesInputSchema,
+  createSourceInputSchema,
+  type CreateSourceInput,
+  type Source,
+  type SourceInspection,
 } from '@nodus/domain'
 import { GraphQLError } from 'graphql'
 import { navigationCommandSchema, type NavigationCommand, type NavigationResult, type NavigationSnapshot } from '@nodus/domain'
@@ -62,8 +71,18 @@ export interface NodusGraphQLServices {
   readonly workflows?: NodusWorkflowGraphQLServices
   readonly canvas?: NodusCanvasGraphQLServices
   readonly contextSurfaces?: NodusContextGraphQLServices
+  readonly sources?: NodusSourceGraphQLServices
   readonly browser?: NodusBrowserGraphQLServices
   readonly usage?: { snapshot(): Promise<UsageSnapshot> }
+}
+
+export interface NodusSourceGraphQLServices {
+  create(input: CreateSourceInput): Source | Promise<Source>
+  list(projectId: string): readonly Source[] | Promise<readonly Source[]>
+  setSelected(projectId: string, sourceId: string, selected: boolean): Source | Promise<Source>
+  remove(projectId: string, sourceId: string): void | Promise<void>
+  inspect(projectId: string, sourceId: string): SourceInspection | Promise<SourceInspection>
+  compile(projectId: string, sourceIds?: readonly string[]): unknown | Promise<unknown>
 }
 
 export interface NodusBrowserGraphQLServices {
@@ -85,6 +104,8 @@ export interface GraphQLContextSelection {
 }
 
 export interface NodusContextGraphQLServices {
+  previewHandoff?(input: CreateSurfaceHandoffInput): Promise<unknown>
+  confirmHandoff?(input: ConfirmSurfaceHandoffInput): Promise<unknown>
   createHandoff?(input: CreateSurfaceHandoffInput): Handoff | Promise<Handoff>
   filesSnapshot(projectId: string, nodeId: string): readonly WorkspaceEntry[] | Promise<readonly WorkspaceEntry[]>
   setFileSelection(input: SetFileSelectionInput): readonly FileSelection[] | Promise<readonly FileSelection[]>
@@ -98,6 +119,7 @@ export interface NodusContextGraphQLServices {
 }
 
 export interface NodusCanvasGraphQLServices {
+  updateConnection?(input: UpdateCanvasConnectionInput): Connection | Promise<Connection>
   snapshot(projectId: string): CanvasGraphQLSnapshot | Promise<CanvasGraphQLSnapshot>
   createNode(input: CreateCanvasNodeInput): Node | Promise<Node>
   updateNodeGeometry(input: UpdateCanvasNodeGeometryInput): Node | Promise<Node>
@@ -139,6 +161,8 @@ export interface NodusTerminalGraphQLServices {
 }
 
 const typeDefs = /* GraphQL */ `
+  input UpdateCanvasConnectionInput { projectId: ID!, connectionId: ID!, routing: String!, eligibleContextTypes: [String!]! }
+  input ConfirmSurfaceHandoffInput { projectId: ID!, previewId: ID! }
   type UsageSession {
     projectId: ID!
     projectName: String!
@@ -153,7 +177,8 @@ const typeDefs = /* GraphQL */ `
   }
   type ContextUsageTotals { handoffs: Int! items: Int! files: Int! characters: Float! bytes: Float! estimatedTokens: Float }
   type ProjectContextUsage { projectId: ID! projectName: String! prepared: ContextUsageTotals! transferred: ContextUsageTotals! omittedEstimatedTokens: Float }
-  type UsageSnapshot { sampledAt: String! metricsAvailable: Boolean! sessions: [UsageSession!]! context: [ProjectContextUsage!]! }
+  type ProjectRunUsage { projectId: ID! projectName: String! total: Int! active: Int! completed: Int! failed: Int! interrupted: Int! durationMs: Float! executors: [String!]! }
+  type UsageSnapshot { sampledAt: String! metricsAvailable: Boolean! sessions: [UsageSession!]! runs: [ProjectRunUsage!]! context: [ProjectContextUsage!]! }
   type Project {
     id: ID!
     name: String!
@@ -298,6 +323,10 @@ const typeDefs = /* GraphQL */ `
     version: Int!, createdAt: String!, updatedAt: String!, exportText: String!
   }
   type NodeContextSelection { id: ID!, type: String!, ordinal: Int!, sourceJson: String!, content: String! }
+  type Source {
+    id: ID!, projectId: ID!, type: String!, origin: String!, locatorJson: String!, metadataJson: String!, trust: String!,
+    referenceMode: String!, selected: Boolean!, baselineSha256: String, baselineBytes: Float, createdAt: String!, updatedAt: String!
+  }
 
   input CreateProjectInput {
     name: String!
@@ -366,6 +395,9 @@ const typeDefs = /* GraphQL */ `
     projectId: ID!, nodeId: ID!, title: String!, elements: [DiagramElementInput!]!, edges: [DiagramEdgeInput!]!,
     expectedVersion: Int
   }
+  input CreateSourceInput {
+    projectId: ID!, type: String!, origin: String!, locatorJson: String!, metadataJson: String = "{}", content: String, selected: Boolean = false
+  }
 
   type BrowserSession {
     id: ID!, projectId: ID!, nodeId: ID, status: String!, partition: String!, currentUrl: String, createdAt: String!, updatedAt: String!
@@ -397,6 +429,9 @@ const typeDefs = /* GraphQL */ `
     note(projectId: ID!, nodeId: ID!): Note
     diagram(projectId: ID!, nodeId: ID!): Diagram
     nodeContext(projectId: ID!, nodeId: ID!, firstOrdinal: Int = 0): [NodeContextSelection!]!
+    sources(projectId: ID!): [Source!]!
+    inspectSource(projectId: ID!, sourceId: ID!): String!
+    compileSources(projectId: ID!, sourceIds: [ID!]): String!
   }
 
   input CreateSurfaceHandoffInput {
@@ -404,6 +439,7 @@ const typeDefs = /* GraphQL */ `
     nodeId: ID!
     destinationNodeId: ID!
     instruction: String!
+    sourceIds: [ID!]
   }
 
   type Mutation {
@@ -416,6 +452,9 @@ const typeDefs = /* GraphQL */ `
     observeBrowser(input: ObserveBrowserInput!): BrowserObservation!
     closeBrowser(projectId: ID!, sessionId: ID!): BrowserSession!
     createSurfaceHandoff(input: CreateSurfaceHandoffInput!): Handoff!
+    previewSurfaceHandoff(input: CreateSurfaceHandoffInput!): String!
+    confirmSurfaceHandoff(input: ConfirmSurfaceHandoffInput!): String!
+    updateCanvasConnection(input: UpdateCanvasConnectionInput!): CanvasConnection!
     createProject(input: CreateProjectInput!): Project!
     startTerminal(projectId: ID!, cwd: String!, nodeId: ID): TerminalSession!
     writeTerminal(sessionId: ID!, data: String!): TerminalSession!
@@ -432,6 +471,9 @@ const typeDefs = /* GraphQL */ `
     toggleChecklistItem(input: ToggleChecklistItemInput!): Note!
     saveDiagram(input: SaveDiagramInput!): Diagram!
     dispatchHandoff(handoffId: ID!, terminalSessionId: ID): RunResult!
+    createSource(input: CreateSourceInput!): Source!
+    setSourceSelected(projectId: ID!, sourceId: ID!, selected: Boolean!): Source!
+    removeSource(projectId: ID!, sourceId: ID!): Boolean!
   }
 
   type Subscription {
@@ -465,6 +507,11 @@ function requireContextSurfaces(services: NodusGraphQLServices): NodusContextGra
     throw new GraphQLError('Context surfaces are unavailable', { extensions: { code: 'NOT_SUPPORTED' } })
   }
   return services.contextSurfaces
+}
+
+function requireSources(services: NodusGraphQLServices): NodusSourceGraphQLServices {
+  if (!services.sources) throw new GraphQLError('Source service unavailable', { extensions: { code: 'NOT_SUPPORTED' } })
+  return services.sources
 }
 
 function requireBrowser(services: NodusGraphQLServices): NodusBrowserGraphQLServices {
@@ -532,6 +579,14 @@ export function createNodusGraphQLSchema(services: NodusGraphQLServices) {
           if (!Number.isSafeInteger(input.firstOrdinal) || input.firstOrdinal < 0) throw new GraphQLError('Invalid context ordinal')
           return requireContextSurfaces(services).contextForNode(validId(input.projectId), validId(input.nodeId), input.firstOrdinal)
         },
+        sources: (_parent: unknown, input: { projectId: string }) => requireSources(services).list(validId(input.projectId)),
+        inspectSource: async (_parent: unknown, input: { projectId: string; sourceId: string }) => JSON.stringify(await requireSources(services).inspect(validId(input.projectId), validId(input.sourceId))),
+        compileSources: async (_parent: unknown, input: { projectId: string; sourceIds?: string[] }) => {
+          if (input.sourceIds === undefined) return JSON.stringify(await requireSources(services).compile(validId(input.projectId)))
+          const parsed = compileSourcesInputSchema.safeParse({ projectId: input.projectId, sourceIds: input.sourceIds })
+          if (!parsed.success) throw new GraphQLError('Invalid Source compilation input', { extensions: { code: 'BAD_USER_INPUT' } })
+          return JSON.stringify(await requireSources(services).compile(parsed.data.projectId, parsed.data.sourceIds))
+        },
       },
       CanvasNode: {
         x: (node: Node) => node.position.x,
@@ -549,6 +604,10 @@ export function createNodusGraphQLSchema(services: NodusGraphQLServices) {
       },
       NodeContextSelection: {
         sourceJson: (selection: GraphQLContextSelection) => JSON.stringify(selection.source),
+      },
+      Source: {
+        locatorJson: (source: Source) => JSON.stringify(source.locator),
+        metadataJson: (source: Source) => JSON.stringify(source.metadata),
       },
       Mutation: {
         commitCanvas: (_parent: unknown, input: { inputJson: string }) => {
@@ -588,12 +647,47 @@ export function createNodusGraphQLSchema(services: NodusGraphQLServices) {
           if (!surfaces.createHandoff) throw new GraphQLError('Context Handoff service unavailable')
           return surfaces.createHandoff(parsed.data)
         },
+        previewSurfaceHandoff: async (_parent: unknown, input: { input: unknown }) => {
+          const parsed = createSurfaceHandoffInputSchema.safeParse(input.input)
+          if (!parsed.success) throw new GraphQLError('Invalid context Handoff input')
+          const surfaces = requireContextSurfaces(services)
+          if (!surfaces.previewHandoff) throw new GraphQLError('Handoff preview unavailable')
+          return JSON.stringify(await surfaces.previewHandoff(parsed.data))
+        },
+        confirmSurfaceHandoff: async (_parent: unknown, input: { input: unknown }) => {
+          const parsed = confirmSurfaceHandoffInputSchema.safeParse(input.input)
+          if (!parsed.success) throw new GraphQLError('Invalid Handoff confirmation input')
+          const surfaces = requireContextSurfaces(services)
+          if (!surfaces.confirmHandoff) throw new GraphQLError('Handoff preview unavailable')
+          return JSON.stringify(await surfaces.confirmHandoff(parsed.data))
+        },
+        updateCanvasConnection: (_parent: unknown, input: { input: unknown }) => {
+          const parsed = updateCanvasConnectionInputSchema.safeParse(input.input)
+          if (!parsed.success) throw new GraphQLError('Invalid Canvas connection settings')
+          const canvas = requireCanvas(services)
+          if (!canvas.updateConnection) throw new GraphQLError('Connection settings unavailable')
+          return canvas.updateConnection(parsed.data)
+        },
         createProject: (_parent: unknown, input: { input: unknown }) => {
           const parsed = createProjectInputSchema.safeParse(input.input)
           if (!parsed.success) {
             throw new GraphQLError('Invalid project input', { extensions: { code: 'BAD_USER_INPUT' } })
           }
           return services.createProject(parsed.data)
+        },
+        createSource: (_parent: unknown, input: { input: { projectId: string; type: string; origin: string; locatorJson: string; metadataJson?: string; content?: string; selected?: boolean } }) => {
+          let locator: unknown
+          let metadata: unknown
+          const { locatorJson, metadataJson, ...sourceInput } = input.input
+          try { locator = JSON.parse(locatorJson); metadata = JSON.parse(metadataJson ?? '{}') }
+          catch { throw new GraphQLError('Invalid Source input') }
+          const parsed = createSourceInputSchema.safeParse({ ...sourceInput, locator, metadata })
+          if (!parsed.success) throw new GraphQLError('Invalid Source input')
+          return requireSources(services).create(parsed.data)
+        },
+        setSourceSelected: (_parent: unknown, input: { projectId: string; sourceId: string; selected: boolean }) => requireSources(services).setSelected(validId(input.projectId), validId(input.sourceId), input.selected),
+        removeSource: async (_parent: unknown, input: { projectId: string; sourceId: string }) => {
+          await requireSources(services).remove(validId(input.projectId), validId(input.sourceId)); return true
         },
         startTerminal: (_parent: unknown, input: { projectId: string; cwd: string; nodeId?: string | null }) => {
           const parsed = startTerminalInputSchema.safeParse(input)

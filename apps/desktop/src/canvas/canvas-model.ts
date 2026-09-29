@@ -5,14 +5,17 @@ import type { Edge, Node as FlowNode, ResizeParams } from '@xyflow/react'
 export type OperationalStatus = 'IDLE' | 'RUNNING' | 'WAITING' | 'BLOCKED' | 'FAILED'
 
 export interface NodusNodeData extends Record<string, unknown> {
+  readonly projectId: string
   readonly title: string
   readonly nodeType: CanvasSnapshot['nodes'][number]['type']
+  readonly configuration: Readonly<Record<string, unknown>>
   readonly operationalStatus: OperationalStatus
   readonly detail: string
   readonly onResizeEnd?: (id: string, parameters: ResizeParams) => void
 }
 
 export interface SemanticEdgeData extends Record<string, unknown> {
+  readonly connection?: CanvasSnapshot['connections'][number]
   readonly state: CanvasSnapshot['connections'][number]['state']
   readonly direction: CanvasSnapshot['connections'][number]['direction']
 }
@@ -50,8 +53,10 @@ export function projectCanvas(snapshot: CanvasSnapshot): {
       width: node.size.width,
       height: node.size.height,
       data: {
+        projectId: snapshot.projectId,
         title: typeof node.configuration['title'] === 'string' ? node.configuration['title'] : details[node.type],
         nodeType: node.type,
+        configuration: node.configuration,
         operationalStatus: runtimeStatus(runtime.get(node.id) ?? String(node.visualState['status'] ?? 'IDLE')),
         detail: details[node.type],
       },
@@ -61,7 +66,7 @@ export function projectCanvas(snapshot: CanvasSnapshot): {
       source: connection.sourceNodeId,
       target: connection.targetNodeId,
       type: 'semantic',
-      data: { state: connection.state, direction: connection.direction },
+      data: { state: connection.state, direction: connection.direction, connection },
     })),
   }
 }

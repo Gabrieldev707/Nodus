@@ -1,0 +1,12 @@
+{
+  "status": "FAIL",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev3-interactions-6sTuYV",
+  "checks": [
+    "SQLite failure retains local structure and blocks missing-row inspector; explicit retry persists and opens usable Diagram",
+    "Shift nudge persists; View pan does not move structure; Note works in View; editor Undo is not Canvas Undo; mode preserves draft",
+    "real pointer resize is durable and Undo restores exact dimensions"
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: Ctrl+S must checkpoint geometry while pointer remains down",
+  "stack": "AssertionError [ERR_ASSERTION]: Ctrl+S must checkpoint geometry while pointer remains down\n    at file:///C:/Dev/Nodus/apps/desktop/scripts/interactions-ev3.mjs:72:10"
+}

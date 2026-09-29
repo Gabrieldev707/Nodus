@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "finding": "EV12-UX-CLOSURE-001",
+  "status": "REPRODUCED",
+  "authoritativePriorFinding": "docs/evidence/ev12/final-certification/UX_CLOSURE_AUDIT.json",
+  "preRepairDeterministicEvidence": "docs/evidence/ev12/final-certification/ux-closure-001-repair/deterministic-renderer-2026-09-23T17-31-53.320Z/result.json",
+  "normalWidth": "PASS",
+  "width720": "FAIL",
+  "below720": "FAIL",
+  "missingAtNarrowWidths": ["Project", "Session", "Node", "Run"],
+  "nativePreRepairAttempt": {
+    "classification": "HARNESS_INVALID",
+    "evidence": "docs/evidence/ev12/final-certification/ux-closure-001-repair/run-2026-09-23T09-56-41.189Z/result.json",
+    "usedAsFindingEvidence": false
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "contractId": "EV12-PERMISSION-RECOVERY-BUNDLE-PERF-V1-R1",
+  "measurementContractRevision": 1,
+  "metrics": {
+    "permissionCenterOpen": {
+      "thresholdMs": 250,
+      "status": "FAIL",
+      "samples": [
+        242.1296000000002,
+        208.3839999999982,
+        260.83030000000144,
+        351.1360999999997,
+        291.27380000000267
+      ],
+      "aggregates": {
+        "min": 208.3839999999982,
+        "median": 260.83030000000144,
+        "max": 351.1360999999997,
+        "mean": 270.75076000000047
+      },
+      "failedSampleIndexes": [
+        2,
+        3,
+        4
+      ]
+    },
+    "pendingRequestRender": {
+      "thresholdMs": 250,
+      "status": "FAIL",
+      "samples": [
+        150.53579999999965,
+        181.09289999999964,
+        247.90239999999903,
+        290.38170000000173,
+        261.3938000000053
+      ],
+      "aggregates": {
+        "min": 150.53579999999965,
+        "median": 247.90239999999903,
+        "max": 290.38170000000173,
+        "mean": 226.26132000000106
+      },
+      "failedSampleIndexes": [
+        3,
+        4
+      ]
+    },
+    "activityAfterRecovery": {
+      "thresholdMs": 500,
+      "status": "PASS",
+      "samples": [
+        208.8396999999968,
+        232.71140000000014,
+        265.761599999998,
+        236.29370000000927,
+        273.1863000000012
+      ],
+      "aggregates": {
+        "min": 208.8396999999968,
+        "median": 236.29370000000927,
+        "max": 273.1863000000012,
+        "mean": 243.35854000000108
+      },
+      "failedSampleIndexes": []
+    }
+  }
+}

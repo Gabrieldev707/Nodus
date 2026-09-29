@@ -1,0 +1,138 @@
+{
+  "gate": "EV12 PERFORMANCE NATIVE NON-CLASSIFICATORY VALIDATION",
+  "createdAt": "2026-09-22T03:52:14.119Z",
+  "nativeRunsExecuted": 1,
+  "retryCount": 0,
+  "classificatory": false,
+  "hostResult": "PASS",
+  "residualBeforeCount": 0,
+  "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+  "oracleReady": true,
+  "primaryError": null,
+  "adapterOutputValid": true,
+  "adapterValidity": {
+    "valid": true,
+    "errors": []
+  },
+  "collectorValidity": "PASS",
+  "counterValidity": "PASS",
+  "thresholdIntegrity": "PASS",
+  "measurementStartedAfterReadiness": true,
+  "clockId": "node-performance",
+  "gpuResult": "PRODUCT_DEFAULT_NO_FATAL_EXIT",
+  "hostBefore": [
+    {
+      "id": "cmd",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "powershell",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "hostAfter": [
+    {
+      "id": "cmd",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "powershell",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "cleanupResult": "PASS",
+  "cleanupCount": 1,
+  "fixtureRemoved": true,
+  "cleanupError": null,
+  "ebusyDiagnostic": null,
+  "diagnosticError": null,
+  "preDeleteState": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\harness-validity-2026-09-22T03-51-49.301Z\\native-non-classificatory\\PRE_DELETE_STATE.json",
+  "postEbusyState": null,
+  "stateDiff": null,
+  "stateErrors": [],
+  "residualProcessCount": 0,
+  "residualAfter": [],
+  "launcherChanged": false,
+  "oracleChanged": false,
+  "sourceIdentityBefore": {
+    "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+  },
+  "sourceIdentityAfter": {
+    "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+  },
+  "stop": null,
+  "observabilityEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\harness-validity-2026-09-22T03-51-49.301Z\\native-non-classificatory\\native-observability.json",
+  "checkpointCount": 29,
+  "measurement": {
+    "scenario": "permission-ui",
+    "metrics": {
+      "permissionCenterOpen": 421.97829999999885,
+      "pendingRequestRender": 252.84989999999743
+    },
+    "timingMarkers": {
+      "permissionCenterOpen": {
+        "clockId": "node-performance",
+        "t0": 22385.5108,
+        "t1": 22807.4891
+      },
+      "pendingRequestRender": {
+        "clockId": "node-performance",
+        "t0": 22810.5001,
+        "t1": 23063.35
+      }
+    },
+    "measurementDecomposition": {
+      "permissionCenterOpen": {
+        "automationRequestedAt": 22258.7309,
+        "inputDispatchAt": 22385.5108,
+        "inputDeliveryCompletedAt": 22499.2321,
+        "automationPreparationDurationMs": 126.77990000000136,
+        "productResponseDurationMs": 421.97829999999885,
+        "inputDeliveryDurationMs": 113.72130000000107,
+        "intervalsOverlap": false,
+        "timingMarker": {
+          "clockId": "node-performance",
+          "t0": 22385.5108,
+          "t1": 22807.4891
+        },
+        "productReadiness": {
+          "attached": true,
+          "visible": true,
+          "enabled": true,
+          "receivesEvents": true,
+          "rect": {
+            "x": 1257.5999755859375,
+            "y": 52.60000228881836,
+            "width": 34,
+            "height": 34
+          },
+          "x": 1274.5999755859375,
+          "y": 69.60000228881836,
+          "stable": true,
+          "ready": true
+        }
+      }
+    },
+    "rawEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\harness-validity-2026-09-22T03-51-49.301Z\\native-non-classificatory\\raw\\native-non-classificatory-001\\permission-ui.json",
+    "observabilityEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\performance-measurement-boundary-revision-1\\harness-validity-2026-09-22T03-51-49.301Z\\native-non-classificatory\\native-observability.json",
+    "classificatoryUse": "FORBIDDEN"
+  },
+  "status": "PASS",
+  "reasons": []
+}

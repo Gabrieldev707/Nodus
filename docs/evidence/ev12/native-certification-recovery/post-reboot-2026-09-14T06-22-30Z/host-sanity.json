@@ -1,0 +1,56 @@
+{
+  "classification": "POST_REBOOT_HOST_UNRELIABLE_ENVIRONMENTAL_BLOCKER_REPRODUCED",
+  "observedAt": "2026-09-14T06:22:30.422Z",
+  "hostSanity": {
+    "status": "PASS",
+    "processes": [
+      { "name": "cmd.exe", "exitCode": 0, "marker": "HOST_CMD_OK" },
+      { "name": "where.exe", "exitCode": 0, "marker": "C:\\Windows\\System32\\cmd.exe" },
+      { "name": "whoami.exe", "exitCode": 0, "marker": "desktop-gbrll5e\\gabriel" },
+      { "name": "powershell.exe", "exitCode": 0, "marker": "HOST_POWERSHELL_OK" }
+    ]
+  },
+  "minimalElectron": {
+    "status": "PASS",
+    "configuration": "minimal-normal-inherited-fresh",
+    "evidence": "docs/evidence/ev12/native-certification-recovery/diagnostic-2026-09-14T06-22-30.422Z/result.json",
+    "ready": true,
+    "exitCode": 0,
+    "exitHex": "0x00000000",
+    "gpuExitCodes": []
+  },
+  "nodus": {
+    "status": "PASS",
+    "configuration": "nodus-normal-inherited-fresh",
+    "evidence": "docs/evidence/ev12/native-certification-recovery/diagnostic-2026-09-14T06-23-15.791Z/result.json",
+    "desktopReady": true,
+    "exitCode": 0,
+    "exitHex": "0x00000000",
+    "gpuExitCodes": []
+  },
+  "stabilitySmoke": {
+    "status": "FAIL",
+    "evidence": "docs/evidence/ev1/smoke-2026-09-14T06-26-52.235Z/roundtrip.json",
+    "attempts": 3,
+    "desktopReadyAttempts": 0,
+    "mainExitCodes": [2147483651, 2147483651, 2147483651],
+    "mainExitHex": ["0x80000003", "0x80000003", "0x80000003"],
+    "gpuExitCode": -1073741515,
+    "gpuExitHex": "0xC0000135",
+    "gpuExitCountPerAttempt": [9, 9, 9],
+    "fatal": "GPU process isn't usable. Goodbye."
+  },
+  "reproducible": true,
+  "hostReliableForCertification": false,
+  "nativeCertificationMayResume": false,
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "ev13Started": false,
+  "ev14Started": false,
+  "notes": [
+    "The environmental 0xC0000135 failure did not reproduce in the first post-reboot minimal Electron or Nodus launch, but reproduced in all three required normal Nodus stability smokes.",
+    "This is not EV12 certification and does not change historical classifications.",
+    "Earlier fixture screenshots are not valid native certification because the fixture previously called app.disableHardwareAcceleration().",
+    "That masking call was removed and a regression test now rejects GPU-disabling certification behavior.",
+    "All original failures remain preserved."
+  ]
+}

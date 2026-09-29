@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { MoreHorizontal, Pin, Plus, Search } from 'lucide-react'
+import { addFavorite, removeFavorite, spatialTargetKey, type NotificationDeepLink, type SpatialTarget } from '@nodus/domain'
+import { Bell, Boxes, Heart, MoreHorizontal, Pin, Plus, Search, ShieldCheck } from 'lucide-react'
 import { CanvasWorkspace } from './canvas/CanvasWorkspace.js'
 import { UsageView } from './usage/UsageView.js'
 import { useAppearance } from './appearance/useAppearance.js'
@@ -9,8 +10,25 @@ import { Sidebar } from './navigation/Sidebar.js'
 import { CommandRegistry, type Command } from './navigation/command-registry.js'
 import { CommandDialog, NavigationDialog, ProfileDialog, SessionDialog } from './navigation/NavigationDialogs.js'
 import { SessionContext } from './navigation/SessionContext.js'
+import { EnvironmentPanel } from './environment/EnvironmentPanel.js'
 import { sessionBoundVisual } from './navigation/session-mutations.js'
+import { NotificationCenter } from './notifications/NotificationCenter.js'
+import { NotificationSettings } from './notifications/NotificationSettings.js'
+import { NotificationToasts } from './notifications/NotificationToasts.js'
+import { notificationNavigationTarget } from './notifications/notification-model.js'
+import { useNotifications } from './notifications/useNotifications.js'
+import { primaryHeader } from './navigation/header-model.js'
+import { PermissionCenter } from './permissions/PermissionCenter.js'
+import { ProjectTransferDialog } from './transfer/ProjectTransferDialog.js'
+import { ExecuteWithDialog, type ExecuteWithSource } from './execution/ExecuteWithDialog.js'
+import { RunWorkspace } from './execution/RunWorkspace.js'
+import { structuredRunCommand } from './execution/run-presentation.js'
+import type { StructuredRunHandle } from '@nodus/orchestration'
 import './navigation/navigation.css'
+import './notifications/notifications.css'
+import './permissions/permissions.css'
+import './transfer/transfer.css'
+import './execution/execution.css'
 
 export function App() {
   const navigation = useNavigation()
@@ -19,16 +37,38 @@ export function App() {
   const latestNavigation = useRef(navigation)
   latestNavigation.current = navigation
   const [view, setView] = useState<'canvas' | 'usage' | 'github' | 'integrations'>('canvas')
-  const [dialog, setDialog] = useState<'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | null>(null)
+  const [dialog, setDialog] = useState<'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | 'environment' | 'notifications' | 'notification-settings' | 'permissions' | 'transfer' | 'execute' | null>(null)
+  const [executeRequest, setExecuteRequest] = useState<ExecuteWithSource | null>(null)
+  const [runHandle, setRunHandle] = useState<StructuredRunHandle | null>(null)
+  const [revealNode, setRevealNode] = useState<{ readonly id: string; readonly request: number; readonly focus?: boolean } | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 1080px)').matches)
   const project = navigation.snapshot?.projects.find(item => item.id === navigation.current?.session.projectId) ?? null
+  const notifications = useNotifications(project?.id ?? null)
+  const notificationDialogOpen = dialog === 'notifications' || dialog === 'notification-settings'
+  const [environmentActivityId, setEnvironmentActivityId] = useState<string | null>(null)
+  const [focusActive, setFocusActive] = useState(false)
+  const [permissionHighlight, setPermissionHighlight] = useState<string | null>(null)
+  const [recovery, setRecovery] = useState<Awaited<ReturnType<NonNullable<typeof window.nodus>['recovery']['snapshot']>>>(null)
   const collapsed = narrow || (navigation.snapshot?.preferences.collapsed ?? false)
+  const favorites = navigation.snapshot?.preferences.favorites ?? []
+  const layouts = useMemo(() => (navigation.snapshot?.preferences.layouts ?? []).filter(item => item.projectId === project?.id), [navigation.snapshot?.preferences.layouts, project?.id])
+  const persistNavigationPreferences = useMemo(() => (patch: Parameters<typeof navigation.preferences>[0]) => latestNavigation.current.preferences(patch), [])
+  const toggleFavorite = (target: SpatialTarget, label: string) => {
+    const existing = favorites.find(item => spatialTargetKey(item.target) === spatialTargetKey(target))
+    const next = existing ? removeFavorite(favorites, target) : addFavorite(favorites, { id: crypto.randomUUID(), target, label, createdAt: new Date().toISOString() })
+    void navigation.preferences({ favorites: next })
+  }
+  const projectFavorite = project ? favorites.some(item => spatialTargetKey(item.target) === `PROJECT:${project.id}:${project.id}`) : false
+  const currentSession = navigation.current?.session ?? null
+  const header = primaryHeader(view, project, currentSession?.title ?? null)
+  const sessionFavorite = currentSession ? favorites.some(item => spatialTargetKey(item.target) === `SESSION:${currentSession.projectId}:${currentSession.id}`) : false
   useEffect(() => {
     const media = window.matchMedia('(max-width: 1080px)')
     const changed = () => setNarrow(media.matches)
     media.addEventListener('change', changed); return () => media.removeEventListener('change', changed)
   }, [])
+  useEffect(() => { void window.nodus?.recovery.snapshot().then(setRecovery).catch(() => undefined) }, [])
   const openProject = async () => {
     if (!window.nodus || navigation.busy) return
     await navigation.flush()
@@ -38,6 +78,11 @@ export function App() {
     await navigation.selectProject(opened.id)
     setView('canvas')
   }
+  const openExecuteWith = (request?: ExecuteWithSource) => {
+    if (!project) return
+    setExecuteRequest(request ?? { source: { kind: 'PROJECT', id: project.id }, instruction: '', label: project.name })
+    setDialog('execute')
+  }
   const commands: Command[] = [
     ...canvasCommands.map(command => ({ ...command, enabled: () => view === 'canvas' && !navigation.busy && (command.enabled?.() ?? true) })),
     { id: 'project.open', title: 'Open project folder', scope: 'Global', shortcut: 'mod+o', run: openProject },
@@ -46,17 +91,27 @@ export function App() {
     { id: 'settings.appearance', title: 'Appearance', scope: 'Global', description: 'Theme, fonts, density and motion', aliases: ['aparência', 'light', 'dark', 'graphite', 'true black'], shortcut: 'mod+,', allowInInput: true, run: () => setDialog('appearance') },
     { id: 'settings.profile', title: 'User profile', scope: 'Global', description: 'Local display name, avatar and initials', aliases: ['perfil', 'foto'], run: () => setDialog('profile') },
     { id: 'settings.navigation', title: 'Sidebar navigation', scope: 'Global', description: 'Expanded sidebar or compact icon rail', aliases: ['collapsed', 'expanded', 'recolher'], run: () => setDialog('navigation') },
+    { id: 'settings.notifications', title: 'Notification settings', scope: 'Global', description: 'In-app, system, sound, priority and project overrides', aliases: ['alerts', 'dnd', 'mute', 'sound'], run: () => setDialog('notification-settings') },
+    { id: 'view.notifications', title: 'Notifications', scope: 'Global', description: 'Unread work outcomes and action-required events', aliases: ['alerts', 'center'], run: () => setDialog('notifications') },
+    { id: 'view.permissions', title: 'Permission Center', scope: 'Global', description: 'Pending requests, recent decisions and scoped policies', aliases: ['allow', 'deny', 'security'], run: () => { setPermissionHighlight(null); setDialog('permissions') } },
     { id: 'sidebar.toggle', title: collapsed ? 'Expand sidebar' : 'Collapse sidebar', scope: 'Global', enabled: () => !narrow, run: () => navigation.preferences({ collapsed: !collapsed }) },
     { id: 'view.usage', title: 'Usage', scope: 'Global', run: () => setView('usage') },
+    { id: 'project.environment', title: 'Project environment', scope: 'Project', description: 'Repository, managed processes and durable Activity', enabled: () => Boolean(project), run: () => setDialog('environment') },
+    structuredRunCommand(() => Boolean(project), () => openExecuteWith()),
+    { id: 'project.transfer', title: 'Import or export project', scope: 'Project', description: 'Versioned .nodus bundle without secrets or execution', enabled: () => Boolean(project), run: () => setDialog('transfer') },
     { id: 'view.github', title: 'GitHub', scope: 'Global', run: () => setView('github') },
     { id: 'view.integrations', title: 'Integrations', scope: 'Global', run: () => setView('integrations') },
     { id: 'session.new', title: 'New work session', scope: 'Project', enabled: () => Boolean(project), run: async () => { if (project && await navigation.transition({ type: 'CREATE', projectId: project.id })) setView('canvas') } },
     { id: 'session.edit', title: 'Edit work session', scope: 'Session', enabled: () => Boolean(navigation.current), run: () => setDialog('session') },
     { id: 'session.pin', title: navigation.current?.session.pinned ? 'Unpin session' : 'Pin session', scope: 'Session', enabled: () => Boolean(navigation.current), run: async () => { if (navigation.current) await navigation.transition({ type: 'PIN', id: navigation.current.session.id, pinned: !navigation.current.session.pinned }) } },
     { id: 'session.save', title: 'Save session context', scope: 'Session', shortcut: 'mod+s', allowInInput: true, enabled: () => Boolean(navigation.current), run: navigation.flush },
+    { id: 'favorite.project', title: projectFavorite ? 'Remove current project from Favorites' : 'Add current project to Favorites', scope: 'Project', enabled: () => Boolean(project), run: () => { if (project) toggleFavorite({ kind: 'PROJECT', projectId: project.id, entityId: project.id }, project.name) } },
+    { id: 'favorite.session', title: sessionFavorite ? 'Remove current session from Favorites' : 'Add current session to Favorites', scope: 'Session', enabled: () => Boolean(navigation.current), run: () => { if (navigation.current) toggleFavorite({ kind: 'SESSION', projectId: navigation.current.session.projectId, entityId: navigation.current.session.id }, navigation.current.session.title) } },
     { id: 'project.hide', title: 'Remove project from Nodus', scope: 'Project', description: 'Keep the repository, files and history', enabled: () => Boolean(project), run: () => setDialog('remove') },
     ...(navigation.snapshot?.projects ?? []).map(item => ({ id: `project.${item.id}`, title: item.name, description: 'Open project', scope: 'Project' as const, run: async () => { await navigation.selectProject(item.id); setView('canvas') } })),
     ...(navigation.snapshot?.sessions ?? []).map(item => ({ id: `session.${item.id}`, title: item.title, description: item.pinned ? 'Pinned work session' : 'Recent work session', scope: 'Session' as const, run: async () => { if (await navigation.transition({ type: 'RESTORE', id: item.id })) setView('canvas') } })),
+    ...favorites.filter(item => item.target.kind === 'PROJECT').map(item => ({ id: `favorite.open.${item.id}`, title: `Favorite: ${item.label}`, description: 'Open existing project', scope: 'Project' as const, enabled: () => Boolean(navigation.snapshot?.projects.some(project => project.id === item.target.projectId)), run: async () => { await navigation.selectProject(item.target.projectId); setView('canvas') } })),
+    ...favorites.filter(item => item.target.kind === 'SESSION').map(item => ({ id: `favorite.open.${item.id}`, title: `Favorite: ${item.label}`, description: navigation.snapshot?.sessions.some(session => session.id === item.target.entityId) ? 'Restore existing work session' : 'Target is no longer available', scope: 'Session' as const, enabled: () => Boolean(navigation.snapshot?.sessions.some(session => session.id === item.target.entityId)), run: async () => { if (await navigation.transition({ type: 'RESTORE', id: item.target.entityId })) setView('canvas') } })),
   ]
   const registry = new CommandRegistry(commands)
   const execute = (id: string) => { void registry.execute(id).catch(() => setActionError('Action could not complete. Current work was not discarded.')) }
@@ -80,22 +135,45 @@ export function App() {
   const context = useMemo(() => ({ ...sessionBoundVisual(sessionId, () => latestNavigation.current.getSessionId(), () => latestNavigation.current.visual.current, patch => latestNavigation.current.changeVisual(patch)), beginMutation: () => latestNavigation.current.beginMutation(), registerFlush: (flush: () => Promise<void>) => latestNavigation.current.registerFlush(flush) }), [sessionId])
   const close = () => setDialog(null)
   const status = navigation.error ?? actionError
+  const openNotification = async (notificationId: string, deepLink: NotificationDeepLink, focus = false) => {
+    if (!navigation.snapshot || !window.nodus) return
+    try {
+      await window.nodus.notifications.markRead(notificationId)
+      const target = notificationNavigationTarget({ projectId: deepLink.projectId, deepLink }, navigation.snapshot)
+      if (target.kind === 'UNAVAILABLE') { setActionError(target.reason); return }
+      if (target.kind === 'CANVAS') {
+        if (target.workSessionId) await navigation.transition({ type: 'RESTORE', id: target.workSessionId })
+        else await navigation.selectProject(target.projectId)
+        setRevealNode({ id: target.nodeId, request: Date.now(), focus }); setView('canvas'); setDialog(null)
+      } else if (target.kind === 'PERMISSIONS') {
+        await navigation.selectProject(target.projectId)
+        setPermissionHighlight(target.permissionRequestId); setView('canvas'); setDialog('permissions')
+      } else {
+        await navigation.selectProject(target.projectId)
+        setEnvironmentActivityId(target.activityEventId); setView('canvas'); setDialog('environment')
+      }
+      await notifications.refresh()
+    } catch (cause) { setActionError(cause instanceof Error ? cause.message : 'Notification target could not be opened safely.') }
+  }
+  useEffect(() => window.nodus?.notifications.onDeepLink(value => { void openNotification(value.notificationId, value.deepLink) }), [navigation.snapshot])
+  useEffect(() => { if (notificationDialogOpen) notifications.clearToasts() }, [notificationDialogOpen, notifications.clearToasts])
   return <>
     <div className="window-chrome" aria-label="Nodus window title">Nodus</div>
-    <main className={`workspace-shell navigation-shell${collapsed ? ' navigation-shell--rail' : ''}`}>
-      <Sidebar snapshot={navigation.snapshot} collapsed={collapsed} narrow={narrow} selected={view === 'canvas' ? `session.${navigation.current?.session.id ?? ''}` : `view.${view}`} activeSessionId={view === 'canvas' ? navigation.current?.session.id ?? null : null} onCommand={execute} onCollapse={() => execute('sidebar.toggle')} />
+    <main className={`workspace-shell navigation-shell${collapsed ? ' navigation-shell--rail' : ''}${focusActive ? ' navigation-shell--focus' : ''}`}>
+      <Sidebar snapshot={navigation.snapshot} collapsed={collapsed} narrow={narrow} selected={view === 'canvas' ? `session.${navigation.current?.session.id ?? ''}` : `view.${view}`} activeSessionId={view === 'canvas' ? navigation.current?.session.id ?? null : null} unreadNotifications={notifications.center?.unreadCount ?? 0} onCommand={execute} onCollapse={() => execute('sidebar.toggle')} />
       <section className="project-space">
         <header className="project-header">
-          <div className="project-title"><span className="project-path">{view === 'canvas' ? project?.workspacePath ?? 'Local workspace' : 'General'}</span><h1>{view === 'canvas' ? project?.name ?? 'Nodus' : view === 'github' ? 'GitHub' : view === 'integrations' ? 'Integrations' : 'Usage'}</h1></div>
-          <div className="navigation-actions"><button className="icon-button" type="button" aria-label="Commands" onClick={() => execute('commands.open')}><Search /></button><button className="icon-button" type="button" aria-label="Project commands" onClick={() => execute('commands.open')}><MoreHorizontal /></button></div>
+          <div className="project-title"><span className="project-path">{header.eyebrow}</span><h1>{header.title}</h1></div>
+          <div className="navigation-actions">{view === 'canvas' && project ? <><button className="icon-button" type="button" aria-label={projectFavorite ? 'Remove project from Favorites' : 'Add project to Favorites'} aria-pressed={projectFavorite} onClick={() => execute('favorite.project')}><Heart fill={projectFavorite ? 'currentColor' : 'none'} /></button><button className="icon-button" type="button" aria-label="Project environment" onClick={() => execute('project.environment')}><Boxes /></button></> : null}<button className="icon-button" type="button" aria-label="Permission Center" onClick={() => execute('view.permissions')}><ShieldCheck /></button><button className="icon-button notification-trigger" type="button" aria-label={`${notifications.center?.unreadCount ?? 0} unread notifications`} onClick={() => execute('view.notifications')}><Bell />{notifications.center?.unreadCount ? <span className="notification-badge">{Math.min(99, notifications.center.unreadCount)}</span> : null}</button><button className="icon-button" type="button" aria-label="Commands" onClick={() => execute('commands.open')}><Search /></button><button className="icon-button" type="button" aria-label="Project commands" onClick={() => execute('commands.open')}><MoreHorizontal /></button></div>
         </header>
         <div className="session-strip">
-          {navigation.current && view === 'canvas' ? <><button type="button" className="session-title" title={navigation.current.session.title} onClick={() => execute('session.edit')}>{navigation.current.session.title}</button><button className="icon-button" type="button" aria-label={navigation.current.session.pinned ? 'Unpin session' : 'Pin session'} aria-pressed={navigation.current.session.pinned} disabled={navigation.busy} onClick={() => execute('session.pin')}><Pin /></button><button className="icon-button" type="button" aria-label="New work session" disabled={navigation.busy} onClick={() => execute('session.new')}><Plus /></button></> : <span>{view === 'canvas' ? 'Open a project to begin.' : 'Local-first · no external account requests'}</span>}
+          {navigation.current && view === 'canvas' ? <><button type="button" className="session-title" title={navigation.current.session.title} onClick={() => execute('session.edit')}>{navigation.current.session.title}</button><button className="icon-button" type="button" aria-label={navigation.current.session.pinned ? 'Unpin session' : 'Pin session'} aria-pressed={navigation.current.session.pinned} disabled={navigation.busy} onClick={() => execute('session.pin')}><Pin /></button><button className="icon-button" type="button" aria-label={sessionFavorite ? 'Remove session from Favorites' : 'Add session to Favorites'} aria-pressed={sessionFavorite} disabled={navigation.busy} onClick={() => execute('favorite.session')}><Heart fill={sessionFavorite ? 'currentColor' : 'none'} /></button><button className="icon-button" type="button" aria-label="New work session" disabled={navigation.busy} onClick={() => execute('session.new')}><Plus /></button></> : <span>{view === 'canvas' ? 'Open a project to begin.' : 'Local-first · no external account requests'}</span>}
           {status ? <span className="navigation-error" role="alert">{status}<button type="button" onClick={() => execute('session.save')}>Retry save</button></span> : null}
+          {recovery?.summary?.recovered ? <span className="recovery-notice" role="status">Workspace recovered · {recovery.summary.runs} task(s) interrupted <button type="button" onClick={() => { setRecovery(null); setEnvironmentActivityId('recovery-summary'); setDialog('environment') }}>View Activity</button><button type="button" aria-label="Dismiss recovery notice" onClick={() => setRecovery(null)}>Dismiss</button></span> : null}
         </div>
         <div className="navigation-content" inert={navigation.busy}>
-          {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>Open a project</strong><span>A local folder becomes your workspace.</span><button type="button" onClick={() => execute('project.open')}>Open project folder</button></section> : null}
-          {view === 'usage' ? <UsageView onCanvas={() => setView('canvas')} /> : null}
+          {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>Open a project</strong><span>A local folder becomes your workspace.</span><button type="button" onClick={() => execute('project.open')}>Open project folder</button></section> : null}
+          {view === 'usage' ? <UsageView projectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
           {view === 'github' || view === 'integrations' ? <section className="navigation-info"><h2>{view === 'github' ? 'GitHub integration is not connected' : 'Integrations'}</h2><p>{view === 'github' ? 'GitHub integration remains pending in original Gate 10. Opening this surface does not authenticate, inspect accounts or publish anything.' : 'Local shell and the existing official Codex adapter remain available through project execution. No provider availability or authentication check has been performed here.'}</p><p>External integration setup is outside this navigation gate.</p><button type="button" onClick={() => setView('canvas')}>Return to Canvas</button></section> : null}
         </div>
       </section>
@@ -106,5 +184,13 @@ export function App() {
     {dialog === 'session' && navigation.current ? <SessionDialog current={navigation.current} onClose={close} onRename={async title => { if (navigation.current && await navigation.transition({ type: 'RENAME', id: navigation.current.session.id, title })) close() }} /> : null}
     {dialog === 'navigation' ? <NavigationDialog title="Sidebar navigation" onClose={close}><p>Global preference. Narrow windows temporarily use the icon rail without changing your saved choice.</p><button type="button" aria-pressed={!navigation.snapshot?.preferences.collapsed} onClick={() => { void navigation.preferences({ collapsed: false }) }}>Expanded</button><button type="button" aria-pressed={navigation.snapshot?.preferences.collapsed ?? false} onClick={() => { void navigation.preferences({ collapsed: true }) }}>Compact icon rail</button></NavigationDialog> : null}
     {dialog === 'remove' && project ? <NavigationDialog title="Remove project from Nodus" onClose={close}><p>Hide {project.name} from navigation? Its repository, files and all history remain intact. Open its folder again to restore access.</p><button type="button" onClick={async () => { if (await navigation.transition({ type: 'HIDE_PROJECT', id: project.id })) { close(); setView('canvas') } }}>Remove from navigation</button><button type="button" onClick={close}>Cancel</button></NavigationDialog> : null}
+    {dialog === 'environment' && project ? <EnvironmentPanel projectId={project.id} {...(environmentActivityId ? { initialTab: 'activity' as const } : {})} highlightActivityId={environmentActivityId} onClose={() => { setEnvironmentActivityId(null); close() }} onOpenNode={id => { setRevealNode({ id, request: Date.now() }); setEnvironmentActivityId(null); close(); setView('canvas') }} /> : null}
+    {dialog === 'notifications' ? <NotificationCenter snapshot={notifications.center} projects={navigation.snapshot?.projects ?? []} error={notifications.error} onClose={close} onOpen={record => void openNotification(record.id, record.deepLink)} onFocus={record => void openNotification(record.id, record.deepLink, true)} onRead={record => void window.nodus?.notifications.markRead(record.id).then(() => notifications.refresh())} onReadAll={() => void window.nodus?.notifications.markAllRead(null).then(() => notifications.refresh())} onSettings={() => setDialog('notification-settings')} /> : null}
+    {dialog === 'notification-settings' && notifications.center ? <NotificationSettings globalSnapshot={notifications.center} projectSnapshot={notifications.project} projectId={project?.id ?? null} projectName={project?.name ?? null} onClose={close} onSaved={() => { void notifications.refresh(); close() }} /> : null}
+    {dialog === 'permissions' ? <PermissionCenter projectId={project?.id ?? null} highlightId={permissionHighlight} onClose={() => { setPermissionHighlight(null); close() }} /> : null}
+    {dialog === 'transfer' && project ? <ProjectTransferDialog project={project} onClose={close} onImported={async imported => { await navigation.transition({ type: 'SHOW_PROJECT', id: imported.id }); await navigation.selectProject(imported.id); setView('canvas') }} /> : null}
+    {dialog === 'execute' && project && executeRequest ? <ExecuteWithDialog projectId={project.id} request={executeRequest} onClose={() => { setExecuteRequest(null); close() }} onStarted={setRunHandle} /> : null}
+    {project && runHandle ? <RunWorkspace projectId={project.id} handle={runHandle} onClose={() => setRunHandle(null)} onOpenEnvironment={() => setDialog('environment')} onOpenNode={id => { setRevealNode({ id, request: Date.now() }); setView('canvas') }} /> : null}
+    <NotificationToasts toasts={notificationDialogOpen ? [] : notifications.toasts} onOpen={toast => void openNotification(toast.notificationId, toast.deepLink)} onDismiss={notifications.dismissToast} />
   </>
 }

@@ -1,0 +1,70 @@
+{
+  "gate": "EV-GATE 12 — Permissions, Recovery and Project Bundle",
+  "status": "FAIL",
+  "statusReason": "Required native Electron acceptance and production smoke did not complete; deterministic implementation checks pass.",
+  "generatedAt": "2026-09-14T01:19:46.471Z",
+  "baselineCommit": "f935c052ca9eb3e417301c039127c8c0ec172573",
+  "sourceOperationalParity": {
+    "status": "PASS",
+    "sourceFiles": 348,
+    "operationalFiles": 348,
+    "missingOperational": [],
+    "extraOperational": [],
+    "hashMismatches": [],
+    "sourceAggregateSha256": "4974ddf79f8ffa0bb6311ce5f01d9cdb7578617f97c10def8ba7a7910d52a0a3",
+    "operationalAggregateSha256": "4974ddf79f8ffa0bb6311ce5f01d9cdb7578617f97c10def8ba7a7910d52a0a3"
+  },
+  "evidence": {
+    "root": "docs/evidence/ev12",
+    "files": 20,
+    "aggregateSha256": "e84192875ca02ab2a96fb702354f04681856c3a0b131c8b187708066cf281644"
+  },
+  "buildBundles": [
+    {
+      "file": "index-Ce9cySsn.js",
+      "sha256": "acca57a0d3a125778f1bfb5e98ef8abc1e5e91e40b1fe642959bbdfbd33706d9",
+      "bytes": 728202
+    },
+    {
+      "file": "index-DbNLs-96.css",
+      "sha256": "710332875162861c51dacf003ce356c57240218925f9e78e624b7289687a7b30",
+      "bytes": 107993
+    }
+  ],
+  "finalEvidence": {
+    "acceptancePartial": "docs/evidence/ev12/acceptance-2026-09-14T00-01-52.262Z",
+    "acceptanceHostBlocked": "docs/evidence/ev12/acceptance-2026-09-14T00-18-16.889Z",
+    "performance": "docs/evidence/ev12/performance-2026-09-14T00-31-28.969Z",
+    "quality": "docs/evidence/ev12/quality-2026-09-13T22-14-29-03-00",
+    "regression": "docs/evidence/ev12/regression-2026-09-13T22-14-29-03-00",
+    "audits": "docs/evidence/ev12/audits-2026-09-13T22-14-29-03-00",
+    "smoke": "docs/evidence/ev1/smoke-2026-09-14T00-31-49.465Z"
+  },
+  "postRebootHostSanity": {
+    "status": "HOST_UNRELIABLE_ENVIRONMENTAL_BLOCKER_REPRODUCED",
+    "hostSanity": "PASS",
+    "minimalElectron": "PASS",
+    "nodus": "INITIAL_PASS_THEN_3_OF_3_STABILITY_FAIL",
+    "gpuProcessExitCodes": [-1073741515],
+    "gpuProcessExitHex": "0xC0000135",
+    "gpuExitCountPerSmokeAttempt": [9, 9, 9],
+    "nodusDesktopReady": "INITIAL_RUN_ONLY; 0_OF_3_STABILITY_SMOKES",
+    "mainProcessExitCodes": [2147483651, 2147483651, 2147483651],
+    "mainProcessExitHex": "0x80000003",
+    "reproducible": true,
+    "hostReliableForCertification": false,
+    "nativeCertificationMayResume": false,
+    "evidence": "docs/evidence/ev12/native-certification-recovery/post-reboot-2026-09-14T06-22-30Z/host-sanity.json",
+    "minimalElectronEvidence": "docs/evidence/ev12/native-certification-recovery/diagnostic-2026-09-14T06-22-30.422Z/result.json",
+    "nodusEvidence": "docs/evidence/ev12/native-certification-recovery/diagnostic-2026-09-14T06-23-15.791Z/result.json",
+    "stabilitySmokeEvidence": "docs/evidence/ev1/smoke-2026-09-14T06-26-52.235Z/roundtrip.json",
+    "historicalFailuresPreserved": true,
+    "fixtureHardwareAccelerationMaskRemoved": true,
+    "earlierFixtureScreenshotsCountAsCertification": false,
+    "regressionProtectionAdded": true
+  },
+  "stopBoundary": {
+    "ev13Started": false,
+    "ev14Started": false
+  }
+}

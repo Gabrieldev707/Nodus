@@ -1,0 +1,32 @@
+{
+  "createdAt": "2026-09-22T06:40:00.000Z",
+  "status": "PASS",
+  "gates": [
+    {
+      "name": "native harness, runtime qualification, STOP policy, Path Safety, and frozen validator tests",
+      "command": "node --test <15 scoped test files>",
+      "tests": 129,
+      "passed": 129,
+      "failed": 0,
+      "exitCode": 0
+    },
+    {
+      "name": "desktop typecheck",
+      "command": "pnpm --filter @nodus/desktop typecheck",
+      "exitCode": 0
+    },
+    {
+      "name": "authoritative scoped lint",
+      "command": "pnpm exec eslint <runtime-stability scope>",
+      "exitCode": 0,
+      "warnings": 0
+    },
+    {
+      "name": "desktop build",
+      "command": "pnpm --filter @nodus/desktop build",
+      "exitCode": 0,
+      "verification": "Electron main, CommonJS preload, renderer, and CSP artifacts verified"
+    }
+  ],
+  "note": "Automated gate PASS does not cure the invalid minimal native control execution and does not change the final state E."
+}

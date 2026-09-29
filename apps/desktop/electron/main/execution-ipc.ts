@@ -1,0 +1,65 @@
+import { configureExecutableNoteInputSchema, entityIdSchema, saveExecutionProfileInputSchema, transitionExecutableItemInputSchema } from '@nodus/domain'
+import type { ExecutionProfileService } from '@nodus/orchestration'
+import { z } from 'zod'
+
+export const executionIpcChannels = Object.freeze({
+  catalog: 'nodus:execution:catalog', profiles: 'nodus:execution:profiles', saveProfile: 'nodus:execution:save-profile',
+  deleteProfile: 'nodus:execution:delete-profile', note: 'nodus:execution:note', configureNote: 'nodus:execution:configure-note',
+  transitionItem: 'nodus:execution:transition-item', previewItem: 'nodus:execution:preview-item', executeItem: 'nodus:execution:execute-item',
+  previewRun: 'nodus:execution:preview-run', startRun: 'nodus:execution:start-run', runDetail: 'nodus:execution:run-detail',
+  runDiff: 'nodus:execution:run-diff', formatRunResult: 'nodus:execution:format-run-result',
+})
+const project = z.object({ projectId: entityIdSchema }).strict()
+const profile = z.object({ projectId: entityIdSchema, profileId: entityIdSchema }).strict()
+const note = z.object({ projectId: entityIdSchema, noteId: entityIdSchema }).strict()
+const item = note.extend({ itemId: entityIdSchema }).strict()
+const confirmedItem = item.extend({ previewId: entityIdSchema }).strict()
+const previewRun = z.object({
+  projectId: entityIdSchema,
+  profileId: entityIdSchema,
+  source: z.object({ kind: z.enum(['PROJECT', 'NOTE', 'HANDOFF']), id: entityIdSchema }).strict(),
+  instruction: z.string().trim().min(1).max(32_768),
+}).strict()
+const runPreview = z.object({ projectId: entityIdSchema, previewId: entityIdSchema }).strict()
+const run = z.object({ projectId: entityIdSchema, runId: entityIdSchema }).strict()
+
+export interface ExecutionIpcMain { handle(channel: string, handler: (event: unknown, input?: unknown) => unknown): void; removeHandler(channel: string): void }
+export interface ExecutionIpcService {
+  catalog(): unknown
+  listProfiles(projectId: string): ReturnType<ExecutionProfileService['list']>
+  saveProfile(input: Parameters<ExecutionProfileService['save']>[0]): ReturnType<ExecutionProfileService['save']>
+  deleteProfile(projectId: string, profileId: string): void
+  note(projectId: string, noteId: string): unknown
+  configureNote(projectId: string, noteId: string, enabled: boolean, profileId: string | null, advancePolicy: 'MANUAL' | 'ON_SUCCESS'): unknown
+  transitionItem(projectId: string, noteId: string, itemId: string, status: 'TODO' | 'RUNNING' | 'DONE' | 'BLOCKED' | 'SKIPPED', reason?: string | null): unknown
+  previewItem(projectId: string, noteId: string, itemId: string): unknown
+  executeItem(projectId: string, noteId: string, itemId: string, previewId: string): unknown
+  previewRun(input: z.infer<typeof previewRun>): unknown
+  startRun(projectId: string, previewId: string): unknown
+  runDetail(projectId: string, runId: string): unknown
+  runDiff(projectId: string, runId: string): unknown
+  formatRunResult(projectId: string, runId: string): unknown
+}
+
+export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIpcService, trusted: (event: unknown) => boolean): () => void {
+  const parse = <T>(schema: z.ZodType<T>, value: unknown) => { const result = schema.safeParse(value); if (!result.success) throw new Error('Invalid execution input'); return result.data }
+  const authorize = (event: unknown) => { if (!trusted(event)) throw new Error('Untrusted execution IPC sender') }
+  const handlers: ReadonlyArray<readonly [string, (event: unknown, input?: unknown) => unknown]> = [
+    [executionIpcChannels.catalog, event => { authorize(event); return service.catalog() }],
+    [executionIpcChannels.profiles, (event, input) => { authorize(event); return service.listProfiles(parse(project, input).projectId) }],
+    [executionIpcChannels.saveProfile, (event, input) => { authorize(event); return service.saveProfile(parse(saveExecutionProfileInputSchema, input)) }],
+    [executionIpcChannels.deleteProfile, (event, input) => { authorize(event); const value = parse(profile, input); return service.deleteProfile(value.projectId, value.profileId) }],
+    [executionIpcChannels.note, (event, input) => { authorize(event); const value = parse(note, input); return service.note(value.projectId, value.noteId) }],
+    [executionIpcChannels.configureNote, (event, input) => { authorize(event); const value = parse(configureExecutableNoteInputSchema, input); return service.configureNote(value.projectId, value.noteId, value.enabled, value.profileId, value.advancePolicy) }],
+    [executionIpcChannels.transitionItem, (event, input) => { authorize(event); const value = parse(transitionExecutableItemInputSchema, input); return service.transitionItem(value.projectId, value.noteId, value.itemId, value.status, value.reason) }],
+    [executionIpcChannels.previewItem, (event, input) => { authorize(event); const value = parse(item, input); return service.previewItem(value.projectId, value.noteId, value.itemId) }],
+    [executionIpcChannels.executeItem, (event, input) => { authorize(event); const value = parse(confirmedItem, input); return service.executeItem(value.projectId, value.noteId, value.itemId, value.previewId) }],
+    [executionIpcChannels.previewRun, (event, input) => { authorize(event); return service.previewRun(parse(previewRun, input)) }],
+    [executionIpcChannels.startRun, (event, input) => { authorize(event); const value = parse(runPreview, input); return service.startRun(value.projectId, value.previewId) }],
+    [executionIpcChannels.runDetail, (event, input) => { authorize(event); const value = parse(run, input); return service.runDetail(value.projectId, value.runId) }],
+    [executionIpcChannels.runDiff, (event, input) => { authorize(event); const value = parse(run, input); return service.runDiff(value.projectId, value.runId) }],
+    [executionIpcChannels.formatRunResult, (event, input) => { authorize(event); const value = parse(run, input); return service.formatRunResult(value.projectId, value.runId) }],
+  ]
+  for (const [channel, handler] of handlers) ipc.handle(channel, handler)
+  return () => { for (const [channel] of handlers) ipc.removeHandler(channel) }
+}

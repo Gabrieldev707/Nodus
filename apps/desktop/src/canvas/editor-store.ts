@@ -2,7 +2,7 @@ import type { CanvasDocument, CanvasRuntimeItem, CanvasStructure } from '@nodus/
 import { applyNodeChanges, MarkerType, type Node as FlowNode, type NodeChange } from '@xyflow/react'
 import { createStore } from 'zustand/vanilla'
 import type { NodusFlowEdge, NodusFlowNode } from './canvas-model.js'
-import { containFrames, moveItems, snapPosition, StructuralHistory } from './structure-commands.js'
+import { containFrames, moveItems, snapPosition } from './structure-commands.js'
 
 export type FrameFlowNode = FlowNode<{ title: string }, 'frame'>
 export type EditorNode = NodusFlowNode | FrameFlowNode
@@ -10,33 +10,62 @@ export interface EditorState {
   nodes: EditorNode[]; edges: NodusFlowEdge[]; selectedIds: string[]; mode: 'VIEW' | 'EDIT';
   preferences: CanvasStructure['preferences']; canUndo: boolean; canRedo: boolean;
   saving: boolean; dirty: boolean; error: string | null; guides: { x?: number; y?: number };
-  inspectorId: string | null; structureRevision: number;
+  inspectorId: string | null; inspectorPinned: boolean; connectMode: boolean; connectSource: string | null; connectTarget: string | null; connectDragging: boolean; structureRevision: number;
 }
 const samePoint = (a: { x: number; y: number }, b: { x: number; y: number }) => a.x === b.x && a.y === b.y
 const sameIds = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id, index) => id === b[index])
+type EditorSnapshot = { readonly structure: CanvasStructure; readonly edges: readonly NodusFlowEdge[] }
+class EditorHistory {
+  private past: EditorSnapshot[] = []; private future: EditorSnapshot[] = []
+  constructor(public current: EditorSnapshot, private readonly limit = 100) {}
+  get canUndo() { return this.past.length > 0 }
+  get canRedo() { return this.future.length > 0 }
+  commit(next: EditorSnapshot) {
+    if (next.structure === this.current.structure && next.edges === this.current.edges) return false
+    this.past.push(this.current); if (this.past.length > this.limit) this.past.shift()
+    this.current = next; this.future = []; return true
+  }
+  undo() { const previous = this.past.pop(); if (previous) { this.future.push(this.current); this.current = previous } return this.current }
+  redo() { const next = this.future.pop(); if (next) { this.past.push(this.current); this.current = next } return this.current }
+  replaceCurrent(next: EditorSnapshot) { this.current = next }
+}
 
 /** Per-project instance. Geometry, selection and runtime have independent subscriptions. */
 export class CanvasEditor {
-  readonly store = createStore<EditorState>(() => ({ nodes: [], edges: [], selectedIds: [], mode: 'VIEW', preferences: { background: 'DOTS', intensity: .35, minimap: true, snap: true }, canUndo: false, canRedo: false, saving: false, dirty: false, error: null, guides: {}, inspectorId: null, structureRevision: 0 }))
+  readonly store = createStore<EditorState>(() => ({ nodes: [], edges: [], selectedIds: [], mode: 'VIEW', preferences: { background: 'DOTS', intensity: .35, minimap: true, snap: true }, canUndo: false, canRedo: false, saving: false, dirty: false, error: null, guides: {}, inspectorId: null, inspectorPinned: false, connectMode: false, connectSource: null, connectTarget: null, connectDragging: false, structureRevision: 0 }))
   readonly runtime = createStore<Record<string, CanvasRuntimeItem>>(() => ({}))
-  readonly history: StructuralHistory
+  readonly history: EditorHistory
+  lastInspectorId: string | null = null
   version: number
   zoom = 1
   private gesture: CanvasStructure | null = null
   private readonly metadata: Map<string, NodusFlowNode['data']>
-  private edges: NodusFlowEdge[]
+  private historyPending = false
   onChanged: () => void = () => undefined
   onSelection: (ids: string[]) => void = () => undefined
+  onConnectionTransition: (before: readonly NodusFlowEdge[], after: readonly NodusFlowEdge[]) => Promise<readonly NodusFlowEdge[]> = async (_before, after) => after
+  runCommand: (id: string) => void = () => undefined
   constructor(document: CanvasDocument, nodes: NodusFlowNode[], edges: NodusFlowEdge[], selectedIds: string[] = []) {
-    this.version = document.version; this.history = new StructuralHistory(document.structure)
+    this.version = document.version
     this.metadata = new Map(nodes.map(node => [node.id, node.data]))
-    this.edges = edges.map(edge => ({ ...edge, markerEnd: { type: MarkerType.ArrowClosed } }))
-    this.store.setState({ selectedIds }); this.project(document.structure)
+    this.history = new EditorHistory({ structure: document.structure, edges: this.normalizeEdges(edges) })
+    this.store.setState({ selectedIds }); this.project(this.history.current)
   }
-  get structure() { return this.history.current }
-  setMode = (mode: 'VIEW' | 'EDIT') => { if (this.gesture) this.finishGesture(); this.store.setState({ mode }) }
-  selectInspector = (inspectorId: string | null) => this.store.setState({ inspectorId })
-  private project(structure: CanvasStructure) {
+  get structure() { return this.history.current.structure }
+  setMode = (mode: 'VIEW' | 'EDIT') => { if (this.gesture) this.finishGesture(); this.store.setState({ mode, connectMode: false, connectSource: null, connectTarget: null, connectDragging: false }) }
+  beginConnection = (sourceId: string, explicitMode: boolean) => {
+    if (this.store.getState().mode !== 'EDIT') return
+    this.store.setState({ connectMode: explicitMode, connectSource: sourceId, connectTarget: null, connectDragging: true })
+  }
+  updateConnectionTarget = (targetId: string | null) => {
+    if (!this.store.getState().connectDragging) return
+    this.store.setState({ connectTarget: targetId })
+  }
+  clearConnection = () => this.store.setState({ connectMode: false, connectSource: null, connectTarget: null, connectDragging: false })
+  selectInspector = (inspectorId: string | null) => { if (inspectorId) this.lastInspectorId = inspectorId; this.store.setState({ inspectorId }) }
+  private normalizeEdges(edges: readonly NodusFlowEdge[]) { return edges.map(edge => ({ ...edge, markerEnd: { type: MarkerType.ArrowClosed } })) }
+  private project(snapshot: EditorSnapshot) {
+    const { structure } = snapshot
     const previous = this.store.getState(); const byId = new Map(previous.nodes.map(node => [node.id, node]))
     const ids = new Set([...structure.nodes, ...structure.frames].map(item => item.id))
     const selection = previous.selectedIds.filter(id => ids.has(id)); const selected = new Set(selection)
@@ -44,7 +73,7 @@ export class CanvasEditor {
       ...structure.frames.map(frame => ({ id: frame.id, type: 'frame' as const, position: frame.position, width: frame.size.width, height: frame.size.height, zIndex: -1, dragHandle: '.canvas-frame__title', data: { title: frame.title } })),
       ...structure.nodes.map(node => {
         let data = this.metadata.get(node.id)
-        if (!data) { data = { title: node.type.charAt(0) + node.type.slice(1).toLowerCase(), nodeType: node.type, detail: node.type === 'TERMINAL' ? 'Local execution session' : node.type === 'NOTE' ? 'Markdown context' : 'Project context', operationalStatus: 'IDLE' }; this.metadata.set(node.id, data) }
+        if (!data) { data = { projectId: '', title: node.type.charAt(0) + node.type.slice(1).toLowerCase(), nodeType: node.type, configuration: {}, detail: node.type === 'TERMINAL' ? 'Local execution session' : node.type === 'NOTE' ? 'Markdown context' : 'Project context', operationalStatus: 'IDLE' }; this.metadata.set(node.id, data) }
         return { id: node.id, type: 'nodus' as const, position: node.position, width: node.size.width, height: node.size.height, data }
       }),
     ]
@@ -53,9 +82,9 @@ export class CanvasEditor {
       if (old && samePoint(old.position, node.position) && old.width === node.width && old.height === node.height && Boolean(old.selected) === isSelected && old.data.title === node.data.title) return old
       return { ...node, selected: isSelected, ...(old?.type === node.type ? { data: old.data.title === node.data.title ? old.data : node.data } : {}) } as EditorNode
     })
-    const visibleEdges = this.edges.filter(edge => ids.has(edge.source) && ids.has(edge.target))
+    const visibleEdges = snapshot.edges.filter(edge => ids.has(edge.source) && ids.has(edge.target))
     const edges = visibleEdges.length === previous.edges.length && visibleEdges.every((edge, index) => edge === previous.edges[index]) ? previous.edges : visibleEdges
-    this.store.setState({ nodes, edges, selectedIds: sameIds(selection, previous.selectedIds) ? previous.selectedIds : selection, preferences: structure.preferences, canUndo: this.history.canUndo, canRedo: this.history.canRedo, inspectorId: previous.inspectorId && ids.has(previous.inspectorId) ? previous.inspectorId : null, guides: {} })
+    this.store.setState({ nodes, edges, selectedIds: sameIds(selection, previous.selectedIds) ? previous.selectedIds : selection, preferences: structure.preferences, canUndo: !this.historyPending && this.history.canUndo, canRedo: !this.historyPending && this.history.canRedo, inspectorId: previous.inspectorId && (ids.has(previous.inspectorId) || edges.some(edge => edge.id === previous.inspectorId)) ? previous.inspectorId : null, guides: {} })
     if (!sameIds(selection, previous.selectedIds)) this.onSelection(selection)
   }
   perform = (operation: (structure: CanvasStructure) => CanvasStructure) => {
@@ -66,12 +95,29 @@ export class CanvasEditor {
   configure = (patch: Partial<CanvasStructure['preferences']>) => { this.finishGesture(); this.commit({ ...this.structure, preferences: { ...this.structure.preferences, ...patch } }) }
   private commit(next: CanvasStructure) {
     next = containFrames(next)
-    if (!this.history.commit(next)) return
-    this.project(next); this.changed()
+    if (!this.history.commit({ structure: next, edges: this.history.current.edges })) return
+    this.project(this.history.current); this.changed()
   }
   private changed() { this.store.setState(state => ({ dirty: true, structureRevision: state.structureRevision + 1 })); this.onChanged() }
-  undo = () => { if (this.store.getState().mode !== 'EDIT') return; this.finishGesture(); if (this.history.canUndo) { this.project(this.history.undo()); this.changed() } }
-  redo = () => { if (this.store.getState().mode !== 'EDIT') return; this.finishGesture(); if (this.history.canRedo) { this.project(this.history.redo()); this.changed() } }
+  undo = async () => { if (this.store.getState().mode !== 'EDIT' || this.historyPending) return; this.finishGesture(); if (this.history.canUndo) await this.navigateHistory('undo') }
+  redo = async () => { if (this.store.getState().mode !== 'EDIT' || this.historyPending) return; this.finishGesture(); if (this.history.canRedo) await this.navigateHistory('redo') }
+  private async navigateHistory(direction: 'undo' | 'redo') {
+    const before = this.history.current; const after = direction === 'undo' ? this.history.undo() : this.history.redo()
+    const structureChanged = before.structure !== after.structure
+    const edgesChanged = before.edges !== after.edges
+    if (edgesChanged) this.historyPending = true
+    this.project(after)
+    if (structureChanged) this.changed()
+    if (!edgesChanged) return
+    try {
+      const reconciled = this.normalizeEdges(await this.onConnectionTransition(before.edges, after.edges))
+      this.history.replaceCurrent({ structure: after.structure, edges: reconciled }); this.historyPending = false; this.project(this.history.current)
+    } catch (cause) {
+      if (direction === 'undo') this.history.redo(); else this.history.undo()
+      this.historyPending = false; this.project(before)
+      this.store.setState({ error: cause instanceof Error ? `Connection history failed: ${cause.message}` : 'Connection history failed' })
+    }
+  }
   beginGesture = () => { if (this.store.getState().mode === 'EDIT') this.gesture ??= this.structure }
   changes = (changes: NodeChange<EditorNode>[]) => {
     const state = this.store.getState()
@@ -123,5 +169,7 @@ export class CanvasEditor {
     for (const item of items) { const prior = old[item.nodeId]; next[item.nodeId] = prior && prior.status === item.status && prior.kind === item.kind && prior.canStop === item.canStop ? prior : item }
     if (Object.keys(old).length !== Object.keys(next).length || Object.keys(next).some(id => old[id] !== next[id])) this.runtime.setState(next, true)
   }
-  addEdge(edge: NodusFlowEdge) { this.edges = [...this.edges, { ...edge, markerEnd: { type: MarkerType.ArrowClosed } }]; this.project(this.structure) }
+  addEdge(edge: NodusFlowEdge) { this.finishGesture(); this.history.commit({ structure: this.structure, edges: [...this.history.current.edges, ...this.normalizeEdges([edge])] }); this.project(this.history.current) }
+  removeEdge(id: string) { this.finishGesture(); const edges = this.history.current.edges.filter(edge => edge.id !== id); if (edges.length === this.history.current.edges.length) return; this.history.commit({ structure: this.structure, edges }); this.project(this.history.current) }
+  updateEdge(edge: NodusFlowEdge) { const edges = this.history.current.edges.map(prior => prior.id === edge.id ? { ...prior, ...edge } : prior); this.history.replaceCurrent({ structure: this.structure, edges }); this.project(this.history.current) }
 }

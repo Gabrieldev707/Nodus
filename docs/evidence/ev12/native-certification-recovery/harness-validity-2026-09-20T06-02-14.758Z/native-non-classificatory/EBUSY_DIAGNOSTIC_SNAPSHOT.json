@@ -1,0 +1,85 @@
+{
+  "FAILURE_TIMESTAMP": "2026-09-20T06:02:30.346Z",
+  "TARGET_PATH": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO",
+  "FAILING_OPERATION": "rm recursive fixture root",
+  "ERROR_CODE": "EBUSY",
+  "ERROR_MESSAGE": "EBUSY: resource busy or locked, rmdir 'C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO\\primary'",
+  "HARNESS_PID": 24760,
+  "ELECTRON_PID": 27544,
+  "KNOWN_CHILD_PIDS": [
+    25208,
+    21164,
+    28296
+  ],
+  "OBSERVED_PROCESS_TREE": [
+    {
+      "pid": 24760,
+      "parentPid": 23720,
+      "process": "node.exe",
+      "path": "C:\\nvm4w\\nodejs\\node.exe",
+      "commandLine": "\"C:\\nvm4w\\nodejs\\node.exe\" apps/desktop/scripts/validate-ev12-performance-harness.mjs"
+    },
+    {
+      "pid": 21752,
+      "parentPid": 24760,
+      "process": "powershell.exe",
+      "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "commandLine": "powershell.exe -NoProfile -File C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-fixture-handle-owner.ps1 -FixturePath C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO -KnownPids 24760,27544,25208,21164,28296"
+    }
+  ],
+  "ELECTRON_EXIT_STATE": {
+    "observed": true,
+    "code": "NOT_OBSERVED",
+    "signal": "SIGTERM"
+  },
+  "CDP_STATE": true,
+  "KNOWN_OPEN_TEST_RESOURCES": [
+    {
+      "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO\\primary\\nodus.sqlite",
+      "openHandle": "UNKNOWN"
+    },
+    {
+      "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO\\primary\\canonical-export.nodus",
+      "openHandle": "UNKNOWN"
+    },
+    {
+      "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO\\primary\\workspace",
+      "openHandle": "UNKNOWN"
+    }
+  ],
+  "LOCK_OWNER_DETECTION_METHOD": "WINDOWS_RESTART_MANAGER_REGISTERED_FILES",
+  "LOCK_OWNER_PID": "UNKNOWN",
+  "LOCK_OWNER_PROCESS": "UNKNOWN",
+  "LOCK_OWNER_EXECUTABLE": "UNKNOWN",
+  "LOCK_OWNER_PATH": "UNKNOWN",
+  "LOCK_OWNER_TYPE": "UNKNOWN",
+  "SQLITE_STATE_IF_OBSERVABLE": {
+    "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO\\primary\\nodus.sqlite",
+    "exists": true,
+    "bytes": 1183744,
+    "modifiedAt": "2026-09-20T06:02:25.881Z",
+    "openHandle": "UNKNOWN"
+  },
+  "WAL_SHM_STATE_IF_OBSERVABLE": [
+    {
+      "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO\\primary\\nodus.sqlite-wal",
+      "exists": true,
+      "bytes": 160712,
+      "modifiedAt": "2026-09-20T06:02:29.743Z",
+      "openHandle": "UNKNOWN"
+    },
+    {
+      "path": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev12-permission-ui-WGPtXO\\primary\\nodus.sqlite-shm",
+      "exists": true,
+      "bytes": 32768,
+      "modifiedAt": "2026-09-20T06:02:27.743Z",
+      "openHandle": "UNKNOWN"
+    }
+  ],
+  "EXTERNAL_PROCESS_OWNER_IF_PROVEN": "UNKNOWN",
+  "OWNER_CLASSIFICATION": "UNKNOWN",
+  "OWNER_CONFIDENCE": "UNKNOWN",
+  "RAW_DIAGNOSTIC_OUTPUT": "{\"status\":\"NO_OWNER\",\"method\":\"WINDOWS_RESTART_MANAGER_REGISTERED_FILES\",\"registeredFiles\":[\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\canonical-export.nodus\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\nodus.sqlite\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\nodus.sqlite-shm\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\nodus.sqlite-wal\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\declarative_performance_observer.db\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\declarative_performance_observer.db-journal\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DevToolsActivePort\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DIPS\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DIPS-wal\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Code Cache\\\\electron-preload\\\\A15CE96D14336AA099338B54FD5046916B714A59F1FA5D515FA67237B39F3D24-046EE14B76106E2E39DCF4D74A8AEE393DEDA01000D21673491EB8D652BB29D2.cache\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Code Cache\\\\js\\\\index\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Code Cache\\\\js\\\\index-dir\\\\the-real-index\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Code Cache\\\\wasm\\\\index\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Code Cache\\\\wasm\\\\index-dir\\\\the-real-index\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnGraphiteCache\\\\data_0\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnGraphiteCache\\\\data_1\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnGraphiteCache\\\\data_2\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnGraphiteCache\\\\data_3\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnGraphiteCache\\\\index\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnWebGPUCache\\\\data_0\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnWebGPUCache\\\\data_1\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnWebGPUCache\\\\data_2\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnWebGPUCache\\\\data_3\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\DawnWebGPUCache\\\\index\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\GPUCache\\\\data_0\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\GPUCache\\\\data_1\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\GPUCache\\\\data_2\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\GPUCache\\\\data_3\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\GPUCache\\\\index\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Local Storage\\\\leveldb\\\\000003.log\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Local Storage\\\\leveldb\\\\CURRENT\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Local Storage\\\\leveldb\\\\LOCK\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Local Storage\\\\leveldb\\\\LOG\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Local Storage\\\\leveldb\\\\MANIFEST-000001\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Network\\\\NetworkDataMigrated\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Network\\\\Trust Tokens\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Network\\\\Trust Tokens-journal\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Shared Dictionary\\\\db\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Shared Dictionary\\\\db-journal\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Shared Dictionary\\\\cache\\\\index\",\"C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO\\\\primary\\\\profile\\\\Shared Dictionary\\\\cache\\\\index-dir\\\\the-real-index\"],\"processes\":[],\"inventory\":[{\"pid\":24760,\"parentPid\":23720,\"process\":\"node.exe\",\"path\":\"C:\\\\nvm4w\\\\nodejs\\\\node.exe\",\"commandLine\":\"\\\"C:\\\\nvm4w\\\\nodejs\\\\node.exe\\\" apps/desktop/scripts/validate-ev12-performance-harness.mjs\"},{\"pid\":21752,\"parentPid\":24760,\"process\":\"powershell.exe\",\"path\":\"C:\\\\Windows\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\",\"commandLine\":\"powershell.exe -NoProfile -File C:\\\\Dev\\\\Nodus\\\\apps\\\\desktop\\\\scripts\\\\ev12-fixture-handle-owner.ps1 -FixturePath C:\\\\Users\\\\gabriel\\\\AppData\\\\Local\\\\Temp\\\\nodus-ev12-permission-ui-WGPtXO -KnownPids 24760,27544,25208,21164,28296\"}],\"error\":null,\"inventoryError\":null}\r\n",
+  "DIAGNOSTIC_TOOL_ERROR": null,
+  "INVENTORY_ERROR": null
+}

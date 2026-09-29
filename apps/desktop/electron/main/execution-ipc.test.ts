@@ -1,0 +1,40 @@
+import { describe, expect, it, vi } from 'vitest'
+import { executionIpcChannels, registerExecutionIpc, type ExecutionIpcMain } from './execution-ipc.js'
+
+const projectId = '10000000-0000-4000-8000-000000000001'
+const noteId = '10000000-0000-4000-8000-000000000002'
+const itemId = '10000000-0000-4000-8000-000000000003'
+const previewId = '10000000-0000-4000-8000-000000000004'
+const profileId = '10000000-0000-4000-8000-000000000005'
+const runId = '10000000-0000-4000-8000-000000000006'
+describe('EV8 execution IPC', () => {
+  it('validates scope, rejects untrusted senders and exposes the complete bounded surface', async () => {
+    const handlers = new Map<string, (event: unknown, input?: unknown) => unknown>()
+    const ipc: ExecutionIpcMain = { handle: (channel, handler) => handlers.set(channel, handler), removeHandler: channel => { handlers.delete(channel) } }
+    const service = { catalog: vi.fn(() => []), listProfiles: vi.fn(() => Promise.resolve([])), saveProfile: vi.fn(), deleteProfile: vi.fn(),
+      note: vi.fn(() => ({ config: null, items: [] })), configureNote: vi.fn(), transitionItem: vi.fn(), previewItem: vi.fn(() => ({ previewId })), executeItem: vi.fn(),
+      previewRun: vi.fn(() => ({ previewId })), startRun: vi.fn(() => ({ runId })), runDetail: vi.fn(() => ({ run: { id: runId } })),
+      runDiff: vi.fn(() => 'diff --git a/file b/file'), formatRunResult: vi.fn(() => 'Completed Run'),
+    }
+    const dispose = registerExecutionIpc(ipc, service, event => event === 'trusted')
+    expect([...handlers.keys()].sort()).toEqual(Object.values(executionIpcChannels).sort())
+    await expect(Promise.resolve(handlers.get(executionIpcChannels.note)!('trusted', { projectId, noteId }))).resolves.toEqual({ config: null, items: [] })
+    expect(() => handlers.get(executionIpcChannels.executeItem)!('trusted', { projectId, noteId, itemId: '../escape' })).toThrow('Invalid execution input')
+    expect(handlers.get(executionIpcChannels.previewItem)!('trusted', { projectId, noteId, itemId })).toEqual({ previewId })
+    handlers.get(executionIpcChannels.executeItem)!('trusted', { projectId, noteId, itemId, previewId })
+    expect(service.executeItem).toHaveBeenCalledWith(projectId, noteId, itemId, previewId)
+    expect(() => handlers.get(executionIpcChannels.catalog)!('untrusted')).toThrow('Untrusted execution IPC sender')
+    const runInput = { projectId, profileId, source: { kind: 'NOTE', id: noteId }, instruction: 'Review saved Note' }
+    expect(handlers.get(executionIpcChannels.previewRun)!('trusted', runInput)).toEqual({ previewId })
+    expect(service.previewRun).toHaveBeenCalledWith(runInput)
+    expect(() => handlers.get(executionIpcChannels.previewRun)!('trusted', { ...runInput, source: { kind: 'FILES', id: noteId } })).toThrow('Invalid execution input')
+    expect(() => handlers.get(executionIpcChannels.previewRun)!('trusted', { ...runInput, extra: true })).toThrow('Invalid execution input')
+    expect(handlers.get(executionIpcChannels.startRun)!('trusted', { projectId, previewId })).toEqual({ runId })
+    expect(handlers.get(executionIpcChannels.runDetail)!('trusted', { projectId, runId })).toEqual({ run: { id: runId } })
+    expect(handlers.get(executionIpcChannels.runDiff)!('trusted', { projectId, runId })).toBe('diff --git a/file b/file')
+    expect(handlers.get(executionIpcChannels.formatRunResult)!('trusted', { projectId, runId })).toBe('Completed Run')
+    expect(() => handlers.get(executionIpcChannels.runDetail)!('untrusted', { projectId, runId })).toThrow('Untrusted execution IPC sender')
+    dispose()
+    expect(handlers.size).toBe(0)
+  })
+})

@@ -1,0 +1,41 @@
+{
+  "status": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev7\\regression-2026-09-10T17-01-46.603Z",
+  "checks": [
+    {
+      "name": "EV1",
+      "script": "apps/desktop/scripts/capture-ev1.mjs",
+      "exitCode": 0,
+      "durationMs": 28008,
+      "error": null
+    },
+    {
+      "name": "EV2",
+      "script": "apps/desktop/scripts/capture-ev2.mjs",
+      "exitCode": 0,
+      "durationMs": 31957,
+      "error": null
+    },
+    {
+      "name": "EV3",
+      "script": "apps/desktop/scripts/interactions-ev3.mjs",
+      "exitCode": 0,
+      "durationMs": 12551,
+      "error": null
+    },
+    {
+      "name": "EV4 Inspector",
+      "script": "apps/desktop/scripts/inspector-ev4.mjs",
+      "exitCode": 0,
+      "durationMs": 12866,
+      "error": null
+    },
+    {
+      "name": "EV4 Connections",
+      "script": "apps/desktop/scripts/connections-ev4.mjs",
+      "exitCode": 1,
+      "durationMs": 8847,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "option": "C",
+  "classification": "EV12_REMAINING_PERFORMANCE = UNRESOLVED_PERFORMANCE_DEBT",
+  "permissionCenter": {"thresholdMs": 250, "failures": 3, "samples": 5},
+  "pendingRequest": {"thresholdMs": 250, "failures": 2, "samples": 5},
+  "activityAfterRecovery": {"thresholdMs": 500, "failures": 0, "samples": 5, "classification": "PASS"},
+  "nativeRuntimeStabilityGate": {
+    "classification": "QUALIFICATION_INCONCLUSIVE",
+    "reason": "EXIT_CODE_NOT_PROVEN",
+    "debt": "CERTIFICATION_INFRASTRUCTURE_DEBT",
+    "reclassifiedAsPass": false
+  },
+  "cycleCounts": {"productionChanges": 0, "newDiagnosticObservations": 0, "newNativeExecutions": 0, "newPerformanceSamples": 0},
+  "terminalPerformanceDiagnosticStop": true,
+  "ev12": "FAIL / PENDING CERTIFICATION",
+  "nextPhase": "FINAL_CLOSURE_PREPARATION_REQUIRES_EXPLICIT_AUTHORIZATION",
+  "ev13": "NOT_STARTED",
+  "ev14": "NOT_STARTED"
+}

@@ -1,0 +1,41 @@
+{
+  "createdAt": "2026-09-22T20:53:39.873Z",
+  "status": "FAIL",
+  "nativeExecutionsAuthorizedAfterPreflight": 0,
+  "nodeTests": {
+    "scope": "20 EV12 test files: exit observer, runtime qualification, fixture, STOP policy, native harness, Path Safety, and frozen validator",
+    "passed": 168,
+    "failed": 0,
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "typecheck": {
+    "command": "pnpm --filter @nodus/desktop typecheck",
+    "exitCode": 0,
+    "status": "PASS"
+  },
+  "authoritativeScopedLint": {
+    "scope": [
+      "apps/desktop/scripts/ev12-cdp-launch.mjs",
+      "apps/desktop/scripts/ev12-cdp-launch.test.mjs",
+      "apps/desktop/scripts/ev12-canonical-harness-recovery.mjs",
+      "apps/desktop/scripts/ev12-canonical-harness-recovery.test.mjs",
+      "apps/desktop/scripts/ev12-native-runtime-stability.mjs",
+      "apps/desktop/scripts/ev12-native-runtime-stability.test.mjs"
+    ],
+    "exitCode": 1,
+    "status": "FAIL",
+    "warnings": 0,
+    "errors": [
+      { "file": "apps/desktop/scripts/ev12-canonical-harness-recovery.mjs", "rule": "no-undef", "symbols": ["document", "window"], "count": 4 },
+      { "file": "apps/desktop/scripts/ev12-canonical-harness-recovery.test.mjs", "rule": "no-undef", "symbols": ["URL"], "count": 1 },
+      { "file": "apps/desktop/scripts/ev12-cdp-launch.test.mjs", "rule": "no-undef", "symbols": ["queueMicrotask"], "count": 1 }
+    ]
+  },
+  "build": {
+    "status": "NOT_EXECUTED_DUE_TO_STOP",
+    "reason": "A mandatory lint gate failed before build and native execution."
+  },
+  "performanceRunsExecuted": 0,
+  "nativeRunsExecuted": 0
+}

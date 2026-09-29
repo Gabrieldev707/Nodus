@@ -103,4 +103,44 @@ describe('Core application composition', () => {
     expect(application.repositories.terminals.get(sessionId)?.status).toBe('ACTIVE')
     await application.stop()
   })
+
+  it('records startup reconciliation for only sessions that were live before restart', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'nodus-core-recovery-'))
+    temporaryDirectories.push(directory)
+    const databasePath = join(directory, 'nodus.sqlite')
+    const first = createCoreApplication({ databasePath, clock: () => '2026-09-04T04:00:00.000Z' })
+    first.start()
+    const project = await first.projectService.create({ name: 'Nodus', workspacePath: directory })
+    first.repositories.terminals.insert({
+      id: '10000000-0000-4000-8000-000000000001', projectId: project.id, nodeId: null, status: 'ACTIVE',
+      cwd: directory, processId: 42, logPath: null, createdAt: '2026-09-04T04:01:00.000Z', updatedAt: '2026-09-04T04:01:00.000Z',
+    })
+    first.repositories.terminals.insert({
+      id: '10000000-0000-4000-8000-000000000002', projectId: project.id, nodeId: null, status: 'STOPPED',
+      cwd: directory, processId: null, logPath: null, createdAt: '2026-09-04T04:02:00.000Z', updatedAt: '2026-09-04T04:02:00.000Z',
+    })
+    first.repositories.browsers.insert({
+      id: '10000000-0000-4000-8000-000000000003', projectId: project.id, nodeId: null, status: 'ACTIVE',
+      partition: 'persist:nodus-test', currentUrl: 'https://example.com', createdAt: '2026-09-04T04:03:00.000Z', updatedAt: '2026-09-04T04:03:00.000Z',
+    })
+    first.database.close()
+
+    const reopened = createCoreApplication({ databasePath, clock: () => '2026-09-04T05:00:00.000Z' })
+    reopened.start()
+    expect(reopened.repositories.terminals.get('10000000-0000-4000-8000-000000000001')?.status).toBe('ORPHANED')
+    expect(reopened.repositories.browsers.get('10000000-0000-4000-8000-000000000003')?.status).toBe('STOPPED')
+    const recoveryActivity = reopened.repositories.activity.listByProject(project.id).filter(item => item.occurredAt === '2026-09-04T05:00:00.000Z')
+    expect(recoveryActivity).toHaveLength(3)
+    expect(recoveryActivity).toEqual(expect.arrayContaining([
+      expect.objectContaining({ type: 'TERMINAL_SESSION_STATUS_CHANGED', entityId: '10000000-0000-4000-8000-000000000001' }),
+      expect.objectContaining({ type: 'BROWSER_STOPPED', entityId: '10000000-0000-4000-8000-000000000003' }),
+      expect.objectContaining({ type: 'WORKSPACE_RECOVERED', entityId: project.id }),
+    ]))
+    await reopened.stop()
+
+    const secondRestart = createCoreApplication({ databasePath, clock: () => '2026-09-04T06:00:00.000Z' })
+    secondRestart.start()
+    expect(secondRestart.repositories.activity.listByProject(project.id).filter(item => item.occurredAt === '2026-09-04T06:00:00.000Z')).toEqual([])
+    await secondRestart.stop()
+  })
 })

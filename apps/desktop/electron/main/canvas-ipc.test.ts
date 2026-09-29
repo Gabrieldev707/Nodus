@@ -15,13 +15,14 @@ describe('Canvas IPC boundary', () => {
       type: 'CONVERSATION', position: { x: 0, y: 0 }, size: { width: 280, height: 180 },
       configuration: {}, visualState: {}, createdAt: '2026-09-04T19:00:00.000Z', updatedAt: '2026-09-04T19:00:00.000Z',
     }
-    const created: unknown[] = []
+    const created: unknown[] = []; const deleted: unknown[] = []
     const dispose = registerCanvasIpc(ipcMain, {
       listProjects: () => [], openProject: async () => null,
       snapshot: () => ({ projectId: node.projectId, nodes: [], connections: [], runtime: [] }),
       createNode: (input) => { created.push(input); return node },
       updateNodeGeometry: () => node,
       createConnection: () => { throw new Error('unused') },
+      deleteConnection: (input) => { deleted.push(input); return true },
     }, (event) => event === 'trusted')
 
     expect([...handlers.keys()].sort()).toEqual(Object.values(canvasIpcChannels).sort())
@@ -36,6 +37,12 @@ describe('Canvas IPC boundary', () => {
       projectId: node.projectId, type: 'CONVERSATION', position: { x: 0, y: 0 }, size: { width: 280, height: 180 },
     }))).resolves.toBe(node)
     expect(created).toHaveLength(1)
+
+    const remove = handlers.get(canvasIpcChannels.deleteConnection)!
+    await expect(Promise.resolve().then(() => remove('trusted', { projectId: node.projectId, connectionId: node.id, extra: true })))
+      .rejects.toThrow('Invalid Canvas connection deletion')
+    await expect(Promise.resolve(remove('trusted', { projectId: node.projectId, connectionId: node.id }))).resolves.toBe(true)
+    expect(deleted).toEqual([{ projectId: node.projectId, connectionId: node.id }])
 
     dispose()
     expect(handlers.size).toBe(0)

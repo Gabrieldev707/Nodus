@@ -1,0 +1,22 @@
+{
+  "executedAt": "2026-09-14",
+  "result": "PASS",
+  "syntaxChecks": [
+    "node --check apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+    "node --check apps/desktop/scripts/ev12-native-readiness-worker.mjs",
+    "node --check apps/desktop/scripts/ev12-native-readiness-validation.mjs"
+  ],
+  "testCommand": "node --test apps/desktop/scripts/ev12-native-launch-config.test.mjs apps/desktop/scripts/ev12-cdp-launch.test.mjs apps/desktop/scripts/ev12-canonical-harness-recovery.test.mjs apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs",
+  "tests": 18,
+  "passed": 18,
+  "failed": 0,
+  "verifiedProperties": [
+    "does not pass before renderer boot",
+    "fails when a required component is absent",
+    "does not depend on NODUS_SMOKE_TEST=1",
+    "does not terminate the application",
+    "preserves the canonical CDP launcher and product-default GPU configuration",
+    "persists readiness failure observations",
+    "preserves exactly-once cleanup"
+  ]
+}

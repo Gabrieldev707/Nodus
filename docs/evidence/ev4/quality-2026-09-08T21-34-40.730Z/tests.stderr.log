@@ -1,0 +1,47 @@
+$ vitest run "--maxWorkers=4"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/desktop/src/canvas/canvas-model.test.ts > Canvas renderer projection > maps persisted geometry and observable runtime into controlled flow nodes
+AssertionError: expected [ { …(5) } ] to deeply equal [ ObjectContaining{…} ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,25 @@
+  [
+    {
+      "data": {
++       "connection": {
++         "capabilities": [
++           "HANDOFF",
++         ],
++         "contextPolicy": {
++           "explicit": true,
++         },
++         "createdAt": "2026-09-04T19:00:02.000Z",
++         "direction": "FORWARD",
++         "id": "56b4dbfb-b030-4e68-ac44-409d270dd97b",
++         "lastHandoffId": null,
++         "projectId": "9d74067e-3df0-44d2-b214-f9debf646c95",
++         "sourceNodeId": "2539baf9-af3c-42b4-982d-ea64baa76440",
++         "state": "HANDOFF",
++         "targetNodeId": "54148376-f6b7-4ecc-9a9e-6e9f033c3bc6",
++         "updatedAt": "2026-09-04T19:00:02.000Z",
++       },
+        "direction": "FORWARD",
+        "state": "HANDOFF",
+      },
+      "id": "56b4dbfb-b030-4e68-ac44-409d270dd97b",
+      "source": "2539baf9-af3c-42b4-982d-ea64baa76440",
+
+ ❯ apps/desktop/src/canvas/canvas-model.test.ts:38:24
+     36|     })
+     37|     expect(flow.nodes[1]?.data.operationalStatus).toBe('IDLE')
+     38|     expect(flow.edges).toEqual([expect.objectContaining({
+       |                        ^
+     39|       id: snapshot.connections[0]!.id, source: snapshot.nodes[0]!.id, …
+     40|       type: 'semantic', data: { state: 'HANDOFF', direction: 'FORWARD'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

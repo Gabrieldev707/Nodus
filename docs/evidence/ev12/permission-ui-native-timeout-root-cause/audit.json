@@ -1,0 +1,111 @@
+{
+  "audit": "EV12 PERMISSION-UI NATIVE TIMEOUT ROOT-CAUSE AUDIT",
+  "createdAt": "2026-09-15T14:12:58.4451602-03:00",
+  "method": "STATIC_FORENSIC_ONLY",
+  "nativeExecutionsThisAudit": 0,
+  "formalState": {
+    "EV12": "FAIL / PENDING CERTIFICATION",
+    "EV13": "NOT STARTED",
+    "EV14": "NOT STARTED"
+  },
+  "preservedRun": {
+    "directory": "docs/evidence/ev12/native-certification-recovery/harness-validity-2026-09-15T16-03-55.190Z",
+    "harnessSha256": "58e9fd76f66166a16d030bf2ea3f6cb8636f8fa9bfcb1a9e9e067c22cfe13749",
+    "automatedTests": { "passed": 93, "total": 93 },
+    "nativeExecutions": 1,
+    "retries": 0,
+    "classificatory": false,
+    "status": "BLOCKED",
+    "primaryReason": "NATIVE_PRIMARY_ERROR:HARNESS_MATERIAL_ERROR",
+    "errorType": "TimeoutError",
+    "errorStage": "SCENARIO_STARTED",
+    "errorSource": "permission-ui-adapter",
+    "errorSelector": "dialog[Permission Center] .permission-card hasText=Export project backup -> button[Allow once]",
+    "processCreated": true,
+    "cdpConnected": true,
+    "oracleReady": true,
+    "collectorResult": "PENDING",
+    "counterResult": "PENDING",
+    "gpuResult": "NOT_STARTED",
+    "statusDllNotFoundObserved": false,
+    "cleanupCount": 1,
+    "cleanupResult": "FAIL",
+    "cleanupError": null,
+    "electronExitCode": "NOT_OBSERVED",
+    "fixtureRemoved": true,
+    "residualProcessCount": 0,
+    "hostResult": "PASS"
+  },
+  "sourceIdentities": {
+    "gitHead": "f935c052ca9eb3e417301c039127c8c0ec172573",
+    "branch": "codex/ev4-ev5",
+    "canonicalFixtureSha256": "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960",
+    "performanceNativeFileSha256AtAudit": "0124eb7dd1a6f3cf2353c66cdbf7687dc117bd3f1ac7943cefffc166bbe4a051",
+    "mainIndexFileSha256AtAudit": "c67318a118bcf5af53d748f92f9345f601bb94c62a05636a01e351a7d4ec41b3",
+    "projectBundleServiceFileSha256AtAudit": "70be81cc1913d9bcf22cecd09431c033245d7b16ede9c08cf7068f2758d6e105",
+    "permissionCenterFileSha256AtAudit": "0f397e17b306b1972240aa387b7d28527263db0567965dbbe7759043ad627b5c"
+  },
+  "firstDivergence": {
+    "classification": "HARNESS_CONTROLLED_PATH_MODE_DISABLED",
+    "harness": "NODUS_EV12_FIXTURE is empty while NODUS_EV12_EXPORT_PATH is supplied",
+    "mainContract": "controlled dialog path is consumed only when NODUS_EV12_FIXTURE equals 1",
+    "effect": "native Save dialog precedes ProjectBundleService.exportFile and permission authorization",
+    "requestMaterializationDeterministic": false
+  },
+  "permissionState": {
+    "projectId": "00000001-0000-4000-8000-000000000001",
+    "globalOutsideWorkspaceDecision": "ASK",
+    "projectOutsideWorkspaceDecision": "ASK",
+    "moreSpecificScopeOnExportIntent": false,
+    "preexistingPendingCountForProject": 40,
+    "preexistingActionPattern": "Canonical permission action 1..40",
+    "preexistingOldAction": false,
+    "preexistingCurrentAction": false,
+    "expectedDecisionIfExportFileReached": "ASK"
+  },
+  "requestMaterialization": {
+    "REQUEST_CREATED": "NOT_REACHED",
+    "REQUEST_PENDING": "NOT_REACHED",
+    "REQUEST_VISIBLE_TO_UI": "NOT_REACHED",
+    "REQUEST_RENDERED": "NOT_REACHED",
+    "REQUEST_RESOLVED": "NOT_REACHED",
+    "qualification": "These statuses apply to the new export request; unrelated canonical requests were rendered."
+  },
+  "selector": {
+    "classification": "SELECTOR_STALE",
+    "dialog": "VALID",
+    "cardClass": "VALID",
+    "buttonRole": "VALID",
+    "buttonAccessibleName": "Allow once",
+    "buttonAccessibleNameValid": true,
+    "staleCardText": "Export project backup",
+    "currentProductionAction": "Export Nodus project bundle",
+    "stableIdentity": "controlled export resource path plus capability/project/scope"
+  },
+  "rootCause": {
+    "classification": "I. MULTIPLE INDEPENDENT DEFECTS",
+    "confidence": "HIGH",
+    "defects": [
+      "HARNESS FIXTURE/PATH-SELECTION DEFECT PREVENTS DETERMINISTIC REQUEST MATERIALIZATION",
+      "HARNESS SELECTOR DEFECT USES OLD SYNTHETIC-FIXTURE ACTION LABEL"
+    ],
+    "productionDefectProven": false,
+    "timeoutIncreaseJustified": false
+  },
+  "ownership": "TEST-ONLY / CERTIFICATION INFRASTRUCTURE",
+  "cleanup": {
+    "secondaryClassification": "B. ACCOUNTING/EXIT-OBSERVATION DEFECT",
+    "decision": "CLEANUP_REPAIR_REQUIRED",
+    "causedPrimaryTimeout": false,
+    "normalExitProven": false,
+    "finalResidualAbsenceProven": true
+  },
+  "repairImpact": {
+    "HARNESS_HASH_WILL_CHANGE": true,
+    "PRODUCTION_HASH_WILL_CHANGE": false,
+    "NEW_AUTOMATED_VALIDATION_REQUIRED": true,
+    "NEW_NATIVE_VALIDATION_REQUIRED": true
+  },
+  "nextAllowedAction": "SEPARATE HUMAN AUTHORIZATION FOR TEST-ONLY HARNESS AND CLEANUP-OBSERVABILITY REPAIR, FOLLOWED BY FOCUSED AUTOMATED VALIDATION AND STOP BEFORE NATIVE EXECUTION"
+}
+

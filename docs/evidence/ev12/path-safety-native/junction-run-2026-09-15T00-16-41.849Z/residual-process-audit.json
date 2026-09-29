@@ -1,0 +1,28 @@
+{
+  "capturedAfterStop": true,
+  "purpose": "Distinguish an orphan from an already-active Nodus process after the precondition stop",
+  "processes": [
+    {
+      "processId": 19768,
+      "parentProcessId": 9076,
+      "name": "electron.exe",
+      "executablePath": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe",
+      "commandLine": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe .",
+      "role": "existing-main-process"
+    },
+    {
+      "processId": 14596,
+      "parentProcessId": 19768,
+      "name": "electron.exe",
+      "executablePath": "C:\\Dev\\Nodus\\node_modules\\.pnpm\\electron@44.2.0\\node_modules\\electron\\dist\\electron.exe",
+      "role": "existing-renderer-process"
+    }
+  ],
+  "adjudication": {
+    "orphanProven": false,
+    "existingNodusInstanceProven": true,
+    "certificationIsolationSatisfied": false,
+    "actionTaken": "NONE",
+    "processTerminated": false
+  }
+}

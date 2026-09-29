@@ -29,9 +29,10 @@ export class ConversationBridgeService {
     this.createId = dependencies.createId ?? randomUUID
   }
 
-  async captureSelection(input: CaptureConversationSelectionInput): Promise<Handoff> {
+  async captureSelection(input: CaptureConversationSelectionInput, connectionId?: string): Promise<Handoff> {
     const created = await this.dependencies.handoffs.create({
       projectId: input.projectId,
+      ...(connectionId ? { connectionId } : {}),
       source: { kind: 'CONVERSATION', id: input.conversationSessionId },
       destination: input.destination,
       instruction: input.instruction,
@@ -61,4 +62,3 @@ export class ConversationBridgeService {
     ].join('\n')
   }
 }
-

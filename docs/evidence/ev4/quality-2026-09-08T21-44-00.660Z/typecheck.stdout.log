@@ -1,0 +1,17 @@
+Scope: 8 of 9 workspace projects
+packages/domain typecheck$ tsc -p tsconfig.json --noEmit
+packages/domain typecheck: Done
+packages/graphql typecheck$ tsc -p tsconfig.json --noEmit
+packages/events typecheck$ tsc -p tsconfig.json --noEmit
+packages/terminal-runtime typecheck$ tsc -p tsconfig.json --noEmit
+packages/persistence typecheck$ tsc -p tsconfig.json --noEmit
+packages/events typecheck: Done
+packages/terminal-runtime typecheck: Done
+packages/graphql typecheck: Done
+packages/persistence typecheck: Done
+packages/orchestration typecheck$ tsc -p tsconfig.json --noEmit
+packages/orchestration typecheck: Done
+packages/core typecheck$ tsc -p tsconfig.json --noEmit
+packages/core typecheck: Done
+apps/desktop typecheck$ tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.renderer.json --noEmit
+apps/desktop typecheck: Done

@@ -1,0 +1,35 @@
+{
+  "seriesId": "EV8-EV9-RECON-PERF-CONFIRM-2026-09-11T16:28:00Z",
+  "status": "PRE_REGISTERED",
+  "purpose": "One complete confirmation of the unchanged frozen EV9 benchmark after a valid log-segment duration failure.",
+  "priorAttempt": {
+    "evidence": "docs/evidence/ev9/benchmark-2026-09-11T16-18-23.497Z",
+    "classification": "PERFORMANCE_FAIL",
+    "preserved": true,
+    "logDurationMs": 529.9,
+    "logMaximumFrameMs": 83.4
+  },
+  "diagnosis": {
+    "currentWarmSnapshotMs": [17.8644, 12.108, 12.881, 11.6333, 14.1311, 15.0744, 19.5115],
+    "currentProfileLogMs": 611.5,
+    "historicalPreReconciliationProfileLogMs": 585.1,
+    "historicalFinalBenchmarkLogMs": 449.7,
+    "conclusionBeforeConfirmation": "No new product hot path has been demonstrated; the composed Playwright interaction sequence remains temporally variable. The valid failure remains a failure and is not reclassified."
+  },
+  "protocol": {
+    "command": "node apps/desktop/scripts/benchmark-ev9.mjs",
+    "workload": "EV9-ENVIRONMENT-PERF-V1 frozen workload",
+    "thresholds": "EV9-ENVIRONMENT-PERF-V1 frozen thresholds",
+    "validityContract": "WINDOW_VALIDITY_CONTRACT_V2",
+    "experimentalFlags": [],
+    "runs": 1,
+    "automaticRetry": false,
+    "replacement": false,
+    "adaptiveFollowup": false
+  },
+  "decision": {
+    "PASS": "Current performance confirmation supports no demonstrated regression while preserving the prior valid failure as temporal variation.",
+    "PERFORMANCE_FAIL": "EV9 performance remains unresolved and blocks final reconciliation PASS.",
+    "BENCHMARK_INVALID": "Performance remains unconfirmed and blocks final reconciliation PASS."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "cycle": "EV12_FINAL_BOUNDED_PERMISSION_PENDING_PERFORMANCE",
+  "decision": "NO_HIGH_CONFIDENCE_ROOT_CAUSE",
+  "permissionCenter": {
+    "confidence": "LOW",
+    "highConfidenceConditions": {
+      "exactCausalCodePathProven": false,
+      "materialContributionMeasured": false,
+      "repeatedFailureCorrelationProven": false,
+      "passingSamplesMateriallyDifferAtStage": false,
+      "repairDirectlyTargetsMeasuredStage": false,
+      "expensiveWorkShownUnnecessaryBySemantics": false
+    },
+    "candidatePaths": ["PermissionRequests snapshot", "PermissionCenter snapshot", "immediate refresh plus 400 ms interval"],
+    "candidatePathsAreNotCausalFindings": true
+  },
+  "pendingRequest": {
+    "confidence": "LOW",
+    "highConfidenceConditions": {
+      "exactCausalCodePathProven": false,
+      "materialContributionMeasured": false,
+      "repeatedFailureCorrelationProven": false,
+      "passingSamplesMateriallyDifferAtStage": false,
+      "repairDirectlyTargetsMeasuredStage": false,
+      "expensiveWorkShownUnnecessaryBySemantics": false
+    },
+    "candidatePaths": ["persist request before PERMISSION_REQUESTED publication"],
+    "candidatePathsAreNotCausalFindings": true
+  },
+  "sharedRootCause": "UNPROVEN",
+  "newObservationDecision": {
+    "permissionCenterObservations": 0,
+    "pendingRequestObservations": 0,
+    "maximumAuthorizedPerMetric": 3,
+    "necessary": false,
+    "reason": "Existing instrumentation would repeat end-to-end totals without supplying the missing same-clock query, IPC, store, render, layout, paint, or event-loop stage evidence. Adding instrumentation would reopen an unbounded diagnostic program."
+  },
+  "productionRepairAuthorized": false
+}

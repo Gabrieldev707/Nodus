@@ -1,0 +1,69 @@
+{
+  "runId": "minimal-canary",
+  "matrix": "MINIMAL",
+  "ordinal": "canary",
+  "startedAt": "2026-09-23T00:58:48.880Z",
+  "endedAt": "2026-09-23T01:00:17.192Z",
+  "hostSanityBefore": {
+    "observedAt": "2026-09-23T00:58:48.872Z",
+    "trivialProcessExitCode": 0,
+    "trivialProcessError": null,
+    "scopedElectronProcesses": [],
+    "processQueryError": null,
+    "pass": true
+  },
+  "processCreated": true,
+  "expectedElectronExecutable": "C:\\Dev\\Nodus\\apps\\desktop\\node_modules\\electron\\dist\\electron.exe",
+  "expectedElectronRuntimeIdentity": "741dca04d511aa9827854050da0aaada105e53f498384a269c77b4f571eff66d",
+  "expectedFixtureIdentity": "78b1bf537d19a770837b9b0f4d8853545aa979099816eef3374feec3279ef58b",
+  "expectedBuildIdentity": null,
+  "mainCjsExecutionProven": true,
+  "electronPid": 5180,
+  "cdpEndpointAvailable": true,
+  "cdpConnected": true,
+  "compositeOracleReady": null,
+  "oracle": "MINIMAL_ELECTRON_READY_V1",
+  "ready": true,
+  "rendererResponsive": true,
+  "gpu": {
+    "fatal": false,
+    "statusDllNotFound": false,
+    "exitCodes": [],
+    "processIds": [
+      27480
+    ]
+  },
+  "unexpectedExit": false,
+  "exitCode": null,
+  "signalCode": "SIGTERM",
+  "shutdownRequested": true,
+  "processExitEventObserved": true,
+  "exitCodeObserved": false,
+  "exitSignalObserved": true,
+  "exitObservationTimedOut": true,
+  "forcedTermination": true,
+  "cleanShutdownProven": false,
+  "cleanup": {
+    "result": "PASS",
+    "count": 1,
+    "fixtureRemoved": true,
+    "fixtureCleanupError": null
+  },
+  "residualProcessCount": 0,
+  "residualBeforeCleanup": [],
+  "hostSanityAfter": {
+    "observedAt": "2026-09-23T01:00:24.534Z",
+    "trivialProcessExitCode": 0,
+    "trivialProcessError": null,
+    "scopedElectronProcesses": [],
+    "processQueryError": null,
+    "pass": true
+  },
+  "rawEvidence": "runs/minimal-canary/result.json",
+  "retryCount": 0,
+  "status": "INVALID",
+  "qualifyingRuntimeFailure": false,
+  "failureSignals": [
+    "EXIT_CODE_NOT_PROVEN"
+  ]
+}

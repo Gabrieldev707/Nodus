@@ -1,0 +1,31 @@
+$ vitest run "--maxWorkers=4"
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/persistence.test.ts > Gate 1 migrations > creates every required metadata table and remains idempotent
+AssertionError: expected [ 'activity_events', …(25) ] to deeply equal [ 'activity_events', …(24) ]
+
+- Expected
++ Received
+
+@@ -20,8 +20,9 @@
+    "provider_settings",
+    "resource_samples",
+    "run_results",
+    "runs",
+    "schema_migrations",
++   "sources",
+    "terminal_sessions",
+    "work_sessions",
+  ]
+
+ ❯ packages/persistence/src/persistence.test.ts:38:19
+     36|       .map((row) => (row as { name: string }).name)
+     37|
+     38|     expect(names).toEqual([
+       |                   ^
+     39|       'activity_events',
+     40|       'browser_observations',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

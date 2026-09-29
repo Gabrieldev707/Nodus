@@ -1,0 +1,62 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.react-flow__node-nodus[data-id="00000000-0000-4000-8000-000000000001"]')[22m
+[2m    - locator resolved to <div tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="00000000-0000-4000-8000-000000000001" data-testid="rf__node-00000000-0000-4000-8000-000000000001" class="react-flow__node react-flow__node-nodus nopan selectable draggable">…</div>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <button type="button">Inspector</button> from <div class="canvas-connection-tools">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <button type="button">Inspector</button> from <div class="canvas-connection-tools">…</div> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    57 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <button type="button">Inspector</button> from <div class="canvas-connection-tools">…</div> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at C:\Dev\Nodus\apps\desktop\scripts\benchmark-ev3.mjs:225:118 {
+  log: [
+    `  - waiting for locator('.react-flow__node-nodus[data-id="00000000-0000-4000-8000-000000000001"]')`,
+    '    - locator resolved to <div tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="00000000-0000-4000-8000-000000000001" data-testid="rf__node-00000000-0000-4000-8000-000000000001" class="react-flow__node react-flow__node-nodus nopan selectable draggable">…</div>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button type="button">Inspector</button> from <div class="canvas-connection-tools">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <button type="button">Inspector</button> from <div class="canvas-connection-tools">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    57 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <button type="button">Inspector</button> from <div class="canvas-connection-tools">…</div> subtree intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.17.0

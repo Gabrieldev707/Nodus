@@ -1,0 +1,16 @@
+{
+  "status": "FAIL",
+  "evidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-54-56.214Z",
+  "fixture": "C:\\Users\\gabriel\\AppData\\Local\\Temp\\nodus-ev10-acceptance-7jHt1a",
+  "checks": [
+    "background delivery preserved minimized state; native capability=true",
+    "bounded toast projected from the authoritative execution event stream"
+  ],
+  "captures": [
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-54-56.214Z\\toast-background-delivery.png",
+    "C:\\Dev\\Nodus\\docs\\evidence\\ev10\\acceptance-2026-09-11T21-54-56.214Z\\failure.png"
+  ],
+  "pageErrors": [],
+  "error": "AssertionError [ERR_ASSERTION]: Center must replace transient toast delivery while it is open\n\n3 !== 0\n",
+  "stack": "AssertionError [ERR_ASSERTION]: Center must replace transient toast delivery while it is open\n\n3 !== 0\n\n    at file:///C:/Dev/Nodus/apps/desktop/scripts/acceptance-ev10.mjs:120:10"
+}

@@ -1,0 +1,24 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   height: 264,
++   width: 413
+-   height: 180,
+-   width: 280
+  }
+
+    at file:///C:/Dev/Nodus/apps/desktop/scripts/interactions-ev3.mjs:65:106 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: { width: 413, height: 264 },
+  expected: { width: 280, height: 180 },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.17.0

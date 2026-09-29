@@ -1,0 +1,16 @@
+$ tsc -b tsconfig.electron.json --clean && tsc -p tsconfig.electron.json && vite build && node ../../scripts/verify-desktop-build.mjs
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 2023 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    0.72 kB │ gzip:   0.41 kB
+dist/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2   15.19 kB
+dist/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2            16.51 kB
+dist/assets/geist-latin-wght-normal-BgDaEnEv.woff2                29.40 kB
+dist/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2       40.40 kB
+dist/assets/index-X09K0AW6.css                                    53.84 kB │ gzip:   9.33 kB
+dist/assets/index-CIm8uljw.js                                    462.81 kB │ gzip: 144.16 kB
+
+✓ built in 4.53s
+Verified Electron main, CommonJS preload, renderer, and CSP artifacts.

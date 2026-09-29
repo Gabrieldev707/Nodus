@@ -1,0 +1,183 @@
+{
+  "gate": "EV12 PERMISSION-UI HARNESS REPAIR",
+  "status": "PASS",
+  "createdAt": "2026-09-15T14:59:17.8338704-03:00",
+  "scope": "TEST-ONLY / CERTIFICATION INFRASTRUCTURE",
+  "formalState": {
+    "EV12": "FAIL / PENDING CERTIFICATION",
+    "EV13": "NOT STARTED",
+    "EV14": "NOT STARTED"
+  },
+  "rootCausesAddressed": [
+    "CONTROLLED_FIXTURE_PATH_DISABLED",
+    "STALE_HUMAN_LABEL_USED_AS_REQUEST_IDENTITY",
+    "CLEANUP_COMPLETION_CONFLATED_WITH_EXIT_CODE_OBSERVATION"
+  ],
+  "filesChanged": [
+    {
+      "path": "apps/desktop/scripts/ev12-performance-native.mjs",
+      "sha256": "b6049d5469b7308f99be38cd94faedd8e46db7a279d3a25b0d04c8e176482a4e"
+    },
+    {
+      "path": "apps/desktop/scripts/ev12-performance-native.test.mjs",
+      "sha256": "a187af35fdcb9dfeca7db39b0070a329f8f775d0c2b93cd2ee5b01424f16db74"
+    },
+    {
+      "path": "apps/desktop/scripts/ev12-performance-observability.mjs",
+      "sha256": "d8b1b8c94f5be89a5ae07f3d7a2c67749784a0912f2d0414be729bb7981e8bbd"
+    },
+    {
+      "path": "apps/desktop/scripts/ev12-performance-observability.test.mjs",
+      "sha256": "bb52fed793f9193534bb12a28a734977770a4bd8ee5552d98ce55492d7d2f2ac"
+    }
+  ],
+  "testOnlyConfirmation": true,
+  "fixturePathContract": {
+    "NODUS_EV12_FIXTURE": "1",
+    "NODUS_CANVAS_FIXTURE": "",
+    "controlledPaths": [
+      "NODUS_EV12_EXPORT_PATH",
+      "NODUS_EV12_IMPORT_PATH",
+      "NODUS_EV12_WORKSPACE_PATH"
+    ],
+    "nativeSaveDialogRequired": false,
+    "syntheticCanvasOrEv12DataSeedingEnabled": false,
+    "realUserProjectSelected": false
+  },
+  "permissionRequestIdentityContract": {
+    "status": "PENDING",
+    "fields": [
+      "projectId",
+      "capability",
+      "resource",
+      "workSessionId",
+      "nodeId",
+      "runId",
+      "sessionId"
+    ],
+    "capability": "OUTSIDE_WORKSPACE_ACCESS",
+    "subordinateScopes": {
+      "workSessionId": null,
+      "nodeId": null,
+      "runId": null,
+      "sessionId": null
+    },
+    "duplicateExactIdentity": "HARNESS_MATERIAL_ERROR",
+    "snapshotProofBeforeDomLookup": true
+  },
+  "labelIndependenceContract": {
+    "actionUsedForIdentity": false,
+    "observedLabelEvidenceField": "PERMISSION_REQUEST_ACTION_OBSERVED",
+    "obsoleteLiteralRemovedFromAdapter": "Export project backup"
+  },
+  "allowOnceContract": {
+    "role": "button",
+    "name": "Allow once",
+    "exact": true,
+    "productionChanged": false,
+    "scenarioResolution": "DENY_ONCE_AFTER_ALLOW_CONTROL_OBSERVED"
+  },
+  "cleanupAccountingContract": {
+    "separateFields": [
+      "CLEANUP_REGISTERED",
+      "CLEANUP_STARTED",
+      "CLEANUP_COUNT",
+      "CLEANUP_COMPLETED",
+      "CLEANUP_FAILED",
+      "CLEANUP_RESULT",
+      "CLEANUP_ERROR",
+      "ELECTRON_EXIT_OBSERVED",
+      "ELECTRON_EXIT_CODE",
+      "ELECTRON_SIGNAL_CODE",
+      "RESIDUAL_PROCESS_COUNT"
+    ],
+    "exitNotObservedAutomaticallyFailsCleanup": false,
+    "zeroResidualSubstitutesForCleanupCompletion": false,
+    "primaryAndCleanupErrorsIndependent": true
+  },
+  "observabilityRegressionStatus": "PASS",
+  "testResults": {
+    "red": {
+      "command": "node --test apps/desktop/scripts/ev12-performance-native.test.mjs apps/desktop/scripts/ev12-performance-observability.test.mjs",
+      "passed": 25,
+      "failed": 9,
+      "total": 34,
+      "expectedFailure": true
+    },
+    "focusedGreen": {
+      "command": "node --test apps/desktop/scripts/ev12-performance-native.test.mjs apps/desktop/scripts/ev12-performance-observability.test.mjs",
+      "passed": 35,
+      "failed": 0,
+      "total": 35,
+      "exitCode": 0
+    },
+    "relevantRegression": {
+      "testFiles": 11,
+      "passed": 99,
+      "failed": 0,
+      "total": 99,
+      "exitCode": 0,
+      "nativeExecution": false
+    }
+  },
+  "lintResult": {
+    "status": "PASS",
+    "scope": [
+      "apps/desktop/scripts/ev12-performance-native.mjs",
+      "apps/desktop/scripts/ev12-performance-native.test.mjs",
+      "apps/desktop/scripts/ev12-performance-observability.mjs",
+      "apps/desktop/scripts/ev12-performance-observability.test.mjs"
+    ],
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "typecheckResult": {
+    "status": "PASS",
+    "command": "pnpm --filter @nodus/desktop typecheck",
+    "exitCode": 0
+  },
+  "identity": {
+    "algorithm": "sha256-path-size-content-v1",
+    "oldHarnessSha256": "58e9fd76f66166a16d030bf2ea3f6cb8636f8fa9bfcb1a9e9e067c22cfe13749",
+    "newHarnessSha256": "337ea88d0bea8f4b8372d3e912357ae9be236c96ad03b2555732a45bcd78bfd0",
+    "fixtureSha256": "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960",
+    "productIdentity": "54271f6052c0e69f2fec5a1f820a4b334ed986db56b49cf06b21e2d42b51a4b0",
+    "buildIdentity": "86a0d036aba74f2434a6fc807289fdb140c1b6d261a336f582f550e096d77616",
+    "launcherIdentity": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracleIdentity": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4",
+    "participants": [
+      "apps/desktop/fixtures/ev12-performance-v1.json",
+      "apps/desktop/fixtures/ev12-performance-v1.sha256.json",
+      "apps/desktop/scripts/acceptance-ev12-path-safety.mjs",
+      "apps/desktop/scripts/benchmark-ev12.mjs",
+      "apps/desktop/scripts/ev12-cdp-launch.mjs",
+      "apps/desktop/scripts/ev12-cdp-launch.test.mjs",
+      "apps/desktop/scripts/ev12-native-gpu-policy.test.mjs",
+      "apps/desktop/scripts/ev12-native-launch-config.mjs",
+      "apps/desktop/scripts/ev12-native-launch-config.test.mjs",
+      "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs",
+      "apps/desktop/scripts/ev12-performance-contract.mjs",
+      "apps/desktop/scripts/ev12-performance-contract.test.mjs",
+      "apps/desktop/scripts/ev12-performance-fixture.mjs",
+      "apps/desktop/scripts/ev12-performance-fixture.test.mjs",
+      "apps/desktop/scripts/ev12-performance-native.mjs",
+      "apps/desktop/scripts/ev12-performance-native.test.mjs",
+      "apps/desktop/scripts/ev12-performance-observability.mjs",
+      "apps/desktop/scripts/ev12-performance-observability.test.mjs",
+      "apps/desktop/scripts/ev12-performance-runner.mjs",
+      "apps/desktop/scripts/ev12-performance-runner.test.mjs",
+      "apps/desktop/scripts/ev12-performance-validity-native.mjs",
+      "apps/desktop/scripts/ev12-performance-validity-native.test.mjs",
+      "apps/desktop/scripts/validate-ev12-performance-harness.mjs",
+      "apps/desktop/scripts/validate-ev12-performance-harness.test.mjs",
+      "docs/evolution/EV12_PERFORMANCE_PROTOCOL_ADDENDUM.md"
+    ]
+  },
+  "thresholdIntegrity": "PASS",
+  "gpuPolicyIntegrity": "PASS",
+  "nativeExecutions": 0,
+  "productionChanged": false,
+  "nextAllowedAction": "STOP — SEPARATE HUMAN AUTHORIZATION REQUIRED FOR EXACTLY ONE ELECTRON NATIVE NON-CLASSIFICATORY VALIDATION USING NEW HARNESS IDENTITY"
+}
+

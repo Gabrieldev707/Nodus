@@ -1,4 +1,5 @@
 import type { RunStatus } from './run-state.js'
+import type { PermissionCapability, PermissionScope } from './permission.js'
 import type { TerminalSessionStatus } from './session-state.js'
 
 export type EntityId = string
@@ -18,7 +19,26 @@ export type ContextItemType =
   | 'GIT_STATUS'
   | 'RUN_RESULT'
   | 'DIAGRAM_EXPORT'
+export type SourceType =
+  | 'FILE'
+  | 'FOLDER'
+  | 'NOTE'
+  | 'DIAGRAM'
+  | 'GIT_STATUS'
+  | 'GIT_DIFF'
+  | 'GIT_COMMIT'
+  | 'RUN_RESULT'
+  | 'CONVERSATION_SELECTION'
+  | 'WEB_SOURCE'
+  | 'DOCUMENTATION_URL'
+  | 'REPOSITORY_REFERENCE'
+  | 'EXTERNAL_INTEGRATION'
+export type SourceTrust = 'TRUSTED_LOCAL' | 'UNTRUSTED_DATA'
+export type SourceReferenceMode = 'LIVE_REFERENCE' | 'CAPTURED_REFERENCE'
+export type SourceStatus = 'AVAILABLE' | 'CHANGED' | 'MISSING' | 'TOO_LARGE' | 'CORRUPT'
 export type ChecklistItemStatus = 'TODO' | 'RUNNING' | 'DONE' | 'BLOCKED' | 'SKIPPED'
+export type ExecutionProfileKind = 'QUICK' | 'DEEP_WORK' | 'REVIEW' | 'CUSTOM'
+export type ChecklistAdvancePolicy = 'MANUAL' | 'ON_SUCCESS'
 export type PermissionStatus = 'PENDING' | 'GRANTED' | 'DENIED' | 'EXPIRED'
 export type BrowserSessionStatus = 'CREATED' | 'ACTIVE' | 'IDLE' | 'STOPPED' | 'FAILED'
 
@@ -52,7 +72,10 @@ export interface Connection {
   readonly sourceNodeId: EntityId
   readonly targetNodeId: EntityId
   readonly direction: ConnectionDirection
-  readonly contextPolicy: Readonly<Record<string, unknown>>
+  readonly contextPolicy: Readonly<Record<string, unknown>> & {
+    readonly routing?: 'SMOOTH' | 'STRAIGHT' | 'STEP'
+    readonly eligibleContextTypes?: readonly ContextItemType[]
+  }
   readonly capabilities: readonly string[]
   readonly lastHandoffId: EntityId | null
   readonly state: ConnectionState
@@ -134,6 +157,8 @@ export interface HandoffContextItem {
   readonly characters: number
   readonly bytes: number
   readonly estimatedTokens: number | null
+  readonly contentArtifact: string | null
+  readonly contentSha256: string | null
   readonly createdAt: IsoTimestamp
 }
 
@@ -149,6 +174,59 @@ export interface Run {
   readonly exitCode: number | null
   readonly logPath: string
   readonly metadata: Readonly<Record<string, unknown>>
+  readonly executionConfig?: RunExecutionConfigSnapshot | null
+  readonly createdAt: IsoTimestamp
+  readonly updatedAt: IsoTimestamp
+}
+
+export interface ExecutionSelection {
+  readonly executorId: string
+  readonly model: string | null
+  readonly reasoningMode: string | null
+  readonly sandboxMode: string | null
+  readonly permissionMode: string | null
+}
+
+export interface RunExecutionConfigSnapshot extends ExecutionSelection {
+  readonly profileId: EntityId
+  readonly profileVersion: number
+  readonly adapterVersion: string
+  readonly capabilities: Readonly<Record<string, unknown>>
+  readonly capturedAt: IsoTimestamp
+}
+
+export interface ExecutionProfile extends ExecutionSelection {
+  readonly id: EntityId
+  readonly projectId: EntityId
+  readonly name: string
+  readonly kind: ExecutionProfileKind
+  readonly isDefault: boolean
+  readonly version: number
+  readonly createdAt: IsoTimestamp
+  readonly updatedAt: IsoTimestamp
+}
+
+export interface ExecutableNoteConfig {
+  readonly noteId: EntityId
+  readonly projectId: EntityId
+  readonly enabled: boolean
+  readonly profileId: EntityId | null
+  readonly advancePolicy: ChecklistAdvancePolicy
+  readonly updatedAt: IsoTimestamp
+}
+
+export interface ExecutableChecklistItem {
+  readonly id: EntityId
+  readonly noteId: EntityId
+  readonly projectId: EntityId
+  readonly identityKey: string
+  readonly ordinal: number
+  readonly text: string
+  readonly status: ChecklistItemStatus
+  readonly active: boolean
+  readonly runId: EntityId | null
+  readonly handoffId: EntityId | null
+  readonly lastReason: string | null
   readonly createdAt: IsoTimestamp
   readonly updatedAt: IsoTimestamp
 }
@@ -194,6 +272,55 @@ export interface FileSelection {
   readonly createdAt: IsoTimestamp
 }
 
+export interface SourceLineRange {
+  readonly startLine: number
+  readonly endLine: number
+}
+
+export interface SourceLocator {
+  readonly path?: string
+  readonly url?: string
+  readonly noteId?: EntityId
+  readonly diagramId?: EntityId
+  readonly runId?: EntityId
+  readonly handoffId?: EntityId
+  readonly observationId?: EntityId
+  readonly revision?: string
+  readonly reference?: string
+  readonly integrationKind?: string
+  readonly range?: SourceLineRange
+}
+
+export interface Source {
+  readonly id: EntityId
+  readonly projectId: EntityId
+  readonly type: SourceType
+  readonly origin: string
+  readonly identityKey: string
+  readonly locator: SourceLocator
+  readonly metadata: Readonly<Record<string, unknown>>
+  readonly trust: SourceTrust
+  readonly referenceMode: SourceReferenceMode
+  readonly selected: boolean
+  readonly payload: string | null
+  readonly payloadArtifact: string | null
+  readonly payloadSha256: string | null
+  readonly payloadBytes: number | null
+  readonly baselineSha256: string | null
+  readonly baselineBytes: number | null
+  readonly createdAt: IsoTimestamp
+  readonly updatedAt: IsoTimestamp
+}
+
+export interface SourceInspection {
+  readonly source: Source
+  readonly status: SourceStatus
+  readonly currentSha256: string | null
+  readonly currentBytes: number | null
+  readonly changedSinceCapture: boolean
+  readonly reasonCode: string | null
+}
+
 export type WorkspaceEntryKind = 'FILE' | 'DIRECTORY'
 export type WorkspaceGitStatus = 'MODIFIED' | 'ADDED' | 'DELETED' | 'RENAMED' | 'UNTRACKED' | 'IGNORED' | 'CLEAN' | 'UNAVAILABLE'
 
@@ -207,9 +334,50 @@ export interface WorkspaceEntry {
   readonly children: readonly WorkspaceEntry[]
 }
 
-export type DiagramElementKind = 'CONCEPT' | 'PROCESS' | 'DECISION' | 'RESOURCE'
-export interface DiagramElement { readonly id: string; readonly kind: DiagramElementKind; readonly label: string }
-export interface DiagramEdge { readonly id: string; readonly sourceId: string; readonly targetId: string; readonly label: string }
+export type DiagramElementKind =
+  | 'CONCEPT' | 'PROCESS' | 'DECISION' | 'RESOURCE'
+  | 'RECTANGLE' | 'ROUNDED_RECTANGLE' | 'ELLIPSE' | 'DIAMOND'
+  | 'TEXT' | 'FREEHAND' | 'FRAME' | 'IMAGE'
+export type DiagramRelationshipKind = 'LINE' | 'ARROW'
+export interface DiagramPoint { readonly x: number; readonly y: number }
+export interface DiagramGeometry {
+  readonly x: number
+  readonly y: number
+  readonly width: number
+  readonly height: number
+  readonly rotation: number
+}
+export interface DiagramElementStyle {
+  readonly fill: string
+  readonly stroke: string
+  readonly strokeWidth: number
+  readonly textColor: string
+}
+export interface DiagramAssetReference {
+  readonly artifactRef: string
+  readonly mimeType: 'image/png' | 'image/jpeg' | 'image/webp' | 'image/gif'
+  readonly byteLength: number
+}
+export interface DiagramElement {
+  readonly id: string
+  readonly kind: DiagramElementKind
+  readonly label: string
+  readonly geometry?: DiagramGeometry | undefined
+  readonly style?: DiagramElementStyle | undefined
+  readonly parentId?: string | null | undefined
+  readonly zIndex?: number | undefined
+  readonly points?: DiagramPoint[] | undefined
+  readonly asset?: DiagramAssetReference | null | undefined
+}
+export interface DiagramEdge {
+  readonly id: string
+  readonly sourceId: string
+  readonly targetId: string
+  readonly label: string
+  readonly kind?: DiagramRelationshipKind | undefined
+  readonly stroke?: string | undefined
+  readonly strokeWidth?: number | undefined
+}
 
 export interface Diagram {
   readonly id: EntityId
@@ -218,6 +386,7 @@ export interface Diagram {
   readonly title: string
   readonly elements: readonly DiagramElement[]
   readonly edges: readonly DiagramEdge[]
+  readonly formatVersion?: number | undefined
   readonly version: number
   readonly createdAt: IsoTimestamp
   readonly updatedAt: IsoTimestamp
@@ -239,10 +408,16 @@ export interface PermissionRequest {
   readonly projectId: EntityId
   readonly runId: EntityId | null
   readonly sessionId: EntityId | null
-  readonly capability: string
+  readonly workSessionId: EntityId | null
+  readonly nodeId: EntityId | null
+  readonly capability: PermissionCapability
   readonly resource: string
+  readonly action: string
   readonly reason: string
+  readonly intentKey: string
   readonly status: PermissionStatus
+  readonly decisionScope: PermissionScope | null
+  readonly resolvedByRuleId: EntityId | null
   readonly createdAt: IsoTimestamp
   readonly resolvedAt: IsoTimestamp | null
 }

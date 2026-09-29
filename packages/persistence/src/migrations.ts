@@ -55,7 +55,88 @@ const canvasStructureMigration = {
   id: '0004_ev3_canvas_structure',
   sql: `CREATE TABLE canvas_documents (project_id TEXT PRIMARY KEY REFERENCES projects(id), version INTEGER NOT NULL, structure TEXT NOT NULL, updated_at TEXT NOT NULL);`,
 }
-const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration] as const
+const diagramWhiteboardMigration = {
+  id: '0005_ev6_diagram_whiteboard',
+  sql: `ALTER TABLE diagrams ADD COLUMN format_version INTEGER NOT NULL DEFAULT 1;`,
+}
+const evolutionContextSourcesMigration = {
+  id: '0006_ev7_context_sources',
+  sql: `
+ALTER TABLE handoff_context_items ADD COLUMN content_artifact TEXT;
+ALTER TABLE handoff_context_items ADD COLUMN content_sha256 TEXT;
+CREATE TABLE sources (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  type TEXT NOT NULL,
+  origin TEXT NOT NULL,
+  identity_key TEXT NOT NULL,
+  locator TEXT NOT NULL,
+  metadata TEXT NOT NULL,
+  trust TEXT NOT NULL,
+  reference_mode TEXT NOT NULL,
+  selected INTEGER NOT NULL,
+  payload TEXT,
+  payload_artifact TEXT,
+  payload_sha256 TEXT,
+  payload_bytes INTEGER,
+  baseline_sha256 TEXT,
+  baseline_bytes INTEGER,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE UNIQUE INDEX sources_project_identity_idx ON sources(project_id, identity_key);
+CREATE INDEX sources_project_created_idx ON sources(project_id, created_at, id);
+`,
+}
+const executionProfilesMigration = {
+  id: '0007_ev8_execution_profiles_notes',
+  sql: `
+ALTER TABLE runs ADD COLUMN execution_config TEXT;
+CREATE TABLE execution_profiles (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, name TEXT NOT NULL, kind TEXT NOT NULL, executor_id TEXT NOT NULL, model TEXT, reasoning_mode TEXT, sandbox_mode TEXT, permission_mode TEXT, is_default INTEGER NOT NULL, version INTEGER NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE INDEX execution_profiles_project_idx ON execution_profiles(project_id, name, id);
+CREATE UNIQUE INDEX execution_profiles_default_idx ON execution_profiles(project_id) WHERE is_default = 1;
+CREATE TABLE executable_note_configs (note_id TEXT PRIMARY KEY REFERENCES notes(id) ON DELETE CASCADE, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, enabled INTEGER NOT NULL, profile_id TEXT REFERENCES execution_profiles(id) ON DELETE SET NULL, advance_policy TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE TABLE executable_checklist_items (id TEXT PRIMARY KEY, note_id TEXT NOT NULL REFERENCES notes(id) ON DELETE CASCADE, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, identity_key TEXT NOT NULL, ordinal INTEGER NOT NULL, text TEXT NOT NULL, status TEXT NOT NULL, active INTEGER NOT NULL, run_id TEXT REFERENCES runs(id) ON DELETE SET NULL, handoff_id TEXT REFERENCES handoffs(id) ON DELETE SET NULL, last_reason TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(note_id, identity_key));
+CREATE INDEX executable_items_note_idx ON executable_checklist_items(note_id, active, ordinal, id);
+`,
+}
+const notificationMigration = {
+  id: '0008_ev10_notifications',
+  sql: `
+CREATE TABLE notifications (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, severity TEXT NOT NULL, title TEXT NOT NULL, body TEXT NOT NULL, read_at TEXT, group_key TEXT NOT NULL, group_count INTEGER NOT NULL, deep_link TEXT NOT NULL, source_event_type TEXT NOT NULL, source_event_fingerprint TEXT NOT NULL, occurred_at TEXT NOT NULL, updated_at TEXT NOT NULL, presented_at TEXT);
+CREATE INDEX notifications_project_updated_idx ON notifications(project_id, updated_at, id);
+CREATE INDEX notifications_unread_idx ON notifications(read_at, updated_at, id);
+CREATE INDEX notifications_group_idx ON notifications(project_id, group_key, updated_at, id);
+CREATE TABLE notification_sources (fingerprint TEXT PRIMARY KEY, notification_id TEXT NOT NULL REFERENCES notifications(id) ON DELETE CASCADE, event_type TEXT NOT NULL, occurred_at TEXT NOT NULL);
+CREATE INDEX notification_sources_notification_idx ON notification_sources(notification_id, occurred_at);
+CREATE TABLE notification_settings (scope_key TEXT PRIMARY KEY, project_id TEXT REFERENCES projects(id) ON DELETE CASCADE, value TEXT NOT NULL, updated_at TEXT NOT NULL);
+CREATE UNIQUE INDEX notification_settings_project_idx ON notification_settings(project_id) WHERE project_id IS NOT NULL;
+`,
+}
+const permissionsRecoveryMigration = {
+  id: '0009_ev12_permissions_recovery',
+  sql: `
+ALTER TABLE permission_requests ADD COLUMN work_session_id TEXT;
+ALTER TABLE permission_requests ADD COLUMN node_id TEXT REFERENCES nodes(id) ON DELETE SET NULL;
+ALTER TABLE permission_requests ADD COLUMN action TEXT NOT NULL DEFAULT 'Requested action';
+ALTER TABLE permission_requests ADD COLUMN intent_key TEXT;
+ALTER TABLE permission_requests ADD COLUMN decision_scope TEXT;
+ALTER TABLE permission_requests ADD COLUMN resolved_by_rule_id TEXT;
+CREATE UNIQUE INDEX permission_requests_pending_intent_idx ON permission_requests(intent_key) WHERE status = 'PENDING' AND intent_key IS NOT NULL;
+CREATE INDEX permission_requests_project_created_idx ON permission_requests(project_id, created_at, id);
+CREATE TABLE permission_rules (id TEXT PRIMARY KEY, capability TEXT NOT NULL, decision TEXT NOT NULL, scope TEXT NOT NULL, scope_id TEXT, scope_key TEXT NOT NULL, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, UNIQUE(capability, scope_key));
+CREATE INDEX permission_rules_scope_idx ON permission_rules(scope, scope_id, capability);
+CREATE TABLE recovery_state (id INTEGER PRIMARY KEY CHECK(id = 1), epoch INTEGER NOT NULL, state TEXT NOT NULL, started_at TEXT NOT NULL, clean_at TEXT, summary TEXT);
+`,
+}
+const bundleReferencesMigration = {
+  id: '0010_ev12_bundle_references',
+  sql: `
+CREATE TABLE bundle_references (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, node_id TEXT NOT NULL REFERENCES nodes(id) ON DELETE CASCADE, kind TEXT NOT NULL, classification TEXT NOT NULL, path TEXT, external_label TEXT, relink_required INTEGER NOT NULL);
+CREATE INDEX bundle_references_project_idx ON bundle_references(project_id, node_id, id);
+`,
+}
+const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration] as const
 
 export function migrate(database: NodusDatabase): void {
   database.sqlite.exec(

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 2,
+  "status": "FROZEN_DEBTS_PRESERVED_UNDER_ACTIVE_SEQUENCE_WAIVER",
+  "waiver": {"id": "EV12-SEQUENCE-WAIVER-001", "status": "ACTIVE", "sequenceAdvancementToEv13": "AUTHORIZED"},
+  "debts": [
+    {
+      "id": "EV12-DEBT-PERF-PERMISSION",
+      "origin": "Revision 1 classificatory Permission Center performance",
+      "authoritativeEvidence": "docs/evidence/ev12/performance-measurement-boundary-revision-1/final-bounded-performance-cycle/FINAL_PERFORMANCE_CLASSIFICATION.json",
+      "currentStatus": "OPEN / UNRESOLVED_PERFORMANCE_DEBT",
+      "userImpact": "Permission Center opening exceeds 250 ms in 3/5 valid samples.",
+      "certificationImpact": "Frozen all-samples performance requirement is not PASS.",
+      "nextReviewGate": "Carried forward to EV13 Performance / Polish under EV12-SEQUENCE-WAIVER-001; verification remains required in EV14.",
+      "closureCriteria": "5/5 valid samples at or below 250 ms under the unchanged contract after an authorized evidence-led repair."
+    },
+    {
+      "id": "EV12-DEBT-PERF-PENDING",
+      "origin": "Revision 1 classificatory Pending Request performance",
+      "authoritativeEvidence": "docs/evidence/ev12/performance-measurement-boundary-revision-1/final-bounded-performance-cycle/FINAL_PERFORMANCE_CLASSIFICATION.json",
+      "currentStatus": "OPEN / UNRESOLVED_PERFORMANCE_DEBT",
+      "userImpact": "Pending Request rendering exceeds 250 ms in 2/5 valid samples.",
+      "certificationImpact": "Frozen all-samples performance requirement is not PASS.",
+      "nextReviewGate": "Carried forward to EV13 Performance / Polish under EV12-SEQUENCE-WAIVER-001; verification remains required in EV14.",
+      "closureCriteria": "5/5 valid samples at or below 250 ms under the unchanged semantic contract after an authorized evidence-led repair."
+    },
+    {
+      "id": "EV12-DEBT-CERT-NATIVE-EXIT",
+      "origin": "Native Runtime Stability final qualification",
+      "authoritativeEvidence": "docs/evidence/ev12/performance-measurement-boundary-revision-1/final-bounded-performance-cycle/NATIVE_SHUTDOWN_DEBT.json",
+      "currentStatus": "OPEN / CERTIFICATION_INFRASTRUCTURE_DEBT",
+      "userImpact": "No current product-interaction invalidity is proven; graceful clean-exit observation remains unavailable.",
+      "certificationImpact": "Native Runtime Stability remains QUALIFICATION_INCONCLUSIVE / EXIT_CODE_NOT_PROVEN.",
+      "nextReviewGate": "Certification-infrastructure cleanup before or during EV14, only under separate authorization.",
+      "closureCriteria": "Clean exit code and graceful shutdown are proven by an authorized valid qualification without reclassifying historical 0xC0000135 evidence."
+    }
+  ],
+  "closureBlockers": [],
+  "resolvedProductFindings": ["EV12-UX-CLOSURE-001"],
+  "repairDecision": "docs/evidence/ev12/final-certification/ux-closure-001-repair/EV12_UX_CLOSURE_001_DECISION.json",
+  "carryForwardActivated": true,
+  "gateVerdictReclassified": false,
+  "thresholdsChanged": false,
+  "historicalEvidenceChanged": false
+}

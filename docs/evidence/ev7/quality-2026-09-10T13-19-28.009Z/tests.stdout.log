@@ -1,0 +1,16 @@
+
+ RUN  v5.0.0 C:/Dev/Nodus
+
+ ❯ packages/persistence/src/persistence.test.ts (5 tests | 1 failed) 101ms
+   ❯ Gate 1 migrations (1)
+     × creates every required metadata table and remains idempotent 32ms
+
+ Test Files  1 failed | 68 passed | 3 skipped (72)
+      Tests  1 failed | 218 passed | 3 skipped (222)
+   Start at  10:20:15
+   Duration  31.08s (import 72%, tests 24%, transform 3%, worker 1%)
+
+    Isolate  72 workers spawned · ~297ms startup each (spawn + environment, per file)
+             at least ~5.05s faster with isolate: false — reuses workers across files instead of one per file
+
+[ELIFECYCLE] Test failed. See above for more details.

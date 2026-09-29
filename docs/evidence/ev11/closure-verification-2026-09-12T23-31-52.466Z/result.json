@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-09-12T23:31:52.466Z",
+  "purpose": "Fresh verification after EV11 report and ledger closure",
+  "initialFinding": {
+    "command": "pnpm lint",
+    "exitCode": 1,
+    "classification": "EVIDENCE_SCRIPT_LINT_DEFECT",
+    "file": "scripts/generate-ev11-integrity.mjs",
+    "finding": "process was used without importing node:process",
+    "disposition": "RESOLVED",
+    "productImpact": "NONE"
+  },
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "lint-after-fix",
+      "command": "pnpm lint",
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "name": "tests",
+      "command": "pnpm test",
+      "exitCode": 0,
+      "result": "PASS",
+      "testFilesPassed": 88,
+      "testFilesSkipped": 3,
+      "testsPassed": 287,
+      "testsSkipped": 3
+    },
+    {
+      "name": "build",
+      "command": "pnpm build",
+      "exitCode": 0,
+      "result": "PASS",
+      "rendererJavaScript": "index-CcIg0-zN.js",
+      "rendererCss": "index-wUa0jsd1.css"
+    },
+    {
+      "name": "electron-smoke",
+      "command": "node apps/desktop/scripts/smoke-ev1.mjs",
+      "exitCode": 0,
+      "result": "PASS",
+      "attempts": 3,
+      "operationalEvidence": "C:/Dev/Nodus/docs/evidence/ev1/smoke-2026-09-12T23-30-59.228Z"
+    }
+  ],
+  "notes": [
+    "The initial lint failure remains recorded and was not promoted.",
+    "The correction added only the explicit node:process import to the EV11 integrity generator.",
+    "No functional Nodus product code changed during closure verification."
+  ]
+}

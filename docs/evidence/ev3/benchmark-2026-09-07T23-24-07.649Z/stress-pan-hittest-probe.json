@@ -1,0 +1,51 @@
+{
+  "exploratory": true,
+  "change": "Suspend viewport descendant hit-testing only during native pane pan; identical visible nodes, edges and content.",
+  "selector": ".react-flow__pane.dragging .react-flow__viewport, .react-flow__pane.dragging .react-flow__viewport *",
+  "measurementNote": "Probe-only native class/style/count assertions add one inspection during pan. Standard measurements are unchanged.",
+  "before": {
+    "nativePaneDragging": false,
+    "viewportWithinPane": true,
+    "mountedNodes": 320,
+    "mountedEdges": 640,
+    "nodePointerEvents": [
+      "all"
+    ],
+    "edgePointerEvents": [
+      "visiblestroke"
+    ],
+    "labelPointerEvents": [
+      "all"
+    ]
+  },
+  "during": {
+    "nativePaneDragging": true,
+    "viewportWithinPane": true,
+    "mountedNodes": 320,
+    "mountedEdges": 640,
+    "nodePointerEvents": [
+      "none"
+    ],
+    "edgePointerEvents": [
+      "none"
+    ],
+    "labelPointerEvents": [
+      "none"
+    ]
+  },
+  "after": {
+    "nativePaneDragging": false,
+    "viewportWithinPane": true,
+    "mountedNodes": 320,
+    "mountedEdges": 640,
+    "nodePointerEvents": [
+      "all"
+    ],
+    "edgePointerEvents": [
+      "visiblestroke"
+    ],
+    "labelPointerEvents": [
+      "all"
+    ]
+  }
+}

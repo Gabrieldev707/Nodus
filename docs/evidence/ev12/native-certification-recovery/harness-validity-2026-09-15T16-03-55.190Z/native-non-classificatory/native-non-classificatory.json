@@ -1,0 +1,99 @@
+{
+  "gate": "EV12 PERFORMANCE NATIVE NON-CLASSIFICATORY VALIDATION",
+  "createdAt": "2026-09-15T16:04:50.118Z",
+  "nativeRunsExecuted": 1,
+  "retryCount": 0,
+  "classificatory": false,
+  "hostResult": "PASS",
+  "residualBeforeCount": 0,
+  "oracle": "EV12_COMPOSITE_EXISTING_ORACLE_V1",
+  "oracleReady": true,
+  "primaryError": {
+    "ERROR_TYPE": "TimeoutError",
+    "ERROR_MESSAGE": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Permission Center', exact: true }).locator('.permission-card').filter({ hasText: 'Export project backup' }).first().getByRole('button', { name: 'Allow once', exact: true }) to be visible\u001b[22m\n",
+    "ERROR_STACK": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Permission Center', exact: true }).locator('.permission-card').filter({ hasText: 'Export project backup' }).first().getByRole('button', { name: 'Allow once', exact: true }) to be visible\u001b[22m\n\n    at Object.runPermissionUiAttempt (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-native.mjs:298:77)\n    at async runSingleNonClassificatoryNativeValidation (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\ev12-performance-validity-native.mjs:128:16)\n    at async runHarnessValidity (C:\\Dev\\Nodus\\apps\\desktop\\scripts\\validate-ev12-performance-harness.mjs:205:7)\n    at async file:///C:/Dev/Nodus/apps/desktop/scripts/validate-ev12-performance-harness.mjs:268:18",
+    "ERROR_STAGE": "SCENARIO_STARTED",
+    "ERROR_TIMESTAMP": "2026-09-15T16:04:42.023Z",
+    "SOURCE_COMPONENT": "permission-ui-adapter",
+    "SCENARIO": "permission-ui",
+    "LAST_SUCCESSFUL_CHECKPOINT": "SCENARIO_STARTED"
+  },
+  "adapterOutputValid": false,
+  "adapterValidity": {
+    "valid": false,
+    "status": "NOT_COMPLETED",
+    "errors": []
+  },
+  "collectorValidity": "PENDING",
+  "counterValidity": "PENDING",
+  "thresholdIntegrity": "PASS",
+  "measurementStartedAfterReadiness": "NOT_STARTED",
+  "clockId": "NOT_OBSERVED",
+  "gpuResult": "NOT_STARTED",
+  "hostBefore": [
+    {
+      "id": "cmd",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "powershell",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "hostAfter": [
+    {
+      "id": "cmd",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "powershell",
+      "result": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "node",
+      "result": "PASS",
+      "exitCode": 0
+    }
+  ],
+  "cleanupResult": "FAIL",
+  "cleanupCount": 1,
+  "fixtureRemoved": true,
+  "cleanupError": null,
+  "residualProcessCount": 0,
+  "residualAfter": [],
+  "launcherChanged": false,
+  "oracleChanged": false,
+  "sourceIdentityBefore": {
+    "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+  },
+  "sourceIdentityAfter": {
+    "launcher": "ff0945a78184177f7054731a6191b87722fd07d4022b4903c7baa3a4a1cb9334",
+    "oracle": "cc9cd59e691a98c48e8816ad7002bf87328a892a3f43215bfc22b0d44f8012e4"
+  },
+  "stop": {
+    "code": "HARNESS_MATERIAL_ERROR",
+    "detail": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Permission Center', exact: true }).locator('.permission-card').filter({ hasText: 'Export project backup' }).first().getByRole('button', { name: 'Allow once', exact: true }) to be visible\u001b[22m\n"
+  },
+  "observabilityEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\harness-validity-2026-09-15T16-03-55.190Z\\native-non-classificatory\\native-observability.json",
+  "checkpointCount": 21,
+  "measurement": {
+    "scenario": "permission-ui",
+    "rawEvidence": null,
+    "observabilityEvidence": "C:\\Dev\\Nodus\\docs\\evidence\\ev12\\native-certification-recovery\\harness-validity-2026-09-15T16-03-55.190Z\\native-non-classificatory\\native-observability.json",
+    "classificatoryUse": "FORBIDDEN"
+  },
+  "status": "BLOCKED",
+  "reasons": [
+    "PRIMARY_ERROR:HARNESS_MATERIAL_ERROR"
+  ]
+}

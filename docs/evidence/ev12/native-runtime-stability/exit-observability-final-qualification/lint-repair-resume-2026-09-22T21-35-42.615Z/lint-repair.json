@@ -1,0 +1,36 @@
+{
+  "createdAt": "2026-09-22T21:35:42.615Z",
+  "scope": "ONLY_SIX_KNOWN_NO_UNDEF_ERRORS",
+  "productionChangedByRepair": false,
+  "runtimeSemanticsChanged": false,
+  "files": [
+    {
+      "file": "apps/desktop/scripts/ev12-canonical-harness-recovery.mjs",
+      "symbols": ["document", "window", "document", "document"],
+      "executionContext": "Playwright page.evaluate callback serialized into Chromium renderer",
+      "expectedRuntime": "Chromium renderer DOM and Window globals",
+      "valid": true,
+      "correction": "narrow file-level ESLint global declaration"
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-canonical-harness-recovery.test.mjs",
+      "symbols": ["URL"],
+      "executionContext": "Node.js test",
+      "expectedRuntime": "Node.js WHATWG URL global",
+      "valid": true,
+      "correction": "narrow file-level ESLint global declaration"
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-cdp-launch.test.mjs",
+      "symbols": ["queueMicrotask"],
+      "executionContext": "Node.js test fake",
+      "expectedRuntime": "Node.js microtask global",
+      "valid": true,
+      "correction": "narrow file-level ESLint global declaration"
+    }
+  ],
+  "before": { "errors": 6, "warnings": 0, "exitCode": 1 },
+  "after": { "errors": 0, "warnings": 0, "exitCode": 0 },
+  "globalNoUndefDisabled": false,
+  "broadDisableAdded": false
+}

@@ -56,6 +56,7 @@ class MemoryResults {
 
 class CompletingAdapter implements ExecutionAdapter, RunExecutionAdapter {
   readonly id = 'shell'
+  getCapabilities() { return { adapterId: 'shell', label: 'Shell', adapterVersion: '1', models: [], reasoningOptions: [], sandboxModes: [], permissionModes: [], supportsResume: false, supportsInteractiveInput: true, supportsModelSelection: false } }
   private readonly queue: AdapterEvent[] = []
   async detectAvailability() { return { available: true } }
   async startSession() { return { sessionId: 'session-1' } }
@@ -78,6 +79,7 @@ class CompletingAdapter implements ExecutionAdapter, RunExecutionAdapter {
 
 class ThrowingAdapter implements RunExecutionAdapter {
   readonly id = 'codex'
+  getCapabilities() { return { adapterId: 'codex', label: 'Codex', adapterVersion: '1', models: [], reasoningOptions: [], sandboxModes: ['read-only'], permissionModes: ['deny'], supportsResume: true, supportsInteractiveInput: false, supportsModelSelection: true } }
 
   async *execute(): AsyncIterable<never> {
     yield* []
@@ -108,7 +110,7 @@ describe('HandoffService and RunService', () => {
     expect(published).toEqual(['HANDOFF_CREATED'])
   })
 
-  it('completes a Shell Run, captures Git provenance, persists artifacts, and ignores notification failure', async () => {
+  it('completes a Shell Run, publishes its authoritative event, captures Git provenance, and persists artifacts', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'nodus-run-service-'))
     temporaryDirectories.push(directory)
     const runs = new MemoryRuns()
@@ -116,21 +118,26 @@ describe('HandoffService and RunService', () => {
     const events = new EventBus()
     const published: string[] = []
     events.subscribe('RUN_COMPLETED', (event) => published.push(event.type))
+    let createdRunId: string | null = null
     const service = new RunService({
       runs, results, events, adapter: new CompletingAdapter(), artifactsRoot: join(directory, '.data'),
       createId: (() => { const values = ['run-1', 'result-1']; return () => values.shift()! })(),
       clock: (() => { let second = 0; return () => `2026-09-04T04:00:0${second++}.000Z` })(),
       git: { observe: async () => ({ available: true, changedFiles: ['src/a.ts'], diff: 'diff --git a/src/a.ts b/src/a.ts' }) },
-      notifications: { notify: () => { throw new Error('notifications unavailable') } },
     })
 
     const result = await service.execute({
       projectId: 'project-1', terminalSessionId: 'session-1', handoffId: 'handoff-1', cwd: directory,
       instruction: 'echo worked', contextSerialization: '[USER_INSTRUCTION]\necho worked',
+      executionConfig: { profileId: 'profile-1', profileVersion: 3, executorId: 'shell', adapterVersion: '1',
+        model: null, reasoningMode: null, sandboxMode: null, permissionMode: null, capabilities: { supportsInteractiveInput: true }, capturedAt: '2026-09-04T04:00:00.000Z' },
+      onCreated: run => { createdRunId = run.id },
     })
 
     expect(result).toMatchObject({ status: 'COMPLETED', changedFiles: ['src/a.ts'], exitCode: 0 })
     expect(runs.get('run-1')?.status).toBe('COMPLETED')
+    expect(runs.get('run-1')?.executionConfig).toMatchObject({ profileId: 'profile-1', profileVersion: 3, executorId: 'shell' })
+    expect(createdRunId).toBe('run-1')
     expect(results.getByRun('run-1')).toEqual(result)
     expect(published).toEqual(['RUN_COMPLETED'])
     expect(await readFile(join(directory, '.data', 'projects', 'project-1', 'runs', 'run-1', 'context.txt'), 'utf8')).toContain('echo worked')
@@ -150,7 +157,6 @@ describe('HandoffService and RunService', () => {
       createId: (() => { const values = ['run-failed', 'result-failed']; return () => values.shift()! })(),
       clock: (() => { let second = 0; return () => `2026-09-04T04:10:0${second++}.000Z` })(),
       git: { observe: async () => ({ available: false, changedFiles: [], diff: null }) },
-      notifications: { notify: () => undefined },
     })
 
     const result = await service.execute({

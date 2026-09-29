@@ -1,0 +1,47 @@
+{
+  "seriesId": "ev4-dedicated-series-2026-09-09T06-43-25.525Z",
+  "performanceSeries": "docs/evidence/ev4/performance-series-2026-09-09T15-35-12.584Z",
+  "resultSha256": "B90DD30D7AE8236D85A422BD522D4B5D1FC94FF346376CD84236FB0401492A31",
+  "status": "BENCHMARK_INVALID",
+  "runs": [
+    {
+      "id": "full-1",
+      "status": "RUN_OUTPUT_INVALID",
+      "exitCode": 1,
+      "childEvidence": "docs/evidence/ev4/benchmark-2026-09-09T15-35-23.737Z",
+      "childResultSha256": "34CE06054A509D2441D95048B58565AE077534393C791F06CA41799AE5F3B217"
+    },
+    {
+      "id": "stress-1",
+      "status": "BENCHMARK_INVALID",
+      "exitCode": 2,
+      "childEvidence": "docs/evidence/ev4/benchmark-2026-09-09T15-37-13.651Z",
+      "childResultSha256": "BC993E2AACED73E0866C1A3C536863EEE49CB6B4B9633EE360F1669FAE7E8AC5"
+    },
+    {
+      "id": "stress-2",
+      "status": "SCOPED_TARGET_MET",
+      "exitCode": 0,
+      "childEvidence": "docs/evidence/ev4/benchmark-2026-09-09T15-37-55.574Z",
+      "childResultSha256": "CBDD5DDA78C4DF1C96632A197EEA2F9853CCC607A9027427783CFB5FF16F029A"
+    },
+    {
+      "id": "stress-3",
+      "status": "SCOPED_TARGET_MET",
+      "exitCode": 0,
+      "childEvidence": "docs/evidence/ev4/benchmark-2026-09-09T15-38-40.584Z",
+      "childResultSha256": "3497EF972EBCDABC8113AC40D3F0A8A969DF1D9298129F0CA93FCA608521228F"
+    }
+  ],
+  "categories": {
+    "validRuns": ["stress-2", "stress-3"],
+    "invalidRuns": ["stress-1"],
+    "executionFailedRuns": ["full-1"],
+    "unexpectedRuns": ["full-1"],
+    "performanceFailedRuns": []
+  },
+  "automaticRetry": false,
+  "replacementRun": false,
+  "stress4": false,
+  "harnessChangedAfterRun": false
+}

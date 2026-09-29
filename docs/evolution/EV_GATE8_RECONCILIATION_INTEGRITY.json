@@ -1,0 +1,52 @@
+{
+  "gate": "EV-GATE 8 retrospective reconciliation / EV8 to EV9 integration",
+  "status": "PASS",
+  "generatedAt": "2026-09-11T16:57:39.876Z",
+  "baselineCommit": "f935c052ca9eb3e417301c039127c8c0ec172573",
+  "sourceOperationalParity": {
+    "status": "PASS",
+    "sourceFiles": 288,
+    "operationalFiles": 288,
+    "missingOperational": [],
+    "extraOperational": [],
+    "hashMismatches": [],
+    "sourceAggregateSha256": "eb6a14783a3f15ceb19080cf6f07e41607b66021c71a57ac0890ab07f3ce056a",
+    "operationalAggregateSha256": "eb6a14783a3f15ceb19080cf6f07e41607b66021c71a57ac0890ab07f3ce056a"
+  },
+  "evidence": {
+    "roots": [
+      "docs/evidence/ev8/reconciliation-2026-09-11T14-48-46.830Z",
+      "docs/evidence/ev9/native-2026-09-11T16-14-12.376Z",
+      "docs/evidence/ev9/native-2026-09-11T16-15-09.978Z",
+      "docs/evidence/ev9/native-2026-09-11T16-16-55.599Z",
+      "docs/evidence/ev9/native-2026-09-11T16-34-11.669Z",
+      "docs/evidence/ev9/benchmark-2026-09-11T16-18-23.497Z",
+      "docs/evidence/ev9/profile-log-2026-09-11T16-22-05.277Z",
+      "docs/evidence/ev9/benchmark-2026-09-11T16-28-22.359Z",
+      "docs/evidence/ev9/benchmark-2026-09-11T16-35-34.629Z",
+      "docs/evidence/ev9/quality-2026-09-11T16-42-00.984Z",
+      "docs/evidence/ev9/regression-2026-09-11T16-45-43.451Z"
+    ],
+    "files": 128,
+    "aggregateSha256": "8bb440a7d79cac9a6d1e27ade1e6e59d20e607657f7612271b458ae5d40636e1"
+  },
+  "buildBundles": [
+    {
+      "file": "index-CmWL_QvO.css",
+      "sha256": "2f37b31076d94584d1ed0aa874621a64b18b2d17c4ed113ba8a096ef8cee896b",
+      "bytes": 85637
+    },
+    {
+      "file": "index-EWoXUnPt.js",
+      "sha256": "a00d1891ec8c6c041d284664a78a437cf49baf30e904ce45e89a0d4097c0e5bc",
+      "bytes": 565495
+    }
+  ],
+  "finalEvidence": {
+    "quality": "docs/evidence/ev9/quality-2026-09-11T16-42-00.984Z",
+    "native": "docs/evidence/ev9/native-2026-09-11T16-34-11.669Z",
+    "performance": "docs/evidence/ev9/benchmark-2026-09-11T16-35-34.629Z",
+    "regression": "docs/evidence/ev9/regression-2026-09-11T16-45-43.451Z",
+    "audits": "docs/evidence/ev8/reconciliation-2026-09-11T14-48-46.830Z"
+  }
+}

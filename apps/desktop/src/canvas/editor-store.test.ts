@@ -33,6 +33,17 @@ describe('EV3 granular editor state', () => {
     expect(editor.store.getState().selectedIds).toEqual(['a', 'b'])
     expect(editor.store.getState().canUndo).toBe(false)
   })
+  it('clears every transient connection field on cancel and mode change', () => {
+    const editor = new CanvasEditor(document(), [], [])
+    editor.setMode('EDIT')
+    editor.beginConnection('a', false)
+    editor.updateConnectionTarget('b')
+    expect(editor.store.getState()).toMatchObject({ connectSource: 'a', connectTarget: 'b', connectDragging: true })
+    editor.clearConnection()
+    expect(editor.store.getState()).toMatchObject({ connectMode: false, connectSource: null, connectTarget: null, connectDragging: false })
+    editor.beginConnection('a', true); editor.updateConnectionTarget('b'); editor.setMode('VIEW')
+    expect(editor.store.getState()).toMatchObject({ connectMode: false, connectSource: null, connectTarget: null, connectDragging: false })
+  })
   it('releasing a gesture after Undo cannot resurrect a discarded structural snapshot', () => {
     const editor = new CanvasEditor(document(), [], [])
     editor.setMode('EDIT')
@@ -82,5 +93,31 @@ describe('EV3 granular editor state', () => {
     expect(editor.structure.nodes[0]!.position.x).toBe(80)
     editor.undo(); expect(editor.structure.nodes.map(node => node.id)).toEqual(['a', 'b'])
     editor.undo(); expect(editor.structure.nodes[0]!.position.x).toBe(40)
+  })
+
+  it('orders connection creation and deletion in the same undo/redo timeline as structure', async () => {
+    const editor = new CanvasEditor(document(), [], [])
+    const edge = { id: 'edge-a-b', source: 'a', target: 'b', type: 'semantic' as const, data: { state: 'IDLE' as const, direction: 'FORWARD' as const } }
+    editor.setMode('EDIT')
+    editor.perform(structure => ({ ...structure, nodes: structure.nodes.map(node => node.id === 'a' ? { ...node, position: { x: 40, y: 0 } } : node) }))
+    editor.addEdge(edge)
+    editor.perform(structure => ({ ...structure, nodes: structure.nodes.map(node => node.id === 'a' ? { ...node, position: { x: 80, y: 0 } } : node) }))
+
+    await editor.undo(); expect(editor.structure.nodes[0]!.position.x).toBe(40)
+    await editor.undo(); expect(editor.store.getState().edges).toEqual([])
+    await editor.undo(); expect(editor.structure.nodes[0]!.position.x).toBe(0)
+    await editor.redo(); await editor.redo(); expect(editor.store.getState().edges).toHaveLength(1)
+    editor.removeEdge('edge-a-b')
+    expect(editor.store.getState().edges).toEqual([])
+    await editor.undo(); expect(editor.store.getState().edges[0]?.id).toBe('edge-a-b')
+  })
+
+  it('reconciles recreated connections with their persisted replacement id', async () => {
+    const editor = new CanvasEditor(document(), [], [])
+    const edge = { id: 'edge-old', source: 'a', target: 'b', type: 'semantic' as const, data: { state: 'IDLE' as const, direction: 'FORWARD' as const } }
+    editor.setMode('EDIT'); editor.addEdge(edge)
+    editor.onConnectionTransition = async (_before, after) => after.map(item => item.id === 'edge-old' ? { ...item, id: 'edge-restored' } : item)
+    await editor.undo(); await editor.redo()
+    expect(editor.store.getState().edges[0]?.id).toBe('edge-restored')
   })
 })
