@@ -2,7 +2,8 @@ import type { Terminal as XtermTerminalInstance } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
 import type { BrowserObservation, BrowserSession, Diagram, Note, TerminalSession, WorkspaceEntry } from '@nodus/domain'
 import { ArrowUp, File, Folder, Globe2, MessageSquareText, Network, NotebookPen, Plus, SlidersHorizontal, SquareTerminal } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { tabKeyIndex } from '../accessibility/keyboard.js'
 
 import type { NodusNodeData, OperationalStatus } from './canvas-model.js'
 import { configurationText, conversationTranscript, nodeTabs, previewDiagram, previewFiles, previewNote, terminalDimensions } from './node-visual-model.js'
@@ -12,11 +13,11 @@ import { useSessionContext } from '../navigation/SessionContext.js'
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
 interface Props { readonly id: string; readonly data: NodusNodeData; readonly destinations: readonly NodeDestination[]; readonly selected: boolean; readonly status: OperationalStatus; readonly variant?: 'node' | 'focus' }
 
-function Tabs({ type, active, onChange }: { type: NodusNodeData['nodeType']; active: string; onChange: (value: string) => void }) {
+function Tabs({ type, active, onChange, prefix }: { type: NodusNodeData['nodeType']; active: string; onChange: (value: string) => void; prefix: string }) {
   const values = nodeTabs(type)
   return <div className="node-tabs nodrag nopan" role="tablist" aria-label={`${type.toLowerCase()} views`}>
-    {values.map((value, index) => <button aria-selected={value === active} className="nodrag nopan" key={value} onClick={(event) => { event.stopPropagation(); onChange(value) }} onKeyDown={event => {
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? values.length - 1 : event.key === 'ArrowRight' ? (index + 1) % values.length : event.key === 'ArrowLeft' ? (index - 1 + values.length) % values.length : null
+    {values.map((value, index) => <button id={`${prefix}-tab-${index}`} aria-controls={`${prefix}-panel`} aria-selected={value === active} className="nodrag nopan" key={value} onClick={(event) => { event.stopPropagation(); onChange(value) }} onKeyDown={event => {
+      const next = tabKeyIndex(event.key, index, values.length)
       if (next === null) return; event.preventDefault(); event.stopPropagation(); onChange(values[next]!); (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus()
     }} role="tab" tabIndex={value === active ? 0 : -1} type="button">{value}</button>)}
   </div>
@@ -190,6 +191,7 @@ function BrowserSurface({ id, projectId, active }: { id: string; projectId: stri
 }
 
 export function NodeVisualSurface({ id, data, destinations, selected, status, variant = 'node' }: Props) {
+  const tabId = useId()
   const [active, setActive] = useState(() => nodeTabs(data.nodeType)[0]!)
   useEffect(() => { setActive(nodeTabs(data.nodeType)[0]!) }, [data.nodeType])
   const silhouette = data.nodeType === 'TERMINAL' ? <><SquareTerminal size={18} /><code>$ project shell</code></>
@@ -200,8 +202,8 @@ export function NodeVisualSurface({ id, data, destinations, selected, status, va
             : <><Globe2 size={18} /><span>isolated browser</span></>
   if (!selected) return <div className={`node-silhouette node-silhouette--${data.nodeType.toLowerCase()}`}>{silhouette}<small>{status.toLowerCase()}</small></div>
   return <section className={`node-visual node-visual--${data.nodeType.toLowerCase()}${variant === 'focus' ? ' node-visual--focus' : ''}`} data-node-visual={data.nodeType}>
-    <Tabs type={data.nodeType} active={active} onChange={setActive} />
-    <div className="node-visual__content" role="tabpanel">
+    <Tabs type={data.nodeType} active={active} onChange={setActive} prefix={tabId} />
+    <div className="node-visual__content" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-tab-${nodeTabs(data.nodeType).indexOf(active)}`}>
       {data.nodeType === 'TERMINAL' ? <TerminalSurface active={active} id={id} projectId={data.projectId} /> : null}
       {data.nodeType === 'CONVERSATION' ? <ConversationSurface active={active} data={data} destinations={destinations} focus={variant === 'focus'} id={id} /> : null}
       {data.nodeType === 'NOTE' ? <NoteSurface id={id} projectId={data.projectId} /> : null}

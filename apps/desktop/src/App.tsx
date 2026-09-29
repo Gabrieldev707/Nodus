@@ -119,6 +119,7 @@ export function App() {
     const handler = (event: KeyboardEvent) => {
       if (document.documentElement.inert || event.defaultPrevented || event.isComposing || document.querySelector('dialog[open]')) return
       const target = event.target
+      if (target instanceof HTMLElement && target.closest('[role="dialog"][aria-modal="true"]')) return
       const editable = target instanceof HTMLElement && Boolean(target.closest('input, textarea, select, [contenteditable="true"], .xterm, [data-canvas-keyboard-owner]'))
       const command = registry.shortcut(event, editable)
       const nodeArrow = !editable && target instanceof HTMLElement && Boolean(target.closest('.react-flow__node, .react-flow__nodesselection-rect')) && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)
@@ -189,7 +190,7 @@ export function App() {
     {dialog === 'notification-settings' && notifications.center ? <NotificationSettings globalSnapshot={notifications.center} projectSnapshot={notifications.project} projectId={project?.id ?? null} projectName={project?.name ?? null} onClose={close} onSaved={() => { void notifications.refresh(); close() }} /> : null}
     {dialog === 'permissions' ? <PermissionCenter projectId={project?.id ?? null} highlightId={permissionHighlight} onClose={() => { setPermissionHighlight(null); close() }} /> : null}
     {dialog === 'transfer' && project ? <ProjectTransferDialog project={project} onClose={close} onImported={async imported => { await navigation.transition({ type: 'SHOW_PROJECT', id: imported.id }); await navigation.selectProject(imported.id); setView('canvas') }} /> : null}
-    {dialog === 'execute' && project && executeRequest ? <ExecuteWithDialog projectId={project.id} request={executeRequest} onClose={() => { setExecuteRequest(null); close() }} onStarted={setRunHandle} /> : null}
+    {dialog === 'execute' && project && executeRequest ? <ExecuteWithDialog projectId={project.id} request={executeRequest} onClose={() => { setExecuteRequest(null); close() }} onStarted={handle => { executeRequest.onStarted?.(); setRunHandle(handle) }} /> : null}
     {project && runHandle ? <RunWorkspace projectId={project.id} handle={runHandle} onClose={() => setRunHandle(null)} onOpenEnvironment={() => setDialog('environment')} onOpenNode={id => { setRevealNode({ id, request: Date.now() }); setView('canvas') }} /> : null}
     <NotificationToasts toasts={notificationDialogOpen ? [] : notifications.toasts} onOpen={toast => void openNotification(toast.notificationId, toast.deepLink)} onDismiss={notifications.dismissToast} />
   </>

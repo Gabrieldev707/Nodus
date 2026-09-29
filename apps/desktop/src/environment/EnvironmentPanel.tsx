@@ -1,7 +1,8 @@
 import type { ActivityCategory, EnvironmentSnapshot, ManagedProcessInfo, ManagedProcessLog } from '@nodus/domain'
 import { Activity, Boxes, FolderGit2 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
+import { tabKeyIndex } from '../accessibility/keyboard.js'
 
 type Tab = 'overview' | 'processes' | 'activity'
 const ACTIVITY_PAGE_SIZE = 100
@@ -25,6 +26,8 @@ function ProcessActions({ projectId, process, pending, onAction, onOpenNode, onL
 
 export function EnvironmentPanel({ projectId, initialTab, highlightActivityId, onClose, onOpenNode }: { readonly projectId: string; readonly initialTab?: Tab; readonly highlightActivityId?: string | null; readonly onClose: () => void; readonly onOpenNode: (nodeId: string) => void }) {
   const [tab, setTab] = useState<Tab>(initialTab ?? 'overview'); const [snapshot, setSnapshot] = useState<EnvironmentSnapshot | null>(null)
+  const tabId = useId()
+  const tabs: readonly Tab[] = ['overview', 'processes', 'activity']
   const [initialActivity, setInitialActivity] = useState<EnvironmentSnapshot['activity'] | null>(null)
   const [category, setCategory] = useState<'ALL' | ActivityCategory>('ALL'); const [error, setError] = useState<string | null>(null)
   const [activityLimit, setActivityLimit] = useState(ACTIVITY_PAGE_SIZE)
@@ -58,11 +61,14 @@ export function EnvironmentPanel({ projectId, initialTab, highlightActivityId, o
   const visibleActivity = useMemo(() => activity.slice(0, activityLimit), [activity, activityLimit])
   const processes = useMemo(() => snapshot?.processes.filter(item => processScope === 'ALL' || processScope === 'LIVE' && item.canStop || item.kind === processScope) ?? [], [snapshot, processScope])
   return <NavigationDialog title="Project environment" onClose={onClose}>
-    <div className="environment-tabs" role="tablist" aria-label="Project environment sections">
-      <button role="tab" aria-selected={tab === 'overview'} onClick={() => setTab('overview')}><FolderGit2 />Overview</button>
-      <button role="tab" aria-selected={tab === 'processes'} onClick={() => setTab('processes')}><Boxes />Processes <span>{snapshot?.processes.filter(item => item.canStop).length ?? 0}</span></button>
-      <button role="tab" aria-selected={tab === 'activity'} onClick={() => setTab('activity')}><Activity />Activity</button>
+    <div className="environment-tabs" role="tablist" aria-label="Project environment sections" onKeyDown={event => {
+      const next = tabKeyIndex(event.key, tabs.indexOf(tab), tabs.length)
+      if (next === null) return
+      event.preventDefault(); event.stopPropagation(); setTab(tabs[next]!); (event.currentTarget.children[next] as HTMLElement).focus()
+    }}>
+      {tabs.map(value => <button type="button" key={value} id={`${tabId}-${value}`} role="tab" aria-controls={`${tabId}-panel`} tabIndex={tab === value ? 0 : -1} aria-selected={tab === value} onClick={() => setTab(value)}>{value === 'overview' ? <FolderGit2 aria-hidden="true" /> : value === 'processes' ? <Boxes aria-hidden="true" /> : <Activity aria-hidden="true" />}{value === 'overview' ? 'Overview' : value === 'processes' ? 'Processes' : 'Activity'}{value === 'processes' ? <span>{snapshot?.processes.filter(item => item.canStop).length ?? 0}</span> : null}</button>)}
     </div>
+    <div role="tabpanel" id={`${tabId}-panel`} aria-labelledby={`${tabId}-${tab}`} tabIndex={0}>
     {error ? <p role="alert" className="inspector-error">{error}</p> : null}
     {!snapshot && !initialActivity ? <p role="status">Reading project environment…</p> : null}
     {snapshot && tab === 'overview' ? <div className="environment-overview">
@@ -88,5 +94,6 @@ export function EnvironmentPanel({ projectId, initialTab, highlightActivityId, o
       {!activity.length ? <p>No activity matches this category.</p> : null}
       {activity.length ? <footer className="environment-activity-footer"><span role="status">Showing {visibleActivity.length} of {activity.length} events.</span>{visibleActivity.length < activity.length ? <button type="button" onClick={() => setActivityLimit(limit => Math.min(limit + ACTIVITY_PAGE_SIZE, activity.length))}>Show {Math.min(ACTIVITY_PAGE_SIZE, activity.length - visibleActivity.length)} more</button> : null}</footer> : null}
     </section> : null}
+    </div>
   </NavigationDialog>
 }

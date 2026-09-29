@@ -52,4 +52,14 @@ code, pre, .note-editor { font-family: var(--font-mono); font-size: var(--type-c
 .appearance-preview { display: grid; gap: var(--space-2); padding-block: var(--space-4); margin-top: var(--space-5); border-block: var(--border-width) solid var(--border); }
 .appearance-code-sample { color: var(--text-secondary); }
 .appearance-error { color: var(--failed); font-size: var(--type-meta); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } .semantic-edge__pulse { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0ms !important; scroll-behavior: auto !important; } .semantic-edge__pulse { display: none; } }
+
+/* Frequently used close/navigation targets grow, not every compact desktop control. */
+.appearance-header .icon-button, .navigation-dialog > header .icon-button,
+.canvas-inspector__header .inspector-icon-button, .canvas-mode-tools .icon-button {
+  min-width: 40px; min-height: 40px; flex-shrink: 0;
+}
+.quick-look pre:focus-visible { outline-offset: -3px; }
+.conversation-focus__composer textarea:focus-visible {
+  outline: var(--focus-width) solid var(--text); outline-offset: -3px;
+}

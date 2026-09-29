@@ -30,7 +30,7 @@ export const NodusNode = memo(function NodusNode({ id, data, selected }: NodePro
         onResizeStart={editor.beginGesture}
         onResizeEnd={editor.finishGesture}
       />
-      <Handle className="canvas-handle canvas-handle--target" type="target" position={Position.Left} />
+      <Handle className="canvas-handle canvas-handle--target" aria-hidden="true" tabIndex={-1} type="target" position={Position.Left} />
       <header className="canvas-node__header">
         <span className="canvas-node__icon"><NodeTypeIcon type={data.nodeType} /></span>
         <strong>{data.title}</strong>
@@ -42,7 +42,7 @@ export const NodusNode = memo(function NodusNode({ id, data, selected }: NodePro
         <span>{runtime?.status.toLowerCase() ?? status.toLowerCase()}</span>
         {selected ? <span className="canvas-node__selected">Selected</span> : null}
       </footer>
-      <Handle className="canvas-handle canvas-handle--source" type="source" position={Position.Right} />
+      <Handle className="canvas-handle canvas-handle--source" aria-hidden="true" tabIndex={-1} type="source" position={Position.Right} />
     </article>
   )
 })

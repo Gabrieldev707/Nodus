@@ -24,9 +24,9 @@ export function CommandDialog({ registry, settingsOnly, onClose, onRun }: { regi
   return <NavigationDialog title={settingsOnly ? 'Search settings' : 'Commands'} onClose={onClose}>
     <input autoFocus aria-label={settingsOnly ? 'Search settings' : 'Search commands, projects and sessions'} role="combobox" aria-controls="command-results" aria-expanded="true" aria-activedescendant={rows[active] ? `command-${active}` : undefined} placeholder={settingsOnly ? 'Theme, profile, sidebar…' : 'Search commands, projects and sessions…'} value={query} onChange={event => { setQuery(event.target.value); setCursor(0) }} onKeyDown={event => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setCursor((active + (event.key === 'ArrowDown' ? 1 : -1) + Math.max(rows.length, 1)) % Math.max(rows.length, 1)) }
-      if (event.key === 'Enter' && rows[active]) { event.preventDefault(); onRun(rows[active]!.id) }
+      if (event.key === 'Enter' && rows[active]) { event.preventDefault(); if (rows[active]!.enabled?.() !== false) onRun(rows[active]!.id) }
     }} />
-    <div id="command-results" role="listbox" aria-label="Results" className="command-results">{rows.map((command, index) => <button role="option" aria-selected={index === active} id={`command-${index}`} key={command.id} type="button" disabled={command.enabled?.() === false} onClick={() => onRun(command.id)}>
+    <div id="command-results" role="listbox" aria-label="Results" className="command-results">{rows.map((command, index) => <button role="option" aria-selected={index === active} aria-disabled={command.enabled?.() === false} tabIndex={-1} id={`command-${index}`} key={command.id} type="button" disabled={command.enabled?.() === false} onClick={() => onRun(command.id)}>
       <span><span>{command.title}</span><small>{command.description}</small></span><small>{command.scope}{command.shortcut ? ` · ${command.shortcut}` : ''}</small>
     </button>)}</div>{rows.length === 0 ? <p>No matching commands or settings.</p> : null}
   </NavigationDialog>

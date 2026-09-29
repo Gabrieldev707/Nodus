@@ -114,7 +114,14 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     void window.nodus.context.setSourceSelected(projectId, parsed.sourceId, true)
       .then(() => setSourceDropStatus(`Source ${parsed.sourceId} selected for project context`))
       .catch(() => setSourceDropStatus('Source drop rejected'))
-  }} onKeyDown={event => { const state = editor.store.getState(); if (event.key === 'Escape' && (state.connectMode || state.connectDragging)) { cancelConnection(); event.preventDefault(); event.stopPropagation() } }} onPointerCancel={() => { if (!editor.store.getState().connectMode) cancelConnection() }} onPointerMove={connectDragging && connectSource ? onConnectionPointerMove : undefined}>
+  }} onKeyDown={event => {
+    const state = editor.store.getState()
+    if (event.key === 'Escape' && (state.connectMode || state.connectDragging)) { cancelConnection(); event.preventDefault(); event.stopPropagation() }
+    if (event.key === 'Enter' && !event.ctrlKey && !event.metaKey && event.target instanceof HTMLElement && event.target.matches('.react-flow__node')) {
+      const id = event.target.dataset['id']
+      if (id) { event.preventDefault(); event.stopPropagation(); editor.store.setState({ selectedIds: [id] }); editor.onSelection([id]); callbacks.current.onInspect(id) }
+    }
+  }} onPointerCancel={() => { if (!editor.store.getState().connectMode) cancelConnection() }} onPointerMove={connectDragging && connectSource ? onConnectionPointerMove : undefined}>
     {!nodes.length ? <div className="canvas-empty"><strong>Your workspace is empty.</strong><span>Switch to Edit and add a node.</span></div> : null}
     <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onInit={onInit}
       onNodesChange={editor.changes} onNodeDragStart={editor.beginGesture} onNodeDrag={onDrag} onNodeDragStop={editor.finishGesture}

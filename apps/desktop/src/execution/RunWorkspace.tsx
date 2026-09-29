@@ -1,6 +1,6 @@
 import type { StructuredRunDetail, StructuredRunHandle } from '@nodus/orchestration'
 import { CircleAlert, CircleCheck, ExternalLink, FileCode2, Files, LoaderCircle, MessageSquareText, ScrollText, Square, X } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { runPresentation } from './run-presentation.js'
 
@@ -16,6 +16,16 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
   const [conversationText, setConversationText] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [tick, setTick] = useState(Date.now())
+  const panel = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const origin = document.activeElement
+    const frame = requestAnimationFrame(() => panel.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true }))
+    return () => {
+      cancelAnimationFrame(frame)
+      if (origin instanceof HTMLElement && origin.isConnected && origin.tabIndex >= 0 && origin.getClientRects().length > 0 && !origin.closest('[inert]')) origin.focus({ preventScroll: true })
+      else document.querySelector<HTMLButtonElement>('.project-header button[aria-label="Commands"]')?.focus({ preventScroll: true })
+    }
+  }, [handle.runId])
   const refresh = useCallback(async () => {
     if (!window.nodus) return
     try { setDetail(await window.nodus.execution.runDetail(projectId, handle.runId)); setError(null) }
@@ -36,12 +46,14 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
   const openDiff = () => void window.nodus!.execution.runDiff(projectId, handle.runId).then(setDiff).catch(cause => setError(cause instanceof Error ? cause.message : 'Diff unavailable'))
   const failed = presentation?.status === 'FAILED' || presentation?.status === 'INTERRUPTED'
 
-  return <aside className="run-workspace" aria-label="Run workspace">
+  return <aside ref={panel} className="run-workspace" aria-label="Run workspace" onKeyDown={event => {
+    if (event.key === 'Escape' && !event.defaultPrevented) { event.preventDefault(); event.stopPropagation(); onClose() }
+  }}>
     <header><div><span>Run</span><strong>{presentation?.executor ?? 'Loading...'}</strong></div><button type="button" aria-label="Close Run workspace" onClick={onClose}><X /></button></header>
     {presentation && detail ? <>
       <section className="run-workspace__primary" data-state={presentation.status}>
         <div className="run-workspace__status-icon" aria-hidden="true">{presentation.status === 'COMPLETED' ? <CircleCheck /> : failed ? <CircleAlert /> : <LoaderCircle />}</div>
-        <div><h2>{presentation.headline}</h2><p className="run-workspace__metric">{presentation.metric}</p>{presentation.reason ? <p className="run-workspace__reason">{presentation.reason}</p> : presentation.active ? <p role="status">Execution is in progress.</p> : null}</div>
+        <div><h2><span role="status" aria-atomic="true">{presentation.headline}</span></h2><p className="run-workspace__metric">{presentation.metric}</p>{presentation.reason ? <p className="run-workspace__reason">{presentation.reason}</p> : presentation.active ? <p>Execution is in progress.</p> : null}</div>
       </section>
       <div className="run-workspace__actions run-workspace__actions--primary">
         {presentation.actions.includes('VIEW_DIFF') ? <button type="button" onClick={openDiff}><FileCode2 />View Changes</button> : null}

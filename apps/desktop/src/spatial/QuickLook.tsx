@@ -3,11 +3,13 @@ import { FileText, Globe2, MessageSquareText, Network, SquareTerminal, X } from 
 import { useEffect, useRef, useState } from 'react'
 import { useSessionContext } from '../navigation/SessionContext.js'
 import { quickLookCapability } from './spatial-model.js'
+import { useModalFocus } from '../accessibility/useModalFocus.js'
 
 export function QuickLook({ node, onClose }: { readonly node: NodusFlowNode; readonly onClose: () => void }) {
   const continuity = useSessionContext()
   const [content, setContent] = useState('Loading preview…')
   const panel = useRef<HTMLElement>(null)
+  useModalFocus(panel)
   const type = node.data.nodeType
   useEffect(() => {
     let disposed = false
@@ -38,12 +40,10 @@ export function QuickLook({ node, onClose }: { readonly node: NodusFlowNode; rea
     void load().then(value => { if (!disposed) setContent(value) }, cause => { if (!disposed) setContent(cause instanceof Error ? cause.message : 'Preview unavailable') })
     return () => { disposed = true }
   }, [continuity, node, type])
-  useEffect(() => { panel.current?.focus({ preventScroll: true }) }, [])
   const icon = type === 'NOTE' || type === 'FILES' ? <FileText /> : type === 'DIAGRAM' ? <Network /> : type === 'BROWSER' ? <Globe2 /> : type === 'TERMINAL' ? <SquareTerminal /> : <MessageSquareText />
   const capability = quickLookCapability(type)
   return <div className="quick-look-backdrop" onPointerDown={event => { if (event.target === event.currentTarget) onClose() }}><section ref={panel} className="quick-look" role="dialog" aria-modal="true" aria-label={`Quick Look: ${node.data.title}`} tabIndex={-1} onKeyDown={event => {
     if (event.key === 'Escape' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onClose(); return }
-    if (event.key === 'Tab') { const items = [...(panel.current?.querySelectorAll<HTMLElement>('button,[tabindex]:not([tabindex="-1"])') ?? [])]; if (!items.length) return; const first = items[0]!; const last = items.at(-1)!; if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus() } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus() } }
   }}>
     <header><span>{icon}<small>Quick Look · {capability.label}</small><strong>{node.data.title}</strong></span><button type="button" aria-label="Close Quick Look" onClick={onClose}><X /></button></header>
     <pre tabIndex={0}>{content}</pre><footer>Read-only preview · Space or Esc to close</footer>

@@ -12,6 +12,8 @@ import { inspectorPresentation } from './inspector-presentation.js'
 import { getCanvasFlow } from './canvas-flow.js'
 import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import './inspector.css'
+import { useModalFocus } from '../accessibility/useModalFocus.js'
+import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 
 export function CanvasInspector({ projectId, onClose, flush, onExecute }: { projectId: string; onClose: () => void; flush: () => Promise<void>; onExecute: (request: ExecuteWithSource) => void }) {
   const editor = useEditor()
@@ -38,6 +40,9 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
   const nodeType = node?.type === 'nodus' ? node.data.nodeType : null
   const editable = mode === 'EDIT'
   const presentation = inspectorPresentation(workspaceWidth, width)
+  const spatial = useSpatialNavigation()
+  useModalFocus(panel, Boolean(id && (node || edge) && !presentation.reservesCanvas && !spatial?.overlayActive))
+  const execute = (request: ExecuteWithSource) => onExecute({ ...request, onStarted: onClose })
   const resize = (next: number) => setWidth(next)
   useEffect(() => {
     const workspace = panel.current?.closest<HTMLElement>('.canvas-workspace')
@@ -72,7 +77,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
     }
   }, [editor, id, presentation.reservesCanvas])
   if (!id || (!node && !edge)) return null
-  return <><button type="button" className="canvas-inspector__backdrop" aria-label="Close Inspector" tabIndex={presentation.reservesCanvas ? -1 : 0} onClick={onClose} /><aside ref={panel} className="canvas-inspector context-inspector" data-presentation={presentation.mode.toLowerCase()} aria-label="Contextual Inspector" style={{ width: presentation.width }} onKeyDown={event => {
+  return <><button type="button" data-modal-dismiss aria-hidden="true" className="canvas-inspector__backdrop" tabIndex={-1} onClick={onClose} /><aside ref={panel} tabIndex={-1} role={presentation.reservesCanvas ? 'complementary' : 'dialog'} aria-modal={presentation.reservesCanvas ? undefined : true} className="canvas-inspector context-inspector" data-presentation={presentation.mode.toLowerCase()} aria-label="Contextual Inspector" style={{ width: presentation.width }} onKeyDown={event => {
     if (event.key === 'Escape' && !event.defaultPrevented) { event.preventDefault(); event.stopPropagation(); onClose() }
   }}>
     <div className="canvas-inspector__resize" role="separator" aria-label="Resize Inspector" aria-orientation="vertical" aria-valuemin={presentation.mode === 'WIDE' ? 320 : 300} aria-valuemax={presentation.mode === 'WIDE' ? 420 : 340} aria-valuenow={presentation.width} tabIndex={presentation.reservesCanvas ? 0 : -1}
@@ -93,9 +98,9 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
         <dl className="inspector-properties"><dt>Status</dt><dd>{runtime?.status ?? (node.type === 'nodus' ? node.data.operationalStatus.toLowerCase() : 'Visual group')}</dd><dt>Position</dt><dd>{Math.round(node.position.x)}, {Math.round(node.position.y)}</dd><dt>Size</dt><dd>{Math.round(node.width ?? 0)} × {Math.round(node.height ?? 0)}</dd></dl>
         {node.type === 'nodus' ? <>
           <p className="inspector-hint">{node.data.detail}</p>
-          {nodeType === 'BROWSER' ? <BrowserInspector key={node.id} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? <ContextInspector key={node.id} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={onExecute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} /> : <>
+          {nodeType === 'BROWSER' ? <BrowserInspector key={node.id} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? <ContextInspector key={node.id} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} /> : <>
             <section className="inspector-section"><h3>Execution & permissions</h3><p className="inspector-hint">{nodeType === 'TERMINAL' ? 'Local execution session. Opening this Inspector does not start a process.' : 'Discussion context. Opening this Inspector does not dispatch a request.'}</p><p className="inspector-hint">Executor and profile assignments are not available in this Canvas snapshot. Existing project permissions remain in effect.</p></section>
-            <ContextHandoff key={node.id} availableDestinations={destinations} onConnectionChanged={updateConnection} onExecute={onExecute} projectId={projectId} nodeId={node.id} />
+            <ContextHandoff key={node.id} availableDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} nodeId={node.id} />
           </>}
           <NodeConnections key={node.id} projectId={projectId} nodeId={node.id} flush={flush} />
         </> : <p className="inspector-hint">Frame groups visual items. Move and resize it in Edit mode.</p>}

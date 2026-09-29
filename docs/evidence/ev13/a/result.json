@@ -1,0 +1,136 @@
+{
+  "evidenceKind": "OFFLINE_DETERMINISTIC_RENDERER_NOT_NATIVE_CERTIFICATION",
+  "sourceBaseline": "4ffb0c1b07fd3b6d058044ad7a80d0f16c779b3f",
+  "branch": "codex/ev13-accessibility-performance-polish",
+  "recordedAt": "2026-09-29T07:55:18.929Z",
+  "browser": "153.0.8010.54",
+  "scriptSha256": "7cb35050638b33f47e52a4c11b811e41290f0fdcaf89f199741ccb394bd5f0b2",
+  "fixtureSha256LF": "05d40cdbbf09320957fbe31ab700ee834a035e2b4230cfe9f20e9c04d1f0b268",
+  "build": {
+    "./assets/index-CmSqsjVg.js": "77b8116f7a1177d61baff42f1f65b6ee9863d87191e1677f46a80fff5730286f",
+    "./assets/index-sLjpnsiX.css": "c6fb234a4290aaa0feb88bce7b10158ad191299f1fc5e75a1a7e82a2fa041963"
+  },
+  "normalViewport": [
+    1600,
+    1000
+  ],
+  "themes": [
+    "Graphite",
+    "Pure Light",
+    "True Black"
+  ],
+  "densities": [
+    "Comfortable",
+    "Compact"
+  ],
+  "scaling": {
+    "physicalWidths": [
+      1280,
+      900,
+      640
+    ],
+    "factors": [
+      1,
+      1.25,
+      1.5,
+      2
+    ],
+    "method": "CSS viewport divided by factor; emulated device pixel ratio; not native OS scaling certification"
+  },
+  "baseline": false,
+  "results": [
+    {
+      "name": "Overlay Inspector acquires focus, contains Tab, marks Canvas inert and restores origin",
+      "status": "PASS"
+    },
+    {
+      "name": "Quick Look initial Shift+Tab and Tab cannot escape; Escape restores focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Environment roving tabs use arrows, Home/End and named panels",
+      "status": "PASS"
+    },
+    {
+      "name": "Disabled command Enter does not dismiss palette or activate command",
+      "status": "PASS"
+    },
+    {
+      "name": "Native palette arrows, active descendant, Escape and focus return",
+      "status": "PASS"
+    },
+    {
+      "name": "Node tabs name their panel and support keyboard navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Compact primary close target and focus ring are usable",
+      "status": "PASS"
+    },
+    {
+      "name": "Diagram modal disables background while preserving keyboard tool ownership",
+      "status": "PASS"
+    },
+    {
+      "name": "Execute With keyboard launch preserves nonmodal Run focus, FAILED reason and Escape",
+      "status": "PASS"
+    },
+    {
+      "name": "Six Focus surfaces contain keyboard focus and restore the initiating control",
+      "status": "PASS"
+    },
+    {
+      "name": "Native Permission, Notifications and Settings dialogs retain focus and accessible names",
+      "status": "PASS"
+    },
+    {
+      "name": "Retained Inspector suspends modal ownership beneath Focus and Quick Look across resize",
+      "status": "PASS"
+    },
+    {
+      "name": "Inspector Execute cancellation retains ownership; successful launch transfers to nonmodal Run",
+      "status": "PASS"
+    },
+    {
+      "name": "Usage tables and transfer dialog retain native labels, headings and keyboard return",
+      "status": "PASS"
+    },
+    {
+      "name": "Three themes and two densities preserve keyboard focus contrast and shell names",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion suppresses transitions and animation without hiding controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Representative renderer scaling keeps dialog primary actions reachable at 100/125/150/200%",
+      "status": "PASS"
+    }
+  ],
+  "screenshots": [
+    "01-overlay-inspector-keyboard.png",
+    "02-quick-look-keyboard.png",
+    "03-environment-tabs-keyboard.png",
+    "04-command-palette-keyboard.png",
+    "05-execute-with-keyboard.png",
+    "06-failed-run-keyboard.png",
+    "07-focus-graphite.png",
+    "07-focus-pure-light.png",
+    "07-focus-true-black.png",
+    "10-renderer-zoom-200-percent.png"
+  ],
+  "screenshotHashes": {
+    "01-overlay-inspector-keyboard.png": "10264944d5eeb81ea7a71e3d0da919fd991db75ebce0c0430ccb5faee7d91a2f",
+    "02-quick-look-keyboard.png": "2771c141f9dc154a3cd5c4b33658becbc79f24dbf3b32bcd09048a017ea9c392",
+    "03-environment-tabs-keyboard.png": "f5145ad7f03fdf90c21d809abf8f6454f8575f73120192973834c8dc507deb05",
+    "04-command-palette-keyboard.png": "37e69c570bf8296984e511589d70818c6a8d13bd5273d530986543e69336a9ae",
+    "05-execute-with-keyboard.png": "0bc78b36a84d222e985ced48c833e9837b81cb758b7a32370fd032b11a0dd570",
+    "06-failed-run-keyboard.png": "71d246cec14e1f696939bb68efe3756d0988cc6490e01284598d1e2667ba8a0e",
+    "07-focus-graphite.png": "8b56c6e2cd59a6b53c7900e58f829fdb3c445b145807c8d9a72a9245b4d77412",
+    "07-focus-pure-light.png": "2c3be6f40371d12e81e8a83b4aa5cc28a401368a3be9e3d10ebc67e5108683da",
+    "07-focus-true-black.png": "6ec33a919af4243cd1a3d8a0998b381a0f896646858e64ca230d526499e0c3ec",
+    "10-renderer-zoom-200-percent.png": "a2712a54d4b221f0b1e25bea6cf2daa3442633dd6a8648743f5bec40b895a1e7"
+  },
+  "pageErrors": []
+}
