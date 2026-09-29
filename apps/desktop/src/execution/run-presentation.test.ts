@@ -24,7 +24,7 @@ describe('structured Run presentation', () => {
     ] satisfies ExecutionCatalog
 
     expect(executorChoices(profiles, catalog)).toEqual([
-      expect.objectContaining({ id: 'codex', label: 'Codex', provider: 'OpenAI', state: 'AVAILABLE', profileId: 'codex-default' }),
+      expect.objectContaining({ id: 'codex', label: 'Codex', provider: 'OpenAI', state: 'AVAILABLE', profileId: 'codex-default', unavailableReason: null }),
       expect.objectContaining({ id: 'claude', label: 'Claude Code', provider: 'Anthropic', state: 'UNAVAILABLE', profileId: null }),
       expect.objectContaining({ id: 'api', label: 'API', provider: 'Configure provider', state: 'CONFIGURE', profileId: null }),
     ])

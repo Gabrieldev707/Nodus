@@ -51,14 +51,22 @@ describe('forgiving deterministic connection gesture', () => {
     expect(second).toEqual({ phase: 'DRAGGING', sourceId: 'near-a', pointer: null, acquiredTargetId: null, snapPoint: null })
   })
 
-  it('offsets preview endpoints outside node cards and routes a stable curve', () => {
-    expect(connectionPreviewPath({ x: 200, y: 50 }, { x: 300, y: 90 })).toBe('M 208 50 C 250 50 250 90 292 90')
+  it('anchors preview endpoints to handle centers and routes a stable curve', () => {
+    expect(connectionPreviewPath({ x: 200, y: 50 }, { x: 300, y: 90 })).toBe('M 200 50 C 250 50 250 90 300 90')
   })
 
   it('routes acquired and zoomed screen points without converting them twice', () => {
     const acquired = acquireConnectionTarget({ sourceId: 'source', pointer: { x: 592, y: 100 }, nodes, viewport: { x: 0, y: 0, zoom: 2 }, radiusPx: 64, compatible: () => true })
     expect(acquired?.screenPoint).toEqual({ x: 600, y: 100 })
-    expect(connectionPreviewPath({ x: 400, y: 100 }, acquired?.screenPoint ?? null)).toBe('M 408 100 C 488 100 512 100 592 100')
+    expect(connectionPreviewPath({ x: 400, y: 100 }, acquired?.screenPoint ?? null)).toBe('M 400 100 C 480 100 520 100 600 100')
+  })
+
+  it('routes the temporary preview above an intervening card instead of resembling two attached edges', () => {
+    expect(connectionPreviewPath(
+      { x: 200, y: 100 },
+      { x: 600, y: 100 },
+      [{ x: 330, y: 40, width: 140, height: 120 }],
+    )).toBe('M 200 100 C 236 100 276 22 312 22 L 488 22 C 524 22 564 100 600 100')
   })
 
   it('returns no preview path after target cleanup', () => {

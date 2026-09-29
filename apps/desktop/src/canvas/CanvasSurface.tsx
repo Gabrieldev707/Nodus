@@ -43,6 +43,8 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
   const [sourceDropStatus, setSourceDropStatus] = useState('')
   const [menuNode, setMenuNode] = useState<string | null>(null)
   const pointerLine = useRef<SVGPathElement>(null)
+  const sourceTerminal = useRef<SVGCircleElement>(null)
+  const targetTerminal = useRef<SVGCircleElement>(null)
   const renders = useRef(0); renders.current++
   const callbacks = useRef({ onViewport, onInspect }); callbacks.current = { onViewport, onInspect }
   const onInit = useCallback((flow: ReactFlowInstance<EditorNode, NodusFlowEdge>) => { setCanvasFlow(editor, flow); editor.zoom = flow.getViewport().zoom }, [editor])
@@ -91,11 +93,15 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       radiusPx: 64,
       compatible: (source, target) => canConnect(editor, source, target),
     })
-    setPreviewOcclusions([...surfaceElement.querySelectorAll('.react-flow__node-nodus')].map(element => connectionPreviewOcclusionRect(box, element.getBoundingClientRect())))
+    const occlusions = [...surfaceElement.querySelectorAll('.react-flow__node-nodus')].map(element => connectionPreviewOcclusionRect(box, element.getBoundingClientRect()))
+    setPreviewOcclusions(occlusions)
     if (editor.store.getState().connectTarget !== acquired?.id) editor.updateConnectionTarget(acquired?.id ?? null)
     if (pointerLine.current) {
       const to = acquired?.screenPoint ?? { x: event.clientX, y: event.clientY }
-      pointerLine.current.setAttribute('d', connectionPreviewPath({ x: from.x - box.left, y: from.y - box.top }, { x: to.x - box.left, y: to.y - box.top }))
+      const start = { x: from.x - box.left, y: from.y - box.top }; const end = { x: to.x - box.left, y: to.y - box.top }
+      pointerLine.current.setAttribute('d', connectionPreviewPath(start, end, occlusions))
+      sourceTerminal.current?.setAttribute('cx', String(start.x)); sourceTerminal.current?.setAttribute('cy', String(start.y))
+      targetTerminal.current?.setAttribute('cx', String(end.x)); targetTerminal.current?.setAttribute('cy', String(end.y))
     }
   }, [editor, connectMode, connectDragging, connectSource])
   const cancelConnection = useCallback(() => {
@@ -132,7 +138,7 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       <BackgroundLayer />
       <Controls position="bottom-left" showInteractive={false} />
     </ReactFlow>
-    {connectDragging ? <svg className="canvas-connect-line" aria-hidden="true"><defs><mask id="connection-preview-mask" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="white" />{previewOcclusions.map((rect, index) => <rect fill="black" key={index} {...rect} />)}</mask></defs><path mask="url(#connection-preview-mask)" ref={pointerLine} /></svg> : null}
+    {connectDragging ? <svg className="canvas-connect-line" data-acquired={connectTarget ? 'true' : 'false'} aria-hidden="true"><defs><mask id="connection-preview-mask" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="white" />{previewOcclusions.map((rect, index) => <rect fill="black" key={index} {...rect} />)}</mask></defs><path mask="url(#connection-preview-mask)" ref={pointerLine} /><circle className="canvas-connect-line__terminal canvas-connect-line__terminal--source" r="4" ref={sourceTerminal} /><circle className="canvas-connect-line__terminal canvas-connect-line__terminal--target" r="4" ref={targetTerminal} /></svg> : null}
     {connectMode ? <p className="canvas-connect-hint" role="status">{connectSource ? 'Choose a highlighted destination, or click empty Canvas to create one. Esc cancels.' : 'Choose a source node. Esc cancels.'}</p> : connectDragging ? <p className="canvas-connect-hint" role="status">{connectTarget ? 'Release to connect.' : 'Move near a compatible node. Esc cancels.'}</p> : null}
     {menuNode ? <NavigationDialog title="Node actions" onClose={() => setMenuNode(null)}><button type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>Enter Focus Mode</button><button type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>Quick Look</button><button type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? 'Remove from Favorites' : 'Add to Favorites'}</button><button type="button" onClick={() => { callbacks.current.onInspect(menuNode); setMenuNode(null) }}>Inspect node</button><button type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>Connect from this node</button></NavigationDialog> : null}
     {destination ? <DestinationDialog source={destination.source} projectId={projectId} position={destination.position} flush={flush} onClose={cancelConnection} /> : null}

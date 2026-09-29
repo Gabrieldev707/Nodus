@@ -16,7 +16,11 @@ button svg { display: block; width: var(--icon-default); height: var(--icon-defa
 .ui-icon--16 { width: 16px !important; height: 16px !important; }
 .ui-icon--20 { width: 20px !important; height: 20px !important; }
 .ui-icon--24 { width: 24px !important; height: 24px !important; }
-.executor-glyph { display: inline-grid; place-items: center; flex: none; color: var(--text-secondary); border: 1px solid var(--border-strong); border-radius: var(--radius-control); font-weight: 650; line-height: 1; }
+.executor-glyph { display: inline-grid; place-items: center; flex: none; color: var(--text-secondary); border: 1px solid var(--border-strong); border-radius: var(--radius-control); line-height: 1; }
+.executor-glyph img, .executor-glyph svg { display: block; width: 62%; height: 62%; object-fit: contain; }
+.executor-glyph[data-product="codex"] { background: #fff; }
+.executor-glyph[data-product="claude"] img { width: 66%; height: 66%; }
+.executor-glyph[data-product="api"] { background: var(--surface); }
 .executor-glyph--16 { width: 16px; height: 16px; font-size: 9px; }
 .executor-glyph--20 { width: 20px; height: 20px; font-size: 11px; }
 .executor-glyph--24 { width: 24px; height: 24px; font-size: 12px; }

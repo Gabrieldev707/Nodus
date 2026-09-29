@@ -6,10 +6,11 @@ import { chromium } from 'playwright'
 
 const root = resolve(import.meta.dirname, '..')
 const dist = join(root, 'dist')
-const output = resolve(root, '..', '..', 'screenshots', 'pre-ev13-ux-refinement-round-2')
+const finalPolish = process.argv.includes('--final-visual-micro-polish')
+const output = resolve(root, '..', '..', 'screenshots', finalPolish ? 'pre-ev13-final-visual-micro-polish' : 'pre-ev13-ux-refinement-round-2')
 await mkdir(output, { recursive: true })
 
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' }
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' }
 const server = createServer(async (request, response) => {
   try {
     const path = join(dist, request.url === '/' ? 'index.html' : request.url.split('?')[0])
@@ -86,29 +87,30 @@ try {
   await page.getByRole('button', { name: /Claude Code Anthropic/ }).click(); await capture('03-claude-code-selected')
   await page.getByRole('button', { name: /API Configure provider/ }).click(); await capture('04-api-unconfigured')
   await page.getByRole('button', { name: /Codex OpenAI/ }).click(); await page.getByRole('button', { name: 'Run with Codex' }).click(); await page.getByRole('complementary', { name: 'Run workspace' }).waitFor(); await page.waitForTimeout(150)
-  await capture('05-codex-running')
-  await page.evaluate(() => { window.__captureState.runExecutor = 'Claude Code' }); await page.waitForTimeout(1100); await capture('06-claude-code-running')
-  await page.evaluate(() => { window.__captureState.runExecutor = 'Codex' })
-  await page.evaluate(() => { window.__captureState.runStatus = 'COMPLETED' }); await page.waitForTimeout(1100)
-  await capture('07-run-success')
+  if (!finalPolish) {
+    await capture('05-codex-running')
+    await page.evaluate(() => { window.__captureState.runExecutor = 'Claude Code' }); await page.waitForTimeout(1100); await capture('06-claude-code-running')
+    await page.evaluate(() => { window.__captureState.runExecutor = 'Codex' })
+    await page.evaluate(() => { window.__captureState.runStatus = 'COMPLETED' }); await page.waitForTimeout(1100)
+    await capture('07-run-success')
+  }
   await page.evaluate(() => { window.__captureState.runStatus = 'FAILED' }); await page.waitForTimeout(1100)
-  await capture('08-run-failed-reason')
-  await page.getByText('Details', { exact: true }).click(); await capture('09-run-failed-details')
-  await page.evaluate(() => { window.__captureState.runStatus = 'COMPLETED' }); await page.waitForTimeout(1100)
-  await capture('10-run-success-details')
+  await capture(finalPolish ? '05-run-failed' : '08-run-failed-reason')
+  await page.getByText('Details', { exact: true }).click(); await capture(finalPolish ? '06-run-failed-details' : '09-run-failed-details')
+  if (!finalPolish) { await page.evaluate(() => { window.__captureState.runStatus = 'COMPLETED' }); await page.waitForTimeout(1100); await capture('10-run-success-details') }
   await page.getByRole('button', { name: 'Close Run workspace' }).click()
-  await page.getByRole('button', { name: 'Fit Canvas' }).click(); await page.waitForTimeout(250); await capture('11-connection-idle')
+  await page.getByRole('button', { name: 'Fit Canvas' }).click(); await page.waitForTimeout(250); if (!finalPolish) await capture('11-connection-idle')
   await page.getByRole('button', { name: 'Edit', exact: true }).click()
   const note = page.getByRole('article', { name: 'Implementation Brief node' }); await note.click(); await page.waitForTimeout(250)
-  await capture('16-inspector-density')
+  if (!finalPolish) await capture('16-inspector-density')
   await page.getByRole('button', { name: 'Close inspector' }).click().catch(() => undefined)
   const conversation = page.getByRole('article', { name: 'Conversation node' }); await conversation.click(); await page.waitForTimeout(150)
-  await capture('17-toolbar-icon-alignment')
+  if (!finalPolish) await capture('17-toolbar-icon-alignment')
   await page.getByRole('button', { name: 'Close inspector' }).click(); await page.getByRole('button', { name: 'Fit Canvas' }).click(); await page.waitForTimeout(200)
   const source = conversation.locator('.canvas-handle--source'); const target = page.getByRole('article', { name: 'Implementation Brief node' }).locator('.canvas-handle--target')
   const a = await source.boundingBox(); const b = await target.boundingBox()
-  if (a && b) { await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await page.mouse.down(); await page.mouse.move((a.x + b.x) / 2, b.y + b.height / 2, { steps: 7 }); await capture('12-connection-drag'); await page.mouse.move(b.x - 26, b.y + b.height / 2, { steps: 7 }); await capture('13-magnetic-compatible-target'); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.up(); await page.waitForTimeout(300); await capture('14-completed-connection'); await page.getByRole('button', { name: 'Zoom in' }).click(); await page.waitForTimeout(200); await capture('15-connection-adjacent-nodes') }
-  await page.getByRole('button', { name: 'Collapse' }).click(); await page.waitForTimeout(150); await capture('18-sidebar-icon-alignment')
+  if (a && b) { await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await page.mouse.down(); await page.mouse.move((a.x + b.x) / 2, b.y + b.height / 2, { steps: 7 }); await capture(finalPolish ? '07-connection-drag' : '12-connection-drag'); await page.mouse.move(b.x - 26, b.y + b.height / 2, { steps: 7 }); await capture(finalPolish ? '08-magnetic-target-acquisition' : '13-magnetic-compatible-target'); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.up(); await page.waitForTimeout(300); await capture(finalPolish ? '09-completed-connection' : '14-completed-connection'); await page.getByRole('button', { name: 'Zoom in' }).click(); await page.waitForTimeout(200); await capture(finalPolish ? '10-realistic-canvas-overview' : '15-connection-adjacent-nodes') }
+  if (!finalPolish) { await page.getByRole('button', { name: 'Collapse' }).click(); await page.waitForTimeout(150); await capture('18-sidebar-icon-alignment') }
 } finally {
   await browser.close(); await new Promise(resolvePromise => server.close(resolvePromise))
 }

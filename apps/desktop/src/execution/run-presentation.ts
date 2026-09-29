@@ -32,7 +32,7 @@ export function executorChoices(profiles: readonly ExecutionProfile[], catalog: 
       id, label, provider,
       state: available ? 'AVAILABLE' : 'UNAVAILABLE',
       profileId: available ? profile!.id : null,
-      unavailableReason: descriptor?.availability?.available === false ? descriptor.availability.reason ?? `${label} is unavailable` : profile ? `${label} adapter is unavailable` : `Configure a ${label} Execution Profile`,
+      unavailableReason: available ? null : descriptor?.availability?.available === false ? descriptor.availability.reason ?? `${label} is unavailable` : profile ? `${label} adapter is unavailable` : `Configure a ${label} Execution Profile`,
     }
   }
   return [
