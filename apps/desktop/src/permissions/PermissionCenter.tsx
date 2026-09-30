@@ -24,7 +24,7 @@ export function PermissionRequests({ projectId, compact = false, highlightId = n
     {snapshot?.pending.map(request => <article key={request.id} className="permission-card" data-highlighted={request.id === highlightId}>
       <header><ShieldCheck /><span><small>{request.capability}</small><strong>{request.action}</strong></span><em>ASK</em></header>
       <code>{request.resource}</code><p>{request.reason}</p>
-      <dl>{contextRows(request).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd><code>{value}</code></dd></div>)}</dl>
+      <details className="permission-context"><summary>Request context</summary><dl>{contextRows(request).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd><code>{value}</code></dd></div>)}</dl></details>
       <div className="permission-primary-actions"><button disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'DENY', null)}>Deny once</button><button className="permission-allow" disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'ALLOW', null)}>Allow once</button></div>
       <details><summary>Remember decision</summary><div className="permission-scope-actions">
         {([['RUN', request.runId], ['NODE', request.nodeId], ['SESSION', request.workSessionId], ['PROJECT', request.projectId]] as const).filter(([, id]) => id).map(([scope]) => <div key={scope}><span>{scope.toLowerCase()}</span><button disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'DENY', scope)}>Deny</button><button disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'ALLOW', scope)}>Allow</button></div>)}

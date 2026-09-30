@@ -4,12 +4,12 @@
 .navigation-sidebar > header { display: flex; align-items: center; gap: var(--space-2); flex: none; min-height: var(--control-height); padding: var(--space-2); margin-bottom: var(--space-5); font-size: var(--type-sidebar); font-weight: var(--weight-title); }
 .navigation-sidebar svg { flex: none; width: var(--icon-default); height: var(--icon-default); }
 .navigation-sidebar nav { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: var(--space-1); }
-.navigation-sidebar nav section { margin-bottom: var(--space-5); }
+.navigation-sidebar nav section { margin-bottom: var(--section-gap); }
 .navigation-sidebar h2 { font-size: var(--type-section); font-weight: var(--weight-section); color: var(--text-muted); margin: 0 0 var(--space-2); padding-inline: var(--space-2); }
 .navigation-sidebar p { color: var(--text-muted); font-size: var(--type-meta); padding-inline: var(--space-2); }
 .navigation-list { max-height: calc(var(--row-height) * 5); overflow-y: auto; overflow-x: hidden; padding: var(--space-1); }
 .navigation-sidebar .navigation-row { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-width: 0; min-height: var(--row-height); padding: var(--space-1) var(--space-2); color: var(--text-secondary); border: 0; border-radius: 0; background: transparent; text-align: left; font-size: var(--type-sidebar); font-weight: var(--weight-sidebar); }
-.navigation-sidebar .navigation-row:hover { background: transparent; color: var(--text); }
+.navigation-sidebar .navigation-row:hover { background: var(--hover); color: var(--text); border-radius: var(--radius-control); }
 .navigation-sidebar .navigation-row[data-selected="true"] { color: var(--text); background: var(--selected); border-radius: var(--radius-control); }
 .navigation-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .navigation-sidebar > footer { flex: none; padding-top: var(--space-2); }
@@ -38,7 +38,7 @@
 .navigation-info { padding: var(--space-6); overflow: auto; height: 100%; }
 .navigation-info p { max-width: 70ch; color: var(--text-secondary); }
 .navigation-info h2 { font-size: var(--type-title); font-weight: var(--weight-title); }
-.navigation-dialog { width: min(560px, calc(100vw - var(--space-8))); max-height: calc(100dvh - var(--space-8)); overflow: auto; margin: auto; padding: var(--space-6); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); background: var(--surface); color: var(--text); box-shadow: var(--elevation-panel); }
+.navigation-dialog { width: min(560px, calc(100vw - var(--space-8))); max-height: calc(100dvh - var(--space-8)); overflow: auto; margin: auto; padding: var(--space-6); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); background: var(--surface); color: var(--text); box-shadow: var(--elevation-overlay); }
 .navigation-dialog::backdrop { background: rgb(0 0 0 / 32%); }
 .navigation-dialog > header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .navigation-dialog h2 { margin: 0; font-size: var(--type-title); font-weight: var(--weight-title); }
@@ -51,7 +51,7 @@
 .recovery-notice button { padding: var(--space-1) var(--space-2); color: var(--text); background: transparent; border: 1px solid var(--border); border-radius: var(--radius-control); cursor: pointer; }
 @media (max-width: 760px) { .recovery-notice { position: absolute; z-index: 20; right: var(--space-3); top: 92px; max-width: calc(100vw - 90px); padding: var(--space-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-control); } }
 .command-results { max-height: min(50vh, 440px); overflow-y: auto; padding: var(--space-1); margin-top: var(--space-3); }
-.command-results button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 0; gap: var(--space-3); text-align: left; border: 0; background: transparent; padding: var(--space-3); }
+.command-results button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-width: 0; min-height: var(--menu-row-height); gap: var(--space-3); text-align: left; border: 0; background: transparent; padding: var(--space-2) var(--space-3); }
 .command-results button > span { min-width: 0; display: grid; }
 .command-results button > span > span, .command-results small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .command-results button[aria-selected="true"] { background: var(--selected); }

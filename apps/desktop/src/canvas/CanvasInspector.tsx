@@ -14,6 +14,7 @@ import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import './inspector.css'
 import { useModalFocus } from '../accessibility/useModalFocus.js'
 import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
+import { StatusLabel } from '../appearance/StatusLabel.js'
 
 export function CanvasInspector({ projectId, onClose, flush, onExecute }: { projectId: string; onClose: () => void; flush: () => Promise<void>; onExecute: (request: ExecuteWithSource) => void }) {
   const editor = useEditor()
@@ -108,7 +109,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
         <button type="button" disabled={!editable || !editor.structure.nodes.some(item => ids.includes(item.id) && item.frameId)} onClick={() => editor.runCommand('canvas.detach')}>Remove from Frame</button>
         <button type="button" disabled={!editable} onClick={() => editor.runCommand('canvas.remove')}>Delete selection from Canvas</button>
       </> : edge ? <ConnectionSettings key={edge.id} projectId={projectId} edgeId={edge.id} /> : node ? <>
-        <dl className="inspector-properties"><dt>Status</dt><dd>{runtime?.status ?? (node.type === 'nodus' ? node.data.operationalStatus.toLowerCase() : 'Visual group')}</dd><dt>Position</dt><dd>{Math.round(node.position.x)}, {Math.round(node.position.y)}</dd><dt>Size</dt><dd>{Math.round(node.width ?? 0)} × {Math.round(node.height ?? 0)}</dd></dl>
+        <div className="inspector-summary"><StatusLabel value={runtime?.status ?? (node.type === 'nodus' ? node.data.operationalStatus : 'Visual group')} /><details className="inspector-technical"><summary>Geometry</summary><dl className="inspector-properties"><dt>Position</dt><dd>{Math.round(node.position.x)}, {Math.round(node.position.y)}</dd><dt>Size</dt><dd>{Math.round(node.width ?? 0)} × {Math.round(node.height ?? 0)}</dd></dl></details></div>
         {node.type === 'nodus' ? <>
           <p className="inspector-hint">{node.data.detail}</p>
           {nodeType === 'BROWSER' ? <BrowserInspector key={node.id} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? <ContextInspector key={node.id} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} /> : <>
