@@ -26,13 +26,14 @@ interface InspectorProps {
   readonly node: Pick<Node, 'id' | 'type'>
   readonly onClose: () => void
   readonly embedded?: boolean | undefined
+  readonly focus?: boolean | undefined
   readonly handoffDestinations?: readonly Pick<Node, 'id' | 'type'>[] | undefined
   readonly onConnectionChanged?: ((connection: Connection) => void) | undefined
   readonly onExecute?: ((request: ExecuteWithSource) => void) | undefined
 }
 
-function InspectorFrame({ node, projectId, onClose, children, embedded, handoffDestinations, onConnectionChanged, onExecute }: InspectorProps & { readonly children: React.ReactNode }) {
-  if (embedded) return <>{children}<ContextHandoff availableDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} projectId={projectId} nodeId={node.id} /></>
+function InspectorFrame({ node, projectId, onClose, children, embedded, focus, handoffDestinations, onConnectionChanged, onExecute }: InspectorProps & { readonly children: React.ReactNode }) {
+  if (embedded) return <>{children}{focus ? <details className="focus-context-disclosure"><summary>Sources and Handoff</summary><ContextHandoff availableDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} projectId={projectId} nodeId={node.id} /></details> : <ContextHandoff availableDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} projectId={projectId} nodeId={node.id} />}</>
   return (
     <aside className="context-inspector" aria-label={`${node.type.toLowerCase()} inspector`}>
       <header className="context-inspector__header">
@@ -68,10 +69,50 @@ function FileTree({ entries, pending, onToggle }: {
   ))}</ul>
 }
 
-function FilesInspector({ projectId, node, onClose, embedded, handoffDestinations, onConnectionChanged }: InspectorProps) {
+function focusFileList(entries: readonly WorkspaceEntry[]): WorkspaceEntry[] {
+  return entries.flatMap(entry => entry.kind === 'FILE' ? [entry] : focusFileList(entry.children))
+}
+
+function FocusDirectory({ entry, depth, activePath, pending, onActivate, onToggle }: {
+  readonly entry: WorkspaceEntry
+  readonly depth: number
+  readonly activePath: string | null
+  readonly pending: string | null
+  readonly onActivate: (path: string) => void
+  readonly onToggle: (entry: WorkspaceEntry) => void
+}) {
+  const [open, setOpen] = useState(depth < 2 || activePath?.startsWith(`${entry.path}/`) === true)
+  useEffect(() => { if (activePath?.startsWith(`${entry.path}/`)) setOpen(true) }, [activePath, entry.path])
+  return <details open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <summary title={entry.path}><ChevronRight size={14} /><Folder size={15} /><span>{entry.name}</span></summary>
+    <FocusFileTree entries={entry.children} depth={depth + 1} activePath={activePath} pending={pending} onActivate={onActivate} onToggle={onToggle} />
+  </details>
+}
+
+function FocusFileTree({ entries, depth, activePath, pending, onActivate, onToggle }: {
+  readonly entries: readonly WorkspaceEntry[]
+  readonly depth: number
+  readonly activePath: string | null
+  readonly pending: string | null
+  readonly onActivate: (path: string) => void
+  readonly onToggle: (entry: WorkspaceEntry) => void
+}) {
+  return <ul className="files-focus__tree-list">{entries.map(entry => <li key={entry.path}>
+    {entry.kind === 'DIRECTORY' ? <FocusDirectory entry={entry} depth={depth} activePath={activePath} pending={pending} onActivate={onActivate} onToggle={onToggle} /> : <div className="files-focus__row" data-active={entry.path === activePath}>
+      <button className="files-focus__file" type="button" aria-current={entry.path === activePath ? 'true' : undefined} title={entry.path} onClick={() => onActivate(entry.path)}><File size={15} /><span>{entry.name}</span>{entry.gitStatus !== 'CLEAN' ? <small>{entry.gitStatus.toLowerCase()}</small> : null}</button>
+      <label title="Include this file as a Source"><input aria-label={`Use ${entry.path} as Source`} checked={entry.selected} disabled={pending !== null} onChange={() => onToggle(entry)} type="checkbox" /><span>Source</span></label>
+    </div>}
+  </li>)}</ul>
+}
+
+function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDestinations, onConnectionChanged }: InspectorProps) {
   const [entries, setEntries] = useState<readonly WorkspaceEntry[]>([])
   const [pending, setPending] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [activePath, setActivePath] = useState<string | null>(null)
+  const [preview, setPreview] = useState<{ path: string; text: string; truncated: boolean } | null>(null)
+  const [previewError, setPreviewError] = useState<string | null>(null)
+  const [previewPending, setPreviewPending] = useState(false)
   const load = useCallback(async () => {
     if (!window.nodus) return
     try { setEntries(await window.nodus.context.filesSnapshot(projectId, node.id)); setError(null) }
@@ -82,8 +123,26 @@ function FilesInspector({ projectId, node, onClose, embedded, handoffDestination
     const count = (items: readonly WorkspaceEntry[]): number => items.reduce((sum, item) => sum + (item.selected ? 1 : 0) + count(item.children), 0)
     return count(entries)
   }, [entries])
+  const files = useMemo(() => focusFileList(entries), [entries])
+  const activeFile = files.find(entry => entry.path === activePath) ?? files.find(entry => entry.selected) ?? files[0] ?? null
+  const activate = (path: string) => { setActivePath(path); setPreview(null); setPreviewError(null) }
+  const loadPreview = async () => {
+    if (!window.nodus || !activeFile?.selected || previewPending) return
+    setPreviewPending(true); setPreviewError(null)
+    try {
+      const sources = await window.nodus.context.listSources(projectId)
+      const source = sources.find(value => value.type === 'FILE' && value.selected && value.locator.path === activeFile.path && !value.locator.range)
+      if (!source) throw new Error('Selected file has no matching full-file Source. Re-select it in the tree to register one.')
+      const compilation = await window.nodus.context.compileSources(projectId, [source.id])
+      const item = compilation.selections.find(value => value.id === source.id)
+      if (!item) throw new Error(`Selected Source preview unavailable: ${compilation.excluded[0]?.reasonCode ?? 'SOURCE_UNAVAILABLE'}`)
+      setPreview({ path: activeFile.path, text: item.content.slice(0, 50_000), truncated: item.content.length > 50_000 })
+    } catch (cause) { setPreviewError(cause instanceof Error ? cause.message : 'Selected Source preview unavailable') }
+    finally { setPreviewPending(false) }
+  }
   const toggle = async (entry: WorkspaceEntry) => {
     if (!window.nodus) return
+    setPreview(null); setPreviewError(null)
     setPending(entry.path)
     try {
       const selected = !entry.selected
@@ -96,11 +155,27 @@ function FilesInspector({ projectId, node, onClose, embedded, handoffDestination
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Selection could not be changed') }
     finally { setPending(null) }
   }
-  return <InspectorFrame embedded={embedded} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} node={node} projectId={projectId} onClose={onClose}>
+  return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} node={node} projectId={projectId} onClose={onClose}>
+    {focus ? <section className="files-focus" aria-label="Files workspace">
+      <header><strong>Workspace files</strong><span>{selected} selected as Source</span></header>
+      {error ? <p className="inspector-error" role="status">{error}</p> : null}
+      <div className="files-focus__workspace">
+        <nav aria-label="Workspace files" className="files-focus__tree">{entries.length ? <FocusFileTree entries={entries} depth={0} activePath={activeFile?.path ?? null} pending={pending} onActivate={activate} onToggle={(entry) => void toggle(entry)} /> : <p className="inspector-empty">No files available in this workspace.</p>}</nav>
+        <section className="files-focus__detail" aria-label="Selected file">{activeFile ? <>
+          <header><span><File size={18} /><strong title={activeFile.path}>{activeFile.name}</strong></span><small>{activeFile.gitStatus.toLowerCase()}</small></header>
+          <p className="files-focus__path" title={activeFile.path}>{activeFile.path}</p>
+          <p>{activeFile.selected ? 'Selected as a Source. Preview its current UTF-8 context only when requested.' : 'Not selected as a Source. Select it in the tree to include its context.'}</p>
+          {activeFile.selected ? <button type="button" disabled={previewPending} onClick={() => void loadPreview()}>{previewPending ? 'Loading selected Source' : 'Preview selected Source'}</button> : null}
+          {previewError ? <p className="inspector-error" role="status">{previewError}</p> : null}
+          {preview?.path === activeFile.path ? <section aria-label="Selected Source preview" className="files-focus__preview"><span>Current selected Source · UTF-8 text{preview.truncated ? ' · first 50,000 characters' : ''}</span><pre>{preview.text}</pre></section> : <p className="files-focus__unavailable">A general file viewer or diff is not available in this Focus surface. Git status and Source selection remain available.</p>}
+        </> : <p className="inspector-empty">Choose a file in the tree to inspect its identity and Source status.</p>}</section>
+      </div>
+    </section> : <>
     <div className="inspector-meta"><span>Workspace files</span><strong>{selected} selected</strong></div>
     {error ? <p className="inspector-error" role="status">{error}</p> : null}
     {entries.length ? <FileTree entries={entries} pending={pending} onToggle={(entry) => void toggle(entry)} />
       : <p className="inspector-empty">No files available in this workspace.</p>}
+    </>}
   </InspectorFrame>
 }
 
@@ -241,7 +316,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
   </section>
 }
 
-function NoteInspector({ projectId, node, onClose, embedded, handoffDestinations, onConnectionChanged, onExecute }: InspectorProps) {
+function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDestinations, onConnectionChanged, onExecute }: InspectorProps) {
   const continuity = useSessionContext()
   const [initialDraft] = useState(() => continuity?.getVisual()?.noteDrafts[node.id])
   const [baseVersion, setBaseVersion] = useState<number | null>(initialDraft?.baseVersion ?? null)
@@ -290,18 +365,25 @@ function NoteInspector({ projectId, node, onClose, embedded, handoffDestinations
   }
   const checklist = checklistItems(markdown)
   const executionEntry = note ? noteExecutionEntry(note, markdown) : null
-  return <InspectorFrame embedded={embedded} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} node={node} projectId={projectId} onClose={onClose}>
-    <div className="inspector-meta"><span>Markdown</span><strong>v{note?.version ?? 0}</strong></div>
-    {error ? <p className="inspector-error" role="status">{error}</p> : null}
-    <textarea aria-label="Note Markdown" className="note-editor" disabled={loading} onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }} placeholder="# Note" spellCheck="false" value={markdown} />
-    <button className="inspector-primary" disabled={saving || loading} onClick={() => void save()} type="button"><Save size={14} />{saving ? 'Saving' : 'Save note'}</button>
-    {note && markdown === note.markdown ? <ExecutionPanel note={note} projectId={projectId} /> : null}
-    {executionEntry && onExecute ? <button className="inspector-primary" type="button" onClick={() => onExecute(executionEntry)}>Execute with...</button> : null}
-    {checklist.length ? <section className="checklist"><h3>Checklist</h3>{checklist.map((item) => (
+  const editor = <textarea aria-label="Note Markdown" className="note-editor" disabled={loading} onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }} placeholder="# Note" spellCheck="false" value={markdown} />
+  const saveButton = <button className="inspector-primary" disabled={saving || loading} onClick={() => void save()} type="button"><Save size={14} />{saving ? 'Saving' : 'Save note'}</button>
+  const execution = <>{note && markdown === note.markdown ? <ExecutionPanel note={note} projectId={projectId} /> : null}
+    {executionEntry && onExecute ? <button className="inspector-primary" type="button" onClick={() => onExecute(executionEntry)}>Execute with...</button> : null}</>
+  const checklistView = checklist.length ? <section className="checklist" aria-label="Note checklist"><h3>Checklist</h3>{checklist.map((item) => (
       <button disabled={!note || saving || markdown !== note.markdown} key={item.line} onClick={() => void toggle(item.line)} type="button">
         {item.checked ? <CheckSquare size={15} /> : <Square size={15} />}<span>{item.label || `Line ${item.line + 1}`}</span>
       </button>
-    ))}</section> : null}
+    ))}</section> : null
+  return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} node={node} projectId={projectId} onClose={onClose}>
+    {focus ? <section className="note-focus" aria-label="Note workspace">
+      <header className="note-focus__toolbar"><span><strong>Markdown note</strong><small>v{note?.version ?? 0} · local draft preserved</small></span>{saveButton}</header>
+      {error ? <p className="inspector-error" role="status">{error}</p> : null}
+      <div className="note-focus__workspace"><section className="note-focus__editor" aria-label="Markdown editor">{editor}</section><aside className="note-focus__side">{checklistView ?? <p className="inspector-empty">No checklist items in this note.</p>}<details className="note-focus__execution"><summary>Execution settings</summary>{execution}</details></aside></div>
+    </section> : <>
+      <div className="inspector-meta"><span>Markdown</span><strong>v{note?.version ?? 0}</strong></div>
+      {error ? <p className="inspector-error" role="status">{error}</p> : null}
+      {editor}{saveButton}{execution}{checklistView}
+    </>}
   </InspectorFrame>
 }
 

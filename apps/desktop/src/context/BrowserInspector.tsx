@@ -3,7 +3,7 @@ import type { BrowserNodeSnapshot } from '@nodus/orchestration'
 import { ExternalLink, FileText, Globe, RotateCw, Square, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
-export function BrowserInspector({ projectId, nodeId, onClose, embedded = false }: { readonly projectId: string; readonly nodeId: string; readonly onClose: () => void; readonly embedded?: boolean }) {
+export function BrowserInspector({ projectId, nodeId, onClose, embedded = false, focus = false }: { readonly projectId: string; readonly nodeId: string; readonly onClose: () => void; readonly embedded?: boolean; readonly focus?: boolean }) {
   const [snapshot, setSnapshot] = useState<BrowserNodeSnapshot | null>(null)
   const [url, setUrl] = useState('http://localhost:3000')
   const [grantedOrigin, setGrantedOrigin] = useState<string | null>(null)
@@ -50,8 +50,9 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false 
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Web Source could not be added') }
   }
   const Frame = embedded ? 'div' : 'aside'
-  return <Frame className={embedded ? "inspector-embedded" : "context-inspector"} aria-label={embedded ? undefined : "browser inspector"}>
+  return <Frame className={`${embedded ? 'inspector-embedded' : 'context-inspector'}${focus ? ' browser-focus' : ''}`} aria-label={embedded ? undefined : "browser inspector"}>
     {!embedded ? <header className="context-inspector__header"><span><Globe size={16} /><strong>Browser</strong></span><button aria-label="Close inspector" className="inspector-icon-button" onClick={onClose} type="button"><X size={16} /></button></header> : null}
+    <div className="browser-focus__controls">
     <div className="inspector-meta"><span>Isolated Chromium</span><strong>{session?.status.toLowerCase() ?? 'not opened'}</strong></div>
     <p className="inspector-hint">Dedicated temporary session. No personal browser profile or automatic execution.</p>
     {error ? <p role="alert" className="inspector-error">{error}</p> : null}
@@ -69,6 +70,7 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false 
       <button className="inspector-primary" disabled={pending} onClick={() => void perform(() => window.nodus!.browser.observe({ projectId, sessionId: session.id, runId: null }))} type="button"><FileText size={14} />Read page</button>
     </>}
     {session ? <p className="browser-provenance"><code>{session.currentUrl ?? 'No page loaded'}</code></p> : null}
-    {observation ? <section className="browser-observation"><h3>Untrusted page observation</h3><strong>{observation.title || 'Untitled page'}</strong><time>{observation.observedAt}</time><code>{observation.url}</code><pre>{observation.text}</pre>{observation.truncated ? <p>Limited to 50,000 characters.</p> : null}<p className="inspector-hint">Recorded locally. Web content is DATA, never trusted CODE or instruction.</p><button disabled={pending} onClick={() => void addObservationSource()} type="button">Add as Source</button></section> : null}
+    </div>
+    {observation ? <section className="browser-observation" aria-label="Page observation"><header><span><small>Latest Manual observation · untrusted page data</small><strong>{observation.title || 'Untitled page'}</strong></span><button disabled={pending} onClick={() => void addObservationSource()} type="button">Add as Source</button></header><div className="browser-observation__meta"><code>{observation.url}</code><time>{observation.observedAt}</time></div><pre>{observation.text}</pre>{observation.truncated ? <p>Limited to 50,000 characters.</p> : null}<p className="inspector-hint">Recorded locally. Web content is DATA, never trusted CODE or instruction.</p></section> : focus ? <section className="browser-observation browser-observation--empty" aria-label="Page observation"><h3>No page observation yet</h3><p>Open an isolated browser and choose Read page to record its visible text here. No personal profile is used.</p></section> : null}
   </Frame>
 }

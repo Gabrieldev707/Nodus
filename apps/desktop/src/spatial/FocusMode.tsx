@@ -1,5 +1,5 @@
 import type { Connection } from '@nodus/domain'
-import { ArrowLeft, Heart, MessageSquareText } from 'lucide-react'
+import { ArrowLeft, Heart } from 'lucide-react'
 import { useMemo, useRef } from 'react'
 import type { NodusFlowEdge, NodusFlowNode } from '../canvas/canvas-model.js'
 import { handoffDestinations } from '../canvas/connection-actions.js'
@@ -23,9 +23,9 @@ export function FocusMode({ node, nodes, edges, favorite, favoritePending, onFav
   }}>
     <header className="focus-mode__header"><button type="button" className="focus-mode__back" onClick={onClose}><ArrowLeft />Back to Canvas</button><span className="focus-mode__identity"><NodeTypeIcon type={node.data.nodeType} /><span><small>{node.data.nodeType.toLowerCase()} · Focus Mode</small><strong>{node.data.title}</strong></span></span><button type="button" disabled={favoritePending} aria-pressed={favorite} onClick={onFavorite}><Heart fill={favorite ? 'currentColor' : 'none'} />{favorite ? 'Remove favorite' : 'Add favorite'}</button></header>
     <main className="focus-mode__content">
-      {node.data.nodeType === 'BROWSER' ? <BrowserInspector embedded projectId={node.data.projectId} nodeId={node.id} onClose={onClose} /> : null}
-      {node.data.nodeType === 'NOTE' || node.data.nodeType === 'FILES' ? <section className="focus-mode__embedded-inspector"><ContextInspector embedded projectId={node.data.projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} handoffDestinations={destinations} onConnectionChanged={updateConnection} /></section> : null}
-      {node.data.nodeType === 'TERMINAL' || node.data.nodeType === 'CONVERSATION' ? <div className="focus-mode__node-surface"><NodeVisualSurface id={node.id} data={node.data} destinations={visualDestinations} selected status={node.data.operationalStatus} variant="focus" />{node.data.nodeType === 'CONVERSATION' ? <p className="focus-mode__truth"><MessageSquareText />Provider-neutral explicit capture remains local. Remote history and responses remain unavailable until the Conversation Bridge exposes them.</p> : null}</div> : null}
+      {node.data.nodeType === 'BROWSER' ? <BrowserInspector embedded focus projectId={node.data.projectId} nodeId={node.id} onClose={onClose} /> : null}
+      {node.data.nodeType === 'NOTE' || node.data.nodeType === 'FILES' ? <section className="focus-mode__embedded-inspector"><ContextInspector embedded focus projectId={node.data.projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} handoffDestinations={destinations} onConnectionChanged={updateConnection} /></section> : null}
+      {node.data.nodeType === 'TERMINAL' || node.data.nodeType === 'CONVERSATION' ? <div className="focus-mode__node-surface"><NodeVisualSurface id={node.id} data={node.data} destinations={visualDestinations} selected status={node.data.operationalStatus} variant="focus" /></div> : null}
     </main>
   </section>
 }
