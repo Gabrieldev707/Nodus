@@ -1,5 +1,7 @@
 ﻿/* EV3 layout composes EV1 primitives/tokens; no independent palette or density. */
 .canvas-flow-surface { position: absolute; inset: 0; }
+/* Keep the full SVG/node viewport composited while its transform changes on pan. */
+.canvas-flow-surface .react-flow__viewport { will-change: transform; }
 /* Cache the complete transformed node (including ports), not just its inner card.
    Paired native measurements retain all content and avoid repainting every glyph
    during viewport pan. React Flow still culls nodes outside the viewport. */

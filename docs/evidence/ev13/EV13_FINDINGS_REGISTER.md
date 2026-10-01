@@ -1,5 +1,19 @@
 # EV13 Findings Register
 
+## EV13-E disposition overlay (2026-10-01)
+
+This overlay does not rewrite Phase 0 findings or reopen EV13-A–D. Current scoped renderer results are in `e/EV13_E_CLOSURE.md`; exact raw-file hashes and local/versioned evidence boundary are in `e/EV13_E_DURABLE_EVIDENCE.md`.
+
+| Finding | EV13-E disposition |
+| --- | --- |
+| EV13-I-006 current performance evidence | **CLOSED for EV13-E renderer scope**: preregistered current-code baseline and controlled 100/200 + 320/640 results exist. Native EV4/EV12 certification remains open. |
+| EV13-I-007 node selector cost | **NON-BLOCKING / NO SPECULATIVE CHANGE**: move diagnostics observed one moved custom node, no unrelated custom-node/edge renders, and connected-edge geometry proportional to degree four; XYFlow internal traversal was not exclusively attributed or optimized. |
+| EV13-I-008 connection hot path | **CLOSED for EV13-E renderer scope**: geometric rejection and exact occlusion-state reuse retained target/320 masks; stress preview ~43.92 fps and scoped tests passed. |
+| EV13-I-009 App render boundary | **CLOSED for EV13-E renderer scope**: bounded PTY surrogate, Activity, notifications, real Usage polls with mounted Canvas and 200-process refresh showed zero unrelated Canvas node/edge renders. Native event/process behavior remains unmeasured. |
+| EV13-I-010 large data | **MEASURED / NON-BLOCKING UX_DEBT**: Usage 500, Notification Center 500 (valid 711 ms initial-mount tail), Files 1,000, Sources 200 visible plus hidden duplicate. No numeric bulk-mount budget or unsupported virtualization was invented. |
+
+`PERF_01_DECISION_RULE=UNDERSPECIFIED` is a specification-quality finding for EV14 preregistration, not a waiver or a changed 100 ms target. The human accepted only EV13-E's latest controlled all-five-under-100 series. Earlier valid 115.7 ms and Canvas misses remain historical evidence. No new EV13-E Critical/Important implementation blocker was found in the final scoped audit.
+
 Baseline: `576ccafee16ca8afd1127e8c345adc09b17471e5`
 
 Phase: 0 audit only

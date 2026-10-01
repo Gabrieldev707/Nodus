@@ -57,6 +57,17 @@ describe('EV3 spatial commands', () => {
     expect(snapped.guides.x).toBe(400)
     expect(snapPosition(fixture(), 'n0', { x: 390, y: 900 }, 2).guides.x).toBeUndefined()
   })
+  it('scans large snap candidates without a quadratic walk over structure nodes', () => {
+    const initial = fixture()
+    const nodes = Array.from({ length: 320 }, (_, index) => ({ ...initial.nodes[0]!, id: `n${index}`, position: { x: index * 400, y: index * 70 } }))
+    let elementReads = 0
+    const structure: CanvasStructure = { ...initial, nodes: new Proxy(nodes, { get(target, key, receiver) {
+      if (typeof key === 'string' && /^\d+$/.test(key)) elementReads++
+      return Reflect.get(target, key, receiver)
+    } }) }
+    expect(snapPosition(structure, 'n0', { x: 395, y: 900 }, 1).position.x).toBe(400)
+    expect(elementReads).toBeLessThan(5000)
+  })
   it('membership expands spatial containment and frame resize cannot hide children', () => {
     const grouped = assignFrame(createFrame(fixture(), ['n0'], 'f', 'Context'), ['n2'], 'f')
     const frame = grouped.frames[0]!

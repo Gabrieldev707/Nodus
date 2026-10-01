@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { acquireConnectionTarget, beginConnectionGesture, clearConnectionGesture, connectionPreviewOcclusionRect, connectionPreviewPath, updateConnectionGesture } from './connection-gesture.js'
+import { acquireConnectionTarget, beginConnectionGesture, clearConnectionGesture, connectionPreviewOcclusionRect, connectionPreviewPath, sameConnectionOcclusions, updateConnectionGesture } from './connection-gesture.js'
 
 const nodes = [
   { id: 'source', position: { x: 0, y: 0 }, size: { width: 200, height: 100 } },
@@ -36,6 +36,14 @@ describe('forgiving deterministic connection gesture', () => {
   it('uses stable id ordering when overlapping compatible targets are equally near', () => {
     const overlapping = [...nodes, { id: 'near-0', position: { x: 300, y: 0 }, size: { width: 200, height: 100 } }]
     expect(acquireConnectionTarget({ sourceId: 'source', pointer: { x: 300, y: 50 }, nodes: overlapping, viewport: { x: 0, y: 0, zoom: 1 }, radiusPx: 64, compatible: () => true })?.id).toBe('near-0')
+  })
+
+  it('checks compatibility only for geometrically nearby targets in a large workspace', () => {
+    const large = Array.from({ length: 320 }, (_, index) => ({ id: `n${index}`, position: { x: index * 350, y: 0 }, size: { width: 200, height: 100 } }))
+    let compatibilityChecks = 0
+    const target = acquireConnectionTarget({ sourceId: 'n0', pointer: { x: 350, y: 50 }, nodes: large, viewport: { x: 0, y: 0, zoom: 1 }, radiusPx: 64, compatible: () => { compatibilityChecks++; return true } })
+    expect(target?.id).toBe('n1')
+    expect(compatibilityChecks).toBe(1)
   })
 
   it('clears source, pointer and acquired target after cancellation', () => {
@@ -78,5 +86,11 @@ describe('forgiving deterministic connection gesture', () => {
       { left: 100, top: 50 },
       { left: 500, top: 250, right: 800, bottom: 460 },
     )).toEqual({ x: 399, y: 199, width: 302, height: 212 })
+  })
+  it('reuses occlusion state only when every measured rectangle is unchanged', () => {
+    const first = [{ x: 1, y: 2, width: 3, height: 4 }, { x: 5, y: 6, width: 7, height: 8 }]
+    expect(sameConnectionOcclusions(first, first.map(rect => ({ ...rect })))).toBe(true)
+    expect(sameConnectionOcclusions(first, [{ ...first[0]!, width: 4 }, first[1]!])).toBe(false)
+    expect(sameConnectionOcclusions(first, first.slice(0, 1))).toBe(false)
   })
 })
