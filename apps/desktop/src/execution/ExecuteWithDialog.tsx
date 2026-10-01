@@ -6,6 +6,8 @@ import { ExecutorGlyph } from '../icons.js'
 import { availableAiProfiles, executorChoices, type ExecutionCatalog, type PrimaryExecutorId } from './run-presentation.js'
 
 export interface ExecuteWithSource {
+  /** UI-only completion ownership; never part of the execution source sent to IPC. */
+  readonly onStarted?: () => void
   readonly source: StructuredRunSource
   readonly instruction: string
   readonly label: string

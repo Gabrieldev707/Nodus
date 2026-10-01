@@ -1,5 +1,7 @@
 ﻿/* EV3 layout composes EV1 primitives/tokens; no independent palette or density. */
 .canvas-flow-surface { position: absolute; inset: 0; }
+/* Keep the full SVG/node viewport composited while its transform changes on pan. */
+.canvas-flow-surface .react-flow__viewport { will-change: transform; }
 /* Cache the complete transformed node (including ports), not just its inner card.
    Paired native measurements retain all content and avoid repainting every glyph
    during viewport pan. React Flow still culls nodes outside the viewport. */
@@ -61,15 +63,22 @@
 .connection-inspector label { display: grid; gap: var(--space-1); }
 .connection-inspector p { font-size: var(--type-meta); color: var(--text-secondary); }
 .canvas-node { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
-.canvas-node__header { position: relative; z-index: 2; }
+.canvas-node__header { position: relative; z-index: 2; padding-bottom: var(--space-2); border-bottom: 1px solid var(--border); }
+.canvas-node__icon { border-color: var(--border-strong); }
+.canvas-node[data-node-type="conversation"] .canvas-node__icon { border-radius: 10px 10px 10px 3px; }
+.canvas-node[data-node-type="terminal"] .canvas-node__icon { border-radius: 3px; border-bottom-width: 2px; }
+.canvas-node[data-node-type="note"] .canvas-node__icon { border-left-width: 3px; }
+.canvas-node[data-node-type="files"] .canvas-node__icon { border-top-width: 3px; }
+.canvas-node[data-node-type="diagram"] .canvas-node__icon { border-style: dashed; }
+.canvas-node[data-node-type="browser"] .canvas-node__icon { border-top-width: 3px; border-radius: 3px 3px var(--radius-control) var(--radius-control); }
 .node-silhouette { display: grid; min-height: 0; margin: var(--space-3) 0; padding: var(--space-3); align-content: center; justify-items: center; gap: var(--space-2); overflow: hidden; color: var(--text-secondary); background: var(--canvas); border: 1px solid var(--border); border-radius: var(--radius-control); font-size: var(--type-meta); }
 .node-silhouette small { color: var(--text-muted); font-family: var(--font-mono); }
 .node-silhouette--terminal { justify-items: start; background-image: repeating-linear-gradient(0deg, transparent 0 14px, color-mix(in srgb, var(--border) 30%, transparent) 14px 15px); font-family: var(--font-mono); }
-.node-silhouette--conversation { grid-template-columns: auto 1fr; justify-items: start; border-radius: 14px 14px 14px 4px; }
+.node-silhouette--conversation { grid-template-columns: auto 1fr; justify-items: start; border-radius: var(--radius-panel) var(--radius-panel) var(--radius-panel) 4px; }
 .node-silhouette--note { justify-items: start; background-image: repeating-linear-gradient(0deg, transparent 0 17px, var(--border) 17px 18px); }
 .node-silhouette--files { grid-template-columns: auto 1fr; justify-items: start; border-left: 3px solid var(--border-strong); }
 .node-silhouette--diagram { background-image: radial-gradient(circle, var(--border-strong) 1px, transparent 1px); background-size: 12px 12px; }
-.node-silhouette--browser { grid-template-columns: auto 1fr; justify-items: start; border-top: 5px solid var(--border-strong); }
+.node-silhouette--browser { grid-template-columns: auto 1fr; justify-items: start; border-top: 4px solid var(--border-strong); }
 .node-visual { display: grid; min-width: 0; min-height: 0; grid-template-rows: auto minmax(0, 1fr); margin: var(--space-2) calc(-1 * var(--space-2)) var(--space-2); overflow: hidden; background: var(--canvas); border: 1px solid var(--border); border-radius: var(--radius-control); }
 .node-tabs { display: flex; min-width: 0; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
 .node-tabs button { flex: none; min-height: 26px; padding: 0 var(--space-2); color: var(--text-muted); background: transparent; border: 0; border-bottom: 2px solid transparent; font-size: var(--type-meta); cursor: pointer; }
@@ -127,5 +136,6 @@
 .node-browser__page small { color: var(--text-muted); font-size: 8px; }
 .react-flow__nodesselection-rect, .react-flow__selection { border-color: var(--text-secondary) !important; background: color-mix(in srgb, var(--text) 5%, transparent) !important; }
 @media (max-width: 1200px) { .canvas-toolbar button span { display: none; } .canvas-workspace .canvas-toolbar { bottom: var(--space-3); } .canvas-minimap { width: 140px; height: 100px; } }
-@media (max-width: 800px) { .canvas-save-status { display: none; } .canvas-minimap-region { bottom: calc(var(--control-height) + var(--space-8)); } }
+@media (max-width: 800px) { .canvas-save-status { top: auto; right: var(--space-3); bottom: var(--space-3); padding: 2px var(--space-1); background: var(--surface); border-radius: var(--radius-control); } .canvas-minimap-region { bottom: calc(var(--control-height) + var(--space-8)); } }
 @media (max-width: 800px) { .canvas-spatial-tools button { font-size: 0; } .canvas-spatial-tools button svg { width: var(--icon-default); height: var(--icon-default); } }
+@media (max-width: 680px) { .canvas-workspace .canvas-spatial-tools { left: auto; right: var(--space-3); transform: none; } }

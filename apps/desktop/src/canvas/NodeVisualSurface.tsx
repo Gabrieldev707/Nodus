@@ -2,21 +2,24 @@ import type { Terminal as XtermTerminalInstance } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
 import type { BrowserObservation, BrowserSession, Diagram, Note, TerminalSession, WorkspaceEntry } from '@nodus/domain'
 import { ArrowUp, File, Folder, Globe2, MessageSquareText, Network, NotebookPen, Plus, SlidersHorizontal, SquareTerminal } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { tabKeyIndex } from '../accessibility/keyboard.js'
 
 import type { NodusNodeData, OperationalStatus } from './canvas-model.js'
 import { configurationText, conversationTranscript, nodeTabs, previewDiagram, previewFiles, previewNote, terminalDimensions } from './node-visual-model.js'
 import { useDiagramFocus } from '../diagram/DiagramFocusContext.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
+import { SourcePanel } from '../context/SourcePanel.js'
+import { ContextHandoff } from '../context/ContextHandoff.js'
 
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
 interface Props { readonly id: string; readonly data: NodusNodeData; readonly destinations: readonly NodeDestination[]; readonly selected: boolean; readonly status: OperationalStatus; readonly variant?: 'node' | 'focus' }
 
-function Tabs({ type, active, onChange }: { type: NodusNodeData['nodeType']; active: string; onChange: (value: string) => void }) {
+function Tabs({ type, active, onChange, prefix }: { type: NodusNodeData['nodeType']; active: string; onChange: (value: string) => void; prefix: string }) {
   const values = nodeTabs(type)
   return <div className="node-tabs nodrag nopan" role="tablist" aria-label={`${type.toLowerCase()} views`}>
-    {values.map((value, index) => <button aria-selected={value === active} className="nodrag nopan" key={value} onClick={(event) => { event.stopPropagation(); onChange(value) }} onKeyDown={event => {
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? values.length - 1 : event.key === 'ArrowRight' ? (index + 1) % values.length : event.key === 'ArrowLeft' ? (index - 1 + values.length) % values.length : null
+    {values.map((value, index) => <button id={`${prefix}-tab-${index}`} aria-controls={`${prefix}-panel`} aria-selected={value === active} className="nodrag nopan" key={value} onClick={(event) => { event.stopPropagation(); onChange(value) }} onKeyDown={event => {
+      const next = tabKeyIndex(event.key, index, values.length)
       if (next === null) return; event.preventDefault(); event.stopPropagation(); onChange(values[next]!); (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus()
     }} role="tab" tabIndex={value === active ? 0 : -1} type="button">{value}</button>)}
   </div>
@@ -108,8 +111,8 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     const next = { providerId: provider, selection, instruction, destinationId }
     if (JSON.stringify(visual.conversationDrafts[id]) !== JSON.stringify(next)) activeContinuity.change({ conversationDrafts: { ...visual.conversationDrafts, [id]: next } })
   }, [continuity, destinationId, id, instruction, provider, selection])
-  if (active === 'Sources') return <TruthPanel title="Sources" text="Only explicit user selections become conversation sources." />
-  if (active === 'Handoffs') return <TruthPanel title="Handoffs" text={receipt ? `Ready Handoff ${receipt.slice(0, 8)} captured without dispatch.` : 'No explicit capture in this node view.'} />
+  if (active === 'Sources') return focus ? <div className="conversation-focus__secondary"><SourcePanel projectId={data.projectId} /></div> : <TruthPanel title="Sources" text="Only explicit user selections become conversation sources." />
+  if (active === 'Handoffs') return focus ? null : <TruthPanel title="Handoffs" text={receipt ? `Ready Handoff ${receipt.slice(0, 8)} captured without dispatch.` : 'No explicit capture in this node view.'} />
   const capture = async () => {
     const destination = destinations.find(item => item.id === destinationId)
     if (!window.nodus?.conversation || !destination || !provider.trim() || !selection.trim() || !instruction.trim()) return
@@ -124,7 +127,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     const transcript = conversationTranscript(selection)
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
-        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{configuredProvider || 'Conversation'}</strong><small>{configuredProvider ? 'Explicit capture only' : 'Not configured'}</small></span></span>
+        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{configuredProvider || 'Conversation'}</strong><small>Local selected excerpt · not live provider history</small></span></span>
         <button type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />Capture settings</button>
       </header>
       {contextOpen ? <aside className="conversation-focus__context" id={`conversation-context-${id}`} aria-label="Conversation capture settings">
@@ -133,13 +136,14 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
         <label><span>Destination</span><select aria-label="Conversation capture destination" onChange={event => setDestinationId(event.target.value)} value={destinationId}><option value="">No eligible destination</option>{destinations.map(destination => <option key={destination.id} value={destination.id}>{destination.title} · {destination.type.toLowerCase()}</option>)}</select></label>
       </aside> : null}
       <div className="conversation-focus__history" role="log" aria-label="Local conversation excerpt" aria-live="polite">
+        {transcript.length ? <p className="conversation-focus__provenance">Pasted selection from an external conversation</p> : null}
         {transcript.length ? transcript.map((entry, index) => <article className={`conversation-focus__message conversation-focus__message--${entry.role.toLowerCase()}`} key={`${entry.role}-${index}`}><small>{entry.role === 'EXCERPT' ? 'Selected excerpt' : entry.role === 'USER' ? 'User' : 'Assistant'}</small><p>{entry.text}</p></article>) : <div className="conversation-focus__empty"><MessageSquareText /><strong>No local excerpt yet</strong><p>Paste only the conversation text you selected. Nodus will keep it local and will not infer remote history or a provider response.</p></div>}
         {receipt ? <p className="conversation-focus__receipt" role="status">Explicit capture {receipt.slice(0, 8)} is ready for Handoff. Nothing was dispatched.</p> : null}
       </div>
       <footer className="conversation-focus__composer">
         <button type="button" className="conversation-focus__context-button" aria-label="Open capture settings" aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>Context</span></button>
-        <textarea aria-label="Explicit conversation selection" onChange={event => setSelection(event.target.value)} placeholder="Paste a selected conversation excerpt…" rows={1} value={selection} />
-        <button className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label="Capture selection" title="Capture selection"><ArrowUp size={16} /></button>
+        <textarea aria-label="Explicit conversation selection" onChange={event => setSelection(event.target.value)} placeholder="Paste a selected conversation excerpt…" rows={2} value={selection} />
+        <button className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label="Capture selection" title="Capture selection"><ArrowUp size={16} /><span>Capture</span></button>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
     </section>
@@ -190,6 +194,7 @@ function BrowserSurface({ id, projectId, active }: { id: string; projectId: stri
 }
 
 export function NodeVisualSurface({ id, data, destinations, selected, status, variant = 'node' }: Props) {
+  const tabId = useId()
   const [active, setActive] = useState(() => nodeTabs(data.nodeType)[0]!)
   useEffect(() => { setActive(nodeTabs(data.nodeType)[0]!) }, [data.nodeType])
   const silhouette = data.nodeType === 'TERMINAL' ? <><SquareTerminal size={18} /><code>$ project shell</code></>
@@ -200,10 +205,11 @@ export function NodeVisualSurface({ id, data, destinations, selected, status, va
             : <><Globe2 size={18} /><span>isolated browser</span></>
   if (!selected) return <div className={`node-silhouette node-silhouette--${data.nodeType.toLowerCase()}`}>{silhouette}<small>{status.toLowerCase()}</small></div>
   return <section className={`node-visual node-visual--${data.nodeType.toLowerCase()}${variant === 'focus' ? ' node-visual--focus' : ''}`} data-node-visual={data.nodeType}>
-    <Tabs type={data.nodeType} active={active} onChange={setActive} />
-    <div className="node-visual__content" role="tabpanel">
+    <Tabs type={data.nodeType} active={active} onChange={setActive} prefix={tabId} />
+    <div className="node-visual__content" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-tab-${nodeTabs(data.nodeType).indexOf(active)}`}>
       {data.nodeType === 'TERMINAL' ? <TerminalSurface active={active} id={id} projectId={data.projectId} /> : null}
       {data.nodeType === 'CONVERSATION' ? <ConversationSurface active={active} data={data} destinations={destinations} focus={variant === 'focus'} id={id} /> : null}
+      {data.nodeType === 'CONVERSATION' && variant === 'focus' ? <div className="conversation-focus__secondary conversation-focus__handoffs" hidden={active !== 'Handoffs'}><ContextHandoff availableDestinations={destinations} projectId={data.projectId} nodeId={id} /></div> : null}
       {data.nodeType === 'NOTE' ? <NoteSurface id={id} projectId={data.projectId} /> : null}
       {data.nodeType === 'FILES' ? <FilesSurface active={active} id={id} projectId={data.projectId} /> : null}
       {data.nodeType === 'DIAGRAM' ? <DiagramSurface active={active} id={id} projectId={data.projectId} title={data.title} /> : null}

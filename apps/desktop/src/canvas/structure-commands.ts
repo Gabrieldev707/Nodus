@@ -68,14 +68,17 @@ export function distributeItems(structure: CanvasStructure, ids: readonly string
   return items.reduce((result, item) => { const delta = cursor - item.position[coordinate]; cursor += item.size[dimension] + gap; return moveItems(result, [item.id], horizontal ? { x: delta, y: 0 } : { x: 0, y: delta }) }, structure)
 }
 export function snapPosition(structure: CanvasStructure, id: string, position: Point, zoom: number, excluded: readonly string[] = []) {
-  const item = all(structure).find(candidate => candidate.id === id)
+  const candidates = all(structure)
+  const item = candidates.find(candidate => candidate.id === id)
   const guides: { x?: number; y?: number } = {}; const snapped = { ...position }
   if (!item) return { position, guides }
+  const excludedIds = new Set(excluded)
+  const frameChildIds = new Set(structure.nodes.filter(node => node.frameId === id).map(node => node.id))
   for (const axis of ['x', 'y'] as const) {
     const dimension = axis === 'x' ? 'width' : 'height'
     let distance = 6 / zoom
-    for (const other of all(structure)) {
-      if (other.id === id || excluded.includes(other.id) || structure.nodes.some(node => node.id === other.id && node.frameId === id)) continue
+    for (const other of candidates) {
+      if (other.id === id || excludedIds.has(other.id) || frameChildIds.has(other.id)) continue
       for (const offset of [0, .5, 1]) for (const targetOffset of [0, .5, 1]) {
         const guide = other.position[axis] + other.size[dimension] * targetOffset
         const delta = guide - (position[axis] + item.size[dimension] * offset)

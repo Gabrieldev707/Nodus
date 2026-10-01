@@ -4,6 +4,7 @@ import { useStore } from 'zustand'
 import { NODE_MIN_SIZE } from '@nodus/domain/canvas-constants'
 
 import { NodeTypeIcon } from '../icons.js'
+import { StatusLabel } from '../appearance/StatusLabel.js'
 import type { NodusFlowNode } from './canvas-model.js'
 import { runtimeStatus } from './canvas-model.js'
 import { useEditor, useEditorSlice } from './EditorContext.js'
@@ -21,7 +22,7 @@ export const NodusNode = memo(function NodusNode({ id, data, selected }: NodePro
   const status = runtime ? runtimeStatus(runtime.status) : data.operationalStatus
   const renders = useRef(0); renders.current++
   return (
-    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={`${data.title} node`} data-render-count={renders.current}>
+    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={`${data.title} node`} data-node-type={data.nodeType.toLowerCase()} data-render-count={renders.current}>
       <NodeResizer
         color="var(--border-strong)"
         isVisible={selected && editing}
@@ -30,7 +31,7 @@ export const NodusNode = memo(function NodusNode({ id, data, selected }: NodePro
         onResizeStart={editor.beginGesture}
         onResizeEnd={editor.finishGesture}
       />
-      <Handle className="canvas-handle canvas-handle--target" type="target" position={Position.Left} />
+      <Handle className="canvas-handle canvas-handle--target" aria-hidden="true" tabIndex={-1} type="target" position={Position.Left} />
       <header className="canvas-node__header">
         <span className="canvas-node__icon"><NodeTypeIcon type={data.nodeType} /></span>
         <strong>{data.title}</strong>
@@ -38,11 +39,10 @@ export const NodusNode = memo(function NodusNode({ id, data, selected }: NodePro
       </header>
       <NodeVisualSurface data={data} destinations={destinations} id={id} selected={selected} status={status} />
       <footer>
-        <span className="status-mark" aria-hidden="true" />
-        <span>{runtime?.status.toLowerCase() ?? status.toLowerCase()}</span>
+        <StatusLabel value={runtime?.status ?? status} />
         {selected ? <span className="canvas-node__selected">Selected</span> : null}
       </footer>
-      <Handle className="canvas-handle canvas-handle--source" type="source" position={Position.Right} />
+      <Handle className="canvas-handle canvas-handle--source" aria-hidden="true" tabIndex={-1} type="source" position={Position.Right} />
     </article>
   )
 })

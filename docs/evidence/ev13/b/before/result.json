@@ -1,0 +1,215 @@
+{
+  "evidenceKind": "OFFLINE_DETERMINISTIC_RENDERER_NOT_NATIVE_CERTIFICATION",
+  "sourceBaseline": "b3ee75db2128d0f3bd0389f77028497c4d9870bc",
+  "recordedAt": "2026-09-29T16:57:34.408Z",
+  "browser": "153.0.8010.54",
+  "before": true,
+  "baseTheme": "system-light",
+  "labelCorrection": "Initial fixture used OS light scheme; six unmodified image files were renamed from graphite to system-light. The invalid True Black capture was excluded and preserved only in ignored local diagnostics.",
+  "scriptSha256": "7ace80ce3ab81db4598639eee127510ae07a44b75cacd1f6822beff3f28b8473",
+  "fixtureSha256LF": "05d40cdbbf09320957fbe31ab700ee834a035e2b4230cfe9f20e9c04d1f0b268",
+  "foundationSha256LF": "7cb35050638b33f47e52a4c11b811e41290f0fdcaf89f199741ccb394bd5f0b2",
+  "build": {
+    "./assets/index-CmSqsjVg.js": "77b8116f7a1177d61baff42f1f65b6ee9863d87191e1677f46a80fff5730286f",
+    "./assets/index-sLjpnsiX.css": "c6fb234a4290aaa0feb88bce7b10158ad191299f1fc5e75a1a7e82a2fa041963"
+  },
+  "results": [
+    {
+      "name": "1600: Canvas reservation and Inspector width",
+      "status": "PASS"
+    },
+    {
+      "name": "1600: navigation, modal, contextual controls and restoration",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "name": "1440: Canvas reservation and Inspector width",
+      "status": "PASS"
+    },
+    {
+      "name": "1440: navigation, modal, contextual controls and restoration",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "name": "1280: Canvas reservation and Inspector width",
+      "status": "FAIL",
+      "error": "{\"workspace\":1048,\"canvas\":1048,\"inspector\":340,\"mode\":\"narrow\",\"shell\":1280,\"space\":1048,\"content\":1048,\"canvasContainer\":1048,\"root\":1280,\"viewportWidth\":1280}"
+    },
+    {
+      "name": "1280: navigation, modal, contextual controls and restoration",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "name": "1024: Canvas reservation and Inspector width",
+      "status": "FAIL",
+      "error": "{\"workspace\":960,\"canvas\":960,\"inspector\":340,\"mode\":\"narrow\",\"shell\":1024,\"space\":960,\"content\":960,\"canvasContainer\":960,\"root\":1024,\"viewportWidth\":1024}"
+    },
+    {
+      "name": "1024: navigation, modal, contextual controls and restoration",
+      "status": "FAIL",
+      "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+    },
+    {
+      "name": "900: Canvas reservation and Inspector width",
+      "status": "FAIL",
+      "error": "Inspector close off-screen: {\"x\":965.546875,\"y\":158,\"width\":40,\"height\":40}"
+    },
+    {
+      "name": "900: navigation, modal, contextual controls and restoration",
+      "status": "FAIL",
+      "error": "Header action 0 unread notifications off-screen: {\"x\":876.546875,\"y\":52.5,\"width\":34,\"height\":34}"
+    },
+    {
+      "name": "720: Canvas reservation and Inspector width",
+      "status": "FAIL",
+      "error": "Inspector close off-screen: {\"x\":965.546875,\"y\":158,\"width\":40,\"height\":40}"
+    },
+    {
+      "name": "720: navigation, modal, contextual controls and restoration",
+      "status": "FAIL",
+      "error": "Header action Add project to Favorites off-screen: {\"x\":750.546875,\"y\":52.5,\"width\":34,\"height\":34}"
+    },
+    {
+      "name": "640: Canvas reservation and Inspector width",
+      "status": "FAIL",
+      "error": "Inspector close off-screen: {\"x\":965.546875,\"y\":158,\"width\":40,\"height\":40}"
+    },
+    {
+      "name": "640: navigation, modal, contextual controls and restoration",
+      "status": "FAIL",
+      "error": "Header action Add project to Favorites off-screen: {\"x\":750.546875,\"y\":52.5,\"width\":34,\"height\":34}"
+    },
+    {
+      "name": "Sidebar preference survives temporary rail",
+      "status": "PASS"
+    },
+    {
+      "name": "Dock resize clamps and reverses; pin survives overlay",
+      "status": "FAIL",
+      "error": "locator.focus: Timeout 7000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.canvas-inspector').getByRole('separator')\u001b[22m\n"
+    },
+    {
+      "name": "Pure Light: surfaces remain contained",
+      "status": "PASS"
+    },
+    {
+      "name": "True Black: surfaces remain contained",
+      "status": "PASS"
+    }
+  ],
+  "observations": [
+    {
+      "width": 1600,
+      "workspace": 1368,
+      "canvas": 1028,
+      "inspector": 340,
+      "mode": "wide",
+      "shell": 1600,
+      "space": 1368,
+      "content": 1368,
+      "canvasContainer": 1368,
+      "root": 1600,
+      "viewportWidth": 1600
+    },
+    {
+      "width": 1440,
+      "workspace": 1208,
+      "canvas": 868,
+      "inspector": 340,
+      "mode": "medium",
+      "shell": 1440,
+      "space": 1208,
+      "content": 1208,
+      "canvasContainer": 1208,
+      "root": 1440,
+      "viewportWidth": 1440
+    },
+    {
+      "width": 1280,
+      "workspace": 1048,
+      "canvas": 1048,
+      "inspector": 340,
+      "mode": "narrow",
+      "shell": 1280,
+      "space": 1048,
+      "content": 1048,
+      "canvasContainer": 1048,
+      "root": 1280,
+      "viewportWidth": 1280
+    },
+    {
+      "width": 1024,
+      "workspace": 960,
+      "canvas": 960,
+      "inspector": 340,
+      "mode": "narrow",
+      "shell": 1024,
+      "space": 960,
+      "content": 960,
+      "canvasContainer": 960,
+      "root": 1024,
+      "viewportWidth": 1024
+    },
+    {
+      "width": 900,
+      "workspace": 954.546875,
+      "canvas": 954.546875,
+      "inspector": 340,
+      "mode": "narrow",
+      "shell": 900,
+      "space": 836,
+      "content": 954.546875,
+      "canvasContainer": 954.546875,
+      "root": 900,
+      "viewportWidth": 900
+    },
+    {
+      "width": 720,
+      "workspace": 954.546875,
+      "canvas": 954.546875,
+      "inspector": 340,
+      "mode": "narrow",
+      "shell": 720,
+      "space": 656,
+      "content": 954.546875,
+      "canvasContainer": 954.546875,
+      "root": 720,
+      "viewportWidth": 720
+    },
+    {
+      "width": 640,
+      "workspace": 954.546875,
+      "canvas": 954.546875,
+      "inspector": 340,
+      "mode": "narrow",
+      "shell": 640,
+      "space": 576,
+      "content": 954.546875,
+      "canvasContainer": 954.546875,
+      "root": 640,
+      "viewportWidth": 640
+    }
+  ],
+  "screenshots": [
+    "shell-inspector-1600-system-light.png",
+    "shell-inspector-1280-system-light.png",
+    "shell-inspector-1024-system-light.png",
+    "shell-inspector-900-system-light.png",
+    "shell-inspector-720-system-light.png",
+    "shell-inspector-640-system-light.png",
+    "shell-inspector-1280-pure-light.png"
+  ],
+  "screenshotHashes": {
+    "shell-inspector-1600-system-light.png": "9b41b5c80ee4386711465b19f2858af8db8feda598346555aa84d1689068a9cf",
+    "shell-inspector-1280-system-light.png": "45a2b344df61711ccf71ecff9ff444005b08f00ce89f0a6fc0dc9355d956f2b2",
+    "shell-inspector-1024-system-light.png": "c8036f99c4052faf70bb15b85e522b3002405f44c0062feb3de5e3744d869f5b",
+    "shell-inspector-900-system-light.png": "1ec228ff0cd3f83943014ffce8e211c65c6840361b56ef2a9fc1ee32592a3c2b",
+    "shell-inspector-720-system-light.png": "4256a19d04717d9b2592afdb2f98d7088cd0206c751e20a3eb4e5f75a171c607",
+    "shell-inspector-640-system-light.png": "71fe4caf6b7ea27b756ce58cb9a296b14c6460bcb62e187ab825528a1f13f340",
+    "shell-inspector-1280-pure-light.png": "ca7eb81b9068cf6f7c1ad1b095f8a856ec62a80ea4928a02188aa8412e9cbcf0"
+  },
+  "pageErrors": []
+}

@@ -13,6 +13,7 @@ import { layoutMutation, requestedSpatialEntityId, spatialEntityTarget } from '.
 import './spatial.css'
 
 interface SpatialContextValue {
+  readonly overlayActive: boolean
   enterFocus(id?: string | null): void
   openQuickLook(id?: string | null): void
   toggleFavorite(id?: string | null): void
@@ -118,7 +119,8 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
   }, [editor, enterFocus, findNode, onInspect, revealNode])
   useEffect(() => () => onFocusChange(false), [onFocusChange])
   const focusNode = findNode(focusId); const quickLookNode = findNode(quickLookId)
-  const value = useMemo<SpatialContextValue>(() => ({ enterFocus, openQuickLook, toggleFavorite, isFavorite: id => Boolean(favoriteFor(id)) }), [enterFocus, favoriteFor, openQuickLook, toggleFavorite])
+  const overlayActive = Boolean(focusNode || quickLookNode)
+  const value = useMemo<SpatialContextValue>(() => ({ overlayActive, enterFocus, openQuickLook, toggleFavorite, isFavorite: id => Boolean(favoriteFor(id)) }), [overlayActive, enterFocus, favoriteFor, openQuickLook, toggleFavorite])
   return <SpatialContext.Provider value={value}>{children}
     <div className="canvas-spatial-tools" aria-label="Spatial navigation"><button type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => enterFocus()} title="Focus Mode · Ctrl/Cmd+Enter"><Maximize2 />Focus</button><button type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => openQuickLook()} title="Quick Look · Space"><ScanEye />Quick Look</button><button type="button" aria-label="Layouts" title="Workspace layouts" disabled={preferencePending} onClick={() => setLayoutsOpen(true)}><LayoutDashboard /><span className="canvas-spatial-tools__secondary-label">Layouts</span></button><button type="button" aria-label="Favorite" title={favoriteFor() ? 'Remove selected favorite' : 'Add selected favorite'} disabled={preferencePending || !findNode()} aria-pressed={Boolean(favoriteFor())} onClick={() => toggleFavorite()}><Heart fill={favoriteFor() ? 'currentColor' : 'none'} /><span className="canvas-spatial-tools__secondary-label">Favorite</span></button></div>
     {preferenceError && !layoutsOpen ? <span className="canvas-spatial-error" role="alert">{preferenceError}</span> : null}

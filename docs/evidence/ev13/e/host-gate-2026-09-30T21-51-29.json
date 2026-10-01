@@ -1,0 +1,50 @@
+{
+  "evidenceClass": "preflight-only; no benchmark attempt",
+  "protocol": "BENCHMARK_PROTOCOL.md preregistered stability addendum",
+  "localTimezone": "America/Sao_Paulo",
+  "gate": {
+    "minimumSampleSeparationSeconds": 20,
+    "requiredQualifyingSamples": 2,
+    "maximumWindowsProcessorLoadPercent": 20,
+    "minimumFreePhysicalMemoryMiB": 2048,
+    "maximumSingleUnrelatedBrowserEditorHelperProcessCpuPercentOfMachine": 5,
+    "maximumCombinedUnrelatedProcessCpuPercentOfMachine": 15,
+    "maximumGpuEngineCounterPercentWhenAvailable": 10
+  },
+  "samples": [
+    {
+      "time": "2026-09-30T21:51:29-03:00",
+      "windowsProcessorLoadPercent": 37,
+      "freePhysicalMemoryMiB": 1650.3,
+      "gpuEngineMaximumCounterPercent": 11.7,
+      "backgroundChromeProcessCount": 14,
+      "observedAllProcessCpuDeltaSumPercentOfMachine": 8.2,
+      "gateResult": "FAIL_CPU_MEMORY_GPU"
+    },
+    {
+      "time": "2026-09-30T21:52:22-03:00",
+      "windowsProcessorLoadPercent": 91,
+      "freePhysicalMemoryMiB": 832.8,
+      "gpuEngineMaximumCounterPercent": 6.5,
+      "backgroundChromeProcessCount": 14,
+      "observedAllProcessCpuDeltaSumPercentOfMachine": 24.9,
+      "gateResult": "FAIL_CPU_MEMORY"
+    },
+    {
+      "time": "2026-09-30T21:53:23-03:00",
+      "windowsProcessorLoadPercent": 30,
+      "freePhysicalMemoryMiB": 1858.5,
+      "gpuEngineMaximumCounterPercent": 5.6,
+      "backgroundChromeProcessCount": 17,
+      "observedAllProcessCpuDeltaSumPercentOfMachine": 8.3,
+      "gateResult": "FAIL_CPU_MEMORY"
+    }
+  ],
+  "benchmarkRenderer": "NOT_STARTED",
+  "benchmarkRendererForeground": "NOT_APPLICABLE",
+  "benchmarkRendererGpuAcceleration": "NOT_TESTED_CURRENT_SESSION",
+  "knownBenchmarkOwnedCompetingProcesses": 0,
+  "processesTerminatedByOperator": 0,
+  "canonicalStressMoveAttempts": 0,
+  "result": "HOST_GATE_NOT_MET"
+}

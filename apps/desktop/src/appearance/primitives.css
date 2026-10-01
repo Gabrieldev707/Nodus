@@ -12,6 +12,21 @@ button:disabled, select:disabled, input:disabled { cursor: not-allowed; color: v
 input[type="checkbox"], input[type="radio"] { accent-color: var(--text); }
 svg { vertical-align: middle; }
 button svg { display: block; width: var(--icon-default); height: var(--icon-default); flex: none; }
+.ui-status { display: inline-flex; align-items: center; gap: var(--space-1); min-width: 0; color: var(--text-secondary); font-size: var(--type-meta); font-weight: var(--weight-body); line-height: var(--line-tight); white-space: nowrap; }
+.ui-status__mark { display: inline-block; flex: none; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.ui-status[data-tone="running"] { color: var(--running); }
+.ui-status[data-tone="waiting"] { color: var(--waiting); }
+.ui-status[data-tone="blocked"] { color: var(--blocked); }
+.ui-status[data-tone="failed"] { color: var(--failed); }
+.ui-status[data-tone="warning"] { color: var(--waiting); }
+.ui-status[data-tone="completed"] { color: var(--text-secondary); }
+.ui-status[data-tone="completed"] .ui-status__mark { background: var(--running); border-color: var(--running); }
+.ui-status[data-tone="failed"] .ui-status__mark { border-radius: 2px; transform: rotate(45deg); }
+.ui-status[data-tone="blocked"] .ui-status__mark { border-radius: 2px; }
+.ui-status[data-tone="waiting"] .ui-status__mark { border-style: dashed; }
+.ui-status[data-tone="running"] .ui-status__mark { background: currentColor; }
+.ui-status[data-tone="warning"] .ui-status__mark { border-radius: 2px; transform: rotate(45deg); }
+.ui-status[data-tone="neutral"] { color: var(--text-muted); }
 .ui-icon { display: block; flex: none; align-self: center; }
 .ui-icon--16 { width: 16px !important; height: 16px !important; }
 .ui-icon--20 { width: 20px !important; height: 20px !important; }
@@ -32,7 +47,7 @@ code, pre, .note-editor { font-family: var(--font-mono); font-size: var(--type-c
 .sidebar-bottom { margin-top: auto; padding-top: var(--space-4); flex-shrink: 0; }
 .sidebar > .brand { flex-shrink: 0; }
 .sidebar-bottom .runtime-foot { padding-bottom: var(--space-8); }
-.appearance-dialog { width: min(var(--settings-width), calc(100vw - 48px)); max-height: calc(100dvh - 48px); overflow: auto; margin: auto; padding: var(--space-6); color: var(--text); background: var(--surface); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); box-shadow: var(--elevation-panel); }
+.appearance-dialog { width: min(var(--settings-width), calc(100vw - 48px)); max-height: calc(100dvh - 48px); overflow: auto; margin: auto; padding: var(--space-6); color: var(--text); background: var(--surface); border: var(--border-width) solid var(--border-strong); border-radius: var(--radius-panel); box-shadow: var(--elevation-overlay); }
 .appearance-dialog::backdrop { background: rgb(0 0 0 / 32%); }
 .appearance-dialog[open] { animation: appearance-enter var(--motion-panel) var(--motion-ease); }
 @keyframes appearance-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
@@ -52,4 +67,14 @@ code, pre, .note-editor { font-family: var(--font-mono); font-size: var(--type-c
 .appearance-preview { display: grid; gap: var(--space-2); padding-block: var(--space-4); margin-top: var(--space-5); border-block: var(--border-width) solid var(--border); }
 .appearance-code-sample { color: var(--text-secondary); }
 .appearance-error { color: var(--failed); font-size: var(--type-meta); }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } .semantic-edge__pulse { display: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: 0ms !important; scroll-behavior: auto !important; } .semantic-edge__pulse { display: none; } }
+
+/* Frequently used close/navigation targets grow, not every compact desktop control. */
+.appearance-header .icon-button, .navigation-dialog > header .icon-button,
+.canvas-inspector__header .inspector-icon-button, .canvas-mode-tools .icon-button {
+  min-width: 40px; min-height: 40px; flex-shrink: 0;
+}
+.quick-look pre:focus-visible { outline-offset: -3px; }
+.conversation-focus__composer textarea:focus-visible {
+  outline: var(--focus-width) solid var(--text); outline-offset: -3px;
+}

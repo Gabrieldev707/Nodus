@@ -6,6 +6,7 @@ import {
   Slash, Square, Trash2, Type, Undo2,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useModalFocus } from '../accessibility/useModalFocus.js'
 
 import {
   alignDiagramSelection, commitDiagram, createDiagramElement, diagramId, distributeDiagramSelection,
@@ -46,6 +47,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
   const [assets, setAssets] = useState<Record<string, string>>({})
   const [status, setStatus] = useState('Loading Diagram…')
   const root = useRef<HTMLDivElement>(null)
+  useModalFocus(root)
   const initialFocusSet = useRef(false)
   const surface = useRef<SVGSVGElement>(null)
   const lastElementPress = useRef<{ id: string; at: number } | null>(null)
@@ -214,14 +216,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
   const elementsById = useMemo(() => new Map(document?.elements.map(element => [element.id, element]) ?? []), [document])
 
   if (!document) return <div className="diagram-focus" role="dialog" aria-modal="true" aria-label="Diagram editor" ref={root} tabIndex={-1}><p>{status}</p></div>
-  return <div className="diagram-focus" role="dialog" aria-modal="true" aria-label={`${nodeTitle} Diagram editor`} ref={root} onKeyDownCapture={event => {
-    if (event.key !== 'Tab') return
-    const items = [...(root.current?.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),textarea:not(:disabled),select:not(:disabled),[tabindex]:not([tabindex="-1"])') ?? [])]
-    if (!items.length) return
-    const first = items[0]!; const last = items.at(-1)!
-    if (event.shiftKey && globalThis.document.activeElement === first) { event.preventDefault(); last.focus() }
-    else if (!event.shiftKey && globalThis.document.activeElement === last) { event.preventDefault(); first.focus() }
-  }}>
+  return <div className="diagram-focus" tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${nodeTitle} Diagram editor`} ref={root}>
     <header className="diagram-focus__header"><div><NetworkMark /><input aria-label="Diagram title" value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span>{status}</span></div><div><button onClick={() => void save()} type="button"><Save size={15} />Save diagram</button><button aria-label="Back to Canvas" onClick={onClose} type="button"><ArrowLeft size={17} />Back to Canvas</button></div></header>
     <div className="diagram-focus__body">
       <nav className="diagram-tools" aria-label="Diagram tools">

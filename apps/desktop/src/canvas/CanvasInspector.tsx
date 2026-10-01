@@ -12,6 +12,9 @@ import { inspectorPresentation } from './inspector-presentation.js'
 import { getCanvasFlow } from './canvas-flow.js'
 import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import './inspector.css'
+import { useModalFocus } from '../accessibility/useModalFocus.js'
+import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
+import { StatusLabel } from '../appearance/StatusLabel.js'
 
 export function CanvasInspector({ projectId, onClose, flush, onExecute }: { projectId: string; onClose: () => void; flush: () => Promise<void>; onExecute: (request: ExecuteWithSource) => void }) {
   const editor = useEditor()
@@ -26,6 +29,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
   const [workspaceWidth, setWorkspaceWidth] = useState(1_440)
   const panel = useRef<HTMLElement>(null)
   const drag = useRef<{ x: number; width: number } | null>(null)
+  const resizeFrame = useRef<number | null>(null)
   const node = nodes.find(item => item.id === id)
   const edge = edges.find(item => item.id === id)
   const destinations = useMemo(() => node ? handoffDestinations(node.id, nodes, edges) : [], [node, nodes, edges])
@@ -38,7 +42,17 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
   const nodeType = node?.type === 'nodus' ? node.data.nodeType : null
   const editable = mode === 'EDIT'
   const presentation = inspectorPresentation(workspaceWidth, width)
-  const resize = (next: number) => setWidth(next)
+  const spatial = useSpatialNavigation()
+  useModalFocus(panel, Boolean(id && (node || edge) && !presentation.reservesCanvas && !spatial?.overlayActive))
+  const execute = (request: ExecuteWithSource) => onExecute({ ...request, onStarted: onClose })
+  const resize = (next: number) => setWidth(Math.max(presentation.minWidth, Math.min(presentation.maxWidth, next)))
+  const finishResize = () => {
+    if (resizeFrame.current !== null) cancelAnimationFrame(resizeFrame.current)
+    resizeFrame.current = null
+    if (drag.current) setWidth(drag.current.width)
+    drag.current = null
+  }
+  useEffect(() => () => { if (resizeFrame.current !== null) cancelAnimationFrame(resizeFrame.current) }, [])
   useEffect(() => {
     const workspace = panel.current?.closest<HTMLElement>('.canvas-workspace')
     if (!workspace) return
@@ -72,14 +86,19 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
     }
   }, [editor, id, presentation.reservesCanvas])
   if (!id || (!node && !edge)) return null
-  return <><button type="button" className="canvas-inspector__backdrop" aria-label="Close Inspector" tabIndex={presentation.reservesCanvas ? -1 : 0} onClick={onClose} /><aside ref={panel} className="canvas-inspector context-inspector" data-presentation={presentation.mode.toLowerCase()} aria-label="Contextual Inspector" style={{ width: presentation.width }} onKeyDown={event => {
+  return <><button type="button" data-modal-dismiss aria-hidden="true" className="canvas-inspector__backdrop" tabIndex={-1} onClick={onClose} /><aside ref={panel} tabIndex={-1} role={presentation.reservesCanvas ? 'complementary' : 'dialog'} aria-modal={presentation.reservesCanvas ? undefined : true} className="canvas-inspector context-inspector" data-presentation={presentation.mode.toLowerCase()} aria-label="Contextual Inspector" style={{ width: presentation.width }} onKeyDown={event => {
     if (event.key === 'Escape' && !event.defaultPrevented) { event.preventDefault(); event.stopPropagation(); onClose() }
   }}>
-    <div className="canvas-inspector__resize" role="separator" aria-label="Resize Inspector" aria-orientation="vertical" aria-valuemin={presentation.mode === 'WIDE' ? 320 : 300} aria-valuemax={presentation.mode === 'WIDE' ? 420 : 340} aria-valuenow={presentation.width} tabIndex={presentation.reservesCanvas ? 0 : -1}
+    <div className="canvas-inspector__resize" data-canvas-keyboard-owner role="separator" aria-label="Resize Inspector" aria-orientation="vertical" aria-valuemin={presentation.minWidth} aria-valuemax={presentation.maxWidth} aria-valuenow={presentation.width} tabIndex={presentation.reservesCanvas ? 0 : -1}
       onPointerDown={event => { if (!presentation.reservesCanvas) return; drag.current = { x: event.clientX, width: panel.current?.getBoundingClientRect().width ?? presentation.width }; event.currentTarget.setPointerCapture(event.pointerId); event.preventDefault() }}
-      onPointerMove={event => { if (drag.current) resize(drag.current.width + drag.current.x - event.clientX) }}
-      onPointerUp={event => { drag.current = null; event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={() => { drag.current = null }}
-      onKeyDown={event => { if (presentation.reservesCanvas && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) { event.preventDefault(); resize(width + (event.key === 'ArrowLeft' ? 20 : -20)) } }} />
+      onPointerMove={event => {
+        if (!drag.current) return
+        const next = Math.max(presentation.minWidth, Math.min(presentation.maxWidth, drag.current.width + drag.current.x - event.clientX))
+        drag.current = { x: event.clientX, width: next }
+        if (resizeFrame.current === null) resizeFrame.current = requestAnimationFrame(() => { resizeFrame.current = null; if (drag.current) setWidth(drag.current.width) })
+      }}
+      onPointerUp={event => { finishResize(); if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={finishResize}
+      onKeyDown={event => { if (presentation.reservesCanvas && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) { event.preventDefault(); resize(presentation.width + (event.key === 'ArrowLeft' ? 20 : -20)) } }} />
     <header className="canvas-inspector__header"><div><small>{multi ? 'Selection' : edge ? 'Connection' : nodeType?.toLowerCase() ?? 'Frame'}</small><strong>{title}</strong></div><button type="button" className="inspector-icon-button" aria-label={pinned ? 'Unpin Inspector' : 'Pin Inspector'} aria-pressed={pinned} onClick={() => editor.store.setState({ inspectorPinned: !pinned })}><Pin size={16} /></button><button type="button" className="inspector-icon-button" aria-label="Close inspector" onClick={onClose}><X size={16} /></button></header>
     <div className="canvas-inspector__body">
       {multi ? <>
@@ -90,12 +109,12 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
         <button type="button" disabled={!editable || !editor.structure.nodes.some(item => ids.includes(item.id) && item.frameId)} onClick={() => editor.runCommand('canvas.detach')}>Remove from Frame</button>
         <button type="button" disabled={!editable} onClick={() => editor.runCommand('canvas.remove')}>Delete selection from Canvas</button>
       </> : edge ? <ConnectionSettings key={edge.id} projectId={projectId} edgeId={edge.id} /> : node ? <>
-        <dl className="inspector-properties"><dt>Status</dt><dd>{runtime?.status ?? (node.type === 'nodus' ? node.data.operationalStatus.toLowerCase() : 'Visual group')}</dd><dt>Position</dt><dd>{Math.round(node.position.x)}, {Math.round(node.position.y)}</dd><dt>Size</dt><dd>{Math.round(node.width ?? 0)} × {Math.round(node.height ?? 0)}</dd></dl>
+        <div className="inspector-summary"><StatusLabel value={runtime?.status ?? (node.type === 'nodus' ? node.data.operationalStatus : 'Visual group')} /><details className="inspector-technical"><summary>Geometry</summary><dl className="inspector-properties"><dt>Position</dt><dd>{Math.round(node.position.x)}, {Math.round(node.position.y)}</dd><dt>Size</dt><dd>{Math.round(node.width ?? 0)} × {Math.round(node.height ?? 0)}</dd></dl></details></div>
         {node.type === 'nodus' ? <>
           <p className="inspector-hint">{node.data.detail}</p>
-          {nodeType === 'BROWSER' ? <BrowserInspector key={node.id} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? <ContextInspector key={node.id} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={onExecute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} /> : <>
+          {nodeType === 'BROWSER' ? <BrowserInspector key={node.id} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? <ContextInspector key={node.id} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} /> : <>
             <section className="inspector-section"><h3>Execution & permissions</h3><p className="inspector-hint">{nodeType === 'TERMINAL' ? 'Local execution session. Opening this Inspector does not start a process.' : 'Discussion context. Opening this Inspector does not dispatch a request.'}</p><p className="inspector-hint">Executor and profile assignments are not available in this Canvas snapshot. Existing project permissions remain in effect.</p></section>
-            <ContextHandoff key={node.id} availableDestinations={destinations} onConnectionChanged={updateConnection} onExecute={onExecute} projectId={projectId} nodeId={node.id} />
+            <ContextHandoff key={node.id} availableDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} nodeId={node.id} />
           </>}
           <NodeConnections key={node.id} projectId={projectId} nodeId={node.id} flush={flush} />
         </> : <p className="inspector-hint">Frame groups visual items. Move and resize it in Edit mode.</p>}

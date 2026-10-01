@@ -55,6 +55,16 @@ export function connectionPreviewOcclusionRect(
   return { x: node.left - surface.left - 1, y: node.top - surface.top - 1, width: node.right - node.left + 2, height: node.bottom - node.top + 2 }
 }
 
+export function sameConnectionOcclusions(
+  previous: readonly Readonly<{ x: number; y: number; width: number; height: number }>[],
+  next: readonly Readonly<{ x: number; y: number; width: number; height: number }>[],
+): boolean {
+  return previous.length === next.length && previous.every((rect, index) => {
+    const candidate = next[index]
+    return candidate?.x === rect.x && candidate.y === rect.y && candidate.width === rect.width && candidate.height === rect.height
+  })
+}
+
 export function acquireConnectionTarget(input: Readonly<{
   sourceId: string
   pointer: Readonly<{ x: number; y: number }>
@@ -64,13 +74,13 @@ export function acquireConnectionTarget(input: Readonly<{
   compatible: (sourceId: string, targetId: string) => boolean
 }>): AcquiredConnectionTarget | null {
   const candidates = input.nodes.flatMap(node => {
-    if (node.id === input.sourceId || !input.compatible(input.sourceId, node.id)) return []
+    if (node.id === input.sourceId) return []
     const screenPoint = {
       x: node.position.x * input.viewport.zoom + input.viewport.x,
       y: (node.position.y + node.size.height / 2) * input.viewport.zoom + input.viewport.y,
     }
     const distancePx = Math.hypot(input.pointer.x - screenPoint.x, input.pointer.y - screenPoint.y)
-    return distancePx <= input.radiusPx ? [{ id: node.id, screenPoint, distancePx }] : []
+    return distancePx <= input.radiusPx && input.compatible(input.sourceId, node.id) ? [{ id: node.id, screenPoint, distancePx }] : []
   })
   candidates.sort((a, b) => a.distancePx - b.distancePx || a.id.localeCompare(b.id))
   return candidates[0] ?? null

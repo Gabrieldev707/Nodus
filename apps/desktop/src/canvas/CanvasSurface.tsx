@@ -1,5 +1,5 @@
 import { Background, BackgroundVariant, Controls, ReactFlow, SelectionMode, useStore, useViewport, type ReactFlowInstance, type Viewport } from '@xyflow/react'
-import { memo, useCallback, useRef, useState, type PointerEvent } from 'react'
+import { memo, useCallback, useImperativeHandle, useRef, useState, type PointerEvent, type Ref } from 'react'
 import type { NodeType } from '@nodus/domain'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 import { canConnect, saveConnection } from './connection-actions.js'
@@ -14,7 +14,7 @@ import { CanvasMinimap } from './CanvasMinimap.js'
 import { NODUS_SOURCE_DRAG_TYPE, parseSourceDrag } from '../context/source-model.js'
 import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 import { getCanvasFlow, setCanvasFlow } from './canvas-flow.js'
-import { acquireConnectionTarget, connectionPreviewOcclusionRect, connectionPreviewPath } from './connection-gesture.js'
+import { acquireConnectionTarget, connectionPreviewOcclusionRect, connectionPreviewPath, sameConnectionOcclusions } from './connection-gesture.js'
 
 const nodeTypes = { nodus: NodusNode, frame: CanvasFrame }
 const edgeTypes = { semantic: SemanticEdge }
@@ -23,6 +23,7 @@ const fitOptions = { padding: .22 }
 const panButtons = [1, 2]
 const multiSelectKeys = ['Shift', 'Control', 'Meta']
 const defaultViewport = { x: 0, y: 0, zoom: 1 }
+type NodeActionsMenuHandle = { open: (nodeId: string) => void }
 function Guides() {
   const guides = useEditorSlice(state => state.guides); const viewport = useViewport()
   return <div className="canvas-guides" aria-hidden="true">{guides.x !== undefined ? <i className="canvas-guide-x" style={{ left: guides.x * viewport.zoom + viewport.x }} /> : null}{guides.y !== undefined ? <i className="canvas-guide-y" style={{ top: guides.y * viewport.zoom + viewport.y }} /> : null}</div>
@@ -41,7 +42,7 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
   const [destination, setDestination] = useState<{ source: string; position: { x: number; y: number } } | null>(null)
   const [previewOcclusions, setPreviewOcclusions] = useState<readonly { x: number; y: number; width: number; height: number }[]>([])
   const [sourceDropStatus, setSourceDropStatus] = useState('')
-  const [menuNode, setMenuNode] = useState<string | null>(null)
+  const menu = useRef<NodeActionsMenuHandle>(null)
   const pointerLine = useRef<SVGPathElement>(null)
   const sourceTerminal = useRef<SVGCircleElement>(null)
   const targetTerminal = useRef<SVGCircleElement>(null)
@@ -94,7 +95,7 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       compatible: (source, target) => canConnect(editor, source, target),
     })
     const occlusions = [...surfaceElement.querySelectorAll('.react-flow__node-nodus')].map(element => connectionPreviewOcclusionRect(box, element.getBoundingClientRect()))
-    setPreviewOcclusions(occlusions)
+    setPreviewOcclusions(previous => sameConnectionOcclusions(previous, occlusions) ? previous : occlusions)
     if (editor.store.getState().connectTarget !== acquired?.id) editor.updateConnectionTarget(acquired?.id ?? null)
     if (pointerLine.current) {
       const to = acquired?.screenPoint ?? { x: event.clientX, y: event.clientY }
@@ -114,7 +115,14 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     void window.nodus.context.setSourceSelected(projectId, parsed.sourceId, true)
       .then(() => setSourceDropStatus(`Source ${parsed.sourceId} selected for project context`))
       .catch(() => setSourceDropStatus('Source drop rejected'))
-  }} onKeyDown={event => { const state = editor.store.getState(); if (event.key === 'Escape' && (state.connectMode || state.connectDragging)) { cancelConnection(); event.preventDefault(); event.stopPropagation() } }} onPointerCancel={() => { if (!editor.store.getState().connectMode) cancelConnection() }} onPointerMove={connectDragging && connectSource ? onConnectionPointerMove : undefined}>
+  }} onKeyDown={event => {
+    const state = editor.store.getState()
+    if (event.key === 'Escape' && (state.connectMode || state.connectDragging)) { cancelConnection(); event.preventDefault(); event.stopPropagation() }
+    if (event.key === 'Enter' && !event.ctrlKey && !event.metaKey && event.target instanceof HTMLElement && event.target.matches('.react-flow__node')) {
+      const id = event.target.dataset['id']
+      if (id) { event.preventDefault(); event.stopPropagation(); editor.store.setState({ selectedIds: [id] }); editor.onSelection([id]); callbacks.current.onInspect(id) }
+    }
+  }} onPointerCancel={() => { if (!editor.store.getState().connectMode) cancelConnection() }} onPointerMove={connectDragging && connectSource ? onConnectionPointerMove : undefined}>
     {!nodes.length ? <div className="canvas-empty"><strong>Your workspace is empty.</strong><span>Switch to Edit and add a node.</span></div> : null}
     <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onInit={onInit}
       onNodesChange={editor.changes} onNodeDragStart={editor.beginGesture} onNodeDrag={onDrag} onNodeDragStop={editor.finishGesture}
@@ -122,7 +130,7 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       onNodeDoubleClick={(event, node) => { if (node.type === 'nodus' && !(event.target instanceof Element && event.target.closest('input,textarea,select,button,[contenteditable="true"],.xterm'))) spatial?.enterFocus(node.id) }}
       onEdgeClick={(_event, edge) => callbacks.current.onInspect(edge.id)}
       onSelectionEnd={() => { const id = editor.store.getState().selectedIds[0]; if (id) callbacks.current.onInspect(id) }}
-      onNodeContextMenu={(event, node) => { event.preventDefault(); if (node.type === 'nodus') setMenuNode(node.id) }}
+      onNodeContextMenu={(event, node) => { event.preventDefault(); if (node.type === 'nodus') menu.current?.open(node.id) }}
       onConnectStart={(_event, parameters) => { if (parameters.nodeId && parameters.handleType === 'source') editor.beginConnection(parameters.nodeId, false) }}
       onConnectEnd={(_event, state) => {
         const current = editor.store.getState(); const source = current.connectSource; const target = current.connectTarget
@@ -140,10 +148,16 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     </ReactFlow>
     {connectDragging ? <svg className="canvas-connect-line" data-acquired={connectTarget ? 'true' : 'false'} aria-hidden="true"><defs><mask id="connection-preview-mask" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="white" />{previewOcclusions.map((rect, index) => <rect fill="black" key={index} {...rect} />)}</mask></defs><path mask="url(#connection-preview-mask)" ref={pointerLine} /><circle className="canvas-connect-line__terminal canvas-connect-line__terminal--source" r="4" ref={sourceTerminal} /><circle className="canvas-connect-line__terminal canvas-connect-line__terminal--target" r="4" ref={targetTerminal} /></svg> : null}
     {connectMode ? <p className="canvas-connect-hint" role="status">{connectSource ? 'Choose a highlighted destination, or click empty Canvas to create one. Esc cancels.' : 'Choose a source node. Esc cancels.'}</p> : connectDragging ? <p className="canvas-connect-hint" role="status">{connectTarget ? 'Release to connect.' : 'Move near a compatible node. Esc cancels.'}</p> : null}
-    {menuNode ? <NavigationDialog title="Node actions" onClose={() => setMenuNode(null)}><button type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>Enter Focus Mode</button><button type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>Quick Look</button><button type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? 'Remove from Favorites' : 'Add to Favorites'}</button><button type="button" onClick={() => { callbacks.current.onInspect(menuNode); setMenuNode(null) }}>Inspect node</button><button type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>Connect from this node</button></NavigationDialog> : null}
+    <NodeActionsMenu menuRef={menu} editor={editor} editing={editing} spatial={spatial} onInspect={id => callbacks.current.onInspect(id)} />
     {destination ? <DestinationDialog source={destination.source} projectId={projectId} position={destination.position} flush={flush} onClose={cancelConnection} /> : null}
   </div>
 })
+
+function NodeActionsMenu({ menuRef, editor, editing, spatial, onInspect }: { menuRef: Ref<NodeActionsMenuHandle>; editor: ReturnType<typeof useEditor>; editing: boolean; spatial: ReturnType<typeof useSpatialNavigation>; onInspect: (id: string) => void }) {
+  const [menuNode, setMenuNode] = useState<string | null>(null)
+  useImperativeHandle(menuRef, () => ({ open: setMenuNode }), [])
+  return menuNode ? <NavigationDialog title="Node actions" onClose={() => setMenuNode(null)}><button type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>Enter Focus Mode</button><button type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>Quick Look</button><button type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? 'Remove from Favorites' : 'Add to Favorites'}</button><button type="button" onClick={() => { onInspect(menuNode); setMenuNode(null) }}>Inspect node</button><button type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>Connect from this node</button></NavigationDialog> : null
+}
 
 function DestinationDialog({ source, projectId, position, flush, onClose }: { source: string; projectId: string; position: { x: number; y: number }; flush: () => Promise<void>; onClose: () => void }) {
   const editor = useEditor(); const [target, setTarget] = useState(''); const [type, setType] = useState<NodeType>('NOTE'); const [pending, setPending] = useState(false); const [error, setError] = useState('')

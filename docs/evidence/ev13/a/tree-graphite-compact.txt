@@ -1,0 +1,93 @@
+- main:
+  - complementary "Workspace navigation":
+    - text: Nodus
+    - navigation "Nodus navigation":
+      - region "Projects":
+        - heading "Projects" [level=2]
+        - button "Nodus PRE-EV13"
+        - button "Open project folder"
+      - region "General":
+        - heading "General" [level=2]
+        - button "Notifications"
+        - button "Permission Center"
+        - button "Usage"
+        - button "GitHub"
+        - button "Integrations"
+      - region "Fixados":
+        - heading "Fixados" [level=2]
+        - button "Execution and connections refresh"
+      - region "Recentes":
+        - heading "Recentes" [level=2]
+        - paragraph: No recent sessions.
+    - button "Commands"
+    - button "Settings"
+    - button "User profile": Gabriel
+    - button "Collapse sidebar": Collapse
+  - text: Local project · Execution and connections refresh
+  - heading "Nodus PRE-EV13" [level=1]
+  - button "Add project to Favorites"
+  - button "Project environment"
+  - button "Permission Center"
+  - button "0 unread notifications"
+  - button "Commands"
+  - button "Project commands"
+  - button "Execution and connections refresh"
+  - button "Unpin session" [pressed]
+  - button "Add session to Favorites"
+  - button "New work session"
+  - region "Nodus PRE-EV13 Canvas":
+    - application:
+      - img:
+        - group "Edge from 30000000-0000-4000-8000-000000000001 to 30000000-0000-4000-8000-000000000002"
+      - group:
+        - article "Conversation node":
+          - strong: Conversation
+          - text: conversation explicit capture idle idle
+      - group:
+        - article "Project Shell node":
+          - strong: Project Shell
+          - text: terminal
+          - code: $ project shell
+          - text: idle idle
+      - group:
+        - article "Implementation Brief node":
+          - strong: Implementation Brief
+          - text: note Markdown paper idle idle
+      - group:
+        - article "Changed Files node":
+          - strong: Changed Files
+          - text: files workspace explorer idle idle
+      - group:
+        - article "Browser node":
+          - strong: Browser
+          - text: browser isolated browser idle idle
+      - group:
+        - article "Diagram node":
+          - strong: Diagram
+          - text: diagram structured canvas idle idle
+      - img
+      - group "Canvas minimap controls":
+        - img "Canvas overview minimap"
+      - button "Zoom In":
+        - img
+      - button "Zoom Out":
+        - img
+      - button "Fit View":
+        - img
+    - button "Connect" [disabled]
+    - button "Inspector"
+    - button "View" [pressed]
+    - button "Edit"
+    - button "Fit Canvas"
+    - button "Canvas settings"
+    - button "Add conversation node" [disabled]: Conversation
+    - button "Add terminal node" [disabled]: Terminal
+    - button "Add note node" [disabled]: Note
+    - button "Add diagram node" [disabled]: Diagram
+    - button "Add files node" [disabled]: Files
+    - button "Add browser node" [disabled]: Browser
+    - status: Saved locally
+    - button "Focus" [disabled]
+    - button "Quick Look" [disabled]
+    - button "Layouts"
+    - button "Favorite" [disabled]
