@@ -1,0 +1,35 @@
+# EV13 final engineering and security/governance audit
+
+Date:2026-10-01. Review class: distinct implementing-agent read-only audit; not a new independent reviewer approval. No F production delta exists against E `5c29f719f287c4923efbf5b5c354b88cca37e867`.
+
+## Architecture and implementation
+
+A–E ownership and their review corrections were reconciled with the current source. App delegates notifications/Usage and memoized Canvas workspace through stable boundaries; editor/runtime authority remains distinct from presentation. Existing destination selectors remain because E did not prove another safe optimization. Node action-menu state stays in the narrow presentational child; the same native dialog/actions/focus remain. Inspector allocation, separator limits and modal ownership derive from the existing presentation contract. Focus/Quick Look keep the same editor/session state and connected-origin restore. Content-specific trees do not introduce a second runtime/authority.
+
+Targeted source inspection of App, CanvasSurface/its menu, NodusNode, connection-gesture, SpatialNavigation/FocusMode, NodeVisualSurface/TerminalSurface, ContextInspector, BrowserInspector and main-window/browser hardening found no temporary benchmark bypass, test-only hidden branch, performance-mode disabled feature, debug logging, machine-local evidence path or new global state coupling. The existing per-node/surface `data-render-count` instrumentation predates F; it is observational and does not gate product behavior. No extra per-node observer, renderer or alternate privileged process is added by F.
+
+Focus conditionally mounts one selected surface, Diagram retains its own keyboard-owning modal and Terminal remains normal shell UI. Terminal runtime ownership stays outside the component; bounded xterm scrollback and attach/detach remain. Sources' hidden secondary instance is an explicitly retained E debt, **not** proof of duplicate Focus trees or a newly introduced F problem. Broader subscription cleanup/virtualization was not authorized without measured need.
+
+F's new harness is outside the product bundle. It serves only `dist` from loopback with a resolved-path containment check, aborts nonlocal requests and uses approved deterministic in-memory API doubles. All run transitions and Browser observations are synthetic. Doubles provide test fixtures only; they are not product provider/API support. Product output/CSP identity remains unchanged; accepted earlier harnesses are read in memory, never rewritten or executed to overwrite historical evidence.
+
+## Security/governance regression boundary
+
+| Invariant                              | Current evidence                                                                                                                                                                                   | Boundary                                                                            |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Electron isolation/no Node in renderer | `window-options.ts` and passing main/window-option tests: contextIsolation true, nodeIntegration false, sandbox true, webSecurity true                                                             | Configuration/unit regression, no new native launch certification                   |
+| Browser isolation                      | `browser-security.ts`/tests: unique nonpersistent partition, no privileged preload, no Node/subframe/worker integration, webviewTag false; browser IPC/service/ownership-origin tests pass         | F browser data offline; does not certify provider login or live session persistence |
+| CSP                                    | Production verifier PASS; self scripts/fonts, no eval, no objects/frames; local socket policy retained                                                                                             | Existing inline style requirement preserved, no CSP relaxation                      |
+| Paths/permissions                      | Broad passing context-surface traversal/junction tests, permission-service/domain tests, IPC sender validation and recovery/bundle tests; privileged services unchanged by EV13                    | App-managed boundaries are not a claim of total interactive-shell sandboxing        |
+| Provenance/deterministic context       | Browser service ownership/origin/provenance, context-service, EV7 Sources and context-surface tests pass; preserved C preview exercises exactly one registered Source; F rechecks selection/detail | No automatic external-page instruction execution or AI relevance layer              |
+| Redaction                              | Broad EV7 conservative secret-form redaction regression passes before context persistence/preview                                                                                                  | Defense in depth, not infallible secret detection                                   |
+| Recovery/history                       | Existing persistence/recovery tests pass, historical EV12 state untouched                                                                                                                          | Renderer doubles do not prove native restart/process survival                       |
+
+Security sanity is **PASS_BOUNDED_SANITY**, not EV12 recertification or an exhaustive new security campaign. No real provider, login, credential operation, native diagnostic or deployment was run. All existing local profiles, ZIP, raw ProcMon, E traces and ignored artifacts are preserved and excluded from F candidates.
+
+## Verification and findings
+
+Focused28 files/160 tests, eight-package typecheck and build/CSP passed. One broad run retained exactly22 EV12 collection paths with423 passing assertions/3 skipped and no new failures. Final renderer/lint evidence and conditional closure are in `EV13_FINAL_REGRESSION.md`. Large-chunk advisory and historical collectors remain known engineering limits, not new EV13 errors.
+
+New Critical:0. Unresolved Important owned by EV13:0 in this source/audit scope. No F production fix/refactor was necessary. Hidden secondary Sources and native/historical limitations are owned in `EV13_FINDINGS_FINAL.md` and `EV13_EV14_HANDOFF.md`, not marked resolved.
+
+An additional read-only agent review found no Critical/Important closure blocker. Its Minor evidence-attribution finding was corrected: F exercises Files selection/detail, while selected-Source preview/compilation belongs to preserved C evidence and current tests. The reviewer independently verified all manifest hashes and inspected three current narrow screenshots; it did not rerun validation, inspect all visuals or certify native/provider behavior. Final staging, secret scan and versioning remain the coordinator's responsibility.

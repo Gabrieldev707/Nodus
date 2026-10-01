@@ -1,5 +1,15 @@
 # Nodus Implementation Ledger
 
+## EV13-F final regression / EV13 closure — PASS in approved scope (2026-10-01)
+
+- Product preserved at EV13-E `5c29f719f287c4923efbf5b5c354b88cca37e867`; F adds only regression harness, deliberate39-image evidence and final documentation, no production fix/refactor or benchmark campaign.
+- Focused28 files/160 tests PASS; typecheck/build8 packages PASS with Electron/preload/renderer/CSP verifier; scoped ESLint zero findings; deterministic offline Chromium renderer41/41 PASS,zero page errors. Actual visual review compared the four pre-C Focus surfaces and inspected all39 deliberate F images.
+- Broad suite ran once:138 file entries,116 passing and exactly22 unchanged EV12 collection failures;423 passed assertions/3 skipped/zero failed assertions. Exact comparison with E:22 known,zero new,zero resolved. Global suite is not called green.
+- All51 EV13 acceptance criteria and25 modules have explicit current scoped verdicts; final UX,engineering,spec/security audit and findings/handoff are under `docs/evidence/ev13/EV13_FINAL_*`, `EV13_FINDINGS_FINAL.md` and `EV13_EV14_HANDOFF.md`. No new Critical/unresolved Important owned by EV13 remains.
+- E current controlled measurements and historical misses remain unchanged; PERF-01 universal aggregation UNDERSPECIFIED requires prospective EV14 preregistration. Native Electron/PTY UNMEASURED_NATIVE and Conversation provider NOT_PERFORMED remain precise. Non-blocking selection/Notification500/Files/Sources debts and hidden secondary Sources engineering debt retained.
+- EV4-PERF-001 OPEN, EV4-SEQUENCE-WAIVER-001 ACTIVE; EV12 FAIL/PENDING CERTIFICATION and its performance/permission/pending/native-exit debts remain OPEN. No native diagnostics,real-provider certification,Phase U or EV14 work was started.
+- Versioning is conditional on exact-candidate secret scan, explicit F-only stage and normal existing-upstream push. Local ZIP,E raw JSONs,profiles,ProcMon,caches and user-local configuration are preserved/excluded. STOP after F versioning; EV14 requires new authorization.
+
 ## EV12 functional certification — FAIL / INVALID PERFORMANCE HARNESS STOP (2026-09-14)
 
 - One canonical native acceptance used product-default GPU, renderer-CDP-only instrumentation, fresh temporary userData/database, no wrapper and no workaround. It exited 0 with PASS, 18 captures, zero page errors and zero residual Nodus processes.

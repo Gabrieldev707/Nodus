@@ -1,6 +1,16 @@
 # EV13 — Accessibility / Performance / Polish
 
-Status: **PHASE 0 COMPLETE / IMPLEMENTATION NOT STARTED**
+Status: **EV13 COMPLETE / PASS WITH EXPLICIT RENDERER AND NATIVE BOUNDARIES**
+
+## Current final execution overlay — 2026-10-01
+
+Phase0 and EV13-A/B/C/D/E are separately versioned. EV13-F completed regression and closure without production changes after E (`5c29f719f287c4923efbf5b5c354b88cca37e867`):28 focused files/160 tests, eight-package typecheck/build/CSP, zero-findings scoped lint,41/41 offline renderer checks,39 inspected screenshots and all51 acceptance rows reconciled. Broad-suite classification retains exactly22 historical EV12 collection failures,423 passing assertions/3 skipped,zero new failed paths; it is not globally green.
+
+Current evidence: `docs/evidence/ev13/EV13_FINAL_REGRESSION.md`, the final UX/engineering/spec audits, `EV13_FINDINGS_FINAL.md`, `EV13_EV14_HANDOFF.md` and `f/result.json`. All11 Important and10 Polish planning findings have scoped dispositions; no new Critical or unresolved Important owned by EV13 remains. Earlier dated block approval/STOP statements below and original Phase0 planning remain history, not new authorization.
+
+E's measured evidence is preserved without rerunning a benchmark campaign. `PERF_01_DECISION_RULE=UNDERSPECIFIED` remains an explicit mandatory EV14 preregistration prerequisite; the all-five-under100ms human EV13 decision is not a universal aggregation rule. Node selection, Notification500 first mount, Files first open and Sources are non-blocking UX debt; hidden secondary Sources remains engineering debt. Native Electron performance and PTY render isolation remain UNMEASURED_NATIVE. Conversation provider certification remains NOT_PERFORMED.
+
+EV4-PERF-001 OPEN, EV4-SEQUENCE-WAIVER-001 ACTIVE and EV12 FAIL/PENDING CERTIFICATION with its three open debts remain unchanged. **EV14 and Phase U NOT STARTED. STOP after the authorized F closure commit and normal upstream push.** Git supplies versioning identity; no deployment/release/main merge is included.
 
 Baseline commit: `576ccafee16ca8afd1127e8c345adc09b17471e5`
 
