@@ -66,17 +66,18 @@ describe('EV3 granular editor state', () => {
     expect(editor.store.getState().canUndo).toBe(false)
     editor.redo(); expect(editor.structure.nodes[0]!.position.x).toBe(40)
   })
-  it('checkpoints a drag and records continued movement in the same pointer hold separately', () => {
+  it('does not split one pointer hold when a session flush occurs between updates', async () => {
     const editor = new CanvasEditor(document(), [], [])
     editor.setMode('EDIT'); editor.beginGesture()
     editor.changes([{ id: 'a', type: 'position', position: { x: 40, y: 0 }, dragging: true }])
-    editor.finishGesture()
-    expect(editor.structure.nodes[0]!.position.x).toBe(40)
+    editor.flushGesture()
+    expect(editor.structure.nodes[0]!.position.x).toBe(0)
     editor.changes([{ id: 'a', type: 'position', position: { x: 85, y: 0 }, dragging: true }])
     editor.finishGesture()
     expect(editor.structure.nodes[0]!.position.x).toBe(85)
-    editor.undo(); expect(editor.structure.nodes[0]!.position.x).toBe(40)
-    editor.undo(); expect(editor.structure.nodes[0]!.position.x).toBe(0)
+    await editor.undo(); expect(editor.structure.nodes[0]!.position.x).toBe(0)
+    expect(editor.store.getState().canUndo).toBe(false)
+    await editor.redo(); expect(editor.structure.nodes[0]!.position.x).toBe(85)
   })
   it('keeps settings and structural operations performed during a gesture on release', () => {
     const editor = new CanvasEditor(document(), [], [])

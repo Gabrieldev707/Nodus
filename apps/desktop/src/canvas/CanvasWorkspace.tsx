@@ -69,7 +69,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
     saver.current = autosave; editor.onChanged = () => autosave.changed()
     editor.onConnectionTransition = (before, after) => reconcileConnectionTransition(project.id, before, after)
     editor.onSelection = ids => continuity?.change({ selectedNodeIds: ids.filter(id => editor.structure.nodes.some(node => node.id === id)), selectedFrameIds: ids.filter(id => editor.structure.frames.some(frame => frame.id === id)) })
-    const detach = continuity?.registerFlush(() => { editor.finishGesture(); return autosave.flush() })
+    const detach = continuity?.registerFlush(() => { editor.flushGesture(); return autosave.flush() })
     let disposed = false; let pending = false
     const poll = () => {
       if (pending) return; pending = true
@@ -78,7 +78,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
     poll(); const timer = setInterval(poll, 1000)
     return () => { disposed = true; clearInterval(timer); detach?.(); autosave.dispose(); editor.onChanged = () => undefined; editor.onSelection = () => undefined; editor.onConnectionTransition = async (_before, after) => after }
   }, [editor, project.id, continuity])
-  const flush = useCallback(async () => { editor?.finishGesture(); await saver.current?.flush() }, [editor])
+  const flush = useCallback(async () => { editor?.flushGesture(); await saver.current?.flush() }, [editor])
   const closeInspector = useCallback(() => {
     inspectRequest.current++; editor?.selectInspector(null); continuity?.change({ selectedNodeId: null })
     const target = inspectorOrigin.current

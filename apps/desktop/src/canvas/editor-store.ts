@@ -164,6 +164,9 @@ export class CanvasEditor {
     }
     this.gesture = null; this.commit(next); this.store.setState({ guides: {}, canUndo: this.history.canUndo, canRedo: this.history.canRedo })
   }
+  // Session/autosave durability must not turn a held pointer into two history actions.
+  // The drag-stop callback owns the transaction boundary and schedules its save.
+  flushGesture = () => { if (!this.gesture) this.finishGesture() }
   updateRuntime(items: CanvasRuntimeItem[]) {
     const old = this.runtime.getState(); const next: Record<string, CanvasRuntimeItem> = {}
     for (const item of items) { const prior = old[item.nodeId]; next[item.nodeId] = prior && prior.status === item.status && prior.kind === item.kind && prior.canStop === item.canStop ? prior : item }
