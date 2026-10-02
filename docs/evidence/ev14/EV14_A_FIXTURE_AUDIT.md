@@ -82,3 +82,15 @@ New separately identified 24/48 fixture at `docs/evidence/ev14/a/frame-undo/fram
 ## Corrective verification fixture (append-only)
 
 The separate 24/48 fixture under `docs/evidence/ev14/fixes/frame-undo-fix-verification-2026-10-02T03-53-41-633Z/` began at Frame (48,32), six children x=80,430,780,1130,1480,1830/y=80 and the same Frame memberships. Post-drag was (+35,+28); one Undo, subsequent save and persisted structure returned to those canonical positions, with all six memberships preserved. One Redo returned to post-drag positions. This is defect verification only. Existing 100/200 reset and 320/640 methodology dispositions remain unchanged.
+
+## Post-fix fixture qualification (append-only)
+
+In new run `native-sanity-2026-10-02T04-45-24-688Z`, 100/200 and 320/640 Canvas fixtures had distinct run/cell/fixture IDs and evidence directories. Real Core/SQLite construction, persisted node/edge counts, mounted render counts, all six Frame memberships, pan/zoom/Frame addressing and reset assertions completed with VALID_SANITY records and separate COMPLETE owned-close records. The earlier BLOCKED 100/200 histories are preserved. The Palette used a third distinct `100-200-command-palette` fixture/evidence path; it failed at visible-open observation, so its runtime interaction and cleanup/reset path are not qualified even though its owned app close completed. No fixture/output directory was reused.
+
+## Single Palette fixture continuation (append-only)
+
+`palette-sanity-2026-10-02T05-13-03-828Z` reserved a new `RUN_ID`, `CELL_ID=100-200-command-palette`, matching unique `FIXTURE_ID`, and exclusive `EVIDENCE_DIR` under its own run root. It is distinct from every earlier Canvas and Palette cell; `wx` evidence creation prevented overwrite. Real Core/SQLite fixture construction and mounted 100/200 render assertion completed. Fixture-directory removal is hygiene only for this fresh-identity strategy: the directory is retained to preserve the failed cell, cannot be reused by a later cell, and is recorded as `FIXTURE_CLEANUP_STATUS=RETAINED_FOR_EVIDENCE`. `APP_SHUTDOWN_STATUS=COMPLETE` separately proves owned Electron close. Palette open was captured, but post-capture validation blocked; fixture/Palette adapter qualification remains PARTIAL.
+
+## Final Palette fixture qualification (append-only)
+
+Fresh run `palette-sanity-2026-10-02T05-27-46-176Z` has a unique `RUN_ID`, `CELL_ID=100-200-command-palette`, run-qualified `FIXTURE_ID`, and exclusive evidence directory, distinct from all earlier Canvas and blocked Palette identities. The current adapter's source hashes match the run metadata. Real Core/SQLite 100/200 construction and mounted counts passed before input. All seven evidence files are nonempty, and exclusive `wx` creation prevents replacement. The fixture directory is intentionally retained for evidence, with no reuse in later cells; this is disk hygiene, not a benchmark-equivalence or cell-isolation dependency. App shutdown is independently COMPLETE. FIXTURE_INTEGRITY_AUDIT=PASS for the qualified EV14-A fixture paths; no previous blocked fixture record is rewritten.

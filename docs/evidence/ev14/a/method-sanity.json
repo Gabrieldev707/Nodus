@@ -1,0 +1,219 @@
+{
+  "purpose": "NON_ACCEPTANCE / HARNESS_SANITY_ONLY",
+  "evidence": {
+    "origin": "SYNTHETIC",
+    "evidenceClass": "STATIC",
+    "purpose": "NON_ACCEPTANCE",
+    "verdict": "HARNESS_SANITY_ONLY",
+    "claims": []
+  },
+  "acceptanceEligible": false,
+  "productVerdict": null,
+  "nativeLaunched": false,
+  "realHostPreflightExecuted": false,
+  "formalEv4SeriesExecuted": false,
+  "realPerf01CellsExecuted": false,
+  "workloads": [
+    {
+      "nodes": 24,
+      "edges": 48,
+      "types": [
+        "BROWSER",
+        "CONVERSATION",
+        "DIAGRAM",
+        "FILES",
+        "NOTE",
+        "TERMINAL"
+      ],
+      "frameChildren": 6,
+      "interactionNames": [
+        "pan",
+        "pinch-wheel-zoom",
+        "frame-drag-with-children"
+      ],
+      "fixtureSha256": "0b96417ef90f32e935e03a2ac2415e0b5fb1de61b37ba54979e820a25d159995"
+    },
+    {
+      "nodes": 100,
+      "edges": 200,
+      "types": [
+        "BROWSER",
+        "CONVERSATION",
+        "DIAGRAM",
+        "FILES",
+        "NOTE",
+        "TERMINAL"
+      ],
+      "frameChildren": 6,
+      "interactionNames": [
+        "pan",
+        "pinch-wheel-zoom",
+        "frame-drag-with-children"
+      ],
+      "fixtureSha256": "15fd0633ff5a743f1c74fd69691c61e95af24c56ebda4c495906829d6c63b148"
+    },
+    {
+      "nodes": 320,
+      "edges": 640,
+      "types": [
+        "BROWSER",
+        "CONVERSATION",
+        "DIAGRAM",
+        "FILES",
+        "NOTE",
+        "TERMINAL"
+      ],
+      "frameChildren": 6,
+      "interactionNames": [
+        "pan",
+        "pinch-wheel-zoom",
+        "frame-drag-with-children"
+      ],
+      "fixtureSha256": "66d7efc12351d6feaa3a75e4da1680dfef489d621520179fb23b8ec9b63a3b75"
+    }
+  ],
+  "selectedInteractions": [
+    {
+      "nodes": 24,
+      "edges": 48,
+      "selected": [
+        "pan",
+        "pinch-wheel-zoom",
+        "frame-drag-with-children"
+      ]
+    },
+    {
+      "nodes": 100,
+      "edges": 200,
+      "selected": [
+        "pan",
+        "pinch-wheel-zoom",
+        "frame-drag-with-children"
+      ]
+    },
+    {
+      "nodes": 320,
+      "edges": 640,
+      "selected": [
+        "pan",
+        "pinch-wheel-zoom",
+        "frame-drag-with-children"
+      ]
+    }
+  ],
+  "hostCases": {
+    "origin": "SYNTHETIC; NOT_HOST_PREFLIGHT",
+    "pass": {
+      "verdict": "PASS",
+      "samples": 2
+    },
+    "fail": {
+      "verdict": "BLOCKED",
+      "failedSample": 1,
+      "dimensions": [
+        "singleCpu"
+      ]
+    }
+  },
+  "syntheticBoundary": {
+    "id": 1,
+    "status": "VALID",
+    "dispatchAt": 700,
+    "visibleAt": 775,
+    "clock": "same-monotonic",
+    "trusted": true,
+    "reasons": []
+  },
+  "syntheticLatencyMs": 75,
+  "syntheticFrameIntervals": [
+    20,
+    20,
+    20,
+    20
+  ],
+  "syntheticRawFps": 50,
+  "syntheticInvalidCell": {
+    "verdict": "BLOCKED / INVALID_SERIES",
+    "maxLatencyMs": null,
+    "validAttempts": 4,
+    "scheduledAttempts": 5,
+    "attempts": [
+      {
+        "id": 1,
+        "status": "VALID",
+        "dispatchAt": 1000,
+        "visibleAt": 1140,
+        "clock": "same-monotonic",
+        "trusted": true,
+        "reasons": []
+      },
+      {
+        "id": 2,
+        "status": "INVALID",
+        "dispatchAt": 1000,
+        "visibleAt": 1020,
+        "clock": "same-monotonic",
+        "trusted": true,
+        "reasons": [
+          "SYNTHETIC_FOCUS_LOSS"
+        ]
+      },
+      {
+        "id": 3,
+        "status": "VALID",
+        "dispatchAt": 1000,
+        "visibleAt": 1020,
+        "clock": "same-monotonic",
+        "trusted": true,
+        "reasons": []
+      },
+      {
+        "id": 4,
+        "status": "VALID",
+        "dispatchAt": 1000,
+        "visibleAt": 1020,
+        "clock": "same-monotonic",
+        "trusted": true,
+        "reasons": []
+      },
+      {
+        "id": 5,
+        "status": "VALID",
+        "dispatchAt": 1000,
+        "visibleAt": 1020,
+        "clock": "same-monotonic",
+        "trusted": true,
+        "reasons": []
+      }
+    ]
+  },
+  "scheduledCallbackIds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hashes": [
+    {
+      "path": "apps/desktop/scripts/ev14-methods.ts",
+      "sha256": "3b315efe37d1541cd9257915b768dcd0bb766c3cbe36b61d546fa89a2540185d"
+    },
+    {
+      "path": "apps/desktop/scripts/qualify-ev14-a.ts",
+      "sha256": "4ad182a791ce1cebb89cc34934b69bf5921442bb82cfb2ebe54bfba082b89fba"
+    },
+    {
+      "path": "apps/desktop/scripts/ev13-e-fixture.mjs",
+      "sha256": "fb77ffbeb53ce26bd65d81db6f0d046bb85898765cca2f14272186fe98f708d0"
+    },
+    {
+      "path": "apps/desktop/scripts/benchmark-ev3.mjs",
+      "sha256": "52ca4a8462ad0cee66fca897ac7a97076442dc5f8ba850e1110ee072c7250c19"
+    },
+    {
+      "path": "apps/desktop/scripts/benchmark-ev4-series.mjs",
+      "sha256": "ea54548e0954b5ac19575ddae6993dd923b01975ff367d51e65eb033688761a2"
+    }
+  ]
+}
