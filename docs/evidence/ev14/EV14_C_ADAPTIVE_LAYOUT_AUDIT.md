@@ -1,0 +1,15 @@
+# EV14-C adaptive layout audit — partial
+
+ADAPTIVE_LAYOUT_AUDIT: **BLOCKED / PARTIAL**. The new broad renderer run passed Shell/Canvas assertions at the preregistered widths **1600, 1440, 1280, 1024, 900, 720 and 640 CSS px**. It checked no document-level horizontal overflow, all six nodes, reachable Fit control and at least 560px of Canvas workspace. Inspector was captured at 1280 docked and at 900/640 overlay, including modal close. Sidebar preference and Inspector pin survived a 1280→640→1280 transition.
+
+The 200% check used a divided CSS viewport and emulated device scale factor at physical 1280/900/640 reference widths. Appearance close, Inspector close and Focus return remained reachable. This is bounded renderer reflow, not native text-only zoom or OS scaling proof.
+
+Graphite, Pure Light and True Black were captured at wide/constrained widths. Comfortable, Compact and Spacious were exercised by keyboard/focus checks at 1280, but **the three-density visual matrix was not captured/reviewed separately**. Not all named surfaces were exercised at all seven widths; no F01 completion is claimed.
+
+Visual observation: at 640 the six Canvas node previews are very small, consistent with the inherited EV13 compact Canvas tradeoff; pan/zoom and Focus provide access. In the focused new-destination screenshot, placing a new Note near the lower-right boundary leaves part of it beyond the viewport and under the minimap. This is recorded as EV14-C-P-001 visual polish while pan/zoom remains available; it is not silently treated as a clean full-visibility check. No document-level overflow or docked Canvas crushing was observed.
+
+## Continuation evidence (2026-10-02)
+
+The prior PARTIAL checkpoint above is preserved. [Adaptive run](c/runtime/ev14-c-20261002-adaptive-02/result.json) passed 10/10: Canvas, Sidebar, Palette, Appearance, Inspector and Focus at 1600/1440/1280/1024/900/720/640 CSS px, plus Comfortable/Compact/Spacious at the 1280px reference. [Operational run](c/runtime/ev14-c-20261002-adaptive-operations-02/result.json) passed 7/7 for Usage, Notifications, Permission Center and Environment Overview/Processes/Activity at the same widths. Each named surface had no document overflow, its primary action within the viewport and its center unobscured by another element. Inspector overlay behavior and the 560px useful Canvas floor were asserted in the broad/Inspector runs. The three-theme wide/constrained images remain in the preserved 47-image set; three density images and the 640px operational image were added to the [56-image selected manifest](EV14_C_SCREENSHOT_MANIFEST.md) and visually inspected. F01: PASS_RENDERER for the registered fixed matrix. The existing EV14-C-P-001 lower-right destination polish observation remains non-blocking.
+
+Final C07-only continuation: the [visible-edge pointer run](c/runtime/ev14-c-20261002-edge-pointer-01/result.json) passed at the reference width. It produced no new selected screenshot and changes none of the fixed F01 cells. ADAPTIVE_LAYOUT_AUDIT: **PASS_RENDERER** within the stated viewport and screenshot limits.

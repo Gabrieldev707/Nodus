@@ -1,0 +1,65 @@
+# EV14-C coverage gap matrix — continuation checkpoint
+
+Authority: [EV14 test matrix](EV14_TEST_MATRIX.md), rows C01–C10, E01, E02 and F01, including its fixed execution coverage notes; [EV14 acceptance matrix](EV14_ACCEPTANCE_MATRIX.md), AC05, AC12 and AC13. This is a prospective coverage plan against the preserved [first EV14-C results](EV14_C_RENDERER_RESULTS.md), not a retroactive change to any raw run. Every listed row is BLOCKING unless its exact obligation is evidenced. `MISSING_NATIVE_EVIDENCE` cannot be satisfied by Chromium/doubles.
+
+| ID | Exact matrix obligation | Lane | Already satisfied | Missing evidence / classification |
+| --- | --- | --- | --- | --- |
+| C01 | Projects/recents/pins/collapse; correct empty/error; command disable/keyboard/search | RENDERER | Collapse, keyboard, disabled Palette | Project/recents/pins and empty/error transitions: MISSING_RENDERER_EVIDENCE |
+| C02 | Six types, View/Edit, frame child geometry, fit/multiselect/undo/save, runtime continuity | RENDERER | Six types, mode, Fit, add/undo/redo | Frame geometry, multiselect, saved continuity: MISSING_RENDERER_EVIDENCE |
+| C03 | Context/pin/resize; useful 560px Canvas or overlay; modal ownership, no viewport drift | RENDERER | Pin, dock/overlay, width floor, modal Escape | Resize, stale context and viewport continuity: MISSING_RENDERER_EVIDENCE |
+| C04 | Same entity/draft/session; return selection/viewport; read-only node-centric preview | RENDERER | Six Focus types, Note draft, Browser no reload, Quick Look return | Exact selection/viewport and session continuity: MISSING_RENDERER_EVIDENCE |
+| C05 | Embedded/editor shortcut ownership; structured Diagram editing; no surrogate PTY certification | RENDERER | Terminal Focus and Diagram modal/inert keyboard cycle | Structured Diagram edit and editor shortcut path: MISSING_RENDERER_EVIDENCE |
+| C06 | Exact Source/range; review/edit/explicit confirmation; immutable capture; no auto-send | RENDERER | Selected preview, reviewed Handoff, exact content/hash, no auto-send | Range edit and further provenance transitions: MISSING_RENDERER_EVIDENCE |
+| C07 | Handle and Connect tool, existing/empty targets, cancel, preview/magnet/occlusion, restrictions and undo | RENDERER | Both creation routes/target classes, cancel, magnetic preview, inspector undo | Self-loop/duplicate rejection and direct edge pointer selection: MISSING_RENDERER_EVIDENCE |
+| C08 | Configured capabilities only; lifecycle/wait/input/stop; actual result/diff and provenance | RENDERER | Disabled API, running/completed/failed, diff, Handoff source | Wait/input/stop and result provenance: MISSING_RENDERER_EVIDENCE |
+| C09 | Honest unavailable state, filters/deep links, history versus dismiss, scopes/persistence | RENDERER | Representative panels and visible status | Filters/deep links and persistent settings/history: MISSING_RENDERER_EVIDENCE |
+| C10 | Source→compile→human Handoff→explicit execution→Run Result→observed artifact→reusable Source | RENDERER + NATIVE, separate | Double-backed Handoff→Run Result→diff→Files preview | Artifact-to-reusable Source in renderer: MISSING_RENDERER_EVIDENCE; one real local-shell/isolated SQLite/Git loop: MISSING_NATIVE_EVIDENCE |
+| E01 | Reachable controls, visible focus, ownership, Escape/return, modal trapping, ARIA states | RENDERER | Palette, focus/dialog cycles, limited role/name and focus rings | Remaining named controls, editor ownership and overlays: MISSING_ACCESSIBILITY_EVIDENCE |
+| E02 | AA ordinary text, non-color states, primary controls at 100/200%, reduced motion | RENDERER | Non-color statuses, reduced motion, bounded renderer 200% reflow | Computed ordinary text contrast across three themes/states: MISSING_CONTRAST_EVIDENCE; remaining primary controls: MISSING_ACCESSIBILITY_EVIDENCE |
+| F01 | Pure Light/Graphite/True Black; three densities; widths 1600/1440/1280/1024/900/720/640 and constrained Inspector | RENDERER | Seven Canvas widths; three themes at wide/constrained; density keyboard check at 1280; Inspector 1280/900/640 | Density screenshot/reachability at reference width and named surface width checks: MISSING_DENSITY_EVIDENCE / MISSING_RENDERER_EVIDENCE |
+
+F01's governing note requires the seven fixed widths, the three themes at wide and constrained widths, and all three product densities (`Compact`, `Comfortable`, `Spacious`) at a reference width. It does **not** require a seven-width × three-theme × three-density Cartesian screenshot set. E02's 200% divided renderer viewport is not native OS/text-only scaling. C10's one native local-shell loop is explicit and blocking under the test and acceptance matrices.
+
+## Final continuation disposition (2026-10-02)
+
+The table above remains the prospective OPEN checkpoint. These are new observations from distinct run IDs; no earlier FAIL or screenshot was rewritten. The `RENDERER` path uses deterministic offline bridges. C10's `NATIVE` row is a separate Electron/local-shell/isolated SQLite/Git run.
+
+| ID | Final status | Missing cell closure evidence | Limit |
+| --- | --- | --- | --- |
+| C01 | PASS_RENDERER | [navigation-02](c/runtime/ev14-c-20261002-navigation-02/result.json): project/pinned/recent, collapse/search, explicit empty/error; broad Palette keyboard/disabled | Offline navigation backend |
+| C02 | PASS_RENDERER | [canvas-05](c/runtime/ev14-c-20261002-canvas-05/result.json): 2 selected, Frame child IDs, undo/redo/save/reload; broad six types/View/Edit/Fit | Fixture backend persists renderer structure/visual |
+| C03 | PASS_RENDERER | [inspector-resize-01](c/runtime/ev14-c-20261002-inspector-resize-01/result.json): keyboard resize, 560px floor, context/viewport continuity; broad dock/overlay/pin | Renderer viewport |
+| C04 | PASS_RENDERER | [focus-continuity-03](c/runtime/ev14-c-20261002-focus-continuity-03/result.json): selected entity/viewport return; broad six Focus types/Quick Look/draft | Offline session bridge |
+| C05 | PASS_RENDERER | [diagram-02](c/runtime/ev14-c-20261002-diagram-02/result.json): structured edit/save/reopen; broad Terminal/Diagram keyboard ownership | No PTY certification inferred |
+| C06 | PASS_RENDERER | [source-range-03](c/runtime/ev14-c-20261002-source-range-03/result.json), [handoff-artifact-01](c/runtime/ev14-c-20261002-handoff-artifact-01/result.json): explicit L1-L3, content hash, review/confirm/immutability | Offline renderer bridge |
+| C07 | PARTIAL / BLOCKED_BY_ENVIRONMENT | [connection-restrictions-01](c/runtime/ev14-c-20261002-connections-restrictions-01/result.json) plus broad/Connect tool runs: self/duplicate unavailable, existing/new/cancel/undo/magnetic preview. A new visible-edge pointer check was prepared but its execution was refused by automatic approval review before it ran. | Direct pointer/occlusion observation remains open |
+| C08 | PASS_RENDERER | [run-lifecycle-03](c/runtime/ev14-c-20261002-run-lifecycle-03/result.json): wait/stop/result/diff and actual keyboard-to-bridge input; broad capability/failed/completed states | Terminal input bridge double, not native PTY |
+| C09 | PASS_RENDERER | [operations-06](c/runtime/ev14-c-20261002-operations-06/result.json): unavailable, filters, Activity deep link, read history, PROJECT permission decision, settings/read state reload | Offline operational bridge |
+| C10 | PASS_RENDERER + PASS_NATIVE | [renderer reusable Source](c/runtime/ev14-c-20261002-handoff-artifact-01/result.json); [one native local-shell loop](c/native/ev14-c-native-20261002-01/result.json) with immutable Handoff, actual exit/result, Git-observed artifact and exact reusable Source | Native run is local shell only; no provider/performance verdict |
+| E01 | PASS_RENDERER | [named-control sweep](c/runtime/ev14-c-20261002-a11y-sweep-01/result.json) plus broad keyboard/focus/ARIA/return/modal checks | No assistive-technology certification |
+| E02 | PASS_RENDERER | [computed contrast-03](c/runtime/ev14-c-20261002-contrast-03/result.json): three themes, normal/hover/focus/error; broad non-color/200%/reduced motion | Representative rendered text; no native OS text-only scaling claim |
+| F01 | PASS_RENDERER | [adaptive-02](c/runtime/ev14-c-20261002-adaptive-02/result.json), [operations-02](c/runtime/ev14-c-20261002-adaptive-operations-02/result.json): seven widths, named surfaces, unobstructed primary actions; three densities and theme captures | Representative selected visual set, not full Cartesian screenshots |
+
+Classification of the prior Important coverage findings: C01-C06 and C08-C10 are `RESOLVED_BY_EVIDENCE` within their stated lanes; C07 is `BLOCKED_BY_ENVIRONMENT` because its final pointer/occlusion check could not execute; E01/E02 and F01 are `RESOLVED_BY_EVIDENCE` for their bounded renderer matrices. The native requirement was measured, so `UNMEASURED_NATIVE_ALLOWED` is not used. No Critical or Important EV14-C **product defect** was established, but the Important C07 methodology finding remains open. EV14-C therefore remains OPEN and no versioning is authorized by this checkpoint.
+
+## C07-only final continuation (2026-10-02)
+
+The OPEN/BLOCKED_BY_ENVIRONMENT disposition immediately above remains the historical checkpoint. [C07 edge-pointer result](c/runtime/ev14-c-20261002-edge-pointer-01/result.json) is a new `RENDERER` observation: one saved connection was visible in Edit mode; the harness sampled its SVG path, accepted only a point whose topmost hit belonged to that edge, dispatched a real pointer click there, and observed the **Connection** Inspector. Result: **1/1 PASS, 0 page errors, 0 screenshots**. This avoids the earlier failed click on a covered bounding-box center. The preserved [broad collection](c/runtime/ev14-c-20261002-final-collection-01/result.json) already checked six node occlusion masks and magnetic acquisition during preview; [restrictions](c/runtime/ev14-c-20261002-connections-restrictions-01/result.json) and existing Connect/Inspector runs cover self/duplicate exclusion, creation routes, cancellation and Undo. C07: **PASS_RENDERER**. Its prior Important coverage finding is `RESOLVED_BY_EVIDENCE`, with no product defect found. No native C07 claim is made or required.
+
+| CONTRACT_ID | STATUS | EVIDENCE_LANE | EVIDENCE_REFERENCE | LIMITATION |
+| --- | --- | --- | --- | --- |
+| C01 | PASS_RENDERER | RENDERER | [navigation-02](c/runtime/ev14-c-20261002-navigation-02/result.json) | Offline navigation backend |
+| C02 | PASS_RENDERER | RENDERER | [canvas-05](c/runtime/ev14-c-20261002-canvas-05/result.json) | Stateful fixture backend |
+| C03 | PASS_RENDERER | RENDERER | [inspector-resize-01](c/runtime/ev14-c-20261002-inspector-resize-01/result.json) | Renderer viewport |
+| C04 | PASS_RENDERER | RENDERER | [focus-continuity-03](c/runtime/ev14-c-20261002-focus-continuity-03/result.json) | Offline session bridge |
+| C05 | PASS_RENDERER | RENDERER | [diagram-02](c/runtime/ev14-c-20261002-diagram-02/result.json) | No PTY certification inferred |
+| C06 | PASS_RENDERER | RENDERER | [source-range-03](c/runtime/ev14-c-20261002-source-range-03/result.json), [handoff-artifact-01](c/runtime/ev14-c-20261002-handoff-artifact-01/result.json) | Offline renderer bridge |
+| C07 | PASS_RENDERER | RENDERER | [edge-pointer-01](c/runtime/ev14-c-20261002-edge-pointer-01/result.json), [final broad](c/runtime/ev14-c-20261002-final-collection-01/result.json), [restrictions-01](c/runtime/ev14-c-20261002-connections-restrictions-01/result.json) | Visible saved edge sampled; not every possible edge geometry |
+| C08 | PASS_RENDERER | RENDERER | [run-lifecycle-03](c/runtime/ev14-c-20261002-run-lifecycle-03/result.json) | Terminal input bridge double |
+| C09 | PASS_RENDERER | RENDERER | [operations-06](c/runtime/ev14-c-20261002-operations-06/result.json) | Offline operational bridge |
+| C10 | PASS_RENDERER + PASS_NATIVE | RENDERER + NATIVE, separate | [renderer](c/runtime/ev14-c-20261002-handoff-artifact-01/result.json), [native](c/native/ev14-c-native-20261002-01/result.json) | Native loop is isolated local shell, not provider/performance acceptance |
+| E01 | PASS_RENDERER | RENDERER | [a11y-sweep-01](c/runtime/ev14-c-20261002-a11y-sweep-01/result.json), [broad](c/runtime/ev14-c-20261002-final-collection-01/result.json) | No assistive-technology certification |
+| E02 | PASS_RENDERER | RENDERER | [contrast-03](c/runtime/ev14-c-20261002-contrast-03/result.json), [broad](c/runtime/ev14-c-20261002-final-collection-01/result.json) | Representative text; no native OS text-only scaling claim |
+| F01 | PASS_RENDERER | RENDERER | [adaptive-02](c/runtime/ev14-c-20261002-adaptive-02/result.json), [operations-02](c/runtime/ev14-c-20261002-adaptive-operations-02/result.json), [selected manifest](EV14_C_SCREENSHOT_MANIFEST.md) | Fixed matrix, not a full Cartesian screenshot grid |
+
+Final coverage classification: all previously open EV14-C Important coverage findings are `RESOLVED_BY_EVIDENCE`; 0 Critical and 0 Important EV14-C findings remain within this preregistered scope. Historical FAIL/OPEN rows remain intact above and in earlier raw runs.
