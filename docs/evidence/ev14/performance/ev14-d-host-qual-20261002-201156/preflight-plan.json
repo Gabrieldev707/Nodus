@@ -1,0 +1,24 @@
+{
+    "campaignId":  "ev14-d-host-qual-20261002-201156",
+    "EVIDENCE_PURPOSE":  "METHOD_QUALIFICATION",
+    "CLASSIFICATION":  "HOST_COLLECTOR_SANITY",
+    "protocol":  "EV14-PERFORMANCE-V1; EV13-E BENCHMARK_PROTOCOL stability gate",
+    "expectedSamples":  2,
+    "minimumSampleSeparationSeconds":  20,
+    "processCpuIntervalSeconds":  3,
+    "processClassifierPattern":  "^(chrome|msedge|firefox|brave|opera|code|code - insiders|cursor|codex|chatgpt|node|electron|dllhost|pwsh|powershell)$",
+    "collectorPidExcludedFromUnrelatedCpu":  29028,
+    "processExitOrStartPolicy":  "BLOCKED_BY_METHOD; no incomplete process CPU aggregate promoted",
+    "gpuUnavailablePolicy":  "UNAVAILABLE; no fabricated zero",
+    "limits":  {
+                   "totalCpuMaxPercent":  20,
+                   "freePhysicalMemoryMinMiB":  2048,
+                   "singleUnrelatedCpuMaxPercent":  5,
+                   "combinedUnrelatedCpuMaxPercent":  15,
+                   "gpuEngineMaxPercentWhenAvailable":  10
+               },
+    "sourceHead":  "f6ab7f534a69672686683743dac03f85607e4882",
+    "collectorSha256":  "0e09eb97ae431cd68b541ab3b0d1fdfe199fead6930219cc4f860a91d7868669",
+    "policySha256":  "64cf96b38e145ee2f99bd3acb838af4c836c11b5e4ae67434e960236188a17a1",
+    "createdAt":  "2026-10-02T20:11:57.1108361-03:00"
+}

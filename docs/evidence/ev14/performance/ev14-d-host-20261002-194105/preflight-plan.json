@@ -1,0 +1,21 @@
+{
+    "campaignId":  "ev14-d-host-20261002-194105",
+    "purpose":  "EV14_D_HOST_PREFLIGHT_ONLY",
+    "protocol":  "EV14-PERFORMANCE-V1; EV13-E BENCHMARK_PROTOCOL stability gate",
+    "evidenceLane":  "HOST_TELEMETRY",
+    "expectedSamples":  2,
+    "sample1FailureStopsWithoutSample2":  true,
+    "processCpuIntervalSeconds":  3,
+    "processClassifierPattern":  "^(chrome|msedge|firefox|brave|opera|code|code - insiders|cursor|codex|chatgpt|node|electron|dllhost|pwsh|powershell)$",
+    "collectorPidExcludedFromUnrelatedCpu":  35908,
+    "limits":  {
+                   "totalCpuMaxPercent":  20,
+                   "freePhysicalMemoryMinMiB":  2048,
+                   "singleUnrelatedCpuMaxPercent":  5,
+                   "combinedUnrelatedCpuMaxPercent":  15,
+                   "gpuEngineMaxPercentWhenAvailable":  10
+               },
+    "sourceHead":  "f6ab7f534a69672686683743dac03f85607e4882",
+    "collectorSha256":  "9070263c56ef25e354c58e6ec610aef19e26b4508716cf8c78f3f7db033e33f3",
+    "createdAt":  "2026-10-02T19:41:06.1944694-03:00"
+}

@@ -1,0 +1,20 @@
+# EV14-D PERF-01 — blocked before acceptance
+
+Date: 2026-10-02. Governing source: [EV14 performance protocol](EV14_PERFORMANCE_PROTOCOL.md), PERF-01 and fixed performance matrix D02; [test matrix](EV14_TEST_MATRIX.md), D02; [acceptance matrix](EV14_ACCEPTANCE_MATRIX.md), AC06.
+
+The prospective rule is unchanged: four cells in this order — Command Palette 100/200, node-action menu 100/200, Command Palette 320/640, node-action menu 320/640. Each requires one separately recorded preparation warmup and exactly five scheduled acceptance attempts. The boundary is actual trusted input dispatch to the first qualifying visible/open response on a verified monotonic clock. A complete five-valid cell passes only if its unrounded maximum is <=100 ms. Any scheduled invalid attempt blocks that cell without replacement or sixth attempt.
+
+The [EV14-D preflight identity](performance/ev14-d-host-20261002-194105/summary.json) stopped at `SAMPLE_1_UNQUALIFIED`: the process CPU aggregator rejected an ordered dictionary before it could produce a complete host sample. The collector error is a harness/method failure. No second host sample, preparation warmup, target window, input dispatch or formal PERF-01 attempt occurred. The earlier EV14-A Palette runtime result was `NON_ACCEPTANCE / HARNESS_SANITY_ONLY` and is not promoted.
+
+| Cell | RUN_1 | RUN_2 | RUN_3 | RUN_4 | RUN_5 | MAX | Result |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Palette 100/200 | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | UNMEASURED | BLOCKED_BY_METHOD |
+| Node menu 100/200 | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | UNMEASURED | BLOCKED_BY_METHOD |
+| Palette 320/640 | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | UNMEASURED | BLOCKED_BY_METHOD |
+| Node menu 320/640 | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | NOT_EXECUTED | UNMEASURED | BLOCKED_BY_METHOD |
+
+PERF_01_EV14_RESULT: **UNMEASURED / BLOCKED_BY_METHOD**. No MAX, median or threshold verdict exists. The historical EV13 valid 115.7 ms sample, controlled 5/5 under 100 ms and `PERF_01_DECISION_RULE=UNDERSPECIFIED` remain unchanged; see [reconciliation](EV14_D_HISTORICAL_RECONCILIATION.md).
+
+## Prospective collector correction
+
+The later [non-acceptance host collector qualification](performance/ev14-d-host-qual-20261002-201156/summary.json) completed two records and qualified the collector, although the host exceeded frozen thresholds. It supplied **no formal PERF-01 attempt**. The four-cell D02 renderer adapter and dedicated EV14-D runner still require qualification/freeze; the RUN_1–RUN_5 and MAX entries above remain NOT_EXECUTED/UNMEASURED.
