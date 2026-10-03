@@ -3,12 +3,12 @@ import { join } from 'node:path'
 import { createCoreApplication } from '../../../packages/core/dist/index.js'
 import { buildCanvasFixture } from './ev13-e-fixture.mjs'
 
-export async function seedRuntimeFixture(directory, nodeCount, edgeCount) {
+export async function seedRuntimeFixture(directory, nodeCount, edgeCount, { projectName = `EV14-A NON_ACCEPTANCE ${nodeCount}/${edgeCount}` } = {}) {
   if (![[24, 48], [100, 200], [320, 640]].some(([n, e]) => n === nodeCount && e === edgeCount)) throw new Error('Unsupported runtime workload')
   const core = createCoreApplication({ databasePath: join(directory, 'nodus.sqlite') })
   core.start()
   try {
-    const project = await core.projectService.create({ name: `EV14-A NON_ACCEPTANCE ${nodeCount}/${edgeCount}`, workspacePath: directory })
+    const project = await core.projectService.create({ name: projectName, workspacePath: directory })
     const graph = buildCanvasFixture(nodeCount, edgeCount)
     graph.projectId = project.id
     for (const node of graph.nodes) { node.projectId = project.id; core.repositories.nodes.insert(node) }
