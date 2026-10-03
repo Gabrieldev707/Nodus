@@ -28,12 +28,44 @@ export const REQUIRED_EVIDENCE_FIELDS = Object.freeze([
   'STATE_ASSERTION', 'CLEANUP_STATUS', 'TIMESTAMP', 'OUTPUT_LOCATION',
 ])
 
+const validHostSample = sample => sample?.SAMPLE_VALIDITY === 'VALID' && ['PASS', 'FAIL'].includes(sample.result)
+  && ['totalCpu', 'freeMiB', 'largestUnrelatedProcessCpu', 'combinedUnrelatedProcessCpu']
+    .every(key => Number.isFinite(sample[key]) && sample[key] >= 0)
+  && Array.isArray(sample.processIssues) && sample.processIssues.length === 0
+  && (sample.gpuStatus === 'UNAVAILABLE' || sample.gpuStatus === 'AVAILABLE' && Number.isFinite(sample.gpuMax))
+
+export function classifyHostGate(gate) {
+  const samples = gate?.samples
+  if (!Array.isArray(samples) || !samples.length || samples.length > 2 || !samples.every(validHostSample)) {
+    return { validity: 'INVALID', result: 'BLOCKED_BY_METHOD' }
+  }
+  if (gate.status === 'PASS' && samples.length === 2 && samples.every(sample => sample.result === 'PASS')) {
+    return { validity: 'VALID', result: 'PASS' }
+  }
+  if (gate.status === 'FAIL' && (samples.length === 1 && samples[0].result === 'FAIL'
+    || samples.length === 2 && samples[0].result === 'PASS' && samples[1].result === 'FAIL')) {
+    return { validity: 'VALID', result: 'FAIL' }
+  }
+  return { validity: 'INVALID', result: 'BLOCKED_BY_METHOD' }
+}
+
+export function validateHostGateEnvelope(record) {
+  if (!((record.VALIDITY === 'VALID' && ['PASS', 'FAIL'].includes(record.RESULT))
+    || (record.VALIDITY === 'INVALID' && record.RESULT === 'BLOCKED_BY_METHOD'))
+    || record.VALIDITY !== classifyHostGate(record.MEASUREMENT).validity
+    || record.RESULT !== classifyHostGate(record.MEASUREMENT).result) {
+    throw new Error('HOST_GATE_ENVELOPE_INCONSISTENT')
+  }
+  return record
+}
+
 export function validateEvidenceRecord(record, { attempt = false } = {}) {
   const required = attempt ? [...REQUIRED_EVIDENCE_FIELDS, 'ATTEMPT_ID'] : REQUIRED_EVIDENCE_FIELDS
   const missing = required.filter(key => record[key] === undefined || record[key] === null || record[key] === '')
   if (missing.length) throw Object.assign(new Error('EVIDENCE_SCHEMA_INCOMPLETE'), { missing })
   if (!['CAPTURED', 'VALID', 'INVALID', 'BLOCKED'].includes(record.VALIDITY)) throw new Error('INVALID_EVIDENCE_VALIDITY')
   if (!['NOT_STARTED', 'IN_PROGRESS', 'COMPLETE', 'FAILED', 'TIMED_OUT'].includes(record.CLEANUP_STATUS)) throw new Error('INVALID_CLEANUP_STATUS')
+  if (record.TEST_ID === 'HOST_GATE') validateHostGateEnvelope(record)
   return record
 }
 

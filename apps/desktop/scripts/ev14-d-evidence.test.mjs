@@ -5,6 +5,30 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createFormalEvidence } from './ev14-d-evidence.mjs'
 
+test('blocked host gate is durably invalid and cannot be written as valid', async () => {
+  const repo = await mkdtemp(join(tmpdir(), 'ev14-d-host-envelope-'))
+  const sink = await createFormalEvidence({ repo, seriesId: 'host-envelope', manifestHash: 'a'.repeat(64) })
+  const record = await sink.append({ kind: 'HOST_GATE', gate: { status: 'BLOCKED', samples: [{ result: 'BLOCKED_BY_METHOD', SAMPLE_VALIDITY: 'INVALID' }] } })
+  assert.equal(record.VALIDITY, 'INVALID')
+  assert.equal(record.RESULT, 'BLOCKED_BY_METHOD')
+  await sink.seal({ status: 'BLOCKED' })
+  assert.equal(JSON.parse(await readFile(join(sink.root, '0001-host-gate.json'), 'utf8')).VALIDITY, 'INVALID')
+  await assert.rejects(sink.append({ kind: 'STATE', state: 'COMPLETE' }), /SEALED_SERIES_IMMUTABLE/)
+})
+
+test('complete PASS and FAIL host samples produce valid envelopes', async () => {
+  const sample = result => ({ result, SAMPLE_VALIDITY: 'VALID', totalCpu: 10, freeMiB: 4096,
+    largestUnrelatedProcessCpu: 1, combinedUnrelatedProcessCpu: 2, gpuStatus: 'UNAVAILABLE', processIssues: [] })
+  for (const [result, samples] of [['PASS', [sample('PASS'), sample('PASS')]], ['FAIL', [sample('FAIL')]]]) {
+    const repo = await mkdtemp(join(tmpdir(), 'ev14-d-host-valid-'))
+    const sink = await createFormalEvidence({ repo, seriesId: `host-${result.toLowerCase()}`, manifestHash: 'a'.repeat(64) })
+    const record = await sink.append({ kind: 'HOST_GATE', gate: { status: result, samples } })
+    assert.equal(record.VALIDITY, 'VALID')
+    assert.equal(record.RESULT, result)
+    await sink.seal({ status: 'BLOCKED' })
+  }
+})
+
 test('formal evidence uses exclusive series identity, mandatory fields, durable capture and immutable seal', async () => {
   const repo = await mkdtemp(join(tmpdir(), 'ev14-d-evidence-test-'))
   const manifestHash = 'a'.repeat(64)

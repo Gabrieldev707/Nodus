@@ -1,7 +1,7 @@
 import { mkdir, open } from 'node:fs/promises'
 import { Buffer } from 'node:buffer'
 import { dirname, join, relative, resolve } from 'node:path'
-import { D02_CELLS, EV4_SEGMENTS, hashBytes, safeIdentity, validateEvidenceRecord } from './ev14-d-contract.mjs'
+import { D02_CELLS, EV4_SEGMENTS, classifyHostGate, hashBytes, safeIdentity, validateEvidenceRecord } from './ev14-d-contract.mjs'
 
 const d02ById = new Map(D02_CELLS.map(cell => [cell.id, cell]))
 const ev4ById = new Map(EV4_SEGMENTS.map(segment => [segment.id, segment]))
@@ -37,7 +37,8 @@ export async function createFormalEvidence({ repo, seriesId, manifestHash }) {
     const file = `${String(id).padStart(4, '0')}-${event.kind.toLowerCase().replace(/[^a-z0-9-]/g, '-')}.json`
     const path = join(root, event.identity?.EVIDENCE_DIR ?? '', file)
     const output = relative(repo, path).replaceAll('\\', '/')
-    const validity = event.VALIDITY ?? (event.kind.endsWith('CAPTURE') ? 'CAPTURED' : event.decision?.status === 'BLOCKED' ? 'BLOCKED' : event.kind === 'STATE' && event.state === 'BLOCKED' ? 'BLOCKED' : 'VALID')
+    const hostDecision = event.kind === 'HOST_GATE' ? classifyHostGate(event.gate) : null
+    const validity = hostDecision?.validity ?? event.VALIDITY ?? (event.kind.endsWith('CAPTURE') ? 'CAPTURED' : event.decision?.status === 'BLOCKED' ? 'BLOCKED' : event.kind === 'STATE' && event.state === 'BLOCKED' ? 'BLOCKED' : 'VALID')
     const record = {
       SERIES_ID: seriesId, TOOLING_MANIFEST_HASH: manifestHash,
       TEST_ID: event.kind.startsWith('D02') ? 'D02' : event.kind.startsWith('EV4') ? 'D01' : event.kind === 'HOST_GATE' ? 'HOST_GATE' : 'EV14-D',
@@ -52,7 +53,7 @@ export async function createFormalEvidence({ repo, seriesId, manifestHash }) {
       MEASUREMENT: event.raw ?? event.observation ?? event.gate ?? event.decision
         ?? (event.kind === 'D02_ATTEMPT' ? { latencyUpperMs: event.latencyUpperMs, validity: event.validity } : null) ?? event.detail ?? 'N/A',
       THRESHOLD: d02 ? { maxMs: 100, attempts: 5 } : ev4 ? { minimumFps: ev4.thresholdFps } : 'N/A',
-      RESULT: event.decision?.status ?? event.gate?.status ?? event.state ?? event.raw?.validity ?? 'PENDING',
+      RESULT: hostDecision?.result ?? event.decision?.status ?? event.gate?.status ?? event.state ?? event.raw?.validity ?? 'PENDING',
       STATE_ASSERTION: event.observation?.stateAssertion ?? 'N/A',
       CLEANUP_STATUS: event.cleanupStatus ?? event.observation?.cleanupStatus ?? 'NOT_STARTED',
       TIMESTAMP: new Date().toISOString(), OUTPUT_LOCATION: output,

@@ -2,7 +2,7 @@
 import { Buffer } from 'node:buffer'
 import { readFile } from 'node:fs/promises'
 import { isAbsolute, resolve, sep } from 'node:path'
-import { D02_CELLS, EV4_SEGMENTS, decideD02Cell, decideEv4Segment, evidenceIdentity, hashBytes, safeIdentity } from './ev14-d-contract.mjs'
+import { D02_CELLS, EV4_SEGMENTS, classifyHostGate, decideD02Cell, decideEv4Segment, evidenceIdentity, hashBytes, safeIdentity } from './ev14-d-contract.mjs'
 
 const TRANSITIONS = Object.freeze({
   CREATED: ['PREFLIGHT', 'BLOCKED'], PREFLIGHT: ['HOST_GATE', 'BLOCKED'], HOST_GATE: ['PERF_01', 'BLOCKED'],
@@ -97,8 +97,9 @@ export async function runFormalCore({ seriesId, root, manifest, manifestHash, si
     await machine.advance('HOST_GATE')
     const gate = await boundedOperation(childSignal => host.run({ seriesId, signal: childSignal }), { signal, timeoutMs, cancel: host.cancel })
     await sink.append({ kind: 'HOST_GATE', gate })
-    if (gate.status !== 'PASS' || gate.samples?.length !== 2 || gate.samples.some(sample => sample.result !== 'PASS')) {
-      return await block({ reason: gate.status === 'FAIL' ? 'BLOCKED_BY_BENCHMARK_ENVIRONMENT' : 'HOST_GATE_UNQUALIFIED' })
+    const hostDecision = classifyHostGate(gate)
+    if (hostDecision.result !== 'PASS') {
+      return await block({ reason: hostDecision.result === 'FAIL' ? 'BLOCKED_BY_BENCHMARK_ENVIRONMENT' : 'HOST_GATE_UNQUALIFIED' })
     }
     await machine.advance('PERF_01')
     for (const cell of D02_CELLS) {

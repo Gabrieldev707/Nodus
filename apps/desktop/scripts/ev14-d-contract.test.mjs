@@ -1,6 +1,31 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { D02_CELLS, EV4_SEGMENTS, decideD02Cell, decideEv4Segment, evidenceIdentity, validateEvidenceRecord } from './ev14-d-contract.mjs'
+import { D02_CELLS, EV4_SEGMENTS, classifyHostGate, decideD02Cell, decideEv4Segment, evidenceIdentity, validateEvidenceRecord, validateHostGateEnvelope } from './ev14-d-contract.mjs'
+
+const hostSample = result => ({ result, SAMPLE_VALIDITY: 'VALID', totalCpu: 10, freeMiB: 4096, largestUnrelatedProcessCpu: 1, combinedUnrelatedProcessCpu: 2, gpuStatus: 'UNAVAILABLE', processIssues: [] })
+
+test('host gate envelope accepts only coherent validity and result pairs', () => {
+  const measurements = { PASS: { status: 'PASS', samples: [hostSample('PASS'), hostSample('PASS')] },
+    FAIL: { status: 'FAIL', samples: [hostSample('FAIL')] }, BLOCKED_BY_METHOD: { status: 'BLOCKED', samples: [] } }
+  for (const result of ['PASS', 'FAIL']) assert.doesNotThrow(() => validateHostGateEnvelope({ VALIDITY: 'VALID', RESULT: result, MEASUREMENT: measurements[result] }))
+  assert.doesNotThrow(() => validateHostGateEnvelope({ VALIDITY: 'INVALID', RESULT: 'BLOCKED_BY_METHOD', MEASUREMENT: measurements.BLOCKED_BY_METHOD }))
+  for (const pair of [['VALID', 'BLOCKED_BY_METHOD'], ['INVALID', 'PASS'], ['INVALID', 'FAIL']]) {
+    assert.throws(() => validateHostGateEnvelope({ VALIDITY: pair[0], RESULT: pair[1], MEASUREMENT: measurements[pair[1]] }), /HOST_GATE_ENVELOPE_INCONSISTENT/)
+  }
+  const missing = hostSample('PASS'); delete missing.combinedUnrelatedProcessCpu
+  assert.throws(() => validateHostGateEnvelope({ VALIDITY: 'VALID', RESULT: 'PASS', MEASUREMENT: { status: 'PASS', samples: [missing, hostSample('PASS')] } }), /HOST_GATE_ENVELOPE_INCONSISTENT/)
+  assert.throws(() => validateHostGateEnvelope({ VALIDITY: 'VALID', RESULT: 'PASS' }), /HOST_GATE_ENVELOPE_INCONSISTENT/)
+})
+
+test('missing host metric or invalid sample cannot become a valid gate', () => {
+  assert.deepEqual(classifyHostGate({ status: 'PASS', samples: [hostSample('PASS'), hostSample('PASS')] }), { validity: 'VALID', result: 'PASS' })
+  assert.deepEqual(classifyHostGate({ status: 'FAIL', samples: [hostSample('FAIL')] }), { validity: 'VALID', result: 'FAIL' })
+  const missing = hostSample('PASS'); delete missing.combinedUnrelatedProcessCpu
+  assert.deepEqual(classifyHostGate({ status: 'PASS', samples: [missing, hostSample('PASS')] }), { validity: 'INVALID', result: 'BLOCKED_BY_METHOD' })
+  assert.deepEqual(classifyHostGate({ status: 'BLOCKED', samples: [{ result: 'BLOCKED_BY_METHOD', SAMPLE_VALIDITY: 'INVALID' }] }), { validity: 'INVALID', result: 'BLOCKED_BY_METHOD' })
+  assert.deepEqual(classifyHostGate({ status: 'BLOCKED', samples: [], summary: { errorType: 'ProcessQueryFailure' } }), { validity: 'INVALID', result: 'BLOCKED_BY_METHOD' })
+  assert.deepEqual(classifyHostGate({ status: 'PASS', samples: [hostSample('PASS'), { ...hostSample('PASS'), SAMPLE_VALIDITY: 'INVALID' }] }), { validity: 'INVALID', result: 'BLOCKED_BY_METHOD' })
+})
 
 test('D02 schedule has four ordered distinct cells and no generic palette substitution', () => {
   assert.deepEqual(D02_CELLS.map(cell => cell.id), ['palette-100-200', 'node-menu-100-200', 'palette-320-640', 'node-menu-320-640'])

@@ -9,6 +9,8 @@ import { hashBytes } from './ev14-d-contract.mjs'
 
 const roles = ['HOST_COLLECTOR', 'FORMAL_RUNNER', 'PERF_01_ADAPTER', 'EV4_ADAPTER', 'EVIDENCE_SCHEMA', 'DPR_VALIDATOR',
   'FIXTURE_READY_VALIDATOR', 'VISIBLE_SIGNAL_VALIDATOR', 'PROTOCOL', 'ACCEPTANCE_MATRIX', 'FIXTURE_DEFINITION']
+const hostSample = result => ({ result, SAMPLE_VALIDITY: 'VALID', totalCpu: 10, freeMiB: 4096,
+  largestUnrelatedProcessCpu: 1, combinedUnrelatedProcessCpu: 2, gpuStatus: 'UNAVAILABLE', processIssues: [] })
 async function tooling() {
   const root = await mkdtemp(join(tmpdir(), 'ev14-d-formal-test-'))
   const files = []
@@ -24,7 +26,7 @@ async function tooling() {
 function drivers(overrides = {}) {
   const records = [], calls = []
   const sink = { append: async record => { records.push(record) }, seal: async () => { calls.push('seal') } }
-  const host = { run: async () => { calls.push('host'); return { status: 'PASS', samples: [{ result: 'PASS' }, { result: 'PASS' }] } }, cancel: async () => {} }
+  const host = { run: async () => { calls.push('host'); return { status: 'PASS', samples: [hostSample('PASS'), hostSample('PASS')] } }, cancel: async () => {} }
   const perf = { prepare: async cell => { calls.push(`prepare:${cell.id}`) }, warmup: async cell => { calls.push(`warmup:${cell.id}`); return { validity: 'VALID', acceptanceAttempt: false } },
     attempt: async (cell, { identity }) => { calls.push(`attempt:${cell.id}:${identity.ATTEMPT_ID}`); return { validity: 'VALID', latencyUpperMs: 99 } },
     cleanupAttempt: async () => { calls.push('attempt-cleanup') }, cleanupCell: async () => { calls.push('cell-cleanup') }, cancel: async () => {} }
@@ -68,7 +70,7 @@ test('manifest cannot omit either DPR or fixture-ready validator', async () => {
 
 test('first host failure stops without PERF-01 or EV4', async () => {
   const d = drivers()
-  d.host.run = async () => { d.calls.push('host'); return { status: 'FAIL', samples: [{ result: 'FAIL' }] } }
+  d.host.run = async () => { d.calls.push('host'); return { status: 'FAIL', samples: [hostSample('FAIL')] } }
   const tool = await tooling()
   const result = await runFormalCore({ seriesId: 'formal-test', ...tool, ...d })
   assert.equal(result.state, 'BLOCKED')
@@ -78,9 +80,29 @@ test('first host failure stops without PERF-01 or EV4', async () => {
 
 test('second host failure still blocks product measurement without resampling', async () => {
   const d = drivers()
-  d.host.run = async () => { d.calls.push('host'); return { status: 'FAIL', samples: [{ result: 'PASS' }, { result: 'FAIL' }] } }
+  d.host.run = async () => { d.calls.push('host'); return { status: 'FAIL', samples: [hostSample('PASS'), hostSample('FAIL')] } }
   const result = await runFormalCore({ seriesId: 'formal-test', ...await tooling(), ...d })
   assert.equal(result.state, 'BLOCKED')
+  assert.deepEqual(d.calls, ['host', 'seal'])
+})
+
+test('invalid first host sample seals before sample two, D02 and EV4', async () => {
+  const d = drivers()
+  d.host.run = async () => { d.calls.push('host'); return { status: 'BLOCKED', samples: [{ result: 'BLOCKED_BY_METHOD', SAMPLE_VALIDITY: 'INVALID' }] } }
+  const result = await runFormalCore({ seriesId: 'formal-test', ...await tooling(), ...d })
+  assert.equal(result.state, 'BLOCKED')
+  assert.equal(result.stop.reason, 'HOST_GATE_UNQUALIFIED')
+  assert.deepEqual(d.calls, ['host', 'seal'])
+  assert.equal(d.records.some(record => record.kind.startsWith('D02') || record.kind.startsWith('EV4')), false)
+})
+
+test('claimed host PASS with missing metrics blocks before product measurement', async () => {
+  const d = drivers()
+  d.host.run = async () => { d.calls.push('host'); const incomplete = hostSample('PASS'); delete incomplete.totalCpu
+    return { status: 'PASS', samples: [incomplete, hostSample('PASS')] } }
+  const result = await runFormalCore({ seriesId: 'formal-test', ...await tooling(), ...d })
+  assert.equal(result.state, 'BLOCKED')
+  assert.equal(result.stop.reason, 'HOST_GATE_UNQUALIFIED')
   assert.deepEqual(d.calls, ['host', 'seal'])
 })
 

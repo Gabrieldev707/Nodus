@@ -58,7 +58,7 @@ $processPattern = '^(chrome|msedge|firefox|brave|opera|code|code - insiders|curs
 $plan = [ordered]@{
   campaignId = $CampaignId
   EVIDENCE_PURPOSE = $Mode
-  CLASSIFICATION = if ($Mode -eq 'METHOD_QUALIFICATION') { 'HOST_COLLECTOR_SANITY' } else { 'FORMAL_HOST_GATE' }
+  CLASSIFICATION = if ($Mode -eq 'METHOD_QUALIFICATION') { 'NON_ACCEPTANCE' } else { 'FORMAL_HOST_GATE' }
   protocol = 'EV14-PERFORMANCE-V1; EV13-E BENCHMARK_PROTOCOL stability gate'
   expectedSamples = 2
   minimumSampleSeparationSeconds = 20
@@ -139,9 +139,11 @@ try {
       combinedUnrelatedProcessCpu = $process.combinedPercent
       classifiedProcessCount = @($process.rows).Count
       processIssues = @($process.issues)
+      processClassification = @($process.classifications | ForEach-Object { [pscustomobject]@{ id = $_.id; name = $_.name; startTicks = $_.startTicks; status = $_.status } })
       concurrentBuildTestProfiler = $concurrent.state
       concurrentProcessIdsAndNames = @($concurrent.processIdsAndNames)
       result = $decision.status
+      SAMPLE_VALIDITY = $decision.validity
       reasons = @($decision.reasons)
     }
     Write-DurableJson "host-sample-$sampleId.json" $sample
@@ -162,7 +164,7 @@ try {
   $summary | ConvertTo-Json -Compress
 } catch {
   if (-not (Test-Path -LiteralPath (Join-Path $directory 'summary.json'))) {
-    Write-DurableJson 'summary.json' ([ordered]@{ campaignId = $CampaignId; EVIDENCE_PURPOSE = $Mode; CLASSIFICATION = $plan.CLASSIFICATION; status = 'BLOCKED_BY_METHOD'; collectorWorks = $false; samplesCollected = $samples.Count; formalPerformanceAttempts = 0; errorType = $_.Exception.GetType().Name; errorMessage = $_.Exception.Message })
+    Write-DurableJson 'summary.json' ([ordered]@{ campaignId = $CampaignId; EVIDENCE_PURPOSE = $Mode; CLASSIFICATION = $plan.CLASSIFICATION; status = 'BLOCKED_BY_METHOD'; SAMPLE_VALIDITY = 'INVALID'; collectorWorks = $false; samplesCollected = $samples.Count; formalPerformanceAttempts = 0; errorType = $_.Exception.GetType().Name; errorMessage = $_.Exception.Message })
   }
   throw
 }
