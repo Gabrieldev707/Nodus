@@ -23,3 +23,7 @@ The later [non-acceptance host collector qualification](performance/ev14-d-host-
 ## 2026-10-03 frozen formal series checkpoint
 
 The [new formal series](performance/formal/ev14-d-formal-20261003t042645z/seal.json) stopped at host sample 1 (`BLOCKED_BY_METHOD`: process identity changed during CPU collection). The native adapter did not start. EV4_SEQUENCE_STATUS: **NOT_STARTED / BLOCKED_BY_METHOD**; EV4_SEGMENTS_COMPLETED: **0/18**; EV4_INVALID_SEGMENTS: **0 measured**. All three workloads, Frame/Undo, state continuity, FPS and thresholds remain unmeasured in this series. `EV4-PERF-001` stays **OPEN** and `EV4-SEQUENCE-WAIVER-001` **REMAINS_ACTIVE**.
+
+## 2026-10-03 V2 formal host environment stop
+
+The separately authorized [V2 series](EV14_D_FORMAL_V2_HOST_GATE_INDEX.md) stopped on host sample 1 **VALID / FAIL**, before native EV4 preparation. EV4_SEQUENCE_STATUS: **NOT_STARTED / BLOCKED_BY_ENVIRONMENT**; EV4_SEGMENTS_COMPLETED: **0/18**; EV4_INVALID_SEGMENTS: **0 measured**. The 24/48, 100/200 and 320/640 workloads, Frame/Undo correctness, state continuity, FPS and thresholds remain unmeasured in V2. EV4_CURRENT_RESULT: **UNMEASURED / BLOCKED_BY_ENVIRONMENT**. EV4-PERF-001 remains **OPEN** and EV4-SEQUENCE-WAIVER-001 **REMAINS_ACTIVE**.

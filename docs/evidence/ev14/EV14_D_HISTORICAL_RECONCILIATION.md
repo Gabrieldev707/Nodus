@@ -15,3 +15,7 @@ EV13's prior valid 115.7 ms measurement and later controlled 5/5 under 100 ms re
 ## 2026-10-03 terminal formal checkpoint
 
 Formal series `ev14-d-formal-20261003t042645z` [sealed BLOCKED](performance/formal/ev14-d-formal-20261003t042645z/seal.json) after host sample 1 was `BLOCKED_BY_METHOD`; host sample 2, D02 and EV4 did not run. Thus no current performance value can be compared with EV13 or the historical EV4 observations. The EV13 115.7 ms and controlled 5/5 observations retain their own rules and status. All prior EV4 failed, invalid, sanity and non-acceptance evidence remains unchanged. `EV4-PERF-001=OPEN`; `EV4-SEQUENCE-WAIVER-001=REMAINS_ACTIVE`, ineligible to retire without a complete valid current formal EV4 series.
+
+## 2026-10-03 V2 formal terminal reconciliation
+
+The [new V2 formal series](EV14_D_FORMAL_V2_HOST_GATE_INDEX.md) is separate from sealed V1, host-method qualification, D02/EV4 non-acceptance sanity, and diagnostic Palette observations. V2 stopped on a coherent host sample **VALID / FAIL** due to frozen host CPU limits. It contains no D02 latency or EV4 segment. Historical EV13 PERF-01 and EV4 classifications are unchanged; no prior sanity evidence is promoted and no old result is reinterpreted. EV4_HISTORICAL_RECONCILIATION: **PENDING_COMPLETE_VALID_CURRENT_SERIES; HISTORY_PRESERVED**. EV4-PERF-001 stays **OPEN**; EV4-SEQUENCE-WAIVER-001 **REMAINS_ACTIVE**.
