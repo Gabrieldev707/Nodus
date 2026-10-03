@@ -19,3 +19,7 @@ EV4_SEQUENCE_STATUS: **NOT_STARTED / BLOCKED_BY_METHOD**. EV4_SEGMENTS_COMPLETED
 ## Prospective collector correction
 
 The later [non-acceptance host collector qualification](performance/ev14-d-host-qual-20261002-201156/summary.json) produced two complete host records, both above at least one frozen host limit. It is not a formal host gate or an EV4 segment. The historical EV4 runner writes to the old evidence root and has not been frozen as a dedicated EV14-D 18-segment native runner. The counts and debt dispositions above remain unchanged.
+
+## 2026-10-03 frozen formal series checkpoint
+
+The [new formal series](performance/formal/ev14-d-formal-20261003t042645z/seal.json) stopped at host sample 1 (`BLOCKED_BY_METHOD`: process identity changed during CPU collection). The native adapter did not start. EV4_SEQUENCE_STATUS: **NOT_STARTED / BLOCKED_BY_METHOD**; EV4_SEGMENTS_COMPLETED: **0/18**; EV4_INVALID_SEGMENTS: **0 measured**. All three workloads, Frame/Undo, state continuity, FPS and thresholds remain unmeasured in this series. `EV4-PERF-001` stays **OPEN** and `EV4-SEQUENCE-WAIVER-001` **REMAINS_ACTIVE**.

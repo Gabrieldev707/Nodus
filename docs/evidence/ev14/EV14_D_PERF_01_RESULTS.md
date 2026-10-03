@@ -18,3 +18,7 @@ PERF_01_EV14_RESULT: **UNMEASURED / BLOCKED_BY_METHOD**. No MAX, median or thres
 ## Prospective collector correction
 
 The later [non-acceptance host collector qualification](performance/ev14-d-host-qual-20261002-201156/summary.json) completed two records and qualified the collector, although the host exceeded frozen thresholds. It supplied **no formal PERF-01 attempt**. The four-cell D02 renderer adapter and dedicated EV14-D runner still require qualification/freeze; the RUN_1–RUN_5 and MAX entries above remain NOT_EXECUTED/UNMEASURED.
+
+## 2026-10-03 frozen formal series checkpoint
+
+Formal series `ev14-d-formal-20261003t042645z` used the committed 135-path tooling manifest. Its [host gate record](performance/formal/ev14-d-formal-20261003t042645z/0003-host-gate.json) stopped after [sample 1](performance/ev14-d-host-ev14-d-formal-20261003t042645z/host-sample-1.json) was `BLOCKED_BY_METHOD` for `PROCESS_EXITED:25912` and `PROCESS_STARTED:34692` in the three-second process CPU interval. The sample's 33% total CPU is descriptive only: process telemetry was incomplete, so no eligible/ineligible host verdict is established. Sample 2 was not collected. No D02 warmup or scheduled attempt ran; all four cells remain RUN_1–RUN_5 `NOT_EXECUTED`, MAX `UNMEASURED`, result `BLOCKED_BY_METHOD`. PERF_01_OVERALL_RESULT: **UNMEASURED / BLOCKED_BY_METHOD**. The formal series is [sealed BLOCKED](performance/formal/ev14-d-formal-20261003t042645z/seal.json); no replacement or retry occurred.

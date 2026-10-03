@@ -11,3 +11,7 @@ EV4_CURRENT_RESULT: **UNMEASURED / BLOCKED_BY_METHOD**. EV4_HISTORICAL_RECONCILI
 ## PERF-01
 
 EV13's prior valid 115.7 ms measurement and later controlled 5/5 under 100 ms retain their historical classifications. Its decision rule was `UNDERSPECIFIED`; the prospective EV14 five-attempt MAX<=100 ms rule is not applied retroactively. PERF_01_EV14_RESULT: **UNMEASURED / BLOCKED_BY_METHOD**. PERF_01_HISTORICAL_RECONCILIATION: **EV13_HISTORY_PRESERVED; EV14_RULE_UNEXECUTED**.
+
+## 2026-10-03 terminal formal checkpoint
+
+Formal series `ev14-d-formal-20261003t042645z` [sealed BLOCKED](performance/formal/ev14-d-formal-20261003t042645z/seal.json) after host sample 1 was `BLOCKED_BY_METHOD`; host sample 2, D02 and EV4 did not run. Thus no current performance value can be compared with EV13 or the historical EV4 observations. The EV13 115.7 ms and controlled 5/5 observations retain their own rules and status. All prior EV4 failed, invalid, sanity and non-acceptance evidence remains unchanged. `EV4-PERF-001=OPEN`; `EV4-SEQUENCE-WAIVER-001=REMAINS_ACTIVE`, ineligible to retire without a complete valid current formal EV4 series.
