@@ -3,6 +3,7 @@ import { Buffer } from 'node:buffer'
 import { readFile } from 'node:fs/promises'
 import { isAbsolute, resolve, sep } from 'node:path'
 import { D02_CELLS, EV4_SEGMENTS, classifyHostGate, decideD02Cell, decideEv4Segment, evidenceIdentity, hashBytes, safeIdentity } from './ev14-d-contract.mjs'
+import { verifyV3RuntimeIdentity } from './ev14-d-v3-runtime.mjs'
 
 const TRANSITIONS = Object.freeze({
   CREATED: ['PREFLIGHT', 'BLOCKED'], PREFLIGHT: ['HOST_GATE', 'BLOCKED'], HOST_GATE: ['PERF_01', 'BLOCKED'],
@@ -42,6 +43,7 @@ export async function verifyToolingManifest(root, manifest) {
     if (!manifest.files.some(entry => entry.role === role)) throw new Error(`TOOLING_ROLE_MISSING:${role}`)
   }
   if (!manifest.files.some(entry => entry.role === 'FIXTURE_DEFINITION')) throw new Error('TOOLING_ROLE_MISSING:FIXTURE_DEFINITION')
+  if (manifest.schema === 'EV14-D-TOOLING-MANIFEST-3') await verifyV3RuntimeIdentity(root, manifest.runtimeIdentity)
   return true
 }
 

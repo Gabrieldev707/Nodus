@@ -1,0 +1,190 @@
+{
+  "status": "PASS",
+  "policyHash": "f4b5cd6b1fd97e5f21ab4126851c5340e0499a0b1699d72da7ef1e6bf9862dff",
+  "regression": [
+    {
+      "autocrlf": "true",
+      "paths": 357,
+      "result": "PASS"
+    },
+    {
+      "autocrlf": "false",
+      "paths": 357,
+      "result": "PASS"
+    },
+    {
+      "autocrlf": "input",
+      "paths": 357,
+      "result": "PASS"
+    }
+  ],
+  "historicalFrozenCrlf": [
+    {
+      "path": "apps/desktop/scripts/acceptance-ev13-a.mjs",
+      "role": "RENDERER_PRELOAD",
+      "tracked": true,
+      "v2Hash": "f4135f2308723658166010cce986919d14bf2662441805891ca895b769ad4bc2",
+      "blobHash": "7cb35050638b33f47e52a4c11b811e41290f0fdcaf89f199741ccb394bd5f0b2",
+      "checkoutHash": "f4135f2308723658166010cce986919d14bf2662441805891ca895b769ad4bc2",
+      "byteDifference": true,
+      "crlf": 328,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/acceptance-ev13-d.mjs",
+      "role": "RENDERER_PRELOAD",
+      "tracked": true,
+      "v2Hash": "bbc0454f7adcec4f6e522e90bf6dc9c8ceed8464d30840a2c0f8de0d04bc0fde",
+      "blobHash": "4f4d3b7b702dc4e667c707a1d9c99904d9a3724214d9ff25598478e3861c3154",
+      "checkoutHash": "bbc0454f7adcec4f6e522e90bf6dc9c8ceed8464d30840a2c0f8de0d04bc0fde",
+      "byteDifference": true,
+      "crlf": 218,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/benchmark-ev13-e.mjs",
+      "role": "RENDERER_PRELOAD",
+      "tracked": true,
+      "v2Hash": "69086640389203531d2d0ba579dd386ccc9b261d72c5f39e84321c3da1611bc2",
+      "blobHash": "05bf84d1877058cf3ce0a39c305fe53a5903fd56d94e2abb33b8d22965e4d304",
+      "checkoutHash": "69086640389203531d2d0ba579dd386ccc9b261d72c5f39e84321c3da1611bc2",
+      "byteDifference": true,
+      "crlf": 1524,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/benchmark-window-contract.mjs",
+      "role": "WINDOW_CONTRACT",
+      "tracked": true,
+      "v2Hash": "a33ed06ec0809e05c6039c1dfb5bd47d1811e4e8f6e3ec52d3f4095cecd41c5f",
+      "blobHash": "c4d96f1cb6415cc28c45545278cf192b2200b76d73195ef0347a32f7aff4774f",
+      "checkoutHash": "a33ed06ec0809e05c6039c1dfb5bd47d1811e4e8f6e3ec52d3f4095cecd41c5f",
+      "byteDifference": true,
+      "crlf": 53,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/benchmark-window-observer.mjs",
+      "role": "WINDOW_OBSERVER",
+      "tracked": true,
+      "v2Hash": "966342e616331c01def4fb50af89a15f4c082d835f98143464293dc72be882d6",
+      "blobHash": "775c85e1ab08cddca3504147eec65c910467d27f85a4dbb54be7c60da9eeed09",
+      "checkoutHash": "966342e616331c01def4fb50af89a15f4c082d835f98143464293dc72be882d6",
+      "byteDifference": true,
+      "crlf": 201,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/capture-pre-ev13-execution-connections.mjs",
+      "role": "RENDERER_PRELOAD",
+      "tracked": true,
+      "v2Hash": "1ece008711b2e75ca99dceecb6842eea7b30e113a9efbf3d59c7ab5ef42b9123",
+      "blobHash": "05d40cdbbf09320957fbe31ab700ee834a035e2b4230cfe9f20e9c04d1f0b268",
+      "checkoutHash": "1ece008711b2e75ca99dceecb6842eea7b30e113a9efbf3d59c7ab5ef42b9123",
+      "byteDifference": true,
+      "crlf": 117,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/ev13-e-fixture.mjs",
+      "role": "FIXTURE_DEFINITION",
+      "tracked": true,
+      "v2Hash": "fb77ffbeb53ce26bd65d81db6f0d046bb85898765cca2f14272186fe98f708d0",
+      "blobHash": "6f9847d21d9247144b732d58ed8112d4034d34999c71fbf7785b677f251e39d7",
+      "checkoutHash": "fb77ffbeb53ce26bd65d81db6f0d046bb85898765cca2f14272186fe98f708d0",
+      "byteDifference": true,
+      "crlf": 34,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/window-foreground-monitor.ps1",
+      "role": "WINDOW_MONITOR",
+      "tracked": true,
+      "v2Hash": "04ce2d95f4431e772e4814519edd72e3569e906e5ecf43b5719d584dd087af58",
+      "blobHash": "01dae0b608ca453c846bfde3dac67ab7841d8e421edafb6cf453c1d917c03b5b",
+      "checkoutHash": "04ce2d95f4431e772e4814519edd72e3569e906e5ecf43b5719d584dd087af58",
+      "byteDifference": true,
+      "crlf": 73,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/window-win32-state.ps1",
+      "role": "WINDOW_STATE",
+      "tracked": true,
+      "v2Hash": "d6295cfd9a980409d3002a7e717921fc38cc850767e770bed95fc463a1f168f0",
+      "blobHash": "4d6c898fd629f622fad849da182aeb1cab0a66325ef109dc218738a6e8617c16",
+      "checkoutHash": "d6295cfd9a980409d3002a7e717921fc38cc850767e770bed95fc463a1f168f0",
+      "byteDifference": true,
+      "crlf": 84,
+      "attributes": ""
+    }
+  ],
+  "additionalCheckoutDifferences": [
+    {
+      "path": "apps/desktop/scripts/ev14-methods.ts",
+      "role": "CLOCK_POLICY_DEPENDENCY",
+      "tracked": true,
+      "v2Hash": "ae627136190f58e59d6b40ee5d4f7fedb13f480e2f3d5151e4e44586d7dd2a1d",
+      "blobHash": "ae627136190f58e59d6b40ee5d4f7fedb13f480e2f3d5151e4e44586d7dd2a1d",
+      "checkoutHash": "c28c67db056a6bcf6322ec32343fd08f295e7d15e1bf49248505806df3abd961",
+      "byteDifference": true,
+      "crlf": 130,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/ev14-reset-policy.ts",
+      "role": "RESET_ASSERTION",
+      "tracked": true,
+      "v2Hash": "f748b719798572f50cbd13e1fda4419649fde1f5a2bc9a87f862f5deb0b4d31d",
+      "blobHash": "f748b719798572f50cbd13e1fda4419649fde1f5a2bc9a87f862f5deb0b4d31d",
+      "checkoutHash": "6d911fbbb6e1cd107291904655a48128c2317140bca5915508de6b1603b3839f",
+      "byteDifference": true,
+      "crlf": 106,
+      "attributes": ""
+    },
+    {
+      "path": "apps/desktop/scripts/ev14-runtime-policy.ts",
+      "role": "CLOCK_MAPPING",
+      "tracked": true,
+      "v2Hash": "297fd176b166f94eaa3e0d3f80109a56ad427e8c11995cf3010905bb01587e75",
+      "blobHash": "297fd176b166f94eaa3e0d3f80109a56ad427e8c11995cf3010905bb01587e75",
+      "checkoutHash": "314d904c6d1c21cef15337b0308b6160b0afcf8973aee1b8466255222a6e04bc",
+      "byteDifference": true,
+      "crlf": 56,
+      "attributes": ""
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_ACCEPTANCE_MATRIX.md",
+      "role": "ACCEPTANCE_MATRIX",
+      "tracked": true,
+      "v2Hash": "3bc1770b7a89404d752a5db64983a1129ca159b29b6b0aa93fb0da7f7d939d50",
+      "blobHash": "3bc1770b7a89404d752a5db64983a1129ca159b29b6b0aa93fb0da7f7d939d50",
+      "checkoutHash": "d80fb6f24df7e65849922f357d9d3ff5df41e48306b9f861a1fa7542919d3083",
+      "byteDifference": true,
+      "crlf": 62,
+      "attributes": ""
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_PERFORMANCE_PROTOCOL.md",
+      "role": "PROTOCOL",
+      "tracked": true,
+      "v2Hash": "d1df5436a064c9c3f901541031995658192ae25f83b64d25ae4faa6e3b15808c",
+      "blobHash": "d1df5436a064c9c3f901541031995658192ae25f83b64d25ae4faa6e3b15808c",
+      "checkoutHash": "ee333a881fb9a1a57fd9ef552a20aabc99fd4635f840a3da3a4465a722b9418e",
+      "byteDifference": true,
+      "crlf": 98,
+      "attributes": ""
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_TEST_MATRIX.md",
+      "role": "TEST_MATRIX",
+      "tracked": true,
+      "v2Hash": "e06e614e50b34a620f22ddf6b480f0dd7a4faa3a5276ce595fa46ea6aa501bfc",
+      "blobHash": "e06e614e50b34a620f22ddf6b480f0dd7a4faa3a5276ce595fa46ea6aa501bfc",
+      "checkoutHash": "45c3ead063a0a02c6726df59a03b04c070ee80d54c0e07b93319fb60244ef2bb",
+      "byteDifference": true,
+      "crlf": 80,
+      "attributes": ""
+    }
+  ]
+}

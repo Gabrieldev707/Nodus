@@ -1,0 +1,19 @@
+# EV14-D V3 build reproducibility — prospective, blocked
+
+Date: 2026-10-03 (America/Fortaleza). Host: `ev14-v3-host-1118ff14c3944631a3b6c327fa6b7712`. Source: `5c317fb4d3e297b0ed15683facf49fc91ed1dce8` plus the documented prospective line-ending policy. No product behavior or dependency version changed.
+
+Two successful `pnpm build` executions used Node 24.19.0 and pnpm 11.11.0 with the same source, lockfile and configuration. All **101/101 required runtime outputs match exact bytes**. Full per-path BUILD_1_HASH, BUILD_2_HASH and MATCH values are in [build-comparison.json](v3/ev14-v3-host-1118ff14c3944631a3b6c327fa6b7712/build-comparison.json). This establishes SAME_HOST BYTE_REPRODUCIBLE, not cross-host portability.
+
+The authoritative sequence is the root package script `pnpm build` → `pnpm -r --if-present build`. pnpm orders the seven workspace packages by dependencies (domain, events, terminal-runtime, graphql, persistence, orchestration, core), each running `tsc -p tsconfig.json` in its own package directory. Desktop then executes `tsc -b tsconfig.electron.json --clean && tsc -p tsconfig.electron.json && vite build && node ../../scripts/verify-desktop-build.mjs` from apps/desktop.
+
+For the controlled second build, the same canonical command provides the repository-approved desktop clean via TypeScript --clean and Vite emptyOutDir. Package configs are non-incremental and reemit their full declared outputs; no manual directory deletion or invented workspace clean was used. Each required file is hashed before and after the rebuild.
+
+Required execution set: renderer HTML/chunks/CSS/fonts/brand SVG resources; native main/shared JavaScript and the CommonJS preload; JavaScript runtime exports of the seven workspace packages, including Core fixture construction. Not required for formal execution identity: declarations, declaration maps, JS/CJS source maps, tsbuildinfo and brand ATTRIBUTION.md. Electron/Chrome and native dependency binaries are runtime prerequisites outside this generated-output set. No original-host artifact was copied.
+
+Artifact categories: BYTE_REPRODUCIBLE=101; SEMANTICALLY_STABLE_BUT_BYTE_VARIABLE=0 observed; HOST_SPECIFIC=0 in the selected build outputs; VOLATILE=0 observed; UNKNOWN/NONDETERMINISTIC=0 after comparison. Browser profiles, SQLite fixtures, runtime timestamps and window observations are volatile operational evidence and are excluded. The build scripts do not inject a wall-clock build timestamp. Exact same-host comparison is the evidence; no stronger identity claim is made.
+
+Both builds passed Electron main/preload/renderer/CSP validation. Existing Vite large-chunk warning remained; no chunk, feature, workload or threshold was changed. An earlier bootstrap invocation failed before compilation because the nested pnpm executable was absent from PATH; the corrected PATH uses the pinned 11.11.0 shim. This was not a completed build or a runtime sanity.
+
+## 2026-10-03 readiness continuation — latest qualified V3 checkpoint
+
+The preceding blocked new-host checkpoint is preserved as history. [Readiness qualification and bootstrap](EV14_D_V3_READINESS_QUALIFICATION.md) is the current authority: one newly authorized D02100/200 two-path NON_ACCEPTANCE sanity and one EV4 24/48 sanity qualified, with durable seals and completed cleanup. The D02 tooling-only condition gate reuses the unchanged EV4 oracle. Original101/101 build equality is preserved, and a different-path isolated bootstrap reproduced all160 V3 manifest paths. V3 is FROZEN at SHA-256 `6eb504c9a23467c85d889f1fc5c3d6c4a0b8193d1fdaecb3f8d886bd5e8bbd6b`, portability model HOST_BOUND_BUT_REPRODUCIBLE. Offline/immutability audits pass with0Critical/0Important in tooling scope. EV14-D remains OPEN pending separate formal authorization; formal host/PERF-01/EV4 and later phases remain NOT_EXECUTED.

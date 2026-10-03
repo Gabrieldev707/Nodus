@@ -7,6 +7,7 @@ import { Script } from 'node:vm'
 import { URL } from 'node:url'
 import { chromium } from 'playwright'
 import { buildCanvasFixture } from './ev13-e-fixture.mjs'
+import { waitForD02Ready } from './ev14-d-d02-ready.mjs'
 
 const repo = resolve(import.meta.dirname, '../../..')
 const desktop = resolve(repo, 'apps/desktop')
@@ -49,7 +50,7 @@ export async function rendererFixtureScripts(graph) {
   return script
 }
 
-export async function launchD02RendererCell(cell, signal) {
+export async function launchD02RendererCell(cell, signal, { onReadinessObservation = async () => {} } = {}) {
   if (signal?.aborted) throw new Error('FORMAL_CANCELLED')
   const graph = buildCanvasFixture(cell.workload.nodes, cell.workload.edges)
   const source = await rendererFixtureScripts(graph)
@@ -71,16 +72,25 @@ export async function launchD02RendererCell(cell, signal) {
     context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: 'dark' })
     await context.addInitScript({ content: source })
     const page = await context.newPage()
+    const pageErrors = []
+    page.on('pageerror', error => pageErrors.push(error.message))
+    page.on('crash', () => pageErrors.push('PAGE_CRASH'))
     page.setDefaultTimeout(15000)
     await page.goto(`http://127.0.0.1:${server.address().port}/?ev14-d-d02`, { waitUntil: 'networkidle' })
-    await page.locator('.canvas-flow-surface').waitFor()
-    await page.locator('.react-flow__node-nodus').first().waitFor()
+    const readiness = await waitForD02Ready(() => page.evaluate(async projectId => ({
+      renderedNodes: document.querySelectorAll('.react-flow__node-nodus').length,
+      renderedEdges: document.querySelectorAll('.semantic-edge').length,
+      canvas: await window.nodus.canvas.snapshot(projectId),
+      structure: await window.nodus.canvasStructure.snapshot(projectId),
+    }), graph.projectId), graph, { signal, onObservation: onReadinessObservation })
+    // Exact fixture READY precedes presentation/DPR qualification and input setup.
     await page.bringToFront()
     const state = await page.evaluate(() => ({ nodes: document.querySelectorAll('.react-flow__node-nodus').length, edges: document.querySelectorAll('.semantic-edge').length,
       focus: document.hasFocus(), visible: document.visibilityState === 'visible', dpr: window.devicePixelRatio, width: window.innerWidth, height: window.innerHeight,
       gpu: (() => { const gl = document.createElement('canvas').getContext('webgl'); const ext = gl?.getExtension('WEBGL_debug_renderer_info'); return gl && ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : null })() }))
     assertRendererPresentation(state, cell)
-    return { page, graph, rendererState: state, async close() { await context.close(); await browser.close(); await closeServer() } }
+    assert.equal(pageErrors.length, 0, 'D02_FIXTURE_PAGE_ERRORS')
+    return { page, graph, rendererState: state, readiness, async close() { await context.close(); await browser.close(); await closeServer() } }
   } catch (error) {
     if (context) await context.close().catch(() => {})
     if (browser) await browser.close().catch(() => {})

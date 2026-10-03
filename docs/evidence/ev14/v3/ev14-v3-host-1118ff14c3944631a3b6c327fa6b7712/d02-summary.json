@@ -1,0 +1,37 @@
+{
+  "EVIDENCE_PURPOSE": "TOOLING_QUALIFICATION",
+  "CLASSIFICATION": "NON_ACCEPTANCE",
+  "HOST_ID": "ev14-v3-host-1118ff14c3944631a3b6c327fa6b7712",
+  "RUN_ID": "v3-d02-2026-10-03t21-16-44-041z",
+  "ENVIRONMENT": "RENDERER_CHROME",
+  "formalHostGate": "NOT_EXECUTED",
+  "acceptanceAttempts": 0,
+  "acceptanceThresholdVerdict": null,
+  "status": "BLOCKED",
+  "results": [
+    {
+      "cellId": "palette-100-200",
+      "workload": {
+        "nodes": 100,
+        "edges": 200
+      },
+      "interaction": "command-palette",
+      "status": "BLOCKED",
+      "stages": [],
+      "informationalLatencyUpperMs": null,
+      "latencyUse": "INFORMATIONAL_ONLY",
+      "interactionCleanup": "NOT_STARTED",
+      "cleanupStatus": "COMPLETE",
+      "pageErrorCount": 0,
+      "failure": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\n0 !== 200\n",
+        "classification": "HARNESS_FAILURE"
+      }
+    }
+  ],
+  "cleanupStatus": "COMPLETE",
+  "noAutomaticRetry": true,
+  "measurementsUse": "INFORMATIONAL_ONLY",
+  "rawEvidence": "LOCAL_PRIVATE_NOT_VERSIONED"
+}

@@ -11,3 +11,43 @@ docs/evidence/ev14/performance/formal/ev14-d-formal-20261003t042645z/*.json -tex
 docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-20261003t042645z/*.json -text
 docs/evidence/ev14/performance/ev14-d-host-method-v2-20261003t045213z/summary.json -text
 docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v2-20261003t051736z/summary.json -text whitespace=cr-at-eol
+
+# V3 prospective execution/build inputs: explicit LF, independent of autocrlf.
+# Historical manifests and sealed evidence above retain their existing rules.
+.gitattributes text eol=lf
+/*.json text eol=lf
+/*.yaml text eol=lf
+/*.ts text eol=lf
+/*.mjs text eol=lf
+scripts/*.mjs text eol=lf
+apps/desktop/*.json text eol=lf
+apps/desktop/*.ts text eol=lf
+apps/desktop/index.html text eol=lf
+apps/desktop/public/brand/*.svg text eol=lf
+apps/desktop/public/brand/ATTRIBUTION.md text eol=lf
+apps/desktop/electron/**/*.ts text eol=lf
+apps/desktop/electron/**/*.cts text eol=lf
+apps/desktop/src/**/*.ts text eol=lf
+apps/desktop/src/**/*.tsx text eol=lf
+apps/desktop/src/**/*.css text eol=lf
+packages/*/package.json text eol=lf
+packages/*/tsconfig.json text eol=lf
+packages/*/src/**/*.ts text eol=lf
+apps/desktop/scripts/acceptance-ev13-a.mjs text eol=lf
+apps/desktop/scripts/acceptance-ev13-d.mjs text eol=lf
+apps/desktop/scripts/benchmark-ev13-e.mjs text eol=lf
+apps/desktop/scripts/benchmark-window-contract.mjs text eol=lf
+apps/desktop/scripts/benchmark-window-observer.mjs text eol=lf
+apps/desktop/scripts/capture-pre-ev13-execution-connections.mjs text eol=lf
+apps/desktop/scripts/ev13-e-fixture.mjs text eol=lf
+apps/desktop/scripts/ev14-methods.ts text eol=lf
+apps/desktop/scripts/ev14-reset-policy.ts text eol=lf
+apps/desktop/scripts/ev14-runtime-policy.ts text eol=lf
+apps/desktop/scripts/window-foreground-monitor.ps1 text eol=lf
+apps/desktop/scripts/window-win32-state.ps1 text eol=lf
+docs/evidence/ev14/EV14_ACCEPTANCE_MATRIX.md text eol=lf
+docs/evidence/ev14/EV14_PERFORMANCE_PROTOCOL.md text eol=lf
+docs/evidence/ev14/EV14_TEST_MATRIX.md text eol=lf
+docs/evidence/ev14/EV14_D_V3*.md text eol=lf
+docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V3.json text eol=lf
+docs/evidence/ev14/v3/** -text

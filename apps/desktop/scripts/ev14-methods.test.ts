@@ -119,7 +119,7 @@ test('host missing required telemetry blocks, optional GPU absence is not zero',
   assert.equal(qualifyHostGate([{ ...sample, freeMiB: 2047.99 }]).verdict, 'BLOCKED')
 })
 
-test('durable sanity is non-acceptance and retains exact source hashes and attempts', () => {
+test('historical durable sanity retains exact source identity independently of checkout EOL', () => {
   const root = new URL('../../../', import.meta.url)
   const sanity = JSON.parse(readFileSync(new URL('docs/evidence/ev14/a/method-sanity-final.json', root), 'utf8'))
   assert.equal(sanity.acceptanceEligible, false)
@@ -129,8 +129,17 @@ test('durable sanity is non-acceptance and retains exact source hashes and attem
   assert.equal(sanity.evidence.evidenceClass, 'STATIC')
   assert.equal(sanity.purpose, 'NON_ACCEPTANCE / HARNESS_SANITY_ONLY')
   assert.deepEqual(sanity.scheduledCallbackIds, [1, 2, 3, 4, 5])
+  // This immutable old-host receipt used mixed LF/CRLF. Reconstruct its explicit
+  // byte convention, never replace its hashes with the prospective V3 identity.
+  const historicalCrlf = new Set([
+    'apps/desktop/scripts/ev13-e-fixture.mjs',
+    'apps/desktop/scripts/benchmark-ev3.mjs',
+    'apps/desktop/scripts/benchmark-ev4-series.mjs',
+  ])
   for (const source of sanity.hashes as { path: string; sha256: string }[]) {
-    assert.equal(createHash('sha256').update(readFileSync(new URL(source.path, root))).digest('hex'), source.sha256)
+    const lf = readFileSync(new URL(source.path, root), 'utf8').replaceAll('\r\n', '\n')
+    const historicalBytes = historicalCrlf.has(source.path) ? lf.replaceAll('\n', '\r\n') : lf
+    assert.equal(createHash('sha256').update(historicalBytes).digest('hex'), source.sha256)
   }
 })
 
