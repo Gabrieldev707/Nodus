@@ -8,19 +8,32 @@ import { launchD02RendererCell } from './ev14-d-renderer-fixture.mjs'
 import { createEv4Adapter } from './ev14-d-ev4-adapter.mjs'
 import { runFormalCore } from './ev14-d-formal-core.mjs'
 import { hashBytes, safeIdentity } from './ev14-d-contract.mjs'
+import { qualifyFormalEnvironment } from './ev14-d-formal-environment.mjs'
+import { boundedOperation, verifyToolingManifest } from './ev14-d-formal-core.mjs'
+import { mkdir, open } from 'node:fs/promises'
 
 const repo = resolve(import.meta.dirname, '../../..')
 const collector = resolve(repo, 'apps/desktop/scripts/ev14-d-host-gate.ps1')
 
-export function createFormalHostDriver() {
+export async function prepareFormalExecution({ manifest, manifestHash, qualify = qualifyFormalEnvironment, create = createFormalEvidence, seriesId, root = repo }) {
+  await verifyToolingManifest(root, manifest)
+  if (hashBytes(JSON.stringify(manifest)) !== manifestHash) throw new Error('APPROVED_MANIFEST_HASH_MISMATCH')
+  const environment = await qualify({ root, manifest })
+  const sink = seriesId ? await create({ repo: root, seriesId, manifestHash }) : null
+  return { environment, sink }
+}
+
+export function createFormalHostDriver(environment, { environmentOnly = false } = {}) {
+  if (!environment?.env || !environment?.powershell) throw new Error('BLOCKED_BY_METHOD:ENVIRONMENT_NOT_QUALIFIED')
   let child = null, closePromise = null
   return {
     async run({ seriesId, signal }) {
       const campaignId = `ev14-d-host-${safeIdentity(seriesId)}`
       const directory = resolve(repo, 'docs/evidence/ev14/performance', campaignId)
       const args = ['-NoLogo', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', collector,
-        '-CampaignId', campaignId, '-Mode', 'FORMAL']
-      child = spawn('powershell.exe', args, { cwd: repo, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
+        '-CampaignId', campaignId, '-Mode', environmentOnly ? 'TOOLING_QUALIFICATION' : 'FORMAL',
+        ...(environmentOnly ? ['-EnvironmentOnly'] : [])]
+      child = spawn(environment.powershell, args, { cwd: repo, env: environment.env, windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
       let stdout = '', stderr = ''
       child.stdout.on('data', chunk => { stdout += chunk.toString() })
       child.stderr.on('data', chunk => { stderr += chunk.toString() })
@@ -31,6 +44,12 @@ export function createFormalHostDriver() {
       signal?.removeEventListener('abort', abort)
       child = null
       closePromise = null
+      if (environmentOnly) {
+        if (exitCode !== 0) throw new Error('ENVIRONMENT_SANITY_CHILD_FAILED')
+        const receipt = JSON.parse(await readFile(resolve(directory, 'environment-summary.json'), 'utf8'))
+        if (receipt.status !== 'QUALIFIED' || receipt.hostSampleStarted !== false || receipt.pathHash !== environment.child.pathHash) throw new Error('ENVIRONMENT_SANITY_UNQUALIFIED')
+        return { status: 'QUALIFIED', output: directory, receipt }
+      }
       let summary
       try { summary = JSON.parse(await readFile(resolve(directory, 'summary.json'), 'utf8')) }
       catch { return { status: 'BLOCKED', reason: 'HOST_SUMMARY_UNAVAILABLE', exitCode, stderr, output: directory } }
@@ -57,7 +76,7 @@ export function createFormalHostDriver() {
 async function main() {
   // Deliberately explicit entry point. This file is safe to import for tooling tests.
   const args = process.argv.slice(2)
-  if (args.length !== 6 || args[0] !== '--formal-series' || args[2] !== '--manifest' || args[4] !== '--approved-manifest-hash') {
+  if (args.length !== 6 || !['--formal-series', '--qualify-environment'].includes(args[0]) || args[2] !== '--manifest' || args[4] !== '--approved-manifest-hash') {
     throw new Error('EV14_D_FORMAL_REQUIRES_EXPLICIT_SERIES_AND_APPROVED_MANIFEST')
   }
   const seriesId = safeIdentity(args[1])
@@ -67,9 +86,25 @@ async function main() {
   const manifestHash = hashBytes(manifestBytes)
   if (manifestHash !== args[5]) throw new Error('APPROVED_MANIFEST_HASH_MISMATCH')
   const manifest = JSON.parse(manifestBytes.toString('utf8'))
-  const sink = await createFormalEvidence({ repo, seriesId, manifestHash })
+  const environmentOnly = args[0] === '--qualify-environment'
+  const { environment, sink } = await prepareFormalExecution({ manifest, manifestHash, seriesId: environmentOnly ? undefined : seriesId })
+  // The renderer and native adapters also inherit this exact qualified snapshot.
+  Object.assign(process.env, environment.env)
+  if (environmentOnly) {
+    const driver = createFormalHostDriver(environment, { environmentOnly: true })
+    const result = await boundedOperation(signal => driver.run({ seriesId, signal }), { timeoutMs: 60000, cancel: driver.cancel })
+    const summary = { EVIDENCE_PURPOSE: 'TOOLING_QUALIFICATION', CLASSIFICATION: 'NON_ACCEPTANCE', qualificationId: seriesId, manifestHash, hostId: manifest.hostId, status: result.status,
+      parentPathHash: environment.parentPathHash, registeredPathHashes: environment.registeredPathHashes,
+      parentEnvironment: 'QUALIFIED', childEnvironment: result.receipt, preHostBoundaryReached: true, hostSampleStarted: false, formalSeriesCreated: false, timestamp: new Date().toISOString() }
+    const directory = resolve(repo, 'docs/evidence/ev14/v4/environment', seriesId)
+    await mkdir(directory, { recursive: true })
+    const handle = await open(resolve(directory, 'summary.json'), 'wx')
+    try { await handle.writeFile(JSON.stringify(summary, null, 2) + '\n'); await handle.sync() } finally { await handle.close() }
+    console.log(JSON.stringify({ status: result.status, qualificationId: seriesId, preHostBoundaryReached: true, hostSampleStarted: false, formalSeriesCreated: false, evidence: directory }))
+    return
+  }
   const result = await runFormalCore({ seriesId, root: repo, manifest, manifestHash, sink,
-    host: createFormalHostDriver(), perf: createPerf01Adapter({ launchCell: launchD02RendererCell }),
+    host: createFormalHostDriver(environment), perf: createPerf01Adapter({ launchCell: launchD02RendererCell }),
     ev4: createEv4Adapter({ repo, seriesRoot: sink.root, seriesId }) })
   console.log(JSON.stringify({ seriesId, evidence: sink.root, ...result }))
   if (result.state !== 'COMPLETE') process.exitCode = result.state === 'FAILED' ? 1 : 2

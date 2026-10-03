@@ -43,7 +43,7 @@ export async function verifyToolingManifest(root, manifest) {
     if (!manifest.files.some(entry => entry.role === role)) throw new Error(`TOOLING_ROLE_MISSING:${role}`)
   }
   if (!manifest.files.some(entry => entry.role === 'FIXTURE_DEFINITION')) throw new Error('TOOLING_ROLE_MISSING:FIXTURE_DEFINITION')
-  if (manifest.schema === 'EV14-D-TOOLING-MANIFEST-3') await verifyV3RuntimeIdentity(root, manifest.runtimeIdentity)
+  if (['EV14-D-TOOLING-MANIFEST-3', 'EV14-D-TOOLING-MANIFEST-4'].includes(manifest.schema)) await verifyV3RuntimeIdentity(root, manifest.runtimeIdentity)
   return true
 }
 

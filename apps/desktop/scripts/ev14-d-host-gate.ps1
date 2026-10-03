@@ -3,11 +3,13 @@ param(
   [ValidatePattern('^ev14-d-host-[a-z0-9-]+$')]
   [string]$CampaignId,
   [Parameter(Mandatory = $true)]
-  [ValidateSet('METHOD_QUALIFICATION', 'FORMAL')]
-  [string]$Mode
+  [ValidateSet('METHOD_QUALIFICATION', 'FORMAL', 'TOOLING_QUALIFICATION')]
+  [string]$Mode,
+  [switch]$EnvironmentOnly
 )
 
 $ErrorActionPreference = 'Stop'
+if (($Mode -eq 'TOOLING_QUALIFICATION') -ne [bool]$EnvironmentOnly) { throw 'INVALID_ENVIRONMENT_QUALIFICATION_MODE' }
 Import-Module (Join-Path $PSScriptRoot 'ev14-d-host-gate-policy.psm1') -Force
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../..')).Path
 $base = Join-Path $repo 'docs/evidence/ev14/performance'
@@ -50,6 +52,18 @@ function Get-ConcurrentWork {
     } | ForEach-Object { [pscustomobject]@{ id = [int]$_.ProcessId; name = [string]$_.Name } })
     return [pscustomobject]@{ state = if ($detected.Count) { 'DETECTED' } else { 'NONE' }; processIdsAndNames = $detected }
   } catch { return [pscustomobject]@{ state = 'UNAVAILABLE'; processIdsAndNames = @() } }
+}
+
+# Same oracle, executable identities and environment as the pre-series runner.
+$environmentJson = & (Join-Path $PSScriptRoot 'ev14-d-environment-oracle.ps1') -Repo $repo -ExpectedBranch 'codex/ev14-full-regression-product-audit'
+$environment = $environmentJson | ConvertFrom-Json
+if ($environment.status -ne 'QUALIFIED') { throw 'CHILD_ENVIRONMENT_UNQUALIFIED' }
+if ($EnvironmentOnly) {
+  $environment | Add-Member -NotePropertyName EVIDENCE_PURPOSE -NotePropertyValue 'TOOLING_QUALIFICATION'
+  $environment | Add-Member -NotePropertyName CLASSIFICATION -NotePropertyValue 'NON_ACCEPTANCE'
+  $environment | Add-Member -NotePropertyName preHostBoundaryReached -NotePropertyValue $true
+  Write-DurableJson 'environment-summary.json' $environment
+  return # Never enters the CPU/process sampling loop.
 }
 
 # Freeze classifications and thresholds before any real sample. No process

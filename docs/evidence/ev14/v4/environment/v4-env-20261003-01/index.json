@@ -1,0 +1,126 @@
+{
+  "EVIDENCE_PURPOSE": "TOOLING_QUALIFICATION",
+  "CLASSIFICATION": "NON_ACCEPTANCE",
+  "qualificationId": "v4-env-20261003-01",
+  "hostId": "ev14-v3-host-1118ff14c3944631a3b6c327fa6b7712",
+  "manifestHash": "cde882211877af8355cbbf17abd831e2637f36e337c485d2947be8043f7a0040",
+  "status": "QUALIFIED",
+  "executables": [
+    {
+      "EXECUTABLE_NAME": "git",
+      "RESOLUTION_METHOD": "ordered PATH/PATHEXT; PowerShell Get-Command Application",
+      "RESOLVED_PATH": "C:/Program Files/Git/cmd/git.exe",
+      "VERSION": "git version 2.56.0.windows.1",
+      "SHA256": "7cd588850959546663c81077af076835558c6a6af33506a64a65784743df92a1",
+      "AVAILABLE_TO_PARENT": true,
+      "AVAILABLE_TO_CHILD": true
+    },
+    {
+      "EXECUTABLE_NAME": "node",
+      "RESOLUTION_METHOD": "ordered PATH/PATHEXT; PowerShell Get-Command Application",
+      "RESOLVED_PATH": "<QUALIFIED_RUNTIME>/dependencies/node/bin/node.exe",
+      "VERSION": "v24.19.0",
+      "SHA256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+      "AVAILABLE_TO_PARENT": true,
+      "AVAILABLE_TO_CHILD": true
+    },
+    {
+      "EXECUTABLE_NAME": "powershell",
+      "RESOLUTION_METHOD": "ordered PATH/PATHEXT; PowerShell Get-Command Application",
+      "RESOLVED_PATH": "C:/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe",
+      "VERSION": "10.0.26100.8875",
+      "SHA256": "8bb6fa8c283b4d92120b1ef249a9b311b0f804d4cabbe9981159976c8be76a5e",
+      "AVAILABLE_TO_PARENT": true,
+      "AVAILABLE_TO_CHILD": true
+    },
+    {
+      "EXECUTABLE_NAME": "chrome",
+      "RESOLUTION_METHOD": "V3 canonical runtime path",
+      "RESOLVED_PATH": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "VERSION": "154.0.8037.93",
+      "SHA256": "1e9412868bbc9faff92d129babd17331e7ceab0702cc07db02a34f3438ae04f2",
+      "AVAILABLE_TO_PARENT": true,
+      "AVAILABLE_TO_CHILD": true
+    },
+    {
+      "EXECUTABLE_NAME": "electron",
+      "RESOLUTION_METHOD": "V3 canonical runtime path",
+      "RESOLVED_PATH": "<REPO>/apps/desktop/node_modules/electron/dist/electron.exe",
+      "VERSION": "44.2.0",
+      "SHA256": "07b043bf9b0a0ac14a82fac0b612b7b7ed13cde727d706d74e41a45278ab51f1",
+      "AVAILABLE_TO_PARENT": true,
+      "AVAILABLE_TO_CHILD": true
+    },
+    {
+      "EXECUTABLE_NAME": "powercfg",
+      "RESOLUTION_METHOD": "ordered PATH/PATHEXT; PowerShell Get-Command Application",
+      "RESOLVED_PATH": "C:/WINDOWS/system32/powercfg.exe",
+      "VERSION": "10.0.26100.8875",
+      "SHA256": "acee73b1e18aaea2aee6551fea993640ea2af678d8cd41c3fe9b8149fa0000ff",
+      "AVAILABLE_TO_PARENT": true,
+      "AVAILABLE_TO_CHILD": true
+    },
+    {
+      "EXECUTABLE_NAME": "pnpm",
+      "RESOLUTION_METHOD": "NOT_USED_BY_FORMAL_EXECUTION",
+      "AVAILABLE_TO_PARENT": "NOT_REQUIRED",
+      "AVAILABLE_TO_CHILD": "NOT_REQUIRED"
+    }
+  ],
+  "parentEnvironment": "QUALIFIED_AFTER_DELIBERATE_PATH_AND_MODULEPATH_OVERRIDES",
+  "childEnvironment": "QUALIFIED",
+  "parentPathHash": "a07583c88012e1aa57dd86a1989291ed2b2890bf20b032729eade0451dc8aed8",
+  "registeredPathHashes": [
+    "2daf6efc44613fcde73efa6d9f953631603450badf9f4038ccf359250970fa93",
+    "0592a925bf986e64014f79876c06a2752f24771e595228ba1385d9af95780f08"
+  ],
+  "qualifiedPathHash": "12e705aee3d49968c9b8f3ed83f20fd3b7f7ac7d535edc75731ed09ab22e7132",
+  "qualifiedModulePathHash": "082796172b0c74979d40c0d399764a649932845c10fbe418ec63be9e1d387f9a",
+  "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+  "cwd": "<REPO>",
+  "branch": "codex/ev14-full-regression-product-audit",
+  "sourceHead": "8bade4b8f61651f3eb6a017941554c9f87e26b16",
+  "requiredCmdlets": [
+    "Get-FileHash",
+    "Get-CimInstance",
+    "Get-Counter",
+    "Get-Process",
+    "Get-Command",
+    "ConvertTo-Json",
+    "Add-Type"
+  ],
+  "preHostBoundaryReached": true,
+  "hostSampleStarted": false,
+  "formalSeriesCreated": false,
+  "sanityInvocations": 1,
+  "retries": 0,
+  "CPU_METRICS": "NOT_COLLECTED",
+  "D02_ATTEMPTS": 0,
+  "EV4_SEGMENTS": 0,
+  "recordedAt": "2026-10-03T22:06:17.272Z",
+  "receipts": [
+    {
+      "location": "docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json",
+      "sha256": "69fd2dd276ce00b240fed37e1ff26dfb11f6405a3b65cf389c9bfbd6d66a6007"
+    },
+    {
+      "location": "docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json",
+      "sha256": "17be72d70dff9c539da4b3d31a9caabdc16854b6fbf1bf4c412fb66f3bd1e14a"
+    }
+  ],
+  "durability": "Exclusive create + fsync; original local receipts unchanged; safe index is versioned",
+  "oneByteMismatchRejection": "PASS",
+  "historicalManifests": {
+    "EV14_D_TOOLING_MANIFEST.json": "16ee3c851f9afe3433f47e99efef6dfc1967f11151cf4b229e0bf4cc71533f8b",
+    "EV14_D_TOOLING_MANIFEST_V2.json": "f58803723edfbf94a43c4eec19695ac057093c82b5b231aaad5f79b0b2618ece",
+    "EV14_D_TOOLING_MANIFEST_V3.json": "6eb504c9a23467c85d889f1fc5c3d6c4a0b8193d1fdaecb3f8d886bd5e8bbd6b"
+  },
+  "historicalFormalSealHash": "a6141453889fcb7b3d5ef6cfe48c6e74b90abfff1e45675bb703504a7748df6f",
+  "historicalFormalRecordsVerified": 4,
+  "manifestAuthority": "Manifest bytes were fixed before the sanity. Its PENDING_RECEIPT qualification prerequisite is now satisfied by this separate hash-bound immutable receipt; no manifest rewrite.",
+  "environmentFindings": {
+    "Critical": 0,
+    "Important": 0
+  },
+  "retainedOutOfScopeFinding": "EV14-D-V3-FORMAL-HOST-BINDING-001 remains OPEN; explicit HOST_ID in formal unit envelopes is outside this environment-only repair"
+}
