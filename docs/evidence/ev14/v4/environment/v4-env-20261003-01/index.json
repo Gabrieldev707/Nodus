@@ -117,10 +117,24 @@
   },
   "historicalFormalSealHash": "a6141453889fcb7b3d5ef6cfe48c6e74b90abfff1e45675bb703504a7748df6f",
   "historicalFormalRecordsVerified": 4,
-  "manifestAuthority": "Manifest bytes were fixed before the sanity. Its PENDING_RECEIPT qualification prerequisite is now satisfied by this separate hash-bound immutable receipt; no manifest rewrite.",
+  "manifestAuthority": "The one sanity receipt binds the unchanged observed V4. Prospective V4.1 has identical execution/runtime hashes; only canonical LF test bytes and policy explanation differ. No new sanity or formal series.",
   "environmentFindings": {
     "Critical": 0,
     "Important": 0
   },
-  "retainedOutOfScopeFinding": "EV14-D-V3-FORMAL-HOST-BINDING-001 remains OPEN; explicit HOST_ID in formal unit envelopes is outside this environment-only repair"
+  "retainedOutOfScopeFinding": "EV14-D-V3-FORMAL-HOST-BINDING-001 remains OPEN; explicit HOST_ID in formal unit envelopes is outside this environment-only repair",
+  "observedManifestHash": "cde882211877af8355cbbf17abd831e2637f36e337c485d2947be8043f7a0040",
+  "prospectiveManifestHash": "7dd9ec8ab1686467fe816842c579c5f4f2fb51f385f0c9faa4d8c4e1185601c6",
+  "prospectiveManifest": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V4_1.json",
+  "qualificationDerivation": {
+    "observedManifest": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V4.json",
+    "observedManifestHash": "cde882211877af8355cbbf17abd831e2637f36e337c485d2947be8043f7a0040",
+    "sanity": "v4-env-20261003-01",
+    "executionComponents": "BYTE_IDENTICAL_TO_SOLE_QUALIFIED_SANITY",
+    "changedNonRuntimePaths": [
+      "apps/desktop/scripts/ev14-d-formal-environment.test.mjs",
+      "docs/evidence/ev14/EV14_D_FORMAL_ENVIRONMENT.md"
+    ],
+    "reason": "Canonical LF test-file normalization and authority documentation; no new observation"
+  }
 }
