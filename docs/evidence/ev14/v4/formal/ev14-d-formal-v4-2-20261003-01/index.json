@@ -1,0 +1,223 @@
+{
+  "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+  "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+  "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+  "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+  "HEAD_COMMIT": "267f0595dc793136702bd5bc40308144cf107d56",
+  "BOUND_AT": "2026-10-03T22:58:46.863Z",
+  "BINDING_VERSION": "EV14-HOST-BINDING-1",
+  "EV14_D_STATUS": "OPEN / BLOCKED_BY_BENCHMARK_ENVIRONMENT",
+  "HOST_ID_BINDING_STATUS": "PASS",
+  "HOST_ID_PROPAGATION_STATUS": "PASS_FOR_ALL_EMITTED_UNITS; D02/EV4_NOT_EXECUTED",
+  "V4_2_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+  "V4_2_MANIFEST_VERIFICATION": "PASS",
+  "V4_2_PATHS_VERIFIED": "169/169",
+  "FORMAL_ENVIRONMENT_STATUS": "QUALIFIED_BEFORE_BINDING_AND_CREATION; CHILD_REQUALIFIED_BEFORE_SAMPLE",
+  "FORMAL_HOST_SAMPLE_1": "VALID_FAIL",
+  "FORMAL_HOST_SAMPLE_2": "NOT_EXECUTED_AFTER_SAMPLE_1_FAIL",
+  "FORMAL_HOST_GATE": "FAIL",
+  "HOST_SAMPLE_1_VALIDITY": "VALID",
+  "HOST_SAMPLE_2_VALIDITY": "NOT_EXECUTED",
+  "PROCESS_CHURN_SAMPLE_1": "NONE; 0_PROCESS_ISSUES",
+  "PROCESS_CHURN_SAMPLE_2": "NOT_EXECUTED",
+  "HOST_METRICS": {
+    "totalCpuPercent": 77,
+    "freeMiB": 913.605469,
+    "gpuPercent": 0.2061954715745658,
+    "gpuStatus": "AVAILABLE",
+    "largestUnrelatedCpuPercent": 8.272957,
+    "combinedUnrelatedCpuPercent": 22.362835,
+    "reasons": [
+      "TOTAL_CPU_ABOVE_20",
+      "FREE_MEMORY_BELOW_2048_MIB",
+      "SINGLE_UNRELATED_PROCESS_ABOVE_5",
+      "COMBINED_UNRELATED_CPU_ABOVE_15"
+    ]
+  },
+  "D02_ATTEMPTS_COMPLETED": 0,
+  "D02_ATTEMPTS_REQUIRED": 20,
+  "D02_WARMUPS_COMPLETED": 0,
+  "PERF_01_OVERALL_RESULT": "UNMEASURED / BLOCKED_BY_BENCHMARK_ENVIRONMENT",
+  "EV4_SEQUENCE_STATUS": "NOT_EXECUTED_HOST_GATE_FAIL",
+  "EV4_SEGMENTS_COMPLETED": 0,
+  "EV4_SEGMENTS_REQUIRED": 18,
+  "EV4_INVALID_SEGMENTS": [],
+  "EV4_24_48": "NOT_EXECUTED / UNMEASURED",
+  "EV4_100_200": "NOT_EXECUTED / UNMEASURED",
+  "EV4_320_640": "NOT_EXECUTED / UNMEASURED",
+  "EV4_FRAME_UNDO": "UNMEASURED",
+  "EV4_STATE_CONTINUITY": "UNMEASURED",
+  "RENDER_ISOLATION": "UNMEASURED",
+  "EV4_CURRENT_RESULT": "UNMEASURED / BLOCKED_BY_BENCHMARK_ENVIRONMENT",
+  "EV4_HISTORICAL_RECONCILIATION": "PRESERVED; NO_CURRENT_NATIVE_PROMOTION",
+  "EV4_PERF_001_DISPOSITION": "OPEN",
+  "EV4_SEQUENCE_WAIVER_DISPOSITION": "REMAINS_ACTIVE",
+  "V4_2_MANIFEST_AUDIT": "PASS 169/169 BEFORE_AND_AFTER",
+  "HOST_ID_AUTHORITY_AUDIT": "PASS CANONICAL_DERIVATION_AND_PERSISTED_BINDING",
+  "HOST_ID_PROPAGATION_AUDIT": "PASS EMITTED_RECORDS; DOWNSTREAM_NOT_EXECUTED",
+  "FORMAL_ENVIRONMENT_AUDIT": "PASS FROZEN_PREFLIGHT_ORDER; NO_NEW_SANITY",
+  "HOST_GATE_AUDIT": "PASS PROTOCOL_STOP; FAIL ELIGIBILITY",
+  "HOST_ENVELOPE_INVARIANT_AUDIT": "PASS VALID_SAMPLE_FAIL_NOT_RECLASSIFIED",
+  "PERF_01_PROTOCOL_AUDIT": "PASS STOP_COMPLIANCE; ACCEPTANCE_UNMEASURED",
+  "EV4_CONTRACT_AUDIT": "PASS STOP_COMPLIANCE; ACCEPTANCE_UNMEASURED",
+  "PERFORMANCE_METHODOLOGY_AUDIT": "PASS FOR EXECUTED_GATE_AND_STOP; COMPLETE_ACCEPTANCE_UNPROVEN",
+  "EVIDENCE_INTEGRITY_AUDIT": "PASS 4/4_SEAL_ENTRIES_AND_9/9_RECORD_BINDINGS",
+  "ENGINEERING_AUDIT": "PASS SCOPE_AND_IMMUTABILITY; NO_PRODUCT_VERDICT",
+  "FINDINGS": {
+    "Critical": 0,
+    "Important": 0,
+    "environmentBlock": [
+      "TOTAL_CPU_ABOVE_20",
+      "FREE_MEMORY_BELOW_2048_MIB",
+      "SINGLE_UNRELATED_PROCESS_ABOVE_5",
+      "COMBINED_UNRELATED_CPU_ABOVE_15"
+    ]
+  },
+  "OPEN_FINDINGS": [
+    "HOST_ENVIRONMENT_NOT_ELIGIBLE",
+    "D02_ACCEPTANCE_UNMEASURED",
+    "EV4_ACCEPTANCE_UNMEASURED",
+    "RENDER_ISOLATION_UNMEASURED",
+    "EV4-PERF-001_OPEN",
+    "EV4-SEQUENCE-WAIVER-001_ACTIVE"
+  ],
+  "SECRET_CHECK": "PASS EXACT_6_CANDIDATES; RAW_LOCAL_ARTIFACTS_EXCLUDED",
+  "COMMIT": "CONTAINING_CHECKPOINT_COMMIT; EXECUTION_HEAD_IS_HEAD_COMMIT",
+  "PUSH_RESULT": "POST_COMMIT_CONFIRMATION_IN_USER_DELIVERABLE",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "HEAD": "267f0595dc793136702bd5bc40308144cf107d56",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "AHEAD_BEHIND": "0/0 AT_START",
+  "WORKTREE_STATUS": "ONLY_6_SAFE_PUBLICATION_CANDIDATES; RAW_LOCAL_EVIDENCE_PRESERVED",
+  "STOP": true,
+  "FORMAL_SERIES_COUNT": 1,
+  "FORMAL_HISTORY": [
+    "CREATED",
+    "PREFLIGHT",
+    "HOST_GATE",
+    "BLOCKED"
+  ],
+  "BINDING_PROOF": {
+    "path": "docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json",
+    "sha256": "412c5e3e189c16e656760201fbd83f7175cadd058cbfda1958ee49557a98b184",
+    "publication": "LOCAL_ONLY"
+  },
+  "LOCAL_ARTIFACTS": [
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json",
+      "sha256": "68ac0cd8ef095d98abf7781c66ca48e1ba14a16d2f695bf9e7f82f6603937193",
+      "bytes": 1320,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json",
+      "sha256": "f420ba20155efb462aee5cb21acff7079388edc6ada094a2a220552146c1b5dc",
+      "bytes": 1322,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json",
+      "sha256": "8e170d5a2fc4f196404af2ba97ebb6c50c984b3ee3c2b07954baa52b63e576eb",
+      "bytes": 36054,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json",
+      "sha256": "af0654ab2773e8fd077e332ba194f6e931117e47ffee10dc4c10969a12ba32df",
+      "bytes": 1420,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json",
+      "sha256": "223449ec6ea7a3b1a537a2eeeeb3df46e09bb33644078e343eeef4b551aa6d43",
+      "bytes": 1266,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json",
+      "sha256": "081ac812e5726bed7f2e2ef4ab2a9ecced25b9bdceb1457682c5b88e6d2f0384",
+      "bytes": 65175,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json",
+      "sha256": "0ecfa9e5a9a17956384955b5474f0c780399de35ff935a21f482d0cd0b6c6540",
+      "bytes": 27945,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json",
+      "sha256": "2d5a5066a62e9164b0e1fe8d4dc2fe2d391a966116897a2867097e9951ef8b57",
+      "bytes": 1845,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json",
+      "sha256": "adb2baa8f89f47655a381fcdb0dee32456144016cd16ebd839d460bfcec9b201",
+      "bytes": 917,
+      "publication": "LOCAL_ONLY"
+    }
+  ],
+  "HISTORICAL_MANIFESTS": [
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST.json",
+      "sha256": "16ee3c851f9afe3433f47e99efef6dfc1967f11151cf4b229e0bf4cc71533f8b",
+      "status": "UNCHANGED"
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V2.json",
+      "sha256": "f58803723edfbf94a43c4eec19695ac057093c82b5b231aaad5f79b0b2618ece",
+      "status": "UNCHANGED"
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V3.json",
+      "sha256": "6eb504c9a23467c85d889f1fc5c3d6c4a0b8193d1fdaecb3f8d886bd5e8bbd6b",
+      "status": "UNCHANGED"
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V4.json",
+      "sha256": "cde882211877af8355cbbf17abd831e2637f36e337c485d2947be8043f7a0040",
+      "status": "UNCHANGED"
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V4_1.json",
+      "sha256": "7dd9ec8ab1686467fe816842c579c5f4f2fb51f385f0c9faa4d8c4e1185601c6",
+      "status": "UNCHANGED"
+    }
+  ],
+  "NOTES": [
+    "collectorWorks=false is the frozen two-valid-sample qualification predicate. One valid FAIL is an environment block, not an invalid sample or collector exception.",
+    "Binding preceded series records. Every emitted formal/collector record carries the same seven binding fields.",
+    "No app launch, warmup, D02 dispatch, EV4 segment, retry, second series, build, install, tooling repair or later phase occurred.",
+    "Raw process rosters, local telemetry and the host-gate event embedding them remain local. Only aggregate metrics and hashes are published.",
+    "Historical EV13 115.7 ms and under-100 runs retain their original UNDERSPECIFIED decision rule. No retroactive MAX reclassification."
+  ],
+  "D02_CELL_1_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_1_MAX": "UNMEASURED",
+  "D02_CELL_1_RESULT": "BLOCKED_BY_BENCHMARK_ENVIRONMENT",
+  "D02_CELL_2_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_2_MAX": "UNMEASURED",
+  "D02_CELL_2_RESULT": "BLOCKED_BY_BENCHMARK_ENVIRONMENT",
+  "D02_CELL_3_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_3_MAX": "UNMEASURED",
+  "D02_CELL_3_RESULT": "BLOCKED_BY_BENCHMARK_ENVIRONMENT",
+  "D02_CELL_4_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_4_MAX": "UNMEASURED",
+  "D02_CELL_4_RESULT": "BLOCKED_BY_BENCHMARK_ENVIRONMENT"
+}
