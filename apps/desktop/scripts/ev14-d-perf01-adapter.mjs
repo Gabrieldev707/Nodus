@@ -1,3 +1,4 @@
+import { assertChildBinding, boundIdentity } from './ev14-d-host-identity.mjs'
 /* global document, window, performance, requestAnimationFrame */
 import { performance as nodeClock } from 'node:perf_hooks'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -24,7 +25,7 @@ const calibrate = async page => {
 
 const fail = (classification, diagnostic) => Object.assign(new Error(classification), { classification, diagnostic })
 
-export function createPerf01Adapter({ launchCell, diagnosticTrace = false }) {
+export function createPerf01Adapter({ launchCell, diagnosticTrace = false, binding }) {
   if (typeof launchCell !== 'function') throw new Error('PERF_01_LAUNCHER_REQUIRED')
   let active = null
   const assertCell = cell => {
@@ -107,7 +108,7 @@ export function createPerf01Adapter({ launchCell, diagnosticTrace = false }) {
     const after = await calibrate(page)
     clockMapping([...before, ...after])
     const latency = mappedLatency(mapping, dispatch, observed.visible.at)
-    const result = { validity: 'VALID', latencyUpperMs: latency.upperMs,
+    const result = { ...(binding ? boundIdentity(binding) : {}), validity: 'VALID', latencyUpperMs: latency.upperMs,
       measurement: { dispatch, observed, latency, clockBefore: before, clockAfter: after, pre } }
     await onStage('MEASUREMENT_CAPTURED', { at: nodeClock.now(), dispatch, visibleAt: observed.visible.at, latencyUpperMs: latency.upperMs })
     await onStage('VALIDATED', { at: nodeClock.now(), classification: 'QUALIFIED' })
@@ -115,6 +116,7 @@ export function createPerf01Adapter({ launchCell, diagnosticTrace = false }) {
   }
   return {
     async prepare(cell, { signal }) {
+      if (binding) assertChildBinding(cell, binding)
       if (active) throw new Error('PERF_01_CELL_ALREADY_ACTIVE')
       active = { cell, ...(await launchCell(cell, signal)), pageErrors: [] }
       active.page.on('pageerror', error => active?.pageErrors.push(error.message))
@@ -122,12 +124,13 @@ export function createPerf01Adapter({ launchCell, diagnosticTrace = false }) {
       await active.page.bringToFront()
       await stable(active.page, signal)
     },
-    async warmup(cell, { signal, onStage }) {
+    async warmup(cell, { signal, onStage, identity }) {
+      if (binding) { assertChildBinding(cell, binding); assertChildBinding(identity, binding) }
       const result = await measure(cell, signal, onStage)
       await reset(cell, signal, onStage)
       return { ...result, acceptanceAttempt: false }
     },
-    attempt: (cell, { signal, onStage }) => measure(cell, signal, onStage),
+    attempt: (cell, { signal, onStage, identity }) => { if (binding) { assertChildBinding(cell, binding); assertChildBinding(identity, binding) } return measure(cell, signal, onStage) },
     cleanupAttempt: (cell, { signal, onStage }) => reset(cell, signal, onStage),
     async cleanupCell(cell, { onStage = async () => {} } = {}) {
       if (!active) return

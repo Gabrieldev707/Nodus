@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises'
 import { isAbsolute, resolve, sep } from 'node:path'
 import { D02_CELLS, EV4_SEGMENTS, classifyHostGate, decideD02Cell, decideEv4Segment, evidenceIdentity, hashBytes, safeIdentity } from './ev14-d-contract.mjs'
 import { verifyV3RuntimeIdentity } from './ev14-d-v3-runtime.mjs'
+import { assertChildBinding, boundIdentity, verifyPersistedBinding } from './ev14-d-host-identity.mjs'
 
 const TRANSITIONS = Object.freeze({
   CREATED: ['PREFLIGHT', 'BLOCKED'], PREFLIGHT: ['HOST_GATE', 'BLOCKED'], HOST_GATE: ['PERF_01', 'BLOCKED'],
@@ -43,6 +44,10 @@ export async function verifyToolingManifest(root, manifest) {
     if (!manifest.files.some(entry => entry.role === role)) throw new Error(`TOOLING_ROLE_MISSING:${role}`)
   }
   if (!manifest.files.some(entry => entry.role === 'FIXTURE_DEFINITION')) throw new Error('TOOLING_ROLE_MISSING:FIXTURE_DEFINITION')
+  if (manifest.version === '4.2') {
+    for (const role of ['HOST_ID_AUTHORITY', 'HOST_METADATA_READER', 'HOST_ID_PROPAGATION_TEST', 'HOST_ID_PROTOCOL']) if (!manifest.files.some(entry => entry.role === role)) throw new Error(`TOOLING_ROLE_MISSING:${role}`)
+    if (!/^ev14-host-[a-f0-9]{64}$/.test(manifest.hostId ?? '')) throw new Error('HOST_ID_UNQUALIFIED')
+  }
   if (['EV14-D-TOOLING-MANIFEST-3', 'EV14-D-TOOLING-MANIFEST-4'].includes(manifest.schema)) await verifyV3RuntimeIdentity(root, manifest.runtimeIdentity)
   return true
 }
@@ -80,6 +85,12 @@ export async function boundedOperation(operation, { signal, timeoutMs = 120000, 
 }
 
 export async function runFormalCore({ seriesId, root, manifest, manifestHash, sink, host, perf, ev4, signal, timeoutMs = 120000 }) {
+  const binding = sink?.binding
+  if (manifest.version === '4.2' || binding) {
+    await verifyPersistedBinding(root, binding)
+    assertChildBinding({ ...boundIdentity(binding), FORMAL_SERIES_ID: seriesId, TOOLING_MANIFEST_HASH: manifestHash }, binding)
+  }
+  const attributed = value => binding ? Object.freeze({ ...value, ...boundIdentity(binding) }) : value
   safeIdentity(seriesId)
   if (!sink || !host || !perf || !ev4) throw new Error('FORMAL_DRIVER_MISSING')
   const machine = seriesStateMachine(value => sink.append(value))
@@ -90,23 +101,25 @@ export async function runFormalCore({ seriesId, root, manifest, manifestHash, si
     stop = detail
     if (machine.state !== 'BLOCKED') await machine.advance('BLOCKED', detail)
     await sink.seal({ status: 'BLOCKED', reason: detail.reason })
-    return { state: machine.state, history: machine.history, stop }
+    return { ...attributed({}), state: machine.state, history: machine.history, stop }
   }
   try {
     await machine.advance('PREFLIGHT')
     await verifyToolingManifest(root, manifest)
     if (manifestHash !== hashBytes(Buffer.from(JSON.stringify(manifest)))) throw new Error('TOOLING_MANIFEST_HASH_MISMATCH')
     await machine.advance('HOST_GATE')
-    const gate = await boundedOperation(childSignal => host.run({ seriesId, signal: childSignal }), { signal, timeoutMs, cancel: host.cancel })
+    const gate = await boundedOperation(childSignal => host.run({ seriesId, binding, signal: childSignal }), { signal, timeoutMs, cancel: host.cancel })
     await sink.append({ kind: 'HOST_GATE', gate })
     const hostDecision = classifyHostGate(gate)
     if (hostDecision.result !== 'PASS') {
       return await block({ reason: hostDecision.result === 'FAIL' ? 'BLOCKED_BY_BENCHMARK_ENVIRONMENT' : 'HOST_GATE_UNQUALIFIED' })
     }
     await machine.advance('PERF_01')
-    for (const cell of D02_CELLS) {
+    for (const definition of D02_CELLS) {
+      const cell = attributed(definition)
+      if (binding) assertChildBinding(cell, binding)
       assertLive()
-      const identity = evidenceIdentity(seriesId, cell.id)
+      const identity = attributed(evidenceIdentity(seriesId, cell.id))
       const stageFor = stageIdentity => (stage, detail) => sink.append({ kind: 'D02_STAGE', cell: cell.id, identity: stageIdentity,
         stage, detail, VALIDITY: 'CAPTURED' })
       const attempts = []
@@ -126,7 +139,8 @@ export async function runFormalCore({ seriesId, root, manifest, manifestHash, si
         if (warmup?.validity !== 'VALID') throw new Error('D02_WARMUP_INVALID')
         for (let attemptId = 1; attemptId <= 5; attemptId++) {
           assertLive()
-          const attemptIdentity = evidenceIdentity(seriesId, cell.id, attemptId)
+          const attemptIdentity = attributed(evidenceIdentity(seriesId, cell.id, attemptId))
+          if (binding) assertChildBinding(attemptIdentity, binding)
           let raw, cleanupStatus = 'NOT_STARTED'
           try {
             raw = await withinCell(childSignal => perf.attempt(cell, { identity: attemptIdentity, signal: childSignal,
@@ -160,7 +174,9 @@ export async function runFormalCore({ seriesId, root, manifest, manifestHash, si
     let currentWorkload = null
     let workloadCleanupError = null
     try {
-      for (const segment of EV4_SEGMENTS) {
+      for (const definition of EV4_SEGMENTS) {
+        const segment = attributed(definition)
+        if (binding) assertChildBinding(segment, binding)
         assertLive()
         const workloadId = `${segment.invocation}-${segment.workload.label}`
         if (workloadId !== currentWorkload) {
@@ -168,7 +184,7 @@ export async function runFormalCore({ seriesId, root, manifest, manifestHash, si
           await boundedOperation(childSignal => ev4.prepareWorkload(segment, { signal: childSignal }), { signal, timeoutMs, cancel: ev4.cancel })
           currentWorkload = workloadId
         }
-        const identity = evidenceIdentity(seriesId, segment.id)
+        const identity = attributed(evidenceIdentity(seriesId, segment.id))
         let observation
         try { observation = await boundedOperation(childSignal => ev4.runSegment(segment, { identity, signal: childSignal }), { signal, timeoutMs, cancel: ev4.cancel }) }
         catch (error) { observation = { segmentId: segment.id, validity: 'INVALID', stateAssertion: 'BLOCKED', cleanupStatus: 'FAILED', fps: null, error: error.message } }
@@ -186,12 +202,12 @@ export async function runFormalCore({ seriesId, root, manifest, manifestHash, si
     const finalState = performanceFailure ? 'FAILED' : 'COMPLETE'
     await sink.seal({ status: finalState })
     await machine.advance(finalState, {}, { record: false })
-    return { state: machine.state, history: machine.history, stop: null }
+    return { ...attributed({}), state: machine.state, history: machine.history, stop: null }
   } catch (error) {
     stop = { reason: error?.message ?? 'FORMAL_METHOD_FAILURE' }
     if (!['BLOCKED', 'FAILED', 'COMPLETE'].includes(machine.state)) {
-      try { return await block(stop) } catch { return { state: 'BLOCKED', history: machine.history, stop: { ...stop, evidenceSeal: 'FAILED' } } }
+      try { return await block(stop) } catch { return { ...attributed({}), state: 'BLOCKED', history: machine.history, stop: { ...stop, evidenceSeal: 'FAILED' } } }
     }
-    return { state: machine.state, history: machine.history, stop }
+    return { ...attributed({}), state: machine.state, history: machine.history, stop }
   }
 }

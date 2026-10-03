@@ -1,9 +1,10 @@
+import { fixtureBinding, fixtureChild } from './ev14-d-host-identity-test-fixture.mjs'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { mkdtemp, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { createFormalEvidence } from './ev14-d-evidence.mjs'
+import { createFormalEvidence as createBoundEvidence } from './ev14-d-evidence.mjs'
 
 test('blocked host gate is durably invalid and cannot be written as valid', async () => {
   const repo = await mkdtemp(join(tmpdir(), 'ev14-d-host-envelope-'))
@@ -46,3 +47,9 @@ test('formal evidence uses exclusive series identity, mandatory fields, durable 
   await assert.rejects(sink.append({ kind: 'STATE', state: 'COMPLETE' }), /SEALED_SERIES_IMMUTABLE/)
   await assert.rejects(createFormalEvidence({ repo, seriesId: 'formal-test', manifestHash }), /EEXIST/)
 })
+
+async function createFormalEvidence(options) {
+  const binding = await fixtureBinding(options.repo, options.seriesId, options.manifestHash)
+  const sink = await createBoundEvidence({...options,binding,qualification:true})
+  return {...sink,append:event=>sink.append(event.kind==='HOST_GATE'?{...event,gate:{...event.gate,...fixtureChild(binding),samples:event.gate.samples.map(sample=>({...sample,...fixtureChild(binding)}))}}:event)}
+}

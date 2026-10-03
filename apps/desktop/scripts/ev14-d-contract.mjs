@@ -59,7 +59,16 @@ export function validateHostGateEnvelope(record) {
   return record
 }
 
-export function validateEvidenceRecord(record, { attempt = false } = {}) {
+export function validateEvidenceRecord(record, { attempt = false, binding, recordClass = record.RECORD_CLASS ?? 'LEGACY_HISTORICAL_RECORD' } = {}) {
+  if (!['CURRENT_FORMAL_RECORD', 'LEGACY_HISTORICAL_RECORD'].includes(recordClass)) throw new Error('INVALID_RECORD_CLASS')
+  if (record.RECORD_CLASS === 'CURRENT_FORMAL_RECORD' && recordClass !== 'CURRENT_FORMAL_RECORD') throw new Error('CURRENT_RECORD_CANNOT_DOWNGRADE')
+  if (recordClass === 'CURRENT_FORMAL_RECORD') {
+    if (!binding || !/^ev14-host-[a-f0-9]{64}$/.test(record.HOST_ID ?? '')) throw new Error('HOST_ID_UNQUALIFIED')
+    for (const field of ['HOST_ID', 'FORMAL_SERIES_ID', 'TOOLING_MANIFEST_HASH', 'HEAD_COMMIT', 'HOST_METADATA_DIGEST', 'BINDING_VERSION']) {
+      if (!record[field] || record[field] !== binding[field]) throw new Error('HOST_ID_UNQUALIFIED')
+    }
+    if (record.SERIES_ID !== binding.FORMAL_SERIES_ID) throw new Error('HOST_ID_UNQUALIFIED')
+  }
   const required = attempt ? [...REQUIRED_EVIDENCE_FIELDS, 'ATTEMPT_ID'] : REQUIRED_EVIDENCE_FIELDS
   const missing = required.filter(key => record[key] === undefined || record[key] === null || record[key] === '')
   if (missing.length) throw Object.assign(new Error('EVIDENCE_SCHEMA_INCOMPLETE'), { missing })

@@ -1,3 +1,4 @@
+import { assertChildBinding, boundIdentity } from './ev14-d-host-identity.mjs'
 /* global process, window, document, performance, requestAnimationFrame */
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
@@ -18,7 +19,7 @@ const snapshot = (page, projectId) => page.evaluate(async id => ({
   renderedEdges: document.querySelectorAll('.semantic-edge').length,
 }), projectId)
 
-export function createEv4Adapter({ repo, seriesRoot, seriesId }) {
+export function createEv4Adapter({ repo, seriesRoot, seriesId, binding }) {
   const desktop = resolve(repo, 'apps/desktop')
   let active = null
   const ownedClose = async () => {
@@ -31,6 +32,7 @@ export function createEv4Adapter({ repo, seriesRoot, seriesId }) {
   }
   return {
     async prepareWorkload(segment, { signal }) {
+      if (binding) assertChildBinding(segment, binding)
       assertActive(signal)
       if (active) throw new Error('EV4_WORKLOAD_ALREADY_ACTIVE')
       const workloadId = `${segment.invocation}-${segment.workload.label}`
@@ -63,7 +65,8 @@ export function createEv4Adapter({ repo, seriesRoot, seriesId }) {
       active.observer = await createWindowValidityObserver({ native: await app.browserWindow(page), page, desktop, evidence: windowEvidence, scenario: workloadId })
       if (!active.observer.initialValidity.valid) throw new Error('EV4_INITIAL_NATIVE_WINDOW_INVALID')
     },
-    async runSegment(segment, { signal }) {
+    async runSegment(segment, { signal, identity }) {
+      if (binding) { assertChildBinding(segment, binding); assertChildBinding(identity, binding) }
       assertActive(signal)
       if (!active || active.workloadId !== `${segment.invocation}-${segment.workload.label}`) throw new Error('EV4_WORKLOAD_IDENTITY_MISMATCH')
       const { page, graph, observer, pageErrors } = active
@@ -159,7 +162,7 @@ export function createEv4Adapter({ repo, seriesRoot, seriesId }) {
         cleanupStatus = 'FAILED'
       }
       const validity = errorDetail || !windowContract?.valid || !Number.isFinite(rawFps) ? 'INVALID' : 'VALID'
-      return { segmentId: segment.id, validity, stateAssertion, cleanupStatus, frameUndo, fps: validity === 'VALID' ? windowContract.fps : null,
+      return { ...(binding ? boundIdentity(binding) : {}), segmentId: segment.id, validity, stateAssertion, cleanupStatus, frameUndo, fps: validity === 'VALID' ? windowContract.fps : null,
         raw: { rawFps, frameIntervals: frames, actionObserved, viewportTransforms, windowContract, fixtureSha256: graph.fixtureSha256, errorDetail,
           before: before ? { nodes: before.renderedNodes, edges: before.renderedEdges, viewport: before.viewport } : null,
           after: after ? { nodes: after.renderedNodes, edges: after.renderedEdges, viewport: after.viewport } : null } }

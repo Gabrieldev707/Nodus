@@ -12,6 +12,15 @@ $ErrorActionPreference = 'Stop'
 if (($Mode -eq 'TOOLING_QUALIFICATION') -ne [bool]$EnvironmentOnly) { throw 'INVALID_ENVIRONMENT_QUALIFICATION_MODE' }
 Import-Module (Join-Path $PSScriptRoot 'ev14-d-host-gate-policy.psm1') -Force
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../..')).Path
+if (-not $env:NODUS_EV14_SERIES_BINDING) { throw 'BLOCKED_BY_METHOD:HOST_ID_UNQUALIFIED' }
+$bound = $env:NODUS_EV14_SERIES_BINDING | ConvertFrom-Json
+$bindingFields = @('FORMAL_SERIES_ID','HOST_ID','HOST_METADATA_DIGEST','TOOLING_MANIFEST_HASH','HEAD_COMMIT','BOUND_AT','BINDING_VERSION')
+if ($bound.HOST_ID -notmatch '^ev14-host-[a-f0-9]{64}$' -or $bound.BINDING_VERSION -ne 'EV14-HOST-BINDING-1' -or $CampaignId -ne ('ev14-d-host-' + $bound.FORMAL_SERIES_ID)) { throw 'HOST_ID_UNQUALIFIED:SERIES_CONTEXT' }
+$bindingPath = [IO.Path]::GetFullPath((Join-Path $repo $bound.BINDING_LOCATION))
+if (-not $bindingPath.StartsWith($repo + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'HOST_ID_UNQUALIFIED:BINDING_PATH' }
+if ((Get-FileHash -LiteralPath $bindingPath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $bound.BINDING_SHA256) { throw 'HOST_ID_UNQUALIFIED:BINDING_HASH' }
+$persisted = Get-Content -LiteralPath $bindingPath -Raw -Encoding UTF8 | ConvertFrom-Json
+foreach ($key in $bindingFields) { if (-not $bound.$key -or $persisted.$key -ne $bound.$key) { throw 'HOST_ID_UNQUALIFIED:BINDING_MISMATCH' } }
 $base = Join-Path $repo 'docs/evidence/ev14/performance'
 $directory = Join-Path $base $CampaignId
 New-Item -ItemType Directory -Path $base -Force | Out-Null
@@ -19,6 +28,15 @@ if (Test-Path -LiteralPath $directory) { throw 'DUPLICATE_CAMPAIGN_ID' }
 New-Item -ItemType Directory -Path $directory -ErrorAction Stop | Out-Null
 
 function Write-DurableJson([string]$Name, [object]$Value) {
+  foreach ($key in $bindingFields) {
+    if ($Value -is [System.Collections.IDictionary]) {
+      if ($Value.Contains($key) -and $Value[$key] -ne $bound.$key) { throw 'HOST_ID_UNQUALIFIED:RECORD_MISMATCH' }
+      $Value[$key] = $bound.$key
+    } else {
+      if ($Value.PSObject.Properties[$key]) { if ($Value.$key -ne $bound.$key) { throw 'HOST_ID_UNQUALIFIED:RECORD_MISMATCH' } }
+      else { $Value | Add-Member -NotePropertyName $key -NotePropertyValue $bound.$key }
+    }
+  }
   $path = Join-Path $directory $Name
   $json = $Value | ConvertTo-Json -Depth 15
   $bytes = [System.Text.UTF8Encoding]::new($false).GetBytes($json + "`n")
@@ -57,6 +75,7 @@ function Get-ConcurrentWork {
 # Same oracle, executable identities and environment as the pre-series runner.
 $environmentJson = & (Join-Path $PSScriptRoot 'ev14-d-environment-oracle.ps1') -Repo $repo -ExpectedBranch 'codex/ev14-full-regression-product-audit'
 $environment = $environmentJson | ConvertFrom-Json
+if ($environment.head -ne $bound.HEAD_COMMIT) { throw 'HOST_ID_UNQUALIFIED:HEAD_DRIFT' }
 if ($environment.status -ne 'QUALIFIED') { throw 'CHILD_ENVIRONMENT_UNQUALIFIED' }
 if ($EnvironmentOnly) {
   $environment | Add-Member -NotePropertyName EVIDENCE_PURPOSE -NotePropertyValue 'TOOLING_QUALIFICATION'
