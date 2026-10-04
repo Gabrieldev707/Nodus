@@ -1,0 +1,116 @@
+{
+  "items": [
+    {
+      "id": "bcfd0547-f1b5-447d-a4af-78f78a7ef9d7",
+      "type": "CONVERSATION_SELECTION",
+      "ordinal": 0,
+      "source": {
+        "captureMethod": "EXPLICIT_USER_PASTE",
+        "conversationNodeId": "bbb373a3-fd8f-4cf3-986c-883848ef912f",
+        "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+        "providerId": "manual",
+        "remoteSessionId": null,
+        "trust": "UNTRUSTED_DATA"
+      },
+      "content": "EV15F_CONVERSATION_A: Review the existing Nodus execution boundary. This explicit manual excerpt and the selected File are the entire newly compiled context.",
+      "snapshotArtifact": null,
+      "contentSha256": "9a750bbf55e46250fd59a357538a8ab32f2821aa377dfd5edd40f28f6232fba5",
+      "characters": 157,
+      "bytes": 157,
+      "estimatedTokens": 40
+    },
+    {
+      "id": "f4f32eea-5118-4290-8e33-d192b2d0f045",
+      "type": "FILE",
+      "ordinal": 1,
+      "source": {
+        "capturedAt": "2026-10-04T21:57:28.815Z",
+        "changedSinceCapture": false,
+        "executable": false,
+        "gitRevision": null,
+        "inclusionReason": "USER_SELECTED",
+        "metadata": {
+          "nodeId": "c6fd861b-7313-44fd-9bf3-aadb470e7c4d"
+        },
+        "origin": "workspace",
+        "pathOrUrl": "packages/terminal-runtime/src/execution-adapter.ts",
+        "redactionsApplied": 0,
+        "referenceMode": "LIVE_REFERENCE",
+        "selectedRange": null,
+        "sourceId": "f4f32eea-5118-4290-8e33-d192b2d0f045",
+        "sourceType": "FILE",
+        "trust": "TRUSTED_LOCAL"
+      },
+      "content": "export interface AvailabilityResult {\n  readonly available: boolean\n  readonly status?: 'AVAILABLE' | 'UNAVAILABLE' | 'DEGRADED' | 'UNSUPPORTED_CAPABILITY'\n  readonly version?: string\n  readonly reason?: string\n  readonly metadata?: Readonly<Record<string, unknown>>\n}\n\nexport interface AdapterCapabilities {\n  readonly adapterId: string\n  readonly label: string\n  readonly adapterVersion: string\n  readonly models: readonly string[]\n  readonly reasoningOptions: readonly string[]\n  readonly sandboxModes: readonly string[]\n  readonly permissionModes: readonly string[]\n  readonly supportsResume: boolean\n  readonly supportsInteractiveInput: boolean\n  readonly supportsModelSelection: boolean\n}\n\nexport interface RunExecutionSelection {\n  readonly executorId: string\n  readonly model: string | null\n  readonly reasoningMode: string | null\n  readonly sandboxMode: string | null\n  readonly permissionMode: string | null\n}\n\nexport interface StartSessionInput {\n  readonly projectId: string\n  readonly cwd: string\n  readonly nodeId?: string | null\n  readonly columns?: number\n  readonly rows?: number\n}\n\nexport interface SessionHandle {\n  readonly sessionId: string\n}\n\nexport interface AdapterInput {\n  readonly text: string\n}\n\nexport type AdapterEvent =\n  | Readonly<{ type: 'OUTPUT'; sessionId: string; data: string; sequence: number; occurredAt: string }>\n  | Readonly<{ type: 'EXIT'; sessionId: string; exitCode: number; signal?: number; occurredAt: string }>\n\nexport interface ExecutionAdapter {\n  readonly id: string\n  getCapabilities(): AdapterCapabilities\n  detectAvailability(): Promise<AvailabilityResult>\n  startSession(input: StartSessionInput): Promise<SessionHandle>\n  send(session: SessionHandle, input: AdapterInput): Promise<void>\n  interrupt(session: SessionHandle): Promise<void>\n  stop(session: SessionHandle): Promise<void>\n  observe(session: SessionHandle): AsyncIterable<AdapterEvent>\n}\n\nexport interface RunExecutionInput {\n  /** Official vendor UUID captured from a prior CLI event; never a local session handle. */\n  readonly resumeSessionId?: string\n  readonly projectId: string\n  readonly cwd: string\n  readonly runId: string\n  readonly instruction: string\n  readonly contextPath: string\n  readonly terminalSessionId?: string\n  readonly config?: RunExecutionSelection\n}\n\nexport type RunExecutionEvent =\n  | { readonly type: 'VENDOR_SESSION'; readonly sessionId: string; readonly vendorSessionId: string; readonly vendor: 'codex'; readonly occurredAt: string }\n  | Readonly<{ type: 'DISPATCHED'; sessionId: string; processId?: number; occurredAt: string }>\n  | Readonly<{ type: 'OUTPUT'; sessionId: string; data: string; occurredAt: string }>\n  | Readonly<{ type: 'COMPLETED'; sessionId: string; exitCode: number | null; occurredAt: string }>\n\nexport interface RunExecutionAdapter {\n  readonly id: string\n  getCapabilities(): AdapterCapabilities\n  execute(input: RunExecutionInput): AsyncIterable<RunExecutionEvent>\n  interruptRun(runId: string): Promise<void>\n  stopRun(runId: string): Promise<void>\n}\n",
+      "snapshotArtifact": null,
+      "contentSha256": "a2ecaff433b3f335d277d5f5c71ad182ccf2b9319133cd321ecb7819c74e3a78",
+      "characters": 3026,
+      "bytes": 3026,
+      "estimatedTokens": 757
+    }
+  ],
+  "metrics": {
+    "itemCount": 2,
+    "characters": 3183,
+    "bytes": 3183,
+    "estimatedTokens": 797,
+    "perType": {
+      "CONVERSATION_SELECTION": {
+        "itemCount": 1,
+        "characters": 157,
+        "bytes": 157,
+        "estimatedTokens": 40
+      },
+      "FILE": {
+        "itemCount": 1,
+        "characters": 3026,
+        "bytes": 3026,
+        "estimatedTokens": 757
+      }
+    }
+  },
+  "serialization": "[CONVERSATION_SELECTION]\nsource={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"bbb373a3-fd8f-4cf3-986c-883848ef912f\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\nEV15F_CONVERSATION_A: Review the existing Nodus execution boundary. This explicit manual excerpt and the selected File are the entire newly compiled context.\n\n[FILE]\nsource={\"capturedAt\":\"2026-10-04T21:57:28.815Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"c6fd861b-7313-44fd-9bf3-aadb470e7c4d\"},\"origin\":\"workspace\",\"pathOrUrl\":\"packages/terminal-runtime/src/execution-adapter.ts\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"f4f32eea-5118-4290-8e33-d192b2d0f045\",\"sourceType\":\"FILE\",\"trust\":\"TRUSTED_LOCAL\"}\nexport interface AvailabilityResult {\n  readonly available: boolean\n  readonly status?: 'AVAILABLE' | 'UNAVAILABLE' | 'DEGRADED' | 'UNSUPPORTED_CAPABILITY'\n  readonly version?: string\n  readonly reason?: string\n  readonly metadata?: Readonly<Record<string, unknown>>\n}\n\nexport interface AdapterCapabilities {\n  readonly adapterId: string\n  readonly label: string\n  readonly adapterVersion: string\n  readonly models: readonly string[]\n  readonly reasoningOptions: readonly string[]\n  readonly sandboxModes: readonly string[]\n  readonly permissionModes: readonly string[]\n  readonly supportsResume: boolean\n  readonly supportsInteractiveInput: boolean\n  readonly supportsModelSelection: boolean\n}\n\nexport interface RunExecutionSelection {\n  readonly executorId: string\n  readonly model: string | null\n  readonly reasoningMode: string | null\n  readonly sandboxMode: string | null\n  readonly permissionMode: string | null\n}\n\nexport interface StartSessionInput {\n  readonly projectId: string\n  readonly cwd: string\n  readonly nodeId?: string | null\n  readonly columns?: number\n  readonly rows?: number\n}\n\nexport interface SessionHandle {\n  readonly sessionId: string\n}\n\nexport interface AdapterInput {\n  readonly text: string\n}\n\nexport type AdapterEvent =\n  | Readonly<{ type: 'OUTPUT'; sessionId: string; data: string; sequence: number; occurredAt: string }>\n  | Readonly<{ type: 'EXIT'; sessionId: string; exitCode: number; signal?: number; occurredAt: string }>\n\nexport interface ExecutionAdapter {\n  readonly id: string\n  getCapabilities(): AdapterCapabilities\n  detectAvailability(): Promise<AvailabilityResult>\n  startSession(input: StartSessionInput): Promise<SessionHandle>\n  send(session: SessionHandle, input: AdapterInput): Promise<void>\n  interrupt(session: SessionHandle): Promise<void>\n  stop(session: SessionHandle): Promise<void>\n  observe(session: SessionHandle): AsyncIterable<AdapterEvent>\n}\n\nexport interface RunExecutionInput {\n  /** Official vendor UUID captured from a prior CLI event; never a local session handle. */\n  readonly resumeSessionId?: string\n  readonly projectId: string\n  readonly cwd: string\n  readonly runId: string\n  readonly instruction: string\n  readonly contextPath: string\n  readonly terminalSessionId?: string\n  readonly config?: RunExecutionSelection\n}\n\nexport type RunExecutionEvent =\n  | { readonly type: 'VENDOR_SESSION'; readonly sessionId: string; readonly vendorSessionId: string; readonly vendor: 'codex'; readonly occurredAt: string }\n  | Readonly<{ type: 'DISPATCHED'; sessionId: string; processId?: number; occurredAt: string }>\n  | Readonly<{ type: 'OUTPUT'; sessionId: string; data: string; occurredAt: string }>\n  | Readonly<{ type: 'COMPLETED'; sessionId: string; exitCode: number | null; occurredAt: string }>\n\nexport interface RunExecutionAdapter {\n  readonly id: string\n  getCapabilities(): AdapterCapabilities\n  execute(input: RunExecutionInput): AsyncIterable<RunExecutionEvent>\n  interruptRun(runId: string): Promise<void>\n  stopRun(runId: string): Promise<void>\n}\n",
+  "manifest": {
+    "version": 1,
+    "items": [
+      {
+        "contextItemId": "bcfd0547-f1b5-447d-a4af-78f78a7ef9d7",
+        "sourceId": "bcfd0547-f1b5-447d-a4af-78f78a7ef9d7",
+        "sourceType": "CONVERSATION_SELECTION",
+        "origin": "unknown",
+        "pathOrUrl": null,
+        "capturedAt": null,
+        "characters": 157,
+        "byteSize": 157,
+        "estimatedTokens": 40,
+        "sha256": "9a750bbf55e46250fd59a357538a8ab32f2821aa377dfd5edd40f28f6232fba5",
+        "selectedRange": null,
+        "gitRevision": null,
+        "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+        "snapshotArtifact": null,
+        "trust": "UNTRUSTED_DATA"
+      },
+      {
+        "contextItemId": "f4f32eea-5118-4290-8e33-d192b2d0f045",
+        "sourceId": "f4f32eea-5118-4290-8e33-d192b2d0f045",
+        "sourceType": "FILE",
+        "origin": "workspace",
+        "pathOrUrl": "packages/terminal-runtime/src/execution-adapter.ts",
+        "capturedAt": "2026-10-04T21:57:28.815Z",
+        "characters": 3026,
+        "byteSize": 3026,
+        "estimatedTokens": 757,
+        "sha256": "a2ecaff433b3f335d277d5f5c71ad182ccf2b9319133cd321ecb7819c74e3a78",
+        "selectedRange": null,
+        "gitRevision": null,
+        "inclusionReason": "USER_SELECTED",
+        "snapshotArtifact": null,
+        "trust": "TRUSTED_LOCAL"
+      }
+    ],
+    "itemCount": 2,
+    "byteSize": 3183,
+    "estimatedTokens": 797,
+    "serializationSha256": "3c9676d79bd07988098d72f3f7fd660fed6f9052ad5727fa17c0d389cbcec3a6"
+  }
+}

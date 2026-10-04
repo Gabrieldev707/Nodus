@@ -12,6 +12,11 @@ export interface DiagramHistory {
   readonly future: readonly DiagramDocumentState[]
 }
 
+/** Adopt storage normalization only when no edit superseded the submitted document. */
+export function reconcileDiagramSave(history: DiagramHistory, submitted: DiagramDocumentState, saved: DiagramDocumentState): DiagramHistory {
+  return history.present === submitted ? { ...history, present: saved } : history
+}
+
 const shapeDefaults: Readonly<Record<DiagramElementKind, { width: number; height: number; label: string }>> = {
   CONCEPT: { width: 168, height: 80, label: 'Concept' },
   PROCESS: { width: 168, height: 80, label: 'Process' },

@@ -435,7 +435,11 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       return session
     },
     authorize: (projectId, executorId) => permissionService.authorize({
-      projectId, workSessionId: null, nodeId: null, runId: null, terminalSessionId: null,
+      projectId, workSessionId: (() => {
+        const id = repositories.navigation.preferences().activeSessionId
+        const active = id ? repositories.navigation.get(id) : null
+        return active?.projectId === projectId ? active.id : null
+      })(), nodeId: null, runId: null, terminalSessionId: null,
       capability: executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${executorId}`,
       action: `Execute structured Run with ${executorId}`, reason: executorId === 'shell' ? 'Start a confirmed project-owned Terminal command' : 'Dispatch confirmed work to an external AI CLI integration',
     }).then(() => undefined),

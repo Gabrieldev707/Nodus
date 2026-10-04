@@ -1,0 +1,284 @@
+diff --git a/apps/desktop/src/App.tsx b/apps/desktop/src/App.tsx
+index 924cf0a..aa71f81 100644
+--- a/apps/desktop/src/App.tsx
++++ b/apps/desktop/src/App.tsx
+@@ -201,7 +201,7 @@ export function App() {
+         <div className="session-strip">
+           {navigation.current && view === 'canvas' ? <><button type="button" className="session-title" title={navigation.current.session.title} onClick={() => execute('session.edit')}>{navigation.current.session.title}</button><button className="icon-button" type="button" aria-label={navigation.current.session.pinned ? 'Unpin session' : 'Pin session'} aria-pressed={navigation.current.session.pinned} disabled={navigation.busy} onClick={() => execute('session.pin')}><Pin /></button><button className="icon-button" type="button" aria-label={sessionFavorite ? 'Remove session from Favorites' : 'Add session to Favorites'} aria-pressed={sessionFavorite} disabled={navigation.busy} onClick={() => execute('favorite.session')}><Heart fill={sessionFavorite ? 'currentColor' : 'none'} /></button><button className="icon-button" type="button" aria-label="New work session" disabled={navigation.busy} onClick={() => execute('session.new')}><Plus /></button></> : <span>{view === 'canvas' ? 'Open a project to begin.' : 'Local-first · no external account requests'}</span>}
+           {status ? <span className="navigation-error" role="alert">{status}<button type="button" onClick={() => execute('session.save')}>Retry save</button></span> : null}
+-          {recovery?.summary?.recovered ? <span className="recovery-notice" role="status">Workspace recovered · {recovery.summary.runs} task(s) interrupted <button type="button" onClick={() => { setRecovery(null); setEnvironmentActivityId('recovery-summary'); setDialog('environment') }}>View Activity</button><button type="button" aria-label="Dismiss recovery notice" onClick={() => setRecovery(null)}>Dismiss</button></span> : null}
++          {recovery?.summary?.recovered ? <span className="recovery-notice" role="status">Workspace recovered · {recovery.summary.runs} task(s) reconciled <button type="button" onClick={() => { setRecovery(null); setEnvironmentActivityId('recovery-summary'); setDialog('environment') }}>View Activity</button><button type="button" aria-label="Dismiss recovery notice" onClick={() => setRecovery(null)}>Dismiss</button></span> : null}
+         </div>
+         <div className="navigation-content" inert={navigation.busy}>
+           {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace visible={view === 'canvas'} key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>Open a project</strong><span>A local folder becomes your workspace.</span><button type="button" onClick={() => execute('project.open')}>Open project folder</button></section> : null}
+diff --git a/apps/desktop/src/accessibility/useModalFocus.ts b/apps/desktop/src/accessibility/useModalFocus.ts
+index 60f5999..5856e78 100644
+--- a/apps/desktop/src/accessibility/useModalFocus.ts
++++ b/apps/desktop/src/accessibility/useModalFocus.ts
+@@ -39,7 +39,7 @@ export function useModalFocus(ref: RefObject<HTMLElement | null>, active = true)
+     return () => {
+       root.removeEventListener('keydown', keydown)
+       for (const [element, value] of inert) element.inert = value
+-      if (previous instanceof HTMLElement && previous.isConnected && !previous.closest('[inert]')) previous.focus({ preventScroll: true })
++      if ((previous instanceof HTMLElement || previous instanceof SVGElement) && previous.isConnected && !previous.closest('[inert]')) previous.focus({ preventScroll: true })
+     }
+   }, [active, ref])
+ }
+diff --git a/apps/desktop/src/canvas/editor-store.test.ts b/apps/desktop/src/canvas/editor-store.test.ts
+index 2c642ac..1f589e7 100644
+--- a/apps/desktop/src/canvas/editor-store.test.ts
++++ b/apps/desktop/src/canvas/editor-store.test.ts
+@@ -3,6 +3,16 @@ import type { CanvasDocument } from '@nodus/domain'
+ import { CanvasEditor } from './editor-store.js'
+ const document = (): CanvasDocument => ({ projectId: 'project', version: 0, updatedAt: '', structure: { nodes: [{ id: 'a', type: 'NOTE', position: { x: 0, y: 0 }, size: { width: 280, height: 180 }, frameId: null }, { id: 'b', type: 'NOTE', position: { x: 500, y: 0 }, size: { width: 280, height: 180 }, frameId: null }], frames: [], preferences: { background: 'DOTS', intensity: .35, minimap: true, snap: false } } })
+ describe('EV3 granular editor state', () => {
++  it('keeps the owning project on nodes created from a genuinely empty Canvas', () => {
++    const initial = { ...document(), structure: { ...document().structure, nodes: [] } }
++    const editor = new CanvasEditor(initial, [], [])
++    editor.setMode('EDIT')
++    editor.perform(structure => ({ ...structure, nodes: [{ id: 'new-files', type: 'FILES', position: { x: 0, y: 0 }, size: { width: 280, height: 180 }, frameId: null }] }))
++    const node = editor.store.getState().nodes.find(node => node.id === 'new-files')!
++    expect(node.data).toMatchObject({ projectId: initial.projectId, nodeType: 'FILES' })
++    editor.undo(); editor.redo()
++    expect(editor.store.getState().nodes.find(node => node.id === 'new-files')!.data).toBe(node.data)
++  })
+   it('runtime ticks never notify structural subscribers or replace geometry', () => {
+     const editor = new CanvasEditor(document(), [], [])
+     let notifications = 0; editor.store.subscribe(() => notifications++)
+diff --git a/apps/desktop/src/canvas/editor-store.ts b/apps/desktop/src/canvas/editor-store.ts
+index af84233..ec21283 100644
+--- a/apps/desktop/src/canvas/editor-store.ts
++++ b/apps/desktop/src/canvas/editor-store.ts
+@@ -41,12 +41,14 @@ export class CanvasEditor {
+   zoom = 1
+   private gesture: CanvasStructure | null = null
+   private readonly metadata: Map<string, NodusFlowNode['data']>
++  private readonly projectId: string
+   private historyPending = false
+   onChanged: () => void = () => undefined
+   onSelection: (ids: string[]) => void = () => undefined
+   onConnectionTransition: (before: readonly NodusFlowEdge[], after: readonly NodusFlowEdge[]) => Promise<readonly NodusFlowEdge[]> = async (_before, after) => after
+   runCommand: (id: string) => void = () => undefined
+   constructor(document: CanvasDocument, nodes: NodusFlowNode[], edges: NodusFlowEdge[], selectedIds: string[] = []) {
++    this.projectId = document.projectId
+     this.version = document.version
+     this.metadata = new Map(nodes.map(node => [node.id, node.data]))
+     this.history = new EditorHistory({ structure: document.structure, edges: this.normalizeEdges(edges) })
+@@ -83,7 +85,7 @@ export class CanvasEditor {
+       ...structure.frames.map(frame => ({ id: frame.id, type: 'frame' as const, position: frame.position, width: frame.size.width, height: frame.size.height, zIndex: -1, dragHandle: '.canvas-frame__title', data: { title: frame.title } })),
+       ...structure.nodes.map(node => {
+         let data = this.metadata.get(node.id)
+-        if (!data) { data = { projectId: '', title: node.type.charAt(0) + node.type.slice(1).toLowerCase(), nodeType: node.type, configuration: {}, detail: node.type === 'TERMINAL' ? 'Local execution session' : node.type === 'NOTE' ? 'Markdown context' : 'Project context', operationalStatus: 'IDLE' }; this.metadata.set(node.id, data) }
++        if (!data) { data = { projectId: this.projectId, title: node.type.charAt(0) + node.type.slice(1).toLowerCase(), nodeType: node.type, configuration: {}, detail: node.type === 'TERMINAL' ? 'Local execution session' : node.type === 'NOTE' ? 'Markdown context' : 'Project context', operationalStatus: 'IDLE' }; this.metadata.set(node.id, data) }
+         return { id: node.id, type: 'nodus' as const, position: node.position, width: node.size.width, height: node.size.height, data }
+       }),
+     ]
+diff --git a/apps/desktop/src/context/ContextInspector.tsx b/apps/desktop/src/context/ContextInspector.tsx
+index b4b43e5..a1ff870 100644
+--- a/apps/desktop/src/context/ContextInspector.tsx
++++ b/apps/desktop/src/context/ContextInspector.tsx
+@@ -129,7 +129,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
+     return count(entries)
+   }, [entries])
+   const files = useMemo(() => focusFileList(entries), [entries])
+-  const activeFile = files.find(entry => entry.path === activePath) ?? files.find(entry => entry.selected) ?? files[0] ?? null
++  const activeFile = activePath ? files.find(entry => entry.path === activePath) ?? null : files.find(entry => entry.selected) ?? files[0] ?? null
+   const activate = (path: string) => { viewRequest.current += 1; setActivePath(path); setOpenPath(path); setPreview(null); setDiff(null); setPreviewError(null); setPreviewPending(false) }
+   const loadPreview = async (path = activeFile?.path ?? openPath, mode: 'view' | 'diff' = 'view') => {
+     if (!window.nodus || !path || previewPending) return
+@@ -137,7 +137,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
+     setPreviewPending(true); setPreviewError(null)
+     try {
+       if (mode === 'diff') { const result = await window.nodus.context.fileDiff(projectId, node.id, path); if (request === viewRequest.current) setDiff(result) }
+-      else { const result = await window.nodus.context.viewFile(projectId, node.id, path); if (request === viewRequest.current) { setPreview(result); setDiff(null) } }
++      else { const result = await window.nodus.context.viewFile(projectId, node.id, path); if (request === viewRequest.current) { setActivePath(path); setPreview(result); setDiff(null) } }
+     } catch (cause) { if (request === viewRequest.current) setPreviewError(cause instanceof Error ? cause.message : 'File view unavailable') }
+     finally { if (request === viewRequest.current) setPreviewPending(false) }
+   }
+diff --git a/apps/desktop/src/diagram/DiagramEditor.tsx b/apps/desktop/src/diagram/DiagramEditor.tsx
+index adbb7ba..3823ac6 100644
+--- a/apps/desktop/src/diagram/DiagramEditor.tsx
++++ b/apps/desktop/src/diagram/DiagramEditor.tsx
+@@ -5,13 +5,13 @@ import {
+   ArrowLeft, Copy, Diamond, Frame, Group, ImagePlus, MousePointer2, Move, Pencil, Redo2, Save, SendToBack,
+   Slash, Square, Trash2, Type, Undo2,
+ } from 'lucide-react'
+-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
++import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
+ import { useModalFocus } from '../accessibility/useModalFocus.js'
+ 
+ import {
+   alignDiagramSelection, commitDiagram, createDiagramElement, diagramId, distributeDiagramSelection,
+   duplicateDiagramSelection, groupDiagramSelection, initialDiagramHistory, moveDiagramElements,
+-  redoDiagram, removeDiagramElements, reorderDiagramSelection, resizeDiagramElement, rotateDiagramElement,
++  redoDiagram, reconcileDiagramSave, removeDiagramElements, reorderDiagramSelection, resizeDiagramElement, rotateDiagramElement,
+   undoDiagram, updateDiagramElements, type DiagramDocumentState, type DiagramHistory,
+ } from './diagram-model.js'
+ import { useSessionContext } from '../navigation/SessionContext.js'
+@@ -94,6 +94,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
+     setStatus('Saving…')
+     try {
+       const saved = await window.nodus.context.saveDiagram({ projectId, nodeId, ...document, elements: [...document.elements], edges: [...document.edges], formatVersion: 2, expectedVersion: version })
++      setHistory(current => current ? reconcileDiagramSave(current, document, { title: saved.title, elements: saved.elements, edges: saved.edges }) : current)
+       setVersion(saved.version); setStatus(`Saved locally · v${saved.version}`)
+     } catch (cause) { setStatus(cause instanceof Error ? cause.message : 'Diagram could not be saved') }
+   }, [document, nodeId, projectId, version])
+@@ -126,17 +127,43 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
+     return () => window.removeEventListener('keydown', keydown)
+   }, [deleteSelection, duplicate, onClose, relationSource, save])
+ 
++  const activateRelationship = (id: string) => {
++    if (!document || tool !== 'LINE' && tool !== 'ARROW') return false
++      if (!relationSource) { setRelationSource(id); setStatus(`Choose destination for ${tool.toLowerCase()}`); return true }
++      if (relationSource !== id) {
++        commit({ ...document, edges: [...document.edges, { id: diagramId('rel'), sourceId: relationSource, targetId: id, label: '', kind: tool, stroke: '#626975', strokeWidth: 1.5 }] })
++      }
++      setRelationSource(null); setTool('select'); setStatus('Documentation relationship added'); return true
++  }
++  const keyboardElement = (event: ReactKeyboardEvent, element: DiagramElement) => {
++    if (!document || editingTarget(event.target)) return
++    if (event.key === 'Enter' || event.key === ' ') {
++      event.preventDefault(); event.stopPropagation()
++      if (!activateRelationship(element.id)) { setSelection(new Set([element.id])); setSelectedEdge(null) }
++    } else if (event.key === 'F2') {
++      event.preventDefault(); setSelection(new Set([element.id])); setEditingId(element.id)
++    } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
++      event.preventDefault(); event.stopPropagation()
++      const ids = selection.has(element.id) ? selection : new Set([element.id]), step = event.shiftKey ? 10 : 1
++      setSelection(new Set(ids)); commit(moveDiagramElements(document, ids, event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0, event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0))
++    }
++  }
++  const keyboardWhiteboard = (event: ReactKeyboardEvent<SVGSVGElement>) => {
++    if (!document || event.target !== event.currentTarget || event.key !== 'Enter' && event.key !== ' ') return
++    event.preventDefault(); event.stopPropagation()
++    if (!['RECTANGLE', 'ROUNDED_RECTANGLE', 'ELLIPSE', 'DIAMOND', 'TEXT', 'FRAME'].includes(tool)) {
++      root.current?.querySelector<SVGElement>('[data-element-id]')?.focus(); return
++    }
++    const box = event.currentTarget.getBoundingClientRect(), point = canvasPoint(box.x + box.width / 2, box.y + box.height / 2)
++    const element = createDiagramElement(diagramId('el'), tool as DiagramElementKind, point.x, point.y, document.elements.length)
++    commit({ ...document, elements: [...document.elements, element] }); setSelection(new Set([element.id])); setTool('select'); setStatus('Element added. Arrow keys move it; F2 edits its text.')
++    queueMicrotask(() => root.current?.querySelector<SVGElement>(`[data-element-id="${element.id}"]`)?.focus())
++  }
+   const selectElement = (event: ReactPointerEvent, element: DiagramElement) => {
+     event.stopPropagation()
+     if (!document || !surface.current) return
+     setEditingId(null)
+-    if (tool === 'LINE' || tool === 'ARROW') {
+-      if (!relationSource) { setRelationSource(element.id); setStatus(`Choose destination for ${tool.toLowerCase()}`); return }
+-      if (relationSource !== element.id) {
+-        commit({ ...document, edges: [...document.edges, { id: diagramId('rel'), sourceId: relationSource, targetId: element.id, label: '', kind: tool, stroke: '#626975', strokeWidth: 1.5 }] })
+-      }
+-      setRelationSource(null); setTool('select'); return
+-    }
++    if (activateRelationship(element.id)) return
+     if (tool !== 'select') return
+     const now = performance.now()
+     if (lastElementPress.current?.id === element.id && now - lastElementPress.current.at <= 450) {
+@@ -232,7 +259,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
+ 
+   if (!document) return <div className="diagram-focus" role="dialog" aria-modal="true" aria-label="Diagram editor" ref={root} tabIndex={-1}><p>{status}</p></div>
+   return <div className="diagram-focus" tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${nodeTitle} Diagram editor`} ref={root}>
+-    <header className="diagram-focus__header"><div><NetworkMark /><input aria-label="Diagram title" value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span>{status}</span></div><div><button onClick={() => void save()} type="button"><Save size={15} />Save diagram</button><button onClick={() => void selectSavedSource()} type="button">Select saved Diagram as Source</button><button aria-label="Back to Canvas" onClick={onClose} type="button"><ArrowLeft size={17} />Back to Canvas</button></div></header>
++    <header className="diagram-focus__header"><div><NetworkMark /><input aria-label="Diagram title" value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span role="status" aria-atomic="true">{status}</span></div><div><button onClick={() => void save()} type="button"><Save size={15} />Save diagram</button><button onClick={() => void selectSavedSource()} type="button">Select saved Diagram as Source</button><button aria-label="Back to Canvas" onClick={onClose} type="button"><ArrowLeft size={17} />Back to Canvas</button></div></header>
+     {contextPreview !== null ? <details aria-label="Saved Diagram context"><summary>Saved deterministic context · documentation relationships only</summary><pre>{contextPreview.slice(0, 50_000)}</pre>{contextPreview.length > 50_000 ? <p>Display limited to 50,000 characters; compilation uses the complete eligible saved Diagram.</p> : null}</details> : null}
+     <div className="diagram-focus__body">
+       <nav className="diagram-tools" aria-label="Diagram tools">
+@@ -243,16 +270,16 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
+         <button aria-label="Redo Diagram" disabled={!history.future.length} onClick={() => setHistory(redoDiagram(history))} type="button"><Redo2 size={16} /></button>
+       </nav>
+       <main className="diagram-stage">
+-        <svg aria-label="Diagram whiteboard" data-element-count={document.elements.length} data-relationship-count={document.edges.length} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onWheel={event => { event.preventDefault(); const factor = event.deltaY < 0 ? 1.1 : 0.9; setViewport(current => ({ ...current, zoom: Math.min(3, Math.max(.2, current.zoom * factor)) })) }} ref={surface}>
++        <svg aria-label="Diagram whiteboard" role="group" tabIndex={0} aria-description="Choose a shape tool, then press Enter here to add it. Tab selects elements; Enter selects, arrows move, and F2 edits text. Choose a relationship tool and activate its source and destination." onKeyDown={keyboardWhiteboard} data-element-count={document.elements.length} data-relationship-count={document.edges.length} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onWheel={event => { event.preventDefault(); const factor = event.deltaY < 0 ? 1.1 : 0.9; setViewport(current => ({ ...current, zoom: Math.min(3, Math.max(.2, current.zoom * factor)) })) }} ref={surface}>
+           <defs><marker id="diagram-arrow" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" /></marker></defs>
+           <g transform={`translate(${viewport.x} ${viewport.y}) scale(${viewport.zoom})`}>
+             <g className="diagram-relationships">{document.edges.map(edge => { const source = elementsById.get(edge.sourceId); const target = elementsById.get(edge.targetId); if (!source || !target) return null; const a = center(source); const b = center(target); return <g className={selectedEdge === edge.id ? 'is-selected' : ''} key={edge.id} onPointerDown={event => { event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) }}><line markerEnd={edge.kind === 'ARROW' ? 'url(#diagram-arrow)' : undefined} stroke={edge.stroke} strokeWidth={edge.strokeWidth} x1={a.x} x2={b.x} y1={a.y} y2={b.y} /><line className="diagram-relationship-hit" x1={a.x} x2={b.x} y1={a.y} y2={b.y} />{edge.label ? <text x={(a.x+b.x)/2} y={(a.y+b.y)/2-8}>{edge.label}</text> : null}</g> })}</g>
+-            {[...document.elements].sort((a,b)=>(a.zIndex??0)-(b.zIndex??0)).map(element => <DiagramElementView assetData={element.asset ? assets[element.asset.artifactRef] : undefined} editing={editingId === element.id} element={element} key={element.id} onBeginHandle={beginHandle} onEdit={() => setEditingId(element.id)} onFinishEdit={() => setEditingId(null)} onLabel={value => updateLabel(element.id, value)} onSelect={event => selectElement(event, element)} selected={selection.has(element.id)} />)}
++            {[...document.elements].sort((a,b)=>(a.zIndex??0)-(b.zIndex??0)).map(element => <DiagramElementView assetData={element.asset ? assets[element.asset.artifactRef] : undefined} editing={editingId === element.id} element={element} key={element.id} onBeginHandle={beginHandle} onEdit={() => setEditingId(element.id)} onFinishEdit={() => setEditingId(null)} onLabel={value => updateLabel(element.id, value)} onSelect={event => selectElement(event, element)} onKeyDown={event => keyboardElement(event, element)} selected={selection.has(element.id)} />)}
+             {gesture?.kind === 'freehand' && gesture.points?.length ? <polyline className="diagram-freehand-preview" points={gesture.points.map(point => `${point.x},${point.y}`).join(' ')} /> : null}
+             {marquee ? <rect className="diagram-marquee" {...marquee} /> : null}
+           </g>
+         </svg>
+-        <div className="diagram-zoom"><button onClick={() => setViewport(current => ({ ...current, zoom: Math.max(.2, current.zoom / 1.2) }))} type="button">−</button><span>{Math.round(viewport.zoom * 100)}%</span><button onClick={() => setViewport(current => ({ ...current, zoom: Math.min(3, current.zoom * 1.2) }))} type="button">+</button></div>
++        <div className="diagram-zoom"><button aria-label="Zoom out Diagram" title="Zoom out Diagram" onClick={() => setViewport(current => ({ ...current, zoom: Math.max(.2, current.zoom / 1.2) }))} type="button">−</button><span>{Math.round(viewport.zoom * 100)}%</span><button aria-label="Zoom in Diagram" title="Zoom in Diagram" onClick={() => setViewport(current => ({ ...current, zoom: Math.min(3, current.zoom * 1.2) }))} type="button">+</button></div>
+       </main>
+       <aside className="diagram-properties" aria-label="Diagram properties">
+         <h2>{selectedRelationship ? 'Relationship' : selectedElement ? selectedElement.kind.replaceAll('_', ' ') : selection.size ? `${selection.size} elements` : 'Diagram'}</h2>
+@@ -270,7 +297,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
+   </div>
+ }
+ 
+-function DiagramElementView({ element, selected, editing, assetData, onSelect, onEdit, onFinishEdit, onLabel, onBeginHandle }: { readonly element: DiagramElement; readonly selected: boolean; readonly editing: boolean; readonly assetData?: string | undefined; readonly onSelect: (event: ReactPointerEvent) => void; readonly onEdit: () => void; readonly onFinishEdit: () => void; readonly onLabel: (value: string) => void; readonly onBeginHandle: (event: ReactPointerEvent, kind: 'resize'|'rotate', id: string) => void }) {
++function DiagramElementView({ element, selected, editing, assetData, onSelect, onEdit, onFinishEdit, onLabel, onBeginHandle, onKeyDown }: { readonly element: DiagramElement; readonly selected: boolean; readonly editing: boolean; readonly assetData?: string | undefined; readonly onSelect: (event: ReactPointerEvent) => void; readonly onEdit: () => void; readonly onFinishEdit: () => void; readonly onLabel: (value: string) => void; readonly onBeginHandle: (event: ReactPointerEvent, kind: 'resize'|'rotate', id: string) => void; readonly onKeyDown: (event: ReactKeyboardEvent) => void }) {
+   const geometry = element.geometry!; const style = element.style!; const transform = `translate(${geometry.x} ${geometry.y}) rotate(${geometry.rotation} ${geometry.width/2} ${geometry.height/2})`
+   const common = { fill: style.fill, stroke: style.stroke, strokeWidth: style.strokeWidth }
+   const shape = element.kind === 'ELLIPSE' ? <ellipse {...common} cx={geometry.width/2} cy={geometry.height/2} rx={geometry.width/2} ry={geometry.height/2} />
+@@ -278,7 +305,7 @@ function DiagramElementView({ element, selected, editing, assetData, onSelect, o
+       : element.kind === 'FREEHAND' ? <polyline fill="none" points={element.points?.map(point => `${point.x},${point.y}`).join(' ')} stroke={style.stroke} strokeLinecap="round" strokeLinejoin="round" strokeWidth={style.strokeWidth} />
+         : element.kind === 'IMAGE' ? <><rect {...common} height={geometry.height} width={geometry.width} />{assetData ? <image height={geometry.height} href={assetData} preserveAspectRatio="xMidYMid meet" width={geometry.width} /> : null}</>
+           : element.kind === 'TEXT' ? <rect fill="transparent" height={geometry.height} width={geometry.width} /> : <rect {...common} height={geometry.height} pointerEvents={element.kind === 'FRAME' ? 'visibleStroke' : undefined} rx={element.kind === 'ROUNDED_RECTANGLE' || element.kind === 'PROCESS' ? 16 : element.kind === 'FRAME' ? 8 : 2} width={geometry.width} />
+-  return <g className={`diagram-element diagram-element--${element.kind.toLowerCase()}${selected ? ' is-selected' : ''}`} data-element-id={element.id} onDoubleClick={event => { event.stopPropagation(); onEdit() }} onPointerDown={onSelect} transform={transform}>
++  return <g role="button" tabIndex={0} aria-label={`${element.kind.toLowerCase().replaceAll('_', ' ')}: ${element.label}`} aria-pressed={selected} onKeyDown={onKeyDown} className={`diagram-element diagram-element--${element.kind.toLowerCase()}${selected ? ' is-selected' : ''}`} data-element-id={element.id} onDoubleClick={event => { event.stopPropagation(); onEdit() }} onPointerDown={onSelect} transform={transform}>
+     {shape}
+     {element.kind !== 'FREEHAND' && element.kind !== 'IMAGE' && !editing ? <text fill={style.textColor} textAnchor="middle" x={geometry.width/2} y={geometry.height/2+5}>{element.label}</text> : null}
+     {element.kind === 'IMAGE' && <text className="diagram-image-label" textAnchor="middle" x={geometry.width/2} y={geometry.height+18}>{element.label}</text>}
+diff --git a/apps/desktop/src/diagram/diagram-model.test.ts b/apps/desktop/src/diagram/diagram-model.test.ts
+index 880adef..1fca458 100644
+--- a/apps/desktop/src/diagram/diagram-model.test.ts
++++ b/apps/desktop/src/diagram/diagram-model.test.ts
+@@ -3,7 +3,7 @@ import type { DiagramDocumentState } from './diagram-model.js'
+ import {
+   alignDiagramSelection, commitDiagram, createDiagramElement, distributeDiagramSelection,
+   duplicateDiagramSelection, groupDiagramSelection, initialDiagramHistory, moveDiagramElements,
+-  redoDiagram, removeDiagramElements, resizeDiagramElement, rotateDiagramElement, undoDiagram,
++  redoDiagram, reconcileDiagramSave, removeDiagramElements, resizeDiagramElement, rotateDiagramElement, undoDiagram,
+ } from './diagram-model.js'
+ 
+ const document = (): DiagramDocumentState => ({
+@@ -17,6 +17,20 @@ const document = (): DiagramDocumentState => ({
+ })
+ 
+ describe('Diagram structured operations', () => {
++  it('adopts the normalized saved document without dropping the undo history', () => {
++    const original = document(), submitted = { ...original, title: 'Saved architecture' }
++    const history = commitDiagram(initialDiagramHistory(original), submitted)
++    const normalized = { ...submitted, elements: submitted.elements.map(element => ({ ...element, asset: null })) }
++    const reconciled = reconcileDiagramSave(history, submitted, normalized)
++    expect(reconciled.present).toBe(normalized)
++    expect(undoDiagram(reconciled).present).toEqual(original)
++  })
++  it('preserves edits made while a Diagram save is in flight', () => {
++    const submitted = document(), latest = { ...submitted, title: 'New unsaved decision' }
++    const history = commitDiagram(initialDiagramHistory(submitted), latest)
++    expect(reconcileDiagramSave(history, submitted, { ...submitted, title: 'Saved title' })).toBe(history)
++    expect(history.present.title).toBe('New unsaved decision')
++  })
+   it('moves, resizes and rotates explicit geometry without changing stable ids', () => {
+     const moved = moveDiagramElements(document(), new Set(['a', 'b']), 15, -5)
+     expect(moved.elements.map(item => item.id)).toEqual(['a', 'b', 'c'])
+diff --git a/apps/desktop/src/diagram/diagram-model.ts b/apps/desktop/src/diagram/diagram-model.ts
+index 3f9f4cf..199d376 100644
+--- a/apps/desktop/src/diagram/diagram-model.ts
++++ b/apps/desktop/src/diagram/diagram-model.ts
+@@ -12,6 +12,11 @@ export interface DiagramHistory {
+   readonly future: readonly DiagramDocumentState[]
+ }
+ 
++/** Adopt storage normalization only when no edit superseded the submitted document. */
++export function reconcileDiagramSave(history: DiagramHistory, submitted: DiagramDocumentState, saved: DiagramDocumentState): DiagramHistory {
++  return history.present === submitted ? { ...history, present: saved } : history
++}
++
+ const shapeDefaults: Readonly<Record<DiagramElementKind, { width: number; height: number; label: string }>> = {
+   CONCEPT: { width: 168, height: 80, label: 'Concept' },
+   PROCESS: { width: 168, height: 80, label: 'Process' },
+diff --git a/apps/desktop/src/diagram/diagram.css b/apps/desktop/src/diagram/diagram.css
+index 6610e6b..d7f9a51 100644
+--- a/apps/desktop/src/diagram/diagram.css
++++ b/apps/desktop/src/diagram/diagram.css
+@@ -14,5 +14,5 @@
+ .diagram-mark{position:relative;width:20px;height:18px}.diagram-mark span{position:absolute;width:5px;height:5px;border:1px solid currentColor;border-radius:2px}.diagram-mark span:nth-child(1){left:0;top:6px}.diagram-mark span:nth-child(2){right:0;top:0}.diagram-mark span:nth-child(3){right:0;bottom:0}.diagram-mark:after,.diagram-mark:before{content:"";position:absolute;left:5px;width:10px;border-top:1px solid currentColor;transform-origin:left}.diagram-mark:before{top:8px;transform:rotate(-28deg)}.diagram-mark:after{bottom:8px;transform:rotate(28deg)}
+ @media(max-width:900px){.diagram-focus{inset:var(--chrome-height,28px) 0 0}.diagram-focus__body{grid-template-columns:44px minmax(0,1fr)}.diagram-properties{position:absolute;right:8px;top:66px;width:190px;max-height:50vh;border:1px solid var(--border);border-radius:9px;box-shadow:0 10px 30px #0003}}
+ .diagram-element--text>text,.diagram-element--frame>text{fill:var(--text)}
+-
++.diagram-focus svg[tabindex]:focus-visible,.diagram-element:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+ 

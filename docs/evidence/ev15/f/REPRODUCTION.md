@@ -1,0 +1,11 @@
+# Reproduction boundaries
+
+Use the actual repository and its existing installed dependencies. The runtime must compile current F source into a separate directory; do not rebuild frozen checked-in dist artifacts. The unchanged D validation-build harness accepts EV15D_WORK_ROOT and EV15D_APP for this purpose; its final message still says D because that historical harness is preserved.
+
+Run F validation-tests.mjs from repository root with the bundled Node runtime. It runs packages/renderer/Electron, all twelve Vitest desktop script files and Node test harnesses, excluding .tmp copies. The three live tests additionally require NODUS_LIVE_CODEX=1, installed authenticated official Codex CLI, and its real executability on PATH. Count these opt-in tests once, outside their default skip placeholders.
+
+Each native harness requires EV15F_APP pointing at the isolated compiled Electron application and a distinct fresh EV15F_WORK_ROOT. Every launch uses its own database and user-data profile. Never point these variables at manual-auth or a personal profile. Native tests exercise actual renderer/UI/IPC/FS/executors. OS folder/image chooser fixtures return only owned Windows paths; they do not qualify native chooser accessibility or provider authentication. Browser content uses a local HTTP fixture. The offline provider test applies proxy failure only to its own fresh partitions.
+
+The optional remote boundary harness creates a synthetic invalid protected credential solely to expose the local consent dialog, cancels the request, then removes it. It never sends that credential or qualifies live inference. Avoid supplying a real key to this F harness. The owned abnormal shutdown targets only app.process().pid from the current fresh Playwright launch.
+
+Publication requires all final receipts PASS, exactly 869 automated unique passes, 135 native checkpoint passes/116 distinct names and 22 AX snapshots. publish-evidence.mjs copies only evidence allowlists and selected owned Run artifacts. Before versioning, rerun verify-boundaries, inspect diff, stage only F production/tests/evidence, scan canonical staged blobs and sensitive filenames, create the F canonical integrity manifest, commit and push normally. Preserve the 50 pre-existing raw EV14 untracked files. Verify remote HEAD, upstream divergence and historical hashes afterward. Stop before G.

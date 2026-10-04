@@ -1,0 +1,20 @@
+warning: in the working copy of 'context-a.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'rename-me.txt', LF will be replaced by CRLF the next time Git touches it
+PASS Native Open project with owned folder-dialog selection
+PASS Builder web_app Apply adds structure without execution
+PASS Native Files binary.bin truthful BINARY
+PASS Native Files large.txt truthful TOO_LARGE
+PASS Native Files context-a.txt truthful TEXT
+PASS Browser exact-origin grant/read/manual Source/Stop uses owned HTTP fixture
+PASS Native managed Diagram asset import/save/explicit Source preserves managed reference
+locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for getByRole('dialog', { name: /Focus Mode$/ }).getByRole('button', { name: 'Back to Canvas', exact: true })
+
+    at closeFocus (C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\f\harness\native-mixed.mjs:20:93)
+    at C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\f\harness\native-mixed.mjs:42:413 {
+  log: [
+    "  - waiting for getByRole('dialog', { name: /Focus Mode$/ }).getByRole('button', { name: 'Back to Canvas', exact: true })"
+  ],
+  name: 'TimeoutError'
+}

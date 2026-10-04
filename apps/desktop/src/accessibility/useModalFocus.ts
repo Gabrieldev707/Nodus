@@ -39,7 +39,7 @@ export function useModalFocus(ref: RefObject<HTMLElement | null>, active = true)
     return () => {
       root.removeEventListener('keydown', keydown)
       for (const [element, value] of inert) element.inert = value
-      if (previous instanceof HTMLElement && previous.isConnected && !previous.closest('[inert]')) previous.focus({ preventScroll: true })
+      if ((previous instanceof HTMLElement || previous instanceof SVGElement) && previous.isConnected && !previous.closest('[inert]')) previous.focus({ preventScroll: true })
     }
   }, [active, ref])
 }

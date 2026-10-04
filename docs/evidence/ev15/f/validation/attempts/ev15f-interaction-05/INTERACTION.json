@@ -1,0 +1,231 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Command palette arrows/Enter and native modal trap",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Nested command navigation returns keyboard focus",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Pure Light keyboard focus visibility",
+      "status": "PASS",
+      "evidence": {
+        "theme": "light",
+        "color": "rgb(82, 82, 82)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2.4px",
+        "outlineColor": "rgb(23, 23, 23)",
+        "focused": true
+      }
+    },
+    {
+      "name": "Graphite Dark keyboard focus visibility",
+      "status": "PASS",
+      "evidence": {
+        "theme": "graphite",
+        "color": "rgb(192, 192, 192)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2.4px",
+        "outlineColor": "rgb(242, 242, 242)",
+        "focused": true
+      }
+    },
+    {
+      "name": "True Black keyboard focus visibility",
+      "status": "PASS",
+      "evidence": {
+        "theme": "true-black",
+        "color": "rgb(195, 195, 195)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2.4px",
+        "outlineColor": "rgb(245, 245, 245)",
+        "focused": true
+      }
+    },
+    {
+      "name": "History keyboard back retains project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Library keyboard back retains project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Connections keyboard back retains project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Usage keyboard back retains project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "conversation Focus trap and Escape",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "files Focus trap and Escape",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "note Focus trap and Escape",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "terminal Focus trap and Escape",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "diagram Focus trap and Escape",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Keyboard creates Diagram element without pointer",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Diagram keyboard moves and edits real element",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Diagram keyboard documentation relationship and undo/redo",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Unsaved Diagram is blocked from saved Source context",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Normalized saved Diagram becomes explicit Source",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Viewport 960x780 command primary actions reachable",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Viewport 1320x920 command primary actions reachable",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Maximized window keyboard/modal navigation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "No new WebContents from local modal/navigation cycles",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "errors": [],
+  "accessibility": [
+    {
+      "label": "Canvas",
+      "missingNames": []
+    },
+    {
+      "label": "History",
+      "missingNames": []
+    },
+    {
+      "label": "Library",
+      "missingNames": []
+    },
+    {
+      "label": "Connections",
+      "missingNames": []
+    },
+    {
+      "label": "Usage",
+      "missingNames": []
+    },
+    {
+      "label": "conversation Focus",
+      "missingNames": []
+    },
+    {
+      "label": "files Focus",
+      "missingNames": []
+    },
+    {
+      "label": "note Focus",
+      "missingNames": []
+    },
+    {
+      "label": "terminal Focus",
+      "missingNames": []
+    },
+    {
+      "label": "diagram Focus",
+      "missingNames": []
+    },
+    {
+      "label": "Diagram tools",
+      "missingNames": []
+    }
+  ],
+  "timings": [
+    {
+      "surface": "History",
+      "elapsedMs": 173
+    },
+    {
+      "surface": "Library",
+      "elapsedMs": 427
+    },
+    {
+      "surface": "Connections",
+      "elapsedMs": 235
+    },
+    {
+      "surface": "Usage",
+      "elapsedMs": 203
+    }
+  ],
+  "resources": [
+    {
+      "label": "initial",
+      "contents": [
+        {
+          "id": 1,
+          "type": "window"
+        }
+      ],
+      "memory": 277823488
+    },
+    {
+      "label": "after repeated navigation/modals",
+      "contents": [
+        {
+          "id": 1,
+          "type": "window"
+        }
+      ],
+      "memory": 282365952
+    }
+  ]
+}

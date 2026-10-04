@@ -1,0 +1,94 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "chatgpt genuine isolated offline load failure offers recovery",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "chatgpt Copy link is exact public destination",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Actual external browser launch never qualifies embedded authentication",
+      "status": "PASS",
+      "evidence": {
+        "provider": "chatgpt",
+        "status": "PROVIDER_EXTERNAL",
+        "authentication": "UNKNOWN",
+        "remoteSessionId": null
+      }
+    },
+    {
+      "name": "claude genuine isolated offline load failure offers recovery",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "claude Copy link is exact public destination",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "gemini genuine isolated offline load failure offers recovery",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "gemini Copy link is exact public destination",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "All three isolated provider WebContents are released without accumulation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native optional remote consent shows destination/model/purpose/included/excluded payload and Cancel",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Deterministic Builder completes after remote consent denied",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Synthetic test credential removed through visible revocation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Persistent DENY blocks real executor before dispatch",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "resources": [
+    {
+      "label": "initial",
+      "count": 1,
+      "memory": 264863744
+    },
+    {
+      "label": "chatgpt released",
+      "count": 1,
+      "memory": 272089088
+    },
+    {
+      "label": "claude released",
+      "count": 1,
+      "memory": 273412096
+    },
+    {
+      "label": "gemini released",
+      "count": 1,
+      "memory": 274628608
+    }
+  ],
+  "rendererErrors": [],
+  "error": "Error: locator.click: Target page, context or browser has been closed"
+}

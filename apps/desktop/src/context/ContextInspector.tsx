@@ -129,7 +129,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
     return count(entries)
   }, [entries])
   const files = useMemo(() => focusFileList(entries), [entries])
-  const activeFile = files.find(entry => entry.path === activePath) ?? files.find(entry => entry.selected) ?? files[0] ?? null
+  const activeFile = activePath ? files.find(entry => entry.path === activePath) ?? null : files.find(entry => entry.selected) ?? files[0] ?? null
   const activate = (path: string) => { viewRequest.current += 1; setActivePath(path); setOpenPath(path); setPreview(null); setDiff(null); setPreviewError(null); setPreviewPending(false) }
   const loadPreview = async (path = activeFile?.path ?? openPath, mode: 'view' | 'diff' = 'view') => {
     if (!window.nodus || !path || previewPending) return
@@ -137,7 +137,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
     setPreviewPending(true); setPreviewError(null)
     try {
       if (mode === 'diff') { const result = await window.nodus.context.fileDiff(projectId, node.id, path); if (request === viewRequest.current) setDiff(result) }
-      else { const result = await window.nodus.context.viewFile(projectId, node.id, path); if (request === viewRequest.current) { setPreview(result); setDiff(null) } }
+      else { const result = await window.nodus.context.viewFile(projectId, node.id, path); if (request === viewRequest.current) { setActivePath(path); setPreview(result); setDiff(null) } }
     } catch (cause) { if (request === viewRequest.current) setPreviewError(cause instanceof Error ? cause.message : 'File view unavailable') }
     finally { if (request === viewRequest.current) setPreviewPending(false) }
   }

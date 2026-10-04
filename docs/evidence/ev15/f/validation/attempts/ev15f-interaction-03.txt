@@ -1,0 +1,23 @@
+PASS Command palette arrows/Enter and native modal trap
+PASS Nested command navigation returns keyboard focus
+PASS Pure Light keyboard focus visibility
+PASS Graphite Dark keyboard focus visibility
+PASS True Black keyboard focus visibility
+PASS History keyboard back retains project
+PASS Library keyboard back retains project
+PASS Connections keyboard back retains project
+PASS Usage keyboard back retains project
+PASS conversation Focus trap and Escape
+PASS files Focus trap and Escape
+PASS note Focus trap and Escape
+PASS terminal Focus trap and Escape
+PASS diagram Focus trap and Escape
+AssertionError [ERR_ASSERTION]: Diagram whiteboard cannot be operated by keyboard
+    at file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/f/harness/native-interaction.mjs:43:199 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

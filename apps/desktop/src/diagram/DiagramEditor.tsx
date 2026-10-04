@@ -5,13 +5,13 @@ import {
   ArrowLeft, Copy, Diamond, Frame, Group, ImagePlus, MousePointer2, Move, Pencil, Redo2, Save, SendToBack,
   Slash, Square, Trash2, Type, Undo2,
 } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useModalFocus } from '../accessibility/useModalFocus.js'
 
 import {
   alignDiagramSelection, commitDiagram, createDiagramElement, diagramId, distributeDiagramSelection,
   duplicateDiagramSelection, groupDiagramSelection, initialDiagramHistory, moveDiagramElements,
-  redoDiagram, removeDiagramElements, reorderDiagramSelection, resizeDiagramElement, rotateDiagramElement,
+  redoDiagram, reconcileDiagramSave, removeDiagramElements, reorderDiagramSelection, resizeDiagramElement, rotateDiagramElement,
   undoDiagram, updateDiagramElements, type DiagramDocumentState, type DiagramHistory,
 } from './diagram-model.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
@@ -94,6 +94,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
     setStatus('Saving…')
     try {
       const saved = await window.nodus.context.saveDiagram({ projectId, nodeId, ...document, elements: [...document.elements], edges: [...document.edges], formatVersion: 2, expectedVersion: version })
+      setHistory(current => current ? reconcileDiagramSave(current, document, { title: saved.title, elements: saved.elements, edges: saved.edges }) : current)
       setVersion(saved.version); setStatus(`Saved locally · v${saved.version}`)
     } catch (cause) { setStatus(cause instanceof Error ? cause.message : 'Diagram could not be saved') }
   }, [document, nodeId, projectId, version])
@@ -126,17 +127,43 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
     return () => window.removeEventListener('keydown', keydown)
   }, [deleteSelection, duplicate, onClose, relationSource, save])
 
+  const activateRelationship = (id: string) => {
+    if (!document || tool !== 'LINE' && tool !== 'ARROW') return false
+    if (!relationSource) { setRelationSource(id); setStatus(`Choose destination for ${tool.toLowerCase()}`); return true }
+    if (relationSource !== id) {
+      commit({ ...document, edges: [...document.edges, { id: diagramId('rel'), sourceId: relationSource, targetId: id, label: '', kind: tool, stroke: '#626975', strokeWidth: 1.5 }] })
+    }
+    setRelationSource(null); setTool('select'); setStatus('Documentation relationship added'); return true
+  }
+  const keyboardElement = (event: ReactKeyboardEvent, element: DiagramElement) => {
+    if (!document || editingTarget(event.target)) return
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault(); event.stopPropagation()
+      if (!activateRelationship(element.id)) { setSelection(current => event.shiftKey ? new Set(current.has(element.id) ? [...current].filter(id => id !== element.id) : [...current, element.id]) : new Set([element.id])); setSelectedEdge(null) }
+    } else if (event.key === 'F2') {
+      event.preventDefault(); setSelection(new Set([element.id])); setEditingId(element.id)
+    } else if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+      event.preventDefault(); event.stopPropagation()
+      const ids = selection.has(element.id) ? selection : new Set([element.id]), step = event.shiftKey ? 10 : 1
+      setSelection(new Set(ids)); commit(moveDiagramElements(document, ids, event.key === 'ArrowLeft' ? -step : event.key === 'ArrowRight' ? step : 0, event.key === 'ArrowUp' ? -step : event.key === 'ArrowDown' ? step : 0))
+    }
+  }
+  const keyboardWhiteboard = (event: ReactKeyboardEvent<SVGSVGElement>) => {
+    if (!document || event.target !== event.currentTarget || event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault(); event.stopPropagation()
+    if (!['RECTANGLE', 'ROUNDED_RECTANGLE', 'ELLIPSE', 'DIAMOND', 'TEXT', 'FRAME'].includes(tool)) {
+      root.current?.querySelector<SVGElement>('[data-element-id]')?.focus(); return
+    }
+    const box = event.currentTarget.getBoundingClientRect(), point = canvasPoint(box.x + box.width / 2, box.y + box.height / 2)
+    const element = createDiagramElement(diagramId('el'), tool as DiagramElementKind, point.x, point.y, document.elements.length)
+    commit({ ...document, elements: [...document.elements, element] }); setSelection(new Set([element.id])); setTool('select'); setStatus('Element added. Arrow keys move it; F2 edits its text.')
+    queueMicrotask(() => root.current?.querySelector<SVGElement>(`[data-element-id="${element.id}"]`)?.focus())
+  }
   const selectElement = (event: ReactPointerEvent, element: DiagramElement) => {
     event.stopPropagation()
     if (!document || !surface.current) return
     setEditingId(null)
-    if (tool === 'LINE' || tool === 'ARROW') {
-      if (!relationSource) { setRelationSource(element.id); setStatus(`Choose destination for ${tool.toLowerCase()}`); return }
-      if (relationSource !== element.id) {
-        commit({ ...document, edges: [...document.edges, { id: diagramId('rel'), sourceId: relationSource, targetId: element.id, label: '', kind: tool, stroke: '#626975', strokeWidth: 1.5 }] })
-      }
-      setRelationSource(null); setTool('select'); return
-    }
+    if (activateRelationship(element.id)) return
     if (tool !== 'select') return
     const now = performance.now()
     if (lastElementPress.current?.id === element.id && now - lastElementPress.current.at <= 450) {
@@ -232,7 +259,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
 
   if (!document) return <div className="diagram-focus" role="dialog" aria-modal="true" aria-label="Diagram editor" ref={root} tabIndex={-1}><p>{status}</p></div>
   return <div className="diagram-focus" tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${nodeTitle} Diagram editor`} ref={root}>
-    <header className="diagram-focus__header"><div><NetworkMark /><input aria-label="Diagram title" value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span>{status}</span></div><div><button onClick={() => void save()} type="button"><Save size={15} />Save diagram</button><button onClick={() => void selectSavedSource()} type="button">Select saved Diagram as Source</button><button aria-label="Back to Canvas" onClick={onClose} type="button"><ArrowLeft size={17} />Back to Canvas</button></div></header>
+    <header className="diagram-focus__header"><div><NetworkMark /><input aria-label="Diagram title" value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span role="status" aria-atomic="true">{status}</span></div><div><button onClick={() => void save()} type="button"><Save size={15} />Save diagram</button><button onClick={() => void selectSavedSource()} type="button">Select saved Diagram as Source</button><button aria-label="Back to Canvas" onClick={onClose} type="button"><ArrowLeft size={17} />Back to Canvas</button></div></header>
     {contextPreview !== null ? <details aria-label="Saved Diagram context"><summary>Saved deterministic context · documentation relationships only</summary><pre>{contextPreview.slice(0, 50_000)}</pre>{contextPreview.length > 50_000 ? <p>Display limited to 50,000 characters; compilation uses the complete eligible saved Diagram.</p> : null}</details> : null}
     <div className="diagram-focus__body">
       <nav className="diagram-tools" aria-label="Diagram tools">
@@ -243,16 +270,16 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
         <button aria-label="Redo Diagram" disabled={!history.future.length} onClick={() => setHistory(redoDiagram(history))} type="button"><Redo2 size={16} /></button>
       </nav>
       <main className="diagram-stage">
-        <svg aria-label="Diagram whiteboard" data-element-count={document.elements.length} data-relationship-count={document.edges.length} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onWheel={event => { event.preventDefault(); const factor = event.deltaY < 0 ? 1.1 : 0.9; setViewport(current => ({ ...current, zoom: Math.min(3, Math.max(.2, current.zoom * factor)) })) }} ref={surface}>
+        <svg aria-label="Diagram whiteboard" role="group" tabIndex={0} aria-description="Choose a shape tool, then press Enter here to add it. Tab selects elements; Enter selects, arrows move, and F2 edits text. Choose a relationship tool and activate its source and destination." onKeyDown={keyboardWhiteboard} data-element-count={document.elements.length} data-relationship-count={document.edges.length} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onWheel={event => { event.preventDefault(); const factor = event.deltaY < 0 ? 1.1 : 0.9; setViewport(current => ({ ...current, zoom: Math.min(3, Math.max(.2, current.zoom * factor)) })) }} ref={surface}>
           <defs><marker id="diagram-arrow" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" /></marker></defs>
           <g transform={`translate(${viewport.x} ${viewport.y}) scale(${viewport.zoom})`}>
-            <g className="diagram-relationships">{document.edges.map(edge => { const source = elementsById.get(edge.sourceId); const target = elementsById.get(edge.targetId); if (!source || !target) return null; const a = center(source); const b = center(target); return <g className={selectedEdge === edge.id ? 'is-selected' : ''} key={edge.id} onPointerDown={event => { event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) }}><line markerEnd={edge.kind === 'ARROW' ? 'url(#diagram-arrow)' : undefined} stroke={edge.stroke} strokeWidth={edge.strokeWidth} x1={a.x} x2={b.x} y1={a.y} y2={b.y} /><line className="diagram-relationship-hit" x1={a.x} x2={b.x} y1={a.y} y2={b.y} />{edge.label ? <text x={(a.x+b.x)/2} y={(a.y+b.y)/2-8}>{edge.label}</text> : null}</g> })}</g>
-            {[...document.elements].sort((a,b)=>(a.zIndex??0)-(b.zIndex??0)).map(element => <DiagramElementView assetData={element.asset ? assets[element.asset.artifactRef] : undefined} editing={editingId === element.id} element={element} key={element.id} onBeginHandle={beginHandle} onEdit={() => setEditingId(element.id)} onFinishEdit={() => setEditingId(null)} onLabel={value => updateLabel(element.id, value)} onSelect={event => selectElement(event, element)} selected={selection.has(element.id)} />)}
+            <g className="diagram-relationships">{document.edges.map(edge => { const source = elementsById.get(edge.sourceId); const target = elementsById.get(edge.targetId); if (!source || !target) return null; const a = center(source); const b = center(target); return <g role="button" tabIndex={0} aria-label={`${edge.kind?.toLowerCase() ?? 'line'} relationship: ${edge.label || `${source.label} to ${target.label}`}`} aria-pressed={selectedEdge === edge.id} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) } }} className={selectedEdge === edge.id ? 'is-selected' : ''} key={edge.id} onPointerDown={event => { event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) }}><line markerEnd={edge.kind === 'ARROW' ? 'url(#diagram-arrow)' : undefined} stroke={edge.stroke} strokeWidth={edge.strokeWidth} x1={a.x} x2={b.x} y1={a.y} y2={b.y} /><line className="diagram-relationship-hit" x1={a.x} x2={b.x} y1={a.y} y2={b.y} />{edge.label ? <text x={(a.x+b.x)/2} y={(a.y+b.y)/2-8}>{edge.label}</text> : null}</g> })}</g>
+            {[...document.elements].sort((a,b)=>(a.zIndex??0)-(b.zIndex??0)).map(element => <DiagramElementView assetData={element.asset ? assets[element.asset.artifactRef] : undefined} editing={editingId === element.id} element={element} key={element.id} onBeginHandle={beginHandle} onEdit={() => setEditingId(element.id)} onFinishEdit={() => setEditingId(null)} onLabel={value => updateLabel(element.id, value)} onSelect={event => selectElement(event, element)} onKeyDown={event => keyboardElement(event, element)} selected={selection.has(element.id)} />)}
             {gesture?.kind === 'freehand' && gesture.points?.length ? <polyline className="diagram-freehand-preview" points={gesture.points.map(point => `${point.x},${point.y}`).join(' ')} /> : null}
             {marquee ? <rect className="diagram-marquee" {...marquee} /> : null}
           </g>
         </svg>
-        <div className="diagram-zoom"><button onClick={() => setViewport(current => ({ ...current, zoom: Math.max(.2, current.zoom / 1.2) }))} type="button">−</button><span>{Math.round(viewport.zoom * 100)}%</span><button onClick={() => setViewport(current => ({ ...current, zoom: Math.min(3, current.zoom * 1.2) }))} type="button">+</button></div>
+        <div className="diagram-zoom"><button aria-label="Zoom out Diagram" title="Zoom out Diagram" onClick={() => setViewport(current => ({ ...current, zoom: Math.max(.2, current.zoom / 1.2) }))} type="button">−</button><span>{Math.round(viewport.zoom * 100)}%</span><button aria-label="Zoom in Diagram" title="Zoom in Diagram" onClick={() => setViewport(current => ({ ...current, zoom: Math.min(3, current.zoom * 1.2) }))} type="button">+</button></div>
       </main>
       <aside className="diagram-properties" aria-label="Diagram properties">
         <h2>{selectedRelationship ? 'Relationship' : selectedElement ? selectedElement.kind.replaceAll('_', ' ') : selection.size ? `${selection.size} elements` : 'Diagram'}</h2>
@@ -270,7 +297,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
   </div>
 }
 
-function DiagramElementView({ element, selected, editing, assetData, onSelect, onEdit, onFinishEdit, onLabel, onBeginHandle }: { readonly element: DiagramElement; readonly selected: boolean; readonly editing: boolean; readonly assetData?: string | undefined; readonly onSelect: (event: ReactPointerEvent) => void; readonly onEdit: () => void; readonly onFinishEdit: () => void; readonly onLabel: (value: string) => void; readonly onBeginHandle: (event: ReactPointerEvent, kind: 'resize'|'rotate', id: string) => void }) {
+function DiagramElementView({ element, selected, editing, assetData, onSelect, onEdit, onFinishEdit, onLabel, onBeginHandle, onKeyDown }: { readonly element: DiagramElement; readonly selected: boolean; readonly editing: boolean; readonly assetData?: string | undefined; readonly onSelect: (event: ReactPointerEvent) => void; readonly onEdit: () => void; readonly onFinishEdit: () => void; readonly onLabel: (value: string) => void; readonly onBeginHandle: (event: ReactPointerEvent, kind: 'resize'|'rotate', id: string) => void; readonly onKeyDown: (event: ReactKeyboardEvent) => void }) {
   const geometry = element.geometry!; const style = element.style!; const transform = `translate(${geometry.x} ${geometry.y}) rotate(${geometry.rotation} ${geometry.width/2} ${geometry.height/2})`
   const common = { fill: style.fill, stroke: style.stroke, strokeWidth: style.strokeWidth }
   const shape = element.kind === 'ELLIPSE' ? <ellipse {...common} cx={geometry.width/2} cy={geometry.height/2} rx={geometry.width/2} ry={geometry.height/2} />
@@ -278,7 +305,7 @@ function DiagramElementView({ element, selected, editing, assetData, onSelect, o
       : element.kind === 'FREEHAND' ? <polyline fill="none" points={element.points?.map(point => `${point.x},${point.y}`).join(' ')} stroke={style.stroke} strokeLinecap="round" strokeLinejoin="round" strokeWidth={style.strokeWidth} />
         : element.kind === 'IMAGE' ? <><rect {...common} height={geometry.height} width={geometry.width} />{assetData ? <image height={geometry.height} href={assetData} preserveAspectRatio="xMidYMid meet" width={geometry.width} /> : null}</>
           : element.kind === 'TEXT' ? <rect fill="transparent" height={geometry.height} width={geometry.width} /> : <rect {...common} height={geometry.height} pointerEvents={element.kind === 'FRAME' ? 'visibleStroke' : undefined} rx={element.kind === 'ROUNDED_RECTANGLE' || element.kind === 'PROCESS' ? 16 : element.kind === 'FRAME' ? 8 : 2} width={geometry.width} />
-  return <g className={`diagram-element diagram-element--${element.kind.toLowerCase()}${selected ? ' is-selected' : ''}`} data-element-id={element.id} onDoubleClick={event => { event.stopPropagation(); onEdit() }} onPointerDown={onSelect} transform={transform}>
+  return <g role="button" tabIndex={0} aria-label={`${element.kind.toLowerCase().replaceAll('_', ' ')}: ${element.label}`} aria-pressed={selected} onKeyDown={onKeyDown} className={`diagram-element diagram-element--${element.kind.toLowerCase()}${selected ? ' is-selected' : ''}`} data-element-id={element.id} onDoubleClick={event => { event.stopPropagation(); onEdit() }} onPointerDown={onSelect} transform={transform}>
     {shape}
     {element.kind !== 'FREEHAND' && element.kind !== 'IMAGE' && !editing ? <text fill={style.textColor} textAnchor="middle" x={geometry.width/2} y={geometry.height/2+5}>{element.label}</text> : null}
     {element.kind === 'IMAGE' && <text className="diagram-image-label" textAnchor="middle" x={geometry.width/2} y={geometry.height+18}>{element.label}</text>}

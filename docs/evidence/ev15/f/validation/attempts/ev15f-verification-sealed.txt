@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "baseline": "f16d8c7ac294ffd05f02087b2cfc7ac606005efc",
+  "EV14": {
+    "checked": 498,
+    "mismatches": []
+  },
+  "EV15_C_D_E_EVIDENCE": {
+    "changed": []
+  },
+  "EV15_D_CANONICAL_BASELINE": {
+    "checked": 142,
+    "mismatches": [],
+    "evidenceFiles": 109,
+    "productionEvolution": [
+      "apps/desktop/src/context/ContextInspector.tsx",
+      "apps/desktop/src/diagram/DiagramEditor.tsx",
+      "packages/core/src/application.ts"
+    ]
+  },
+  "EV15_E_CANONICAL_BASELINE": {
+    "checked": 174,
+    "mismatches": []
+  },
+  "PRODUCT_LINT": {
+    "status": "PASS",
+    "checked": 17,
+    "messages": []
+  },
+  "GLOBAL_LINT": {
+    "status": "PASS_WITH_HISTORICAL_DEBT",
+    "baselineErrors": 186,
+    "currentErrors": 186,
+    "introduced": [],
+    "comparison": "file/rule/message occurrence counts; line movement does not create a new violation"
+  },
+  "SECRET_SCAN": {
+    "checked": 19,
+    "findings": []
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "chatgpt genuine isolated offline load failure offers recovery",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "resources": [
+    {
+      "label": "initial",
+      "count": 1,
+      "memory": 263565312
+    }
+  ],
+  "rendererErrors": [],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'https://gemini.google.com/'\n- 'https://chatgpt.com/'\n           ^\n"
+}

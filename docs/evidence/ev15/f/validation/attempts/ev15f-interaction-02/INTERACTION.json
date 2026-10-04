@@ -1,0 +1,49 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "Command palette arrows/Enter and native modal trap",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Nested command navigation returns keyboard focus",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Pure Light keyboard focus visibility",
+      "status": "PASS",
+      "evidence": {
+        "theme": "light",
+        "color": "rgb(82, 82, 82)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2.4px",
+        "outlineColor": "rgb(23, 23, 23)",
+        "focused": true
+      }
+    }
+  ],
+  "errors": [],
+  "accessibility": [
+    {
+      "label": "Canvas",
+      "missingNames": []
+    }
+  ],
+  "timings": [],
+  "resources": [
+    {
+      "label": "initial",
+      "contents": [
+        {
+          "id": 1,
+          "type": "window"
+        }
+      ],
+      "memory": 244080640
+    }
+  ],
+  "error": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Appearance', exact: true }).getByRole('button', { name: 'Graphite Dark', exact: true })\u001b[22m\n"
+}

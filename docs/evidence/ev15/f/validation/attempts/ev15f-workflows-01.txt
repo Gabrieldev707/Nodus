@@ -1,0 +1,14 @@
+PASS PRIMARY actual Nodus repository opened
+PASS Files text/Git diff/explicit Source: packages/domain/src/run-state.ts
+PASS Native saved Note and explicit Source
+locator.waitFor: Timeout 25000ms exceeded.
+Call log:
+  - waiting for getByRole('dialog', { name: /Diagram editor$/ }).getByLabel('Saved Diagram context') to be visible
+
+    at diagram (C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\f\harness\native-workflows.mjs:23:617)
+    at async file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/f/harness/native-workflows.mjs:31:213 {
+  log: [
+    "  - waiting for getByRole('dialog', { name: /Diagram editor$/ }).getByLabel('Saved Diagram context') to be visible"
+  ],
+  name: 'TimeoutError'
+}

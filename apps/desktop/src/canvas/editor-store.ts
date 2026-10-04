@@ -41,12 +41,14 @@ export class CanvasEditor {
   zoom = 1
   private gesture: CanvasStructure | null = null
   private readonly metadata: Map<string, NodusFlowNode['data']>
+  private readonly projectId: string
   private historyPending = false
   onChanged: () => void = () => undefined
   onSelection: (ids: string[]) => void = () => undefined
   onConnectionTransition: (before: readonly NodusFlowEdge[], after: readonly NodusFlowEdge[]) => Promise<readonly NodusFlowEdge[]> = async (_before, after) => after
   runCommand: (id: string) => void = () => undefined
   constructor(document: CanvasDocument, nodes: NodusFlowNode[], edges: NodusFlowEdge[], selectedIds: string[] = []) {
+    this.projectId = document.projectId
     this.version = document.version
     this.metadata = new Map(nodes.map(node => [node.id, node.data]))
     this.history = new EditorHistory({ structure: document.structure, edges: this.normalizeEdges(edges) })
@@ -83,7 +85,7 @@ export class CanvasEditor {
       ...structure.frames.map(frame => ({ id: frame.id, type: 'frame' as const, position: frame.position, width: frame.size.width, height: frame.size.height, zIndex: -1, dragHandle: '.canvas-frame__title', data: { title: frame.title } })),
       ...structure.nodes.map(node => {
         let data = this.metadata.get(node.id)
-        if (!data) { data = { projectId: '', title: node.type.charAt(0) + node.type.slice(1).toLowerCase(), nodeType: node.type, configuration: {}, detail: node.type === 'TERMINAL' ? 'Local execution session' : node.type === 'NOTE' ? 'Markdown context' : 'Project context', operationalStatus: 'IDLE' }; this.metadata.set(node.id, data) }
+        if (!data) { data = { projectId: this.projectId, title: node.type.charAt(0) + node.type.slice(1).toLowerCase(), nodeType: node.type, configuration: {}, detail: node.type === 'TERMINAL' ? 'Local execution session' : node.type === 'NOTE' ? 'Markdown context' : 'Project context', operationalStatus: 'IDLE' }; this.metadata.set(node.id, data) }
         return { id: node.id, type: 'nodus' as const, position: node.position, width: node.size.width, height: node.size.height, data }
       }),
     ]

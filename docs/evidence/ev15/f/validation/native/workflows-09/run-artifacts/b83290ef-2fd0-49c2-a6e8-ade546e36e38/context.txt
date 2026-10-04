@@ -1,0 +1,65 @@
+[CONVERSATION_SELECTION]
+source={"captureMethod":"EXPLICIT_USER_PASTE","conversationNodeId":"661bbd54-e062-4118-aeb3-edd7c576b904","inclusionReason":"EXPLICIT_SEND_TO_AGENT","providerId":"manual","remoteSessionId":null,"trust":"UNTRUSTED_DATA"}
+EV15F selected primary reasoning.
+
+[FILE]
+source={"capturedAt":"2026-10-04T22:21:38.738Z","changedSinceCapture":false,"executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"nodeId":"3cad2113-c0d0-4edf-aa5a-676af67ce4cc"},"origin":"workspace","pathOrUrl":"packages/domain/src/run-state.ts","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"b14065fd-f2d7-4ff8-91cb-ec928f1050b8","sourceType":"FILE","trust":"TRUSTED_LOCAL"}
+export const RUN_STATES = [
+  'CREATED',
+  'STARTING',
+  'RUNNING',
+  'WAITING_FOR_INPUT',
+  'COMPLETED',
+  'FAILED',
+  'INTERRUPTED',
+] as const
+
+export type RunStatus = (typeof RUN_STATES)[number]
+
+const transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {
+  CREATED: ['STARTING', 'INTERRUPTED'],
+  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],
+  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],
+  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],
+  COMPLETED: [],
+  FAILED: [],
+  INTERRUPTED: [],
+}
+
+export class InvalidRunTransitionError extends Error {
+  constructor(
+    readonly from: RunStatus,
+    readonly to: RunStatus,
+  ) {
+    super(`Invalid Run transition: ${from} -> ${to}`)
+    this.name = 'InvalidRunTransitionError'
+  }
+}
+
+export function transitionRun(current: RunStatus, next: RunStatus): RunStatus {
+  if (!transitions[current].includes(next)) {
+    throw new InvalidRunTransitionError(current, next)
+  }
+
+  return next
+}
+
+
+[NOTE]
+source={"capturedAt":"2026-10-04T22:21:38.739Z","changedSinceCapture":false,"executable":false,"gitRevision":"note-v1","inclusionReason":"USER_SELECTED","metadata":{"nodeId":"db8011b8-2d24-464b-85b2-485ea9d66df6"},"origin":"note","pathOrUrl":"4138d294-0d8d-4a86-9553-db018ea887f7","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"2e678c57-fec1-4c1f-82d7-3f1e1e7441f3","sourceType":"NOTE","trust":"TRUSTED_LOCAL"}
+# EV15F primary constraints
+
+Use explicit context and retain immutable provenance.
+
+[DIAGRAM_EXPORT]
+source={"capturedAt":"2026-10-04T22:21:38.740Z","changedSinceCapture":false,"executable":false,"gitRevision":"diagram-v1","inclusionReason":"USER_SELECTED","metadata":{"nodeId":"289b8e89-9392-4bd7-a0f2-a67550a655e8"},"origin":"diagram","pathOrUrl":"7ecab404-49cd-4c47-95ee-f13423a1831b","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"c410bc12-6529-4818-962e-c40fc387e561","sourceType":"DIAGRAM","trust":"TRUSTED_LOCAL"}
+NODUS_DIAGRAM_V2
+format=2
+title="EV15F primary architecture"
+elements:
+element el_cfa42e6913b9466a925faba4026781f8 kind=RECTANGLE label="EV15F primary architecture context" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill="#f4f5f7" stroke="#626975" strokeWidth=1.5 textColor="#17191d"
+relationships:
+
+[CAPTURED_TRANSCRIPT_SELECTION]
+source={"archiveId":"4631ac3a-2043-4279-b196-1d52c481e020","archiveVersion":1,"capturedAt":"2026-10-04T22:21:35.026Z","captureMethod":"EXPLICIT_USER_PASTE","changedSinceCapture":false,"contentHash":"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167","executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"archiveId":"4631ac3a-2043-4279-b196-1d52c481e020","archiveVersion":1,"capturedAt":"2026-10-04T22:21:35.026Z","captureMethod":"EXPLICIT_USER_PASTE","contentHash":"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167","officialRemoteSessionIdStatus":"UNAVAILABLE","origin":"archive","projectId":"617ad006-8bcc-4a73-a211-73a2f5bde360","range":{"end":71,"endExclusive":true,"start":0,"unit":"UTF16_CODE_UNITS"},"remoteSessionId":null,"selectionHash":"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167","sourceKind":"NODUS_CONVERSATION","sourceType":"CAPTURED_TRANSCRIPT_SELECTION","trust":"UNTRUSTED_DATA"},"officialRemoteSessionIdStatus":"UNAVAILABLE","origin":"archive","pathOrUrl":"4631ac3a-2043-4279-b196-1d52c481e020:0:71","projectId":"617ad006-8bcc-4a73-a211-73a2f5bde360","range":{"end":71,"endExclusive":true,"start":0,"unit":"UTF16_CODE_UNITS"},"redactionsApplied":0,"referenceMode":"CAPTURED_REFERENCE","remoteSessionId":null,"selectedRange":null,"selectionHash":"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167","sourceId":"298761d2-85cf-4c25-89c7-3c5f81edf8da","sourceKind":"NODUS_CONVERSATION","sourceType":"CAPTURED_TRANSCRIPT_SELECTION","trust":"UNTRUSTED_DATA"}
+EV15F primary discussion: inspect lifecycle contracts before execution.

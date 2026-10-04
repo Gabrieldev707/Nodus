@@ -1,0 +1,21 @@
+PASS chatgpt genuine isolated offline load failure offers recovery
+PASS chatgpt Copy link is exact public destination
+PASS Actual external browser launch never qualifies embedded authentication
+PASS claude genuine isolated offline load failure offers recovery
+PASS claude Copy link is exact public destination
+PASS gemini genuine isolated offline load failure offers recovery
+PASS gemini Copy link is exact public destination
+PASS All three isolated provider WebContents are released without accumulation
+PASS Native optional remote consent shows destination/model/purpose/included/excluded payload and Cancel
+PASS Deterministic Builder completes after remote consent denied
+PASS Synthetic test credential removed through visible revocation
+locator.selectOption: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('dialog', { name: 'Permission Center', exact: true }).getByLabel('Capability', { exact: true })
+
+    at C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\f\harness\native-boundaries.mjs:32:232 {
+  log: [
+    "  - waiting for getByRole('dialog', { name: 'Permission Center', exact: true }).getByLabel('Capability', { exact: true })"
+  ],
+  name: 'TimeoutError'
+}

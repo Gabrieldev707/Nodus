@@ -1,0 +1,466 @@
+[CONVERSATION_SELECTION]
+source={"captureMethod":"EXPLICIT_USER_PASTE","conversationNodeId":"661bbd54-e062-4118-aeb3-edd7c576b904","inclusionReason":"EXPLICIT_SEND_TO_AGENT","providerId":"manual","remoteSessionId":null,"trust":"UNTRUSTED_DATA"}
+Investigate the selected lifecycle source; no implementation requested.
+
+[FILE]
+source={"capturedAt":"2026-10-04T22:22:11.519Z","changedSinceCapture":false,"executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"nodeId":"3cad2113-c0d0-4edf-aa5a-676af67ce4cc"},"origin":"workspace","pathOrUrl":"packages/domain/src/run-state.ts","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"b14065fd-f2d7-4ff8-91cb-ec928f1050b8","sourceType":"FILE","trust":"TRUSTED_LOCAL"}
+export const RUN_STATES = [
+  'CREATED',
+  'STARTING',
+  'RUNNING',
+  'WAITING_FOR_INPUT',
+  'COMPLETED',
+  'FAILED',
+  'INTERRUPTED',
+] as const
+
+export type RunStatus = (typeof RUN_STATES)[number]
+
+const transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {
+  CREATED: ['STARTING', 'INTERRUPTED'],
+  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],
+  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],
+  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],
+  COMPLETED: [],
+  FAILED: [],
+  INTERRUPTED: [],
+}
+
+export class InvalidRunTransitionError extends Error {
+  constructor(
+    readonly from: RunStatus,
+    readonly to: RunStatus,
+  ) {
+    super(`Invalid Run transition: ${from} -> ${to}`)
+    this.name = 'InvalidRunTransitionError'
+  }
+}
+
+export function transitionRun(current: RunStatus, next: RunStatus): RunStatus {
+  if (!transitions[current].includes(next)) {
+    throw new InvalidRunTransitionError(current, next)
+  }
+
+  return next
+}
+
+
+[NOTE]
+source={"capturedAt":"2026-10-04T22:22:11.520Z","changedSinceCapture":true,"executable":false,"gitRevision":"note-v2","inclusionReason":"USER_SELECTED","metadata":{"nodeId":"db8011b8-2d24-464b-85b2-485ea9d66df6"},"origin":"note","pathOrUrl":"4138d294-0d8d-4a86-9553-db018ea887f7","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"2e678c57-fec1-4c1f-82d7-3f1e1e7441f3","sourceType":"NOTE","trust":"TRUSTED_LOCAL"}
+# EV15F investigation
+Local PID ownership differs from official vendor continuation.
+
+[DIAGRAM_EXPORT]
+source={"capturedAt":"2026-10-04T22:22:11.520Z","changedSinceCapture":true,"executable":false,"gitRevision":"diagram-v2","inclusionReason":"USER_SELECTED","metadata":{"nodeId":"289b8e89-9392-4bd7-a0f2-a67550a655e8"},"origin":"diagram","pathOrUrl":"7ecab404-49cd-4c47-95ee-f13423a1831b","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"c410bc12-6529-4818-962e-c40fc387e561","sourceType":"DIAGRAM","trust":"TRUSTED_LOCAL"}
+NODUS_DIAGRAM_V2
+format=2
+title="EV15F investigation"
+elements:
+element el_6c3569d42c754c4c93fae4c1794ea59f kind=RECTANGLE label="EV15F investigation context" x=446 y=345 width=168 height=88 rotation=0 z=1 parent=- fill="#f4f5f7" stroke="#626975" strokeWidth=1.5 textColor="#17191d"
+element el_cfa42e6913b9466a925faba4026781f8 kind=RECTANGLE label="EV15F primary architecture context" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill="#f4f5f7" stroke="#626975" strokeWidth=1.5 textColor="#17191d"
+relationships:
+
+[CAPTURED_TRANSCRIPT_SELECTION]
+source={"archiveId":"4631ac3a-2043-4279-b196-1d52c481e020","archiveVersion":1,"capturedAt":"2026-10-04T22:21:35.026Z","captureMethod":"EXPLICIT_USER_PASTE","changedSinceCapture":false,"contentHash":"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167","executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"archiveId":"4631ac3a-2043-4279-b196-1d52c481e020","archiveVersion":1,"capturedAt":"2026-10-04T22:21:35.026Z","captureMethod":"EXPLICIT_USER_PASTE","contentHash":"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167","officialRemoteSessionIdStatus":"UNAVAILABLE","origin":"archive","projectId":"617ad006-8bcc-4a73-a211-73a2f5bde360","range":{"end":71,"endExclusive":true,"start":0,"unit":"UTF16_CODE_UNITS"},"remoteSessionId":null,"selectionHash":"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167","sourceKind":"NODUS_CONVERSATION","sourceType":"CAPTURED_TRANSCRIPT_SELECTION","trust":"UNTRUSTED_DATA"},"officialRemoteSessionIdStatus":"UNAVAILABLE","origin":"archive","pathOrUrl":"4631ac3a-2043-4279-b196-1d52c481e020:0:71","projectId":"617ad006-8bcc-4a73-a211-73a2f5bde360","range":{"end":71,"endExclusive":true,"start":0,"unit":"UTF16_CODE_UNITS"},"redactionsApplied":0,"referenceMode":"CAPTURED_REFERENCE","remoteSessionId":null,"selectedRange":null,"selectionHash":"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167","sourceId":"298761d2-85cf-4c25-89c7-3c5f81edf8da","sourceKind":"NODUS_CONVERSATION","sourceType":"CAPTURED_TRANSCRIPT_SELECTION","trust":"UNTRUSTED_DATA"}
+EV15F primary discussion: inspect lifecycle contracts before execution.
+
+[RUN_RESULT]
+source={"capturedAt":"2026-10-04T22:22:11.523Z","changedSinceCapture":false,"executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"captureMethod":"EXPLICIT_OBSERVED_RUN_RESULT","conversationNodeId":"661bbd54-e062-4118-aeb3-edd7c576b904","executorId":"shell","handoffId":"5602bdd7-f499-4026-8eb1-1bb625c969e2","remoteSessionId":null,"resultId":"2e196a57-90c9-4d48-a5f2-f67dffa67520"},"origin":"run","pathOrUrl":"661bbd54-e062-4118-aeb3-edd7c576b904","redactionsApplied":0,"referenceMode":"CAPTURED_REFERENCE","selectedRange":null,"sourceId":"d69622f9-bff5-4fdc-9cd4-f7feedd572b4","sourceType":"RUN_RESULT","trust":"TRUSTED_LOCAL"}
+NODUS RUN RESULT
+Run: b83290ef-2fd0-49c2-a6e8-ade546e36e38
+Status: COMPLETED
+Exit code: 0
+Duration: 184 ms
+Changed files (65):
+- apps/desktop/src/App.tsx
+- apps/desktop/src/accessibility/useModalFocus.ts
+- apps/desktop/src/canvas/editor-store.test.ts
+- apps/desktop/src/canvas/editor-store.ts
+- apps/desktop/src/context/ContextInspector.tsx
+- apps/desktop/src/diagram/DiagramEditor.tsx
+- apps/desktop/src/diagram/diagram-model.test.ts
+- apps/desktop/src/diagram/diagram-model.ts
+- apps/desktop/src/diagram/diagram.css
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json
+- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json
+- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json
+- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json
+- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json
+- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json
+- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json
+- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json
+- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json
+- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json
+- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json
+- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json
+- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json
+- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json
+- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json
+- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json
+- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json
+- docs/evidence/ev15/f/INITIAL_AUDIT.md
+- docs/evidence/ev15/f/harness/native-boundaries.mjs
+- docs/evidence/ev15/f/harness/native-codex.mjs
+- docs/evidence/ev15/f/harness/native-interaction.mjs
+- docs/evidence/ev15/f/harness/native-workflows.mjs
+- docs/evidence/ev15/f/harness/validation-tests.mjs
+Git diff artifact available locally: yes
+Generated from observable RunResult at: 2026-10-04T22:21:39.754Z
+Executor: shell
+Handoff: 5602bdd7-f499-4026-8eb1-1bb625c969e2
+Tests: Not observed
+Commit: not inferred
+Warnings: inspect the actual Run log; no provider response is inferred.
+
+[RUN_RESULT]
+source={"capturedAt":"2026-10-04T22:22:11.524Z","changedSinceCapture":false,"executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"captureMethod":"EXPLICIT_OBSERVED_RUN_RESULT","conversationNodeId":"661bbd54-e062-4118-aeb3-edd7c576b904","executorId":"shell","handoffId":"9b8ff32e-95da-4261-827b-a74e1f425553","remoteSessionId":null,"resultId":"be47adaf-fac9-4478-bf51-3eb33b40804c"},"origin":"run","pathOrUrl":"661bbd54-e062-4118-aeb3-edd7c576b904","redactionsApplied":0,"referenceMode":"CAPTURED_REFERENCE","selectedRange":null,"sourceId":"147420cf-a231-4650-8239-cc1ebf22bd94","sourceType":"RUN_RESULT","trust":"TRUSTED_LOCAL"}
+NODUS RUN RESULT
+Run: a8394ba3-024f-47ca-86f6-2e4ce6ecad36
+Status: COMPLETED
+Exit code: 0
+Duration: 186 ms
+Changed files (65):
+- apps/desktop/src/App.tsx
+- apps/desktop/src/accessibility/useModalFocus.ts
+- apps/desktop/src/canvas/editor-store.test.ts
+- apps/desktop/src/canvas/editor-store.ts
+- apps/desktop/src/context/ContextInspector.tsx
+- apps/desktop/src/diagram/DiagramEditor.tsx
+- apps/desktop/src/diagram/diagram-model.test.ts
+- apps/desktop/src/diagram/diagram-model.ts
+- apps/desktop/src/diagram/diagram.css
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json
+- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json
+- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json
+- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json
+- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json
+- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json
+- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json
+- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json
+- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json
+- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json
+- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json
+- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json
+- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json
+- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json
+- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json
+- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json
+- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json
+- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json
+- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json
+- docs/evidence/ev15/f/INITIAL_AUDIT.md
+- docs/evidence/ev15/f/harness/native-boundaries.mjs
+- docs/evidence/ev15/f/harness/native-codex.mjs
+- docs/evidence/ev15/f/harness/native-interaction.mjs
+- docs/evidence/ev15/f/harness/native-workflows.mjs
+- docs/evidence/ev15/f/harness/validation-tests.mjs
+Git diff artifact available locally: yes
+Generated from observable RunResult at: 2026-10-04T22:21:43.543Z
+Executor: shell
+Handoff: 9b8ff32e-95da-4261-827b-a74e1f425553
+Tests: Not observed
+Commit: not inferred
+Warnings: inspect the actual Run log; no provider response is inferred.
+
+[FILE]
+source={"capturedAt":"2026-10-04T22:22:11.527Z","changedSinceCapture":false,"executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"nodeId":"3cad2113-c0d0-4edf-aa5a-676af67ce4cc"},"origin":"workspace","pathOrUrl":"packages/orchestration/src/run-service.ts","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"31f90d77-5aaf-4768-9353-ad0824610461","sourceType":"FILE","trust":"TRUSTED_LOCAL"}
+import { randomUUID } from 'node:crypto'
+import { appendFile, mkdir, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
+import type { Run, RunExecutionConfigSnapshot, RunResult } from '@nodus/domain'
+import type { EventBus } from '@nodus/events'
+import type { RunExecutionAdapter, RunExecutionEvent } from '@nodus/terminal-runtime'
+
+export interface RunStore {
+  updateMetadata?(id: string, metadata: Readonly<Record<string, unknown>>, updatedAt: string): void
+  insert(run: Run): void
+  get(id: string): Run | null
+  updateLifecycle(
+    id: string,
+    status: Run['status'],
+    updatedAt: string,
+    patch: Readonly<Pick<Run, 'startedAt' | 'completedAt' | 'exitCode'>>,
+  ): Run
+}
+
+export interface RunResultStore {
+  insert(result: RunResult): void
+  getByRun(runId: string): RunResult | null
+}
+
+export interface GitObservation {
+  readonly available: boolean
+  readonly changedFiles: readonly string[]
+  readonly diff: string | null
+}
+
+export interface GitObserver { observe(cwd: string): Promise<GitObservation> }
+export interface ExecuteRunInput {
+  readonly continuation?: Readonly<{ readonly vendor: 'codex'; readonly vendorSessionId: string; readonly previousRunId: string }>
+  readonly projectId: string
+  readonly terminalSessionId: string
+  readonly handoffId: string | null
+  readonly cwd: string
+  readonly instruction: string
+  readonly contextSerialization: string
+  readonly executionConfig?: RunExecutionConfigSnapshot
+  readonly onCreated?: (run: Run) => void | Promise<void>
+  readonly onDispatched?: (event: Extract<RunExecutionEvent, { type: 'DISPATCHED' }>) => void | Promise<void>
+}
+
+export class RunService {
+  // Runs owned by this service are never reconciled as dead while finalizing.
+  private readonly executingSessions = new Set<string>()
+  private readonly executingRuns = new Set<string>()
+  private readonly pending = new Set<Promise<RunResult>>()
+  private stopping = false
+  ownsSession(sessionId: string): boolean { return this.executingSessions.has(sessionId) }
+  reconcileOrphan(run: Run): void {
+    if (!['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status) || this.ownsSession(run.terminalSessionId)) return
+    const at = this.clock()
+    const durable = this.dependencies.results.getByRun(run.id)
+    if (durable) {
+      // Result is committed before lifecycle publication. A crash in that window
+      // must not rewrite the immutable Result or falsely report interruption.
+      if (run.status === 'WAITING_FOR_INPUT') this.dependencies.runs.updateLifecycle(run.id, 'RUNNING', at, { startedAt: run.startedAt, completedAt: null, exitCode: null })
+      this.dependencies.runs.updateLifecycle(run.id, durable.status, at, { startedAt: run.startedAt, completedAt: durable.createdAt, exitCode: durable.exitCode })
+      if (durable.status === 'COMPLETED') {
+        void this.dependencies.events.publish({ type: 'RUN_COMPLETED', occurredAt: durable.createdAt, payload: { projectId: run.projectId, runId: run.id, exitCode: durable.exitCode } })
+      } else if (durable.status === 'FAILED') {
+        void this.dependencies.events.publish({ type: 'RUN_FAILED', occurredAt: durable.createdAt, payload: { projectId: run.projectId, runId: run.id, reason: typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : 'Persisted failure Result recovered after restart' } })
+      }
+      return
+    }
+    this.dependencies.runs.updateLifecycle(run.id, 'INTERRUPTED', at, { startedAt: run.startedAt, completedAt: at, exitCode: null })
+    if (!this.dependencies.results.getByRun(run.id)) {
+      const contextPath = typeof run.metadata['contextPath'] === 'string' ? run.metadata['contextPath'] : null
+      const artifacts = [...new Set([contextPath, run.logPath].filter((value): value is string => Boolean(value)))]
+      this.dependencies.results.insert({
+        id: this.createId(), runId: run.id, status: 'INTERRUPTED', changedFiles: [], diffArtifact: null,
+        testResults: null,
+        durationMs: Math.max(0, Date.parse(at) - Date.parse(run.startedAt ?? run.createdAt)),
+        exitCode: null, sourcesConsulted: [], artifacts, createdAt: at,
+      })
+    }
+    void this.dependencies.events.publish({ type: 'RUN_INTERRUPTED', occurredAt: at, payload: { projectId: run.projectId, runId: run.id } })
+  }
+  private readonly createId: () => string
+  private readonly clock: () => string
+
+  constructor(private readonly dependencies: {
+    readonly runs: RunStore
+    readonly results: RunResultStore
+    readonly events: EventBus
+    readonly adapter: RunExecutionAdapter
+    readonly artifactsRoot: string
+    readonly git: GitObserver
+    readonly createId?: () => string
+    readonly clock?: () => string
+    readonly timeoutMs?: number
+  }) {
+    this.createId = dependencies.createId ?? randomUUID
+    this.clock = dependencies.clock ?? (() => new Date().toISOString())
+  }
+
+  async execute(input: ExecuteRunInput): Promise<RunResult> {
+    if (this.stopping) throw new Error('Executor is shutting down; no new Run can start')
+    if (this.executingSessions.has(input.terminalSessionId)) throw new Error('A Run already owns this terminal session')
+    this.executingSessions.add(input.terminalSessionId)
+    const task = this.executeOwned(input)
+    this.pending.add(task)
+    try { return await task }
+    finally { this.pending.delete(task); this.executingSessions.delete(input.terminalSessionId) }
+  }
+
+  async shutdown(): Promise<void> {
+    this.stopping = true
+    await Promise.allSettled([...this.executingRuns].map(id => this.dependencies.adapter.stopRun(id)))
+    await Promise.allSettled([...this.pending])
+  }
+
+  private async executeOwned(input: ExecuteRunInput): Promise<RunResult> {
+    if (input.executionConfig && input.executionConfig.executorId !== this.dependencies.adapter.id) {
+      throw new Error(`Run adapter ${this.dependencies.adapter.id} does not match immutable execution config ${input.executionConfig.executorId}`)
+    }
+    const runId = this.createId()
+    const runDirectory = join(this.dependencies.artifactsRoot, 'projects', input.projectId, 'runs', runId)
+    const terminalLogPath = join(runDirectory, 'terminal.log')
+    const contextPath = join(runDirectory, 'context.txt')
+    const resultPath = join(runDirectory, 'result.json')
+    const diffPath = join(runDirectory, 'diff.patch')
+    await mkdir(runDirectory, { recursive: true })
+    await writeFile(contextPath, input.contextSerialization, 'utf8')
+    await writeFile(terminalLogPath, '', 'utf8')
+    if (this.stopping) throw new Error('Executor closed before Run creation')
+
+    const createdAt = this.clock()
+    const run: Run = {
+      id: runId, projectId: input.projectId, terminalSessionId: input.terminalSessionId,
+      handoffId: input.handoffId, adapterId: this.dependencies.adapter.id, status: 'CREATED',
+      startedAt: null, completedAt: null, exitCode: null, logPath: terminalLogPath,
+      metadata: { contextPath, cwd: input.cwd, ...(input.continuation ? { continuation: input.continuation } : {}) }, createdAt, updatedAt: createdAt,
+      executionConfig: input.executionConfig ?? null,
+    }
+    this.dependencies.runs.insert(run)
+    await this.dependencies.events.publish({
+      type: 'RUN_CREATED', occurredAt: createdAt,
+      payload: { projectId: input.projectId, runId, status: 'CREATED' },
+    })
+    await input.onCreated?.(run)
+    const startedAt = this.clock()
+    this.dependencies.runs.updateLifecycle(runId, 'STARTING', startedAt, {
+      startedAt, completedAt: null, exitCode: null,
+    })
+    this.dependencies.runs.updateLifecycle(runId, 'RUNNING', startedAt, {
+      startedAt, completedAt: null, exitCode: null,
+    })
+    await this.dependencies.events.publish({
+      type: 'RUN_STARTED', occurredAt: startedAt, payload: { projectId: input.projectId, runId },
+    })
+    if (this.stopping) throw new Error('Executor closed before dispatch')
+    this.executingRuns.add(runId)
+    const stream = this.dependencies.adapter.execute({
+      projectId: input.projectId,
+      cwd: input.cwd,
+      runId,
+      instruction: input.instruction,
+      contextPath,
+      terminalSessionId: input.terminalSessionId,
+      ...(input.continuation ? { resumeSessionId: input.continuation.vendorSessionId } : {}),
+      ...(input.executionConfig ? { config: input.executionConfig } : {}),
+    })[Symbol.asyncIterator]()
+    let exitCode: number | null = null
+    let failureReason: string | null = null
+    let timeout: ReturnType<typeof setTimeout> | undefined
+    const deadline = new Promise<never>((_resolve, reject) => { timeout = setTimeout(() => reject(new Error('Execution timed out; adapter was stopped')), this.dependencies.timeoutMs ?? 600_000) })
+    try {
+      while (exitCode === null) {
+        const next = await Promise.race([stream.next(), deadline])
+        if (next.done) throw new Error(`Adapter output ended before Run completion: ${runId}`)
+        if (next.value.type === 'DISPATCHED') {
+          await input.onDispatched?.(next.value)
+        } else if (next.value.type === 'VENDOR_SESSION') {
+          if (this.dependencies.adapter.id !== next.value.vendor) throw new Error('Vendor session event does not match executor')
+          if (!this.dependencies.runs.updateMetadata) throw new Error('Official vendor session persistence unavailable')
+          this.dependencies.runs.updateMetadata(runId, { vendorSession: { vendor: next.value.vendor, id: next.value.vendorSessionId, origin: 'CLI_THREAD_STARTED', cwd: input.cwd } }, next.value.occurredAt)
+        } else if (next.value.type === 'OUTPUT') {
+          await appendFile(terminalLogPath, next.value.data, 'utf8')
+          await this.dependencies.events.publish({
+            type: 'RUN_OUTPUT', occurredAt: next.value.occurredAt,
+            payload: { projectId: input.projectId, runId, byteLength: Buffer.byteLength(next.value.data) },
+          })
+        } else {
+          exitCode = next.value.exitCode
+          if (exitCode === null) throw new Error(`Adapter completed without an exit code: ${runId}`)
+        }
+      }
+    } catch (error) {
+      failureReason = error instanceof Error ? error.message : String(error)
+      try { await this.dependencies.adapter.stopRun(runId) } catch { /* Process may already have exited. */ }
+    } finally {
+      clearTimeout(timeout)
+      try {
+        await stream.return?.()
+      } catch (error) {
+        failureReason ??= error instanceof Error ? error.message : String(error)
+      }
+      this.executingRuns.delete(runId)
+    }
+
+    const completedAt = this.clock()
+    if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason }, completedAt)
+    const status = failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'
+    const git = await this.dependencies.git.observe(input.cwd)
+    const diffArtifact = git.diff ? diffPath : null
+    if (git.diff) await writeFile(diffPath, git.diff, 'utf8')
+    const result: RunResult = {
+      id: this.createId(), runId, status, changedFiles: [...git.changedFiles], diffArtifact,
+      testResults: null, durationMs: Math.max(0, Date.parse(completedAt) - Date.parse(startedAt)), exitCode,
+      sourcesConsulted: [], artifacts: [contextPath, terminalLogPath, resultPath, ...(diffArtifact ? [diffArtifact] : [])],
+      createdAt: completedAt,
+    }
+    await writeFile(resultPath, `${JSON.stringify(result, null, 2)}\n`, 'utf8')
+    this.dependencies.results.insert(result)
+    this.dependencies.runs.updateLifecycle(runId, status, completedAt, { startedAt, completedAt, exitCode })
+    if (status === 'COMPLETED') {
+      await this.dependencies.events.publish({
+        type: 'RUN_COMPLETED', occurredAt: completedAt, payload: { projectId: input.projectId, runId, exitCode },
+      })
+    } else {
+      await this.dependencies.events.publish({
+        type: 'RUN_FAILED', occurredAt: completedAt,
+        payload: {
+          projectId: input.projectId,
+          runId,
+          reason: failureReason ?? `Execution adapter exited with code ${exitCode}`,
+        },
+      })
+    }
+    return result
+  }
+}
