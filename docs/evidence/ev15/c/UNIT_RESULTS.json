@@ -1,0 +1,296 @@
+{
+  "status": "PASS",
+  "total": 45,
+  "pass": 45,
+  "fail": 0,
+  "skipped": 0,
+  "files": 10,
+  "aggregation": "Latest archive file (11) supersedes archive file (10) in the previous 44-test/10-file scoped run; no duplicate tests counted.",
+  "results": [
+    {
+      "path": "packages/core/src/ev5-node-visual.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "EV5 Core-owned Conversation capture policy requires an eligible explicit Connection and persists a ready Handoff without dispatch",
+          "status": "passed",
+          "durationMilliseconds": 101.55349999999999
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/ev7-sources.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest preserves exact file, selected range, Note and Diagram bytes after live origins change, move or disappear",
+          "status": "passed",
+          "durationMilliseconds": 271.4400999999998
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries",
+          "status": "passed",
+          "durationMilliseconds": 1795.7327
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest rejects traversal and symlink escape, excludes missing/oversize Sources, and detects artifact corruption",
+          "status": "passed",
+          "durationMilliseconds": 175.60890000000018
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest redacts conservative secret forms before context is persisted or previewed",
+          "status": "passed",
+          "durationMilliseconds": 83.40110000000004
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest fails closed on corrupted metadata and excludes aggregate context beyond the frozen total limit",
+          "status": "passed",
+          "durationMilliseconds": 324.7354000000005
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest keeps Source scope isolated across project switching and reuses the exact snapshot after a pre-dispatch failure",
+          "status": "passed",
+          "durationMilliseconds": 351.32850000000053
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/work-session.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "historical work continuity upgrades a populated frozen EV1 schema without replacing historical rows",
+          "status": "passed",
+          "durationMilliseconds": 105.58730000000014
+        },
+        {
+          "name": "historical work continuity restores around a real local PTY exit without respawning or claiming it remains ACTIVE",
+          "status": "passed",
+          "durationMilliseconds": 1228.5998
+        },
+        {
+          "name": "historical work continuity keeps visible recents when a hidden project has more than 200 newer sessions",
+          "status": "passed",
+          "durationMilliseconds": 294.43679999999995
+        },
+        {
+          "name": "historical work continuity preserves more than 2000 Core-owned historical references without blocking saves",
+          "status": "passed",
+          "durationMilliseconds": 344.8096999999998
+        },
+        {
+          "name": "historical work continuity fails persistence atomically and leaves the previous session available for retry",
+          "status": "passed",
+          "durationMilliseconds": 25.660799999999654
+        },
+        {
+          "name": "historical work continuity exposes validated navigation through the GraphQL boundary",
+          "status": "passed",
+          "durationMilliseconds": 49.740999999999985
+        },
+        {
+          "name": "historical work continuity persists visual context, pins, profile and history through restart without spawning",
+          "status": "passed",
+          "durationMilliseconds": 120.0010999999995
+        },
+        {
+          "name": "historical work continuity hides only navigation membership, preserves folders/history and rejects cross-project drafts",
+          "status": "passed",
+          "durationMilliseconds": 32.58929999999964
+        },
+        {
+          "name": "historical work continuity restores stale terminal/run references as historical, never ACTIVE and never respawns",
+          "status": "passed",
+          "durationMilliseconds": 48.171800000000076
+        }
+      ]
+    },
+    {
+      "path": "packages/orchestration/src/context-service.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "ContextService compiles only explicit inclusions in stable order with exact metrics",
+          "status": "passed",
+          "durationMilliseconds": 4.546199999999999
+        },
+        {
+          "name": "ContextService returns a deeply immutable dispatch snapshot",
+          "status": "passed",
+          "durationMilliseconds": 2.0363000000000113
+        },
+        {
+          "name": "ContextService rejects duplicate ordinals because ordering would be ambiguous",
+          "status": "passed",
+          "durationMilliseconds": 0.48210000000000264
+        }
+      ]
+    },
+    {
+      "path": "packages/orchestration/src/project-bundle-service.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "EV12 ProjectBundleService exports portable metadata without workspace, repository, profile, grants, credentials, or live state",
+          "status": "passed",
+          "durationMilliseconds": 17.684399999999982
+        },
+        {
+          "name": "EV12 ProjectBundleService checks permission before any external file write",
+          "status": "passed",
+          "durationMilliseconds": 9.364199999999983
+        },
+        {
+          "name": "EV12 ProjectBundleService fully validates before atomic import mutation and performs no executor side effect",
+          "status": "passed",
+          "durationMilliseconds": 2.039199999999994
+        }
+      ]
+    },
+    {
+      "path": "packages/persistence/src/archive-migration.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "EV15-C nondestructive archive migration migrates an EV15-B-shaped schema without changing existing project data or prior migration identities",
+          "status": "passed",
+          "durationMilliseconds": 11.62760000000003
+        },
+        {
+          "name": "EV15-C nondestructive archive migration rolls back only the new migration transaction when conflicting schema causes failure",
+          "status": "passed",
+          "durationMilliseconds": 8.696900000000028
+        }
+      ]
+    },
+    {
+      "path": "packages/persistence/src/persistence.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "Gate 1 migrations creates every required metadata table and remains idempotent",
+          "status": "passed",
+          "durationMilliseconds": 11.865399999999909
+        },
+        {
+          "name": "repositories roundtrips a Project without changing repository metadata",
+          "status": "passed",
+          "durationMilliseconds": 14.149800000000141
+        },
+        {
+          "name": "repositories persists a Run and updates only through a guarded repository method",
+          "status": "passed",
+          "durationMilliseconds": 9.598300000000108
+        },
+        {
+          "name": "repositories orders Activity chronologically for one project",
+          "status": "passed",
+          "durationMilliseconds": 9.295499999999947
+        },
+        {
+          "name": "repositories bounds recent Activity in SQL and returns newest entries first",
+          "status": "passed",
+          "durationMilliseconds": 9.009400000000142
+        },
+        {
+          "name": "repositories persists terminal metadata, recovers active sessions as orphaned, and records resources",
+          "status": "passed",
+          "durationMilliseconds": 14.823300000000017
+        }
+      ]
+    },
+    {
+      "path": "apps/desktop/electron/main/archive-ipc.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "History IPC capability boundary exposes only bounded local operations and denies untrusted frames, arbitrary fields and invalid ranges",
+          "status": "passed",
+          "durationMilliseconds": 9.284899999999993
+        }
+      ]
+    },
+    {
+      "path": "apps/desktop/src/context/source-model.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "EV7 Source UI model uses a narrow stable drag payload and rejects foreign or malformed data",
+          "status": "passed",
+          "durationMilliseconds": 3.2994999999999948
+        },
+        {
+          "name": "EV7 Source UI model presents provenance without exposing stored payload bodies",
+          "status": "passed",
+          "durationMilliseconds": 25.65960000000001
+        },
+        {
+          "name": "EV7 Source UI model bounds preview rendering without changing the immutable source bytes",
+          "status": "passed",
+          "durationMilliseconds": 0.9937000000000182
+        }
+      ]
+    },
+    {
+      "path": "packages/core/src/ev15-archive.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "EV15-C durable archive and truthful continuation canonicalizes CRLF only, preserves Markdown/code/Unicode, separates duplicate events and request retry identities",
+          "status": "passed",
+          "durationMilliseconds": 146.26330000000007
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation enforces Off / Ask decline and accept / Always only for explicit eligible local events",
+          "status": "passed",
+          "durationMilliseconds": 32.76479999999992
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation blocks finalized content/provenance writes, audits pin changes without affecting selections or hashes",
+          "status": "passed",
+          "durationMilliseconds": 33.43939999999975
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation searches content/title/source literally and paginates/filter projects/provider/pins without returning full content",
+          "status": "passed",
+          "durationMilliseconds": 67.52590000000009
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation compiles exact selected ranges and new context deterministically; Source/Handoff preserve archive provenance and content remains unchanged",
+          "status": "passed",
+          "durationMilliseconds": 38.223799999999756
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation rejects corruption and missing archives on Source refresh/compile while frozen Handoff snapshots remain unchanged",
+          "status": "passed",
+          "durationMilliseconds": 27.351599999999962
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation keeps sensitive literal historical text local and applies existing redaction only to derived context",
+          "status": "passed",
+          "durationMilliseconds": 23.700400000000172
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation survives existing database migration and restart with policy/metadata/content unchanged",
+          "status": "passed",
+          "durationMilliseconds": 91.50700000000006
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation does not create phantom captures on transaction interruption; retry after durable commit is idempotent",
+          "status": "passed",
+          "durationMilliseconds": 21.111699999999928
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation keeps History out of project export and rejects forged capture provenance",
+          "status": "passed",
+          "durationMilliseconds": 24.734899999999925
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation bounds imports, rejects remote identity and capabilities rather than inferring official sessions",
+          "status": "passed",
+          "durationMilliseconds": 28.512800000000425
+        }
+      ]
+    }
+  ]
+}

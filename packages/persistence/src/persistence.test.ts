@@ -37,12 +37,15 @@ describe('Gate 1 migrations', () => {
 
     expect(names).toEqual([
       'activity_events',
+      'archive_capture_policy',
+      'archive_metadata_audit',
       'browser_observations',
       'browser_policies',
       'browser_sessions',
       'bundle_references',
       'canvas_documents',
       'connections',
+      'conversation_archive',
       'conversation_sessions',
       'diagrams',
       'executable_checklist_items',

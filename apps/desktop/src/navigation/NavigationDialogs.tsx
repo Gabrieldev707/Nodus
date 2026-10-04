@@ -7,10 +7,15 @@ export function NavigationDialog({ title, onClose, children }: { title: string; 
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const previous = document.activeElement; const element = dialog.current!
+    const parentModal = element.parentElement?.closest<HTMLElement>('[role="dialog"]')
     element.showModal()
-    return () => { element.close(); if (previous instanceof HTMLElement && previous.isConnected) previous.focus() }
+    return () => {
+      element.close()
+      if (previous instanceof HTMLElement && previous !== document.body && previous.isConnected && !previous.matches(':disabled') && !previous.closest('[inert]')) previous.focus()
+      else if (parentModal?.isConnected && !parentModal.closest('[inert]')) parentModal.focus()
+    }
   }, [])
-  return <dialog ref={dialog} className="navigation-dialog" aria-label={title} onCancel={event => { event.preventDefault(); onClose() }}>
+  return <dialog ref={dialog} className="navigation-dialog" aria-label={title} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }} onCancel={event => { event.preventDefault(); onClose() }}>
     <header><h2>{title}</h2><button type="button" className="icon-button" aria-label={`Close ${title}`} onClick={onClose}><X /></button></header>{children}
   </dialog>
 }

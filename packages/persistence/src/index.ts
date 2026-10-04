@@ -6,3 +6,5 @@ export * from './navigation-repository.js'
 export * from './canvas-structure-repository.js'
 export * from './ev12-repositories.js'
 export * from './project-bundle-repository.js'
+
+export * from './archive-repository.js'

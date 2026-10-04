@@ -1,3 +1,4 @@
+import { ConversationArchiveCapture } from '../history/CaptureControls.js'
 import type { Terminal as XtermTerminalInstance } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
 import type { BrowserObservation, BrowserSession, Diagram, Note, TerminalSession, WorkspaceEntry } from '@nodus/domain'
@@ -161,7 +162,8 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
         <button type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />Capture settings</button>
       </header>
       <label className="conversation-provider-choice">Provider<select aria-label="Provider association" value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">Local capture only</option><option value="chatgpt">ChatGPT · external browser</option><option value="claude">Claude · external browser</option><option value="gemini">Gemini · external browser</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} · local label only</option> : null}</select></label>
-      <ProviderSurfaceControls provider={provider} />
+      <div className="conversation-provider-history"><ProviderSurfaceControls provider={provider} />
+      <ConversationArchiveCapture projectId={data.projectId} nodeId={id} provider={provider} content={selection} eligibleEvent={`${sourceReceipt ?? ''}:${receipt ?? ''}`} /></div>
       {contextOpen ? <aside className="conversation-focus__context" id={`conversation-context-${id}`} aria-label="Conversation capture settings">
         <label><span>Instruction</span><input aria-label="Conversation capture instruction" onChange={event => setInstruction(event.target.value)} value={instruction} /></label>
         <label><span>Destination</span><select aria-label="Conversation capture destination" onChange={event => setDestinationId(event.target.value)} value={destinationId}><option value="">No eligible destination</option>{destinations.map(destination => <option key={destination.id} value={destination.id}>{destination.title} · {destination.type.toLowerCase()}</option>)}</select></label>

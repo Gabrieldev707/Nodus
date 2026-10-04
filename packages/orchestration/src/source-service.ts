@@ -53,8 +53,8 @@ class SourceResolutionError extends Error {
 const MAX_ITEM_BYTES = 2_000_000
 const MAX_TOTAL_BYTES = 10_000_000
 const PAYLOAD_ARTIFACT_THRESHOLD = 256 * 1024
-const untrustedTypes = new Set<SourceType>(['WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
-const capturedTypes = new Set<SourceType>(['GIT_COMMIT', 'RUN_RESULT', 'CONVERSATION_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
+const untrustedTypes = new Set<SourceType>(['CAPTURED_TRANSCRIPT_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
+const capturedTypes = new Set<SourceType>(['CAPTURED_TRANSCRIPT_SELECTION', 'GIT_COMMIT', 'RUN_RESULT', 'CONVERSATION_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
 
 function stableValue(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(stableValue)
@@ -124,6 +124,7 @@ export class SourceService {
     readonly handoffs: HandoffService
     readonly events: EventBus
     readonly artifactsRoot: string
+    readonly verifyArchiveSource?: (projectId: string, metadata: Readonly<Record<string, unknown>>, content?: string) => void
     readonly createId?: () => string
     readonly clock?: () => string
   }) {
@@ -134,6 +135,7 @@ export class SourceService {
   async create(input: CreateSourceInput): Promise<Source> {
     const value = createSourceInputSchema.parse(input)
     this.project(value.projectId)
+    if (value.type === 'CAPTURED_TRANSCRIPT_SELECTION') this.verifyArchive(value.projectId, value.metadata, value.content)
     if (value.locator.path) this.assertRelativePath(value.locator.path)
     const locator = Object.fromEntries(Object.entries(value.locator).filter(([, item]) => item !== undefined)) as SourceLocator
     const identityKey = sha256(`${value.type}\n${value.origin}\n${stableJson(locator)}`)
@@ -247,8 +249,9 @@ export class SourceService {
           id: source.id, type: this.contextType(source.type), ordinal: selections.length, included: true, content,
           contentSha256: sha256(content),
           source: {
+            ...(source.type === 'CAPTURED_TRANSCRIPT_SELECTION' ? source.metadata : {}),
             sourceId: source.id, sourceType: source.type, origin: source.origin,
-            pathOrUrl: resolved.pathOrUrl, capturedAt: this.clock(), selectedRange: source.locator.range ?? null,
+            pathOrUrl: resolved.pathOrUrl, capturedAt: source.type === 'CAPTURED_TRANSCRIPT_SELECTION' ? source.metadata['capturedAt'] : this.clock(), selectedRange: source.locator.range ?? null,
             gitRevision: resolved.revision, inclusionReason: 'USER_SELECTED', trust: source.trust,
             executable: false, referenceMode: source.referenceMode,
             changedSinceCapture: source.baselineSha256 !== null && source.baselineSha256 !== currentSha256,
@@ -280,7 +283,15 @@ export class SourceService {
     return type
   }
 
+  private verifyArchive(projectId: string, metadata: Readonly<Record<string, unknown>>, content?: string): void {
+    try {
+      if (!this.dependencies.verifyArchiveSource) throw new Error('Archive integration unavailable')
+      this.dependencies.verifyArchiveSource(projectId, metadata, content)
+    } catch { throw new SourceResolutionError('SOURCE_CORRUPT', 'Referenced archive is missing or corrupt; Source cannot compile') }
+  }
+
   private async resolve(source: Source): Promise<Resolution> {
+    if (source.type === 'CAPTURED_TRANSCRIPT_SELECTION') this.verifyArchive(source.projectId, source.metadata)
     if (source.payload !== null || source.payloadArtifact) {
       const content = source.payloadArtifact ? await readFile(this.resolveArtifact(source.payloadArtifact, 'source-payloads'), 'utf8') : source.payload!
       if (source.payloadSha256 && sha256(content) !== source.payloadSha256) throw new SourceResolutionError('SOURCE_CORRUPT', `Source payload hash mismatch: ${source.id}`)

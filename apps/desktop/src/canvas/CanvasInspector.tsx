@@ -16,7 +16,7 @@ import { useModalFocus } from '../accessibility/useModalFocus.js'
 import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 import { StatusLabel } from '../appearance/StatusLabel.js'
 
-export function CanvasInspector({ projectId, onClose, flush, onExecute }: { projectId: string; onClose: () => void; flush: () => Promise<void>; onExecute: (request: ExecuteWithSource) => void }) {
+export function CanvasInspector({ projectId, onClose, flush, onExecute, visible = true }: { visible?: boolean; projectId: string; onClose: () => void; flush: () => Promise<void>; onExecute: (request: ExecuteWithSource) => void }) {
   const editor = useEditor()
   const id = useEditorSlice(state => state.inspectorId)
   const pinned = useEditorSlice(state => state.inspectorPinned)
@@ -43,7 +43,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute }: { proj
   const editable = mode === 'EDIT'
   const presentation = inspectorPresentation(workspaceWidth, width)
   const spatial = useSpatialNavigation()
-  useModalFocus(panel, Boolean(id && (node || edge) && !presentation.reservesCanvas && !spatial?.overlayActive))
+  useModalFocus(panel, Boolean(visible && id && (node || edge) && !presentation.reservesCanvas && !spatial?.overlayActive))
   const execute = (request: ExecuteWithSource) => onExecute({ ...request, onStarted: onClose })
   const resize = (next: number) => setWidth(Math.max(presentation.minWidth, Math.min(presentation.maxWidth, next)))
   const finishResize = () => {

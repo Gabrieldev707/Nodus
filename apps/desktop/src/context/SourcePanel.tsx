@@ -12,7 +12,7 @@ const types: readonly SourceType[] = [
 const sourceOrigins: Readonly<Record<SourceType, string>> = {
   FILE: 'workspace', FOLDER: 'workspace', NOTE: 'note', DIAGRAM: 'diagram',
   GIT_STATUS: 'repository', GIT_DIFF: 'repository', GIT_COMMIT: 'repository', RUN_RESULT: 'run',
-  CONVERSATION_SELECTION: 'conversation', WEB_SOURCE: 'browser', DOCUMENTATION_URL: 'documentation',
+  CAPTURED_TRANSCRIPT_SELECTION: 'archive', CONVERSATION_SELECTION: 'conversation', WEB_SOURCE: 'browser', DOCUMENTATION_URL: 'documentation',
   REPOSITORY_REFERENCE: 'repository', EXTERNAL_INTEGRATION: 'external',
 }
 const sourceStates: Readonly<Record<SourceInspection['status'], string>> = {

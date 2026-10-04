@@ -14,3 +14,5 @@ export * from './notification.js'
 export * from './permission.js'
 export * from './recovery.js'
 export * from './project-bundle.js'
+
+export * from './conversation-archive.js'

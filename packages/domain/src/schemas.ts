@@ -55,13 +55,13 @@ export const terminalWriteInputSchema = z.object({
 })
 
 export const contextItemTypeSchema = z.enum([
-  'USER_INSTRUCTION', 'CONVERSATION_SELECTION', 'NOTE', 'FILE', 'FILE_REFERENCE',
+  'USER_INSTRUCTION', 'CONVERSATION_SELECTION', 'CAPTURED_TRANSCRIPT_SELECTION', 'NOTE', 'FILE', 'FILE_REFERENCE',
   'GIT_DIFF', 'GIT_STATUS', 'RUN_RESULT', 'DIAGRAM_EXPORT',
 ])
 
 export const sourceTypeSchema = z.enum([
   'FILE', 'FOLDER', 'NOTE', 'DIAGRAM', 'GIT_STATUS', 'GIT_DIFF', 'GIT_COMMIT', 'RUN_RESULT',
-  'CONVERSATION_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'REPOSITORY_REFERENCE', 'EXTERNAL_INTEGRATION',
+  'CONVERSATION_SELECTION', 'CAPTURED_TRANSCRIPT_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'REPOSITORY_REFERENCE', 'EXTERNAL_INTEGRATION',
 ])
 
 const sourceLineRangeSchema = z.object({
@@ -89,7 +89,7 @@ const sourceLocatorSchema = z.object({
 const sourceOrigins = {
   FILE: 'workspace', FOLDER: 'workspace', NOTE: 'note', DIAGRAM: 'diagram',
   GIT_STATUS: 'repository', GIT_DIFF: 'repository', GIT_COMMIT: 'repository',
-  RUN_RESULT: 'run', CONVERSATION_SELECTION: 'conversation', WEB_SOURCE: 'browser',
+  CAPTURED_TRANSCRIPT_SELECTION: 'archive', RUN_RESULT: 'run', CONVERSATION_SELECTION: 'conversation', WEB_SOURCE: 'browser',
   DOCUMENTATION_URL: 'documentation', REPOSITORY_REFERENCE: 'repository', EXTERNAL_INTEGRATION: 'external',
 } as const satisfies Record<z.infer<typeof sourceTypeSchema>, string>
 
@@ -121,10 +121,10 @@ export const createSourceInputSchema = z.object({
   if (value.type === 'GIT_COMMIT') require('revision')
   if (value.type === 'RUN_RESULT') require('runId')
   if (value.type === 'WEB_SOURCE' || value.type === 'DOCUMENTATION_URL') require('url')
-  if (value.type === 'CONVERSATION_SELECTION' || value.type === 'REPOSITORY_REFERENCE' || value.type === 'EXTERNAL_INTEGRATION') require('reference')
+  if (value.type === 'CAPTURED_TRANSCRIPT_SELECTION' || value.type === 'CONVERSATION_SELECTION' || value.type === 'REPOSITORY_REFERENCE' || value.type === 'EXTERNAL_INTEGRATION') require('reference')
   if (value.type === 'EXTERNAL_INTEGRATION') require('integrationKind')
   if (value.locator.range && value.type !== 'FILE') context.addIssue({ code: 'custom', path: ['locator', 'range'], message: 'Selected ranges apply only to File Sources' })
-  if (['CONVERSATION_SELECTION', 'WEB_SOURCE', 'EXTERNAL_INTEGRATION'].includes(value.type) && value.content === undefined) {
+  if (['CONVERSATION_SELECTION', 'CAPTURED_TRANSCRIPT_SELECTION', 'WEB_SOURCE', 'EXTERNAL_INTEGRATION'].includes(value.type) && value.content === undefined) {
     context.addIssue({ code: 'custom', path: ['content'], message: `Explicit content is required for ${value.type}` })
   }
 })

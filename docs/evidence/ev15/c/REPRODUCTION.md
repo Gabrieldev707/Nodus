@@ -1,0 +1,13 @@
+# EV15-C reproduction and evidence identity
+
+Baseline: de7ba961ae4ae4b9674c213bea75ae9f590c88ba, branch codex/ev14-full-regression-product-audit. Windows host, installed Node/TypeScript/Vite/Vitest/Playwright/Electron used directly; no install or baseline dist overwrite.
+
+Run the 10 source test files listed in UNIT_RESULTS.json with the installed Vitest CLI and repository config. The latest archive test file includes 11 tests; the aggregate is 45. Check apps/desktop/tsconfig.electron.json and tsconfig.json using the installed tsc, separate outDir/build-info paths. Lint changed/new TS/TSX/CTS with --max-warnings=0.
+
+Build copies package.json and fresh dist for domain/events/persistence/terminal-runtime/orchestration/graphql/core into a separate desktop runtime, links installed third-party dependencies (including package-level GraphQL dependencies), compiles Electron separately and runs Vite with development package export conditions. Validation-build.mjs records the corrected recipe; validation-vite.config.mts is the actual config. Scripts are host-bound execution evidence, not a portable installer: adjust repo/work/profile paths deliberately when rerunning elsewhere. Source tests in the repo are portable relative to its existing toolchain.
+
+Native harness uses Playwright _electron on the separate runtime, dedicated user-data-dir and NODUS_DATA_PATH, fixture workspace with its own git init, no production database. For the human lane provide a private human-response.private.txt from explicit user input; it is intentionally absent from Git. Primary/policy/quality continuation scripts reuse that exact fixture and retained successful results; they are not all independent fresh-run entrypoints. Final-smoke requires dense fixture seeded by quality. Recovery is its own synthetic profile; pending worker deliberately runs an uncommitted transaction only there. Never point damage tests at production storage.
+
+Final successful lanes and aggregation: primary 15, quality 13, recovery 7, final-smoke 4 = 39 native assertions. Earlier failures and repairs are listed in ATTEMPTS.md. Real browser launch is OS dispatch only; no DOM/login/history access. Native staging close is pre-Save; pending write kill belongs to the separate SQLite worker.
+
+Screenshots contain only empty/synthetic records and public product labels. The human transcript and all SQLite/WAL/profile files are excluded. 100 IPC-seeded entries are setup rather than 100 UI actions. Timings are single-run UX diagnostics, never formal acceptance. Source manifest/range proof is in native-final-smoke and core tests.

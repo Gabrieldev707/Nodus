@@ -1,4 +1,4 @@
-export type PrimaryView = 'canvas' | 'usage' | 'github' | 'integrations'
+export type PrimaryView = 'canvas' | 'history' | 'usage' | 'github' | 'integrations'
 
 interface HeaderProject {
   readonly name: string
@@ -10,5 +10,5 @@ export function primaryHeader(view: PrimaryView, project: HeaderProject | null, 
     eyebrow: sessionTitle ? `Local project · ${sessionTitle}` : 'Local project',
     title: project?.name ?? 'Nodus',
   }
-  return { eyebrow: 'General', title: view === 'github' ? 'GitHub' : view === 'integrations' ? 'Integrations' : 'Usage' }
+  return { eyebrow: 'General', title: view === 'history' ? 'History' : view === 'github' ? 'GitHub' : view === 'integrations' ? 'Integrations' : 'Usage' }
 }

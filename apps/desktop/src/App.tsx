@@ -1,3 +1,5 @@
+import { HistoryView } from './history/HistoryView.js'
+import { CapturePolicyControl } from './history/CaptureControls.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { addFavorite, removeFavorite, spatialTargetKey, type NotificationDeepLink, type SpatialTarget } from '@nodus/domain'
 import { Bell, Boxes, Heart, Pin, Plus, Search, ShieldCheck } from 'lucide-react'
@@ -36,8 +38,8 @@ export function App() {
   const [canvasCommands, setCanvasCommands] = useState<Command[]>([])
   const latestNavigation = useRef(navigation)
   latestNavigation.current = navigation
-  const [view, setView] = useState<'canvas' | 'usage' | 'github' | 'integrations'>('canvas')
-  const [dialog, setDialog] = useState<'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | 'environment' | 'notifications' | 'notification-settings' | 'permissions' | 'transfer' | 'execute' | null>(null)
+  const [view, setView] = useState<'canvas' | 'history' | 'usage' | 'github' | 'integrations'>('canvas')
+  const [dialog, setDialog] = useState<'history-settings' | 'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | 'environment' | 'notifications' | 'notification-settings' | 'permissions' | 'transfer' | 'execute' | null>(null)
   const [executeRequest, setExecuteRequest] = useState<ExecuteWithSource | null>(null)
   const [runHandle, setRunHandle] = useState<StructuredRunHandle | null>(null)
   const [revealNode, setRevealNode] = useState<{ readonly id: string; readonly request: number; readonly focus?: boolean } | null>(null)
@@ -95,6 +97,8 @@ export function App() {
     { id: 'view.notifications', title: 'Notifications', scope: 'Global', description: 'Unread work outcomes and action-required events', aliases: ['alerts', 'center'], run: () => setDialog('notifications') },
     { id: 'view.permissions', title: 'Permission Center', scope: 'Global', description: 'Pending requests, recent decisions and scoped policies', aliases: ['allow', 'deny', 'security'], run: () => { setPermissionHighlight(null); setDialog('permissions') } },
     { id: 'sidebar.toggle', title: collapsed ? 'Expand sidebar' : 'Collapse sidebar', scope: 'Global', enabled: () => !narrow, run: () => navigation.preferences({ collapsed: !collapsed }) },
+    { id: 'settings.history', title: 'History capture', scope: 'Global', description: 'Off, Ask or Always for explicit eligible local activity', run: () => setDialog('history-settings') },
+    { id: 'view.history', title: 'History', scope: 'Global', description: 'Explicit captured transcripts and new continuation context', run: () => setView('history') },
     { id: 'view.usage', title: 'Usage', scope: 'Global', run: () => setView('usage') },
     { id: 'project.environment', title: 'Project environment', scope: 'Project', description: 'Repository, managed processes and durable Activity', enabled: () => Boolean(project), run: () => setDialog('environment') },
     structuredRunCommand(() => Boolean(project), () => openExecuteWith()),
@@ -173,12 +177,14 @@ export function App() {
           {recovery?.summary?.recovered ? <span className="recovery-notice" role="status">Workspace recovered · {recovery.summary.runs} task(s) interrupted <button type="button" onClick={() => { setRecovery(null); setEnvironmentActivityId('recovery-summary'); setDialog('environment') }}>View Activity</button><button type="button" aria-label="Dismiss recovery notice" onClick={() => setRecovery(null)}>Dismiss</button></span> : null}
         </div>
         <div className="navigation-content" inert={navigation.busy}>
-          {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>Open a project</strong><span>A local folder becomes your workspace.</span><button type="button" onClick={() => execute('project.open')}>Open project folder</button></section> : null}
+          {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace visible={view === 'canvas'} key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>Open a project</strong><span>A local folder becomes your workspace.</span><button type="button" onClick={() => execute('project.open')}>Open project folder</button></section> : null}
+          {view === 'history' ? <HistoryView projects={navigation.snapshot?.projects ?? []} currentProjectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
           {view === 'usage' ? <UsageView projectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
           {view === 'github' || view === 'integrations' ? <section className="navigation-info"><h2>{view === 'github' ? 'GitHub integration is not connected' : 'Integrations'}</h2><p>{view === 'github' ? 'GitHub integration remains pending in original Gate 10. Opening this surface does not authenticate, inspect accounts or publish anything.' : 'Local shell and the existing official Codex adapter remain available through project execution. No provider availability or authentication check has been performed here.'}</p><p>External integration setup is outside this navigation gate.</p><button type="button" onClick={() => setView('canvas')}>Return to Canvas</button></section> : null}
         </div>
       </section>
     </main>
+    {dialog === 'history-settings' ? <NavigationDialog title="History capture settings" onClose={close}><CapturePolicyControl /></NavigationDialog> : null}
     {dialog === 'appearance' ? <AppearanceSettings settings={appearance.settings} onChange={appearance.update} error={appearance.error} onClose={close} onSearch={() => setDialog('settings-search')} /> : null}
     {dialog === 'commands' || dialog === 'settings-search' ? <CommandDialog registry={registry} settingsOnly={dialog === 'settings-search'} onClose={close} onRun={id => { close(); execute(id) }} /> : null}
     {dialog === 'profile' && navigation.snapshot ? <ProfileDialog profile={navigation.snapshot.preferences.profile} onClose={close} onSave={async profile => { if (await navigation.preferences({ profile })) close() }} /> : null}

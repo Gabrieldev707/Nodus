@@ -1,3 +1,4 @@
+import { registerArchiveIpc } from './archive-ipc.js'
 import { createCoreApplication, type CoreApplication } from '@nodus/core'
 import { app, BrowserWindow, dialog, ipcMain, Notification, shell, type IpcMainInvokeEvent } from 'electron'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
@@ -61,6 +62,7 @@ let disposeAppearanceIpc: (() => void) | null = null
 let disposeNavigationIpc: (() => void) | null = null
 let disposeCanvasStructureIpc: (() => void) | null = null
 let disposeTerminalIpc: (() => void) | null = null
+let disposeArchiveIpc: (() => void) | null = null
 let disposeConversationIpc: (() => void) | null = null
 let disposeExecutionIpc: (() => void) | null = null
 let disposeEnvironmentIpc: (() => void) | null = null
@@ -194,6 +196,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
     observe: (projectId, nodeId, sessionId) => { const { application } = terminalScope(projectId, nodeId, sessionId); return application.terminals.outputStream(sessionId) },
   }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeConversationIpc?.()
+  disposeArchiveIpc?.()
+  disposeArchiveIpc = registerArchiveIpc(ipcMain, requireCore().archive, event => (event as IpcMainInvokeEvent).sender === window.webContents && (event as IpcMainInvokeEvent).senderFrame === window.webContents.mainFrame)
   disposeConversationIpc = registerConversationIpc(ipcMain, {
     capture: (input) => requireCore().conversationNodes.capture(input),
   }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
@@ -249,6 +253,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeCanvasStructureIpc = null
       disposeTerminalIpc?.()
       disposeTerminalIpc = null
+      disposeArchiveIpc?.()
+      disposeArchiveIpc = null
       disposeConversationIpc?.()
       disposeConversationIpc = null
       disposeExecutionIpc?.()
@@ -367,6 +373,8 @@ app.on('before-quit', (event) => {
       disposeContextIpc = null
       disposeTerminalIpc?.()
       disposeTerminalIpc = null
+      disposeArchiveIpc?.()
+      disposeArchiveIpc = null
       disposeConversationIpc?.()
       disposeConversationIpc = null
       shutdownComplete = true

@@ -1,3 +1,4 @@
+import { ArchiveService } from './archive-service.js'
 import { randomUUID } from 'node:crypto'
 import { readFile, stat } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
@@ -45,6 +46,7 @@ import {
   type NotificationPresentationPort,
 } from '@nodus/orchestration'
 import {
+  ArchiveRepository,
   ActivityRepository,
   BrowserSessionRepository,
   BrowserPolicyRepository,
@@ -120,6 +122,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const database = openNodusDatabase(options.databasePath)
   const events = new EventBus()
   const repositories = {
+    archives: new ArchiveRepository(database),
     projects: new ProjectRepository(database.db),
     browsers: new BrowserSessionRepository(database.db),
     browserPolicies: new BrowserPolicyRepository(database.db),
@@ -241,9 +244,11 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const sources = new SourceService({
     projects: repositories.projects, sources: repositories.sources, notes: repositories.notes,
     diagrams: repositories.diagrams, results: repositories.results, git: new GitService(),
+    verifyArchiveSource: (projectId, metadata, content) => archive.verifySource(projectId, metadata, content),
     exportDiagram: (diagram) => contextSurfaces.exportDiagram(diagram), handoffs: handoffService, events,
     artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), clock, createId,
   })
+  const archive = new ArchiveService({ store: repositories.archives, projects: repositories.projects, nodes: repositories.nodes, sources, handoffs: handoffService, clock })
   const runService = new RunService({
     runs: repositories.runs,
     results: repositories.results,
@@ -900,6 +905,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     codex,
     handoffService,
     conversationBridge,
+    archive,
     conversationNodes,
     canvasService,
     canvasStructure,

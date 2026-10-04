@@ -1,0 +1,1542 @@
+NODUS — EV15-C
+HISTORY / CONVERSATION ARCHIVE
+EXPLICIT CAPTURE + IMMUTABLE TRANSCRIPTS + TRUTHFUL CONTINUATION
+
+Current status:
+
+EV15 = OPEN
+
+EV15-A =
+COMPLETE_PLAN_ONLY
+
+EV15-B =
+PASS
+
+EV15-C =
+NOT_STARTED
+
+Latest EV15-B commit:
+
+de7ba961ae4ae4b9674c213bea75ae9f590c88ba
+
+Branch:
+
+codex/ev14-full-regression-product-audit
+
+Expected:
+
+ahead/behind = 0 / 0
+tracked worktree = clean
+
+EV14 remains frozen:
+
+OPEN / BLOCKED_BY_BENCHMARK_ENVIRONMENT
+
+Do NOT reopen EV14 performance work.
+
+============================================================
+1. EV15-C PURPOSE
+============================================================
+
+Implement and validate deterministic:
+
+HISTORY / CONVERSATION ARCHIVE
+
+for explicit user-owned captures.
+
+This is NOT:
+
+remote provider history sync
+
+ChatGPT history scraping
+
+Claude history scraping
+
+Gemini history scraping
+
+automatic browser harvesting
+
+automatic CLI transcript harvesting
+
+semantic memory
+
+RAG
+
+embedding search
+
+The archive contains only content explicitly captured/imported by the user or
+created by Nodus-owned execution paths where capture policy allows it.
+
+============================================================
+2. CORE PRINCIPLE
+============================================================
+
+Separate permanently:
+
+CAPTURED_TRANSCRIPT
+
+from:
+
+CONTINUATION_CONTEXT
+
+Captured Transcript:
+
+immutable historical record
+
+Continuation Context:
+
+new deterministic compilation derived from explicit selected historical
+material
+
+Never mutate a historical transcript to create continuation context.
+
+============================================================
+3. EV15-B ARCHITECTURE IS AUTHORITATIVE
+============================================================
+
+Current provider model:
+
+ChatGPT / Claude / Gemini open in the system's external browser.
+
+Provider owns:
+
+authentication
+remote account
+remote conversation
+remote history
+remote session state
+
+Nodus owns only:
+
+local draft
+explicit pasted/captured content
+Sources
+Handoffs
+local metadata
+archive entries
+
+Do NOT reintroduce an embedded provider BrowserWindow.
+
+Do NOT invent remote session state.
+
+============================================================
+4. HISTORY PRODUCT MODEL
+============================================================
+
+User-facing name:
+
+History
+
+Internal concept:
+
+Conversation Archive
+
+Do NOT create a generic top-level "Sessions" page.
+
+History may appear as:
+
+sidebar/navigation destination
+
+contextual panel
+
+searchable archive surface
+
+node-related history entry
+
+depending on current Nodus navigation architecture.
+
+Preserve existing sidebar principles.
+
+============================================================
+5. ARCHIVE SOURCES
+============================================================
+
+Support deterministic source kinds.
+
+At minimum model:
+
+CHATGPT_WEB
+
+CLAUDE_WEB
+
+GEMINI_WEB
+
+CODEX_CLI
+
+CLAUDE_CODE
+
+TERMINAL
+
+NODUS_CONVERSATION
+
+MANUAL_IMPORT
+
+Only implement capture paths actually supported now.
+
+A source enum does not imply an integration exists.
+
+============================================================
+6. CAPTURE POLICY
+============================================================
+
+Implement explicit capture policy:
+
+Off
+Ask
+Always
+
+Default:
+
+Off
+
+unless existing approved UX evidence strongly supports Ask.
+
+Human must always understand whether capture is occurring.
+
+Definitions:
+
+OFF:
+nothing archived automatically
+
+ASK:
+Nodus asks before eligible capture
+
+ALWAYS:
+eligible Nodus-owned events may archive automatically according to explicit
+user configuration
+
+For external browser providers, "Always" must NOT mean scraping remote pages.
+
+Only content explicitly brought into Nodus is eligible.
+
+============================================================
+7. CAPTURE VISIBILITY
+============================================================
+
+Capture state must be visible.
+
+Examples:
+
+Capture off
+
+Ask before saving
+
+Auto-save eligible Nodus activity
+
+Captured
+
+Not archived
+
+Do not perform silent capture.
+
+============================================================
+8. CAPTURED TRANSCRIPT ENTITY
+============================================================
+
+Design a durable immutable transcript/archive entity.
+
+Suggested fields, refine from repository conventions:
+
+id
+
+projectId
+
+sourceKind
+
+title
+
+createdAt
+
+capturedAt
+
+version
+
+contentHash
+
+contentLength
+
+captureMethod
+
+providerId if applicable
+
+originNodeId if applicable
+
+runId if applicable
+
+handoffId if applicable
+
+officialRemoteSessionId if VERIFIED and officially supported
+
+officialRemoteSessionIdStatus
+
+relatedFiles
+
+relatedCommit
+
+relatedRun
+
+relatedSourceIds
+
+metadataVersion
+
+content storage reference
+
+Do not add fields merely because they are possible.
+
+============================================================
+9. IMMUTABILITY
+============================================================
+
+Once an archive record is finalized:
+
+historical content must be immutable.
+
+Allowed operations may include:
+
+rename local display title
+
+pin
+
+tag if tags already fit architecture
+
+link related entities
+
+archive/unarchive visibility state
+
+delete through explicit destructive action if product policy permits
+
+But do NOT rewrite captured content.
+
+If metadata mutation is allowed:
+
+preserve audit/version semantics.
+
+============================================================
+10. CONTENT HASH
+============================================================
+
+Every finalized captured transcript must bind:
+
+canonical content
+
+contentHash
+
+capture metadata
+
+version
+
+Hash semantics must be deterministic.
+
+Verify on read where appropriate.
+
+Corrupted content must not silently compile into context.
+
+============================================================
+11. RAW VS NORMALIZED CONTENT
+============================================================
+
+Decide explicitly whether archive preserves:
+
+raw imported text
+
+normalized canonical text
+
+or both.
+
+Do not destroy important code/Markdown formatting through normalization.
+
+At minimum preserve:
+
+paragraphs
+
+Markdown source
+
+code fences
+
+line breaks
+
+whitespace relevant to code
+
+============================================================
+12. EXTERNAL PROVIDER CAPTURE
+============================================================
+
+For ChatGPT / Claude / Gemini:
+
+the provider opens externally.
+
+User explicitly copies/pastes/selects content into Nodus.
+
+Archive metadata may say:
+
+sourceKind = CHATGPT_WEB
+
+captureMethod = EXPLICIT_USER_PASTE
+
+provider = chatgpt
+
+But:
+
+authentication = UNKNOWN
+
+remoteSessionId = null
+
+remoteHistorySynced = false
+
+unless there is separately verified official support.
+
+Do not infer remote identity from pasted text.
+
+============================================================
+13. NODUS CONVERSATION CAPTURE
+============================================================
+
+Existing local Conversation capture may archive explicit capture content.
+
+Preserve distinction between:
+
+local Conversation node visual/draft state
+
+and
+
+immutable archive record.
+
+Creating a Conversation node does not automatically create archive history.
+
+============================================================
+14. CLI CAPTURE BOUNDARY
+============================================================
+
+Codex / Claude Code / Terminal archive integration must be capability-gated.
+
+EV15-C MAY prepare archive primitives for:
+
+CODEX_CLI
+CLAUDE_CODE
+TERMINAL
+
+But official CLI resume/session capability remains EV15-D.
+
+Do not invent official CLI session IDs.
+
+Current PID-derived IDs remain local runtime IDs only.
+
+============================================================
+15. ARCHIVE UI
+============================================================
+
+Create a useful History surface.
+
+It should support:
+
+browse chronological history
+
+search
+
+filter by source
+
+filter by project
+
+filter by provider/runtime type
+
+pin
+
+open entry
+
+inspect provenance
+
+select content
+
+Use as Source
+
+Add to Handoff
+
+Continue / Send To only when supported and truthfully labeled
+
+Do not make it an admin dashboard.
+
+============================================================
+16. HISTORY ENTRY VIEW
+============================================================
+
+Opening an archive record should show:
+
+title
+
+source
+
+timestamp
+
+capture method
+
+immutable content
+
+related project
+
+related run/files/commit where available
+
+provenance
+
+hash/integrity state in secondary detail
+
+actions
+
+Content should dominate.
+
+Do not foreground raw internal IDs unless requested.
+
+============================================================
+17. SEARCH
+============================================================
+
+Use deterministic local search.
+
+Preferred:
+
+SQLite FTS / existing local deterministic search
+
+No embeddings.
+
+No semantic vector search.
+
+No hidden AI ranking.
+
+Search should operate on:
+
+title
+
+content
+
+source
+
+safe metadata
+
+============================================================
+18. TRANSCRIPT SELECTION
+============================================================
+
+User must be able to select all or part of a historical transcript.
+
+Selection should produce deterministic range/provenance.
+
+Support where practical:
+
+whole transcript
+
+line range
+
+explicit text range
+
+selected message/block if a reliable structure exists
+
+Do not fabricate message boundaries from plain imported text.
+
+============================================================
+19. NEW CONTEXT TYPE
+============================================================
+
+Introduce the missing deterministic context primitive:
+
+CAPTURED_TRANSCRIPT_SELECTION
+
+Do NOT overload:
+
+CONVERSATION_SELECTION
+
+if archive provenance semantics differ.
+
+Define exact schema.
+
+Suggested provenance includes:
+
+archiveId
+
+archiveVersion
+
+contentHash
+
+selected range
+
+selectionHash
+
+sourceKind
+
+captureMethod
+
+projectId
+
+============================================================
+20. CONTINUATION CONTEXT
+============================================================
+
+Continuation Context must be compiled from explicit selections.
+
+It may contain:
+
+USER_INSTRUCTION
+
+CAPTURED_TRANSCRIPT_SELECTION
+
+NOTE
+
+FILE
+
+FILE_REFERENCE
+
+GIT_DIFF
+
+GIT_STATUS
+
+RUN_RESULT
+
+DIAGRAM_EXPORT
+
+existing supported context items
+
+Compilation remains deterministic.
+
+No hidden summarization.
+
+No AI-selected history.
+
+============================================================
+21. CONTINUE ACTION
+============================================================
+
+History may expose:
+
+Continue
+
+but its semantics MUST be truthful.
+
+Possible outcomes:
+
+A.
+OFFICIAL_RESUME_AVAILABLE
+→ official provider/CLI resume may be used later by the supported adapter
+
+B.
+NO_OFFICIAL_RESUME
+→ create a NEW session using explicitly compiled continuation context
+
+The UI must distinguish these.
+
+Do not label B as "resume same session".
+
+============================================================
+22. EV15-C CURRENT CONTINUATION LIMIT
+============================================================
+
+Because official Codex/Claude Code resume capability has not yet been verified:
+
+EV15-C should implement:
+
+Continue as new context
+
+Use as Source
+
+Add to Handoff
+
+Prepare officialSessionIdentity slots
+
+It should NOT claim:
+
+Resume Codex
+
+Resume Claude Code
+
+until EV15-D verifies official CLI capability.
+
+============================================================
+23. OFFICIAL SESSION ID MODEL
+============================================================
+
+Add an official session identity field only if schema design requires it.
+
+It must include status such as:
+
+UNAVAILABLE
+
+UNVERIFIED
+
+VERIFIED_OFFICIAL
+
+Do not store:
+
+PID
+
+local run ID
+
+URL fragment
+
+browser title
+
+as official provider session ID.
+
+============================================================
+24. RELATIONSHIPS
+============================================================
+
+Where deterministic links exist, archive entries may reference:
+
+project
+
+node
+
+Source
+
+Handoff
+
+Run
+
+terminal record
+
+file
+
+commit
+
+Do not invent relationships based on text similarity.
+
+============================================================
+25. SOURCES INTEGRATION
+============================================================
+
+Implement:
+
+History entry
+→ Use as Source
+
+and:
+
+selected history range
+→ Source
+
+Source must preserve archive provenance.
+
+Refresh semantics for immutable transcript:
+
+normally immutable/stable
+
+If underlying archive integrity fails:
+
+CORRUPT or appropriate existing Source state
+
+Do not mutate Source content because a display title changed.
+
+============================================================
+26. HANDOFF INTEGRATION
+============================================================
+
+Implement:
+
+History selection
+→ Add to Handoff
+
+Preview must show:
+
+included historical selection
+
+source kind
+
+range
+
+provenance
+
+estimatedTokens
+
+No exact token claim.
+
+Historical archive itself remains unchanged.
+
+============================================================
+27. OPEN WITH / SEND TO / USE AS
+============================================================
+
+Where consistent with Nodus interaction architecture:
+
+History actions may use:
+
+Open With
+
+Send To
+
+Use As
+
+Possible supported targets:
+
+Source
+
+Handoff
+
+Conversation local node
+
+Note
+
+Execution context later
+
+Avoid implementing unsupported target actions merely for menu completeness.
+
+============================================================
+28. DELETION POLICY
+============================================================
+
+Define deletion deliberately.
+
+If archive entry can be deleted:
+
+require explicit destructive confirmation.
+
+Determine behavior for dependent:
+
+Sources
+
+Handoffs
+
+context snapshots
+
+Historical immutable Handoffs must not silently mutate.
+
+Existing snapshots should remain immutable even if original archive is later
+deleted, according to existing handoff semantics.
+
+============================================================
+29. IMPORT
+============================================================
+
+Allow bounded manual transcript import if appropriate.
+
+Supported initial formats may be:
+
+plain text
+Markdown
+
+Do not overbuild provider-specific importers.
+
+Import must be explicit.
+
+Record:
+
+MANUAL_IMPORT
+
+plus optional user-selected source/provider label.
+
+Never claim imported file is authenticated provider history.
+
+============================================================
+30. EXPORT
+============================================================
+
+If History participates in .nodus project export:
+
+define deterministic behavior.
+
+Default:
+
+archive content associated with exported project may be included if user
+explicitly chooses or if project portability requires it.
+
+Never export:
+
+provider credentials
+
+browser cookies
+
+remote authentication
+
+OS secrets
+
+Define behavior before implementation.
+
+============================================================
+31. PERSISTENCE
+============================================================
+
+Archive storage must survive:
+
+Nodus restart
+
+project close/reopen
+
+History navigation
+
+Source creation
+
+Handoff creation
+
+No archive record may depend on an active React component.
+
+Use Core/persistence ownership.
+
+Renderer must not directly own DB/files.
+
+============================================================
+32. LARGE TRANSCRIPTS
+============================================================
+
+Test bounded large transcripts.
+
+Avoid loading entire huge archives into global renderer state unnecessarily.
+
+Support:
+
+virtualization/pagination if needed
+
+bounded previews
+
+full content on demand
+
+Search indexing without canvas rerenders
+
+Do not invent arbitrary truncation that changes archived content.
+
+============================================================
+33. CLIPBOARD NORMALIZATION
+============================================================
+
+EV15-B discovered Windows CRLF clipboard variation.
+
+Define canonical archive hashing semantics so:
+
+LF/CRLF transport differences
+
+do not accidentally produce inconsistent archive identity
+
+where normalization is appropriate.
+
+But preserve code/content meaning.
+
+Document exact normalization.
+
+============================================================
+34. DUPLICATE CAPTURE
+============================================================
+
+Determine behavior when identical content is captured twice.
+
+Do not silently merge historical events unless product design explicitly wants
+deduplication.
+
+Same content at different times may be distinct historical captures.
+
+Hash equality does not automatically mean same event.
+
+============================================================
+35. OFF / ASK / ALWAYS TESTS
+============================================================
+
+Test:
+
+OFF:
+eligible local event does not archive
+
+ASK:
+prompt appears
+decline => no archive
+accept => archive
+
+ALWAYS:
+eligible Nodus-owned supported event archives
+
+External browser remote page remains uncaptured until content explicitly
+enters Nodus.
+
+============================================================
+36. SETTINGS
+============================================================
+
+Place capture policy in appropriate Settings scope.
+
+Determine:
+
+global default
+
+project override if supported by settings architecture
+
+precedence
+
+persistence
+
+reset
+
+Do not create a new settings architecture.
+
+============================================================
+37. NOTIFICATIONS
+============================================================
+
+History capture should not spam notifications.
+
+Potential notification only when useful:
+
+capture failed
+
+archive corrupted
+
+import completed for large operation
+
+Do not toast every routine capture unless UX evidence supports it.
+
+============================================================
+38. PERMISSIONS
+============================================================
+
+Manual paste capture needs no fake filesystem permission.
+
+Transcript file import must use existing file permission/security boundaries.
+
+Export follows existing transfer security.
+
+Do not introduce automatic broad filesystem access.
+
+============================================================
+39. SECURITY / PRIVACY
+============================================================
+
+Treat transcript content as potentially sensitive.
+
+Do NOT include real personal transcript content in committed test evidence.
+
+Use synthetic fixtures.
+
+No telemetry upload.
+
+No cloud sync.
+
+No provider credentials.
+
+No hidden background capture.
+
+============================================================
+40. TEST FIXTURES
+============================================================
+
+Create synthetic transcript fixtures including:
+
+Markdown
+
+code fences
+
+long content
+
+Unicode
+
+Portuguese
+
+Windows CRLF
+
+empty lines
+
+large transcript
+
+identical duplicate content
+
+corrupted stored content
+
+missing referenced archive
+
+No real private provider conversations.
+
+============================================================
+41. MIGRATION
+============================================================
+
+If persistence schema changes:
+
+implement explicit migration.
+
+Test:
+
+fresh database
+
+existing EV15-B database
+
+migration
+
+rollback/failure handling where architecture supports it
+
+No destructive reset to make tests pass.
+
+============================================================
+42. RECOVERY
+============================================================
+
+Test interruption scenarios:
+
+capture initiated
+before durable commit
+
+capture committed
+before UI confirmation
+
+app close during import
+
+app restart
+
+SQLite WAL recovery
+
+History must not create phantom entries or duplicate finalized entries.
+
+============================================================
+43. HISTORY ≠ SESSION PAGE
+============================================================
+
+Preserve this UX distinction:
+
+History answers:
+
+"What did I capture / do / use?"
+
+It is not:
+
+"all active sessions"
+
+Do not create generic Session Manager UI.
+
+============================================================
+44. CANVAS RELATIONSHIP
+============================================================
+
+Do NOT require History itself to become a Canvas node type.
+
+Frozen Canvas node types remain:
+
+Conversation
+Terminal
+Note
+Diagram
+Files
+Browser
+
+History is a product/navigation/context surface.
+
+============================================================
+45. CURRENT 5 IMPORTANT FINDINGS
+============================================================
+
+EV15-A findings status after B:
+
+EV15-A-I001 Conversation real provider gap:
+RESOLVED within approved external-browser architecture
+
+EV15-A-I005 browser auth/session assumption:
+RESOLVED by external ownership boundary
+
+Still open:
+
+EV15-A-I002 CLI official resume verification
+→ EV15-D
+
+EV15-A-I003 History/Archive missing
+→ EV15-C CURRENT TARGET
+
+EV15-A-I004 Files viewer/diff parity
+→ EV15-D
+
+EV15-C should primarily close I003.
+
+============================================================
+46. EV15-C TEST MATRIX
+============================================================
+
+Select relevant cases from the 217-case EV15 matrix.
+
+Add narrowly-scoped cases only when implementation introduces behavior not
+already represented.
+
+Do not inflate the matrix artificially.
+
+Every selected case must end as:
+
+PASS
+
+FAIL
+
+BLOCKED
+
+NOT_APPLICABLE
+
+No supported case may remain NOT_RUN at C closure.
+
+============================================================
+47. REQUIRED PRODUCT-USE WORKFLOW
+============================================================
+
+Run at least this real local workflow:
+
+1. choose ChatGPT provider locally
+2. Open in ChatGPT external browser
+3. human obtains/copies a synthetic provider response
+4. paste/capture explicitly in Nodus
+5. archive it
+6. restart Nodus
+7. open History
+8. find the archived item
+9. inspect immutable content/provenance
+10. select a subset
+11. Use as Source
+12. Add to Handoff
+13. inspect deterministic Handoff Preview
+14. verify original archive unchanged
+
+Do NOT require remote provider automation.
+
+============================================================
+48. SECOND WORKFLOW — LOCAL/CLI PREPARATION
+============================================================
+
+Exercise a Nodus-owned/local transcript or synthetic CLI-output archive path
+without claiming official CLI resume.
+
+Archive:
+
+local Conversation capture
+or supported run output
+
+Then:
+
+open History
+select subset
+compile continuation context
+label action clearly as NEW session/context where appropriate
+
+No fake resume.
+
+============================================================
+49. UX AUDIT
+============================================================
+
+Review:
+
+History empty state
+
+dense history state
+
+search
+
+filters
+
+entry view
+
+selection
+
+actions
+
+capture policy controls
+
+Ask prompt
+
+large transcript
+
+narrow width
+
+Light
+
+Graphite
+
+True Black
+
+Content > chrome.
+
+Avoid administrative-table feel where possible.
+
+============================================================
+50. ACCESSIBILITY
+============================================================
+
+Validate:
+
+keyboard navigation
+
+focus order
+
+search
+
+entry opening
+
+selection actions
+
+modal/prompt behavior
+
+screen-reader labels where supported
+
+reduced motion
+
+zoom/narrow layout
+
+No claim of full WCAG certification unless actually performed.
+
+============================================================
+51. PERFORMANCE OBSERVATION
+============================================================
+
+Observe diagnostic UX for:
+
+100 history entries
+
+large transcript
+
+search
+
+entry open
+
+selection
+
+Source creation
+
+Do not turn this into EV14 benchmark acceptance.
+
+No formal FPS/100ms contract replacement.
+
+============================================================
+52. AUTOMATED TESTS
+============================================================
+
+Run relevant:
+
+persistence unit tests
+
+schema/migration tests
+
+archive service tests
+
+hash/integrity tests
+
+FTS/search tests
+
+capture policy tests
+
+Source provenance tests
+
+Handoff integration tests
+
+recovery tests
+
+renderer tests
+
+E2E
+
+typecheck
+
+lint
+
+build
+
+============================================================
+53. AUDITS
+============================================================
+
+Run:
+
+HISTORY_ARCHITECTURE_AUDIT
+
+CAPTURE_POLICY_AUDIT
+
+TRANSCRIPT_IMMUTABILITY_AUDIT
+
+CONTEXT_PROVENANCE_AUDIT
+
+SOURCE_INTEGRATION_AUDIT
+
+HANDOFF_INTEGRATION_AUDIT
+
+PERSISTENCE_AUDIT
+
+RECOVERY_AUDIT
+
+SECURITY_PRIVACY_AUDIT
+
+UX_AUDIT
+
+ACCESSIBILITY_AUDIT
+
+ENGINEERING_AUDIT
+
+GOVERNANCE_AUDIT
+
+REGRESSION_AUDIT
+
+============================================================
+54. EV15-C PASS CRITERIA
+============================================================
+
+EV15-C may PASS only if:
+
+History surface exists
+
+explicit archive capture works
+
+Off/Ask/Always works truthfully
+
+historical transcript immutable
+
+content hashing deterministic
+
+search/filter works
+
+restart persistence works
+
+transcript selection deterministic
+
+CAPTURED_TRANSCRIPT_SELECTION exists where architecture requires
+
+Use as Source works
+
+Add to Handoff works
+
+continuation context remains separate from history
+
+no fake remote session resume exists
+
+external provider ownership boundary preserved
+
+recovery/security tests pass
+
+0 unresolved/unwaived Critical
+
+0 unresolved/unwaived Important
+
+within C scope.
+
+============================================================
+55. VERSIONING
+============================================================
+
+Commit in bounded logical checkpoints.
+
+Do not mix EV15-D CLI/Files work.
+
+Normal pushes only.
+
+No force.
+
+============================================================
+56. STOP
+============================================================
+
+When EV15-C reaches:
+
+PASS
+
+or legitimate:
+
+BLOCKED / NEEDS_HUMAN_DECISION
+
+STOP.
+
+Do NOT begin EV15-D automatically.
+
+============================================================
+57. RETURN
+============================================================
+
+EV15_STATUS
+
+EV15_C_STATUS
+
+HISTORY_ARCHITECTURE
+
+HISTORY_UI_STATUS
+
+ARCHIVE_SCHEMA
+
+ARCHIVE_STORAGE
+
+CAPTURE_POLICY
+
+CAPTURE_POLICY_DEFAULT
+
+EXTERNAL_PROVIDER_CAPTURE_MODEL
+
+LOCAL_CAPTURE_MODEL
+
+CLI_ARCHIVE_PREPARATION
+
+TRANSCRIPT_IMMUTABILITY
+
+CONTENT_HASH_MODEL
+
+CRLF_NORMALIZATION_MODEL
+
+SEARCH_MODEL
+
+FILTER_MODEL
+
+TRANSCRIPT_SELECTION_MODEL
+
+CAPTURED_TRANSCRIPT_SELECTION_STATUS
+
+OFFICIAL_SESSION_ID_MODEL
+
+CONTINUATION_CONTEXT_MODEL
+
+SOURCE_INTEGRATION
+
+HANDOFF_INTEGRATION
+
+DELETE_SEMANTICS
+
+IMPORT_STATUS
+
+EXPORT_STATUS
+
+PERSISTENCE_STATUS
+
+RECOVERY_STATUS
+
+SECURITY_PRIVACY_STATUS
+
+ACCESSIBILITY_STATUS
+
+PERFORMANCE_OBSERVATION
+
+REAL_PRODUCT_WORKFLOW_1
+
+REAL_PRODUCT_WORKFLOW_2
+
+EV15_C_TESTS_SELECTED
+EV15_C_TESTS_RUN
+EV15_C_TESTS_PASS
+EV15_C_TESTS_FAIL
+EV15_C_TESTS_BLOCKED
+EV15_C_TESTS_NOT_APPLICABLE
+
+HISTORY_ARCHITECTURE_AUDIT
+CAPTURE_POLICY_AUDIT
+TRANSCRIPT_IMMUTABILITY_AUDIT
+CONTEXT_PROVENANCE_AUDIT
+SOURCE_INTEGRATION_AUDIT
+HANDOFF_INTEGRATION_AUDIT
+PERSISTENCE_AUDIT
+RECOVERY_AUDIT
+SECURITY_PRIVACY_AUDIT
+UX_AUDIT
+ACCESSIBILITY_AUDIT
+ENGINEERING_AUDIT
+GOVERNANCE_AUDIT
+REGRESSION_AUDIT
+
+FINDINGS
+
+FILES_CHANGED
+
+TESTS
+TYPECHECK
+LINT
+BUILD
+
+SECRET_CHECK
+
+COMMIT
+PUSH_RESULT
+
+BRANCH
+HEAD
+UPSTREAM
+AHEAD_BEHIND
+WORKTREE_STATUS
+
+RECOMMENDED_EV15_D_SCOPE
+
+STOP.
+
+Do not begin EV15-D.

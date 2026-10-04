@@ -136,7 +136,19 @@ CREATE TABLE bundle_references (id TEXT PRIMARY KEY, project_id TEXT NOT NULL RE
 CREATE INDEX bundle_references_project_idx ON bundle_references(project_id, node_id, id);
 `,
 }
-const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration] as const
+const conversationArchiveMigration = {
+  id: '0011_ev15_conversation_archive',
+  sql: `
+CREATE TABLE conversation_archive (id TEXT PRIMARY KEY, request_id TEXT NOT NULL UNIQUE, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, source_kind TEXT NOT NULL, provider_id TEXT, captured_at TEXT NOT NULL, content TEXT NOT NULL, record TEXT NOT NULL, pinned INTEGER NOT NULL DEFAULT 0, metadata_version INTEGER NOT NULL DEFAULT 1);
+CREATE INDEX conversation_archive_project_time_idx ON conversation_archive(project_id,captured_at DESC,id);
+CREATE INDEX conversation_archive_source_idx ON conversation_archive(source_kind,provider_id);
+CREATE TABLE archive_capture_policy (id INTEGER PRIMARY KEY CHECK(id=1), policy TEXT NOT NULL CHECK(policy IN ('OFF','ASK','ALWAYS')));
+INSERT INTO archive_capture_policy VALUES (1,'OFF');
+CREATE TABLE archive_metadata_audit (archive_id TEXT NOT NULL, metadata_version INTEGER NOT NULL, pinned INTEGER NOT NULL, changed_at TEXT NOT NULL, PRIMARY KEY(archive_id,metadata_version));
+CREATE TRIGGER conversation_archive_immutable BEFORE UPDATE OF id,request_id,project_id,title,source_kind,provider_id,captured_at,content,record ON conversation_archive BEGIN SELECT RAISE(ABORT,'Captured transcript is immutable'); END;
+`,
+}
+const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration] as const
 
 export function migrate(database: NodusDatabase): void {
   database.sqlite.exec(

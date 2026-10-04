@@ -51,6 +51,17 @@ const terminal = Object.freeze({
     return () => ipcRenderer.removeListener('nodus:terminal:output', handler)
   },
 })
+const archive = Object.freeze({
+  policy: () => ipcRenderer.invoke('nodus:archive:policy'),
+  setPolicy: (input: unknown) => ipcRenderer.invoke('nodus:archive:set-policy', input),
+  capture: (input: unknown) => ipcRenderer.invoke('nodus:archive:capture', input),
+  list: (input: unknown) => ipcRenderer.invoke('nodus:archive:list', input),
+  read: (input: unknown) => ipcRenderer.invoke('nodus:archive:read', input),
+  pin: (input: unknown) => ipcRenderer.invoke('nodus:archive:pin', input),
+  source: (input: unknown) => ipcRenderer.invoke('nodus:archive:source', input),
+  handoff: (input: unknown) => ipcRenderer.invoke('nodus:archive:handoff', input),
+  continuation: (input: unknown) => ipcRenderer.invoke('nodus:archive:continuation', input),
+})
 const conversation = Object.freeze({ capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
   providerSnapshot: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:snapshot', provider),
   openProvider: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:open', provider),
@@ -146,4 +157,4 @@ const bundle = Object.freeze({
   previewImport: (authorityProjectId: string) => ipcRenderer.invoke('nodus:bundle:preview-import', { projectId: authorityProjectId }),
   importProject: (authorityProjectId: string, sourcePath: string) => ipcRenderer.invoke('nodus:bundle:import', { authorityProjectId, sourcePath }),
 })
-contextBridge.exposeInMainWorld('nodus', Object.freeze({ runtime, canvas, canvasStructure, terminal, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))
+contextBridge.exposeInMainWorld('nodus', Object.freeze({ runtime, archive, canvas, canvasStructure, terminal, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))

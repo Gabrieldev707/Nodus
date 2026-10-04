@@ -20,6 +20,7 @@ function SaveStatus({ flush }: { flush: () => Promise<void> }) {
   return <>{error ? <div className="canvas-error" role="alert">{error}<button type="button" onClick={() => void flush().catch(() => undefined)}>Retry save</button></div> : null}<span className="canvas-save-status" role="status">{saving ? 'Saving…' : dirty ? 'Unsaved changes' : 'Saved locally'}</span></>
 }
 interface Props {
+  readonly visible?: boolean
   readonly project: Project; readonly onCommands: (commands: Command[]) => void
   readonly revealNode?: { readonly id: string; readonly request: number; readonly focus?: boolean } | null
   readonly collapsed: boolean; readonly layouts: readonly WorkspaceLayout[]; readonly favorites: readonly FavoriteReference[]
@@ -32,7 +33,7 @@ function UnifiedDiagramFocus({ projectId, children }: { readonly projectId: stri
   return <DiagramFocusProvider projectId={projectId} {...(spatial ? { onOpen: spatial.enterFocus } : {})}>{children}</DiagramFocusProvider>
 }
 
-export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onCommands, revealNode, collapsed, layouts, favorites, onPreferences, onFocusChange, onExecute }: Props) {
+export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onCommands, revealNode, collapsed, layouts, favorites, onPreferences, onFocusChange, onExecute, visible = true }: Props) {
   const continuity = useSessionContext()
   const [initialVisual] = useState(() => continuity?.getVisual())
   const [editor, setEditor] = useState<CanvasEditor | null>(null)
@@ -113,7 +114,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
           <CanvasSurface projectId={project.id} initialViewport={initialVisual?.viewport ?? null} onViewport={onViewport} onInspect={onInspect} flush={flush} />
           <CanvasTools onToggleInspector={toggleInspector} projectId={project.id} onCommands={setToolCommands} flush={flush} />
           <SaveStatus flush={flush} />
-          <CanvasInspector projectId={project.id} onClose={closeInspector} flush={flush} onExecute={onExecute} />
+          <CanvasInspector visible={visible} projectId={project.id} onClose={closeInspector} flush={flush} onExecute={onExecute} />
         </UnifiedDiagramFocus>
       </SpatialNavigationProvider>
     </section>

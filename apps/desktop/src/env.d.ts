@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 
+import type { CapturePolicy, ArchiveCaptureInput, ArchiveCaptureResult, ArchiveQuery, CapturedTranscript, ArchiveEntryView, ArchiveSelectionInput } from '@nodus/domain'
 import type {
   UpdateCanvasConnectionInput,
   ConfirmSurfaceHandoffInput,
@@ -74,6 +75,17 @@ declare global {
         attach(input: { projectId: string; nodeId: string; sessionId: string }): Promise<boolean>
         detach(input: { projectId: string; nodeId: string; sessionId: string }): Promise<boolean>
         onOutput(listener: (event: { sessionId: string; sequence: number; data: string; occurredAt: string }) => void): () => void
+      }
+      readonly archive: {
+        policy(): Promise<CapturePolicy>
+        setPolicy(input: CapturePolicy): Promise<CapturePolicy>
+        capture(input: ArchiveCaptureInput): Promise<ArchiveCaptureResult>
+        list(input: ArchiveQuery): Promise<CapturedTranscript[]>
+        read(input: { projectId: string; archiveId: string }): Promise<ArchiveEntryView>
+        pin(input: { projectId: string; archiveId: string; pinned: boolean }): Promise<CapturedTranscript>
+        source(input: ArchiveSelectionInput): Promise<Source>
+        handoff(input: ArchiveSelectionInput): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }>
+        continuation(input: ArchiveSelectionInput): Promise<ContextSnapshot>
       }
       readonly conversation: {
         providerSnapshot(provider: string): Promise<ProviderExternalState>
