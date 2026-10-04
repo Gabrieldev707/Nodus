@@ -1,0 +1,143 @@
+{
+  "EV14_D_STATUS": "OPEN / BLOCKED_BY_METHOD_FOR_FORMAL_ACCEPTANCE; V4.3_GLOBAL_TOOLING_QUALIFIED_FROZEN",
+  "GIT_AMBIGUITY_ROOT_CAUSE": "Oracle compared multiple Get-Command Source paths against a single expected path. Child now uses exactly the SHA256/version-bound canonical executable.",
+  "GIT_CANDIDATES": [
+    {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "basename": "git.exe",
+      "sha256": "7cd588850959546663c81077af076835558c6a6af33506a64a65784743df92a1",
+      "version": "git version 2.56.0.windows.1",
+      "type": "SYSTEM_INSTALLED",
+      "source": "CANONICALIZED_CHILD_PATH",
+      "reachable": true,
+      "versionSource": "BOUND_EXECUTABLE_PARENT_AND_CHILD"
+    },
+    {
+      "path": "%USERPROFILE%\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+      "basename": "git.exe",
+      "sha256": "c53279919fdea03474bb23b465b3a82287157491f1bd69a5eb82dd9831582333",
+      "version": "git version 2.53.0.windows.3",
+      "type": "PRIVATE_OR_BUNDLED",
+      "source": "CANONICALIZED_CHILD_PATH",
+      "reachable": true,
+      "versionSource": "SEPARATE_SAFE_TRUSTED_BUNDLED_EXECUTABLE_INVENTORY"
+    }
+  ],
+  "CANONICAL_GIT_RESOLUTION_RULE": "UNIQUE_CANONICAL_PATH_MATCHING_APPROVED_SHA256_AND_VERSION; NO_ENUMERATION_PRECEDENCE",
+  "CANONICAL_GIT_PATH": "C:\\Program Files\\Git\\cmd\\git.exe",
+  "CANONICAL_GIT_VERSION": "git version 2.56.0.windows.1",
+  "CANONICAL_GIT_SHA256": "7cd588850959546663c81077af076835558c6a6af33506a64a65784743df92a1",
+  "MULTIPLE_GITS_STILL_PRESENT": true,
+  "PARENT_GIT_STATUS": "PASS",
+  "CHILD_GIT_STATUS": "PASS",
+  "FORMAL_GIT_SANITY": {
+    "id": "v4-3-git-20261003-01",
+    "purpose": "FORMAL_GIT_RESOLUTION_QUALIFICATION",
+    "classification": "NON_ACCEPTANCE",
+    "status": "QUALIFIED",
+    "executions": 1,
+    "child": {
+      "git": {
+        "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+        "sha256": "7cd588850959546663c81077af076835558c6a6af33506a64a65784743df92a1",
+        "version": "git version 2.56.0.windows.1",
+        "available": true
+      },
+      "branch": "codex/ev14-full-regression-product-audit",
+      "head": "035b4f2a5fe539f115e91fbedd94f67b6658d58a"
+    },
+    "proofs": [
+      {
+        "path": "docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json",
+        "sha256": "7ed03b5a9023a08ff0ac1518a7220813360b459af40b941e2fd7a510073ed600"
+      },
+      {
+        "path": "docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json",
+        "sha256": "726f347b5a232bf554fb48dad96c62643eab8193852918989830e1ffcf5c1278"
+      },
+      {
+        "path": "docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json",
+        "sha256": "d7c6b1b0b8493f0de51c05cca427d1c0b329d2f93b46dd1f5112f2a56098781b"
+      },
+      {
+        "path": "docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json",
+        "sha256": "137ee8c7c0105831a8621dc186708e5ad90625c59313bf27d97cbe513320f30b"
+      }
+    ]
+  },
+  "PRE_HOST_BOUNDARY_REACHED": true,
+  "HOST_SAMPLE_STARTED": false,
+  "CPU_ACCOUNTING_CHANGED": false,
+  "CHURN_VALIDITY_CHANGED": false,
+  "D02_CHANGED": false,
+  "EV4_CHANGED": false,
+  "PROVENANCE_SANITY_REUSED": {
+    "id": "v4-3-provenance-20261003-01",
+    "repeated": false,
+    "codeAndArtifactsByteIdentical": true,
+    "coverage": "KNOWN12/90; UNAVAILABLE78/90_EXPLICIT; ALL_OWNERS_UNKNOWN; NO_RETROACTIVE_INFERENCE"
+  },
+  "PRE_REPAIR_V4_3_CANDIDATE_HASH": "775ed5fb7b790b17e9d65c3234355770018a7234e411a7cfcd5aa12a9fb63f1c",
+  "FINAL_MANIFEST_VERSION": "4.3",
+  "FINAL_MANIFEST_STATUS": "GLOBAL_TOOLING_QUALIFIED / FROZEN; FORMAL_ACCEPTANCE_NOT_STARTED",
+  "FINAL_MANIFEST_HASH": "c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1",
+  "FINAL_MANIFEST_PATH_COUNT": 178,
+  "FINDINGS": {
+    "Critical": 0,
+    "Important": 0,
+    "scope": "PROSPECTIVE_GLOBAL_TOOLING; HISTORICAL_UNKNOWN_AND_FORMAL_ACCEPTANCE_STILL_OPEN"
+  },
+  "TESTS": {
+    "NodeGitIdentityEnvironment": "28/28; Git10/10 rerun after lint import",
+    "PowerShellProvenance": "14/14",
+    "PowerShellHostPolicy": "23/23 previous byte-exact policy checks",
+    "oneByteMutation": "PASS BLOCKED_TOOLING_MISMATCH_BEFORE_PREFLIGHT",
+    "runnerV43Recognition": "PASS used prepareFormalExecution with final V4.3 in live NON_ACCEPTANCE",
+    "deterministicSerialization": "PASS"
+  },
+  "TYPECHECK": "PASS ELECTRON_AND_RENDERER",
+  "LINT": "PASS SIX_SCOPED_JS_FILES",
+  "SYNTAX": "PASS NODE_FIVE_AND_POWERSHELL_TWO; PROVENANCE_PRIOR_SYNTAX_REUSED",
+  "DIFF_CHECK": "PASS",
+  "SECRET_CHECK": "PASS EXACT_17_CANDIDATES; NO_RAW_SNAPSHOTS_OR_ENVIRONMENT",
+  "COMMIT": "CONTAINING_COMMIT; ACTUAL_PUBLICATION_SHA_IN_DELIVERABLE",
+  "PUSH_RESULT": "POST_COMMIT_CONFIRMATION_IN_DELIVERABLE",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "HEAD": "035b4f2a5fe539f115e91fbedd94f67b6658d58a",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "AHEAD_BEHIND": "0/0 BEFORE_COMMIT",
+  "WORKTREE_STATUS": "LEGITIMATE_PROVENANCE_AND_GIT_CANDIDATES; RAW_LOCAL_UNSTAGED",
+  "OPEN_FINDINGS": [
+    "NO_CRITICAL_OR_IMPORTANT_PROSPECTIVE_TOOLING_FINDING",
+    "HISTORICAL_PROCESS_OWNERSHIP_UNKNOWN_PRESERVED",
+    "PROVENANCE_UNAVAILABLE_WHERE_EXACT_IDENTITY_CANNOT_BE_PROVEN",
+    "HOST_ELIGIBILITY_NOT_PROVEN",
+    "D02_0/20_FORMAL_UNMEASURED",
+    "EV4_0/18_FORMAL_UNMEASURED",
+    "RENDER_ISOLATION_UNMEASURED",
+    "EV4-PERF-001_OPEN",
+    "EV4-SEQUENCE-WAIVER-001_REMAINS_ACTIVE"
+  ],
+  "STOP": true,
+  "GIT_DISCOVERY_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "GIT_IDENTITY_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "CHILD_EXECUTABLE_PROPAGATION_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "FORMAL_ENVIRONMENT_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "PROCESS_PROVENANCE_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "HOST_COLLECTOR_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "VALIDITY_SEMANTICS_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "TOOLING_IMMUTABILITY_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "EVIDENCE_INTEGRITY_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "ENGINEERING_AUDIT": "PASS FOR PROSPECTIVE_TOOLING_QUALIFICATION; NO_FORMAL_PERFORMANCE_VERDICT",
+  "GIT_SANITY_MANIFEST_HASH": "6daab9372de7fdcd30c0ceefdea3522a1f67651a7724a81af99e8f30d279b203",
+  "NON_RUNTIME_FINAL_MANIFEST_DERIVATION": {
+    "observedManifestHash": "6daab9372de7fdcd30c0ceefdea3522a1f67651a7724a81af99e8f30d279b203",
+    "qualification": "v4-3-git-20261003-01",
+    "changedNonRuntimePaths": [
+      ".gitattributes",
+      "apps/desktop/scripts/ev14-d-host-gate-policy.test.ps1"
+    ],
+    "executionComponents": "BYTE_IDENTICAL_TO_SINGLE_QUALIFIED_GIT_SANITY",
+    "reason": "Canonical LF regression-test normalization and byte policy; no execution or provenance logic change, no new observation"
+  }
+}

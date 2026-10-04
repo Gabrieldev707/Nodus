@@ -4,6 +4,7 @@ import { readFileSync, statSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { hashBytes } from './ev14-d-contract.mjs'
 import { readV3RuntimeIdentity, validateV3RuntimeIdentity } from './ev14-d-v3-runtime.mjs'
+import { discoverCanonicalGit } from './ev14-d-git-resolution.mjs'
 
 export function inheritEnvironment(parent, overrides = {}) {
   const env = { ...parent }
@@ -56,16 +57,17 @@ export async function qualifyFormalEnvironment({ root, manifest, parent = proces
   } catch { throw new Error('BLOCKED_BY_METHOD:REGISTERED_PATH_UNAVAILABLE') }
   let env = augmentRegisteredPath(initial, registered.filter(Boolean), process.execPath)
   env = inheritEnvironment(env, { PSModulePath: [join(dirname(powershell), 'Modules'), value(initial, 'PSModulePath')].filter(Boolean).join(';') })
-  const git = resolveExecutable('git', env), node = resolveExecutable('node', env)
+  const gitDiscovery = manifest.version === '4.3' ? discoverCanonicalGit(env, manifest.gitResolution) : null
+  const git = gitDiscovery?.selected.path ?? resolveExecutable('git', env), node = resolveExecutable('node', env)
   if (resolve(node) !== resolve(process.execPath)) throw new Error('TOOLING_MISMATCH:NODE_RESOLUTION')
   const identity = await runtimeReader(root)
   validateV3RuntimeIdentity(manifest.runtimeIdentity, identity)
-  const expected = { git: { path: git, sha256: hashBytes(readFileSync(git)) }, node: { path: node, sha256: identity.binaries.node }, powershell: { path: powershell, sha256: hashBytes(readFileSync(powershell)) }, chrome: { path: 'C:/Program Files/Google/Chrome/Application/chrome.exe', sha256: identity.binaries.chrome }, electron: { path: join(root, 'apps/desktop/node_modules/electron/dist/electron.exe'), sha256: identity.binaries.electron } }
+  const expected = { git: { path: git, sha256: hashBytes(readFileSync(git)), ...(gitDiscovery ? {version:gitDiscovery.selected.version} : {}) }, node: { path: node, sha256: identity.binaries.node }, powershell: { path: powershell, sha256: hashBytes(readFileSync(powershell)) }, chrome: { path: 'C:/Program Files/Google/Chrome/Application/chrome.exe', sha256: identity.binaries.chrome }, electron: { path: join(root, 'apps/desktop/node_modules/electron/dist/electron.exe'), sha256: identity.binaries.electron } }
   env = Object.freeze(inheritEnvironment(env, { NODUS_EV14_ENV_IDENTITY: JSON.stringify(expected) }))
   const child = inspectCollectorEnvironment({ root, env, powershell, runCommand })
   for (const [name, entry] of Object.entries(expected)) if (child.executables[name]?.sha256 !== entry.sha256) throw new Error(`TOOLING_MISMATCH:CHILD_${name}`)
   for (const [name, digest] of Object.entries(manifest.environmentIdentity ?? {})) {
     if (!/^[a-f0-9]{64}$/.test(digest) || child.executables[name]?.sha256 !== digest) throw new Error(`TOOLING_MISMATCH:ENVIRONMENT_${name}`)
   }
-  return Object.freeze({ env, powershell, child, parentPathHash: hashBytes(value(parent, 'PATH')), registeredPathHashes: registered.filter(Boolean).map(hashBytes), expected })
+  return Object.freeze({ env, powershell, child, parentPathHash: hashBytes(value(parent, 'PATH')), registeredPathHashes: registered.filter(Boolean).map(hashBytes), expected, gitDiscovery })
 }

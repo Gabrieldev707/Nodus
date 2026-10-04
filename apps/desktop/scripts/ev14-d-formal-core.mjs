@@ -44,9 +44,12 @@ export async function verifyToolingManifest(root, manifest) {
     if (!manifest.files.some(entry => entry.role === role)) throw new Error(`TOOLING_ROLE_MISSING:${role}`)
   }
   if (!manifest.files.some(entry => entry.role === 'FIXTURE_DEFINITION')) throw new Error('TOOLING_ROLE_MISSING:FIXTURE_DEFINITION')
-  if (manifest.version === '4.2') {
+  if (['4.2', '4.3'].includes(manifest.version)) {
     for (const role of ['HOST_ID_AUTHORITY', 'HOST_METADATA_READER', 'HOST_ID_PROPAGATION_TEST', 'HOST_ID_PROTOCOL']) if (!manifest.files.some(entry => entry.role === role)) throw new Error(`TOOLING_ROLE_MISSING:${role}`)
     if (!/^ev14-host-[a-f0-9]{64}$/.test(manifest.hostId ?? '')) throw new Error('HOST_ID_UNQUALIFIED')
+  }
+  if (manifest.version === '4.3') for (const role of ['PROCESS_PROVENANCE_SCHEMA', 'PROCESS_PROVENANCE_TEST', 'PROCESS_PROVENANCE_SANITY', 'PROCESS_PROVENANCE_PROTOCOL', 'GIT_RESOLUTION', 'GIT_RESOLUTION_TEST', 'GIT_RESOLUTION_PROTOCOL']) {
+    if (!manifest.files.some(entry => entry.role === role)) throw new Error(`TOOLING_ROLE_MISSING:${role}`)
   }
   if (['EV14-D-TOOLING-MANIFEST-3', 'EV14-D-TOOLING-MANIFEST-4'].includes(manifest.schema)) await verifyV3RuntimeIdentity(root, manifest.runtimeIdentity)
   return true
@@ -86,7 +89,7 @@ export async function boundedOperation(operation, { signal, timeoutMs = 120000, 
 
 export async function runFormalCore({ seriesId, root, manifest, manifestHash, sink, host, perf, ev4, signal, timeoutMs = 120000 }) {
   const binding = sink?.binding
-  if (manifest.version === '4.2' || binding) {
+  if (['4.2', '4.3'].includes(manifest.version) || binding) {
     await verifyPersistedBinding(root, binding)
     assertChildBinding({ ...boundIdentity(binding), FORMAL_SERIES_ID: seriesId, TOOLING_MANIFEST_HASH: manifestHash }, binding)
   }

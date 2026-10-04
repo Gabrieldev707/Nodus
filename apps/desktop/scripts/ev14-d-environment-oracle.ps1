@@ -10,7 +10,7 @@ if ((Get-Location).Path -ne $actualRoot) { throw 'BLOCKED_BY_METHOD:CWD_MISMATCH
 $executables = [ordered]@{}
 foreach ($name in @('git','node','powershell','chrome','electron')) {
   $item = $expected.$name
-  if ($name -in @('git','node','powershell')) {
+  if ($name -in @('node','powershell')) {
     $command = Get-Command ($name + '.exe') -CommandType Application -ErrorAction Stop
     $path = $command.Source
     if ($path -ne $item.path) { throw ('TOOLING_MISMATCH:RESOLUTION_' + $name) }
@@ -18,7 +18,7 @@ foreach ($name in @('git','node','powershell','chrome','electron')) {
   $digest = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
   if ($digest -ne $item.sha256) { throw ('TOOLING_MISMATCH:IDENTITY_' + $name) }
   $version = (Get-Item -LiteralPath $path).VersionInfo.ProductVersion
-  if ($name -eq 'git') { $version = (& $path --version); if ($LASTEXITCODE -ne 0) { throw 'GIT_VERSION_FAILED' } }
+  if ($name -eq 'git') { $version = (& $path --version); if ($LASTEXITCODE -ne 0) { throw 'GIT_VERSION_FAILED' }; if ($item.PSObject.Properties['version'] -and $version -ne $item.version) { throw 'TOOLING_OR_ENVIRONMENT_MISMATCH:GIT_VERSION' } }
   if ($name -eq 'node') { $version = (& $path --version); if ($LASTEXITCODE -ne 0) { throw 'NODE_VERSION_FAILED' } }
   if ($name -eq 'electron') { $version = (Get-Content -LiteralPath (Join-Path (Split-Path $path) 'version') -Raw).Trim() }
   $executables[$name] = @{path=$path; sha256=$digest; version=$version; available=$true}

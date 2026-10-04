@@ -23,7 +23,7 @@ export async function prepareFormalExecution({ manifest, manifestHash, qualify =
   let binding = null, sink = null
   if (seriesId) {
     const metadata = await metadataReader(root, environment)
-    if (manifest.version === '4.2' && hostIdentity(metadata).HOST_ID !== manifest.hostId) throw new Error('HOST_ID_UNQUALIFIED:MANIFEST_HOST')
+    if (['4.2', '4.3'].includes(manifest.version) && hostIdentity(metadata).HOST_ID !== manifest.hostId) throw new Error('HOST_ID_UNQUALIFIED:MANIFEST_HOST')
     binding = await persistHostBinding({ root, seriesId, metadata, manifestHash, headCommit: environment.child.head,
       purpose: qualification ? 'TOOLING_QUALIFICATION' : 'FORMAL_ACCEPTANCE' })
     sink = await create({ repo: root, seriesId, manifestHash, binding, qualification })
@@ -100,7 +100,7 @@ async function main() {
   if (manifestHash !== args[5]) throw new Error('APPROVED_MANIFEST_HASH_MISMATCH')
   const manifest = JSON.parse(manifestBytes.toString('utf8'))
   const environmentOnly = args[0] === '--qualify-host-identity'
-  if (manifest.version !== '4.2') throw new Error('PROSPECTIVE_HOST_BINDING_REQUIRES_V4_2')
+  if (!['4.2', '4.3'].includes(manifest.version)) throw new Error('PROSPECTIVE_HOST_BINDING_REQUIRES_V4_2_OR_V4_3')
   const { environment, sink, binding } = await prepareFormalExecution({ manifest, manifestHash, seriesId, qualification: environmentOnly })
   // The renderer and native adapters also inherit this exact qualified snapshot.
   Object.assign(process.env, environment.env)

@@ -11,6 +11,7 @@ param(
 $ErrorActionPreference = 'Stop'
 if (($Mode -eq 'TOOLING_QUALIFICATION') -ne [bool]$EnvironmentOnly) { throw 'INVALID_ENVIRONMENT_QUALIFICATION_MODE' }
 Import-Module (Join-Path $PSScriptRoot 'ev14-d-host-gate-policy.psm1') -Force
+Import-Module (Join-Path $PSScriptRoot 'ev14-d-process-provenance.psm1') -Force
 $repo = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../..')).Path
 if (-not $env:NODUS_EV14_SERIES_BINDING) { throw 'BLOCKED_BY_METHOD:HOST_ID_UNQUALIFIED' }
 $bound = $env:NODUS_EV14_SERIES_BINDING | ConvertFrom-Json
@@ -77,6 +78,7 @@ $environmentJson = & (Join-Path $PSScriptRoot 'ev14-d-environment-oracle.ps1') -
 $environment = $environmentJson | ConvertFrom-Json
 if ($environment.head -ne $bound.HEAD_COMMIT) { throw 'HOST_ID_UNQUALIFIED:HEAD_DRIFT' }
 if ($environment.status -ne 'QUALIFIED') { throw 'CHILD_ENVIRONMENT_UNQUALIFIED' }
+$canonicalGit = ($env:NODUS_EV14_ENV_IDENTITY | ConvertFrom-Json).git.path
 if ($EnvironmentOnly) {
   $environment | Add-Member -NotePropertyName EVIDENCE_PURPOSE -NotePropertyValue 'TOOLING_QUALIFICATION'
   $environment | Add-Member -NotePropertyName CLASSIFICATION -NotePropertyValue 'NON_ACCEPTANCE'
@@ -101,7 +103,7 @@ $plan = [ordered]@{
   processExitOrStartPolicy = 'BLOCKED_BY_METHOD; no incomplete process CPU aggregate promoted'
   gpuUnavailablePolicy = 'UNAVAILABLE; no fabricated zero'
   limits = [ordered]@{ totalCpuMaxPercent = 20; freePhysicalMemoryMinMiB = 2048; singleUnrelatedCpuMaxPercent = 5; combinedUnrelatedCpuMaxPercent = 15; gpuEngineMaxPercentWhenAvailable = 10 }
-  sourceHead = (git -C $repo rev-parse HEAD).Trim()
+  sourceHead = (& $canonicalGit -C $repo rev-parse HEAD).Trim()
   collectorSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $PSCommandPath).Hash.ToLowerInvariant()
   policySha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $PSScriptRoot 'ev14-d-host-gate-policy.psm1')).Hash.ToLowerInvariant()
   createdAt = (Get-Date).ToString('o')
@@ -115,12 +117,22 @@ try {
     $machine = Get-CimInstance Win32_ComputerSystem
     $logical = [int]$machine.NumberOfLogicalProcessors
     if ($logical -le 0) { throw 'LOGICAL_PROCESSOR_COUNT_UNAVAILABLE' }
+    # A metadata is queried before its original CPU endpoint; B metadata after
+    # its original CPU endpoint. No CIM query is inserted into the stopwatch
+    # interval, and the existing CPU endpoint/counter statements stay in order.
+    $metadataA = Get-Ev14ProvenanceMap
     $before = Get-ProcessSnapshot
     $clock = [System.Diagnostics.Stopwatch]::StartNew()
     Start-Sleep -Seconds 3
     $clock.Stop()
     $after = Get-ProcessSnapshot
+    $metadataB = Get-Ev14ProvenanceMap
+    $before = Add-Ev14SnapshotProvenance -Rows $before -MetadataMap $metadataA -Snapshot 'A' -Repo $repo -ClassifierPattern $processPattern -CollectorPid $PID
+    $after = Add-Ev14SnapshotProvenance -Rows $after -MetadataMap $metadataB -Snapshot 'B' -Repo $repo -ClassifierPattern $processPattern -CollectorPid $PID
+    Write-DurableJson "host-sample-$sampleId-snapshot-a.json" ([ordered]@{ snapshot = 'A'; metadataQueriedAt = $metadataA.QueriedAt; metadataRelationToCpuEndpoint = 'BEFORE'; rows = @($before | Where-Object { $_.PSObject.Properties['Provenance'] }) })
+    Write-DurableJson "host-sample-$sampleId-snapshot-b.json" ([ordered]@{ snapshot = 'B'; metadataQueriedAt = $metadataB.QueriedAt; metadataRelationToCpuEndpoint = 'AFTER'; rows = @($after | Where-Object { $_.PSObject.Properties['Provenance'] }) })
     $process = Get-Ev14ProcessDeltas -Before $before -After $after -ElapsedSeconds $clock.Elapsed.TotalSeconds -LogicalProcessors $logical -ClassifierPattern $processPattern -CollectorPid $PID
+    $churnProvenance = Get-Ev14ChurnProvenance -Before $before -After $after -ProcessResult $process
     $os = Get-CimInstance Win32_OperatingSystem
     $cpuRaw = (Get-CimInstance Win32_Processor | Measure-Object LoadPercentage -Average).Average
     if ($null -eq $cpuRaw -or $null -eq $os.FreePhysicalMemory) { throw 'WINDOWS_CPU_OR_MEMORY_TELEMETRY_UNAVAILABLE' }
@@ -152,6 +164,7 @@ try {
       gpuMax = $gpu
       gpuStatus = if ($null -eq $gpu) { 'UNAVAILABLE' } else { 'AVAILABLE' }
       process = $process
+      churnProvenance = $churnProvenance
       concurrentWork = $concurrent
       powerScheme = $power
       battery = $battery
@@ -172,6 +185,7 @@ try {
       combinedUnrelatedProcessCpu = $process.combinedPercent
       classifiedProcessCount = @($process.rows).Count
       processIssues = @($process.issues)
+      churnProvenance = $churnProvenance
       processClassification = @($process.classifications | ForEach-Object { [pscustomobject]@{ id = $_.id; name = $_.name; startTicks = $_.startTicks; status = $_.status } })
       concurrentBuildTestProfiler = $concurrent.state
       concurrentProcessIdsAndNames = @($concurrent.processIdsAndNames)
