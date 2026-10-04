@@ -3,13 +3,13 @@ import { DatabaseSync } from 'node:sqlite'
 
 export function openNodusDatabase(path: string) {
   const sqlite = new DatabaseSync(path)
-  sqlite.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL;')
-  const db = drizzle({ client: sqlite })
-
-  return {
-    sqlite,
-    db,
-    close: () => sqlite.close(),
+  try {
+    sqlite.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL;')
+    const db = drizzle({ client: sqlite })
+    return { sqlite, db, close: () => sqlite.close() }
+  } catch (error) {
+    sqlite.close()
+    throw error
   }
 }
 

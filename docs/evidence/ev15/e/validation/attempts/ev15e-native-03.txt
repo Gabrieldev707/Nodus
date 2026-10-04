@@ -1,0 +1,45 @@
+PASS Fresh isolated Electron opens actual Nodus checkout
+PASS Restart idle opens the same durable project
+PASS Native Appearance changes save locally
+PASS Native Note saved through existing editor
+PASS Native deterministic Builder applies a durable Path
+PASS Restart Handoff preview and saved Builder draft opens the same durable project
+PASS completed: real executor Result
+PASS Native Notification Center mark-all-read
+PASS Restart completed Result, Files, Library, Path, History and Settings opens the same durable project
+AssertionError [ERR_ASSERTION]: result
++ actual - expected
+... Skipped lines
+
+  {
+    actions: {
+      continueInConversation: true,
+      openFiles: true,
+      openTerminal: false,
+...
+    },
++   context: null,
+-   context: {
+-     bytes: 1022,
+-     characters: 1022,
+-     estimatedTokens: 256,
+-     itemCount: 2,
+-     sourceTypes: [
+-       'CONVERSATION_SELECTION',
+-       'FILE'
+-     ]
+-   },
+    executorLabel: 'Shell',
+    profileName: 'EV15-E Terminal',
+    result: {
+      artifacts: [
+        'C:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\work\\ev15e-native-03\\.data\\projects\\03a1a655-a3c8-416c-af3e-6c15109ca345\\runs\\8ca8f567-87bc-4433-8c91-1b87b70c6b00\\context.txt',
+
+    at file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/e/harness/native-lifecycle.mjs:48:158 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

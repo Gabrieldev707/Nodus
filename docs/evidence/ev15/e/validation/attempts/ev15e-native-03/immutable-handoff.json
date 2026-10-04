@@ -1,0 +1,114 @@
+{
+  "items": [
+    {
+      "id": "7cb6a867-6489-460d-92bf-78e5f5e41e67",
+      "type": "CONVERSATION_SELECTION",
+      "ordinal": 0,
+      "source": {
+        "captureMethod": "EXPLICIT_USER_PASTE",
+        "conversationNodeId": "30d4fd50-efa7-42a6-8462-ed15b7f9944d",
+        "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+        "providerId": "manual",
+        "remoteSessionId": null,
+        "trust": "UNTRUSTED_DATA"
+      },
+      "content": "EV15E explicit reviewed execution.",
+      "snapshotArtifact": null,
+      "contentSha256": "98d69e03bbddc13b6e0a2186a44c8b17ca11da5965dcf7d3383df05fd1bab883",
+      "characters": 34,
+      "bytes": 34,
+      "estimatedTokens": 9
+    },
+    {
+      "id": "667d316e-5ef3-45fb-a19b-1556a8dae499",
+      "type": "FILE",
+      "ordinal": 1,
+      "source": {
+        "capturedAt": "2026-10-04T20:26:38.844Z",
+        "changedSinceCapture": false,
+        "executable": false,
+        "gitRevision": null,
+        "inclusionReason": "USER_SELECTED",
+        "metadata": {},
+        "origin": "workspace",
+        "pathOrUrl": "packages/domain/src/run-state.ts",
+        "redactionsApplied": 0,
+        "referenceMode": "LIVE_REFERENCE",
+        "selectedRange": null,
+        "sourceId": "667d316e-5ef3-45fb-a19b-1556a8dae499",
+        "sourceType": "FILE",
+        "trust": "TRUSTED_LOCAL"
+      },
+      "content": "export const RUN_STATES = [\n  'CREATED',\n  'STARTING',\n  'RUNNING',\n  'WAITING_FOR_INPUT',\n  'COMPLETED',\n  'FAILED',\n  'INTERRUPTED',\n] as const\n\nexport type RunStatus = (typeof RUN_STATES)[number]\n\nconst transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {\n  CREATED: ['STARTING', 'INTERRUPTED'],\n  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],\n  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  COMPLETED: [],\n  FAILED: [],\n  INTERRUPTED: [],\n}\n\nexport class InvalidRunTransitionError extends Error {\n  constructor(\n    readonly from: RunStatus,\n    readonly to: RunStatus,\n  ) {\n    super(`Invalid Run transition: ${from} -> ${to}`)\n    this.name = 'InvalidRunTransitionError'\n  }\n}\n\nexport function transitionRun(current: RunStatus, next: RunStatus): RunStatus {\n  if (!transitions[current].includes(next)) {\n    throw new InvalidRunTransitionError(current, next)\n  }\n\n  return next\n}\n",
+      "snapshotArtifact": null,
+      "contentSha256": "9b08c6c91360d0f413fcb1b1d20fe68d5fd99be6275688cb1dee211af8f072c3",
+      "characters": 988,
+      "bytes": 988,
+      "estimatedTokens": 247
+    }
+  ],
+  "metrics": {
+    "itemCount": 2,
+    "characters": 1022,
+    "bytes": 1022,
+    "estimatedTokens": 256,
+    "perType": {
+      "CONVERSATION_SELECTION": {
+        "itemCount": 1,
+        "characters": 34,
+        "bytes": 34,
+        "estimatedTokens": 9
+      },
+      "FILE": {
+        "itemCount": 1,
+        "characters": 988,
+        "bytes": 988,
+        "estimatedTokens": 247
+      }
+    }
+  },
+  "serialization": "[CONVERSATION_SELECTION]\nsource={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"30d4fd50-efa7-42a6-8462-ed15b7f9944d\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\nEV15E explicit reviewed execution.\n\n[FILE]\nsource={\"capturedAt\":\"2026-10-04T20:26:38.844Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{},\"origin\":\"workspace\",\"pathOrUrl\":\"packages/domain/src/run-state.ts\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"667d316e-5ef3-45fb-a19b-1556a8dae499\",\"sourceType\":\"FILE\",\"trust\":\"TRUSTED_LOCAL\"}\nexport const RUN_STATES = [\n  'CREATED',\n  'STARTING',\n  'RUNNING',\n  'WAITING_FOR_INPUT',\n  'COMPLETED',\n  'FAILED',\n  'INTERRUPTED',\n] as const\n\nexport type RunStatus = (typeof RUN_STATES)[number]\n\nconst transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {\n  CREATED: ['STARTING', 'INTERRUPTED'],\n  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],\n  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  COMPLETED: [],\n  FAILED: [],\n  INTERRUPTED: [],\n}\n\nexport class InvalidRunTransitionError extends Error {\n  constructor(\n    readonly from: RunStatus,\n    readonly to: RunStatus,\n  ) {\n    super(`Invalid Run transition: ${from} -> ${to}`)\n    this.name = 'InvalidRunTransitionError'\n  }\n}\n\nexport function transitionRun(current: RunStatus, next: RunStatus): RunStatus {\n  if (!transitions[current].includes(next)) {\n    throw new InvalidRunTransitionError(current, next)\n  }\n\n  return next\n}\n",
+  "manifest": {
+    "version": 1,
+    "items": [
+      {
+        "contextItemId": "7cb6a867-6489-460d-92bf-78e5f5e41e67",
+        "sourceId": "7cb6a867-6489-460d-92bf-78e5f5e41e67",
+        "sourceType": "CONVERSATION_SELECTION",
+        "origin": "unknown",
+        "pathOrUrl": null,
+        "capturedAt": null,
+        "characters": 34,
+        "byteSize": 34,
+        "estimatedTokens": 9,
+        "sha256": "98d69e03bbddc13b6e0a2186a44c8b17ca11da5965dcf7d3383df05fd1bab883",
+        "selectedRange": null,
+        "gitRevision": null,
+        "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+        "snapshotArtifact": null,
+        "trust": "UNTRUSTED_DATA"
+      },
+      {
+        "contextItemId": "667d316e-5ef3-45fb-a19b-1556a8dae499",
+        "sourceId": "667d316e-5ef3-45fb-a19b-1556a8dae499",
+        "sourceType": "FILE",
+        "origin": "workspace",
+        "pathOrUrl": "packages/domain/src/run-state.ts",
+        "capturedAt": "2026-10-04T20:26:38.844Z",
+        "characters": 988,
+        "byteSize": 988,
+        "estimatedTokens": 247,
+        "sha256": "9b08c6c91360d0f413fcb1b1d20fe68d5fd99be6275688cb1dee211af8f072c3",
+        "selectedRange": null,
+        "gitRevision": null,
+        "inclusionReason": "USER_SELECTED",
+        "snapshotArtifact": null,
+        "trust": "TRUSTED_LOCAL"
+      }
+    ],
+    "itemCount": 2,
+    "byteSize": 1022,
+    "estimatedTokens": 256,
+    "serializationSha256": "38a16b2cd686c50b78c7ab9fa55078d43a9dc2d4e2a57fe077a746a1fb84907b"
+  }
+}

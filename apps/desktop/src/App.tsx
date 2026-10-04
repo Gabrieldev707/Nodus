@@ -175,7 +175,14 @@ export function App() {
         setPermissionHighlight(target.permissionRequestId); setView('canvas'); setDialog('permissions')
       } else {
         await navigation.selectProject(target.projectId)
-        setEnvironmentActivityId(target.activityEventId); setView('canvas'); setDialog('environment')
+        const historicalRun = deepLink.runId ? await window.nodus.execution.runDetail(target.projectId, deepLink.runId) : null
+        setView('canvas')
+        if (historicalRun?.run.handoffId) {
+          setRunHandle({ runId: historicalRun.run.id, handoffId: historicalRun.run.handoffId, terminalSessionId: historicalRun.run.terminalSessionId })
+          setDialog(null)
+        } else {
+          setEnvironmentActivityId(target.activityEventId); setDialog('environment')
+        }
       }
       await notifications.refresh()
     } catch (cause) { setActionError(cause instanceof Error ? cause.message : 'Notification target could not be opened safely.') }

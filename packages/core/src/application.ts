@@ -412,6 +412,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const structuredRuns = new StructuredRunService({
     clock,
     createId,
+    handoffSnapshot: (projectId, handoffId) => repositories.handoffs.get(handoffId)?.projectId === projectId ? handoffService.snapshot(handoffId) : null,
     profileSnapshot: profileId => executionProfiles.snapshot(profileId).then(deepFreeze),
     profileName: profileId => repositories.executionProfiles.get(profileId)?.name ?? null,
     adapterDescriptor: async executorId => {
@@ -782,7 +783,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       const projects = repositories.projects.list()
       const terminalSessions = projects.flatMap(project => repositories.terminals.listByProject(project.id).filter(session => ['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)))
       const browserSessions = projects.flatMap(project => repositories.browsers.listByProject(project.id).filter(session => ['CREATED', 'ACTIVE', 'IDLE'].includes(session.status)))
-      const activeRuns = projects.flatMap(project => repositories.runs.listByProject(project.id).filter(run => ['STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status)))
+      const activeRuns = projects.flatMap(project => repositories.runs.listByProject(project.id).filter(run => ['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status)))
       const pending = repositories.permissionRequests.pending()
       const runningChecklist = projects.flatMap(project => repositories.executableNotes.listRunning(project.id))
       const recoveredAt = clock()
@@ -962,14 +963,18 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     graphql,
     start() {
       migrate(database)
+      repositories.permissionRules.expireSessionRules()
       detachActivity = attachActivityProjector(events, repositories.activity)
       notificationService.attach()
       recoveryService.start()
+      permissionService.expirePending()
       for (const project of repositories.projects.list()) reconcileProject(project.id)
       return runtime.start()
     },
     async stop() {
+      permissionService.expirePending()
       await browserService.shutdown()
+      await Promise.all([...runServices.values()].map(service => service.shutdown()))
       notificationService.detach()
       detachActivity?.()
       detachActivity = null
@@ -979,6 +984,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       gemini.shutdown()
       executionPreviews.clear()
       await terminals.shutdown()
+      for (const project of repositories.projects.list()) reconcileProject(project.id)
       recoveryService.markClean()
       database.close()
       return snapshot

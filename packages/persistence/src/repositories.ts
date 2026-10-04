@@ -88,7 +88,7 @@ export class NotificationRepository {
       )).orderBy(desc(notifications.updatedAt), desc(notifications.id)).limit(1).get()
       if (group) {
         this.db.update(notifications).set({
-          severity: record.severity, title: record.title, body: record.body,
+          severity: record.severity, title: record.title, body: record.body, readAt: null,
           groupCount: group.groupCount + 1, deepLink: record.deepLink,
           sourceEventType: source.eventType, sourceEventFingerprint: source.fingerprint, updatedAt: record.updatedAt,
         }).where(eq(notifications.id, group.id)).run()
@@ -145,12 +145,20 @@ export class NotificationRepository {
   }
 
   globalPreferences(): NotificationPreferences {
-    const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, 'GLOBAL')).get()
-    return row ? notificationPreferencesSchema.parse(row.value) : defaultNotificationPreferences()
+    return this.readPreferences('GLOBAL') ?? defaultNotificationPreferences()
   }
   projectOverride(projectId: string): NotificationPreferences | null {
-    const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, `PROJECT:${projectId}`)).get()
-    return row ? notificationPreferencesSchema.parse(row.value) : null
+    return this.readPreferences(`PROJECT:${projectId}`)
+  }
+  private readPreferences(scopeKey: string): NotificationPreferences | null {
+    try {
+      const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, scopeKey)).get()
+      const parsed = notificationPreferencesSchema.safeParse(row?.value)
+      return parsed.success ? parsed.data : null
+    } catch (error) {
+      if (error instanceof SyntaxError) return null
+      throw error
+    }
   }
   effectivePreferences(projectId: string): Readonly<{ source: 'GLOBAL' | 'PROJECT'; preferences: NotificationPreferences }> {
     const override = this.projectOverride(projectId)

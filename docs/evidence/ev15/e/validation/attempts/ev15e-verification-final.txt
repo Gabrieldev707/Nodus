@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "baseline": "8aefd898712dc31fffe7a56f0df0fa7a71ad7eb4",
+  "EV14": {
+    "checked": 498,
+    "mismatches": []
+  },
+  "EV15_C_D_EVIDENCE": {
+    "changed": []
+  },
+  "EV15_D_CANONICAL_BASELINE": {
+    "checked": 142,
+    "mismatches": [],
+    "evidenceFiles": 109,
+    "productionEvolution": [
+      "packages/core/src/application.ts",
+      "packages/orchestration/src/run-service.ts",
+      "packages/orchestration/src/structured-run-service.ts",
+      "packages/persistence/src/repositories.ts"
+    ]
+  },
+  "PRODUCT_LINT": {
+    "status": "PASS",
+    "checked": 21,
+    "messages": []
+  },
+  "GLOBAL_LINT": {
+    "status": "PASS_WITH_HISTORICAL_DEBT",
+    "baselineErrors": 186,
+    "currentErrors": 186,
+    "introduced": [],
+    "comparison": "file/rule/message occurrence counts; line movement does not create a new violation"
+  },
+  "SECRET_SCAN": {
+    "checked": 22,
+    "findings": []
+  }
+}

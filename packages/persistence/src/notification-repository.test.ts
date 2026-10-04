@@ -32,6 +32,18 @@ const record = (patch: Partial<NotificationRecord> = {}): NotificationRecord => 
 })
 
 describe('EV10 NotificationRepository', () => {
+  it('makes a distinct later grouped outcome unread while suppressing exact replay', () => {
+    const { notifications } = setup()
+    const first = notifications.project(record(), { fingerprint: 'source-1', eventType: 'RUN_COMPLETED', occurredAt: record().occurredAt }, '2026-09-11T09:56:00.000Z').record
+    notifications.markRead(first.id, '2026-09-11T10:01:30.000Z')
+    const later = record({ id: '20000000-0000-4000-8000-000000000004', title: 'Validation failed', sourceEventType: 'VALIDATION_FAILED', sourceEventFingerprint: 'source-later', updatedAt: '2026-09-11T10:02:00.000Z' })
+    const source = { fingerprint: 'source-later', eventType: 'VALIDATION_FAILED', occurredAt: later.updatedAt }
+    const grouped = notifications.project(later, source, '2026-09-11T09:57:00.000Z')
+    expect(grouped.record.readAt).toBeNull(); expect(notifications.unreadCount()).toBe(1)
+    notifications.markRead(first.id, '2026-09-11T10:02:30.000Z')
+    notifications.project(later, source, '2026-09-11T09:57:00.000Z')
+    expect(notifications.unreadCount()).toBe(0); expect(notifications.sourceCount(first.id)).toBe(2)
+  })
   it('projects idempotent sources and deterministically groups a later event without losing source evidence', () => {
     const { notifications } = setup()
     const first = notifications.project(record(), { fingerprint: 'source-1', eventType: 'RUN_COMPLETED', occurredAt: '2026-09-11T10:01:00.000Z' }, '2026-09-11T09:56:00.000Z')

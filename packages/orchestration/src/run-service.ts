@@ -46,10 +46,26 @@ export interface ExecuteRunInput {
 export class RunService {
   // Runs owned by this service are never reconciled as dead while finalizing.
   private readonly executingSessions = new Set<string>()
+  private readonly executingRuns = new Set<string>()
+  private readonly pending = new Set<Promise<RunResult>>()
+  private stopping = false
   ownsSession(sessionId: string): boolean { return this.executingSessions.has(sessionId) }
   reconcileOrphan(run: Run): void {
-    if (!['STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status) || this.ownsSession(run.terminalSessionId)) return
+    if (!['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status) || this.ownsSession(run.terminalSessionId)) return
     const at = this.clock()
+    const durable = this.dependencies.results.getByRun(run.id)
+    if (durable) {
+      // Result is committed before lifecycle publication. A crash in that window
+      // must not rewrite the immutable Result or falsely report interruption.
+      if (run.status === 'WAITING_FOR_INPUT') this.dependencies.runs.updateLifecycle(run.id, 'RUNNING', at, { startedAt: run.startedAt, completedAt: null, exitCode: null })
+      this.dependencies.runs.updateLifecycle(run.id, durable.status, at, { startedAt: run.startedAt, completedAt: durable.createdAt, exitCode: durable.exitCode })
+      if (durable.status === 'COMPLETED') {
+        void this.dependencies.events.publish({ type: 'RUN_COMPLETED', occurredAt: durable.createdAt, payload: { projectId: run.projectId, runId: run.id, exitCode: durable.exitCode } })
+      } else if (durable.status === 'FAILED') {
+        void this.dependencies.events.publish({ type: 'RUN_FAILED', occurredAt: durable.createdAt, payload: { projectId: run.projectId, runId: run.id, reason: typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : 'Persisted failure Result recovered after restart' } })
+      }
+      return
+    }
     this.dependencies.runs.updateLifecycle(run.id, 'INTERRUPTED', at, { startedAt: run.startedAt, completedAt: at, exitCode: null })
     if (!this.dependencies.results.getByRun(run.id)) {
       const contextPath = typeof run.metadata['contextPath'] === 'string' ? run.metadata['contextPath'] : null
@@ -82,10 +98,19 @@ export class RunService {
   }
 
   async execute(input: ExecuteRunInput): Promise<RunResult> {
+    if (this.stopping) throw new Error('Executor is shutting down; no new Run can start')
     if (this.executingSessions.has(input.terminalSessionId)) throw new Error('A Run already owns this terminal session')
     this.executingSessions.add(input.terminalSessionId)
-    try { return await this.executeOwned(input) }
-    finally { this.executingSessions.delete(input.terminalSessionId) }
+    const task = this.executeOwned(input)
+    this.pending.add(task)
+    try { return await task }
+    finally { this.pending.delete(task); this.executingSessions.delete(input.terminalSessionId) }
+  }
+
+  async shutdown(): Promise<void> {
+    this.stopping = true
+    await Promise.allSettled([...this.executingRuns].map(id => this.dependencies.adapter.stopRun(id)))
+    await Promise.allSettled([...this.pending])
   }
 
   private async executeOwned(input: ExecuteRunInput): Promise<RunResult> {
@@ -101,6 +126,7 @@ export class RunService {
     await mkdir(runDirectory, { recursive: true })
     await writeFile(contextPath, input.contextSerialization, 'utf8')
     await writeFile(terminalLogPath, '', 'utf8')
+    if (this.stopping) throw new Error('Executor closed before Run creation')
 
     const createdAt = this.clock()
     const run: Run = {
@@ -126,6 +152,8 @@ export class RunService {
     await this.dependencies.events.publish({
       type: 'RUN_STARTED', occurredAt: startedAt, payload: { projectId: input.projectId, runId },
     })
+    if (this.stopping) throw new Error('Executor closed before dispatch')
+    this.executingRuns.add(runId)
     const stream = this.dependencies.adapter.execute({
       projectId: input.projectId,
       cwd: input.cwd,
@@ -171,6 +199,7 @@ export class RunService {
       } catch (error) {
         failureReason ??= error instanceof Error ? error.message : String(error)
       }
+      this.executingRuns.delete(runId)
     }
 
     const completedAt = this.clock()

@@ -32,7 +32,16 @@ export class NavigationRepository {
     return this.db.select().from(workSessions).where(eq(workSessions.projectId, projectId)).orderBy(desc(workSessions.lastOpenedAt), desc(workSessions.id)).all()
       .find(session => input.runId && session.runIds.includes(input.runId) || input.handoffId && session.handoffIds.includes(input.handoffId))?.id ?? null
   }
-  preferences(): NavigationPreferences { const row = this.db.select().from(navigationState).where(eq(navigationState.id, 1)).get(); return row ? navigationPreferencesSchema.parse(row.value) : defaultNavigationPreferences() }
+  preferences(): NavigationPreferences {
+    try {
+      const row = this.db.select().from(navigationState).where(eq(navigationState.id, 1)).get()
+      const parsed = navigationPreferencesSchema.safeParse(row?.value)
+      return parsed.success ? parsed.data : defaultNavigationPreferences()
+    } catch (error) {
+      if (error instanceof SyntaxError) return defaultNavigationPreferences()
+      throw error
+    }
+  }
   savePreferences(value: NavigationPreferences): void { this.db.insert(navigationState).values({ id: 1, value: navigationPreferencesSchema.parse(value) }).onConflictDoUpdate({ target: navigationState.id, set: { value } }).run() }
   hidden(): string[] { return this.db.select().from(hiddenProjects).all().map(row => row.projectId) }
   hide(projectId: string): void { this.db.insert(hiddenProjects).values({ projectId }).onConflictDoNothing().run() }

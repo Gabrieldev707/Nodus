@@ -1,0 +1,37 @@
+
+ RUN  v5.0.0 C:/Users/dluxa/Documents/Codex/Nodus
+
+ ❯ packages/core/src/ev15e-file-recovery.test.ts (6 tests | 2 failed) 1135ms
+   ❯ EV15-E file and Source lifecycle (6)
+     × reports deleted live context honestly after restart while retaining the old Handoff 421ms
+     × reports renamed live context honestly after restart while retaining the old Handoff 137ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/ev15e-file-recovery.test.ts > EV15-E file and Source lifecycle > reports deleted live context honestly after restart while retaining the old Handoff
+ FAIL  packages/core/src/ev15e-file-recovery.test.ts > EV15-E file and Source lifecycle > reports renamed live context honestly after restart while retaining the old Handoff
+AssertionError: expected 'SOURCE_MISSING' to be 'SOURCE_UNAVAILABLE' // Object.is equality
+
+Expected: "SOURCE_UNAVAILABLE"
+Received: "SOURCE_MISSING"
+
+ ❯ packages/core/src/ev15e-file-recovery.test.ts:32:50
+     30|         const compiled = await core.sources.compile(project.id, [sourc…
+     31|         expect(compiled.selections).toEqual([])
+     32|         expect(compiled.excluded[0]?.reasonCode).toBe(mode === 'oversi…
+       |                                                  ^
+     33|         await expect(core.sources.createSnapshotHandoff({ projectId: p…
+     34|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 6 passed (8)
+   Start at  17:42:07
+   Duration  6.57s (import 45%, transform 38%, tests 16%)
+
+  Transform  transforming modules took 2.83s · 38% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,41 @@
+
+ RUN  v5.0.0 C:/Users/dluxa/Documents/Codex/Nodus
+
+ ❯ packages/persistence/src/notification-repository.test.ts (5 tests | 1 failed) 178ms
+   ❯ EV10 NotificationRepository (5)
+     × makes a distinct later grouped outcome unread while suppressing exact replay 49ms
+ ❯ packages/persistence/src/ev15e-settings-migrations.test.ts (6 tests | 1 failed) 106ms
+   ❯ EV15-E settings and migration safety (6)
+     × fails closed on corrupt SQLite without erasing it or retaining a file lock 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/ev15e-settings-migrations.test.ts > EV15-E settings and migration safety > fails closed on corrupt SQLite without erasing it or retaining a file lock
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-corrupt-juvE3u\state.sqlite'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/persistence/src/notification-repository.test.ts > EV10 NotificationRepository > makes a distinct later grouped outcome unread while suppressing exact replay
+AssertionError: expected '2026-09-11T10:01:30.000Z' to be null
+
+- Expected:
+null
+
++ Received:
+"2026-09-11T10:01:30.000Z"
+
+ ❯ packages/persistence/src/notification-repository.test.ts:42:35
+     40|     const source = { fingerprint: 'source-later', eventType: 'VALIDATI…
+     41|     const grouped = notifications.project(later, source, '2026-09-11T0…
+     42|     expect(grouped.record.readAt).toBeNull(); expect(notifications.unr…
+       |                                   ^
+     43|     notifications.markRead(first.id, '2026-09-11T10:02:30.000Z')
+     44|     notifications.project(later, source, '2026-09-11T09:57:00.000Z')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 9 passed (11)
+   Start at  17:47:04
+   Duration  2.09s (import 73%, transform 18%, tests 8%, worker 1%)
+

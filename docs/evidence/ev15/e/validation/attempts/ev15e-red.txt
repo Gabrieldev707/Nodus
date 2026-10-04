@@ -1,0 +1,329 @@
+
+ RUN  v5.0.0 C:/Users/dluxa/Documents/Codex/Nodus
+
+ ❯ packages/persistence/src/ev15e-settings-migrations.test.ts (5 tests | 3 failed) 102ms
+   ❯ EV15-E settings and migration safety (5)
+     × recovers invalid stored settings {} without erasing the original record 31ms
+     × recovers invalid stored settings {"density":"invalid"} without erasing the original record 20ms
+     × recovers invalid stored settings not-json without erasing the original record 15ms
+ ❯ packages/core/src/ev15e-lifecycle.test.ts (10 tests | 9 failed) 725ms
+   ❯ EV15-E runtime boundaries (10)
+     × expires SESSION decisions on clean restart but preserves scoped persistent decisions 137ms
+     × expires SESSION decisions on crash restart but preserves scoped persistent decisions 72ms
+     × terminates pending permission waiters on clean close and requires a new decision after restart 131ms
+     × recovers orphan CREATED without trusting its stale PID or inventing a resume 42ms
+     × recovers orphan STARTING without trusting its stale PID or inventing a resume 42ms
+     × recovers orphan RUNNING without trusting its stale PID or inventing a resume 55ms
+     × recovers orphan WAITING_FOR_INPUT without trusting its stale PID or inventing a resume 49ms
+     × retains durable COMPLETED Result when killed before Run lifecycle update 40ms
+     × retains durable FAILED Result when killed before Run lifecycle update 40ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > expires SESSION decisions on clean restart but preserves scoped persistent decisions
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > expires SESSION decisions on crash restart but preserves scoped persistent decisions
+AssertionError: expected 'ALLOW' to be 'ASK' // Object.is equality
+
+Expected: "ASK"
+Received: "ALLOW"
+
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:26:64
+     24|     if (mode === 'clean') await first.stop(); else first.database.clos…
+     25|     const second = createCoreApplication({ databasePath }); second.sta…
+     26|     expect(second.permissionService.evaluate(intent).decision).toBe('A…
+       |                                                                ^
+     27|     expect(second.permissionService.snapshot().rules).toMatchObject([{…
+     28|     await second.stop()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > expires SESSION decisions on clean restart but preserves scoped persistent decisions
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-2Y0st7\state.sqlite-shm'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > expires SESSION decisions on crash restart but preserves scoped persistent decisions
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-a9YXlC\state.sqlite'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > terminates pending permission waiters on clean close and requires a new decision after restart
+AssertionError: expected 'not-settled' to be 'expired' // Object.is equality
+
+Expected: "expired"
+Received: "not-settled"
+
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:35:75
+     33|     await vi.waitFor(() => expect(first.permissionService.snapshot().p…
+     34|     await first.stop()
+     35|     expect(await Promise.race([waiting, Promise.resolve('not-settled')…
+       |                                                                           ^
+     36|     const second = createCoreApplication({ databasePath }); second.sta…
+     37|     expect(second.permissionService.snapshot().pending).toEqual([])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan CREATED without trusting its stale PID or inventing a resume
+DrizzleQueryError: Failed query: insert into "runs" ("id", "project_id", "terminal_session_id", "handoff_id", "adapter_id", "status", "started_at", "completed_at", "exit_code", "log_path", "metadata", "execution_config", "created_at", "updated_at") values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+params: b15d1534-c6a1-4829-91fb-2d3b046d2066,331df579-1b19-4d54-8474-71ba767a55bc,85752eb9-0bbc-49aa-b281-9bae177953ce,,codex,CREATED,,,,,{"vendorSession":{"vendor":"codex","id":"6318b8f8-241c-427e-b869-9173212fbaa1","origin":"CLI_THREAD_STARTED","cwd":"C:\\Users\\dluxa\\AppData\\Local\\Temp\\nodus-ev15e-23FuE9"}},,2026-10-04T20:11:05.977Z,2026-10-04T20:11:05.977Z
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/session.ts:164:11
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/insert.ts:133:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+    450|
+    451|   insert(run: Run): void {
+    452|     this.db.insert(runs).values(run).run()
+       |                                      ^
+    453|   }
+    454|
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:57:29
+
+Caused by: Error: NOT NULL constraint failed: runs.log_path
+ ❯ Object.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/node-sqlite/session.js:40:17
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/session.js:75:21
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/insert.js:21:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:57:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_SQLITE_ERROR', errcode: 1299, errstr: 'constraint failed' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan CREATED without trusting its stale PID or inventing a resume
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-23FuE9\state.sqlite'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan STARTING without trusting its stale PID or inventing a resume
+DrizzleQueryError: Failed query: insert into "runs" ("id", "project_id", "terminal_session_id", "handoff_id", "adapter_id", "status", "started_at", "completed_at", "exit_code", "log_path", "metadata", "execution_config", "created_at", "updated_at") values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+params: d2bfbc13-a413-47d5-bf72-2569b124b3c3,b68e29ce-6929-425c-b3eb-6f296c8af38b,e85ff57a-8195-40a6-aeb2-e33785f0537d,,codex,STARTING,2026-10-04T20:11:06.020Z,,,,{"vendorSession":{"vendor":"codex","id":"74bb29cd-0242-4cc4-add5-ca8cd319d2c7","origin":"CLI_THREAD_STARTED","cwd":"C:\\Users\\dluxa\\AppData\\Local\\Temp\\nodus-ev15e-OTM54c"}},,2026-10-04T20:11:06.020Z,2026-10-04T20:11:06.020Z
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/session.ts:164:11
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/insert.ts:133:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+    450|
+    451|   insert(run: Run): void {
+    452|     this.db.insert(runs).values(run).run()
+       |                                      ^
+    453|   }
+    454|
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:57:29
+
+Caused by: Error: NOT NULL constraint failed: runs.log_path
+ ❯ Object.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/node-sqlite/session.js:40:17
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/session.js:75:21
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/insert.js:21:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:57:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_SQLITE_ERROR', errcode: 1299, errstr: 'constraint failed' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan STARTING without trusting its stale PID or inventing a resume
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-OTM54c\state.sqlite'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan RUNNING without trusting its stale PID or inventing a resume
+DrizzleQueryError: Failed query: insert into "runs" ("id", "project_id", "terminal_session_id", "handoff_id", "adapter_id", "status", "started_at", "completed_at", "exit_code", "log_path", "metadata", "execution_config", "created_at", "updated_at") values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+params: b2be6fc2-b5c0-42e2-9849-02c4f42f15ce,980fabaf-931c-4765-9d3f-98866146c03b,2d6798d6-fb97-49e7-bc47-0401f25aaceb,,codex,RUNNING,2026-10-04T20:11:06.060Z,,,,{"vendorSession":{"vendor":"codex","id":"95b210e2-9657-42e4-bc75-5336b9364c09","origin":"CLI_THREAD_STARTED","cwd":"C:\\Users\\dluxa\\AppData\\Local\\Temp\\nodus-ev15e-0WbhqG"}},,2026-10-04T20:11:06.060Z,2026-10-04T20:11:06.060Z
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/session.ts:164:11
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/insert.ts:133:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+    450|
+    451|   insert(run: Run): void {
+    452|     this.db.insert(runs).values(run).run()
+       |                                      ^
+    453|   }
+    454|
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:57:29
+
+Caused by: Error: NOT NULL constraint failed: runs.log_path
+ ❯ Object.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/node-sqlite/session.js:40:17
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/session.js:75:21
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/insert.js:21:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:57:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_SQLITE_ERROR', errcode: 1299, errstr: 'constraint failed' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan RUNNING without trusting its stale PID or inventing a resume
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-0WbhqG\state.sqlite'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan WAITING_FOR_INPUT without trusting its stale PID or inventing a resume
+DrizzleQueryError: Failed query: insert into "runs" ("id", "project_id", "terminal_session_id", "handoff_id", "adapter_id", "status", "started_at", "completed_at", "exit_code", "log_path", "metadata", "execution_config", "created_at", "updated_at") values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+params: eb20678b-eec5-4b35-b82f-abb4c18256ea,cfc64028-67b8-4320-aebf-4d7092810a8d,3fb40042-e7f8-4f7d-8df5-c70034bbd2bb,,codex,WAITING_FOR_INPUT,2026-10-04T20:11:06.123Z,,,,{"vendorSession":{"vendor":"codex","id":"f5a615c9-7ed3-4a69-8cf2-1ddb1b237ae5","origin":"CLI_THREAD_STARTED","cwd":"C:\\Users\\dluxa\\AppData\\Local\\Temp\\nodus-ev15e-gIEly3"}},,2026-10-04T20:11:06.123Z,2026-10-04T20:11:06.123Z
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/session.ts:164:11
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/insert.ts:133:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+    450|
+    451|   insert(run: Run): void {
+    452|     this.db.insert(runs).values(run).run()
+       |                                      ^
+    453|   }
+    454|
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:57:29
+
+Caused by: Error: NOT NULL constraint failed: runs.log_path
+ ❯ Object.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/node-sqlite/session.js:40:17
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/session.js:75:21
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/insert.js:21:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:57:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_SQLITE_ERROR', errcode: 1299, errstr: 'constraint failed' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan WAITING_FOR_INPUT without trusting its stale PID or inventing a resume
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-gIEly3\state.sqlite-shm'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > retains durable COMPLETED Result when killed before Run lifecycle update
+DrizzleQueryError: Failed query: insert into "runs" ("id", "project_id", "terminal_session_id", "handoff_id", "adapter_id", "status", "started_at", "completed_at", "exit_code", "log_path", "metadata", "execution_config", "created_at", "updated_at") values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+params: 9713ff3d-41fa-4a82-a5fc-fe83ba6b0358,fb513ecb-d75b-4bc5-9c30-9a604a37c9ae,e34d9118-ff29-42f4-abea-2b56492a08a3,,shell,RUNNING,2026-10-04T20:11:06.164Z,,,,{},,2026-10-04T20:11:06.164Z,2026-10-04T20:11:06.164Z
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/session.ts:164:11
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/insert.ts:133:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+    450|
+    451|   insert(run: Run): void {
+    452|     this.db.insert(runs).values(run).run()
+       |                                      ^
+    453|   }
+    454|
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:69:29
+
+Caused by: Error: NOT NULL constraint failed: runs.log_path
+ ❯ Object.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/node-sqlite/session.js:40:17
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/session.js:75:21
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/insert.js:21:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:69:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_SQLITE_ERROR', errcode: 1299, errstr: 'constraint failed' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > retains durable COMPLETED Result when killed before Run lifecycle update
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-j7w2yA\state.sqlite'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > retains durable FAILED Result when killed before Run lifecycle update
+DrizzleQueryError: Failed query: insert into "runs" ("id", "project_id", "terminal_session_id", "handoff_id", "adapter_id", "status", "started_at", "completed_at", "exit_code", "log_path", "metadata", "execution_config", "created_at", "updated_at") values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+params: fe5cc23d-4fd4-4f26-ae8e-5a1df0362d08,11182f85-908c-4401-81db-8dc08f1aa02c,7beafd4f-ed14-4f0c-83ee-08dcc4520897,,shell,RUNNING,2026-10-04T20:11:06.205Z,,,,{},,2026-10-04T20:11:06.205Z,2026-10-04T20:11:06.205Z
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/session.ts:164:11
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/insert.ts:133:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+    450|
+    451|   insert(run: Run): void {
+    452|     this.db.insert(runs).values(run).run()
+       |                                      ^
+    453|   }
+    454|
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:69:29
+
+Caused by: Error: NOT NULL constraint failed: runs.log_path
+ ❯ Object.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/node-sqlite/session.js:40:17
+ ❯ SQLiteAsyncPreparedQuery.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/session.js:75:21
+ ❯ SQLiteAsyncInsertBase.run node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/drizzle-orm/sqlite-core/async/insert.js:21:26
+ ❯ RunRepository.insert packages/persistence/src/repositories.ts:452:38
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:69:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_SQLITE_ERROR', errcode: 1299, errstr: 'constraint failed' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > retains durable FAILED Result when killed before Run lifecycle update
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev15e-0S8uI5\state.sqlite'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  packages/persistence/src/ev15e-settings-migrations.test.ts > EV15-E settings and migration safety > recovers invalid stored settings {} without erasing the original record
+ZodError: [
+  {
+    "expected": "boolean",
+    "code": "invalid_type",
+    "path": [
+      "collapsed"
+    ],
+    "message": "Invalid input: expected boolean, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "activeSessionId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "profile"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+ ❯ NavigationRepository.preferences packages/persistence/src/navigation-repository.ts:35:174
+
+ ❯ packages/persistence/src/ev15e-settings-migrations.test.ts:14:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  packages/persistence/src/ev15e-settings-migrations.test.ts > EV15-E settings and migration safety > recovers invalid stored settings {"density":"invalid"} without erasing the original record
+ZodError: [
+  {
+    "expected": "boolean",
+    "code": "invalid_type",
+    "path": [
+      "collapsed"
+    ],
+    "message": "Invalid input: expected boolean, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "activeSessionId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "profile"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  },
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "density"
+    ],
+    "path": [],
+    "message": "Unrecognized key: \"density\""
+  }
+]
+ ❯ NavigationRepository.preferences packages/persistence/src/navigation-repository.ts:35:174
+
+ ❯ packages/persistence/src/ev15e-settings-migrations.test.ts:14:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  packages/persistence/src/ev15e-settings-migrations.test.ts > EV15-E settings and migration safety > recovers invalid stored settings not-json without erasing the original record
+SyntaxError: Unexpected token 'o', "not-json" is not valid JSON
+ ❯ SQLiteTextJson.mapFromDriverValue node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/columns/text.ts:86:15
+ ❯ decoder node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/utils.ts:278:30
+ ❯ node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/utils.ts:305:11
+ ❯ node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/utils.ts:289:27
+ ❯ node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/utils.ts:285:8
+ ❯ SQLiteAsyncPreparedQuery.get node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/session.ts:224:11
+ ❯ SQLiteAsyncSelectBase.get node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/select.ts:169:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  12 failed | 3 passed (15)
+   Start at  17:11:01
+   Duration  4.88s (import 62%, transform 26%, tests 12%)
+

@@ -11,7 +11,7 @@ export const RUN_STATES = [
 export type RunStatus = (typeof RUN_STATES)[number]
 
 const transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {
-  CREATED: ['STARTING'],
+  CREATED: ['STARTING', 'INTERRUPTED'],
   STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],
   RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],
   WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],

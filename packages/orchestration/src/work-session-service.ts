@@ -37,13 +37,13 @@ export class WorkSessionService {
   }
   save(input: { id: string; expectedVersion: number; visual: SessionVisual }): WorkSession {
     const value = saveWorkSessionSchema.parse(input); const session = this.require(value.id)
-    this.validateVisual(session.projectId, value.visual)
+    this.validateVisual(session.projectId, value.visual, session.visual)
     const refs = this.references(session.projectId)
     const updated = { ...session, visual: value.visual, version: session.version + 1, updatedAt: this.now(), runIds: [...new Set([...session.runIds, ...refs.runIds])], handoffIds: [...new Set([...session.handoffIds, ...refs.handoffIds])] }
     this.d.store.update(updated, value.expectedVersion)
     return updated
   }
-  private validateVisual(projectId: string, visual: SessionVisual) {
+  private validateVisual(projectId: string, visual: SessionVisual, prior: SessionVisual) {
     const check = (id: string, type?: string) => {
       const node = this.d.nodes.get(id)
       if (!node || node.projectId !== projectId || (type && node.type !== type)) throw new Error('Visual reference does not belong to the Session project/type')
@@ -52,9 +52,17 @@ export class WorkSessionService {
     for (const id of visual.selectedNodeIds ?? []) check(id)
     const frames = new Set(this.d.frameIds?.(projectId) ?? [])
     if (visual.selectedFrameIds?.some(id => !frames.has(id))) throw new Error('Frame reference does not belong to Session project')
-    for (const id of Object.keys(visual.noteDrafts)) check(id, 'NOTE')
-    for (const id of Object.keys(visual.diagramDrafts)) check(id, 'DIAGRAM')
-    for (const id of Object.keys(visual.conversationDrafts)) check(id, 'CONVERSATION')
+    const drafts = (current: Record<string, unknown>, previous: Record<string, unknown>, type: string) => {
+      for (const [id, value] of Object.entries(current)) {
+        // Keep an unchanged historical draft when its node has disappeared.
+        // This does not authorize a new/edited dangling or cross-project draft.
+        if (!this.d.nodes.get(id) && Object.hasOwn(previous, id) && JSON.stringify(value) === JSON.stringify(previous[id])) continue
+        check(id, type)
+      }
+    }
+    drafts(visual.noteDrafts, prior.noteDrafts, 'NOTE')
+    drafts(visual.diagramDrafts, prior.diagramDrafts, 'DIAGRAM')
+    drafts(visual.conversationDrafts, prior.conversationDrafts, 'CONVERSATION')
   }
   restore(id: string): SessionRestore {
     const session = this.require(id)

@@ -33,6 +33,18 @@ const bounds = { x: 10, y: 10, width: 600, height: 300 }
 afterEach(() => { fixture.views.length = 0; fixture.nextLoad = undefined; vi.useRealTimers() })
 
 describe('Provider sign-in load failures', () => {
+  it('drops human-confirmed auth when its surface is released, expired or restarted', async () => {
+    const runtime = new ProviderFocusRuntime()
+    runtime.connect('chatgpt'); await runtime.open('chatgpt', 'owner', window, bounds)
+    runtime.confirmAuth('chatgpt', 'owner', 'USER_SIGNED_IN')
+    expect(runtime.confirmAuth('chatgpt', 'owner', 'EXPIRE').authentication).toBe('UNKNOWN')
+    runtime.release('owner')
+    expect(runtime.snapshot('chatgpt').authentication).toBe('UNKNOWN')
+    const restarted = new ProviderFocusRuntime()
+    expect(restarted.snapshot('chatgpt').authentication).toBe('UNKNOWN')
+    expect(() => restarted.confirmAuth('chatgpt', 'owner', 'USER_SIGNED_IN')).toThrow('owned')
+    runtime.shutdown(); restarted.shutdown()
+  })
   it('replaces a failed subsequent email navigation with a visible local fallback state', async () => {
     const runtime = new ProviderFocusRuntime()
     runtime.connect('chatgpt'); await runtime.open('chatgpt', 'owner', window, bounds)

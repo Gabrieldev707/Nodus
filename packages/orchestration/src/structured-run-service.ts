@@ -106,6 +106,7 @@ export class StructuredRunService {
     readonly listRuns?: (projectId: string) => readonly Run[]
     readonly getResult: (runId: string) => RunResult | null
     readonly getSession: (id: string) => TerminalSession | null
+    readonly handoffSnapshot?: (projectId: string, handoffId: string) => ContextSnapshot | null
     readonly hasFilesNode?: (projectId: string) => boolean
     readonly hasConversationTarget?: (projectId: string) => boolean
     readonly createId?: () => string
@@ -213,12 +214,13 @@ export class StructuredRunService {
     if (!run || run.projectId !== projectId) return null
     const result = this.dependencies.getResult(runId)
     const session = this.dependencies.getSession(run.terminalSessionId)
+    const historical = run.handoffId ? this.dependencies.handoffSnapshot?.(projectId, run.handoffId) : null
     return {
       run,
       result,
       profileName: run.executionConfig ? this.dependencies.profileName(run.executionConfig.profileId) : null,
       executorLabel: run.executionConfig?.capabilities['label'] as string | undefined ?? run.adapterId,
-      context: this.contextByRun.get(run.id) ?? null,
+      context: this.contextByRun.get(run.id) ?? (historical ? this.summarize(historical) : null),
       actions: {
         viewDiff: Boolean(result?.diffArtifact),
         viewLog: Boolean(run.logPath),
