@@ -1,0 +1,43 @@
+{
+  "status": "FAILED",
+  "checks": [
+    {
+      "name": "dogfood-b: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Mixed context preserves History provenance and Terminal observes the exact compiled hash/stdout/stderr",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {
+    "B": {
+      "projectId": "8dbcae7e-db1c-4255-84d8-9a8238e7ed38",
+      "runId": "cd0f67c2-62dc-44de-81d6-c0740ac02188",
+      "observed": {
+        "sha256": "64db386d3dd1a32a53edc028f2b01a83c007f7cb1d7e0c27ae92bbda4244ef46",
+        "markers": [
+          "EV15D_CONVERSATION_B",
+          "EV15D_HISTORY_B",
+          "EV15D_FILE_B",
+          "EV15D_NOTE_B",
+          "EV15D_DIAGRAM_B"
+        ]
+      }
+    }
+  },
+  "rendererErrors": [],
+  "error": "TimeoutError: locator.fill: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: /Focus Mode$/ }).getByLabel('Open workspace file path')\u001b[22m\n"
+}

@@ -20,6 +20,7 @@ const previewRun = z.object({
   profileId: entityIdSchema,
   source: z.object({ kind: z.enum(['PROJECT', 'NOTE', 'HANDOFF']), id: entityIdSchema }).strict(),
   instruction: z.string().trim().min(1).max(32_768),
+  resumeRunId: entityIdSchema.optional(),
 }).strict()
 const runPreview = z.object({ projectId: entityIdSchema, previewId: entityIdSchema }).strict()
 const run = z.object({ projectId: entityIdSchema, runId: entityIdSchema }).strict()

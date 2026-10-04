@@ -26,6 +26,7 @@ import {
   ContextSurfaceService,
   ContextHandoffService,
   ContextService,
+  sanitizeContextSelections,
   type ContextSelection,
   SourceService,
   redactContextContent,
@@ -459,6 +460,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       }
     },
     getRun: id => repositories.runs.get(id),
+    listRuns: projectId => repositories.runs.listByProject(projectId),
     getResult: runId => repositories.results.getByRun(runId),
     getSession: id => repositories.terminals.get(id),
     hasFilesNode: projectId => repositories.nodes.listByProject(projectId).some(node => node.type === 'FILES'),
@@ -470,10 +472,10 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     listProfiles: (projectId: string) => executionProfiles.list(projectId),
     saveProfile: (input: Parameters<ExecutionProfileService['save']>[0]) => executionProfiles.save(input),
     deleteProfile: (projectId: string, profileId: string) => executionProfiles.delete(projectId, profileId),
-    previewRun: async (input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string }) => {
+    previewRun: async (input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }) => {
       const project = repositories.projects.get(input.projectId)
       if (!project) throw new Error('Project not found')
-      let instruction = input.instruction
+      let instruction = redactContextContent(input.instruction).content
       let snapshot
       if (input.source.kind === 'HANDOFF') {
         const handoff = repositories.handoffs.get(input.source.id)
@@ -487,9 +489,9 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         if (input.source.kind === 'NOTE') {
           const note = repositories.notes.get(input.source.id)
           if (!note || note.projectId !== input.projectId) throw new Error('Saved Note not found in project')
-          selections.push({ id: note.id, type: 'NOTE' as const, ordinal: selections.length, included: true, content: note.markdown, source: { noteId: note.id, inclusionReason: 'SAVED_NOTE' } })
+          if (!compilation.selections.some(selection => selection.source['sourceType'] === 'NOTE' && selection.source['pathOrUrl'] === note.id)) selections.push({ id: note.id, type: 'NOTE' as const, ordinal: selections.length, included: true, content: note.markdown, source: { noteId: note.id, origin: 'note', version: note.version, inclusionReason: 'SAVED_NOTE' } })
         } else if (input.source.id !== input.projectId) throw new Error('Project Run source does not match project')
-        snapshot = executionContext.compile([...selections, ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: selections.length + index }))])
+        snapshot = executionContext.compile(sanitizeContextSelections([...selections, ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: selections.length + index }))]))
       }
       const includedSources = new Set(snapshot.manifest.items.map(item => item.sourceId))
       const excluded = repositories.sources.listByProject(input.projectId).filter(source => !includedSources.has(source.id)).map(source => ({ label: `${source.type}: ${source.locator.path ?? source.locator.url ?? source.id}`, reason: 'Not part of this compiled snapshot' }))

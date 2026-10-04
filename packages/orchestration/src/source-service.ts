@@ -73,6 +73,7 @@ export function redactContextContent(value: string): { readonly content: string;
     return next
   })
   let content = value
+  content = replace(/\b(?:sk-(?:or-v1-|ant-api\d+-|proj-)?[A-Za-z0-9_-]{20,}|nvapi-[A-Za-z0-9_-]{20,})\b/gu, '[REDACTED]', content)
   content = replace(/(authorization\s*:\s*)(?:bearer\s+)?[^\s,;]+/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
   content = replace(/(\b(?:api[_-]?key|token|password|secret|github[_-]?token)\b\s*[:=]\s*)(["']?)[^\s"',;]+\2/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
   content = replace(/\b(?:gh[opusr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/gu, '[REDACTED]', content)
@@ -82,7 +83,7 @@ export function redactContextContent(value: string): { readonly content: string;
 
 const sensitiveMetadataKey = /^(?:authorization|api[_-]?key|access[_-]?token|refresh[_-]?token|token|password|secret|github[_-]?token)$/iu
 
-function redactMetadataValue(value: unknown, key?: string): { readonly value: unknown; readonly redactions: number } {
+export function redactMetadataValue(value: unknown, key?: string): { readonly value: unknown; readonly redactions: number } {
   if (key && sensitiveMetadataKey.test(key) && value !== '[REDACTED]') return { value: '[REDACTED]', redactions: 1 }
   if (typeof value === 'string') {
     const redacted = redactContextContent(value)
@@ -243,8 +244,8 @@ export class SourceService {
         const content = redacted.content
         const bytes = Buffer.byteLength(content, 'utf8')
         if (bytes > MAX_ITEM_BYTES && source.type === 'FILE') throw new SourceResolutionError('SOURCE_TOO_LARGE', `Source exceeds the 2 MB item limit: ${source.locator.path}`)
+        if (totalBytes + bytes > MAX_TOTAL_BYTES) throw new SourceResolutionError('SOURCE_TOO_LARGE', 'Compiled Sources exceed the 10 MB context limit')
         totalBytes += bytes
-        if (totalBytes > MAX_TOTAL_BYTES) throw new SourceResolutionError('SOURCE_TOO_LARGE', 'Compiled Sources exceed the 10 MB context limit')
         selections.push({
           id: source.id, type: this.contextType(source.type), ordinal: selections.length, included: true, content,
           contentSha256: sha256(content),

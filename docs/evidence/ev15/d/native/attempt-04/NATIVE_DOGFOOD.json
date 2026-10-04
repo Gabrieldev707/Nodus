@@ -1,0 +1,23 @@
+{
+  "status": "FAILED",
+  "checks": [
+    {
+      "name": "dogfood-b: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {},
+  "rendererErrors": [],
+  "error": "TimeoutError: locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: /Focus Mode$/ }) to be visible\u001b[22m\n"
+}

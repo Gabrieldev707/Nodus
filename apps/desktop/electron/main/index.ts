@@ -145,7 +145,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
   })
   disposeUsageIpc?.()
   disposeUsageIpc = registerUsageIpc(ipcMain, { snapshot: () => requireCore().usageService.latest() }, (event) =>
-    (event as IpcMainInvokeEvent).sender === window.webContents,
+    (event as IpcMainInvokeEvent).sender === window.webContents && (event as IpcMainInvokeEvent).senderFrame === window.webContents.mainFrame,
   )
   disposeEnvironmentIpc?.()
   disposeEnvironmentIpc = registerEnvironmentIpc(ipcMain, requireCore().environmentService, event => {
@@ -228,7 +228,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeExecutionIpc = registerExecutionIpc(ipcMain, requireCore().execution, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeContextIpc?.()
   disposeContextIpc = registerContextIpc(ipcMain, requireCore().contextSurfaces, (event) =>
-    (event as IpcMainInvokeEvent).sender === window.webContents,
+    (event as IpcMainInvokeEvent).sender === window.webContents && (event as IpcMainInvokeEvent).senderFrame === window.webContents.mainFrame,
     (input) => requireCore().contextHandoffs.create(input),
     requireCore().contextHandoffs,
     async () => {

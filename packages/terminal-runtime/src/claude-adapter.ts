@@ -1,10 +1,17 @@
 import type { AdapterCapabilities, RunExecutionInput } from './execution-adapter.js'
 import { access } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { locateProviderShim, ProviderCliAdapter, type ProviderCliAdapterOptions } from './provider-cli-adapter.js'
 
 async function resolveClaudeLaunch() {
   if (process.platform !== 'win32') return { file: 'claude', argsPrefix: [] }
+  try {
+    const located = await promisify(execFile)('where.exe', ['claude.exe'], { encoding: 'utf8', windowsHide: true, timeout: 5_000 })
+    const native = located.stdout.split(/\r?\n/u).find(Boolean)
+    if (native) return { file: native, argsPrefix: [] }
+  } catch { /* Legacy npm distribution remains a fallback. */ }
   const shim = await locateProviderShim('claude')
   const executable = join(dirname(shim), 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe')
   await access(executable)
@@ -18,6 +25,6 @@ export class ClaudeAdapter extends ProviderCliAdapter {
     const config = input.config
     if (config?.sandboxMode || config?.permissionMode) throw new Error('Claude adapter does not expose sandbox or permission selection in this contract')
     if (config?.reasoningMode && !this.getCapabilities().reasoningOptions.includes(config.reasoningMode)) throw new Error(`Unsupported Claude reasoning mode: ${config.reasoningMode}`)
-    return ['--print', '--output-format', 'stream-json', ...(config?.model ? ['--model', config.model] : []), ...(config?.reasoningMode ? ['--effort', config.reasoningMode] : []), prompt]
+    return ['--print', '--output-format', 'stream-json', '--verbose', ...(config?.model ? ['--model', config.model] : []), ...(config?.reasoningMode ? ['--effort', config.reasoningMode] : []), prompt]
   }
 }

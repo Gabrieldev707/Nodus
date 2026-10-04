@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { confirmSurfaceHandoffInputSchema, createSurfaceHandoffInputSchema, type ConfirmSurfaceHandoffInput, type Connection, type CreateSurfaceHandoffInput, type Node } from '@nodus/domain'
-import { ContextService, type ContextSelection, type ContextSnapshot } from './context-service.js'
+import { ContextService, sanitizeContextSelections, type ContextSelection, type ContextSnapshot } from './context-service.js'
+import { redactContextContent } from './source-service.js'
 
 import type { ContextSurfaceService } from './context-surface-service.js'
 import type { HandoffService } from './handoff-service.js'
@@ -70,7 +71,7 @@ export class ContextHandoffService {
     const preview: SurfaceHandoffPreview = {
       previewId: randomUUID(), projectId: value.projectId, connectionId: connection.id,
       source: { kind: source.type, id: source.id }, destination: { kind: destination.type, id: destination.id },
-      instruction: value.instruction, snapshot: new ContextService().compile(selections), excluded,
+      instruction: redactContextContent(value.instruction).content, snapshot: new ContextService().compile(sanitizeContextSelections(selections)), excluded,
       warnings: ['Uses saved context only. Confirmation captures this snapshot without dispatch.', 'No executor profile is selected for this capture.'],
       executorProfile: null, expiresAt: new Date(now + 10 * 60_000).toISOString(),
     }

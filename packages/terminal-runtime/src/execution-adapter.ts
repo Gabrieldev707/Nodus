@@ -59,6 +59,8 @@ export interface ExecutionAdapter {
 }
 
 export interface RunExecutionInput {
+  /** Official vendor UUID captured from a prior CLI event; never a local session handle. */
+  readonly resumeSessionId?: string
   readonly projectId: string
   readonly cwd: string
   readonly runId: string
@@ -69,6 +71,7 @@ export interface RunExecutionInput {
 }
 
 export type RunExecutionEvent =
+  | { readonly type: 'VENDOR_SESSION'; readonly sessionId: string; readonly vendorSessionId: string; readonly vendor: 'codex'; readonly occurredAt: string }
   | Readonly<{ type: 'DISPATCHED'; sessionId: string; processId?: number; occurredAt: string }>
   | Readonly<{ type: 'OUTPUT'; sessionId: string; data: string; occurredAt: string }>
   | Readonly<{ type: 'COMPLETED'; sessionId: string; exitCode: number | null; occurredAt: string }>

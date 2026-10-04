@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import type { WorkspaceFileView, WorkspaceFileDiff } from '@nodus/orchestration'
 
 import type { CapturePolicy, ArchiveCaptureInput, ArchiveCaptureResult, ArchiveQuery, CapturedTranscript, ArchiveEntryView, ArchiveSelectionInput } from '@nodus/domain'
 import type { Blueprint, BuilderAnswers, BuilderDraft, BuilderProposal, LibraryPath, Recipe, IntegrationCapability } from '@nodus/domain'
@@ -184,7 +185,9 @@ declare global {
         createHandoff(input: CreateSurfaceHandoffInput): ReturnType<ContextHandoffService['create']>
         previewHandoff(input: CreateSurfaceHandoffInput): ReturnType<ContextHandoffService['preview']>
         confirmHandoff(input: ConfirmSurfaceHandoffInput): ReturnType<ContextHandoffService['confirm']>
-        filesSnapshot(projectId: string, nodeId: string): Promise<readonly WorkspaceEntry[]>
+        filesSnapshot(projectId: string, nodeId: string, directoryPath?: string): Promise<readonly WorkspaceEntry[]>
+        viewFile(projectId: string, nodeId: string, path: string): Promise<WorkspaceFileView>
+        fileDiff(projectId: string, nodeId: string, path: string): Promise<WorkspaceFileDiff>
         setFileSelection(input: SetFileSelectionInput): Promise<readonly FileSelection[]>
         getNote(projectId: string, nodeId: string): Promise<Note | null>
         saveNote(input: SaveNoteInput): Promise<Note>
@@ -213,7 +216,7 @@ declare global {
         transitionItem(input: TransitionExecutableItemInput): Promise<ExecutableChecklistItem>
         previewItem(projectId: string, noteId: string, itemId: string): Promise<{ readonly previewId: string; readonly projectId: string; readonly noteId: string; readonly itemId: string; readonly instruction: string; readonly snapshot: ContextSnapshot; readonly executionConfig: RunExecutionConfigSnapshot; readonly advancePolicy: 'MANUAL' | 'ON_SUCCESS'; readonly expiresAt: string; readonly warnings: readonly string[] }>
         executeItem(projectId: string, noteId: string, itemId: string, previewId: string): Promise<readonly ExecutableChecklistItem[]>
-        previewRun(input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string }): Promise<StructuredRunPreview>
+        previewRun(input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }): Promise<StructuredRunPreview>
         startRun(projectId: string, previewId: string): Promise<StructuredRunHandle>
         runDetail(projectId: string, runId: string): Promise<StructuredRunDetail | null>
         runDiff(projectId: string, runId: string): Promise<string | null>

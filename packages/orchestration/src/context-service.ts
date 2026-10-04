@@ -1,5 +1,6 @@
 import type { ContextItemType } from '@nodus/domain'
 import { createHash } from 'node:crypto'
+import { redactContextContent, redactMetadataValue } from './source-service.js'
 
 export interface ContextSelection {
   readonly id: string
@@ -10,6 +11,15 @@ export interface ContextSelection {
   readonly content: string
   readonly snapshotArtifact?: string | null
   readonly contentSha256?: string | null
+}
+
+/** Fresh captures only. Historical snapshots retain their original bytes and hashes. */
+export function sanitizeContextSelections(selections: readonly ContextSelection[]): ContextSelection[] {
+  return selections.map(item => {
+    if (item.contentSha256 && item.contentSha256 !== createHash('sha256').update(item.content).digest('hex')) throw new Error(`Context content hash mismatch: ${item.id}`)
+    const content = redactContextContent(item.content).content
+    return { ...item, content, contentSha256: createHash('sha256').update(content).digest('hex'), source: redactMetadataValue(item.source).value as ContextSelection['source'] }
+  })
 }
 
 export interface ContextMetricGroup {
@@ -88,9 +98,18 @@ export class ContextService {
   compile(selections: readonly ContextSelection[]): ContextSnapshot {
     const included = selections.filter((item) => item.included).sort((left, right) => left.ordinal - right.ordinal)
     const ordinals = new Set<number>()
+    const identities = new Set<string>()
+    let totalBytes = 0
     for (const item of included) {
+      if (!Number.isSafeInteger(item.ordinal) || item.ordinal < 0) throw new Error('Invalid context ordinal')
       if (ordinals.has(item.ordinal)) throw new Error(`Duplicate context ordinal: ${item.ordinal}`)
       ordinals.add(item.ordinal)
+      if (identities.has(item.id)) throw new Error(`Duplicate context identity: ${item.id}`)
+      identities.add(item.id)
+      const digest = createHash('sha256').update(item.content).digest('hex')
+      if (item.contentSha256 && item.contentSha256 !== digest) throw new Error(`Context content hash mismatch: ${item.id}`)
+      totalBytes += Buffer.byteLength(item.content, 'utf8')
+      if (totalBytes > 10_000_000) throw new Error('Compiled context exceeds the 10 MB limit; select less context. No content was silently truncated.')
     }
 
     const items: CompiledContextItem[] = included.map(({ included: _included, ...item }) => {
@@ -122,6 +141,7 @@ export class ContextService {
     const serialization = items.map((item) =>
       `[${item.type}]\nsource=${JSON.stringify(item.source)}\n${item.content}`,
     ).join('\n\n')
+    if (Buffer.byteLength(serialization, 'utf8') > 10_000_000) throw new Error('Serialized context exceeds the 10 MB limit, including provenance; select less context.')
 
     const text = (value: unknown, fallback: string | null = null) => typeof value === 'string' ? value : fallback
     const range = (value: unknown) => {

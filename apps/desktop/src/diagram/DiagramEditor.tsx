@@ -46,6 +46,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
   const [marquee, setMarquee] = useState<{ x: number; y: number; width: number; height: number } | null>(null)
   const [assets, setAssets] = useState<Record<string, string>>({})
   const [status, setStatus] = useState('Loading Diagram…')
+  const [contextPreview, setContextPreview] = useState<string | null>(null)
   const root = useRef<HTMLDivElement>(null)
   useModalFocus(root)
   const initialFocusSet = useRef(false)
@@ -211,13 +212,28 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
     } catch (cause) { setStatus(cause instanceof Error ? cause.message : 'Image could not be added') }
   }
   const apply = (operation: (value: DiagramDocumentState) => DiagramDocumentState) => document && commit(operation(document))
+  const selectSavedSource = async () => {
+    if (!window.nodus || !document) return
+    try {
+      const saved = await window.nodus.context.getDiagram(projectId, nodeId)
+      if (!saved || saved.version !== version || JSON.stringify({ title: saved.title, elements: saved.elements, edges: saved.edges }) !== JSON.stringify(document)) throw new Error('Save the current Diagram before selecting its context.')
+      const sources = await window.nodus.context.listSources(projectId)
+      const existing = sources.find(source => source.type === 'DIAGRAM' && source.locator.diagramId === saved.id)
+      if (existing) await window.nodus.context.setSourceSelected(projectId, existing.id, true)
+      else await window.nodus.context.createSource({ projectId, type: 'DIAGRAM', origin: 'diagram', locator: { diagramId: saved.id }, metadata: { nodeId }, selected: true })
+      const exported = await window.nodus.context.contextForNode(projectId, nodeId)
+      setContextPreview(exported[0]?.content ?? null); setStatus(`Saved Diagram selected as Source · v${saved.version}. Relationships remain documentation only.`)
+      window.dispatchEvent(new CustomEvent('nodus:sources-changed', { detail: { projectId } }))
+    } catch (cause) { setStatus(cause instanceof Error ? cause.message : 'Diagram Source unavailable') }
+  }
   const selectedElement = selection.size === 1 ? document?.elements.find(item => selection.has(item.id)) : null
   const selectedRelationship = selectedEdge ? document?.edges.find(edge => edge.id === selectedEdge) : null
   const elementsById = useMemo(() => new Map(document?.elements.map(element => [element.id, element]) ?? []), [document])
 
   if (!document) return <div className="diagram-focus" role="dialog" aria-modal="true" aria-label="Diagram editor" ref={root} tabIndex={-1}><p>{status}</p></div>
   return <div className="diagram-focus" tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${nodeTitle} Diagram editor`} ref={root}>
-    <header className="diagram-focus__header"><div><NetworkMark /><input aria-label="Diagram title" value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span>{status}</span></div><div><button onClick={() => void save()} type="button"><Save size={15} />Save diagram</button><button aria-label="Back to Canvas" onClick={onClose} type="button"><ArrowLeft size={17} />Back to Canvas</button></div></header>
+    <header className="diagram-focus__header"><div><NetworkMark /><input aria-label="Diagram title" value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span>{status}</span></div><div><button onClick={() => void save()} type="button"><Save size={15} />Save diagram</button><button onClick={() => void selectSavedSource()} type="button">Select saved Diagram as Source</button><button aria-label="Back to Canvas" onClick={onClose} type="button"><ArrowLeft size={17} />Back to Canvas</button></div></header>
+    {contextPreview !== null ? <details aria-label="Saved Diagram context"><summary>Saved deterministic context · documentation relationships only</summary><pre>{contextPreview.slice(0, 50_000)}</pre>{contextPreview.length > 50_000 ? <p>Display limited to 50,000 characters; compilation uses the complete eligible saved Diagram.</p> : null}</details> : null}
     <div className="diagram-focus__body">
       <nav className="diagram-tools" aria-label="Diagram tools">
         {toolItems.map(item => <button aria-label={item.label} aria-pressed={tool === item.tool} className={tool === item.tool ? 'is-active' : ''} key={item.tool} onClick={() => { setTool(item.tool); setRelationSource(null) }} title={item.label} type="button"><item.icon size={16} /></button>)}

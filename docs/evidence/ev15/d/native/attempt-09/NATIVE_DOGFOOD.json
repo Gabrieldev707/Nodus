@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "scenarioScope": "B",
+  "checks": [
+    {
+      "name": "dogfood-b: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Mixed context preserves History provenance and Terminal observes the exact compiled hash/stdout/stderr",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Files text, binary and oversized states are explicit",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart preserves mixed Sources, Note, Diagram, immutable Handoff and structured Result",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Saving Note does not select context; explicit native Source action does",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Diagram export is explicitly selected and relationships do not dispatch execution",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "terminal-nonzero: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "terminal-nonzero: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native nonzero exit 7 persists FAILED Result",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "terminal-cancel: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "terminal-cancel: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Stop terminates the owned Terminal session and persists a failure Result",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {
+    "B": {
+      "projectId": "7b2da03e-9aec-4a01-85b2-6fc244a43688",
+      "runId": "10fa1308-7745-4e1f-9cf8-b2d51d49b1b0",
+      "observed": {
+        "sha256": "88620fa7e4f8f42d11e9bc1d8ac3d8aade1f23e2e2e3794bafb3b5551242efc2",
+        "markers": [
+          "EV15D_CONVERSATION_B",
+          "EV15D_HISTORY_B",
+          "EV15D_FILE_B",
+          "EV15D_NOTE_B",
+          "EV15D_DIAGRAM_B"
+        ]
+      }
+    }
+  },
+  "rendererErrors": []
+}

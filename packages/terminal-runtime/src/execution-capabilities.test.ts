@@ -31,7 +31,7 @@ describe('EV8 normalized adapter capabilities', () => {
     expect(new CodexAdapter().getCapabilities()).toMatchObject({
       adapterId: 'codex', models: [], reasoningOptions: [],
       sandboxModes: ['read-only', 'workspace-write'], permissionModes: ['deny', 'ask'],
-      supportsResume: false, supportsModelSelection: true,
+      supportsResume: true, supportsModelSelection: true,
     })
   })
 

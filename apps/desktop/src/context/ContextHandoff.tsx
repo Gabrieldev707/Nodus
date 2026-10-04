@@ -24,6 +24,8 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
   const [result, setResult] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['createHandoff']>> | null>(null)
   const [preview, setPreview] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['previewHandoff']>> | null>(null)
   const [sourceIds, setSourceIds] = useState<readonly string[]>([])
+  const [useSources, setUseSources] = useState(false)
+  const selectionChanged = useCallback((ids: readonly string[]) => { setSourceIds(ids); if (ids.length) setUseSources(true); setPreview(null) }, [])
   const [sourceRefresh, setSourceRefresh] = useState(0)
   const [sourceDropStatus, setSourceDropStatus] = useState('')
   const [history, setHistory] = useState<readonly Handoff[]>([])
@@ -60,7 +62,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
     if (!window.nodus || pending) return
     setPending(true); setError(null)
     try {
-      setPreview(await window.nodus.context.previewHandoff({ projectId, nodeId, destinationNodeId: destination, instruction, ...(sourceIds.length ? { sourceIds: [...sourceIds] } : {}) }))
+      setPreview(await window.nodus.context.previewHandoff({ projectId, nodeId, destinationNodeId: destination, instruction, ...(useSources ? { sourceIds: [...sourceIds] } : {}) }))
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Handoff could not be created') }
     finally { setPending(false) }
   }
@@ -94,7 +96,8 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
       setSourceRefresh(value => value + 1)
     }).catch(() => setSourceDropStatus('Source drop rejected'))
   }}>
-    <SourcePanel onSelectionChanged={setSourceIds} projectId={projectId} refreshToken={sourceRefresh} />
+    <label className="field-label">Context selection<select aria-label="Handoff context selection" value={useSources ? 'sources' : 'surface'} onChange={event => { setUseSources(event.target.value === 'sources'); setPreview(null) }}><option value="surface">Saved context from this surface</option><option value="sources">Explicitly selected project Sources</option></select></label>
+    <SourcePanel onSelectionChanged={selectionChanged} projectId={projectId} refreshToken={sourceRefresh} />
     <h3>Handoff</h3>
     <p className="inspector-hint">Capture saved context only. Nothing is sent or executed.</p>
     {sourceDropStatus ? <p className="inspector-hint" role="status">{sourceDropStatus}</p> : null}

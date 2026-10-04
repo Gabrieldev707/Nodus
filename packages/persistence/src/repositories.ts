@@ -456,6 +456,12 @@ export class RunRepository {
     return this.db.select().from(runs).where(eq(runs.id, id)).get() ?? null
   }
 
+  updateMetadata(id: string, metadata: Readonly<Record<string, unknown>>, updatedAt: string): void {
+    const current = this.get(id)
+    if (!current) throw new Error(`Run not found: ${id}`)
+    this.db.update(runs).set({ metadata: { ...current.metadata, ...metadata }, updatedAt }).where(eq(runs.id, id)).run()
+  }
+
   updateStatus(id: string, next: RunStatus, updatedAt: string): Run {
     const current = this.get(id)
     if (!current) throw new Error(`Run not found: ${id}`)

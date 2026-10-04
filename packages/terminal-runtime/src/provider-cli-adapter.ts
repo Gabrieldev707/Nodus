@@ -14,7 +14,7 @@ const defaultFactory: CliProcessFactory = {
     return {
       pid: child.pid ?? -1,
       onOutput(listener) { const out = (value: Buffer) => listener(value.toString('utf8')); child.stdout.on('data', out); child.stderr.on('data', out); return { dispose: () => { child.stdout.off('data', out); child.stderr.off('data', out) } } },
-      onExit(listener) { const done = (exitCode: number | null, signal: NodeJS.Signals | null) => listener({ exitCode, signal }); child.once('exit', done); return { dispose: () => child.off('exit', done) } },
+      onExit(listener) { const done = (exitCode: number | null, signal: NodeJS.Signals | null) => listener({ exitCode, signal }); const failed = () => listener({ exitCode: null, signal: null }); child.once('error', failed); child.once('close', done); return { dispose: () => { child.off('close', done); child.off('error', failed) } } },
       interrupt() { child.kill('SIGINT') }, terminate() { child.kill() },
     }
   },
@@ -71,6 +71,7 @@ export abstract class ProviderCliAdapter implements RunExecutionAdapter {
   }
 
   async *execute(input: RunExecutionInput): AsyncIterable<RunExecutionEvent> {
+    if (input.resumeSessionId) throw new Error(`${this.id} official resume is unqualified; start a new session from compiled context`)
     if (input.config && input.config.executorId !== this.id) throw new Error(`Execution config does not target ${this.id}`)
     const launch = await (this.options.resolveLaunch ?? (() => resolveProviderLaunch(this.id)))()
     const prompt = `${input.instruction}\n\nNodus immutable context snapshot: ${input.contextPath}\nUse that file as explicit supporting context.`

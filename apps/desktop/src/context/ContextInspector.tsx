@@ -105,19 +105,24 @@ function FocusFileTree({ entries, depth, activePath, pending, onActivate, onTogg
   </li>)}</ul>
 }
 
-function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDestinations, onConnectionChanged }: InspectorProps) {
+function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDestinations, onConnectionChanged, onExecute }: InspectorProps) {
   const [entries, setEntries] = useState<readonly WorkspaceEntry[]>([])
   const [pending, setPending] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [activePath, setActivePath] = useState<string | null>(null)
-  const [preview, setPreview] = useState<{ path: string; text: string; truncated: boolean } | null>(null)
+  const [preview, setPreview] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['viewFile']>> | null>(null)
+  const [diff, setDiff] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['fileDiff']>> | null>(null)
+  const [openPath, setOpenPath] = useState('')
+  const [folderPath, setFolderPath] = useState('')
+  const [currentFolder, setCurrentFolder] = useState('')
+  const viewRequest = useRef(0)
   const [previewError, setPreviewError] = useState<string | null>(null)
   const [previewPending, setPreviewPending] = useState(false)
   const load = useCallback(async () => {
     if (!window.nodus) return
-    try { setEntries(await window.nodus.context.filesSnapshot(projectId, node.id)); setError(null) }
+    try { setEntries(await window.nodus.context.filesSnapshot(projectId, node.id, currentFolder || undefined)); setError(null) }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Files could not be loaded') }
-  }, [node.id, projectId])
+  }, [currentFolder, node.id, projectId])
   useEffect(() => { void load() }, [load])
   const selected = useMemo(() => {
     const count = (items: readonly WorkspaceEntry[]): number => items.reduce((sum, item) => sum + (item.selected ? 1 : 0) + count(item.children), 0)
@@ -125,20 +130,16 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
   }, [entries])
   const files = useMemo(() => focusFileList(entries), [entries])
   const activeFile = files.find(entry => entry.path === activePath) ?? files.find(entry => entry.selected) ?? files[0] ?? null
-  const activate = (path: string) => { setActivePath(path); setPreview(null); setPreviewError(null) }
-  const loadPreview = async () => {
-    if (!window.nodus || !activeFile?.selected || previewPending) return
+  const activate = (path: string) => { viewRequest.current += 1; setActivePath(path); setOpenPath(path); setPreview(null); setDiff(null); setPreviewError(null); setPreviewPending(false) }
+  const loadPreview = async (path = activeFile?.path ?? openPath, mode: 'view' | 'diff' = 'view') => {
+    if (!window.nodus || !path || previewPending) return
+    const request = ++viewRequest.current
     setPreviewPending(true); setPreviewError(null)
     try {
-      const sources = await window.nodus.context.listSources(projectId)
-      const source = sources.find(value => value.type === 'FILE' && value.selected && value.locator.path === activeFile.path && !value.locator.range)
-      if (!source) throw new Error('Selected file has no matching full-file Source. Re-select it in the tree to register one.')
-      const compilation = await window.nodus.context.compileSources(projectId, [source.id])
-      const item = compilation.selections.find(value => value.id === source.id)
-      if (!item) throw new Error(`Selected Source preview unavailable: ${compilation.excluded[0]?.reasonCode ?? 'SOURCE_UNAVAILABLE'}`)
-      setPreview({ path: activeFile.path, text: item.content.slice(0, 50_000), truncated: item.content.length > 50_000 })
-    } catch (cause) { setPreviewError(cause instanceof Error ? cause.message : 'Selected Source preview unavailable') }
-    finally { setPreviewPending(false) }
+      if (mode === 'diff') { const result = await window.nodus.context.fileDiff(projectId, node.id, path); if (request === viewRequest.current) setDiff(result) }
+      else { const result = await window.nodus.context.viewFile(projectId, node.id, path); if (request === viewRequest.current) { setPreview(result); setDiff(null) } }
+    } catch (cause) { if (request === viewRequest.current) setPreviewError(cause instanceof Error ? cause.message : 'File view unavailable') }
+    finally { if (request === viewRequest.current) setPreviewPending(false) }
   }
   const toggle = async (entry: WorkspaceEntry) => {
     if (!window.nodus) return
@@ -151,25 +152,29 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
       const source = sources.find(item => item.type === 'FILE' && item.locator.path === entry.path && !item.locator.range)
       if (source) await window.nodus.context.setSourceSelected(projectId, source.id, selected)
       else if (selected) await window.nodus.context.createSource({ projectId, type: 'FILE', origin: 'workspace', locator: { path: entry.path }, metadata: { nodeId: node.id }, selected: true })
+      window.dispatchEvent(new CustomEvent('nodus:sources-changed', { detail: { projectId } }))
       await load()
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Selection could not be changed') }
     finally { setPending(null) }
   }
-  return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} node={node} projectId={projectId} onClose={onClose}>
+  return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} node={node} projectId={projectId} onClose={onClose}>
     {focus ? <section className="files-focus" aria-label="Files workspace">
       <header><strong>Workspace files</strong><span>{selected} selected as Source</span></header>
+      <label className="field-label">Workspace folder · blank for root<input aria-label="Browse workspace folder" value={folderPath} onChange={event => setFolderPath(event.target.value)} /></label><button type="button" onClick={() => { if (folderPath.trim() === currentFolder) void load(); else { activate(''); setCurrentFolder(folderPath.trim()) } }}>Browse folder</button><p>Tree limited to 2,000 entries and 12 levels. Browse a narrower folder if the root exceeds these limits.</p>
+      <label className="field-label">Workspace-relative path<input aria-label="Open workspace file path" value={openPath} onChange={event => setOpenPath(event.target.value)} /></label><button type="button" disabled={previewPending || !openPath.trim()} onClick={() => void loadPreview(openPath)}>Open file</button><button type="button" onClick={() => void load()}>Refresh files</button>
       {error ? <p className="inspector-error" role="status">{error}</p> : null}
       <div className="files-focus__workspace">
         <nav aria-label="Workspace files" className="files-focus__tree">{entries.length ? <FocusFileTree entries={entries} depth={0} activePath={activeFile?.path ?? null} pending={pending} onActivate={activate} onToggle={(entry) => void toggle(entry)} /> : <p className="inspector-empty">No files available in this workspace.</p>}</nav>
         <section className="files-focus__detail" aria-label="Selected file">{activeFile ? <>
           <header><span><File size={18} /><strong title={activeFile.path}>{activeFile.name}</strong></span><small>{activeFile.gitStatus.toLowerCase()}</small></header>
           <p className="files-focus__path" title={activeFile.path}>{activeFile.path}</p>
-          <p>{activeFile.selected ? 'Selected as a Source. Preview its current UTF-8 context only when requested.' : 'Not selected as a Source. Select it in the tree to include its context.'}</p>
-          {activeFile.selected ? <button type="button" disabled={previewPending} onClick={() => void loadPreview()}>{previewPending ? 'Loading selected Source' : 'Preview selected Source'}</button> : null}
+          <p>{activeFile.selected ? 'Selected as a Source. Review Sources and Handoff below before sending.' : 'Viewing does not select or send this file.'}</p>
+          <button type="button" disabled={previewPending} onClick={() => void loadPreview()}>{previewPending ? 'Loading file' : 'View text/code'}</button><button type="button" disabled={previewPending} onClick={() => void loadPreview(activeFile.path, 'diff')}>View Git diff</button><button type="button" disabled={pending !== null} onClick={() => void toggle(activeFile)}>{activeFile.selected ? 'Remove from Handoff selection' : 'Add to Handoff selection'}</button>
           {previewError ? <p className="inspector-error" role="status">{previewError}</p> : null}
-          {preview?.path === activeFile.path ? <section aria-label="Selected Source preview" className="files-focus__preview"><span>Current selected Source · UTF-8 text{preview.truncated ? ' · first 50,000 characters' : ''}</span><pre>{preview.text}</pre></section> : <p className="files-focus__unavailable">A general file viewer or diff is not available in this Focus surface. Git status and Source selection remain available.</p>}
         </> : <p className="inspector-empty">Choose a file in the tree to inspect its identity and Source status.</p>}</section>
       </div>
+      {preview ? <section aria-label="Workspace file preview" className="files-focus__preview"><strong>{preview.path} · {preview.status} · {preview.byteSize ?? '?'} bytes</strong>{preview.reason ? <p role="status">{preview.reason}</p> : null}{preview.redactions ? <p>{preview.redactions} credential pattern(s) redacted.</p> : null}{preview.text !== null ? <><p>{preview.text.length > 50_000 ? 'Display: first 50,000 characters. Handoff compilation uses the complete eligible selection.' : 'Complete UTF-8 text/code view.'}</p><pre>{preview.text.slice(0, 50_000)}</pre></> : null}</section> : null}
+      {diff ? <section aria-label="Workspace file diff" className="files-focus__preview"><strong>{diff.path} · {diff.status}</strong>{diff.reason ? <p role="status">{diff.reason}</p> : null}{diff.text ? <><p>{diff.text.length > 50_000 ? 'Display: first 50,000 characters. This view is not added to Handoff automatically.' : 'Staged and working-tree diff; read only.'}</p><pre>{diff.text.slice(0, 50_000)}</pre></> : null}</section> : null}
     </section> : <>
     <div className="inspector-meta"><span>Workspace files</span><strong>{selected} selected</strong></div>
     {error ? <p className="inspector-error" role="status">{error}</p> : null}
@@ -341,10 +346,6 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
     setSaving(true)
     try {
       const saved = await window.nodus.context.saveNote({ projectId, nodeId: node.id, markdown, expectedVersion: baseVersion })
-      const sources = await window.nodus.context.listSources(projectId)
-      const source = sources.find(item => item.type === 'NOTE' && item.locator.noteId === saved.id)
-      if (source) await window.nodus.context.setSourceSelected(projectId, source.id, true)
-      else await window.nodus.context.createSource({ projectId, type: 'NOTE', origin: 'note', locator: { noteId: saved.id }, metadata: { nodeId: node.id }, selected: true })
       const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? markdown
       draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version)
       setBaseVersion(saved.version); setNote(saved); setMarkdown((current) => reconcileSavedDraft(markdown, current, saved.markdown)); setError(null)
@@ -365,9 +366,20 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
   }
   const checklist = checklistItems(markdown)
   const executionEntry = note ? noteExecutionEntry(note, markdown) : null
+  const selectSavedNote = async () => {
+    if (!window.nodus || !note || markdown !== note.markdown) return
+    try {
+      const sources = await window.nodus.context.listSources(projectId)
+      const source = sources.find(item => item.type === 'NOTE' && item.locator.noteId === note.id)
+      if (source) await window.nodus.context.setSourceSelected(projectId, source.id, true)
+      else await window.nodus.context.createSource({ projectId, type: 'NOTE', origin: 'note', locator: { noteId: note.id }, metadata: { nodeId: node.id }, selected: true })
+      window.dispatchEvent(new CustomEvent('nodus:sources-changed', { detail: { projectId } })); setError(null)
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Note Source unavailable') }
+  }
   const editor = <textarea aria-label="Note Markdown" className="note-editor" disabled={loading} onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }} placeholder="# Note" spellCheck="false" value={markdown} />
   const saveButton = <button className="inspector-primary" disabled={saving || loading} onClick={() => void save()} type="button"><Save size={14} />{saving ? 'Saving' : 'Save note'}</button>
   const execution = <>{note && markdown === note.markdown ? <ExecutionPanel note={note} projectId={projectId} /> : null}
+    {executionEntry ? <button type="button" onClick={() => void selectSavedNote()}>Select saved Note as Source</button> : null}
     {executionEntry && onExecute ? <button className="inspector-primary" type="button" onClick={() => onExecute(executionEntry)}>Execute with...</button> : null}</>
   const checklistView = checklist.length ? <section className="checklist" aria-label="Note checklist"><h3>Checklist</h3>{checklist.map((item) => (
       <button disabled={!note || saving || markdown !== note.markdown} key={item.line} onClick={() => void toggle(item.line)} type="button">
@@ -436,10 +448,6 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
       const saved = await window.nodus.context.saveDiagram({
         projectId, nodeId: node.id, title, elements, edges, expectedVersion: baseVersion,
       })
-      const sources = await window.nodus.context.listSources(projectId)
-      const source = sources.find(item => item.type === 'DIAGRAM' && item.locator.diagramId === saved.id)
-      if (source) await window.nodus.context.setSourceSelected(projectId, source.id, true)
-      else await window.nodus.context.createSource({ projectId, type: 'DIAGRAM', origin: 'diagram', locator: { diagramId: saved.id }, metadata: { nodeId: node.id }, selected: true })
       const visual = continuity?.getVisual(); const latest = visual?.diagramDrafts[node.id]
       if (visual && latest) continuity?.change({ diagramDrafts: { ...visual.diagramDrafts, [node.id]: { ...latest, baseVersion: saved.version } } })
       setBaseVersion(saved.version); setDiagram(saved); await loadExport(); setError(null)

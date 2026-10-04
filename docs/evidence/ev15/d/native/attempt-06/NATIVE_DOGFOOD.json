@@ -1,0 +1,43 @@
+{
+  "status": "FAILED",
+  "checks": [
+    {
+      "name": "dogfood-b: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Mixed context preserves History provenance and Terminal observes the exact compiled hash/stdout/stderr",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {
+    "B": {
+      "projectId": "32e4166c-90a0-47a5-8797-c3cfa04c8178",
+      "runId": "ad6e50c4-aade-4520-be10-211ca77702f0",
+      "observed": {
+        "sha256": "3696dec68b7a4d769476e4792fa8611af16a6adb58b55e30f8c4963d6c31e417",
+        "markers": [
+          "EV15D_CONVERSATION_B",
+          "EV15D_HISTORY_B",
+          "EV15D_FILE_B",
+          "EV15D_NOTE_B",
+          "EV15D_DIAGRAM_B"
+        ]
+      }
+    }
+  },
+  "rendererErrors": [],
+  "error": "TimeoutError: locator.waitFor: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.canvas-inspector__header strong').filter({ hasText: /^Files$/ }) to be visible\u001b[22m\n"
+}

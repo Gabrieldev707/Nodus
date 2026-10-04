@@ -102,10 +102,12 @@ const builderRemote = Object.freeze({
 })
 
 const context = Object.freeze({
+  viewFile: (projectId: string, nodeId: string, path: string) => ipcRenderer.invoke('nodus:context:view-file', { projectId, nodeId, path }),
+  fileDiff: (projectId: string, nodeId: string, path: string) => ipcRenderer.invoke('nodus:context:file-diff', { projectId, nodeId, path }),
   createHandoff: (input: unknown) => ipcRenderer.invoke('nodus:context:create-handoff', input),
   previewHandoff: (input: unknown) => ipcRenderer.invoke('nodus:context:preview-handoff', input),
   confirmHandoff: (input: unknown) => ipcRenderer.invoke('nodus:context:confirm-handoff', input),
-  filesSnapshot: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:files-snapshot', { projectId, nodeId }),
+  filesSnapshot: (projectId: string, nodeId: string, directoryPath?: string) => ipcRenderer.invoke('nodus:context:files-snapshot', { projectId, nodeId, ...(directoryPath ? { directoryPath } : {}) }),
   setFileSelection: (input: unknown) => ipcRenderer.invoke('nodus:context:set-file-selection', input),
   getNote: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:get-note', { projectId, nodeId }),
   saveNote: (input: unknown) => ipcRenderer.invoke('nodus:context:save-note', input),

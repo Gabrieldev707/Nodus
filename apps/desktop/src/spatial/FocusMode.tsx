@@ -10,6 +10,7 @@ import { DiagramEditor } from '../diagram/DiagramEditor.js'
 import { NodeTypeIcon } from '../icons.js'
 import { keyboardOwnerSelector } from './spatial-model.js'
 import { useModalFocus } from '../accessibility/useModalFocus.js'
+import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 
 export function FocusMode({ node, nodes, edges, favorite, favoritePending, onFavorite, onClose }: { readonly node: NodusFlowNode; readonly nodes: readonly NodusFlowNode[]; readonly edges: readonly NodusFlowEdge[]; readonly favorite: boolean; readonly favoritePending: boolean; readonly onFavorite: () => void; readonly onClose: () => void }) {
   const root = useRef<HTMLElement>(null)
@@ -18,13 +19,14 @@ export function FocusMode({ node, nodes, edges, favorite, favoritePending, onFav
   const visualDestinations = useMemo(() => destinations.map(item => ({ ...item, title: nodes.find(candidate => candidate.id === item.id)?.data.title ?? item.type.toLowerCase() })), [destinations, nodes])
   if (node.data.nodeType === 'DIAGRAM') return <DiagramEditor projectId={node.data.projectId} nodeId={node.id} nodeTitle={node.data.title} onClose={onClose} />
   const updateConnection: (connection: Connection) => void = () => undefined
+  const execute = (request: ExecuteWithSource) => window.dispatchEvent(new CustomEvent('nodus:execute-request', { detail: { projectId: node.data.projectId, ...request } }))
   return <section ref={root} tabIndex={-1} className={`focus-mode focus-mode--${node.data.nodeType.toLowerCase()}`} role="dialog" aria-modal="true" aria-label={`${node.data.title} Focus Mode`} onKeyDown={event => {
     if (event.key === 'Escape' && !event.defaultPrevented) { if (event.target instanceof Element && event.target.closest(keyboardOwnerSelector)) return; event.preventDefault(); event.stopPropagation(); onClose(); return }
   }}>
     <header className="focus-mode__header"><button type="button" className="focus-mode__back" onClick={onClose}><ArrowLeft />Back to Canvas</button><span className="focus-mode__identity"><NodeTypeIcon type={node.data.nodeType} /><span><small>{node.data.nodeType.toLowerCase()} · Focus Mode</small><strong>{node.data.title}</strong></span></span><button type="button" disabled={favoritePending} aria-pressed={favorite} onClick={onFavorite}><Heart fill={favorite ? 'currentColor' : 'none'} />{favorite ? 'Remove favorite' : 'Add favorite'}</button></header>
     <main className="focus-mode__content">
       {node.data.nodeType === 'BROWSER' ? <BrowserInspector embedded focus projectId={node.data.projectId} nodeId={node.id} onClose={onClose} /> : null}
-      {node.data.nodeType === 'NOTE' || node.data.nodeType === 'FILES' ? <section className="focus-mode__embedded-inspector"><ContextInspector embedded focus projectId={node.data.projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} handoffDestinations={destinations} onConnectionChanged={updateConnection} /></section> : null}
+      {node.data.nodeType === 'NOTE' || node.data.nodeType === 'FILES' ? <section className="focus-mode__embedded-inspector"><ContextInspector embedded focus projectId={node.data.projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} /></section> : null}
       {node.data.nodeType === 'TERMINAL' || node.data.nodeType === 'CONVERSATION' ? <div className="focus-mode__node-surface"><NodeVisualSurface id={node.id} data={node.data} destinations={visualDestinations} selected status={node.data.operationalStatus} variant="focus" /></div> : null}
     </main>
   </section>

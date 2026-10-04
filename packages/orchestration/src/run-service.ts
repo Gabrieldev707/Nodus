@@ -7,6 +7,7 @@ import type { EventBus } from '@nodus/events'
 import type { RunExecutionAdapter, RunExecutionEvent } from '@nodus/terminal-runtime'
 
 export interface RunStore {
+  updateMetadata?(id: string, metadata: Readonly<Record<string, unknown>>, updatedAt: string): void
   insert(run: Run): void
   get(id: string): Run | null
   updateLifecycle(
@@ -30,6 +31,7 @@ export interface GitObservation {
 
 export interface GitObserver { observe(cwd: string): Promise<GitObservation> }
 export interface ExecuteRunInput {
+  readonly continuation?: Readonly<{ readonly vendor: 'codex'; readonly vendorSessionId: string; readonly previousRunId: string }>
   readonly projectId: string
   readonly terminalSessionId: string
   readonly handoffId: string | null
@@ -73,6 +75,7 @@ export class RunService {
     readonly git: GitObserver
     readonly createId?: () => string
     readonly clock?: () => string
+    readonly timeoutMs?: number
   }) {
     this.createId = dependencies.createId ?? randomUUID
     this.clock = dependencies.clock ?? (() => new Date().toISOString())
@@ -104,7 +107,7 @@ export class RunService {
       id: runId, projectId: input.projectId, terminalSessionId: input.terminalSessionId,
       handoffId: input.handoffId, adapterId: this.dependencies.adapter.id, status: 'CREATED',
       startedAt: null, completedAt: null, exitCode: null, logPath: terminalLogPath,
-      metadata: { contextPath }, createdAt, updatedAt: createdAt,
+      metadata: { contextPath, cwd: input.cwd, ...(input.continuation ? { continuation: input.continuation } : {}) }, createdAt, updatedAt: createdAt,
       executionConfig: input.executionConfig ?? null,
     }
     this.dependencies.runs.insert(run)
@@ -130,16 +133,23 @@ export class RunService {
       instruction: input.instruction,
       contextPath,
       terminalSessionId: input.terminalSessionId,
+      ...(input.continuation ? { resumeSessionId: input.continuation.vendorSessionId } : {}),
       ...(input.executionConfig ? { config: input.executionConfig } : {}),
     })[Symbol.asyncIterator]()
     let exitCode: number | null = null
     let failureReason: string | null = null
+    let timeout: ReturnType<typeof setTimeout> | undefined
+    const deadline = new Promise<never>((_resolve, reject) => { timeout = setTimeout(() => reject(new Error('Execution timed out; adapter was stopped')), this.dependencies.timeoutMs ?? 600_000) })
     try {
       while (exitCode === null) {
-        const next = await stream.next()
+        const next = await Promise.race([stream.next(), deadline])
         if (next.done) throw new Error(`Adapter output ended before Run completion: ${runId}`)
         if (next.value.type === 'DISPATCHED') {
           await input.onDispatched?.(next.value)
+        } else if (next.value.type === 'VENDOR_SESSION') {
+          if (this.dependencies.adapter.id !== next.value.vendor) throw new Error('Vendor session event does not match executor')
+          if (!this.dependencies.runs.updateMetadata) throw new Error('Official vendor session persistence unavailable')
+          this.dependencies.runs.updateMetadata(runId, { vendorSession: { vendor: next.value.vendor, id: next.value.vendorSessionId, origin: 'CLI_THREAD_STARTED', cwd: input.cwd } }, next.value.occurredAt)
         } else if (next.value.type === 'OUTPUT') {
           await appendFile(terminalLogPath, next.value.data, 'utf8')
           await this.dependencies.events.publish({
@@ -153,7 +163,9 @@ export class RunService {
       }
     } catch (error) {
       failureReason = error instanceof Error ? error.message : String(error)
+      try { await this.dependencies.adapter.stopRun(runId) } catch { /* Process may already have exited. */ }
     } finally {
+      clearTimeout(timeout)
       try {
         await stream.return?.()
       } catch (error) {
@@ -162,8 +174,8 @@ export class RunService {
     }
 
     const completedAt = this.clock()
+    if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason }, completedAt)
     const status = failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'
-    this.dependencies.runs.updateLifecycle(runId, status, completedAt, { startedAt, completedAt, exitCode })
     const git = await this.dependencies.git.observe(input.cwd)
     const diffArtifact = git.diff ? diffPath : null
     if (git.diff) await writeFile(diffPath, git.diff, 'utf8')
@@ -173,8 +185,9 @@ export class RunService {
       sourcesConsulted: [], artifacts: [contextPath, terminalLogPath, resultPath, ...(diffArtifact ? [diffArtifact] : [])],
       createdAt: completedAt,
     }
-    this.dependencies.results.insert(result)
     await writeFile(resultPath, `${JSON.stringify(result, null, 2)}\n`, 'utf8')
+    this.dependencies.results.insert(result)
+    this.dependencies.runs.updateLifecycle(runId, status, completedAt, { startedAt, completedAt, exitCode })
     if (status === 'COMPLETED') {
       await this.dependencies.events.publish({
         type: 'RUN_COMPLETED', occurredAt: completedAt, payload: { projectId: input.projectId, runId, exitCode },

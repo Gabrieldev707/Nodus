@@ -1,0 +1,53 @@
+{
+  "status": "FAILED",
+  "checks": [
+    {
+      "name": "dogfood-b: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Mixed context preserves History provenance and Terminal observes the exact compiled hash/stdout/stderr",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Files text, binary and oversized states are explicit",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart preserves mixed Sources, Note, Diagram, immutable Handoff and structured Result",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {
+    "B": {
+      "projectId": "f74e3c58-ddf1-4c7f-a67a-36379f5fedd5",
+      "runId": "258f88ab-cf6a-4ff7-a957-2088a5a91a00",
+      "observed": {
+        "sha256": "59c62e7dc182d8345363945c3d5c7d88030462ec5d75c08fe48ab62d3fd2ed07",
+        "markers": [
+          "EV15D_CONVERSATION_B",
+          "EV15D_HISTORY_B",
+          "EV15D_FILE_B",
+          "EV15D_NOTE_B",
+          "EV15D_DIAGRAM_B"
+        ]
+      }
+    }
+  },
+  "rendererErrors": [],
+  "error": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: /Focus Mode$/ }).getByRole('button', { name: 'Select saved Note as Source', exact: true })\u001b[22m\n"
+}

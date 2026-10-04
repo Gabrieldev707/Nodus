@@ -19,6 +19,7 @@ export interface StructuredRunContextSummary {
 }
 
 export interface StructuredRunPreview {
+  readonly continuation: ExecuteRunInput['continuation'] | null
   readonly previewId: string
   readonly projectId: string
   readonly instruction: string
@@ -34,6 +35,7 @@ export interface StructuredRunPreview {
 }
 
 export interface PreviewStructuredRunInput {
+  readonly resumeRunId?: string
   readonly projectId: string
   readonly profileId: string
   readonly instruction: string
@@ -82,6 +84,7 @@ interface AdapterDescriptor {
 export class StructuredRunService {
   private readonly previews = new Map<string, PreviewRecord>()
   private readonly contextByRun = new Map<string, StructuredRunContextSummary>()
+  private readonly pendingContinuations = new Set<string>()
   private readonly createId: () => string
   private readonly clock: () => string
 
@@ -100,6 +103,7 @@ export class StructuredRunService {
     readonly authorize: (projectId: string, executorId: string) => Promise<void>
     readonly execute: (executorId: string, input: ExecuteRunInput) => Promise<RunResult>
     readonly getRun: (id: string) => Run | null
+    readonly listRuns?: (projectId: string) => readonly Run[]
     readonly getResult: (runId: string) => RunResult | null
     readonly getSession: (id: string) => TerminalSession | null
     readonly hasFilesNode?: (projectId: string) => boolean
@@ -119,9 +123,11 @@ export class StructuredRunService {
     const profileName = this.dependencies.profileName(input.profileId)
     if (!profileName) throw new Error('Execution profile not found')
     const context = this.summarize(input.snapshot)
+    const continuation = input.resumeRunId ? this.resolveContinuation(input.projectId, input.resumeRunId, executionConfig, input.workspacePath) : null
     const previewId = this.createId()
     const value: StructuredRunPreview = {
       previewId,
+      continuation,
       projectId: input.projectId,
       instruction: input.instruction,
       source: input.source,
@@ -137,11 +143,20 @@ export class StructuredRunService {
     const now = Date.parse(this.clock())
     for (const [id, record] of this.previews) if (Date.parse(record.value.expiresAt) <= now) this.previews.delete(id)
     if (this.previews.size >= 100) this.previews.delete(this.previews.keys().next().value!)
-    this.previews.set(previewId, { value, snapshot: input.snapshot })
+    this.previews.set(previewId, { value: structuredClone(value), snapshot: structuredClone(input.snapshot) })
     return value
   }
 
   async start(input: StartStructuredRunInput): Promise<StructuredRunHandle> {
+    const record = this.previews.get(input.previewId)
+    const continuation = record?.value.projectId === input.projectId ? record.value.continuation : null
+    if (continuation && this.pendingContinuations.has(continuation.vendorSessionId)) throw new Error('This official Codex session already has an active continuation')
+    if (continuation) this.pendingContinuations.add(continuation.vendorSessionId)
+    try { return await this.startOwned(input) }
+    catch (error) { if (continuation) this.pendingContinuations.delete(continuation.vendorSessionId); throw error }
+  }
+
+  private async startOwned(input: StartStructuredRunInput): Promise<StructuredRunHandle> {
     const record = this.previews.get(input.previewId)
     if (!record || record.value.projectId !== input.projectId) throw new Error('Structured Run preview not found in project')
     if (Date.parse(record.value.expiresAt) <= Date.parse(this.clock())) {
@@ -157,6 +172,7 @@ export class StructuredRunService {
     if (Date.parse(record.value.expiresAt) <= Date.parse(this.clock())) throw new Error('Structured Run preview expired while awaiting permission; preview again')
     const authorizedConfig = await this.dependencies.profileSnapshot(record.value.executionConfig.profileId)
     if (authorizedConfig.profileVersion !== record.value.executionConfig.profileVersion) throw new Error('Execution Profile changed while awaiting permission; preview again')
+    if (record.value.continuation) this.resolveContinuation(input.projectId, record.value.continuation.previousRunId, authorizedConfig, record.value.scope.workspacePath)
     const created = await this.dependencies.createHandoff({
       projectId: input.projectId,
       source: { kind: record.value.source.kind, id: record.value.source.id },
@@ -181,13 +197,14 @@ export class StructuredRunService {
       instruction: record.value.instruction,
       contextSerialization: created.snapshot.serialization,
       executionConfig: record.value.executionConfig,
+      ...(record.value.continuation ? { continuation: record.value.continuation } : {}),
       onCreated: run => {
         observedCreated = true
         this.contextByRun.set(run.id, record.value.context)
         resolveCreated({ runId: run.id, handoffId: created.handoff.id, terminalSessionId: session.id })
       },
     })
-    void execution.catch(cause => { if (!observedCreated) rejectCreated(cause) })
+    void execution.catch(cause => { if (!observedCreated) rejectCreated(cause) }).finally(() => { if (record.value.continuation) this.pendingContinuations.delete(record.value.continuation.vendorSessionId) })
     return handle
   }
 
@@ -220,6 +237,19 @@ export class StructuredRunService {
       estimatedTokens: snapshot.metrics.estimatedTokens,
       sourceTypes: [...new Set(snapshot.items.map(item => item.type))].sort(),
     }
+  }
+
+  private resolveContinuation(projectId: string, previousRunId: string, config: RunExecutionConfigSnapshot, cwd: string): NonNullable<ExecuteRunInput['continuation']> {
+    const run = this.dependencies.getRun(previousRunId)
+    if (!run || run.projectId !== projectId || run.adapterId !== 'codex' || config.executorId !== 'codex') throw new Error('Official resume requires a previous Codex Run from this project')
+    if (!['COMPLETED', 'FAILED', 'INTERRUPTED'].includes(run.status)) throw new Error('Previous Codex Run is still active')
+    const vendor = run.metadata['vendorSession'] as { vendor?: unknown; id?: unknown; origin?: unknown; cwd?: unknown } | undefined
+    if (!vendor || vendor.vendor !== 'codex' || vendor.origin !== 'CLI_THREAD_STARTED' || typeof vendor.id !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(vendor.id)) throw new Error('No verified official Codex session. Start a NEW SESSION FROM COMPILED CONTEXT instead.')
+    if (vendor.cwd !== cwd || run.metadata['cwd'] !== cwd) throw new Error('Project workspace changed; official resume is unavailable')
+    const prior = run.executionConfig
+    if (!prior || ['profileId', 'profileVersion', 'executorId', 'model', 'reasoningMode', 'sandboxMode', 'permissionMode'].some(key => prior[key as keyof RunExecutionConfigSnapshot] !== config[key as keyof RunExecutionConfigSnapshot])) throw new Error('Official resume requires the unchanged original Execution Profile')
+    if (this.dependencies.listRuns?.(projectId).some(candidate => ['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(candidate.status) && (candidate.metadata['continuation'] as ExecuteRunInput['continuation'])?.vendorSessionId === vendor.id)) throw new Error('This official Codex session already has an active continuation')
+    return { vendor: 'codex', vendorSessionId: vendor.id, previousRunId }
   }
 
   private async requireAvailableAdapter(executorId: string): Promise<AdapterDescriptor> {

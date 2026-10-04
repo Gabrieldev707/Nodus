@@ -62,6 +62,11 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
     finally { setLoading(false) }
   }, [projectId])
   useEffect(() => { void load() }, [load, refreshToken])
+  useEffect(() => {
+    const changed = (event: Event) => { if ((event as CustomEvent<{ projectId: string }>).detail?.projectId === projectId) void load() }
+    window.addEventListener('nodus:sources-changed', changed)
+    return () => window.removeEventListener('nodus:sources-changed', changed)
+  }, [load, projectId])
   const add = async () => {
     if (!window.nodus) return
     try {

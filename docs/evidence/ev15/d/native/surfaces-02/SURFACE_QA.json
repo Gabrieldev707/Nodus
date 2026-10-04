@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Real Claude availability is UNAVAILABLE; no resume advertised",
+    "Actual repository browsing and UTF-8 code view work inside the bounded folder",
+    "Actual tracked repository diff is displayed",
+    "Deselected last Source produces an explicit empty Preview despite persisted Files selection; no dispatch"
+  ],
+  "catalog": [
+    {
+      "capabilities": {
+        "adapterId": "shell",
+        "label": "Shell",
+        "adapterVersion": "1",
+        "models": [],
+        "reasoningOptions": [],
+        "sandboxModes": [],
+        "permissionModes": [],
+        "supportsResume": false,
+        "supportsInteractiveInput": true,
+        "supportsModelSelection": false
+      },
+      "availability": {
+        "available": true,
+        "status": "AVAILABLE",
+        "metadata": {
+          "shell": "C:\\WINDOWS\\system32\\cmd.exe",
+          "platform": "win32",
+          "interactive": true,
+          "processSuspension": false
+        }
+      }
+    },
+    {
+      "capabilities": {
+        "adapterId": "codex",
+        "label": "Codex",
+        "adapterVersion": "1",
+        "models": [],
+        "reasoningOptions": [],
+        "sandboxModes": [
+          "read-only",
+          "workspace-write"
+        ],
+        "permissionModes": [
+          "deny",
+          "ask"
+        ],
+        "supportsResume": true,
+        "supportsInteractiveInput": false,
+        "supportsModelSelection": true
+      },
+      "availability": {
+        "available": true,
+        "status": "AVAILABLE",
+        "version": "codex-cli 0.159.0",
+        "metadata": {
+          "officialAuthentication": "preserved"
+        }
+      }
+    },
+    {
+      "capabilities": {
+        "adapterId": "claude",
+        "label": "Claude Code",
+        "adapterVersion": "1",
+        "models": [],
+        "reasoningOptions": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "sandboxModes": [],
+        "permissionModes": [],
+        "supportsResume": false,
+        "supportsInteractiveInput": false,
+        "supportsModelSelection": true
+      },
+      "availability": {
+        "available": false,
+        "status": "UNAVAILABLE",
+        "reason": "Command failed: where.exe claude.cmd\nINFORMA��ES: n�o foi poss�vel localizar arquivos para o(s) padr�o(�es) especificado(s).\r\n"
+      }
+    },
+    {
+      "capabilities": {
+        "adapterId": "gemini",
+        "label": "Gemini CLI",
+        "adapterVersion": "1",
+        "models": [],
+        "reasoningOptions": [],
+        "sandboxModes": [
+          "sandbox"
+        ],
+        "permissionModes": [
+          "default",
+          "auto_edit",
+          "plan"
+        ],
+        "supportsResume": false,
+        "supportsInteractiveInput": false,
+        "supportsModelSelection": true
+      },
+      "availability": {
+        "available": false,
+        "status": "UNAVAILABLE",
+        "reason": "Command failed: where.exe gemini.cmd\nINFORMA��ES: n�o foi poss�vel localizar arquivos para o(s) padr�o(�es) especificado(s).\r\n"
+      }
+    }
+  ],
+  "rendererErrors": []
+}
