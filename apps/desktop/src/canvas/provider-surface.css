@@ -1,0 +1,13 @@
+.provider-surface-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; padding: 8px 12px; font-size: 12px; }
+.provider-surface-controls > p { margin: 0; flex-basis: 100%; color: var(--text-secondary); }
+.provider-surface-controls button { padding: 6px 10px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+.provider-surface-controls details { flex-basis: 100%; }
+.conversation-provider-choice { display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 12px; }
+.conversation-provider-choice select { color: var(--text); background: var(--surface); border: 1px solid var(--border); padding: 5px; max-width: 100%; }
+.focus-mode .conversation-focus { grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+.conversation-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; font-family: var(--font-mono); margin: 0; padding: 12px; }
+.focus-mode .conversation-focus__composer { display: flex; flex-wrap: wrap; align-items: center; }
+.focus-mode .conversation-focus__composer textarea { min-width: 160px; flex: 1 1 220px; }
+.node-conversation .provider-surface-controls { padding: 0; font-size: 9px; gap: 3px; }
+.node-conversation .provider-surface-controls button { padding: 2px 4px; font-size: 9px; }
+@media (max-width: 768px) { .conversation-focus__composer { gap: 6px; } .conversation-focus__composer textarea { flex-basis: 100%; } }

@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';import fs from 'node:fs/promises';import path from 'node:path';import http from 'node:http';import {execFileSync} from 'node:child_process';
+import {_electron as electron} from 'file:///<REPOSITORY>/apps/desktop/node_modules/playwright/index.mjs';
+const thread='<VALIDATION_WORKSPACE>';
+const root=thread+'/work/ev15-b-native-03';await fs.mkdir(root);
+const desktop=thread+'/work/ev15-b-build/desktop',workspace=root+'/workspace';await fs.mkdir(workspace);
+const git='C:/Program Files/Git/cmd/git.exe';execFileSync(git,['init'],{cwd:workspace});
+const env={...process.env,VITE_DEV_SERVER_URL:'',NODUS_CANVAS_FIXTURE:'1',NODUS_DATA_PATH:root+'/nodus.sqlite',NODUS_SMOKE_TEST:'',PATH:'C:/Program Files/Git/cmd;'+process.env.PATH};delete env.ELECTRON_RUN_AS_NODE;
+const profile='<OS_APPDATA_FRESH_VALIDATION_PROFILE>';
+const checks=[],errors=[];let app,page;
+const record=(name,actual)=>checks.push({name,status:'PASS',actual});
+const save=async(status,extra={})=>fs.writeFile(root+'/result.json',JSON.stringify({lane:'NATIVE_PRODUCT_PLUS_EXPLICIT_SYNTHETIC_STORAGE_TEST',status,checks,pageErrors:errors,profileLocation:'OS_LOCAL_APPDATA_NOT_PROJECT',...extra},null,2)+'\n');
+const launch=async()=>{app=await electron.launch({executablePath:'<REPOSITORY>/apps/desktop/node_modules/electron/dist/electron.exe',args:[desktop,'--user-data-dir='+profile],cwd:workspace,env,timeout:60000});page=await app.firstWindow();page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(e.message));await page.locator('.canvas-node').first().waitFor();};
+const focus=async()=>{await page.locator('.canvas-node[data-node-type="conversation"] .canvas-node__header').click();await page.getByRole('button',{name:'Focus',exact:true}).click();await page.getByRole('dialog',{name:/Conversation Focus Mode/}).waitFor();};
+const server=http.createServer((_req,res)=>{res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>EV15 storage fixture</title><p>Own synthetic storage fixture. No provider credentials.</p>');});await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+const storage=async(mode)=>app.evaluate(async({BrowserWindow,session},{origin,mode})=>{const win=new BrowserWindow({show:false,webPreferences:{partition:'persist:nodus-provider-chatgpt',sandbox:true,nodeIntegration:false,contextIsolation:true}});await win.loadURL(origin);const value=await win.webContents.executeJavaScript(mode==='set'?"localStorage.setItem('EV15_SYNTHETIC_MARKER','own-fixture-value'); 'SET'":"localStorage.getItem('EV15_SYNTHETIC_MARKER')");win.destroy();await session.fromPartition('persist:nodus-provider-chatgpt').flushStorageData();return value;},{origin,mode});
+try{
+ await launch();record('Native production asset launch',{build:'EV15_B_SEPARATE_BUILD',frozenAssetsOverwritten:false});
+ await page.screenshot({path:root+'/conversation-canvas.png'});await focus();record('Actual Conversation Focus opened','No provider window implicitly started');
+ assert.equal((await page.evaluate(()=>window.nodus.conversation.providerSnapshot('chatgpt'))).status,'CLOSED');
+ await page.screenshot({path:root+'/conversation-focus-local.png'});
+ const excerpt='# EV15 sanitized example\n\n```ts\nfunction keepSpacing() {\n  return 42;\n}\n```\n\nUser: explicit test excerpt\nAssistant: selected content only\n';
+ await page.getByLabel('Explicit conversation selection',{exact:true}).fill(excerpt);
+ assert.equal(await page.locator('.conversation-excerpt').textContent(),excerpt);record('Code/Markdown source display preserves exact selected text and whitespace',excerpt.length);
+ await page.getByRole('button',{name:'Use as Source',exact:true}).click();await page.getByText(/Explicit Source .* saved locally/).waitFor();
+ const capture=await page.evaluate(async()=>{const [p]=await window.nodus.canvas.listProjects();const sources=await window.nodus.context.listSources(p.id);const source=sources.find(s=>s.type==='CONVERSATION_SELECTION');const compiled=await window.nodus.context.compileSources(p.id,[source.id]);return {source,compiled};});
+ assert.equal(capture.compiled.selections[0].content,excerpt);assert.equal(capture.source.metadata.captureMethod,'EXPLICIT_USER_PASTE');record('Actual Source capture/compile with deterministic provenance',{sourceType:capture.source.type,remoteSessionId:capture.source.metadata.remoteSessionId});
+ await page.getByRole('button',{name:'Capture selection',exact:true}).click();await page.getByText(/Explicit capture .* ready for Handoff/).waitFor();
+ const handoff=await page.evaluate(async()=>{const [p]=await window.nodus.canvas.listProjects();const h=(await window.nodus.context.listHandoffs(p.id)).at(-1);const snapshot=await window.nodus.context.handoffSnapshot(p.id,h.id);return {h,snapshot,runtime:await window.nodus.canvasStructure.runtime(p.id)};});
+ assert.equal(handoff.h.source.kind,'CONVERSATION');assert(!handoff.runtime.some(r=>r.kind==='TERMINAL'));record('Actual immutable Handoff capture without CLI dispatch',{source:'CONVERSATION',handoffId:handoff.h.id});
+ await page.screenshot({path:root+'/conversation-code-local.png'});
+ const native=await app.browserWindow(page);await native.evaluate(win=>win.setSize(680,780));await page.screenshot({path:root+'/conversation-narrow.png'});
+ assert(await page.getByRole('button',{name:'Use as Source',exact:true}).isVisible());record('Narrow native Focus actions remain visible',{width:680});await native.evaluate(win=>win.setSize(1320,900));
+ await page.getByLabel('Provider page',{exact:true}).selectOption('chatgpt');const remoteOpened=app.waitForEvent('window',{timeout:30000});await page.getByRole('button',{name:'Open ChatGPT page',exact:true}).click();
+ const remote=await remoteOpened;await page.waitForFunction(async()=> ['PAGE_OPEN','UNAVAILABLE'].includes((await window.nodus.conversation.providerSnapshot('chatgpt')).status));
+ const providerState=await page.evaluate(()=>window.nodus.conversation.providerSnapshot('chatgpt'));assert.equal(providerState.authentication,'UNKNOWN');assert.equal(providerState.remoteSessionId,null);
+ await remote.waitForLoadState('domcontentloaded');await remote.screenshot({path:root+'/chatgpt-page-not-authenticated.png'});
+ const security=await app.evaluate(({BrowserWindow})=>BrowserWindow.getAllWindows().filter(w=>w.webContents.getURL().startsWith('https://chatgpt.com')).map(w=>{const p=w.webContents.getLastWebPreferences();return {sandbox:p.sandbox,contextIsolation:p.contextIsolation,nodeIntegration:p.nodeIntegration,preload:p.preload??null};}));
+ assert(security.every(s=>s.sandbox&&s.contextIsolation&&!s.nodeIntegration&&!s.preload));record('Real provider page via actual Nodus IPC with no privileged preload',{state:providerState,security});
+ await page.evaluate(()=>window.nodus.conversation.closeProvider('chatgpt'));assert.equal((await page.evaluate(()=>window.nodus.conversation.providerSnapshot('chatgpt'))).status,'CLOSED');record('Provider window closes independently; local Focus remains',true);
+ await storage('set');record('Persistent container marker written in own localhost fixture only','NO_LOGIN_PROOF');
+ await page.getByRole('button',{name:'Back to Canvas',exact:true}).click();await app.close();app=null;
+ await launch();assert.equal(await storage('get'),'own-fixture-value');record('Persistent native partition survives actual application restart','SYNTHETIC_STORAGE_ONLY; provider authentication remains UNMEASURED');
+ await focus();assert.equal(await page.getByLabel('Explicit conversation selection',{exact:true}).inputValue(),excerpt);record('Local Conversation draft survives actual app restart','Distinct from remote conversation resume');
+ assert.equal((await page.evaluate(()=>window.nodus.conversation.providerSnapshot('chatgpt'))).status,'CLOSED');record('App restart never invents an open provider window or connected account',true);
+ await page.getByLabel('Provider page',{exact:true}).selectOption('chatgpt');assert.deepEqual(errors,[]);await save('PARTIAL_NATIVE_PASS_AUTH_BLOCKED');
+ await page.getByRole('button',{name:'Open ChatGPT page',exact:true}).click();
+ await fs.writeFile(root+'/human-auth-ready.json',JSON.stringify({status:'NEEDS_HUMAN_AUTH',provider:'chatgpt',profileLocation:'OS_LOCAL_APPDATA',noSecretsRequested:true})+'\n');
+ console.log('NATIVE_CHECKS='+checks.length+' PASS; HUMAN_AUTH_READY; no provider authentication or conversation resume claimed');
+ while(true){try{await fs.access(root+'/stop');break;}catch{}await new Promise(r=>setTimeout(r,1000));}
+}catch(e){await page?.screenshot({path:root+'/failure.png'}).catch(()=>{});await save('BLOCKED',{error:String(e),stack:e.stack});console.error(String(e));process.exitCode=1;}
+finally{await app?.close().catch(()=>{});server.close();}

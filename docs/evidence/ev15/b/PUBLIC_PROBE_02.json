@@ -1,0 +1,40 @@
+{
+  "purpose": "NATIVE_ELECTRON_PUBLIC_SURFACE_FEASIBILITY_ONLY",
+  "electron": "44.2.0",
+  "chromium": "152.0.7977.76",
+  "auth": "NO_LOGIN_OR_MESSAGE_OR_COOKIE_READ",
+  "providers": [
+    {
+      "id": "claude",
+      "load": "LOAD_EVENT_COMPLETED",
+      "error": null,
+      "title": "Sign in - Claude",
+      "origin": "https://claude.ai",
+      "events": [],
+      "screenshot": "claude-public-electron.png",
+      "status": "NOT_AUTHENTICATED_NOT_COMPATIBILITY_PASS",
+      "security": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "preload": "NONE"
+      }
+    },
+    {
+      "id": "gemini",
+      "load": "LOAD_EVENT_COMPLETED",
+      "error": null,
+      "title": "Google Gemini",
+      "origin": "https://gemini.google.com",
+      "events": [],
+      "screenshot": "gemini-public-electron.png",
+      "status": "NOT_AUTHENTICATED_NOT_COMPATIBILITY_PASS",
+      "security": {
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "preload": "NONE"
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "native": [
+    {
+      "attempt": "01",
+      "status": "BLOCKED",
+      "individualChecksPassed": 1,
+      "pageErrors": [],
+      "reason": "Harness double-click did not open Focus"
+    },
+    {
+      "attempt": "02",
+      "status": "BLOCKED",
+      "individualChecksPassed": 6,
+      "pageErrors": [],
+      "reason": "Harness waited for a CLOSED snapshot instead of the actual new provider window event"
+    },
+    {
+      "attempt": "03",
+      "status": "BLOCKED",
+      "individualChecksPassed": 12,
+      "pageErrors": [],
+      "reason": "12 checks passed; final auth launcher matched Canvas and Focus buttons. Fixed in separate scoped launcher, without rerunning passed checks."
+    }
+  ],
+  "preparation": [
+    {
+      "result": "FAILED",
+      "reason": "pnpm exec shim attempted bundled pnpm auto-selection/install; EPERM realpath; no install completed. Replaced with direct installed CLI entrypoints."
+    },
+    {
+      "result": "FAILED",
+      "reason": "Initial Vitest selection included three .tmp test copies with missing dependencies; corrected exact scope/exclude .tmp/**."
+    },
+    {
+      "result": "FIXED",
+      "reason": "Typecheck trusted IPC callback type and lint inline import type corrected before final checks."
+    },
+    {
+      "result": "FAILED_BEFORE_RUN",
+      "reason": "Initial Playwright ESM import used a Windows path; changed to file URL."
+    }
+  ],
+  "publicationRule": "Preparation/harness failures are preserved and are not provider compatibility failures."
+}

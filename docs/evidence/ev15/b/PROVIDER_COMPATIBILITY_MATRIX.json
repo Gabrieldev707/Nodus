@@ -1,0 +1,104 @@
+[
+  {
+    "provider": "chatgpt",
+    "LOADS_IN_ELECTRON": "PASS_PUBLIC_PAGE_ONLY",
+    "LOGIN_FLOW": "BLOCKED_USER_GOOGLE_ACCESS; non-Google flow UNVERIFIED",
+    "LOGIN_PERSISTENCE": "UNMEASURED",
+    "MESSAGE_COMPOSER_ACCESS": "PUBLIC_COMPOSER_VISIBLE_ONLY; not sent",
+    "REMOTE_REPLY_VISIBLE": "NOT_RUN",
+    "ATTACHMENTS": "NOT_RUN_NO_NODUS_UPLOAD_BRIDGE",
+    "CODE_BLOCK_RENDERING": "NOT_RUN_REMOTE",
+    "MARKDOWN_RENDERING": "NOT_RUN_REMOTE",
+    "SCROLL": "NOT_RUN_REMOTE_LONG_CHAT",
+    "COPY": "NATIVE_EXPLICIT_COPY_IMPLEMENTED_NOT_AUTHENTICATED_TESTED",
+    "SELECTION": "NOT_RUN_REMOTE",
+    "SESSION_REOPEN": "UNMEASURED_REMOTE_CONTINUATION",
+    "SESSION_ID_AVAILABLE_OFFICIALLY": "UNAVAILABLE_IN_THIS_INTEGRATION; no URL/DOM inference",
+    "REMOTE_HISTORY_ACCESS": "UNSUPPORTED_IN_NODUS; provider page owns its own history",
+    "ERROR_OFFLINE_BEHAVIOR": "CODE_GATED_UNAVAILABLE_AND_EXPLICIT_RETRY; native offline not run",
+    "RESTRICTIONS": "Exact origin gates, no popup/download/device grant, no remote preload. Google OAuth inside embedded Electron unsupported. External browser session is not imported.",
+    "SUPPORTED": [
+      "anonymous public page load",
+      "explicit isolated top-level window primitive"
+    ],
+    "PARTIAL": [
+      "provider page availability",
+      "persistent storage primitive; synthetic restart only"
+    ],
+    "UNSUPPORTED": [
+      "Google embedded login",
+      "Nodus remote send API",
+      "remote history extraction",
+      "official remote resume/id bridge"
+    ],
+    "status": "PARTIAL_NOT_AUTHENTICATED_COMPATIBILITY_PASS"
+  },
+  {
+    "provider": "claude",
+    "LOADS_IN_ELECTRON": "PASS_PUBLIC_PAGE_ONLY",
+    "LOGIN_FLOW": "UNVERIFIED; Google embedded flow unsupported",
+    "LOGIN_PERSISTENCE": "UNMEASURED",
+    "MESSAGE_COMPOSER_ACCESS": "LOGIN_PAGE_ONLY",
+    "REMOTE_REPLY_VISIBLE": "NOT_RUN",
+    "ATTACHMENTS": "NOT_RUN_NO_NODUS_UPLOAD_BRIDGE",
+    "CODE_BLOCK_RENDERING": "NOT_RUN_REMOTE",
+    "MARKDOWN_RENDERING": "NOT_RUN_REMOTE",
+    "SCROLL": "NOT_RUN_REMOTE_LONG_CHAT",
+    "COPY": "NATIVE_EXPLICIT_COPY_IMPLEMENTED_NOT_AUTHENTICATED_TESTED",
+    "SELECTION": "NOT_RUN_REMOTE",
+    "SESSION_REOPEN": "UNMEASURED_REMOTE_CONTINUATION",
+    "SESSION_ID_AVAILABLE_OFFICIALLY": "UNAVAILABLE_IN_THIS_INTEGRATION; no URL/DOM inference",
+    "REMOTE_HISTORY_ACCESS": "UNSUPPORTED_IN_NODUS; provider page owns its own history",
+    "ERROR_OFFLINE_BEHAVIOR": "CODE_GATED_UNAVAILABLE_AND_EXPLICIT_RETRY; native offline not run",
+    "RESTRICTIONS": "Exact origin gates, no popup/download/device grant, no remote preload. Google OAuth inside embedded Electron unsupported. External browser session is not imported.",
+    "SUPPORTED": [
+      "anonymous public page load",
+      "explicit isolated top-level window primitive"
+    ],
+    "PARTIAL": [
+      "provider page availability",
+      "persistent storage primitive; synthetic restart only"
+    ],
+    "UNSUPPORTED": [
+      "Google embedded login",
+      "Nodus remote send API",
+      "remote history extraction",
+      "official remote resume/id bridge"
+    ],
+    "status": "PARTIAL_NOT_AUTHENTICATED_COMPATIBILITY_PASS"
+  },
+  {
+    "provider": "gemini",
+    "LOADS_IN_ELECTRON": "PASS_PUBLIC_PAGE_ONLY",
+    "LOGIN_FLOW": "UNSUPPORTED_GOOGLE_EMBEDDED_LOGIN",
+    "LOGIN_PERSISTENCE": "UNMEASURED",
+    "MESSAGE_COMPOSER_ACCESS": "PUBLIC_COMPOSER_VISIBLE_ONLY; not sent",
+    "REMOTE_REPLY_VISIBLE": "NOT_RUN",
+    "ATTACHMENTS": "NOT_RUN_NO_NODUS_UPLOAD_BRIDGE",
+    "CODE_BLOCK_RENDERING": "NOT_RUN_REMOTE",
+    "MARKDOWN_RENDERING": "NOT_RUN_REMOTE",
+    "SCROLL": "NOT_RUN_REMOTE_LONG_CHAT",
+    "COPY": "NATIVE_EXPLICIT_COPY_IMPLEMENTED_NOT_AUTHENTICATED_TESTED",
+    "SELECTION": "NOT_RUN_REMOTE",
+    "SESSION_REOPEN": "UNMEASURED_REMOTE_CONTINUATION",
+    "SESSION_ID_AVAILABLE_OFFICIALLY": "UNAVAILABLE_IN_THIS_INTEGRATION; no URL/DOM inference",
+    "REMOTE_HISTORY_ACCESS": "UNSUPPORTED_IN_NODUS; provider page owns its own history",
+    "ERROR_OFFLINE_BEHAVIOR": "CODE_GATED_UNAVAILABLE_AND_EXPLICIT_RETRY; native offline not run",
+    "RESTRICTIONS": "Exact origin gates, no popup/download/device grant, no remote preload. Google OAuth inside embedded Electron unsupported. External browser session is not imported.",
+    "SUPPORTED": [
+      "anonymous public page load",
+      "explicit isolated top-level window primitive"
+    ],
+    "PARTIAL": [
+      "provider page availability",
+      "persistent storage primitive; synthetic restart only"
+    ],
+    "UNSUPPORTED": [
+      "Google embedded login",
+      "Nodus remote send API",
+      "remote history extraction",
+      "official remote resume/id bridge"
+    ],
+    "status": "PARTIAL_NOT_AUTHENTICATED_COMPATIBILITY_PASS"
+  }
+]

@@ -6,7 +6,8 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { tabKeyIndex } from '../accessibility/keyboard.js'
 
 import type { NodusNodeData, OperationalStatus } from './canvas-model.js'
-import { configurationText, conversationTranscript, nodeTabs, previewDiagram, previewFiles, previewNote, terminalDimensions } from './node-visual-model.js'
+import { configurationText, nodeTabs, previewDiagram, previewFiles, previewNote, terminalDimensions } from './node-visual-model.js'
+import { ProviderSurfaceControls } from './ProviderSurfaceControls.js'
 import { useDiagramFocus } from '../diagram/DiagramFocusContext.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
 import { SourcePanel } from '../context/SourcePanel.js'
@@ -98,6 +99,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const configuredProvider = configurationText(data.configuration, 'providerId', '')
   const [initialDraft] = useState(() => continuity?.getVisual()?.conversationDrafts[id])
   const [provider, setProvider] = useState(initialDraft?.providerId || configuredProvider || 'manual')
+  const [sourceReceipt, setSourceReceipt] = useState<string | null>(null)
   const [selection, setSelection] = useState(initialDraft?.selection ?? '')
   const [instruction, setInstruction] = useState(initialDraft?.instruction ?? 'Use this explicit conversation selection as context.')
   const [destinationId, setDestinationId] = useState(initialDraft?.destinationId ?? destinations[0]?.id ?? '')
@@ -119,41 +121,50 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     setPending(true); setError(null)
     try {
       const handoff = await window.nodus.conversation.capture({ projectId: data.projectId, nodeId: id, providerId: provider.trim(), conversationSessionId: null, destination: { kind: destination.type, id: destination.id }, instruction: instruction.trim(), selectedText: selection })
-      setReceipt(handoff.id); setSelection('')
+      setReceipt(handoff.id)
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Conversation capture failed') }
     finally { setPending(false) }
   }
   if (focus) {
-    const transcript = conversationTranscript(selection)
+    const addSource = async () => {
+      if (!window.nodus || !selection.trim()) return
+      setPending(true); setError(null)
+      try {
+        const source = await window.nodus.context.createSource({ projectId: data.projectId, type: 'CONVERSATION_SELECTION', origin: 'conversation', locator: { reference: `${id}:${crypto.randomUUID()}` }, metadata: { provider, captureMethod: 'EXPLICIT_USER_PASTE', capturedAt: new Date().toISOString(), sourceVersion: 1, remoteSessionId: null }, content: selection, selected: true })
+        setSourceReceipt(source.id)
+      } catch { setError('Selection could not be added as a Source. Nothing was sent.') }
+      finally { setPending(false) }
+    }
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
         <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{configuredProvider || 'Conversation'}</strong><small>Local selected excerpt · not live provider history</small></span></span>
         <button type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />Capture settings</button>
       </header>
+      <label className="conversation-provider-choice">Provider<select aria-label="Provider page" value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">Local capture only</option><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini · public page only</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} · local label only</option> : null}</select></label>
+      <ProviderSurfaceControls provider={provider} />
       {contextOpen ? <aside className="conversation-focus__context" id={`conversation-context-${id}`} aria-label="Conversation capture settings">
-        <label><span>Source</span><select aria-label="Conversation source" onChange={event => setProvider(event.target.value)} value={provider}>{configuredProvider ? <option value={configuredProvider}>{configuredProvider} · linked provider</option> : null}<option value="manual">Manual selection · no linked provider</option></select></label>
         <label><span>Instruction</span><input aria-label="Conversation capture instruction" onChange={event => setInstruction(event.target.value)} value={instruction} /></label>
         <label><span>Destination</span><select aria-label="Conversation capture destination" onChange={event => setDestinationId(event.target.value)} value={destinationId}><option value="">No eligible destination</option>{destinations.map(destination => <option key={destination.id} value={destination.id}>{destination.title} · {destination.type.toLowerCase()}</option>)}</select></label>
       </aside> : null}
       <div className="conversation-focus__history" role="log" aria-label="Local conversation excerpt" aria-live="polite">
-        {transcript.length ? <p className="conversation-focus__provenance">Pasted selection from an external conversation</p> : null}
-        {transcript.length ? transcript.map((entry, index) => <article className={`conversation-focus__message conversation-focus__message--${entry.role.toLowerCase()}`} key={`${entry.role}-${index}`}><small>{entry.role === 'EXCERPT' ? 'Selected excerpt' : entry.role === 'USER' ? 'User' : 'Assistant'}</small><p>{entry.text}</p></article>) : <div className="conversation-focus__empty"><MessageSquareText /><strong>No local excerpt yet</strong><p>Paste only the conversation text you selected. Nodus will keep it local and will not infer remote history or a provider response.</p></div>}
+        {selection ? <><p className="conversation-focus__provenance">LOCAL CAPTURED CONTENT · Markdown source preserved</p><pre tabIndex={0} className="conversation-excerpt">{selection}</pre></> : <div className="conversation-focus__empty"><MessageSquareText /><strong>No local excerpt yet</strong><p>Paste only the conversation text you selected. Nodus will keep it local and will not infer remote history or a provider response.</p></div>}
         {receipt ? <p className="conversation-focus__receipt" role="status">Explicit capture {receipt.slice(0, 8)} is ready for Handoff. Nothing was dispatched.</p> : null}
+        {sourceReceipt ? <p role="status">Explicit Source {sourceReceipt.slice(0, 8)} saved locally. Nothing was dispatched.</p> : null}
       </div>
       <footer className="conversation-focus__composer">
         <button type="button" className="conversation-focus__context-button" aria-label="Open capture settings" aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>Context</span></button>
         <textarea aria-label="Explicit conversation selection" onChange={event => setSelection(event.target.value)} placeholder="Paste a selected conversation excerpt…" rows={2} value={selection} />
+        <button type="button" disabled={pending || !selection.trim()} onClick={() => void navigator.clipboard.writeText(selection)}>Copy excerpt</button>
+        <button type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>Use as Source</button>
         <button className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label="Capture selection" title="Capture selection"><ArrowUp size={16} /><span>Capture</span></button>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
     </section>
   }
   return <div className="node-conversation nodrag nopan nowheel" onClick={event => event.stopPropagation()}><div className="node-provider"><MessageSquareText size={18} /><span><strong>{configuredProvider || 'No provider linked'}</strong><small>{receipt ? 'Explicit capture ready' : 'No explicit capture'}</small></span></div>
-    <select aria-label="Conversation source" onChange={event => setProvider(event.target.value)} value={provider}>{configuredProvider ? <option value={configuredProvider}>{configuredProvider} · linked provider</option> : null}<option value="manual">Manual selection · no linked provider</option></select>
-    <textarea aria-label="Explicit conversation selection" onChange={event => setSelection(event.target.value)} placeholder="Paste only the selected conversation text" value={selection} />
-    <input aria-label="Conversation capture instruction" onChange={event => setInstruction(event.target.value)} value={instruction} />
-    <select aria-label="Conversation capture destination" onChange={event => setDestinationId(event.target.value)} value={destinationId}><option value="">No eligible destination</option>{destinations.map(destination => <option key={destination.id} value={destination.id}>{destination.title} · {destination.type.toLowerCase()}</option>)}</select>
-    <button disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button">Capture selection</button>
+    <ProviderSurfaceControls provider={provider} compact />
+    <p className="node-muted">{selection ? `LOCAL_CAPTURE · ${selection.length} characters` : 'LOCAL_CAPTURE · no excerpt saved'}</p>
+    <small>Open Focus to paste, review and capture an excerpt.</small>
     {error ? <small className="node-visual-error">{error}</small> : null}
   </div>
 }

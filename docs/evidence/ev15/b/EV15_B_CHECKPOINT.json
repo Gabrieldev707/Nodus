@@ -1,0 +1,359 @@
+{
+  "EV15_STATUS": "OPEN",
+  "EV15_B_STATUS": "BLOCKED / NEEDS_HUMAN_DECISION",
+  "PROVIDER_ARCHITECTURE_DECISION": "Bounded dedicated isolated top-level BrowserWindow for public provider pages. Google access requires a supported external browser; an external-browser-assisted/manual capture architecture needs human decision. No external cookie transfer or API substitute.",
+  "CONVERSATION_RUNTIME_ARCHITECTURE": "ProviderSurfaceRuntime with fixed provider IDs, explicit lifecycle and metadata-only IPC; local Conversation remains explicit capture.",
+  "BROWSER_RUNTIME_RELATIONSHIP": "Dedicated runtime; generic Browser remains ephemeral and unchanged.",
+  "CHATGPT_SUPPORT": {
+    "provider": "chatgpt",
+    "LOADS_IN_ELECTRON": "PASS_PUBLIC_PAGE_ONLY",
+    "LOGIN_FLOW": "BLOCKED_USER_GOOGLE_ACCESS; non-Google flow UNVERIFIED",
+    "LOGIN_PERSISTENCE": "UNMEASURED",
+    "MESSAGE_COMPOSER_ACCESS": "PUBLIC_COMPOSER_VISIBLE_ONLY; not sent",
+    "REMOTE_REPLY_VISIBLE": "NOT_RUN",
+    "ATTACHMENTS": "NOT_RUN_NO_NODUS_UPLOAD_BRIDGE",
+    "CODE_BLOCK_RENDERING": "NOT_RUN_REMOTE",
+    "MARKDOWN_RENDERING": "NOT_RUN_REMOTE",
+    "SCROLL": "NOT_RUN_REMOTE_LONG_CHAT",
+    "COPY": "NATIVE_EXPLICIT_COPY_IMPLEMENTED_NOT_AUTHENTICATED_TESTED",
+    "SELECTION": "NOT_RUN_REMOTE",
+    "SESSION_REOPEN": "UNMEASURED_REMOTE_CONTINUATION",
+    "SESSION_ID_AVAILABLE_OFFICIALLY": "UNAVAILABLE_IN_THIS_INTEGRATION; no URL/DOM inference",
+    "REMOTE_HISTORY_ACCESS": "UNSUPPORTED_IN_NODUS; provider page owns its own history",
+    "ERROR_OFFLINE_BEHAVIOR": "CODE_GATED_UNAVAILABLE_AND_EXPLICIT_RETRY; native offline not run",
+    "RESTRICTIONS": "Exact origin gates, no popup/download/device grant, no remote preload. Google OAuth inside embedded Electron unsupported. External browser session is not imported.",
+    "SUPPORTED": [
+      "anonymous public page load",
+      "explicit isolated top-level window primitive"
+    ],
+    "PARTIAL": [
+      "provider page availability",
+      "persistent storage primitive; synthetic restart only"
+    ],
+    "UNSUPPORTED": [
+      "Google embedded login",
+      "Nodus remote send API",
+      "remote history extraction",
+      "official remote resume/id bridge"
+    ],
+    "status": "PARTIAL_NOT_AUTHENTICATED_COMPATIBILITY_PASS"
+  },
+  "CLAUDE_SUPPORT": {
+    "provider": "claude",
+    "LOADS_IN_ELECTRON": "PASS_PUBLIC_PAGE_ONLY",
+    "LOGIN_FLOW": "UNVERIFIED; Google embedded flow unsupported",
+    "LOGIN_PERSISTENCE": "UNMEASURED",
+    "MESSAGE_COMPOSER_ACCESS": "LOGIN_PAGE_ONLY",
+    "REMOTE_REPLY_VISIBLE": "NOT_RUN",
+    "ATTACHMENTS": "NOT_RUN_NO_NODUS_UPLOAD_BRIDGE",
+    "CODE_BLOCK_RENDERING": "NOT_RUN_REMOTE",
+    "MARKDOWN_RENDERING": "NOT_RUN_REMOTE",
+    "SCROLL": "NOT_RUN_REMOTE_LONG_CHAT",
+    "COPY": "NATIVE_EXPLICIT_COPY_IMPLEMENTED_NOT_AUTHENTICATED_TESTED",
+    "SELECTION": "NOT_RUN_REMOTE",
+    "SESSION_REOPEN": "UNMEASURED_REMOTE_CONTINUATION",
+    "SESSION_ID_AVAILABLE_OFFICIALLY": "UNAVAILABLE_IN_THIS_INTEGRATION; no URL/DOM inference",
+    "REMOTE_HISTORY_ACCESS": "UNSUPPORTED_IN_NODUS; provider page owns its own history",
+    "ERROR_OFFLINE_BEHAVIOR": "CODE_GATED_UNAVAILABLE_AND_EXPLICIT_RETRY; native offline not run",
+    "RESTRICTIONS": "Exact origin gates, no popup/download/device grant, no remote preload. Google OAuth inside embedded Electron unsupported. External browser session is not imported.",
+    "SUPPORTED": [
+      "anonymous public page load",
+      "explicit isolated top-level window primitive"
+    ],
+    "PARTIAL": [
+      "provider page availability",
+      "persistent storage primitive; synthetic restart only"
+    ],
+    "UNSUPPORTED": [
+      "Google embedded login",
+      "Nodus remote send API",
+      "remote history extraction",
+      "official remote resume/id bridge"
+    ],
+    "status": "PARTIAL_NOT_AUTHENTICATED_COMPATIBILITY_PASS"
+  },
+  "GEMINI_SUPPORT": {
+    "provider": "gemini",
+    "LOADS_IN_ELECTRON": "PASS_PUBLIC_PAGE_ONLY",
+    "LOGIN_FLOW": "UNSUPPORTED_GOOGLE_EMBEDDED_LOGIN",
+    "LOGIN_PERSISTENCE": "UNMEASURED",
+    "MESSAGE_COMPOSER_ACCESS": "PUBLIC_COMPOSER_VISIBLE_ONLY; not sent",
+    "REMOTE_REPLY_VISIBLE": "NOT_RUN",
+    "ATTACHMENTS": "NOT_RUN_NO_NODUS_UPLOAD_BRIDGE",
+    "CODE_BLOCK_RENDERING": "NOT_RUN_REMOTE",
+    "MARKDOWN_RENDERING": "NOT_RUN_REMOTE",
+    "SCROLL": "NOT_RUN_REMOTE_LONG_CHAT",
+    "COPY": "NATIVE_EXPLICIT_COPY_IMPLEMENTED_NOT_AUTHENTICATED_TESTED",
+    "SELECTION": "NOT_RUN_REMOTE",
+    "SESSION_REOPEN": "UNMEASURED_REMOTE_CONTINUATION",
+    "SESSION_ID_AVAILABLE_OFFICIALLY": "UNAVAILABLE_IN_THIS_INTEGRATION; no URL/DOM inference",
+    "REMOTE_HISTORY_ACCESS": "UNSUPPORTED_IN_NODUS; provider page owns its own history",
+    "ERROR_OFFLINE_BEHAVIOR": "CODE_GATED_UNAVAILABLE_AND_EXPLICIT_RETRY; native offline not run",
+    "RESTRICTIONS": "Exact origin gates, no popup/download/device grant, no remote preload. Google OAuth inside embedded Electron unsupported. External browser session is not imported.",
+    "SUPPORTED": [
+      "anonymous public page load",
+      "explicit isolated top-level window primitive"
+    ],
+    "PARTIAL": [
+      "provider page availability",
+      "persistent storage primitive; synthetic restart only"
+    ],
+    "UNSUPPORTED": [
+      "Google embedded login",
+      "Nodus remote send API",
+      "remote history extraction",
+      "official remote resume/id bridge"
+    ],
+    "status": "PARTIAL_NOT_AUTHENTICATED_COMPATIBILITY_PASS"
+  },
+  "PROVIDER_COMPATIBILITY_MATRIX": "PROVIDER_COMPATIBILITY_MATRIX.json",
+  "AUTHENTICATION_OWNERSHIP": "USER/PROVIDER; human reports Google login; no credentials requested.",
+  "PARTITION_MODEL": "persist:nodus-provider-{chatgpt|claude|gemini}; isolated OS userData, shared per provider across projects, not project/SQLite. Explicit reset confirmation clears only local provider profile.",
+  "SESSION_PERSISTENCE_MODEL": "Synthetic partition storage + local draft survived actual app restart. Provider login/remote continuation UNMEASURED; no connected or resumed label.",
+  "REMOTE_SESSION_ID_MODEL": "UNAVAILABLE; always null, no derivation from DOM/URL.",
+  "LOCAL_VS_REMOTE_STATE_MODEL": "Nodus owns provider preference, draft/excerpt, Source/Handoff and geometry. Provider owns account, messages/history/uploads and site storage. Metadata never contains credentials.",
+  "CONVERSATION_CANVAS_STATUS": "Compact local capture/provider page state; no full chat or implicit launch.",
+  "CONVERSATION_FOCUS_STATUS": "Bounded local capture workspace verified; remote page is a separate window. Authenticated modern chat use unresolved.",
+  "COMPOSER_STATUS": "Explicit local excerpt input; never sends. Actual provider public composer visible for ChatGPT/Gemini; send/reply untested.",
+  "ATTACHMENTS_STATUS": "NOT_RUN; no Nodus upload/drag-drop bridge or silent project upload.",
+  "MARKDOWN_CODE_STATUS": "PASS exact 138-character sanitized local source/whitespace capture. Remote rich Markdown/code rendering NOT_RUN.",
+  "COPY_SELECTION_STATUS": "Exact local Source content proved; Copy excerpt implemented, remote explicit native Copy provided; actual clipboard/remote selection workflow NOT_RUN.",
+  "LONG_CONVERSATION_STATUS": "BLOCKED / NOT_RUN",
+  "LOCAL_CAPTURE_FALLBACK": "PRESERVED and clearly labeled LOCAL_CAPTURE; retained excerpt after capture.",
+  "SOURCES_INTEGRATION": "PASS_BOUNDED actual local Source persistence/compile, explicit user paste, project ownership, existing payload hash/version, provider/timestamp metadata, remoteSessionId=null.",
+  "HANDOFF_INTEGRATION": "PASS_BOUNDED immutable capture with CONVERSATION provenance; no terminal dispatch.",
+  "OFFLINE_ERROR_RECOVERY": "PARTIAL static unavailable/load failure/crash/30-second timeout and explicit retry/reset model; native offline/expiration/crash/reset NOT_RUN.",
+  "SECURITY_STATUS": {
+    "status": "PASS_BOUNDED_STATIC_PLUS_CONTRACT",
+    "evidence": "HTTPS exact origins; all main/redirect/frame navigation gated; popups/downloads/device/display denied; remote has no preload/Node; trusted local-mainframe-only IPC; confirmed local reset; no DOM harvesting. Native negative navigation/device/download/reset tests incomplete."
+  },
+  "ACCESSIBILITY_STATUS": {
+    "status": "PARTIAL",
+    "evidence": "Source-reviewed labels, native buttons/select/details, status/alert, focusable pre and existing modal semantics. Keyboard, screen reader, focus return, high zoom/contrast native sweeps NOT_RUN."
+  },
+  "NATIVE_PRODUCT_USE": {
+    "status": "PARTIAL_AUTH_BLOCKED",
+    "checksPass": 12,
+    "checksFail": 0,
+    "aggregateHarnessExit": 1,
+    "rendererPageErrors": 0,
+    "publicProvidersLoaded": 3
+  },
+  "EV15_B_TESTS_SELECTED": 28,
+  "EV15_B_TESTS_RUN": 21,
+  "EV15_B_TESTS_PASS": 0,
+  "EV15_B_TESTS_FAIL": 0,
+  "EV15_B_TESTS_BLOCKED": 10,
+  "EV15_B_TESTS_NOT_APPLICABLE": 0,
+  "EV15_B_TESTS_NOT_RUN": 18,
+  "COUNT_SEMANTICS": "Full EV15-A case results remain BLOCKED/NOT_RUN; 12 native individual checks and 11 unit assertions are separate bounded successes.",
+  "CONVERSATION_ARCHITECTURE_AUDIT": {
+    "status": "PARTIAL_NEEDS_HUMAN_DECISION",
+    "evidence": "Dedicated top-level provider window, explicit local capture Focus; no embedded chat or remote transport. User Google access cannot authenticate in this model."
+  },
+  "PROVIDER_COMPATIBILITY_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Three independent public pages inspected in Electron44.2.0/Chromium152.0.7977.76; no provider authentication PASS."
+  },
+  "AUTH_OWNERSHIP_AUDIT": {
+    "status": "PASS_BOUNDED",
+    "evidence": "No credentials requested/read; no tokens or cookies extracted. Human owns auth and reported Google login dependency."
+  },
+  "SESSION_PERSISTENCE_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Unique persist partitions; actual native restart preserved synthetic own localhost storage/local draft only. Login, close/reopen auth, project switch, logout, expiration and machine restart unmeasured."
+  },
+  "BROWSER_ISOLATION_AUDIT": {
+    "status": "PASS_BOUNDED",
+    "evidence": "Generic ephemeral Browser runtime untouched. Separate provider partitions/profile; actual ChatGPT preferences sandbox/contextIsolation=true, nodeIntegration=false, preload=null; unique partition/URL tests passed."
+  },
+  "CONVERSATION_UX_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Canvas compact, local Focus content/composer/capture actions, exact raw Markdown source and retained excerpt. Full remote workspace and themes not qualified; requested narrow width not independently measured."
+  },
+  "ACCESSIBILITY_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Source-reviewed labels, native buttons/select/details, status/alert, focusable pre and existing modal semantics. Keyboard, screen reader, focus return, high zoom/contrast native sweeps NOT_RUN."
+  },
+  "SECURITY_AUDIT": {
+    "status": "PASS_BOUNDED_STATIC_PLUS_CONTRACT",
+    "evidence": "HTTPS exact origins; all main/redirect/frame navigation gated; popups/downloads/device/display denied; remote has no preload/Node; trusted local-mainframe-only IPC; confirmed local reset; no DOM harvesting. Native negative navigation/device/download/reset tests incomplete."
+  },
+  "ENGINEERING_AUDIT": {
+    "status": "PASS_BOUNDED",
+    "evidence": "Relevant unit/integration11 pass, optional live CLI1skip; Electron+renderer typecheck and scoped lint pass; separate Electron/renderer builds pass. Existing Vite >500kB advisory retained; no general suite certification."
+  },
+  "GOVERNANCE_AUDIT": {
+    "status": "PASS_BOUNDED",
+    "evidence": "498 frozen hashes identical, 178 protected paths unchanged; no EV14 benchmark, no C/D/History/CLI routing changes; human-owned auth preserved; stop on legitimate blocker."
+  },
+  "REGRESSION_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Conversation IPC/orchestration/model tests and actual Source/Handoff/local restart paths pass; generic Browser/adversarial/theme/accessibility/global regression suites not run."
+  },
+  "FINDINGS": {
+    "Critical": [],
+    "Important": [
+      {
+        "id": "EV15-A-I001",
+        "status": "OPEN_PARTIALLY_IMPLEMENTED",
+        "owner": "EV15-B",
+        "description": "Real public provider page primitive exists; authenticated modern provider workspace/send/render/selection remains unvalidated; Focus holds local capture and launches separate page."
+      },
+      {
+        "id": "EV15-A-I005",
+        "status": "OPEN_PARTIALLY_IMPLEMENTED",
+        "owner": "EV15-B",
+        "description": "Persistent partition mechanism proved with synthetic storage, not provider authentication or remote conversation continuity."
+      },
+      {
+        "id": "EV15-B-I001",
+        "status": "OPEN_VALIDATION_GAP",
+        "owner": "EV15-B",
+        "description": "Required native failure/offline/reset/project-switch and accessibility/theme/long-chat workflows remain unqualified. No waiver or PASS inferred."
+      }
+    ],
+    "Polish": [],
+    "unsupportedCapabilities": "Google embedded auth and remote ID/history bridge are truthfully bounded limitations, not automatically defects.",
+    "carriedUnchanged": [
+      "EV15-A-I002 (D CLI)",
+      "EV15-A-I003 (C archive)",
+      "EV15-A-I004 (D Files)",
+      "EV15-A-P001 remainder",
+      "EV15-A-P002 release version",
+      "EV4_PERF_001 OPEN",
+      "EV4_SEQUENCE_WAIVER_001 ACTIVE",
+      "EV12 carried debt/waiver"
+    ],
+    "waiversGranted": []
+  },
+  "FILES_CHANGED": [
+    "apps/desktop/electron/main/index.ts",
+    "apps/desktop/electron/main/provider-surface-ipc.test.ts",
+    "apps/desktop/electron/main/provider-surface-ipc.ts",
+    "apps/desktop/electron/main/provider-surface-runtime.ts",
+    "apps/desktop/electron/preload/index.cts",
+    "apps/desktop/electron/shared/provider-surface-policy.ts",
+    "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "apps/desktop/src/canvas/ProviderSurfaceControls.tsx",
+    "apps/desktop/src/canvas/provider-surface.css",
+    "apps/desktop/src/env.d.ts",
+    "docs/evidence/ev15/b/ATTEMPTS.json",
+    "docs/evidence/ev15/b/AUDITS.json",
+    "docs/evidence/ev15/b/BUILD_IDENTITY.json",
+    "docs/evidence/ev15/b/EV14_FREEZE_CHECK.json",
+    "docs/evidence/ev15/b/EV15_B_CHECKPOINT.json",
+    "docs/evidence/ev15/b/EV15_B_TEST_MATRIX.json",
+    "docs/evidence/ev15/b/FINDINGS.json",
+    "docs/evidence/ev15/b/NATIVE_RESULTS.json",
+    "docs/evidence/ev15/b/PROVIDER_COMPATIBILITY_MATRIX.json",
+    "docs/evidence/ev15/b/PUBLIC_PROBE_01.json",
+    "docs/evidence/ev15/b/PUBLIC_PROBE_02.json",
+    "docs/evidence/ev15/b/REPORT.md",
+    "docs/evidence/ev15/b/SCREENSHOTS.json",
+    "docs/evidence/ev15/b/VALIDATION.json",
+    "docs/evidence/ev15/b/VALIDATION_RECIPE.md",
+    "docs/evidence/ev15/b/ev15-b-auth-ready.mjs.txt",
+    "docs/evidence/ev15/b/ev15-b-native.mjs.txt",
+    "docs/evidence/ev15/b/ev15-b-provider-probe.cjs.txt",
+    "docs/evidence/ev15/b/screenshots/chatgpt-page-not-authenticated.png",
+    "docs/evidence/ev15/b/screenshots/claude-public-electron.png",
+    "docs/evidence/ev15/b/screenshots/conversation-canvas.png",
+    "docs/evidence/ev15/b/screenshots/conversation-code-local.png",
+    "docs/evidence/ev15/b/screenshots/conversation-focus-local.png",
+    "docs/evidence/ev15/b/screenshots/conversation-narrow.png",
+    "docs/evidence/ev15/b/screenshots/gemini-public-electron.png",
+    "docs/evidence/ev15/b/SECRET_CHECK.json"
+  ],
+  "TESTS": {
+    "unitIntegration": {
+      "status": "PASS_WITH_EXPLICIT_SKIP",
+      "files": 5,
+      "testsPass": 11,
+      "testsFail": 0,
+      "testsSkip": 1,
+      "skip": "packages/core/src/live-conversation-bridge-roundtrip.test.ts requires NODUS_LIVE_CODEX=1; official CLI flow is outside EV15-B and not enabled.",
+      "scope": [
+        "provider-surface-ipc.test.ts",
+        "conversation-ipc.test.ts",
+        "conversation-bridge-service.test.ts",
+        "node-visual-model.test.ts",
+        "live-conversation-bridge-roundtrip.test.ts"
+      ],
+      "runner": "Direct installed Vitest; exclude .tmp/**; maxWorkers=2"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "scope": [
+        "apps/desktop/tsconfig.electron.json",
+        "apps/desktop/tsconfig.renderer.json"
+      ],
+      "incrementalOutput": "Separate validation workspace"
+    },
+    "lint": {
+      "status": "PASS",
+      "scope": "Nine changed TS/CTS/TSX files only",
+      "warnings": 0
+    },
+    "build": {
+      "status": "PASS",
+      "scope": "Electron tsc output + renderer Vite separate validation output",
+      "rendererModules": 2181,
+      "advisory": "Existing Vite chunk >500kB warning retained; no performance acceptance claim"
+    },
+    "native": {
+      "status": "PARTIAL_AUTH_BLOCKED",
+      "checksPass": 12,
+      "checksFail": 0,
+      "aggregateHarnessExit": 1,
+      "rendererPageErrors": 0,
+      "publicProvidersLoaded": 3
+    },
+    "secretCheck": {
+      "status": "PASS_BOUNDED",
+      "textFilesScanned": 28,
+      "screenshotsReviewed": 7,
+      "secretPatternMatches": 0,
+      "prohibitedStorageFiles": 0,
+      "scope": "Exact B source/evidence only; high-confidence secret patterns and reviewed anonymous/synthetic screenshots. This is not a universal secret detection guarantee."
+    }
+  },
+  "TYPECHECK": {
+    "status": "PASS",
+    "scope": [
+      "apps/desktop/tsconfig.electron.json",
+      "apps/desktop/tsconfig.renderer.json"
+    ],
+    "incrementalOutput": "Separate validation workspace"
+  },
+  "LINT": {
+    "status": "PASS",
+    "scope": "Nine changed TS/CTS/TSX files only",
+    "warnings": 0
+  },
+  "BUILD": {
+    "status": "PASS",
+    "scope": "Electron tsc output + renderer Vite separate validation output",
+    "rendererModules": 2181,
+    "advisory": "Existing Vite chunk >500kB warning retained; no performance acceptance claim"
+  },
+  "SECRET_CHECK": {
+    "status": "PASS_BOUNDED",
+    "textFilesScanned": 28,
+    "screenshotsReviewed": 7,
+    "secretPatternMatches": 0,
+    "prohibitedStorageFiles": 0,
+    "scope": "Exact B source/evidence only; high-confidence secret patterns and reviewed anonymous/synthetic screenshots. This is not a universal secret detection guarantee."
+  },
+  "COMMIT": "PENDING_CHECKPOINT_PUBLICATION",
+  "PUSH_RESULT": "PENDING_NORMAL_PUSH",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "HEAD": "entry 1bbb04a5ed276c2e5c3966e283c69cdc9c58bb0a; final publication recorded in outputs/EV15_B_STATUS.json",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "AHEAD_BEHIND": "PENDING_FINAL_CHECK",
+  "WORKTREE_STATUS": "Only exact B changes staged; pre-existing untracked EV14 raw evidence preserved and excluded.",
+  "RECOMMENDED_EV15_C_SCOPE": "NOT_STARTED. After B architecture decision/qualification: immutable transcript archive, Off/Ask/Always policy, History UI and continuation-context selection only under separate authorization.",
+  "STOP": "EV15-B stops at legitimate architecture/auth decision blocker; EV15-C NOT_STARTED.",
+  "EV14_FREEZE": "PASS 498/498 unchanged; no benchmarks or original compiled-asset replacement",
+  "HUMAN_DECISION_REQUIRED": "Choose external supported-browser workflow with explicit local capture, or provide a provider-supported non-Google sign-in path for qualification. Neither option has been assumed or implemented automatically."
+}

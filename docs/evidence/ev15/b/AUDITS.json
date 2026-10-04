@@ -1,0 +1,46 @@
+{
+  "CONVERSATION_ARCHITECTURE_AUDIT": {
+    "status": "PARTIAL_NEEDS_HUMAN_DECISION",
+    "evidence": "Dedicated top-level provider window, explicit local capture Focus; no embedded chat or remote transport. User Google access cannot authenticate in this model."
+  },
+  "PROVIDER_COMPATIBILITY_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Three independent public pages inspected in Electron44.2.0/Chromium152.0.7977.76; no provider authentication PASS."
+  },
+  "AUTH_OWNERSHIP_AUDIT": {
+    "status": "PASS_BOUNDED",
+    "evidence": "No credentials requested/read; no tokens or cookies extracted. Human owns auth and reported Google login dependency."
+  },
+  "SESSION_PERSISTENCE_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Unique persist partitions; actual native restart preserved synthetic own localhost storage/local draft only. Login, close/reopen auth, project switch, logout, expiration and machine restart unmeasured."
+  },
+  "BROWSER_ISOLATION_AUDIT": {
+    "status": "PASS_BOUNDED",
+    "evidence": "Generic ephemeral Browser runtime untouched. Separate provider partitions/profile; actual ChatGPT preferences sandbox/contextIsolation=true, nodeIntegration=false, preload=null; unique partition/URL tests passed."
+  },
+  "CONVERSATION_UX_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Canvas compact, local Focus content/composer/capture actions, exact raw Markdown source and retained excerpt. Full remote workspace and themes not qualified; requested narrow width not independently measured."
+  },
+  "ACCESSIBILITY_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Source-reviewed labels, native buttons/select/details, status/alert, focusable pre and existing modal semantics. Keyboard, screen reader, focus return, high zoom/contrast native sweeps NOT_RUN."
+  },
+  "SECURITY_AUDIT": {
+    "status": "PASS_BOUNDED_STATIC_PLUS_CONTRACT",
+    "evidence": "HTTPS exact origins; all main/redirect/frame navigation gated; popups/downloads/device/display denied; remote has no preload/Node; trusted local-mainframe-only IPC; confirmed local reset; no DOM harvesting. Native negative navigation/device/download/reset tests incomplete."
+  },
+  "ENGINEERING_AUDIT": {
+    "status": "PASS_BOUNDED",
+    "evidence": "Relevant unit/integration11 pass, optional live CLI1skip; Electron+renderer typecheck and scoped lint pass; separate Electron/renderer builds pass. Existing Vite >500kB advisory retained; no general suite certification."
+  },
+  "GOVERNANCE_AUDIT": {
+    "status": "PASS_BOUNDED",
+    "evidence": "498 frozen hashes identical, 178 protected paths unchanged; no EV14 benchmark, no C/D/History/CLI routing changes; human-owned auth preserved; stop on legitimate blocker."
+  },
+  "REGRESSION_AUDIT": {
+    "status": "PARTIAL",
+    "evidence": "Conversation IPC/orchestration/model tests and actual Source/Handoff/local restart paths pass; generic Browser/adversarial/theme/accessibility/global regression suites not run."
+  }
+}
