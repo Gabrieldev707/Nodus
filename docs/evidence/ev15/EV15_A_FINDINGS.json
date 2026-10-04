@@ -1,0 +1,109 @@
+{
+  "scope": "EV15 backlog; static findings, not reproduced failures",
+  "Critical": 0,
+  "Important": 5,
+  "Polish": 2,
+  "findings": [
+    {
+      "id": "EV15-A-I001",
+      "severity": "Important",
+      "category": "CONVERSATION_REAL_SURFACE_GAP",
+      "owner": "EV15-B",
+      "description": "Local capture only; no connected modern provider chat transport/session state.",
+      "evidence": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+      "status": "OPEN",
+      "basis": "STATIC_GAP_OR_INHERITED_REVALIDATION_TARGET; NOT_NEW_RUNTIME_DEFECT",
+      "closure": "Fix with required real evidence or explicit human waiver; A planning completion does not close this finding"
+    },
+    {
+      "id": "EV15-A-I002",
+      "severity": "Important",
+      "category": "OFFICIAL_CLI_CONTINUITY_GAP",
+      "owner": "EV15-D",
+      "description": "supportsResume=false; Codex ephemeral exec and PID-derived local identity. Installed official resume ability must be verified before implementation.",
+      "evidence": "packages/terminal-runtime/src/codex-adapter.ts",
+      "status": "OPEN",
+      "basis": "STATIC_GAP_OR_INHERITED_REVALIDATION_TARGET; NOT_NEW_RUNTIME_DEFECT",
+      "closure": "Fix with required real evidence or explicit human waiver; A planning completion does not close this finding"
+    },
+    {
+      "id": "EV15-A-I003",
+      "severity": "Important",
+      "category": "CONVERSATION_ARCHIVE_GAP",
+      "owner": "EV15-C",
+      "description": "History/transcript immutability/capture policy/continuation selection UI and schema absent as requested.",
+      "evidence": "packages/persistence/src/schema.ts",
+      "status": "OPEN",
+      "basis": "STATIC_GAP_OR_INHERITED_REVALIDATION_TARGET; NOT_NEW_RUNTIME_DEFECT",
+      "closure": "Fix with required real evidence or explicit human waiver; A planning completion does not close this finding"
+    },
+    {
+      "id": "EV15-A-I004",
+      "severity": "Important",
+      "category": "FILES_WORKFLOW_GAP",
+      "owner": "EV15-D",
+      "description": "General file viewer/diff unavailable in Files Focus. Essential inspect/open/diff paths require supported integrations or bounded implementation.",
+      "evidence": "apps/desktop/src/context/ContextInspector.tsx",
+      "status": "OPEN",
+      "basis": "STATIC_GAP_OR_INHERITED_REVALIDATION_TARGET; NOT_NEW_RUNTIME_DEFECT",
+      "closure": "Fix with required real evidence or explicit human waiver; A planning completion does not close this finding"
+    },
+    {
+      "id": "EV15-A-I005",
+      "severity": "Important",
+      "category": "BROWSER_PROVIDER_SESSION_DEPENDENCY",
+      "owner": "EV15-B",
+      "description": "Ephemeral isolated window with storage clearing cannot be assumed to preserve provider authentication/session; Focus shows observation instead of live page.",
+      "evidence": "apps/desktop/electron/main/browser-runtime.ts",
+      "status": "OPEN",
+      "basis": "STATIC_GAP_OR_INHERITED_REVALIDATION_TARGET; NOT_NEW_RUNTIME_DEFECT",
+      "closure": "Fix with required real evidence or explicit human waiver; A planning completion does not close this finding"
+    },
+    {
+      "id": "EV15-A-P001",
+      "severity": "Polish",
+      "category": "UX_REVALIDATION",
+      "owner": "EV15-B/F",
+      "description": "Revisit narrow Inspector collision/path prominence/Files-Browser-Note Focus/Usage/node distinction/spacing contrast; historical fixes do not prove current real-use quality.",
+      "evidence": "docs/evidence/ev14/EV14_C_VISUAL_AUDIT.md",
+      "status": "OPEN",
+      "basis": "STATIC_GAP_OR_INHERITED_REVALIDATION_TARGET; NOT_NEW_RUNTIME_DEFECT",
+      "closure": "Fix with required real evidence or explicit human waiver; A planning completion does not close this finding"
+    },
+    {
+      "id": "EV15-A-P002",
+      "severity": "Polish",
+      "category": "RELEASE_VERSION_ALIGNMENT",
+      "owner": "EV15-G",
+      "description": "Human target0.0.1; current package version0.1.0. Resolve explicitly in release readiness; no package edit now.",
+      "evidence": "package.json",
+      "status": "OPEN",
+      "basis": "STATIC_GAP_OR_INHERITED_REVALIDATION_TARGET; NOT_NEW_RUNTIME_DEFECT",
+      "closure": "Fix with required real evidence or explicit human waiver; A planning completion does not close this finding"
+    }
+  ],
+  "inherited": {
+    "EV4_PERF_001": "OPEN",
+    "EV4_SEQUENCE_WAIVER_001": "ACTIVE",
+    "EV12": "Retain three open debts and active waiver from EV14 register; no new certification",
+    "UX": [
+      "UX01 node selection/fit",
+      "UX02 Notification Center500 first mount",
+      "UX03 Files1000 first open",
+      "UX04 Sources200 interaction"
+    ],
+    "engineering": [
+      "ENG01 hidden secondary Sources instance",
+      "ENG02 inherited node:test/Vitest runner partition",
+      "ENG03 Vite large chunk advisory"
+    ],
+    "governance": [
+      "Remote session vs local workspace identity",
+      "Explicit capture Off/Ask/Always and consent",
+      "No hidden AI selection/router/judge/supervisor/RAG",
+      "No automatic API fallback",
+      "Visual presence != live process",
+      "Web content is untrusted data"
+    ]
+  }
+}

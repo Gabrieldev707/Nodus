@@ -1,0 +1,176 @@
+{
+  "baseline": "5c98f4e2073fb78b5a2db2f70588e04274ec89a2",
+  "versionTarget": "0.0.1",
+  "packageVersionObserved": "0.1.0",
+  "lane": "STATIC_SOURCE_AND_HISTORICAL_OVERLAY",
+  "surfaces": [
+    {
+      "id": "NAV",
+      "surface": "Projects / recents / pins / profile / navigation / commands",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/navigation/Sidebar.tsx",
+      "notes": "Open, hide, restore projects; create/rename/pin/save local WorkSession; command search. Recents are workspace state, not Conversation Archive.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "CAN",
+      "surface": "Canvas / six node types / frames / groups / edges / layouts / favorites",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/canvas/CanvasWorkspace.tsx",
+      "notes": "View/Edit, selection, geometry, connections and undo/redo; operational and documentation semantics must stay distinct.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "INS",
+      "surface": "Node Inspector / Connection Inspector / resize / context",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/canvas/CanvasInspector.tsx",
+      "notes": "Pinned/docked/overlay inspector; connection policies; narrow-width regression remains a validation target.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "CON",
+      "surface": "Conversation Canvas / Focus / Sources / Handoffs",
+      "state": "LOCAL_CAPTURE_ONLY",
+      "evidence": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+      "notes": "Manual excerpt, provider label, instruction, destination and explicit capture. Focus renders plain text paragraphs; no real provider composer/remote transport.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "TER",
+      "surface": "Terminal Canvas / Focus / Changes / Context / Run",
+      "state": "IMPLEMENTED_NATIVE_PATH_NOT_RETESTED",
+      "evidence": "packages/terminal-runtime/src/process-manager.ts",
+      "notes": "node-pty shell, xterm, output, resize, managed lifecycle. Shell PTY differs from pipe-based structured provider runs.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "RUN",
+      "surface": "Execute with / Run workspace / profiles / environment",
+      "state": "IMPLEMENTED_PARTIAL",
+      "evidence": "apps/desktop/src/execution/RunWorkspace.tsx",
+      "notes": "Codex, Claude Code and explicit unavailable API choice; status, output, interrupt/stop, diff/result artifacts. Model/reasoning support is capability gated.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "HAN",
+      "surface": "Handoff creation / preview / historical snapshot",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/context/ContextHandoff.tsx",
+      "notes": "Explicit directed connection; included/excluded saved context, estimatedTokens, immutable snapshot. Confirmation captures locally; execution is separate.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "SRC",
+      "surface": "Sources list / create / inspect / select / refresh / drag",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/context/SourcePanel.tsx",
+      "notes": "13 source types; AVAILABLE/CHANGED/MISSING/TOO_LARGE/CORRUPT; ranges and deterministic provenance. Captured transcript selection is not yet a distinct type.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "FIL",
+      "surface": "Files Canvas / Focus / tree / Source preview / Git status",
+      "state": "PARTIAL",
+      "evidence": "apps/desktop/src/context/ContextInspector.tsx",
+      "notes": "Focus tree and selected UTF-8 Source preview; general file viewer/diff explicitly unavailable there. Run diff is a separate surface; Open With/Send To/Use As parity needs mapping.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "BRO",
+      "surface": "Browser Inspector / Focus / isolated native window / observations",
+      "state": "MANUAL_ISOLATED",
+      "evidence": "apps/desktop/electron/main/browser-runtime.ts",
+      "notes": "Origin grant, navigate/reload/stop/read page/Add as Source; real web content is in a separate BrowserWindow. Partition is ephemeral and cleared on close. Agent mode not established by this inventory.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "NOT",
+      "surface": "Note / Focus / Markdown / executable checklist / profiles",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/context/ContextInspector.tsx",
+      "notes": "Versioned save/autosave/drafts, sequential execution configuration, preview/run/skip/restore with explicit execution connection. ON_SUCCESS policy requires real-use audit.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "DIA",
+      "surface": "Diagram editor / shapes / text / arrows / freehand / frames / groups / images",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/diagram/DiagramEditor.tsx",
+      "notes": "Structured export to Sources/context; diagram edges remain documentation. Undo/redo, save, geometry and restart must be tested separately from Canvas.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "HIS",
+      "surface": "History / Conversation Archive",
+      "state": "NOT_IMPLEMENTED_AS_REQUESTED",
+      "evidence": "packages/persistence/src/schema.ts",
+      "notes": "conversation_sessions metadata, WorkSessions, run output/logs, captured Handoffs and Activity are reusable primitives; no immutable transcript archive UI/schema/capture-policy/resume dispatcher found.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "FOC",
+      "surface": "Focus / Quick Look / spatial navigation",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/spatial/FocusMode.tsx",
+      "notes": "Six-type Focus, read-only Quick Look, layouts/favorites and return continuity; live process ownership must stay independent of visual presence.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "PER",
+      "surface": "Permission Center / scoped requests / rules",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/permissions/PermissionCenter.tsx",
+      "notes": "ALLOW/ASK/DENY, remembered scope, pending/recent decisions; boundary coverage and revocation require negative real workflows.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "NTF",
+      "surface": "Toasts / Notification Center / Activity / OS / preferences",
+      "state": "IMPLEMENTED_CAPABILITY_GATED",
+      "evidence": "apps/desktop/src/notifications/NotificationCenter.tsx",
+      "notes": "Persistent outcomes, read state, grouping/deep links/global-project overrides/DND; native delivery depends on capabilities.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "SET",
+      "surface": "Appearance / settings search / notification settings / profile / sidebar / execution profiles",
+      "state": "DISTRIBUTED_PARTIAL",
+      "evidence": "apps/desktop/src/App.tsx",
+      "notes": "Search advertises local Appearance/Profile/Navigation; execution profiles and permissions have separate surfaces. Unified provider/session/diagnostics configuration is not established.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "USE",
+      "surface": "Usage / project environment / Activity / processes",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/usage/UsageView.tsx",
+      "notes": "Observable resource/usage and activity views; administrative feel and stale/runtime separation need fresh product review.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "TRF",
+      "surface": "Import/export .nodus project bundle",
+      "state": "IMPLEMENTED_LOCAL",
+      "evidence": "apps/desktop/src/transfer/ProjectTransferDialog.tsx",
+      "notes": "Versioned safe local bundle; no implicit execution or credential export. Archive portability is not yet provided.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "INT",
+      "surface": "GitHub / Integrations",
+      "state": "EXPLICIT_PLACEHOLDER",
+      "evidence": "apps/desktop/src/App.tsx",
+      "notes": "GitHub not connected; navigation does not authenticate or publish. Local gh authentication is not Nodus integration acceptance.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    },
+    {
+      "id": "REC",
+      "surface": "Recovery notice / app close gate / SQLite-WAL / reopen",
+      "state": "IMPLEMENTED_NOT_RETESTED",
+      "evidence": "packages/core/src/application.ts",
+      "notes": "Draft acknowledgement before close, persistent visual state, restart marks terminal ORPHANED/browser STOPPED and reconciles active runs/checklists/permission requests.",
+      "verification": "STATIC_SOURCE_INVENTORY; NOT_NEW_PRODUCT_USE_PASS"
+    }
+  ]
+}
