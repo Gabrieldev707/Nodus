@@ -14,6 +14,8 @@ import { SpatialNavigationProvider, useSpatialNavigation } from '../spatial/Spat
 import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import { reconcileConnectionTransition } from './connection-actions.js'
 import './canvas.css'
+import { BuilderTrigger } from '../library/LibraryView.js'
+import { PathControls } from '../library/PathControls.js'
 
 function SaveStatus({ flush }: { flush: () => Promise<void> }) {
   const dirty = useEditorSlice(state => state.dirty); const saving = useEditorSlice(state => state.saving); const error = useEditorSlice(state => state.error)
@@ -80,6 +82,12 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
     return () => { disposed = true; clearInterval(timer); detach?.(); autosave.dispose(); editor.onChanged = () => undefined; editor.onSelection = () => undefined; editor.onConnectionTransition = async (_before, after) => after }
   }, [editor, project.id, continuity])
   const flush = useCallback(async () => { editor?.flushGesture(); await saver.current?.flush() }, [editor])
+  useEffect(() => {
+    if (!editor || !window.nodus) return
+    const reload = () => { void Promise.all([window.nodus!.canvasStructure.snapshot(project.id), window.nodus!.canvas.snapshot(project.id)]).then(([document, snapshot]) => { const mapped = projectCanvas(snapshot); editor.adoptPersisted(document, mapped.nodes, mapped.edges) }).catch(cause => editor.store.setState({ error: cause instanceof Error ? cause.message : 'Applied Path could not be displayed. Reopen project to recover persisted structure.' })) }
+    window.addEventListener('nodus:canvas-persisted', reload)
+    return () => window.removeEventListener('nodus:canvas-persisted', reload)
+  }, [editor, project.id])
   const closeInspector = useCallback(() => {
     inspectRequest.current++; editor?.selectInspector(null); continuity?.change({ selectedNodeId: null })
     const target = inspectorOrigin.current
@@ -114,6 +122,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
           <CanvasSurface projectId={project.id} initialViewport={initialVisual?.viewport ?? null} onViewport={onViewport} onInspect={onInspect} flush={flush} />
           <CanvasTools onToggleInspector={toggleInspector} projectId={project.id} onCommands={setToolCommands} flush={flush} />
           <SaveStatus flush={flush} />
+          {visible ? <><BuilderTrigger onClick={() => window.dispatchEvent(new CustomEvent('nodus:start-builder'))} /><PathControls projectId={project.id} flush={flush} /></> : null}
           <CanvasInspector visible={visible} projectId={project.id} onClose={closeInspector} flush={flush} onExecute={onExecute} />
         </UnifiedDiagramFocus>
       </SpatialNavigationProvider>

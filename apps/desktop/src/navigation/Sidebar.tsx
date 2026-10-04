@@ -1,5 +1,5 @@
 import type { NavigationSnapshot } from '@nodus/domain'
-import { Bell, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings, ShieldCheck, Workflow } from 'lucide-react'
+import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings, ShieldCheck, Workflow } from 'lucide-react'
 import { profileInitials } from './command-registry.js'
 
 export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId, unreadNotifications, onCommand, onCollapse }: {
@@ -16,7 +16,7 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
       <section aria-labelledby="projects-label"><h2 id="projects-label">Projects</h2><div className="navigation-list">{snapshot?.projects.map(project => <div key={project.id}>{row(`project.${project.id}`, project.name, <FolderGit2 />)}</div>)}</div>
         {row('project.open', 'Open project folder', <Plus />)}
       </section>
-      <section aria-labelledby="general-label"><h2 id="general-label">General</h2>{row('view.history', 'History', <Clock3 />)}{row('view.notifications', `Notifications${unreadNotifications ? ` (${unreadNotifications})` : ''}`, <Bell />)}{row('view.permissions', 'Permission Center', <ShieldCheck />)}{row('view.usage', 'Usage', <CircleGauge />)}{row('view.github', 'GitHub', <GitHubMark />)}{row('view.integrations', 'Integrations', <Plug />)}</section>
+      <section aria-labelledby="general-label"><h2 id="general-label">General</h2>{row('view.library', 'Library', <BookOpen />)}{row('view.history', 'History', <Clock3 />)}{row('view.notifications', `Notifications${unreadNotifications ? ` (${unreadNotifications})` : ''}`, <Bell />)}{row('view.permissions', 'Permission Center', <ShieldCheck />)}{row('view.usage', 'Usage', <CircleGauge />)}{row('view.github', 'GitHub', <GitHubMark />)}{row('view.integrations', 'Connections', <Plug />)}</section>
       <section aria-labelledby="pinned-label"><h2 id="pinned-label">Fixados</h2><div className="navigation-list">{snapshot?.sessions.filter(session => session.pinned).map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Pin />)}</div>)}</div>{!snapshot?.sessions.some(session => session.pinned) && !collapsed ? <p>No pinned sessions.</p> : null}</section>
       <section aria-labelledby="recent-label"><h2 id="recent-label">Recentes</h2><div className="navigation-list">{recents.map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Clock3 />)}</div>)}</div>{!recents.length && !collapsed ? <p>No recent sessions.</p> : null}</section>
     </nav>

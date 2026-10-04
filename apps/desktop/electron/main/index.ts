@@ -1,4 +1,10 @@
 import { registerArchiveIpc } from './archive-ipc.js'
+import { registerLibraryIpc } from './library-ipc.js'
+import { BuilderRemoteService } from './builder-remote-service.js'
+import { builderRemoteStorage } from './builder-remote-storage.js'
+import { registerBuilderRemoteIpc } from './builder-remote-ipc.js'
+import { registerProviderFocusIpc } from './provider-focus-ipc.js'
+import { ProviderFocusRuntime } from './provider-focus-runtime.js'
 import { createCoreApplication, type CoreApplication } from '@nodus/core'
 import { app, BrowserWindow, dialog, ipcMain, Notification, shell, type IpcMainInvokeEvent } from 'electron'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
@@ -43,6 +49,8 @@ let mainWindow: BrowserWindow | null = null
 let shutdownComplete = false
 let shutdownStarted = false
 const providerSurfaceRuntime = new ProviderExternalRuntime(url => shell.openExternal(url, { activate: true }))
+const providerFocusRuntime = new ProviderFocusRuntime()
+let disposeProviderFocusIpc: (() => void) | null = null
 let disposeProviderSurfaceIpc: (() => void) | null = null
 
 function ev12FixtureDialogPath(key: 'NODUS_EV12_EXPORT_PATH' | 'NODUS_EV12_IMPORT_PATH' | 'NODUS_EV12_WORKSPACE_PATH'): string | null {
@@ -63,6 +71,8 @@ let disposeNavigationIpc: (() => void) | null = null
 let disposeCanvasStructureIpc: (() => void) | null = null
 let disposeTerminalIpc: (() => void) | null = null
 let disposeArchiveIpc: (() => void) | null = null
+let disposeLibraryIpc: (() => void) | null = null
+let disposeBuilderRemoteIpc: (() => void) | null = null
 let disposeConversationIpc: (() => void) | null = null
 let disposeExecutionIpc: (() => void) | null = null
 let disposeEnvironmentIpc: (() => void) | null = null
@@ -83,6 +93,16 @@ async function createMainWindow(): Promise<BrowserWindow> {
   const requestClose = async () => { const ok = await closeGate.request(); if (!ok && !window.isDestroyed()) window.webContents.send('nodus:continuity:cancel'); return ok }
   flushBeforeClose = requestClose
   const trusted = (event: IpcMainInvokeEvent) => event.sender === window.webContents && event.senderFrame === window.webContents.mainFrame
+  disposeLibraryIpc?.()
+  disposeLibraryIpc = registerLibraryIpc(ipcMain, requireCore().library, event => trusted(event as IpcMainInvokeEvent))
+  disposeBuilderRemoteIpc?.()
+  const builderRemote = new BuilderRemoteService({ ...builderRemoteStorage(app.getPath('userData')), fetch, validateProject: id => { if (!requireCore().repositories.projects.get(id)) throw new Error('Builder project not found') } })
+  disposeBuilderRemoteIpc = registerBuilderRemoteIpc(ipcMain, builderRemote, event => trusted(event as IpcMainInvokeEvent))
+  disposeProviderFocusIpc?.()
+  disposeProviderFocusIpc = registerProviderFocusIpc(ipcMain, providerFocusRuntime, window, event => trusted(event as IpcMainInvokeEvent), (projectId, nodeId) => {
+    const node = requireCore().repositories.nodes.get(nodeId)
+    if (!node || node.projectId !== projectId || node.type !== 'CONVERSATION') throw new Error('Provider Conversation not found in project')
+  })
   const acknowledge = (event: IpcMainInvokeEvent, id: unknown, ok: unknown) => {
     if (trusted(event) && typeof id === 'string' && typeof ok === 'boolean') closeGate.acknowledge(id, ok)
   }
@@ -200,6 +220,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeArchiveIpc = registerArchiveIpc(ipcMain, requireCore().archive, event => (event as IpcMainInvokeEvent).sender === window.webContents && (event as IpcMainInvokeEvent).senderFrame === window.webContents.mainFrame)
   disposeConversationIpc = registerConversationIpc(ipcMain, {
     capture: (input) => requireCore().conversationNodes.capture(input),
+    propose: input => requireCore().conversationNodes.propose(input),
   }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeProviderSurfaceIpc?.()
   disposeProviderSurfaceIpc = registerProviderSurfaceIpc(ipcMain, providerSurfaceRuntime, event => trusted(event as IpcMainInvokeEvent))
@@ -245,6 +266,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
       flushBeforeClose = null
       disposeProviderSurfaceIpc?.()
       disposeProviderSurfaceIpc = null
+      disposeBuilderRemoteIpc?.()
+      disposeBuilderRemoteIpc = null
       ipcMain.removeListener('nodus:continuity:ack', acknowledge)
       ipcMain.removeListener('nodus:continuity:ready', ready)
       disposeNavigationIpc?.()
@@ -254,6 +277,10 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeTerminalIpc?.()
       disposeTerminalIpc = null
       disposeArchiveIpc?.()
+      disposeLibraryIpc?.()
+      disposeLibraryIpc = null
+      disposeProviderFocusIpc?.()
+      disposeProviderFocusIpc = null
       disposeArchiveIpc = null
       disposeConversationIpc?.()
       disposeConversationIpc = null

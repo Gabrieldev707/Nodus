@@ -11,6 +11,7 @@ export interface EditorState {
   preferences: CanvasStructure['preferences']; canUndo: boolean; canRedo: boolean;
   saving: boolean; dirty: boolean; error: string | null; guides: { x?: number; y?: number };
   inspectorId: string | null; inspectorPinned: boolean; connectMode: boolean; connectSource: string | null; connectTarget: string | null; connectDragging: boolean; structureRevision: number;
+  focusedPathIds?: readonly string[]
 }
 const samePoint = (a: { x: number; y: number }, b: { x: number; y: number }) => a.x === b.x && a.y === b.y
 const sameIds = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((id, index) => id === b[index])
@@ -52,6 +53,15 @@ export class CanvasEditor {
     this.store.setState({ selectedIds }); this.project(this.history.current)
   }
   get structure() { return this.history.current.structure }
+  adoptPersisted(document: CanvasDocument, nodes: NodusFlowNode[], edges: NodusFlowEdge[]) {
+    if (this.store.getState().dirty || this.store.getState().saving) throw new Error('Save current Canvas changes before receiving a Path')
+    for (const node of nodes) this.metadata.set(node.id, node.data)
+    const next = { structure: document.structure, edges: this.normalizeEdges(edges) }
+    if (document.version === this.version) this.history.replaceCurrent(next)
+    else this.history.commit(next)
+    this.version = document.version
+    this.project(this.history.current)
+  }
   setMode = (mode: 'VIEW' | 'EDIT') => { if (this.gesture) this.finishGesture(); this.store.setState({ mode, connectMode: false, connectSource: null, connectTarget: null, connectDragging: false }) }
   beginConnection = (sourceId: string, explicitMode: boolean) => {
     if (this.store.getState().mode !== 'EDIT') return
@@ -79,8 +89,9 @@ export class CanvasEditor {
     ]
     const nodes = mapped.map(node => {
       const old = byId.get(node.id); const isSelected = selected.has(node.id)
-      if (old && samePoint(old.position, node.position) && old.width === node.width && old.height === node.height && Boolean(old.selected) === isSelected && old.data.title === node.data.title) return old
-      return { ...node, selected: isSelected, ...(old?.type === node.type ? { data: old.data.title === node.data.title ? old.data : node.data } : {}) } as EditorNode
+      const sameData = old?.type === 'frame' && node.type === 'frame' ? old.data.title === node.data.title : old?.data === node.data
+      if (old && samePoint(old.position, node.position) && old.width === node.width && old.height === node.height && Boolean(old.selected) === isSelected && sameData) return old
+      return { ...node, selected: isSelected } as EditorNode
     })
     const visibleEdges = snapshot.edges.filter(edge => ids.has(edge.source) && ids.has(edge.target))
     const edges = visibleEdges.length === previous.edges.length && visibleEdges.every((edge, index) => edge === previous.edges[index]) ? previous.edges : visibleEdges

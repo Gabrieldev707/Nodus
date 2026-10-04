@@ -1,0 +1,4 @@
+/* global process */
+import fs from 'node:fs/promises';import {execFileSync} from 'node:child_process';
+const base='C:/Users/dluxa/OneDrive/Documentos/ChatGPT/Nodus/work',root=process.env.NODUS_VALIDATION_OUTPUT ?? base+'/native-loop-final';
+for(const workspace of ['greenfield','existing']){await fs.mkdir(root+'/'+workspace,{recursive:true});for(const name of workspace==='greenfield'?['README.md']:['sum.cjs','sum.test.cjs'])await fs.copyFile(base+'/native-product/'+workspace+'/'+name,root+'/'+workspace+'/'+name);try{await fs.access(root+'/'+workspace+'/.git')}catch{const git=args=>execFileSync('C:/Program Files/Git/cmd/git.exe',args,{cwd:root+'/'+workspace,encoding:'utf8'});git(['init']);git(['config','user.name','Nodus validation']);git(['config','user.email','nodus-validation@localhost']);git(['add','.']);git(['commit','-m','Synthetic dogfood baseline'])}}

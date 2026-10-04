@@ -62,9 +62,43 @@ const archive = Object.freeze({
   handoff: (input: unknown) => ipcRenderer.invoke('nodus:archive:handoff', input),
   continuation: (input: unknown) => ipcRenderer.invoke('nodus:archive:continuation', input),
 })
+const library = Object.freeze({
+  catalog: () => ipcRenderer.invoke('nodus:library:catalog'),
+  favorite: (id: string, enabled: boolean) => ipcRenderer.invoke('nodus:library:favorite', { id, enabled }),
+  saveDefinition: (input: unknown) => ipcRenderer.invoke('nodus:library:saveDefinition', input),
+  duplicateDefinition: (id: string, version: number) => ipcRenderer.invoke('nodus:library:duplicateDefinition', { id, version }),
+  deleteDefinition: (id: string) => ipcRenderer.invoke('nodus:library:deleteDefinition', { id }),
+  paths: (projectId: string) => ipcRenderer.invoke('nodus:library:paths', { projectId }),
+  drafts: (projectId: string) => ipcRenderer.invoke('nodus:library:drafts', { projectId }),
+  propose: (input: unknown) => ipcRenderer.invoke('nodus:library:propose', input),
+  apply: (projectId: string, draftId: string) => ipcRenderer.invoke('nodus:library:apply', { projectId, draftId }),
+  editPath: (input: unknown) => ipcRenderer.invoke('nodus:library:editPath', input),
+  savePath: (projectId: string, pathId: string, name: string) => ipcRenderer.invoke('nodus:library:savePath', { projectId, pathId, name }),
+  discardDraft: (projectId: string, draftId: string) => ipcRenderer.invoke('nodus:library:discardDraft', { projectId, draftId }),
+  recordResearch: (input: unknown) => ipcRenderer.invoke('nodus:library:recordResearch', input),
+})
 const conversation = Object.freeze({ capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
+  propose: (input: unknown) => ipcRenderer.invoke('nodus:conversation:propose', input),
   providerSnapshot: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:snapshot', provider),
   openProvider: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:open', provider),
+})
+const providerFocus = Object.freeze({
+  confirmAuth: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:confirmAuth', input),
+  snapshot: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:snapshot', input),
+  connect: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:connect', input),
+  open: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:open', input),
+  bounds: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:bounds', input),
+  release: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:release', input),
+  disconnect: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:disconnect', input),
+  reset: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:reset', input),
+})
+const builderRemote = Object.freeze({
+  status: () => ipcRenderer.invoke('nodus:builder-remote:status'),
+  configure: (input: unknown) => ipcRenderer.invoke('nodus:builder-remote:configure', input),
+  credential: (input: unknown) => ipcRenderer.invoke('nodus:builder-remote:credential', input),
+  disconnect: () => ipcRenderer.invoke('nodus:builder-remote:disconnect'),
+  prepare: (input: unknown) => ipcRenderer.invoke('nodus:builder-remote:prepare', input),
+  decide: (input: unknown) => ipcRenderer.invoke('nodus:builder-remote:decide', input),
 })
 
 const context = Object.freeze({
@@ -142,6 +176,7 @@ const execution = Object.freeze({
   runDetail: (projectId: string, runId: string) => ipcRenderer.invoke('nodus:execution:run-detail', { projectId, runId }),
   runDiff: (projectId: string, runId: string) => ipcRenderer.invoke('nodus:execution:run-diff', { projectId, runId }),
   formatRunResult: (projectId: string, runId: string) => ipcRenderer.invoke('nodus:execution:format-run-result', { projectId, runId }),
+  addResultToConversation: (projectId: string, runId: string, nodeId: string) => ipcRenderer.invoke('nodus:execution:add-result', { projectId, runId, nodeId }),
 })
 const appearance = Object.freeze({ apply: (theme: unknown) => ipcRenderer.invoke('nodus:appearance:apply', theme) })
 const permissions = Object.freeze({
@@ -157,4 +192,4 @@ const bundle = Object.freeze({
   previewImport: (authorityProjectId: string) => ipcRenderer.invoke('nodus:bundle:preview-import', { projectId: authorityProjectId }),
   importProject: (authorityProjectId: string, sourcePath: string) => ipcRenderer.invoke('nodus:bundle:import', { authorityProjectId, sourcePath }),
 })
-contextBridge.exposeInMainWorld('nodus', Object.freeze({ runtime, archive, canvas, canvasStructure, terminal, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))
+contextBridge.exposeInMainWorld('nodus', Object.freeze({ runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))

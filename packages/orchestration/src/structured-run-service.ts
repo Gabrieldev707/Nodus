@@ -27,6 +27,8 @@ export interface StructuredRunPreview {
   readonly executorLabel: string
   readonly executionConfig: RunExecutionConfigSnapshot
   readonly context: StructuredRunContextSummary
+  readonly snapshot: ContextSnapshot
+  readonly excluded: readonly Readonly<{ label: string; reason: string }>[]
   readonly scope: Readonly<{ kind: 'PROJECT'; workspacePath: string }>
   readonly expiresAt: string
 }
@@ -38,6 +40,7 @@ export interface PreviewStructuredRunInput {
   readonly source: StructuredRunSource
   readonly snapshot: ContextSnapshot
   readonly workspacePath: string
+  readonly excluded?: readonly Readonly<{ label: string; reason: string }>[]
 }
 
 export interface StartStructuredRunInput {
@@ -111,7 +114,7 @@ export class StructuredRunService {
   async preview(input: PreviewStructuredRunInput): Promise<StructuredRunPreview> {
     if (!input.instruction.trim()) throw new Error('Run instruction is required')
     const executionConfig = await this.dependencies.profileSnapshot(input.profileId)
-    if (!['codex', 'claude', 'gemini'].includes(executionConfig.executorId)) throw new Error('Structured Runs require an AI CLI Execution Profile')
+    if (!['codex', 'claude', 'gemini', 'shell'].includes(executionConfig.executorId)) throw new Error('Structured Runs require a registered CLI or Terminal Execution Profile')
     const adapter = await this.requireAvailableAdapter(executionConfig.executorId)
     const profileName = this.dependencies.profileName(input.profileId)
     if (!profileName) throw new Error('Execution profile not found')
@@ -126,9 +129,14 @@ export class StructuredRunService {
       executorLabel: adapter.label,
       executionConfig,
       context,
+      snapshot: input.snapshot,
+      excluded: input.excluded ?? [],
       scope: { kind: 'PROJECT', workspacePath: input.workspacePath },
       expiresAt: new Date(Date.parse(this.clock()) + 10 * 60_000).toISOString(),
     }
+    const now = Date.parse(this.clock())
+    for (const [id, record] of this.previews) if (Date.parse(record.value.expiresAt) <= now) this.previews.delete(id)
+    if (this.previews.size >= 100) this.previews.delete(this.previews.keys().next().value!)
     this.previews.set(previewId, { value, snapshot: input.snapshot })
     return value
   }
@@ -146,6 +154,9 @@ export class StructuredRunService {
     if (currentConfig.profileVersion !== record.value.executionConfig.profileVersion) throw new Error('Execution Profile changed; preview again')
     this.previews.delete(input.previewId)
     await this.dependencies.authorize(input.projectId, record.value.executionConfig.executorId)
+    if (Date.parse(record.value.expiresAt) <= Date.parse(this.clock())) throw new Error('Structured Run preview expired while awaiting permission; preview again')
+    const authorizedConfig = await this.dependencies.profileSnapshot(record.value.executionConfig.profileId)
+    if (authorizedConfig.profileVersion !== record.value.executionConfig.profileVersion) throw new Error('Execution Profile changed while awaiting permission; preview again')
     const created = await this.dependencies.createHandoff({
       projectId: input.projectId,
       source: { kind: record.value.source.kind, id: record.value.source.id },

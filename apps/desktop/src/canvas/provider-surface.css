@@ -14,3 +14,23 @@
 .node-conversation .node-muted { margin: 0; font-size: 9px; }
 .node-conversation > small { font-size: 9px; line-height: 1.2; }
 @media (max-width: 768px) { .conversation-focus__composer { gap: 6px; } .conversation-focus__composer textarea { flex-basis: 100%; } }
+.provider-focus-controls { display: grid; gap: var(--space-2); padding: var(--space-3); flex-shrink: 0; min-width: 0; border-bottom: 1px solid var(--border); }
+.provider-connect-row { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.provider-focus-controls button { min-height: 32px; padding: 6px 10px; border-radius: var(--radius-control); font-size: var(--type-meta); }
+.provider-connect-row > span { margin-right: 4px; color: var(--text-muted); font-size: var(--type-meta); }
+.provider-connect-row button { display: inline-flex; align-items: center; gap: 7px; }
+.provider-connect-row button[aria-pressed="true"] { background: var(--surface-secondary); border-color: var(--border-strong); }
+.provider-glyph { display: inline-grid; place-items: center; width: 20px; height: 20px; flex: none; }
+.provider-glyph img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.provider-glyph--chatgpt { background: #fff; border-radius: 4px; padding: 2px; }
+.provider-session-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; color: var(--text-muted); }
+.provider-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.provider-menu { padding: 8px 0; color: var(--text-secondary); font-size: var(--type-meta); }
+.provider-menu summary { cursor: pointer; width: fit-content; }
+.provider-menu p, .provider-auth-gate p, .provider-browser-notice { margin: 8px 0; line-height: 1.5; color: var(--text-secondary); font-size: var(--type-meta); }
+.provider-menu .provider-actions { padding-top: 4px; }
+.provider-focus-host { height: min(38vh, 340px); min-height: 160px; border: 1px solid var(--border); border-radius: var(--radius-surface); overflow: hidden; color: var(--text-secondary); padding: var(--space-2); }
+.provider-focus-host[hidden] { display: none; }
+.provider-focus-host[data-gateway-state="AUTH_REQUIRED"] { height: auto; min-height: 150px; background: var(--surface); }
+.provider-focus-host > .provider-auth-gate { padding: 6px; border: 0; background: transparent; }
+.provider-auth-gate { padding: var(--space-2); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-surface); }

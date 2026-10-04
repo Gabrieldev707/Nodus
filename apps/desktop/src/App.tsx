@@ -1,4 +1,7 @@
 import { HistoryView } from './history/HistoryView.js'
+import { LibraryView, StartBuilder } from './library/LibraryView.js'
+import { ConnectionsView } from './library/ConnectionsView.js'
+import type { Blueprint } from '@nodus/domain'
 import { CapturePolicyControl } from './history/CaptureControls.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { addFavorite, removeFavorite, spatialTargetKey, type NotificationDeepLink, type SpatialTarget } from '@nodus/domain'
@@ -38,7 +41,8 @@ export function App() {
   const [canvasCommands, setCanvasCommands] = useState<Command[]>([])
   const latestNavigation = useRef(navigation)
   latestNavigation.current = navigation
-  const [view, setView] = useState<'canvas' | 'history' | 'usage' | 'github' | 'integrations'>('canvas')
+  const [view, setView] = useState<'canvas' | 'library' | 'history' | 'usage' | 'github' | 'integrations'>('canvas')
+  const [builder, setBuilder] = useState<{ blueprint: Blueprint | null } | null>(null)
   const [dialog, setDialog] = useState<'history-settings' | 'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | 'environment' | 'notifications' | 'notification-settings' | 'permissions' | 'transfer' | 'execute' | null>(null)
   const [executeRequest, setExecuteRequest] = useState<ExecuteWithSource | null>(null)
   const [runHandle, setRunHandle] = useState<StructuredRunHandle | null>(null)
@@ -64,6 +68,11 @@ export function App() {
   const projectFavorite = project ? favorites.some(item => spatialTargetKey(item.target) === `PROJECT:${project.id}:${project.id}`) : false
   const currentSession = navigation.current?.session ?? null
   const header = primaryHeader(view, project, currentSession?.title ?? null)
+  useEffect(() => {
+    const open = () => { if (project) setBuilder({ blueprint: null }) }
+    window.addEventListener('nodus:start-builder', open)
+    return () => window.removeEventListener('nodus:start-builder', open)
+  }, [project?.id])
   const sessionFavorite = currentSession ? favorites.some(item => spatialTargetKey(item.target) === `SESSION:${currentSession.projectId}:${currentSession.id}`) : false
   useEffect(() => {
     const media = window.matchMedia('(max-width: 1080px)')
@@ -85,6 +94,15 @@ export function App() {
     setExecuteRequest(request ?? { source: { kind: 'PROJECT', id: project.id }, instruction: '', label: project.name })
     setDialog('execute')
   }
+  useEffect(() => {
+    const open = (event: Event) => {
+      const request = (event as CustomEvent<ExecuteWithSource & { projectId: string }>).detail
+      if (!request || request.source?.kind !== 'HANDOFF' || !latestNavigation.current.snapshot?.projects.some(item => item.id === request.projectId)) return
+      void (async () => { try { await latestNavigation.current.flush(); await latestNavigation.current.selectProject(request.projectId); setView('canvas'); setExecuteRequest(request); setDialog('execute') } catch { setActionError('Handoff project could not be opened. Nothing was executed.') } })()
+    }
+    window.addEventListener('nodus:execute-request', open)
+    return () => window.removeEventListener('nodus:execute-request', open)
+  }, [project?.id])
   const commands: Command[] = [
     ...canvasCommands.map(command => ({ ...command, enabled: () => view === 'canvas' && !navigation.busy && (command.enabled?.() ?? true) })),
     { id: 'project.open', title: 'Open project folder', scope: 'Global', shortcut: 'mod+o', run: openProject },
@@ -99,12 +117,14 @@ export function App() {
     { id: 'sidebar.toggle', title: collapsed ? 'Expand sidebar' : 'Collapse sidebar', scope: 'Global', enabled: () => !narrow, run: () => navigation.preferences({ collapsed: !collapsed }) },
     { id: 'settings.history', title: 'History capture', scope: 'Global', description: 'Off, Ask or Always for explicit eligible local activity', run: () => setDialog('history-settings') },
     { id: 'view.history', title: 'History', scope: 'Global', description: 'Explicit captured transcripts and new continuation context', run: () => setView('history') },
+    { id: 'view.library', title: 'Library', scope: 'Global', description: 'Versioned Blueprints and Recipes; works offline', run: () => setView('library') },
+    { id: 'canvas.builder', title: 'Start Builder', scope: 'Canvas', enabled: () => Boolean(project), run: () => setBuilder({ blueprint: null }) },
     { id: 'view.usage', title: 'Usage', scope: 'Global', run: () => setView('usage') },
     { id: 'project.environment', title: 'Project environment', scope: 'Project', description: 'Repository, managed processes and durable Activity', enabled: () => Boolean(project), run: () => setDialog('environment') },
     structuredRunCommand(() => Boolean(project), () => openExecuteWith()),
     { id: 'project.transfer', title: 'Import or export project', scope: 'Project', description: 'Versioned .nodus bundle without secrets or execution', enabled: () => Boolean(project), run: () => setDialog('transfer') },
     { id: 'view.github', title: 'GitHub', scope: 'Global', run: () => setView('github') },
-    { id: 'view.integrations', title: 'Integrations', scope: 'Global', run: () => setView('integrations') },
+    { id: 'view.integrations', title: 'Connections', scope: 'Global', run: () => setView('integrations') },
     { id: 'session.new', title: 'New work session', scope: 'Project', enabled: () => Boolean(project), run: async () => { if (project && await navigation.transition({ type: 'CREATE', projectId: project.id })) setView('canvas') } },
     { id: 'session.edit', title: 'Edit work session', scope: 'Session', enabled: () => Boolean(navigation.current), run: () => setDialog('session') },
     { id: 'session.pin', title: navigation.current?.session.pinned ? 'Unpin session' : 'Pin session', scope: 'Session', enabled: () => Boolean(navigation.current), run: async () => { if (navigation.current) await navigation.transition({ type: 'PIN', id: navigation.current.session.id, pinned: !navigation.current.session.pinned }) } },
@@ -178,13 +198,15 @@ export function App() {
         </div>
         <div className="navigation-content" inert={navigation.busy}>
           {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace visible={view === 'canvas'} key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>Open a project</strong><span>A local folder becomes your workspace.</span><button type="button" onClick={() => execute('project.open')}>Open project folder</button></section> : null}
+          {view === 'library' ? <LibraryView projectId={project?.id ?? null} onUse={blueprint => setBuilder({ blueprint })} onCanvas={() => setView('canvas')} /> : null}
           {view === 'history' ? <HistoryView projects={navigation.snapshot?.projects ?? []} currentProjectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
           {view === 'usage' ? <UsageView projectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
-          {view === 'github' || view === 'integrations' ? <section className="navigation-info"><h2>{view === 'github' ? 'GitHub integration is not connected' : 'Integrations'}</h2><p>{view === 'github' ? 'GitHub integration remains pending in original Gate 10. Opening this surface does not authenticate, inspect accounts or publish anything.' : 'Local shell and the existing official Codex adapter remain available through project execution. No provider availability or authentication check has been performed here.'}</p><p>External integration setup is outside this navigation gate.</p><button type="button" onClick={() => setView('canvas')}>Return to Canvas</button></section> : null}
+          {view === 'github' || view === 'integrations' ? <ConnectionsView onCanvas={() => setView('canvas')} onPermissions={() => setDialog('permissions')} /> : null}
         </div>
       </section>
     </main>
     {dialog === 'history-settings' ? <NavigationDialog title="History capture settings" onClose={close}><CapturePolicyControl /></NavigationDialog> : null}
+    {builder && project ? <StartBuilder projectId={project.id} initialBlueprint={builder.blueprint} beforePreview={navigation.flush} onApplied={async () => { window.dispatchEvent(new CustomEvent('nodus:canvas-persisted')); setView('canvas') }} onClose={() => setBuilder(null)} /> : null}
     {dialog === 'appearance' ? <AppearanceSettings settings={appearance.settings} onChange={appearance.update} error={appearance.error} onClose={close} onSearch={() => setDialog('settings-search')} /> : null}
     {dialog === 'commands' || dialog === 'settings-search' ? <CommandDialog registry={registry} settingsOnly={dialog === 'settings-search'} onClose={close} onRun={id => { close(); execute(id) }} /> : null}
     {dialog === 'profile' && navigation.snapshot ? <ProfileDialog profile={navigation.snapshot.preferences.profile} onClose={close} onSave={async profile => { if (await navigation.preferences({ profile })) close() }} /> : null}

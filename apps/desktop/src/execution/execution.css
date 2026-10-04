@@ -49,3 +49,5 @@
 .run-workspace__artifact { margin-top: var(--space-4); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-secondary); }
 .run-workspace__artifact pre { max-height: 300px; overflow: auto; white-space: pre-wrap; font-size: var(--type-meta); }
 @media (max-width: 700px) { .executor-card-grid { grid-template-columns: 1fr; } .executor-card { min-height: 92px; } }
+.execution-preview { display: grid; gap: var(--space-2); min-width: 0; }
+.execution-preview pre, .run-workspace pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; }

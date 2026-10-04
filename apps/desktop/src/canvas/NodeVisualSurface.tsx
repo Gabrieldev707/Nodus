@@ -9,11 +9,13 @@ import { tabKeyIndex } from '../accessibility/keyboard.js'
 import type { NodusNodeData, OperationalStatus } from './canvas-model.js'
 import { configurationText, nodeTabs, previewDiagram, previewFiles, previewNote, terminalDimensions } from './node-visual-model.js'
 import { ProviderSurfaceControls } from './ProviderSurfaceControls.js'
+import { ProviderFocusControls } from './ProviderFocusControls.js'
 import { useDiagramFocus } from '../diagram/DiagramFocusContext.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
 import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 import { SourcePanel } from '../context/SourcePanel.js'
 import { ContextHandoff } from '../context/ContextHandoff.js'
+import { SendToAgent } from './SendToAgent.js'
 
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
 interface Props { readonly id: string; readonly data: NodusNodeData; readonly destinations: readonly NodeDestination[]; readonly selected: boolean; readonly status: OperationalStatus; readonly variant?: 'node' | 'focus' }
@@ -110,6 +112,15 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   const [contextOpen, setContextOpen] = useState(false)
+  const [sendAgent, setSendAgent] = useState(false)
+  const [localResults, setLocalResults] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['listSources']>>>([])
+  useEffect(() => {
+    if (!focus || !window.nodus) return
+    let live = true
+    const refresh = () => { void window.nodus!.context.listSources(data.projectId).then(sources => { if (live) setLocalResults(sources.filter(source => source.type === 'RUN_RESULT' && source.metadata['conversationNodeId'] === id)) }).catch(() => { if (live) setError('Local executor results could not be loaded') }) }
+    refresh(); window.addEventListener('nodus:conversation-result', refresh)
+    return () => { live = false; window.removeEventListener('nodus:conversation-result', refresh) }
+  }, [focus, id, data.projectId])
   const [localActivity, setLocalActivity] = useState({ sources: 0, handoffs: 0, capturedAt: '' })
   useEffect(() => {
     if (focus || overlayActive) return
@@ -158,10 +169,11 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     }
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
-        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? 'Conversation' : provider}</strong><small>LOCAL CONTENT · provider conversation stays in your browser</small></span></span>
+        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? 'Conversation' : provider}</strong><small>Local context · provider sessions remain separate</small></span></span>
         <button type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />Capture settings</button>
       </header>
-      <label className="conversation-provider-choice">Provider<select aria-label="Provider association" value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">Local capture only</option><option value="chatgpt">ChatGPT · external browser</option><option value="claude">Claude · external browser</option><option value="gemini">Gemini · external browser</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} · local label only</option> : null}</select></label>
+      <label className="conversation-provider-choice">Provider<select aria-label="Provider association" value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">Local capture only</option><option value="chatgpt">ChatGPT · isolated page / browser</option><option value="claude">Claude · isolated page / browser</option><option value="gemini">Gemini · isolated page / browser</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} · local label only</option> : null}</select></label>
+      <ProviderFocusControls projectId={data.projectId} nodeId={id} provider={provider} onProvider={setProvider} />
       <div className="conversation-provider-history"><ProviderSurfaceControls provider={provider} />
       <ConversationArchiveCapture projectId={data.projectId} nodeId={id} provider={provider} content={selection} eligibleEvent={`${sourceReceipt ?? ''}:${receipt ?? ''}`} /></div>
       {contextOpen ? <aside className="conversation-focus__context" id={`conversation-context-${id}`} aria-label="Conversation capture settings">
@@ -172,15 +184,18 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
         {selection ? <><p className="conversation-focus__provenance">LOCAL CAPTURED CONTENT · Markdown source preserved</p><pre tabIndex={0} className="conversation-excerpt">{selection}</pre></> : <div className="conversation-focus__empty"><MessageSquareText /><strong>No local excerpt yet</strong><p>Paste only the conversation text you selected. Nodus will keep it local and will not infer remote history or a provider response.</p></div>}
         {receipt ? <p className="conversation-focus__receipt" role="status">Explicit capture {receipt.slice(0, 8)} is ready for Handoff. Nothing was dispatched.</p> : null}
         {sourceReceipt ? <p role="status">Explicit Source {sourceReceipt.slice(0, 8)} saved locally. Nothing was dispatched.</p> : null}
+        {localResults.map(source => <details key={source.id} className="conversation-result"><summary>{String(source.metadata['executorId'])} Result · Run {source.locator.runId?.slice(0, 8)} · local context</summary><p>Executor output · added explicitly · excluded from future Handoffs until selected</p><pre tabIndex={0}>{source.payload ?? 'Open Sources to inspect the persisted Result artifact.'}</pre><button type="button" onClick={() => setSelection(source.payload ?? '')}>Use Result for next Handoff</button></details>)}
       </div>
       <footer className="conversation-focus__composer">
         <button type="button" className="conversation-focus__context-button" aria-label="Open capture settings" aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>Context</span></button>
         <textarea aria-label="Explicit conversation selection" onChange={event => setSelection(event.target.value)} placeholder="Paste a selected conversation excerpt…" rows={2} value={selection} />
         <button type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError('Copy failed. Your excerpt remains local; select it to copy manually.')) }}>Copy excerpt</button>
         <button type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>Use as Source</button>
+        <button type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>Send to Agent</button>
         <button className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label="Add to Handoff" title="Add to Handoff"><ArrowUp size={16} /><span>Add to Handoff</span></button>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
+      {sendAgent ? <SendToAgent projectId={data.projectId} nodeId={id} providerId={provider} selectedText={selection} instruction={instruction} onClose={() => setSendAgent(false)} /> : null}
     </section>
   }
   return <div className="node-conversation nodrag nopan nowheel" onClick={event => event.stopPropagation()}><div className="node-provider"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? 'Local conversation' : provider}</strong><small>{provider === 'manual' ? 'LOCAL_ONLY' : 'EXTERNAL_PROVIDER'} · {localActivity.capturedAt ? 'local capture' : 'local draft'}</small></span></div>

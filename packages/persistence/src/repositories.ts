@@ -230,6 +230,11 @@ export class NodeRepository {
 
   insert(node: Node): void { this.db.insert(nodes).values(node).run() }
 
+  updateConfiguration(id: string, projectId: string, configuration: Node['configuration'], updatedAt: string): void {
+    const result = this.db.update(nodes).set({ configuration, updatedAt }).where(and(eq(nodes.id, id), eq(nodes.projectId, projectId))).run()
+    if (Number(result.changes) !== 1) throw new Error('Canvas node not found in project')
+  }
+
   get(id: string): Node | null {
     return this.db.select().from(nodes).where(eq(nodes.id, id)).get() as Node | undefined ?? null
   }

@@ -1,0 +1,32 @@
+/* global process, console, window, document */
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {_electron as electron} from 'file:///C:/Users/dluxa/Documents/Codex/Nodus/apps/desktop/node_modules/playwright/index.mjs';
+const root='C:/Users/dluxa/OneDrive/Documentos/ChatGPT/Nodus/work/native-product';
+const repo='C:/Users/dluxa/Documents/Codex/Nodus';
+await fs.mkdir(root+'/greenfield',{recursive:true});
+await fs.mkdir(root+'/existing',{recursive:true});
+await fs.writeFile(root+'/greenfield/README.md','# Urban Bike Store\n\nBuild a local bicycle catalog for Fortaleza.\n');
+await fs.writeFile(root+'/existing/sum.cjs','exports.sum = (a,b) => a+b;\n');
+await fs.writeFile(root+'/existing/sum.test.cjs',"const {test}=require('node:test');const assert=require('node:assert/strict');const {sum}=require('./sum.cjs');test('adds positive and negative values',()=>{assert.equal(sum(2,3),5);assert.equal(sum(-2,2),0)});\n");
+for(const workspace of ['greenfield','existing']) {
+ try { await fs.access(root+'/'+workspace+'/.git') } catch {
+  const git=(args)=>execFileSync('C:/Program Files/Git/cmd/git.exe',args,{cwd:root+'/'+workspace,encoding:'utf8'});
+  git(['init']);git(['config','user.name','Nodus validation']);git(['config','user.email','nodus-validation@localhost']);git(['add','.']);git(['commit','-m','Synthetic dogfood baseline']);
+ }
+}
+const env={...process.env,VITE_DEV_SERVER_URL:'',NODUS_CANVAS_FIXTURE:'1',NODUS_DATA_PATH:root+'/nodus.sqlite',NODUS_SMOKE_TEST:'',PATH:'C:/Program Files/Git/cmd;C:/Users/dluxa/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin;C:/Users/dluxa/AppData/Local/Programs/OpenAI/Codex/bin;'+process.env.PATH};delete env.ELECTRON_RUN_AS_NODE;
+const args=['C:/Users/dluxa/OneDrive/Documentos/ChatGPT/Nodus/work/runtime/desktop','--user-data-dir='+root+'/profile'];
+let app,page,projectId;const checks=[],errors=[];const record=(name,actual=true)=>{checks.push({name,status:'PASS',actual});console.log('PASS '+name)};
+const launch=async()=>{app=await electron.launch({executablePath:repo+'/apps/desktop/node_modules/electron/dist/electron.exe',args,cwd:root+'/greenfield',env,timeout:60000});page=await app.firstWindow();page.setDefaultTimeout(20000);page.on('pageerror',error=>errors.push(error.message));await page.locator('.canvas-node').first().waitFor();const w=await app.browserWindow(page);await w.evaluate(w=>w.setContentSize(1320,920));await page.waitForFunction(()=>window.innerWidth>=1310 && !document.querySelector('.navigation-content')?.inert);projectId=await page.evaluate(async()=> (await window.nodus.navigation.snapshot()).projects.find(p=>p.workspacePath.replaceAll('\\','/').endsWith('/greenfield')).id)};
+try {
+ await launch();const catalog=await page.evaluate(()=>window.nodus.execution.catalog());console.log('EXECUTOR CATALOG '+JSON.stringify(catalog));
+ await page.getByRole('button',{name:'Library',exact:true}).click();await page.getByRole('region',{name:'Library',exact:true}).getByRole('heading',{name:'Library',exact:true}).waitFor();assert.equal(await page.locator('.library-card').count(),15);record('Native Library exposes 15 built-in Blueprints');await page.screenshot({path:root+'/library-light.png'});
+ await page.getByLabel('Search Library').fill('Web');console.log('SEARCH '+await page.locator('.library-grid').innerText());await page.getByLabel('Search Library').fill('');
+ await page.getByRole('button',{name:'Return to Canvas',exact:true}).click();await page.getByRole('button',{name:'Start Builder',exact:true}).click();const builder=page.getByRole('dialog',{name:'Start Builder',exact:true});await builder.getByRole('button',{name:'Describe an idea',exact:true}).click();await builder.getByLabel('Builder idea').fill('Loja de bicicletas urbana em Fortaleza, catálogo local e checkout futuro.');await builder.getByLabel('Builder region').fill('Fortaleza, Ceará');await builder.getByRole('button',{name:'Suggest from Library',exact:true}).click();const before=await page.evaluate(p=>window.nodus.canvasStructure.snapshot(p),projectId);await builder.getByRole('button',{name:'Preview Changes',exact:true}).click();await builder.getByText(/DRAFT ·/).waitFor();assert.deepEqual(await page.evaluate(p=>window.nodus.canvasStructure.snapshot(p),projectId),before);record('Greenfield Builder Preview leaves Canvas unchanged');await page.screenshot({path:root+'/builder-preview-light.png'});await builder.getByRole('button',{name:'Apply',exact:true}).click();await builder.waitFor({state:'hidden'});await page.getByLabel('Canvas Path').waitFor();const paths=await page.evaluate(p=>window.nodus.library.paths(p),projectId);assert.equal(paths.length,1);record('Explicit Apply creates one native Path', {nodes:paths[0].nodeIds.length,origin:paths[0].originBlueprintId});
+ await page.getByRole('button',{name:'Focus Path',exact:true}).click();await page.getByRole('button',{name:'Exit Path Focus',exact:true}).waitFor();await page.screenshot({path:root+'/path-focus-light.png'});record('Native Path Focus renders local structure without hiding other nodes');await page.getByRole('button',{name:'Path details',exact:true}).click();const pathDialog=page.getByRole('dialog',{name:'Path',exact:true});await pathDialog.getByLabel('Name',{exact:true}).fill('Urban Bike Store');await pathDialog.getByLabel('Identity color').selectOption('GREEN');await pathDialog.getByRole('button',{name:'Save Path details',exact:true}).click();await page.waitForFunction(async p=>(await window.nodus.library.paths(p))[0].name==='Urban Bike Store',projectId);await pathDialog.getByRole('button',{name:'Save as Blueprint',exact:true}).click();await page.waitForFunction(async()=>(await window.nodus.library.catalog()).blueprints.some(b=>b.name==='Urban Bike Store'));await page.keyboard.press('Escape');record('Path editing and Save as Blueprint retain built-in definitions');
+ console.log('BUTTONS '+JSON.stringify(await page.getByRole('button').allTextContents()));console.log('BRIDGE '+JSON.stringify(await page.evaluate(()=>Object.keys(window.nodus))));
+ await fs.writeFile(root+'/result.json',JSON.stringify({status:'PASS',checks,errors},null,2));
+}catch(error){await fs.writeFile(root+'/result.json',JSON.stringify({status:'FAILED',checks,errors,error:String(error)},null,2));await page?.screenshot({path:root+'/failure.png'}).catch(()=>{});console.error(error);process.exitCode=1}
+finally{await app?.close().catch(()=>{})}

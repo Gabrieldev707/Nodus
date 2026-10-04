@@ -3,6 +3,7 @@ import { CircleAlert, CircleCheck, ExternalLink, FileCode2, Files, LoaderCircle,
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { runPresentation } from './run-presentation.js'
+import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 
 export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, onOpenNode }: {
   readonly projectId: string
@@ -14,6 +15,9 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
   const [detail, setDetail] = useState<StructuredRunDetail | null>(null)
   const [diff, setDiff] = useState<string | null>(null)
   const [conversationText, setConversationText] = useState<string | null>(null)
+  const [conversationTargets, setConversationTargets] = useState<Array<{ id: string; title: string }> | null>(null)
+  const [targetId, setTargetId] = useState(''), [adding, setAdding] = useState(false)
+  const addingGuard = useRef(false)
   const [error, setError] = useState<string | null>(null)
   const [tick, setTick] = useState(Date.now())
   const panel = useRef<HTMLElement>(null)
@@ -40,8 +44,15 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
     onOpenNode(node.id)
   }
   const prepareConversation = async () => {
-    try { setConversationText(await window.nodus!.execution.formatRunResult(projectId, handle.runId)); await openNodeType('CONVERSATION') }
+    try { setConversationText(await window.nodus!.execution.formatRunResult(projectId, handle.runId)); const snapshot = await window.nodus!.canvas.snapshot(projectId); const targets = snapshot.nodes.filter(node => node.type === 'CONVERSATION').map(node => ({ id: node.id, title: String(node.configuration['title'] ?? 'Conversation') })); setConversationTargets(targets); setTargetId(targets[0]?.id ?? '') }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Conversation result could not be prepared') }
+  }
+  const addToConversation = async () => {
+    if (addingGuard.current || !targetId) return
+    addingGuard.current = true; setAdding(true)
+    try { await window.nodus!.execution.addResultToConversation(projectId, handle.runId, targetId); window.dispatchEvent(new CustomEvent('nodus:conversation-result')); setConversationTargets(null); onOpenNode(targetId); onClose() }
+    catch (cause) { setError(cause instanceof Error ? cause.message : 'Result could not be added') }
+    finally { addingGuard.current = false; setAdding(false) }
   }
   const openDiff = () => void window.nodus!.execution.runDiff(projectId, handle.runId).then(setDiff).catch(cause => setError(cause instanceof Error ? cause.message : 'Diff unavailable'))
   const failed = presentation?.status === 'FAILED' || presentation?.status === 'INTERRUPTED'
@@ -57,7 +68,7 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
       </section>
       <div className="run-workspace__actions run-workspace__actions--primary">
         {presentation.actions.includes('VIEW_DIFF') ? <button type="button" onClick={openDiff}><FileCode2 />View Changes</button> : null}
-        {presentation.actions.includes('CONTINUE_IN_CONVERSATION') ? <button type="button" onClick={() => void prepareConversation()}><MessageSquareText />Continue</button> : null}
+        {presentation.actions.includes('CONTINUE_IN_CONVERSATION') ? <button type="button" onClick={() => void prepareConversation()}><MessageSquareText />Add Result to Conversation</button> : null}
         {failed && presentation.actions.includes('VIEW_LOG') ? <button type="button" onClick={onOpenEnvironment}><ScrollText />View Error</button> : null}
         {presentation.actions.includes('OPEN_TERMINAL') ? <button type="button" onClick={onOpenEnvironment}><ExternalLink />Open Terminal</button> : null}
         {presentation.actions.includes('STOP') ? <button className="run-workspace__stop" type="button" onClick={() => void window.nodus!.environment.stop(projectId, handle.terminalSessionId).then(refresh).catch(cause => setError(cause instanceof Error ? cause.message : 'Run could not be stopped'))}><Square />Stop</button> : null}
@@ -74,5 +85,6 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
       {conversationText !== null ? <section className="run-workspace__artifact"><header><h3>Deterministic Conversation Result</h3><button type="button" onClick={() => setConversationText(null)}>Close</button></header><pre>{conversationText}</pre><button type="button" onClick={() => void navigator.clipboard.writeText(conversationText)}>Copy result</button></section> : null}
     </> : <p role="status">Loading Run...</p>}
     {error ? <p className="inspector-error" role="alert">{error}</p> : null}
+    {conversationTargets ? <NavigationDialog title="Add Result to Conversation" onClose={() => { if (!adding) setConversationTargets(null) }}><p>Save this observed {detail?.run.adapterId} Result as local context in one Conversation. Nothing is sent to the web provider.</p><label>Conversation<select aria-label="Result Conversation" value={targetId} onChange={event => setTargetId(event.target.value)} disabled={adding}>{conversationTargets.map(node => <option key={node.id} value={node.id}>{node.title} · {node.id.slice(0, 8)}</option>)}</select></label><pre tabIndex={0}>{conversationText}</pre><button type="button" disabled={adding || !targetId} onClick={() => void addToConversation()}>Add local Result</button><button type="button" disabled={adding} onClick={() => setConversationTargets(null)}>Cancel</button></NavigationDialog> : null}
   </aside>
 }

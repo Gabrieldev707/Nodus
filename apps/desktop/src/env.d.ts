@@ -1,6 +1,8 @@
 /// <reference types="vite/client" />
 
 import type { CapturePolicy, ArchiveCaptureInput, ArchiveCaptureResult, ArchiveQuery, CapturedTranscript, ArchiveEntryView, ArchiveSelectionInput } from '@nodus/domain'
+import type { Blueprint, BuilderAnswers, BuilderDraft, BuilderProposal, LibraryPath, Recipe, IntegrationCapability } from '@nodus/domain'
+import type { RemoteBuilderConfig, RemoteBuilderStatus, BuilderConsentPreview } from '../electron/shared/builder-remote.js'
 import type {
   UpdateCanvasConnectionInput,
   ConfirmSurfaceHandoffInput,
@@ -60,10 +62,47 @@ import type { NotificationPresentation } from '@nodus/orchestration'
 import type { BrowserNodeSnapshot, CanvasSnapshot, ContextSelection, ContextHandoffService, ContextSnapshot, SourceCompilation, StructuredRunDetail, StructuredRunHandle, StructuredRunPreview } from '@nodus/orchestration'
 import type { AdapterCapabilities, AvailabilityResult } from '@nodus/terminal-runtime'
 import type { ProviderExternalState } from '../electron/shared/provider-surface-policy.js'
+import type { ProviderId } from '../electron/shared/provider-surface-policy.js'
+import type { ProviderGatewaySnapshot } from '../electron/shared/conversation-provider.js'
+type ProviderFocusScope = { projectId: string; nodeId: string; provider: ProviderId; owner: string }
+type ProviderFocusBounds = { x: number; y: number; width: number; height: number }
 
 declare global {
   interface Window {
     readonly nodus?: {
+      readonly builderRemote: {
+        status(): Promise<RemoteBuilderStatus>
+        configure(input: RemoteBuilderConfig): Promise<RemoteBuilderStatus>
+        credential(input: { provider: 'OPENROUTER'; secret: string }): Promise<RemoteBuilderStatus>
+        disconnect(): Promise<RemoteBuilderStatus>
+        prepare(input: { projectId: string; answers: BuilderAnswers; request: string }): Promise<BuilderConsentPreview>
+        decide(input: { projectId: string; previewId: string; decision: 'CANCEL' | 'ALLOW_ONCE' }): Promise<{ status: 'CANCELLED' | 'PROPOSAL'; proposal?: BuilderProposal; payloadSha256?: string }>
+      }
+      readonly library: {
+        discardDraft(projectId: string, draftId: string): Promise<void>
+        recordResearch(input: { projectId: string; nodeId: string; report: unknown; expectedVersion: number | null }): Promise<Note>
+        catalog(): Promise<{ blueprints: Blueprint[]; recipes: readonly Recipe[]; favorites: string[]; capabilities: readonly IntegrationCapability[] }>
+        favorite(id: string, enabled: boolean): ReturnType<NonNullable<Window['nodus']>['library']['catalog']>
+        saveDefinition(input: Blueprint): Promise<Blueprint>
+        duplicateDefinition(id: string, version: number): Promise<Blueprint>
+        deleteDefinition(id: string): Promise<void>
+        paths(projectId: string): Promise<LibraryPath[]>
+        drafts(projectId: string): Promise<BuilderDraft[]>
+        propose(input: { projectId: string; blueprintId: string; blueprintVersion: number; answers: BuilderAnswers; draftId?: string; proposal?: BuilderProposal }): Promise<BuilderDraft>
+        apply(projectId: string, draftId: string): Promise<{ path: LibraryPath; document: CanvasDocument }>
+        editPath(input: { projectId: string; pathId: string; name: string; color: LibraryPath['color']; status: LibraryPath['status'] }): Promise<LibraryPath>
+        savePath(projectId: string, pathId: string, name: string): Promise<Blueprint>
+      }
+      readonly providerFocus: {
+        confirmAuth(input: ProviderFocusScope & { event: 'USER_SIGNED_IN' | 'USER_SIGNED_OUT' | 'EXPIRE' | 'UNSUPPORTED' }): Promise<ProviderGatewaySnapshot>
+        snapshot(input: ProviderFocusScope): Promise<ProviderGatewaySnapshot>
+        connect(input: ProviderFocusScope): Promise<ProviderGatewaySnapshot>
+        open(input: ProviderFocusScope & { bounds: ProviderFocusBounds }): Promise<ProviderGatewaySnapshot>
+        bounds(input: ProviderFocusScope & { bounds: ProviderFocusBounds; visible: boolean }): Promise<void>
+        release(input: ProviderFocusScope): Promise<void>
+        disconnect(input: ProviderFocusScope): Promise<ProviderGatewaySnapshot>
+        reset(input: ProviderFocusScope): Promise<ProviderGatewaySnapshot>
+      }
       readonly canvasStructure: { snapshot(projectId: string): Promise<CanvasDocument>; commit(input: CanvasCommitInput): Promise<CanvasDocument>; runtime(projectId: string): Promise<CanvasRuntimeItem[]>; stopNode(input: { projectId: string; nodeId: string }): Promise<void> }
       readonly terminal: {
         snapshot(projectId: string, nodeId: string): Promise<{ readonly session: TerminalSession | null; readonly scrollback: string }>
@@ -88,6 +127,7 @@ declare global {
         continuation(input: ArchiveSelectionInput): Promise<ContextSnapshot>
       }
       readonly conversation: {
+        propose(input: { projectId: string; nodeId: string; providerId: string; instruction: string; selectedText: string; sourceIds: string[] }): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }>
         providerSnapshot(provider: string): Promise<ProviderExternalState>
         openProvider(provider: string): Promise<ProviderExternalState>
         capture(input: { projectId: string; nodeId: string; providerId: string; conversationSessionId: string | null; destination: { kind: string; id: string }; instruction: string; selectedText: string }): Promise<Handoff>
@@ -178,6 +218,7 @@ declare global {
         runDetail(projectId: string, runId: string): Promise<StructuredRunDetail | null>
         runDiff(projectId: string, runId: string): Promise<string | null>
         formatRunResult(projectId: string, runId: string): Promise<string>
+        addResultToConversation(projectId: string, runId: string, nodeId: string): Promise<Source>
       }
       readonly browser: {
         snapshot(projectId: string, nodeId: string): Promise<BrowserNodeSnapshot>

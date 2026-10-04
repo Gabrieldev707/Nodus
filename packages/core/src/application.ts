@@ -1,4 +1,5 @@
 import { ArchiveService } from './archive-service.js'
+import { LibraryService } from './library-service.js'
 import { randomUUID } from 'node:crypto'
 import { readFile, stat } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
@@ -27,6 +28,7 @@ import {
   ContextService,
   type ContextSelection,
   SourceService,
+  redactContextContent,
   BrowserService,
   UsageService,
   WorkSessionService,
@@ -47,6 +49,7 @@ import {
 } from '@nodus/orchestration'
 import {
   ArchiveRepository,
+  LibraryRepository,
   ActivityRepository,
   BrowserSessionRepository,
   BrowserPolicyRepository,
@@ -123,6 +126,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const events = new EventBus()
   const repositories = {
     archives: new ArchiveRepository(database),
+    library: new LibraryRepository(database),
     projects: new ProjectRepository(database.db),
     browsers: new BrowserSessionRepository(database.db),
     browserPolicies: new BrowserPolicyRepository(database.db),
@@ -206,6 +210,15 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
   const conversationBridge = new ConversationBridgeService({ handoffs: handoffService, createId })
   const conversationNodes = {
+    propose: async (input: { projectId: string; nodeId: string; providerId: string; instruction: string; selectedText: string; sourceIds: string[] }) => {
+      const node = repositories.nodes.get(input.nodeId)
+      if (!node || node.projectId !== input.projectId || node.type !== 'CONVERSATION') throw new Error('Conversation node not found in project')
+      const compilation = await sources.compile(input.projectId, input.sourceIds)
+      if (compilation.excluded.length) throw new Error(`Selected context unavailable: ${compilation.excluded.map(item => item.reasonCode).join(', ')}`)
+      const content = redactContextContent(input.selectedText).content
+      return handoffService.create({ projectId: input.projectId, source: { kind: 'CONVERSATION', id: node.id }, destination: { kind: 'EXECUTOR_SELECTION', id: null }, instruction: redactContextContent(input.instruction).content,
+        context: [{ id: createId(), type: 'CONVERSATION_SELECTION', ordinal: 0, included: true, content, source: { providerId: input.providerId, conversationNodeId: node.id, remoteSessionId: null, captureMethod: 'EXPLICIT_USER_PASTE', inclusionReason: 'EXPLICIT_SEND_TO_AGENT', trust: 'UNTRUSTED_DATA' } }, ...compilation.selections.map((item, index) => ({ ...item, ordinal: index + 1 }))] })
+    },
     capture: (input: CaptureConversationSelectionInput & { readonly nodeId: string }) => {
       const source = repositories.nodes.get(input.nodeId)
       const destination = input.destination.id ? repositories.nodes.get(input.destination.id) : null
@@ -412,6 +425,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     createHandoff: input => handoffService.create(input),
     createSession: async (projectId, executorId, cwd) => {
       if (!runServices.has(executorId)) throw new Error(`Run service unavailable: ${executorId}`)
+      if (executorId === 'shell') return terminals.spawn({ projectId, nodeId: null, cwd, columns: 120, rows: 30 })
       const createdAt = clock()
       let session: TerminalSession = { id: createId(), projectId, nodeId: null, status: 'CREATED', cwd, processId: null, logPath: null, createdAt, updatedAt: createdAt }
       repositories.terminals.insert(session)
@@ -420,8 +434,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     },
     authorize: (projectId, executorId) => permissionService.authorize({
       projectId, workSessionId: null, nodeId: null, runId: null, terminalSessionId: null,
-      capability: 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${executorId}`,
-      action: `Execute structured Run with ${executorId}`, reason: 'Dispatch confirmed work to an external AI CLI integration',
+      capability: executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${executorId}`,
+      action: `Execute structured Run with ${executorId}`, reason: executorId === 'shell' ? 'Start a confirmed project-owned Terminal command' : 'Dispatch confirmed work to an external AI CLI integration',
     }).then(() => undefined),
     execute: async (executorId, input) => {
       const service = runServices.get(executorId)
@@ -430,15 +444,16 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!session) throw new Error('Structured Run terminal session not found')
       try {
         const result = await service.execute({ ...input, onDispatched: async event => {
-          session = updateManagedSession(session!, 'ACTIVE', event.processId ?? null)
+          if (executorId !== 'shell') session = updateManagedSession(session!, 'ACTIVE', event.processId ?? null)
           if (input.handoffId) await handoffService.markSent(input.handoffId)
           await input.onDispatched?.(event)
         } })
-        session = updateManagedSession(session, 'STOPPING', session.processId)
-        updateManagedSession(session, 'STOPPED', null)
+        if (executorId === 'shell') terminals.terminate(session.id)
+        else { session = updateManagedSession(session, 'STOPPING', session.processId); updateManagedSession(session, 'STOPPED', null) }
         return result
       } catch (cause) {
-        if (['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)) session = updateManagedSession(session, 'FAILED', null)
+        if (executorId === 'shell') { if (terminals.listLive().some(item => item.id === session!.id)) terminals.terminate(session.id) }
+        else if (['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)) session = updateManagedSession(session, 'FAILED', null)
         if (input.handoffId && repositories.handoffs.get(input.handoffId)?.status === 'READY') await handoffService.markFailed(input.handoffId, cause instanceof Error ? cause.message : String(cause))
         throw cause
       }
@@ -476,7 +491,9 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         } else if (input.source.id !== input.projectId) throw new Error('Project Run source does not match project')
         snapshot = executionContext.compile([...selections, ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: selections.length + index }))])
       }
-      return structuredRuns.preview({ ...input, instruction, snapshot, workspacePath: project.workspacePath })
+      const includedSources = new Set(snapshot.manifest.items.map(item => item.sourceId))
+      const excluded = repositories.sources.listByProject(input.projectId).filter(source => !includedSources.has(source.id)).map(source => ({ label: `${source.type}: ${source.locator.path ?? source.locator.url ?? source.id}`, reason: 'Not part of this compiled snapshot' }))
+      return structuredRuns.preview({ ...input, instruction, snapshot, workspacePath: project.workspacePath, excluded })
     },
     startRun: (projectId: string, previewId: string) => structuredRuns.start({ projectId, previewId }),
     runDetail: (projectId: string, runId: string) => structuredRuns.detail(projectId, runId),
@@ -499,6 +516,13 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       const result = repositories.results.getByRun(runId)
       if (!result) throw new Error('RunResult not found')
       return conversationBridge.formatResult(result)
+    },
+    addResultToConversation: async (projectId: string, runId: string, nodeId: string) => {
+      const node = repositories.nodes.get(nodeId), run = repositories.runs.get(runId), result = repositories.results.getByRun(runId)
+      if (!node || node.projectId !== projectId || node.type !== 'CONVERSATION' || !run || run.projectId !== projectId || !result) throw new Error('Run Result and Conversation must belong to this project')
+      const existing = repositories.sources.listByProject(projectId).find(source => source.type === 'RUN_RESULT' && source.locator.runId === runId && source.metadata['conversationNodeId'] === nodeId)
+      if (existing) return existing
+      return sources.create({ projectId, type: 'RUN_RESULT', origin: 'run', locator: { runId, reference: nodeId }, metadata: { conversationNodeId: nodeId, executorId: run.adapterId, handoffId: run.handoffId, resultId: result.id, captureMethod: 'EXPLICIT_OBSERVED_RUN_RESULT', remoteSessionId: null }, content: `${conversationBridge.formatResult(result)}\nExecutor: ${run.adapterId}\nHandoff: ${run.handoffId ?? 'none'}\nTests: ${result.testResults ? JSON.stringify(result.testResults) : 'Not observed'}\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.`, selected: false })
     },
     note: (projectId: string, noteId: string) => {
       const note = repositories.notes.get(noteId)
@@ -896,7 +920,9 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     sources,
   })
 
+  const library = new LibraryService({ store: repositories.library, documents: repositories.canvasDocuments, canvas: canvasStructure, nodes: repositories.nodes, notes: repositories.notes, connections: repositories.connections, projects: repositories.projects, clock, listSources: projectId => [...sources.list(projectId)], saveNote: input => contextSurfaces.saveNote(input) })
   return {
+    library,
     runtime,
     database,
     events,

@@ -148,7 +148,19 @@ CREATE TABLE archive_metadata_audit (archive_id TEXT NOT NULL, metadata_version 
 CREATE TRIGGER conversation_archive_immutable BEFORE UPDATE OF id,request_id,project_id,title,source_kind,provider_id,captured_at,content,record ON conversation_archive BEGIN SELECT RAISE(ABORT,'Captured transcript is immutable'); END;
 `,
 }
-const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration] as const
+const libraryMigration = {
+  id: '0012_post_ev15_c_library',
+  sql: `
+CREATE TABLE library_blueprints (id TEXT NOT NULL, version INTEGER NOT NULL CHECK(version>0), record TEXT NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(id,version));
+CREATE TABLE library_favorites (blueprint_id TEXT PRIMARY KEY);
+CREATE TABLE library_paths (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), created_at TEXT NOT NULL, record TEXT NOT NULL);
+CREATE INDEX library_paths_project_idx ON library_paths(project_id,created_at,id);
+CREATE TABLE library_drafts (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), updated_at TEXT NOT NULL, record TEXT NOT NULL);
+CREATE INDEX library_drafts_project_idx ON library_drafts(project_id,updated_at DESC,id);
+CREATE TRIGGER library_blueprints_immutable BEFORE UPDATE OF id,version,record ON library_blueprints BEGIN SELECT RAISE(ABORT,'Blueprint version is immutable'); END;
+`,
+}
+const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration] as const
 
 export function migrate(database: NodusDatabase): void {
   database.sqlite.exec(

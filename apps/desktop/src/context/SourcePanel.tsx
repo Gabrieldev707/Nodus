@@ -3,6 +3,7 @@ import { ExternalLink, GripVertical, Plus, RefreshCw, Trash2 } from 'lucide-reac
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { describeSource, NODUS_SOURCE_DRAG_TYPE, sourceDragPayload } from './source-model.js'
+import { ResearchFindings } from './ResearchFindings.js'
 
 const types: readonly SourceType[] = [
   'FILE', 'FOLDER', 'NOTE', 'DIAGRAM', 'GIT_STATUS', 'GIT_DIFF', 'GIT_COMMIT', 'RUN_RESULT',
@@ -44,6 +45,7 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [adding, setAdding] = useState(false)
+  const [research, setResearch] = useState(false)
   const [type, setType] = useState<SourceType>('FILE')
   const [reference, setReference] = useState('')
   const [content, setContent] = useState('')
@@ -93,6 +95,7 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
   return <section className="source-panel" aria-label="Project Sources">
     <header><span><strong>Sources</strong><small>{selectedIds.length}/{sources.length} selected</small></span><span><button aria-label="Refresh Sources" onClick={() => void load()} type="button"><RefreshCw size={13} /></button><button onClick={() => setAdding(value => !value)} type="button"><Plus size={13} />Add</button></span></header>
     <p className="inspector-hint">Context is compiled from explicit Sources. Membership never dispatches.</p>
+    <button type="button" onClick={() => setResearch(true)}>Research findings</button>
     {error ? <p className="inspector-error" role="alert">{error}</p> : null}
     {adding ? <div className="source-add-form">
       <label className="field-label">Type<select aria-label="Source type" value={type} onChange={event => setType(event.target.value as SourceType)}>{types.map(value => <option key={value} value={value}>{value.replaceAll('_', ' ').toLowerCase()}</option>)}</select></label>
@@ -116,5 +119,6 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
       {detail.inspection.status === 'MISSING' ? <p className="inspector-error">The live origin is missing. Historical Handoffs remain unchanged.</p> : detail.inspection.status === 'CHANGED' ? <p className="inspector-hint">Changed since Source capture. A new Handoff will snapshot the current content explicitly.</p> : null}
       {detail.preview !== null ? <pre>{detail.preview}</pre> : null}
     </> })()}</details> : null}
+    {research ? <ResearchFindings projectId={projectId} sources={sources} onClose={() => setResearch(false)} /> : null}
   </section>
 }

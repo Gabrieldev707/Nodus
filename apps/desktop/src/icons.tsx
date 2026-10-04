@@ -15,13 +15,18 @@ export function NodeTypeIcon({ type, size = 16 }: { readonly type: NodeType; rea
   return <Icon aria-hidden="true" className={`ui-icon ui-icon--${size}`} size={size} strokeWidth={1.7} />
 }
 
-export function ExecutorGlyph({ executor, size = 20 }: { readonly executor: 'codex' | 'claude' | 'api'; readonly size?: 16 | 20 | 24 }) {
+export function ExecutorGlyph({ executor, size = 20 }: { readonly executor: 'codex' | 'claude' | 'shell' | 'api'; readonly size?: 16 | 20 | 24 }) {
   const asset = executor === 'codex'
     ? <img alt="" draggable={false} src="./brand/openai-monoblossom.svg" />
     : executor === 'claude'
       ? <img alt="" draggable={false} src="./brand/claude-mark.svg" />
-      : <Braces strokeWidth={1.7} />
-  return <span aria-hidden="true" className={`executor-glyph executor-glyph--${size}`} data-brand-source={executor === 'api' ? 'nodus' : executor === 'codex' ? 'openai' : 'claude'} data-product={executor}>{asset}</span>
+      : executor === 'shell' ? <TerminalSquare strokeWidth={1.7} /> : <Braces strokeWidth={1.7} />
+  return <span aria-hidden="true" className={`executor-glyph executor-glyph--${size}`} data-brand-source={executor === 'api' || executor === 'shell' ? 'nodus' : executor === 'codex' ? 'openai' : 'claude'} data-product={executor}>{asset}</span>
+}
+
+export function ProviderGlyph({ provider }: { readonly provider: 'chatgpt' | 'claude' | 'gemini' }) {
+  const asset = provider === 'chatgpt' ? 'openai-monoblossom.svg' : provider === 'claude' ? 'claude-mark.svg' : 'gemini-sparkle.png'
+  return <span aria-hidden="true" className={`provider-glyph provider-glyph--${provider}`}><img alt="" draggable={false} src={`./brand/${asset}`} /></span>
 }
 
 export { Activity, ChevronsLeft, ChevronsRight, CircleGauge, FolderGit2, GitBranch, Moon, Settings, Sun }

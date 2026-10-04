@@ -16,3 +16,5 @@ export * from './recovery.js'
 export * from './project-bundle.js'
 
 export * from './conversation-archive.js'
+export * from './library.js'
+export * from './builder-intelligence.js'

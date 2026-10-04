@@ -1,0 +1,173 @@
+{
+  "OVERALL_STATUS": "BLOCKED — authorized local implementation and native loop PASS; full provider/model qualification and repository-wide lint gate are unresolved.",
+  "CURRENT_COMMIT": "256f0a8791baa4e803e11b86d4d2c31e57a8dd9a",
+  "PHASES_COMPLETED": {
+    "completed": [
+      1,
+      4,
+      6,
+      7,
+      8,
+      9,
+      12,
+      13
+    ],
+    "partial": [
+      2,
+      3,
+      5,
+      11,
+      14
+    ],
+    "blocked": [
+      10
+    ],
+    "note": "Internal phases from section 93, not a new EV. Provider surfaces exist but authenticated workflows are unqualified; manual research works, remote research/connectors do not."
+  },
+  "CONVERSATION_PROVIDER_STATUS": "PARTIAL — existing Conversation card/Focus extended by managed isolated WebContentsView; no second Conversation UI and no remote execution bridge.",
+  "CHATGPT_STATUS": "PARTIAL — native public page rendered; auth UNKNOWN, remoteSessionId null; authenticated chat/restart BLOCKED without human sign-in.",
+  "CLAUDE_STATUS": "BLOCKED for authenticated workflow — native public surface reached a security/captcha challenge. No challenge bypass. Auth UNKNOWN, remoteSessionId null.",
+  "GEMINI_STATUS": "BLOCKED for authenticated workflow — public load event completed but native capture remained blank. Google embedded authentication unsupported; no success inferred.",
+  "PROVIDER_FEASIBILITY_MATRIX": {
+    "chatgpt": {
+      "publicPage": "RENDERED",
+      "authentication": "UNKNOWN",
+      "authenticatedRestart": "NOT_TESTED",
+      "chat": "BLOCKED"
+    },
+    "claude": {
+      "publicPage": "SECURITY_CHALLENGE",
+      "authentication": "UNKNOWN",
+      "authenticatedRestart": "NOT_TESTED",
+      "chat": "BLOCKED"
+    },
+    "gemini": {
+      "publicPage": "BLANK_AFTER_LOAD",
+      "authentication": "UNKNOWN",
+      "authenticatedRestart": "NOT_TESTED",
+      "chat": "BLOCKED"
+    }
+  },
+  "AUTH_GATEWAY_STATUS": "PARTIAL — Connect requires explicit Continue; no native surface exists before confirmation. Popup/Google auth uses truthful unsupported/external state. Browser login is not transferred.",
+  "PROVIDER_PARTITION_ISOLATION": "PASS — persist:nodus-provider-<provider>, one leased surface; selected partition reset left synthetic cookies in the other two partitions intact.",
+  "EXTERNAL_BROWSER_FALLBACK": "PRESERVED — EV15-B browser launcher and explicit copy/paste remain available. No session-cookie import.",
+  "HISTORY_INTEGRATION": "PASS — existing immutable EV15-C archive service, imports, hashes and Handoff infrastructure extended. Historical evidence untouched.",
+  "CAPTURE_STATUS": "PASS local explicit selection and Run Result capture. Existing OFF/ASK/ALWAYS contracts preserved; automatic remote scraping unavailable.",
+  "MEMORY_IMPORT_STATUS": "PRESERVED — existing explicit EV15-C import path and source provenance; no silent provider history synchronization or remote-account import.",
+  "ACCOUNTS_STATUS": "PARTIAL — AI Accounts browser state displayed separately from data integrations; authentication remains unknown. No account secrets stored.",
+  "INTEGRATIONS_STATUS": "PARTIAL capability contracts and truthful blocked cards; MANUAL_SOURCES available. Google/GitHub/search connectors are not implemented or claimed available.",
+  "GOOGLE_CAPABILITY_STATUS": "BLOCKED — no configured official OAuth connector for DRIVE_READ/DRIVE_SEARCH/CALENDAR_READ/MAIL_READ/MAIL_SEARCH. No broad Google access inferred from login.",
+  "LIBRARY_STATUS": "PASS — Discover, Blueprints, Recipes, Favorites, My Library; search/category, immutable built-ins, duplicate/delete user definitions, new metadata versions, lightweight SVG previews.",
+  "BUILT_IN_BLUEPRINTS": [
+    "Product Discovery",
+    "Web App — Idea to Build",
+    "Feature Development",
+    "Bug Investigation",
+    "Research",
+    "Market Research",
+    "Competitor Analysis",
+    "UX Research",
+    "Architecture Design",
+    "Security Review",
+    "Codebase Onboarding",
+    "Refactor",
+    "API Development",
+    "Release Preparation",
+    "Existing System / Project Investigation"
+  ],
+  "RECIPE_STATUS": "PASS — eight typed versioned specializations using only six primitives: discussion, requirements, research, architecture, files, execution, validation, review; logical I/O and capabilities validated.",
+  "PATH_STATUS": "PASS — additive transactional insertion, origin/version retention, editable name/color/status, structural save as Blueprint, duplication through Draft, sections, restart and visible membership after Undo/Redo.",
+  "PATH_FOCUS_STATUS": "PASS — fit selected Path, dim unrelated content without deletion; use existing Canvas focus/navigation. Shared-node graph membership is not introduced.",
+  "EDGE_SEMANTICS_STATUS": "PASS — PROGRESSION/CONTEXT/EVIDENCE/REFERENCE/VALIDATION/DEPENDENCY; color conveys Path identity, markers/styles/labels convey relationship. No edge dispatches execution.",
+  "AUTO_LAYOUT_STATUS": "PASS for supported DAGs up to 100 nodes/400 connections — topological layers, deterministic size-aware geometry, cycle/incompatible I/O rejection; no new layout dependency or XYFlow replacement.",
+  "START_BUILDER_STATUS": "PASS deterministic flow — idea/Library/manual start, goal/region/research, Back/Reset/Preview/Apply, strict capability validation and durable previewed Draft. Canvas unchanged before Apply.",
+  "DETERMINISTIC_BUILDER_STATUS": "PASS — offline catalog selection/composition; 50 PT/EN intent fixtures plus strict validation. This is not a live LLM benchmark.",
+  "LLM_BUILDER_STATUS": "BLOCKED — proposal abstraction/schema and manual JSON review implemented; no outbound sender, secret vault, live evaluation, timeout/rate-limit tests or automatic model selection.",
+  "NEMOTRON_STATUS": "BLOCKED — NVIDIA NIM/OpenRouter candidate documentation verified; zero model requests sent. Pending specific payload/destination authorization rejected by automatic approval review.",
+  "GPT_OSS_STATUS": "BLOCKED — local/remote configuration contract only. No configured backend or live Nemotron/GPT-OSS comparison; no recommendation or ranking inferred.",
+  "RESEARCH_STATUS": "PARTIAL — explicit manual Sources and Findings UI, optional research step in Draft; no automated web-search or connector data read.",
+  "RESEARCH_PROVENANCE_STATUS": "PASS manual scope — OBSERVED requires chosen Source IDs; INFERRED/OPEN_QUESTION distinguished; source ID/type/URL/capture time/hash/trust appended to a version-guarded existing Note.",
+  "CONVERSATION_TO_HANDOFF_STATUS": "PASS — explicit excerpt plus chosen Source IDs become a READY immutable Handoff; preparing starts no executor.",
+  "CONTEXT_COMPILER_STATUS": "PASS — exact saved ContextSnapshot and selected-source hash manifest shown before Run; unselected sources excluded; project/ownership validated.",
+  "EXECUTION_TARGETS": {
+    "codex": "AVAILABLE — actual official CLI used",
+    "claudeCode": "UNAVAILABLE — not found on PATH",
+    "terminal": "AVAILABLE — real PTY runs",
+    "geminiCli": "UNAVAILABLE — not found on PATH",
+    "api": "UNCONFIGURED — no live API executor qualification"
+  },
+  "CODEX_STATUS": "PASS bounded native review — official Codex 0.159.0 exec --ephemeral --json, read-only sandbox and deny approval mode; explicit Core ASK; completed real synthetic project review. Adapter does not support resume.",
+  "CLAUDE_CODE_STATUS": "BLOCKED qualification — official CLI absent; displayed Unavailable, no mock completion or installation/auth assumption.",
+  "TERMINAL_STATUS": "PASS — two real shell/PTY runs reached COMPLETED; greenfield artifact creation and existing-system node:test command observed.",
+  "EXECUTION_PREVIEW_STATUS": "PASS — exact immutable payload, excluded sources, instruction/executor/profile/sandbox/permission choice; separate human Run. Profile/version/TTL rechecked after awaited permission; double dispatch guarded.",
+  "STRUCTURED_RESULT_STATUS": "PASS observed scope — actual status/executor/run/result/Handoff IDs, logs and changed-files/diff where observed; unknown tests/commit not inferred from prose.",
+  "RESULT_TO_CONVERSATION_STATUS": "PASS — explicit local Add Result dialog, actual executor provenance, cross-project rejection, idempotent RUN_RESULT source, selected=false, remoteSessionId=null; no automatic provider message.",
+  "DOGFOOD_GREENFIELD": "LOCAL PASS — fresh bike-store project with Fortaleza intent, Builder Path, History/Handoff/Preview/Run, actual catalog.json creation, observed local Result and restart. Full authenticated-provider discussion and production store build remain BLOCKED; not claimed complete.",
+  "DOGFOOD_EXISTING_PROJECT": "LOCAL PASS — synthetic sum.cjs/sum.test.cjs system, Existing System Blueprint, explicit Handoff and real test command, code preserved, local Result, restart; separate official Codex read-only review completed. Provider-auth discussion BLOCKED.",
+  "TESTS": {
+    "status": "PASS split runners",
+    "product": {
+      "total": 451,
+      "passed": 448,
+      "failed": 0,
+      "pending": 3
+    },
+    "vitestHarness": {
+      "passed": 72,
+      "failed": 0
+    },
+    "nodeTestHarness": {
+      "passed": 253,
+      "failed": 0
+    },
+    "passedAssertions": 773,
+    "note": "Root Vitest command also discovers 34 node:test files as empty Vitest suites; split official runners pass. Historical root runner mismatch retained, not hidden."
+  },
+  "TYPECHECK": "PASS — seven package TypeScript builds plus final Electron and renderer noEmit checks; output/buildinfo isolated outside frozen paths.",
+  "LINT": "PARTIAL — 305 product files 0 errors/0 warnings; new evidence harnesses 0 errors. Full root command BLOCKED: 1441 temporary-config parsing errors; isolated root configuration still shows 186 errors in 17 unchanged historical files.",
+  "BUILD": "PASS — seven packages + Electron/preload + Vite full build in isolated work/runtime; frozen installed dist/config untouched. Main renderer chunk 833.54 KB (243.76 KB gzip), warning recorded.",
+  "E2E": "LOCAL native PASS, full integrated authenticated-provider E2E BLOCKED. Native Playwright launches actual Electron, SQLite, WCV and PTY; no desktop mocks claimed as complete product qualification.",
+  "NATIVE_CHECKS": "PASS tested scope — Library/Builder/Paths, 100-node scale smoke, three themes, keyboard modal focus/Escape, provider gate/isolation/lifecycle/reset, Shell/Codex Handoff/Result and restart. Captures/results archived.",
+  "MIGRATIONS": "PASS — additive 0012_post_ev15_c_library; real SQLite first-open/reopen and existing-project preservation, immutable version trigger, transaction rollback fault injection. Prior migrations unchanged.",
+  "ACCESSIBILITY": "PARTIAL qualification — existing controls/labels/dialogs retained; native keyboard focus/Tab/Escape verified; semantic labels supplement color. Complete WCAG/screen-reader and narrow-device audit not certified.",
+  "THEMES": "PASS native Pure Light, Graphite and True Black Library/Path captures inspected. Uses existing palette/tokens plus five Path color identities.",
+  "SECURITY_AUDIT": "PASS implemented local boundary checks; no Critical found. Trusted-main-frame scoped IPC, strict schemas, sandboxed remote WCV with no preload/Node/bridge, denied permissions/popup/download, explicit context/permission/Run, no credential/cookie transfer. External assistance security approval remains BLOCKED.",
+  "SPEC_AUDIT": "PARTIAL — six primitives/History/permissions/execution contracts preserved; approved optional model/research/connector and authenticated provider capabilities remain explicitly BLOCKED, not removed or faked.",
+  "ENGINEERING_AUDIT": "PASS scoped source review and fault tests; additive service/IPC/persistence integration, no duplicate History, no new execution engine, no dependency or frozen config change. Full version gate BLOCKED by historical lint/test harness discovery and capability qualification.",
+  "UX_AUDIT": "PASS tested existing desktop loop; Focus-to-Run visibility and inline permission deadlock fixed during dogfood. Library metadata editing and draft restoration verified. Full provider login UX unqualified.",
+  "PERFORMANCE_AUDIT": "PASS bounded smoke only — 100-node Draft 11.8 ms, Apply 35.7 ms, Focus 51 ms in one native sample; SVG cards, viewport culling and one WCV lease. No statistical benchmark/re-certification of EV14.",
+  "SECRET_SCAN": "PASS bounded pattern scan plus source/evidence review; no token/private-key pattern detection in changed/new text. Private profiles, SQLite, CLI auth/config/log files deliberately not copied. Not a claim about every possible secret format.",
+  "NEW_FAILURES": "No unresolved assertion/typecheck/product-lint/build/native local-loop failure. Intermediate fixture/viewport failures and modal ASK/Focus issues corrected and rerun; authenticated provider and model/connector gates remain unresolved capabilities.",
+  "KNOWN_HISTORICAL_FAILURES": "Root ESLint historical globals/unused variables and pre-existing .tmp nested-config ambiguity; root Vitest misdiscovers node:test harnesses; PTY child AttachConsole warnings with passing assertions and real native runs. No frozen evidence rewritten to obtain a green command.",
+  "SPEC_DEVIATIONS": [
+    "Documented approved embedded WCV extension while preserving EV15-B fallback.",
+    "Documented optional Composer proposal abstraction; implemented validation/manual proposals only because outbound send approval is blocked.",
+    "Research uses explicit manual Sources; automated search/data connectors blocked.",
+    "Full authenticated dogfoods unavailable; local synthetic real-executor dogfoods recorded separately."
+  ],
+  "OPEN_CRITICAL": [],
+  "OPEN_IMPORTANT": [
+    "Full ChatGPT/Claude/Gemini authenticated chat/restart qualification requires legitimate human sign-in and provider support; Claude security challenge and Gemini blank content remain unresolved.",
+    "Automatic approval review rejected optional NVIDIA/OpenRouter sender: project intent/answers/Library payload could expose sensitive information; specific authorization remains pending. Sender and OS credential vault were not applied.",
+    "Nemotron/GPT-OSS live comparison, configured backend, API handling and explicit research/search/Google/GitHub connector authorization/implementation are incomplete.",
+    "Full repository lint gate is red in untouched historical files/config copies. Frozen EV14 and EV15-C evidence must remain intact; no commit/push under section 105.",
+    "Full end-to-end provider discussion + implementation dogfood and complete accessibility qualification cannot be claimed from the bounded local native fixtures."
+  ],
+  "OPEN_POLISH": [
+    "Main Vite chunk exceeds 500 KB; focused future code splitting may help.",
+    "Builder persists a Draft at Preview; text entered before first Preview is not durable.",
+    "100-node linear Path needs zoom/navigation; fit-at-minimum-zoom overview renders a virtualized subset.",
+    "User definition graph editing is achieved through editable Canvas and Save as Blueprint; Library version editor covers metadata, not a second full graph editor.",
+    "Blueprint compare/upgrade and shared-node membership are future capabilities; old instantiated versions remain unchanged."
+  ],
+  "FILES_CHANGED": "See FILES_CHANGED.json; excludes pre-existing untracked EV14 evidence from this change set.",
+  "MIGRATIONS_ADDED": [
+    "0012_post_ev15_c_library: library_blueprints, library_favorites, builder_drafts, library_paths, indexes and immutable-version trigger"
+  ],
+  "COMMIT": "NOT_CREATED — user section 105 version gate is not fully green; source and evidence preserved.",
+  "PUSH_RESULT": "NOT_ATTEMPTED — no force push, no remote branch mutation.",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "WORKTREE_STATUS": "DIRTY with scoped product changes/new evidence plus pre-existing untracked EV14 evidence; all preserved. Reviewable build is isolated, not installed over frozen dist.",
+  "AHEAD_BEHIND": "0/0"
+}

@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Native three-theme Library and Path Focus rendering",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "chatgpt connect requires Continue before a WebContentsView",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "chatgpt remote content has no privileged bridge or Node",
+      "status": "PASS",
+      "actual": {
+        "url": "https://chatgpt.com",
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "preload": null
+      }
+    },
+    {
+      "name": "chatgpt disconnect releases native surface without deleting local History",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "claude connect requires Continue before a WebContentsView",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "claude remote content has no privileged bridge or Node",
+      "status": "PASS",
+      "actual": {
+        "url": "https://claude.ai",
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "preload": null
+      }
+    },
+    {
+      "name": "claude disconnect releases native surface without deleting local History",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "gemini connect requires Continue before a WebContentsView",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "gemini remote content has no privileged bridge or Node",
+      "status": "PASS",
+      "actual": {
+        "url": "https://gemini.google.com",
+        "sandbox": true,
+        "contextIsolation": true,
+        "nodeIntegration": false,
+        "preload": null
+      }
+    },
+    {
+      "name": "gemini disconnect releases native surface without deleting local History",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "Explicit reset clears only selected provider partition",
+      "status": "PASS",
+      "actual": {
+        "chatgpt": 0,
+        "claude": 1,
+        "gemini": 1
+      }
+    },
+    {
+      "name": "Native modal keyboard focus and Escape",
+      "status": "PASS",
+      "actual": true
+    }
+  ],
+  "errors": [],
+  "providers": [
+    {
+      "provider": "chatgpt",
+      "scope": {
+        "provider": "chatgpt",
+        "state": "AUTH_IN_PROGRESS",
+        "page": "OPEN",
+        "authentication": "UNKNOWN",
+        "remoteSessionId": null,
+        "restriction": "Authentication and provider replies are not qualified. Google sign-in requires your browser; its session cannot be transferred here."
+      },
+      "authenticatedChat": "BLOCKED: no human sign-in"
+    },
+    {
+      "provider": "claude",
+      "scope": {
+        "provider": "claude",
+        "state": "AUTH_IN_PROGRESS",
+        "page": "OPEN",
+        "authentication": "UNKNOWN",
+        "remoteSessionId": null,
+        "restriction": "Authentication and provider replies are not qualified. Google sign-in requires your browser; its session cannot be transferred here."
+      },
+      "authenticatedChat": "BLOCKED: no human sign-in"
+    },
+    {
+      "provider": "gemini",
+      "scope": {
+        "provider": "gemini",
+        "state": "AUTH_IN_PROGRESS",
+        "page": "OPEN",
+        "authentication": "UNKNOWN",
+        "remoteSessionId": null,
+        "restriction": "Authentication and provider replies are not qualified. Google sign-in requires your browser; its session cannot be transferred here."
+      },
+      "authenticatedChat": "BLOCKED: no human sign-in"
+    }
+  ]
+}

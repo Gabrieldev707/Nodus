@@ -8,6 +8,7 @@ export const executionIpcChannels = Object.freeze({
   transitionItem: 'nodus:execution:transition-item', previewItem: 'nodus:execution:preview-item', executeItem: 'nodus:execution:execute-item',
   previewRun: 'nodus:execution:preview-run', startRun: 'nodus:execution:start-run', runDetail: 'nodus:execution:run-detail',
   runDiff: 'nodus:execution:run-diff', formatRunResult: 'nodus:execution:format-run-result',
+  addResult: 'nodus:execution:add-result',
 })
 const project = z.object({ projectId: entityIdSchema }).strict()
 const profile = z.object({ projectId: entityIdSchema, profileId: entityIdSchema }).strict()
@@ -39,6 +40,7 @@ export interface ExecutionIpcService {
   runDetail(projectId: string, runId: string): unknown
   runDiff(projectId: string, runId: string): unknown
   formatRunResult(projectId: string, runId: string): unknown
+  addResultToConversation?(projectId: string, runId: string, nodeId: string): unknown
 }
 
 export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIpcService, trusted: (event: unknown) => boolean): () => void {
@@ -61,5 +63,6 @@ export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIp
     [executionIpcChannels.formatRunResult, (event, input) => { authorize(event); const value = parse(run, input); return service.formatRunResult(value.projectId, value.runId) }],
   ]
   for (const [channel, handler] of handlers) ipc.handle(channel, handler)
-  return () => { for (const [channel] of handlers) ipc.removeHandler(channel) }
+  if (service.addResultToConversation) ipc.handle(executionIpcChannels.addResult, (event, input) => { authorize(event); const value = parse(run.extend({ nodeId: entityIdSchema }).strict(), input); return service.addResultToConversation!(value.projectId, value.runId, value.nodeId) })
+  return () => { for (const [channel] of handlers) ipc.removeHandler(channel); if (service.addResultToConversation) ipc.removeHandler(executionIpcChannels.addResult) }
 }

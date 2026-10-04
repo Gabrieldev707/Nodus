@@ -4,7 +4,7 @@ import { readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { createCoreApplication } from './application.js'
 
@@ -52,9 +52,15 @@ describe.runIf(process.env['NODUS_LIVE_CODEX'] === '1')('Gate 5 live explicit co
         source: { providerId: 'chatgpt', transfer: 'EXPLICIT_SELECTION' },
       }])
 
-      const dispatched = await graphql(application, `mutation($handoff: ID!) {
+      const dispatch = graphql(application, `mutation($handoff: ID!) {
         dispatchHandoff(handoffId: $handoff) { runId status changedFiles exitCode }
       }`, { handoff: handoffId })
+      await vi.waitFor(() => expect(application.permissionService.snapshot(projectId).pending).toHaveLength(1))
+      const permission = application.permissionService.snapshot(projectId).pending[0]!
+      expect(permission).toMatchObject({ projectId, capability: 'EXTERNAL_INTEGRATION_ACTION', resource: 'executor:codex', status: 'PENDING' })
+      await application.permissionService.resolve({ requestId: permission.id, decision: 'ALLOW', persistScope: null })
+      expect(application.permissionService.snapshot(projectId).rules).toHaveLength(0)
+      const dispatched = await dispatch
       expect(dispatched.errors).toBeUndefined()
       const result = dispatched.data?.['dispatchHandoff'] as {
         runId: string; status: string; changedFiles: string[]; exitCode: number
@@ -75,4 +81,3 @@ describe.runIf(process.env['NODUS_LIVE_CODEX'] === '1')('Gate 5 live explicit co
     }
   }, 120_000)
 })
-

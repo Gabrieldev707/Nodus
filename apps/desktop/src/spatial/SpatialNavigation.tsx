@@ -62,6 +62,11 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
   }, [continuity, editor, onFocusChange])
   const openQuickLook = useCallback((id?: string | null) => { const node = findNode(id); if (!node) return; origin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null; setQuickLookId(current => current === node.id ? null : node.id) }, [findNode])
   const closeQuickLook = useCallback(() => { setQuickLookId(null); queueMicrotask(() => origin.current?.isConnected && origin.current.focus({ preventScroll: true })) }, [])
+  useEffect(() => {
+    const leaveForExecution = () => { if (focusId) exitFocus(); setQuickLookId(null) }
+    window.addEventListener('nodus:execute-request', leaveForExecution)
+    return () => window.removeEventListener('nodus:execute-request', leaveForExecution)
+  }, [focusId, exitFocus])
   const persistPreferences = useCallback(async (patch: Partial<NavigationPreferences>) => {
     if (preferencePendingRef.current) return false
     preferencePendingRef.current = true; setPreferencePending(true); setPreferenceError(null)

@@ -131,8 +131,8 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       onEdgeClick={(_event, edge) => callbacks.current.onInspect(edge.id)}
       onSelectionEnd={() => { const id = editor.store.getState().selectedIds[0]; if (id) callbacks.current.onInspect(id) }}
       onNodeContextMenu={(event, node) => { event.preventDefault(); if (node.type === 'nodus') menu.current?.open(node.id) }}
-      onConnectStart={(_event, parameters) => { if (parameters.nodeId && parameters.handleType === 'source') editor.beginConnection(parameters.nodeId, false) }}
-      onConnectEnd={(_event, state) => {
+      onConnectStart={(_event: unknown, parameters: { nodeId: string | null; handleType: string | null }) => { if (parameters.nodeId && parameters.handleType === 'source') editor.beginConnection(parameters.nodeId, false) }}
+      onConnectEnd={(_event: unknown, state: { isValid: boolean | null }) => {
         const current = editor.store.getState(); const source = current.connectSource; const target = current.connectTarget
         if (!state.isValid && source && target) void connect({ source, target })
         else editor.clearConnection()

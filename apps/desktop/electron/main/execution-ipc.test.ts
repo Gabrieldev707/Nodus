@@ -15,6 +15,7 @@ describe('EV8 execution IPC', () => {
       note: vi.fn(() => ({ config: null, items: [] })), configureNote: vi.fn(), transitionItem: vi.fn(), previewItem: vi.fn(() => ({ previewId })), executeItem: vi.fn(),
       previewRun: vi.fn(() => ({ previewId })), startRun: vi.fn(() => ({ runId })), runDetail: vi.fn(() => ({ run: { id: runId } })),
       runDiff: vi.fn(() => 'diff --git a/file b/file'), formatRunResult: vi.fn(() => 'Completed Run'),
+      addResultToConversation: vi.fn(() => ({ id: 'local-result-source' })),
     }
     const dispose = registerExecutionIpc(ipc, service, event => event === 'trusted')
     expect([...handlers.keys()].sort()).toEqual(Object.values(executionIpcChannels).sort())
@@ -34,6 +35,10 @@ describe('EV8 execution IPC', () => {
     expect(handlers.get(executionIpcChannels.runDiff)!('trusted', { projectId, runId })).toBe('diff --git a/file b/file')
     expect(handlers.get(executionIpcChannels.formatRunResult)!('trusted', { projectId, runId })).toBe('Completed Run')
     expect(() => handlers.get(executionIpcChannels.runDetail)!('untrusted', { projectId, runId })).toThrow('Untrusted execution IPC sender')
+    expect(() => handlers.get(executionIpcChannels.addResult)!('untrusted', { projectId, runId, nodeId: noteId })).toThrow('Untrusted execution IPC sender')
+    expect(() => handlers.get(executionIpcChannels.addResult)!('trusted', { projectId, runId, nodeId: '../escape' })).toThrow('Invalid execution input')
+    expect(handlers.get(executionIpcChannels.addResult)!('trusted', { projectId, runId, nodeId: noteId })).toEqual({ id: 'local-result-source' })
+    expect(service.addResultToConversation).toHaveBeenCalledWith(projectId, runId, noteId)
     dispose()
     expect(handlers.size).toBe(0)
   })

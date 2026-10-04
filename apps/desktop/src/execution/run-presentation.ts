@@ -5,7 +5,7 @@ import type { Command } from '../navigation/command-registry.js'
 
 export type ExecutionCatalog = readonly Readonly<{ capabilities: AdapterCapabilities; availability: AvailabilityResult | null }>[]
 export type RunAction = 'VIEW_DIFF' | 'OPEN_FILES' | 'OPEN_TERMINAL' | 'VIEW_LOG' | 'CONTINUE_IN_CONVERSATION' | 'STOP'
-export type PrimaryExecutorId = 'codex' | 'claude' | 'api'
+export type PrimaryExecutorId = 'codex' | 'claude' | 'shell' | 'api'
 export interface ExecutorChoice {
   readonly id: PrimaryExecutorId
   readonly label: string
@@ -24,7 +24,7 @@ export function choosePrimaryProfile(profiles: readonly ExecutionProfile[], exec
 
 export function executorChoices(profiles: readonly ExecutionProfile[], catalog: ExecutionCatalog): readonly ExecutorChoice[] {
   const adapters = new Map(catalog.map(item => [item.capabilities.adapterId, item]))
-  const cliChoice = (id: 'codex' | 'claude', label: string, provider: string): ExecutorChoice => {
+  const cliChoice = (id: 'codex' | 'claude' | 'shell', label: string, provider: string): ExecutorChoice => {
     const descriptor = adapters.get(id)
     const profile = choosePrimaryProfile(profiles, id)
     const available = Boolean(profile && descriptor && descriptor.availability?.available !== false)
@@ -38,6 +38,7 @@ export function executorChoices(profiles: readonly ExecutionProfile[], catalog: 
   return [
     cliChoice('codex', 'Codex', 'OpenAI'),
     cliChoice('claude', 'Claude Code', 'Anthropic'),
+    ...(profiles.some(profile => profile.executorId === 'shell') ? [cliChoice('shell', 'Terminal', 'Local shell')] : []),
     { id: 'api', label: 'API', provider: 'Configure provider', state: 'CONFIGURE', profileId: null, unavailableReason: 'Direct API execution is not configured. No provider request will be sent.' },
   ]
 }
@@ -54,6 +55,13 @@ export function availableAiProfiles(profiles: readonly ExecutionProfile[], catal
     if (!descriptor || descriptor.availability?.available === false) return []
     return [{ profile, label: descriptor.capabilities.label, capabilities: descriptor.capabilities }]
   })
+}
+
+export function availableRunProfiles(profiles: readonly ExecutionProfile[], catalog: ExecutionCatalog) {
+  return [...availableAiProfiles(profiles, catalog), ...profiles.flatMap(profile => {
+    const descriptor = catalog.find(item => item.capabilities.adapterId === 'shell')
+    return profile.executorId === 'shell' && descriptor?.availability?.available ? [{ profile, label: 'Terminal', capabilities: descriptor.capabilities }] : []
+  })]
 }
 
 const labels = {

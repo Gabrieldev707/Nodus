@@ -1,0 +1,1060 @@
+{
+  "status": "BLOCKED",
+  "command": "eslint . --max-warnings=0",
+  "rawRootParsingErrors": 1441,
+  "isolatedConfigErrors": 186,
+  "isolatedConfigFailingFiles": 17,
+  "allFailingFilesUntouched": true,
+  "failures": [
+    {
+      "file": "apps/desktop/scripts/ev12-canonical-native-startup-control.mjs",
+      "errors": 3,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 68,
+          "ruleId": "no-useless-assignment",
+          "message": "The value assigned to 'page' is not used in subsequent statements."
+        },
+        {
+          "line": 73,
+          "ruleId": "no-useless-assignment",
+          "message": "The value assigned to 'exitCodeBeforeClose' is not used in subsequent statements."
+        },
+        {
+          "line": 74,
+          "ruleId": "no-useless-assignment",
+          "message": "The value assigned to 'exitCodeAfterClose' is not used in subsequent statements."
+        }
+      ]
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "errors": 7,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'URL' is not defined."
+        },
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'URL' is not defined."
+        },
+        {
+          "line": 36,
+          "ruleId": "no-useless-assignment",
+          "message": "The value assigned to 'page' is not used in subsequent statements."
+        },
+        {
+          "line": 46,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 64,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 67,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 68,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs",
+      "errors": 1,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 96,
+          "ruleId": "no-undef",
+          "message": "'URL' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-path-safety-junction.mjs",
+      "errors": 1,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 1,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'document' is defined but never used."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "errors": 8,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 1,
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "message": "A `require()` style import is forbidden."
+        },
+        {
+          "line": 1,
+          "ruleId": "no-undef",
+          "message": "'require' is not defined."
+        },
+        {
+          "line": 2,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 3,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 6,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "errors": 8,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 1,
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "message": "A `require()` style import is forbidden."
+        },
+        {
+          "line": 1,
+          "ruleId": "no-undef",
+          "message": "'require' is not defined."
+        },
+        {
+          "line": 2,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 3,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 6,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "errors": 8,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 1,
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "message": "A `require()` style import is forbidden."
+        },
+        {
+          "line": 1,
+          "ruleId": "no-undef",
+          "message": "'require' is not defined."
+        },
+        {
+          "line": 2,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 3,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 6,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "errors": 8,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 1,
+          "ruleId": "@typescript-eslint/no-require-imports",
+          "message": "A `require()` style import is forbidden."
+        },
+        {
+          "line": 1,
+          "ruleId": "no-undef",
+          "message": "'require' is not defined."
+        },
+        {
+          "line": 2,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 3,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 6,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "errors": 19,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 4,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 4,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 10,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 11,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 13,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 13,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "errors": 18,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 7,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'projectId' is assigned a value but never used."
+        },
+        {
+          "line": 7,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'sha' is assigned a value but never used."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 12,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'human' is assigned a value but never used."
+        },
+        {
+          "line": 20,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 20,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 21,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 21,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 22,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 23,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 23,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "errors": 22,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 7,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 15,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 15,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 18,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 20,
+          "ruleId": "no-undef",
+          "message": "'Event' is not defined."
+        },
+        {
+          "line": 20,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 20,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 26,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 26,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 27,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 27,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 28,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 29,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 29,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 29,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 31,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 31,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "errors": 22,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 7,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'projectId' is assigned a value but never used."
+        },
+        {
+          "line": 7,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'sha' is assigned a value but never used."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 12,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'human' is assigned a value but never used."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'matchMedia' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'innerWidth' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'innerWidth' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'innerHeight' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'matchMedia' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'innerWidth' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'innerWidth' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'innerHeight' is not defined."
+        },
+        {
+          "line": 20,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 20,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "errors": 26,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 7,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'sha' is assigned a value but never used."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 12,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'human' is assigned a value but never used."
+        },
+        {
+          "line": 19,
+          "ruleId": "no-undef",
+          "message": "'performance' is not defined."
+        },
+        {
+          "line": 19,
+          "ruleId": "no-undef",
+          "message": "'performance' is not defined."
+        },
+        {
+          "line": 21,
+          "ruleId": "no-undef",
+          "message": "'performance' is not defined."
+        },
+        {
+          "line": 21,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 21,
+          "ruleId": "no-undef",
+          "message": "'performance' is not defined."
+        },
+        {
+          "line": 21,
+          "ruleId": "no-undef",
+          "message": "'performance' is not defined."
+        },
+        {
+          "line": 21,
+          "ruleId": "no-undef",
+          "message": "'performance' is not defined."
+        },
+        {
+          "line": 23,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 23,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 24,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'matchMedia' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'innerWidth' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'innerWidth' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'innerHeight' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'matchMedia' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 28,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 28,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "errors": 25,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 5,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 7,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 8,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'sha' is assigned a value but never used."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'document' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 10,
+          "ruleId": "@typescript-eslint/no-unused-vars",
+          "message": "'openFocus' is assigned a value but never used."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 18,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 19,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 19,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 20,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 21,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 22,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 22,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 23,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 23,
+          "ruleId": "no-undef",
+          "message": "'window' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 25,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/pending-worker.mjs",
+      "errors": 4,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 1,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 1,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 1,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        },
+        {
+          "line": 1,
+          "ruleId": "no-undef",
+          "message": "'setInterval' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/validation-build.mjs",
+      "errors": 5,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 9,
+          "ruleId": "no-undef",
+          "message": "'process' is not defined."
+        },
+        {
+          "line": 17,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        }
+      ]
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/validation-dependency-links.mjs",
+      "errors": 1,
+      "warnings": 0,
+      "messages": [
+        {
+          "line": 2,
+          "ruleId": "no-undef",
+          "message": "'console' is not defined."
+        }
+      ]
+    }
+  ],
+  "temporaryConfig": "Pre-existing .tmp/v3-eol-GQr4bR copies create ambiguous tsconfigRootDir. Nothing was deleted, relocated or weakened."
+}

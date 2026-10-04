@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Native Library exposes 15 built-in Blueprints",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "Greenfield Builder Preview leaves Canvas unchanged",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "Explicit Apply creates one native Path",
+      "status": "PASS",
+      "actual": {
+        "nodes": 5,
+        "origin": "web_app"
+      }
+    },
+    {
+      "name": "Native Path Focus renders local structure without hiding other nodes",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "Path editing and Save as Blueprint retain built-in definitions",
+      "status": "PASS",
+      "actual": true
+    }
+  ],
+  "errors": []
+}

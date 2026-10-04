@@ -23,7 +23,7 @@ const snapshot: ContextSnapshot = {
   manifest: { version: 1, createdAt: now, serializationSha256: 'b'.repeat(64), items: [{ id: 'source-1', sourceType: 'FILE', origin: 'workspace', pathOrUrl: 'src/app.ts', gitRevision: null, selectedRange: null, capturedAt: now, sha256: 'a'.repeat(64), bytes: 22, trust: 'TRUSTED', inclusionReason: 'EXPLICIT_SELECTION' }] },
 }
 
-function fixture() {
+function fixture(options: { authorize?: () => Promise<void>; clock?: () => string; profile?: () => RunExecutionConfigSnapshot } = {}) {
   const runs = new Map<string, Run>()
   const results = new Map<string, RunResult>()
   let available = true
@@ -31,14 +31,14 @@ function fixture() {
   const completion = new Promise<void>(resolve => { release = resolve })
   const session: TerminalSession = { id: sessionId, projectId, nodeId: null, status: 'CREATED', cwd: 'C:\\workspace', processId: null, logPath: null, createdAt: now, updatedAt: now }
   const service = new StructuredRunService({
-    clock: () => now,
+    clock: options.clock ?? (() => now),
     createId: (() => { const ids = ['preview-1', handoffId]; return () => ids.shift() ?? 'generated' })(),
-    profileSnapshot: async id => { expect(id).toBe(profileId); return config },
+    profileSnapshot: async id => { expect(id).toBe(profileId); return options.profile?.() ?? config },
     profileName: id => id === profileId ? 'Deep Work' : null,
     adapterDescriptor: async id => id === 'claude' ? { available, label: 'Claude Code' } : null,
     createHandoff: async input => ({ handoff: { id: handoffId, projectId, source: input.source, destination: input.destination, instruction: input.instruction, status: 'READY', createdAt: now, sentAt: null, metadata: {} } as Handoff, snapshot }),
     createSession: async () => session,
-    authorize: async () => undefined,
+    authorize: options.authorize ?? (async () => undefined),
     execute: async (_executorId, input) => {
       const run: Run = { id: runId, projectId, terminalSessionId: sessionId, handoffId, adapterId: 'claude', status: 'CREATED', startedAt: null, completedAt: null, exitCode: null, logPath: 'terminal.log', metadata: {}, executionConfig: config, createdAt: now, updatedAt: now }
       runs.set(run.id, run)
@@ -84,6 +84,20 @@ describe('StructuredRunService', () => {
     setAvailable(false)
 
     await expect(service.start({ projectId, previewId: preview.previewId })).rejects.toThrow('Claude Code is unavailable')
+    expect(service.detail(projectId, runId)).toBeNull()
+  })
+  it('rejects a profile changed while the user is resolving ASK', async () => {
+    let current = config
+    const { service } = fixture({ profile: () => current, authorize: async () => { current = { ...config, profileVersion: config.profileVersion + 1 } } })
+    const preview = await service.preview({ projectId, profileId, instruction: 'Review', source: { kind: 'PROJECT', id: projectId }, snapshot, workspacePath: 'C:\\workspace' })
+    await expect(service.start({ projectId, previewId: preview.previewId })).rejects.toThrow('changed while awaiting permission')
+    expect(service.detail(projectId, runId)).toBeNull()
+  })
+  it('rejects a preview that expires while the user is resolving ASK', async () => {
+    let current = now
+    const { service } = fixture({ clock: () => current, authorize: async () => { current = '2026-09-28T12:11:00.000Z' } })
+    const preview = await service.preview({ projectId, profileId, instruction: 'Review', source: { kind: 'PROJECT', id: projectId }, snapshot, workspacePath: 'C:\\workspace' })
+    await expect(service.start({ projectId, previewId: preview.previewId })).rejects.toThrow('expired while awaiting permission')
     expect(service.detail(projectId, runId)).toBeNull()
   })
 })

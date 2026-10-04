@@ -1,9 +1,10 @@
-import type { StructuredRunHandle, StructuredRunSource } from '@nodus/orchestration'
-import { useEffect, useMemo, useState } from 'react'
+import type { StructuredRunHandle, StructuredRunSource, StructuredRunPreview } from '@nodus/orchestration'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
+import { PermissionRequests } from '../permissions/PermissionCenter.js'
 import { ExecutorGlyph } from '../icons.js'
-import { availableAiProfiles, executorChoices, type ExecutionCatalog, type PrimaryExecutorId } from './run-presentation.js'
+import { availableRunProfiles, executorChoices, type ExecutionCatalog, type PrimaryExecutorId } from './run-presentation.js'
 
 export interface ExecuteWithSource {
   /** UI-only completion ownership; never part of the execution source sent to IPC. */
@@ -26,7 +27,9 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
   const [instruction, setInstruction] = useState(request.instruction)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const options = useMemo(() => availableAiProfiles(profiles, catalog), [profiles, catalog])
+  const [preview, setPreview] = useState<StructuredRunPreview | null>(null)
+  const starting = useRef(false)
+  const options = useMemo(() => availableRunProfiles(profiles, catalog), [profiles, catalog])
   const choices = useMemo(() => executorChoices(profiles, catalog), [profiles, catalog])
   const compatibleProfiles = options.filter(item => item.profile.executorId === executorId)
   const selected = options.find(item => item.profile.id === profileId)
@@ -46,25 +49,33 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
 
   const chooseExecutor = (value: PrimaryExecutorId) => {
     const choice = choices.find(item => item.id === value)
-    setExecutorId(value); setProfileId(choice?.profileId ?? ''); setError(choice?.unavailableReason ?? null)
+    setPreview(null); setExecutorId(value); setProfileId(choice?.profileId ?? ''); setError(choice?.unavailableReason ?? null)
   }
-  const start = async () => {
+  const prepare = async () => {
     if (!window.nodus || !profileId || !instruction.trim()) return
     setPending(true); setError(null)
     try {
-      const preview = await window.nodus.execution.previewRun({ projectId, profileId, source: request.source, instruction })
-      onStarted(await window.nodus.execution.startRun(projectId, preview.previewId)); onClose()
+      setPreview(await window.nodus.execution.previewRun({ projectId, profileId, source: request.source, instruction }))
     }
     catch (cause) { setError(cause instanceof Error ? cause.message : 'Run could not be started') }
     finally { setPending(false) }
+  }
+  const start = async () => {
+    if (!window.nodus || !preview || starting.current) return
+    starting.current = true; setPending(true); setError(null)
+    try { onStarted(await window.nodus.execution.startRun(projectId, preview.previewId)); onClose() }
+    catch (cause) { setPreview(null); setError(cause instanceof Error ? cause.message : 'Run could not start; prepare a new preview') }
+    finally { starting.current = false; setPending(false) }
   }
 
   return <NavigationDialog title="Execute with..." onClose={() => { if (!pending) onClose() }}>
     <p className="run-launcher__source">Context source: <strong>{request.label}</strong></p>
     <div className="executor-card-grid" aria-label="Choose an executor">{choices.map(choice => <button aria-pressed={executorId === choice.id} className="executor-card" data-state={choice.state} disabled={pending} key={choice.id} onClick={() => chooseExecutor(choice.id)} type="button"><ExecutorGlyph executor={choice.id} size={24} /><strong>{choice.label}</strong><span>{choice.provider}</span>{choice.state === 'UNAVAILABLE' ? <small>Unavailable</small> : null}</button>)}</div>
-    <label className="run-launcher__instruction">Instruction<textarea aria-label="Run instruction" disabled={pending || request.source.kind === 'HANDOFF'} value={instruction} onChange={event => setInstruction(event.target.value)} /></label>
-    {selected ? <details className="run-launcher__advanced"><summary>Advanced</summary><label>Execution Profile<select aria-label="Run profile" disabled={pending} value={profileId} onChange={event => setProfileId(event.target.value)}>{compatibleProfiles.map(item => <option key={item.profile.id} value={item.profile.id}>{item.profile.name}</option>)}</select></label><dl className="run-launcher__summary"><div><dt>Model</dt><dd>{selected.profile.model ?? 'CLI default'}</dd></div><div><dt>Scope</dt><dd>Current project workspace</dd></div><div><dt>Permissions</dt><dd>{selected.profile.permissionMode ?? 'Profile default'}</dd></div></dl></details> : null}
-    <button className="inspector-primary" disabled={pending || !profileId || !instruction.trim()} onClick={() => void start()} type="button">{pending ? 'Starting...' : `Run with ${choices.find(choice => choice.id === executorId)?.label ?? 'executor'}`}</button>
+    <label className="run-launcher__instruction">Instruction<textarea aria-label="Run instruction" disabled={pending || request.source.kind === 'HANDOFF'} value={instruction} onChange={event => { setPreview(null); setInstruction(event.target.value) }} /></label>
+    {selected ? <details className="run-launcher__advanced"><summary>Advanced</summary><label>Execution Profile<select aria-label="Run profile" disabled={pending} value={profileId} onChange={event => { setPreview(null); setProfileId(event.target.value) }}>{compatibleProfiles.map(item => <option key={item.profile.id} value={item.profile.id}>{item.profile.name}</option>)}</select></label><dl className="run-launcher__summary"><div><dt>Model</dt><dd>{selected.profile.model ?? 'CLI default'}</dd></div><div><dt>Scope</dt><dd>Current project workspace</dd></div><div><dt>Permissions</dt><dd>{selected.profile.permissionMode ?? 'Profile default'}</dd></div></dl></details> : null}
+    {preview ? <section className="execution-preview" aria-label="Handoff Preview"><h3>Review before Run</h3><p>Target: {preview.executorLabel} · {preview.profileName}</p><p>Working directory: <code>{preview.scope.workspacePath}</code></p><p>Included: {preview.context.itemCount} items · {preview.context.bytes} bytes · {preview.context.estimatedTokens} estimated tokens</p><ul>{preview.snapshot.manifest.items.map(item => <li key={item.contextItemId}>{item.sourceType} · {item.pathOrUrl ?? item.sourceId} · {item.inclusionReason}</li>)}</ul><details><summary>Excluded context</summary><p>All other project files, conversations, provider history and private integration content are outside this snapshot. The executor still has the workspace access defined by the selected Profile.</p><ul>{preview.excluded.map((item, index) => <li key={index}>{item.label} · {item.reason}</li>)}</ul></details><details open><summary>Exact compiled payload</summary><pre tabIndex={0}>{preview.snapshot.serialization}</pre></details><details><summary>Manifest and integrity hash</summary><pre>{JSON.stringify(preview.snapshot.manifest, null, 2)}</pre></details><p>Instruction: {preview.instruction}</p><p>{executorId === 'shell' ? 'Terminal runs the instruction as a shell command. Context is provided through NODUS_HANDOFF_CONTEXT.' : 'The official executor receives this instruction and compiled context.'}</p><button type="button" disabled={pending} onClick={() => void start()}>{pending ? 'Starting...' : `Run with ${preview.executorLabel}`}</button><button type="button" disabled={pending} onClick={() => setPreview(null)}>Back</button></section> : <button className="inspector-primary" disabled={pending || !profileId || !instruction.trim()} onClick={() => void prepare()} type="button">{pending ? 'Preparing...' : 'Preview Handoff'}</button>}
+    <button type="button" disabled={pending} onClick={onClose}>Cancel</button>
+    {pending && preview ? <PermissionRequests projectId={projectId} compact /> : null}
     {error ? <p className="inspector-error" role="alert">{error}</p> : null}
   </NavigationDialog>
 }

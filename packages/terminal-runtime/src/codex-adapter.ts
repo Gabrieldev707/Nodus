@@ -40,6 +40,11 @@ function environment(): Record<string, string> {
 
 export async function resolveCodexLaunch(): Promise<CodexLaunch> {
   if (process.platform !== 'win32') return { file: 'codex', argsPrefix: [] }
+  try {
+    const native = await executeFile('where.exe', ['codex.exe'], { encoding: 'utf8', windowsHide: true, timeout: 5_000 })
+    const file = native.stdout.split(/\r?\n/u).find(Boolean)
+    if (file) return { file, argsPrefix: [] }
+  } catch { /* Official npm distribution remains a supported fallback. */ }
   const located = await executeFile('where.exe', ['codex.cmd'], { encoding: 'utf8', windowsHide: true, timeout: 5_000 })
   const shim = located.stdout.split(/\r?\n/u).find(Boolean)
   if (!shim) throw new Error('Codex CLI shim was not found on PATH')
