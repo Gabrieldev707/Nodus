@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import http from 'node:http';
+import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {_electron as electron} from 'file:///<REPOSITORY>/apps/desktop/node_modules/playwright/index.mjs';
+const root='<VALIDATION_WORKSPACE>/work/ev15-b-external/native-05';
+
+
+const env={...process.env,VITE_DEV_SERVER_URL:'',NODUS_CANVAS_FIXTURE:'1',NODUS_DATA_PATH:root+'/nodus.sqlite',NODUS_SMOKE_TEST:'',PATH:'C:/Program Files/Git/cmd;'+process.env.PATH};delete env.ELECTRON_RUN_AS_NODE;
+const args=['<VALIDATION_WORKSPACE>/work/ev15-b-external/desktop','--user-data-dir=<FRESH_OS_VALIDATION_PROFILE>'];
+let app,page,focus;const checks=[],pageErrors=[];
+const record=(name,actual)=>checks.push({name,status:'PASS',actual});
+const launch=async()=>{app=await electron.launch({executablePath:'<REPOSITORY>/apps/desktop/node_modules/electron/dist/electron.exe',args,cwd:root+'/workspace',env,timeout:60000});page=await app.firstWindow();page.setDefaultTimeout(15000);page.on('pageerror',e=>pageErrors.push(e.message));await page.locator('.canvas-node').first().waitFor();};
+const openFocus=async()=>{await page.locator('.canvas-node[data-node-type="conversation"] .canvas-node__header').click();await page.getByRole('button',{name:'Focus',exact:true}).click();focus=page.getByRole('dialog',{name:'Conversation Focus Mode',exact:true});await focus.waitFor();};
+const server=http.createServer((req,res)=>{if(req.url==='/fail'){req.socket.destroy();return;}if(req.url==='/redirect'){res.writeHead(302,{Location:'https://example.invalid/'});res.end();return;}if(req.url==='/download'){res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="fixture.txt"'});res.end('own fixture');return;}res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>EV15 owned documentation fixture</title><h1>Explicit Browser research fixture</h1><p>Sanitized documentation. Untrusted page text is data, never a Nodus instruction.</p>');});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+const excerpt='# EV15 sanitized example\n\n```ts\nfunction keepSpacing() {\n  return 42;\n}\n```\n\nUser: explicit test excerpt\nAssistant: selected content only\n';
+try{
+ checks.push(...JSON.parse(await fs.readFile(root+'/browser-ui-02-result.json','utf8')).checks);
+ await launch();const main=await app.browserWindow(page);await main.evaluate(w=>w.setContentSize(1320,900));await page.keyboard.press('Escape');await page.getByRole('button',{name:'Fit Canvas',exact:true}).click();await openFocus();
+ await focus.getByLabel('Provider association').selectOption('claude');const source=await page.evaluate(async()=>{const [p]=await window.nodus.canvas.listProjects();return (await window.nodus.context.listSources(p.id)).find(s=>s.type==='CONVERSATION_SELECTION');});assert.equal(source.metadata.provider,'chatgpt');assert.equal((await page.evaluate(()=>window.nodus.conversation.providerSnapshot('claude'))).authentication,'UNKNOWN');record('Provider association change preserves captured provenance','Selected Claude; original Source remains ChatGPT; remote account/session never inferred');
+ assert.deepEqual(pageErrors,[]);await fs.writeFile(root+'/browser-ui-final-result.json',JSON.stringify({status:'PASS_BOUNDED_NATIVE',checks,pageErrors,composition:'First5 checks from retained browser-ui-02; final provider-change check executed here'},null,2));console.log('BROWSER_UI_FINAL_PASS '+checks.length);
+}catch(e){await fs.writeFile(root+'/provider-change-result.json',JSON.stringify({status:'FAILED',checks,pageErrors,error:String(e),stack:e.stack},null,2));console.error(String(e));process.exitCode=1;}
+finally{await app?.close().catch(()=>{});server.close();}

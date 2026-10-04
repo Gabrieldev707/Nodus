@@ -1,5 +1,11 @@
 export const providerIds = ['chatgpt', 'claude', 'gemini'] as const
 export type ProviderId = typeof providerIds[number]
+export interface ProviderExternalState {
+  provider: ProviderId
+  status: 'LOCAL_ONLY' | 'PROVIDER_EXTERNAL' | 'PROVIDER_UNAVAILABLE'
+  authentication: 'UNKNOWN'
+  remoteSessionId: null
+}
 export type ProviderPageStatus = 'CLOSED' | 'LOADING' | 'PAGE_OPEN' | 'UNAVAILABLE'
 export interface ProviderSurfaceState {
   provider: ProviderId

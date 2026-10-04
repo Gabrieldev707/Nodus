@@ -10,6 +10,7 @@ import { configurationText, nodeTabs, previewDiagram, previewFiles, previewNote,
 import { ProviderSurfaceControls } from './ProviderSurfaceControls.js'
 import { useDiagramFocus } from '../diagram/DiagramFocusContext.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
+import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 import { SourcePanel } from '../context/SourcePanel.js'
 import { ContextHandoff } from '../context/ContextHandoff.js'
 
@@ -96,6 +97,7 @@ function TruthPanel({ title, text }: { title: string; text: string }) {
 
 function ConversationSurface({ id, data, active, destinations, focus }: { id: string; data: NodusNodeData; active: string; destinations: readonly NodeDestination[]; focus: boolean }) {
   const continuity = useSessionContext()
+  const overlayActive = useSpatialNavigation()?.overlayActive ?? false
   const configuredProvider = configurationText(data.configuration, 'providerId', '')
   const [initialDraft] = useState(() => continuity?.getVisual()?.conversationDrafts[id])
   const [provider, setProvider] = useState(initialDraft?.providerId || configuredProvider || 'manual')
@@ -107,6 +109,24 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   const [contextOpen, setContextOpen] = useState(false)
+  const [localActivity, setLocalActivity] = useState({ sources: 0, handoffs: 0, capturedAt: '' })
+  useEffect(() => {
+    if (focus || overlayActive) return
+    const draft = continuity?.getVisual()?.conversationDrafts[id]
+    if (draft) { setProvider(draft.providerId); setSelection(draft.selection); setInstruction(draft.instruction); setDestinationId(draft.destinationId) }
+  }, [continuity, focus, id, overlayActive])
+  useEffect(() => {
+    if (!window.nodus || focus || overlayActive) return
+    let current = true
+    void Promise.all([window.nodus.context.listSources(data.projectId), window.nodus.context.listHandoffs(data.projectId), window.nodus.canvas.snapshot(data.projectId)]).then(([sources, handoffs, canvas]) => {
+      const localSources = sources.filter(source => source.type === 'CONVERSATION_SELECTION' && source.locator.reference?.startsWith(`${id}:`))
+      const linked = new Set(canvas.connections.filter(connection => connection.sourceNodeId === id || connection.targetNodeId === id).map(connection => connection.lastHandoffId))
+      const localHandoffs = handoffs.filter(handoff => linked.has(handoff.id) && handoff.source.kind === 'CONVERSATION')
+      const capturedAt = [...localSources, ...localHandoffs].map(item => item.createdAt).sort().at(-1) ?? ''
+      if (current) setLocalActivity({ sources: localSources.length, handoffs: localHandoffs.length, capturedAt })
+    }, () => { if (current) setError('Local capture indicators unavailable. Your draft is preserved.') })
+    return () => { current = false }
+  }, [data.projectId, focus, id, overlayActive, receipt, sourceReceipt])
   useEffect(() => { if (!destinations.some(item => item.id === destinationId)) setDestinationId(destinations[0]?.id ?? '') }, [destinationId, destinations])
   useEffect(() => {
     const activeContinuity = continuity; const visual = activeContinuity?.getVisual(); if (!visual || !activeContinuity) return
@@ -130,17 +150,17 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       if (!window.nodus || !selection.trim()) return
       setPending(true); setError(null)
       try {
-        const source = await window.nodus.context.createSource({ projectId: data.projectId, type: 'CONVERSATION_SELECTION', origin: 'conversation', locator: { reference: `${id}:${crypto.randomUUID()}` }, metadata: { provider, captureMethod: 'EXPLICIT_USER_PASTE', capturedAt: new Date().toISOString(), sourceVersion: 1, remoteSessionId: null }, content: selection, selected: true })
+        const source = await window.nodus.context.createSource({ projectId: data.projectId, type: 'CONVERSATION_SELECTION', origin: 'conversation', locator: { reference: `${id}:${crypto.randomUUID()}` }, metadata: { provider, conversationNodeId: id, selectionRange: null, captureMethod: 'EXPLICIT_USER_PASTE', capturedAt: new Date().toISOString(), sourceVersion: 1, remoteSessionId: null }, content: selection, selected: true })
         setSourceReceipt(source.id)
       } catch { setError('Selection could not be added as a Source. Nothing was sent.') }
       finally { setPending(false) }
     }
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
-        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{configuredProvider || 'Conversation'}</strong><small>Local selected excerpt · not live provider history</small></span></span>
+        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? 'Conversation' : provider}</strong><small>LOCAL CONTENT · provider conversation stays in your browser</small></span></span>
         <button type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />Capture settings</button>
       </header>
-      <label className="conversation-provider-choice">Provider<select aria-label="Provider page" value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">Local capture only</option><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini · public page only</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} · local label only</option> : null}</select></label>
+      <label className="conversation-provider-choice">Provider<select aria-label="Provider association" value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">Local capture only</option><option value="chatgpt">ChatGPT · external browser</option><option value="claude">Claude · external browser</option><option value="gemini">Gemini · external browser</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} · local label only</option> : null}</select></label>
       <ProviderSurfaceControls provider={provider} />
       {contextOpen ? <aside className="conversation-focus__context" id={`conversation-context-${id}`} aria-label="Conversation capture settings">
         <label><span>Instruction</span><input aria-label="Conversation capture instruction" onChange={event => setInstruction(event.target.value)} value={instruction} /></label>
@@ -154,17 +174,16 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       <footer className="conversation-focus__composer">
         <button type="button" className="conversation-focus__context-button" aria-label="Open capture settings" aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>Context</span></button>
         <textarea aria-label="Explicit conversation selection" onChange={event => setSelection(event.target.value)} placeholder="Paste a selected conversation excerpt…" rows={2} value={selection} />
-        <button type="button" disabled={pending || !selection.trim()} onClick={() => void navigator.clipboard.writeText(selection)}>Copy excerpt</button>
+        <button type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError('Copy failed. Your excerpt remains local; select it to copy manually.')) }}>Copy excerpt</button>
         <button type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>Use as Source</button>
-        <button className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label="Capture selection" title="Capture selection"><ArrowUp size={16} /><span>Capture</span></button>
+        <button className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label="Add to Handoff" title="Add to Handoff"><ArrowUp size={16} /><span>Add to Handoff</span></button>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
     </section>
   }
-  return <div className="node-conversation nodrag nopan nowheel" onClick={event => event.stopPropagation()}><div className="node-provider"><MessageSquareText size={18} /><span><strong>{configuredProvider || 'No provider linked'}</strong><small>{receipt ? 'Explicit capture ready' : 'No explicit capture'}</small></span></div>
-    <ProviderSurfaceControls provider={provider} compact />
-    <p className="node-muted">{selection ? `LOCAL_CAPTURE · ${selection.length} characters` : 'LOCAL_CAPTURE · no excerpt saved'}</p>
-    <small>Open Focus to paste, review and capture an excerpt.</small>
+  return <div className="node-conversation nodrag nopan nowheel" onClick={event => event.stopPropagation()}><div className="node-provider"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? 'Local conversation' : provider}</strong><small>{provider === 'manual' ? 'LOCAL_ONLY' : 'EXTERNAL_PROVIDER'} · {localActivity.capturedAt ? 'local capture' : 'local draft'}</small></span></div>
+    <small className="node-conversation__activity">Sources {localActivity.sources} · Handoff links {localActivity.handoffs}</small>
+    {localActivity.capturedAt ? <small title={localActivity.capturedAt}>Local capture {new Date(localActivity.capturedAt).toLocaleString()}</small> : null}
     {error ? <small className="node-visual-error">{error}</small> : null}
   </div>
 }
@@ -214,7 +233,7 @@ export function NodeVisualSurface({ id, data, destinations, selected, status, va
         : data.nodeType === 'FILES' ? <><Folder size={18} /><span>workspace explorer</span></>
           : data.nodeType === 'DIAGRAM' ? <><Network size={18} /><span>structured canvas</span></>
             : <><Globe2 size={18} /><span>isolated browser</span></>
-  if (!selected) return <div className={`node-silhouette node-silhouette--${data.nodeType.toLowerCase()}`}>{silhouette}<small>{status.toLowerCase()}</small></div>
+  if (!selected && data.nodeType !== 'CONVERSATION') return <div className={`node-silhouette node-silhouette--${data.nodeType.toLowerCase()}`}>{silhouette}<small>{status.toLowerCase()}</small></div>
   return <section className={`node-visual node-visual--${data.nodeType.toLowerCase()}${variant === 'focus' ? ' node-visual--focus' : ''}`} data-node-visual={data.nodeType}>
     <Tabs type={data.nodeType} active={active} onChange={setActive} prefix={tabId} />
     <div className="node-visual__content" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-tab-${nodeTabs(data.nodeType).indexOf(active)}`}>

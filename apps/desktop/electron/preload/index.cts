@@ -54,8 +54,6 @@ const terminal = Object.freeze({
 const conversation = Object.freeze({ capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
   providerSnapshot: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:snapshot', provider),
   openProvider: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:open', provider),
-  closeProvider: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:close', provider),
-  resetProvider: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:reset', provider),
 })
 
 const context = Object.freeze({

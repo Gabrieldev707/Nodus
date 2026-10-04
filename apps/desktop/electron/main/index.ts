@@ -1,5 +1,5 @@
 import { createCoreApplication, type CoreApplication } from '@nodus/core'
-import { app, BrowserWindow, dialog, ipcMain, Notification, type IpcMainInvokeEvent } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, Notification, shell, type IpcMainInvokeEvent } from 'electron'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { tmpdir } from 'node:os'
@@ -16,7 +16,7 @@ import { ensureCanvasFixture } from './canvas-fixture.js'
 import { registerContextIpc } from './context-ipc.js'
 import { registerBrowserIpc } from './browser-ipc.js'
 import { ElectronBrowserRuntime } from './browser-runtime.js'
-import { ProviderSurfaceRuntime } from './provider-surface-runtime.js'
+import { ProviderExternalRuntime } from './provider-external-runtime.js'
 import { registerProviderSurfaceIpc } from './provider-surface-ipc.js'
 import { registerUsageIpc } from './usage-ipc.js'
 import { registerAppearanceIpc } from './appearance-ipc.js'
@@ -41,7 +41,7 @@ let core: CoreApplication | null = null
 let mainWindow: BrowserWindow | null = null
 let shutdownComplete = false
 let shutdownStarted = false
-const providerSurfaceRuntime = new ProviderSurfaceRuntime()
+const providerSurfaceRuntime = new ProviderExternalRuntime(url => shell.openExternal(url, { activate: true }))
 let disposeProviderSurfaceIpc: (() => void) | null = null
 
 function ev12FixtureDialogPath(key: 'NODUS_EV12_EXPORT_PATH' | 'NODUS_EV12_IMPORT_PATH' | 'NODUS_EV12_WORKSPACE_PATH'): string | null {
@@ -198,10 +198,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
     capture: (input) => requireCore().conversationNodes.capture(input),
   }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeProviderSurfaceIpc?.()
-  disposeProviderSurfaceIpc = registerProviderSurfaceIpc(ipcMain, providerSurfaceRuntime, event => trusted(event as IpcMainInvokeEvent), async () => {
-    const choice = await dialog.showMessageBox(window, { type: 'warning', title: 'Reset provider storage', message: 'Clear this provider’s local login and site storage?', detail: 'This affects its isolated provider profile across projects. Remote conversations are not deleted. Sign in again inside the provider page afterwards.', buttons: ['Cancel', 'Clear local provider storage'], defaultId: 0, cancelId: 0 })
-    return choice.response === 1
-  })
+  disposeProviderSurfaceIpc = registerProviderSurfaceIpc(ipcMain, providerSurfaceRuntime, event => trusted(event as IpcMainInvokeEvent))
   disposeExecutionIpc?.()
   disposeExecutionIpc = registerExecutionIpc(ipcMain, requireCore().execution, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeContextIpc?.()
@@ -242,7 +239,6 @@ async function createMainWindow(): Promise<BrowserWindow> {
     if (mainWindow === window) {
       mainWindow = null
       flushBeforeClose = null
-      providerSurfaceRuntime.shutdown()
       disposeProviderSurfaceIpc?.()
       disposeProviderSurfaceIpc = null
       ipcMain.removeListener('nodus:continuity:ack', acknowledge)
@@ -361,7 +357,6 @@ app.on('before-quit', (event) => {
     void (async () => {
       if (mainWindow && !mainWindow.isDestroyed() && flushBeforeClose && !await flushBeforeClose()) { shutdownStarted = false; return }
       await core!.stop()
-      providerSurfaceRuntime.shutdown()
       disposeProviderSurfaceIpc?.()
       disposeProviderSurfaceIpc = null
       // Appearance does not depend on Core. Keep it available until the window's

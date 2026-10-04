@@ -58,7 +58,7 @@ import type {
 import type { NotificationPresentation } from '@nodus/orchestration'
 import type { BrowserNodeSnapshot, CanvasSnapshot, ContextSelection, ContextHandoffService, ContextSnapshot, SourceCompilation, StructuredRunDetail, StructuredRunHandle, StructuredRunPreview } from '@nodus/orchestration'
 import type { AdapterCapabilities, AvailabilityResult } from '@nodus/terminal-runtime'
-import type { ProviderSurfaceState } from '../electron/shared/provider-surface-policy.js'
+import type { ProviderExternalState } from '../electron/shared/provider-surface-policy.js'
 
 declare global {
   interface Window {
@@ -76,10 +76,8 @@ declare global {
         onOutput(listener: (event: { sessionId: string; sequence: number; data: string; occurredAt: string }) => void): () => void
       }
       readonly conversation: {
-        providerSnapshot(provider: string): Promise<ProviderSurfaceState>
-        openProvider(provider: string): Promise<ProviderSurfaceState>
-        closeProvider(provider: string): Promise<void>
-        resetProvider(provider: string): Promise<ProviderSurfaceState>
+        providerSnapshot(provider: string): Promise<ProviderExternalState>
+        openProvider(provider: string): Promise<ProviderExternalState>
         capture(input: { projectId: string; nodeId: string; providerId: string; conversationSessionId: string | null; destination: { kind: string; id: string }; instruction: string; selectedText: string }): Promise<Handoff>
       }
       readonly navigation: { snapshot(): Promise<NavigationSnapshot>; command(input: NavigationCommand): Promise<NavigationResult>; onFlush(flush: () => Promise<void>, onCancel: () => void): () => void }
