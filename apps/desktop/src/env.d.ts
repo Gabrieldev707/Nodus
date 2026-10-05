@@ -134,7 +134,7 @@ declare global {
         capture(input: { projectId: string; nodeId: string; providerId: string; conversationSessionId: string | null; destination: { kind: string; id: string }; instruction: string; selectedText: string }): Promise<Handoff>
       }
       readonly navigation: { snapshot(): Promise<NavigationSnapshot>; command(input: NavigationCommand): Promise<NavigationResult>; onFlush(flush: () => Promise<void>, onCancel: () => void): () => void }
-      readonly appearance: { apply(theme: 'light' | 'graphite' | 'true-black'): Promise<void> }
+      readonly appearance: { apply(theme: 'light' | 'graphite' | 'true-black'): Promise<void>; localePreference(): Promise<'en' | 'pt-BR' | 'system'>; saveLocalePreference(value: 'en' | 'pt-BR' | 'system'): Promise<void> }
       readonly usage: { snapshot(): Promise<UsageSnapshot> }
       readonly environment: {
         snapshot(projectId: string): Promise<EnvironmentSnapshot>

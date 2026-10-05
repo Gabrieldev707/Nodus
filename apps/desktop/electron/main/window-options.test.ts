@@ -35,10 +35,15 @@ describe('Electron privileged boundary', () => {
       true,
     )
     expect(isAllowedNavigation('https://example.com', 'http://127.0.0.1:5173')).toBe(false)
-    expect(isAllowedNavigation('file:///C:/Nodus/dist/index.html', 'file://')).toBe(true)
+    expect(isAllowedNavigation('file:///C:/Nodus/dist/index.html', 'file:///C:/Nodus/dist/index.html')).toBe(true)
   })
 
   it('rejects malformed navigation targets', () => {
     expect(isAllowedNavigation('not a url', 'http://127.0.0.1:5173')).toBe(false)
+  })
+  it('rejects other local documents and UNC hosts in the privileged renderer', () => {
+    const entry = 'file:///C:/Nodus/dist/index.html'
+    expect(isAllowedNavigation(entry + '?locale=pt#workspace', entry)).toBe(true)
+    for (const target of ['file:///C:/private/credential.txt', 'file://server/share/index.html', 'file:///C:/Nodus/dist/other.html', 'file://', 'https://example.com']) expect(isAllowedNavigation(target, entry)).toBe(false)
   })
 })

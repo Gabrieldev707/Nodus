@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n.js'
 import type { DiagramAssetReference, DiagramEdge, DiagramElement, DiagramElementKind, DiagramGeometry } from '@nodus/domain'
 
 export interface DiagramDocumentState {
@@ -140,7 +141,7 @@ export function groupDiagramSelection(document: DiagramDocumentState, selected: 
   const bounds = selectionBounds(members)
   if (!bounds || members.length < 2) return document
   const frame = createDiagramElement(frameId, 'FRAME', bounds.x - 28, bounds.y - 44, Math.min(...members.map(item => item.zIndex ?? 0)) - 1)
-  const sizedFrame = { ...frame, label: 'Group', geometry: { ...frame.geometry!, width: bounds.width + 56, height: bounds.height + 72 } }
+  const sizedFrame = { ...frame, label: t("enum.GROUP"), geometry: { ...frame.geometry!, width: bounds.width + 56, height: bounds.height + 72 } }
   return { ...document, elements: [sizedFrame, ...document.elements.map(element => selected.has(element.id) ? { ...element, parentId: frameId } : element)] }
 }
 

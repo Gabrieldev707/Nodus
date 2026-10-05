@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n.js'
 import { BaseEdge, EdgeLabelRenderer, getBezierPath, getStraightPath, getSmoothStepPath, type EdgeProps } from '@xyflow/react'
 import { memo, useRef } from 'react'
 
@@ -18,7 +19,7 @@ export const SemanticEdge = memo(function SemanticEdge({
   const active = state === 'HANDOFF' || state === 'RESULT'
   const renders = useRef(0); renders.current++
   return (
-    <g data-render-count={renders.current} data-path-color={typeof pathColor === 'string' ? pathColor : undefined} data-relationship={typeof semantic === 'string' ? semantic : undefined} style={{ opacity: emphasis }} aria-label={typeof semantic === 'string' ? `${semantic.toLowerCase()} relationship; no automatic execution` : undefined} className={`semantic-edge semantic-edge--${state.toLowerCase()}${selected ? ' is-selected' : ''}`}>
+    <g data-render-count={renders.current} data-path-color={typeof pathColor === 'string' ? pathColor : undefined} data-relationship={typeof semantic === 'string' ? semantic : undefined} style={{ opacity: emphasis }} aria-label={typeof semantic === 'string' ? t("ui.value_relationship_no_automatic_execution_38f6c7", { value0: semantic.toLowerCase() }) : undefined} className={`semantic-edge semantic-edge--${state.toLowerCase()}${selected ? ' is-selected' : ''}`}>
       <BaseEdge id={id} path={path} {...(markerEnd === undefined ? {} : { markerEnd })} />
       {active ? (
         <circle className="semantic-edge__pulse" r="3.5">

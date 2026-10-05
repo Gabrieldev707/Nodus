@@ -1,3 +1,4 @@
+import { t, useLocale } from '../i18n/i18n.js'
 import type { StructuredRunHandle, StructuredRunSource, StructuredRunPreview } from '@nodus/orchestration'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
@@ -20,6 +21,8 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
   readonly onClose: () => void
   readonly onStarted: (handle: StructuredRunHandle) => void
 }) {
+  useLocale()
+
   const [profiles, setProfiles] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['execution']['profiles']>>>([])
   const [catalog, setCatalog] = useState<ExecutionCatalog>([])
   const [executorId, setExecutorId] = useState<PrimaryExecutorId>('codex')
@@ -44,7 +47,7 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
       const preferred = executorChoices(nextProfiles, nextCatalog).find(item => item.state === 'AVAILABLE')
       setExecutorId(preferred?.id ?? 'codex')
       setProfileId(preferred?.profileId ?? '')
-    }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : 'Execution choices could not be loaded') })
+    }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : t("ui.execution_choices_could_not_be_loaded_fd1589")) })
     return () => { active = false }
   }, [projectId])
 
@@ -58,26 +61,26 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
     try {
       setPreview(await window.nodus.execution.previewRun({ projectId, profileId, source: request.source, instruction, ...(resumeRunId.trim() ? { resumeRunId: resumeRunId.trim() } : {}) }))
     }
-    catch (cause) { setError(cause instanceof Error ? cause.message : 'Run could not be started') }
+    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.run_could_not_be_started_f02bed")) }
     finally { setPending(false) }
   }
   const start = async () => {
     if (!window.nodus || !preview || starting.current) return
     starting.current = true; setPending(true); setError(null)
     try { onStarted(await window.nodus.execution.startRun(projectId, preview.previewId)); onClose() }
-    catch (cause) { setPreview(null); setError(cause instanceof Error ? cause.message : 'Run could not start; prepare a new preview') }
+    catch (cause) { setPreview(null); setError(cause instanceof Error ? cause.message : t("ui.run_could_not_start_prepare_a_new_preview_0d187d")) }
     finally { starting.current = false; setPending(false) }
   }
 
-  return <NavigationDialog title="Execute with..." onClose={() => { if (!pending) onClose() }}>
-    <p className="run-launcher__source">Context source: <strong>{request.label}</strong></p>
-    <div className="executor-card-grid" aria-label="Choose an executor">{choices.map(choice => <button aria-pressed={executorId === choice.id} className="executor-card" data-state={choice.state} disabled={pending} key={choice.id} onClick={() => chooseExecutor(choice.id)} type="button"><ExecutorGlyph executor={choice.id} size={24} /><strong>{choice.label}</strong><span>{choice.provider}</span>{choice.state === 'UNAVAILABLE' ? <small>Unavailable</small> : null}</button>)}</div>
-    <label className="run-launcher__instruction">Instruction<textarea aria-label="Run instruction" disabled={pending || request.source.kind === 'HANDOFF'} value={instruction} onChange={event => { setPreview(null); setInstruction(event.target.value) }} /></label>
-    {executorId === 'codex' ? <details><summary>Official Codex continuation</summary><p>Leave empty for a NEW SESSION FROM COMPILED CONTEXT. To resume, enter the previous Nodus Run ID from Details. Nodus resolves its verified official thread UUID; the original project and Execution Profile must match.</p><label>Previous Nodus Run<input aria-label="Previous Nodus Run for official resume" disabled={pending} value={resumeRunId} onChange={event => { setPreview(null); setResumeRunId(event.target.value) }} /></label></details> : <p>Continuation uses a NEW SESSION FROM COMPILED CONTEXT. No official resume is invoked for this target.</p>}
-    {preview ? <p role="status">{preview.continuation ? `Official Codex resume: ${preview.continuation.vendorSessionId}. Prior history retained by the vendor will also be available; the exact payload below is the newly compiled context only.` : executorId === 'codex' ? 'New official Codex session. The CLI persists its history for an explicit future resume.' : 'New session from compiled context.'} Execution deadline: 10 minutes.</p> : null}
-    {selected ? <details className="run-launcher__advanced"><summary>Advanced</summary><label>Execution Profile<select aria-label="Run profile" disabled={pending} value={profileId} onChange={event => { setPreview(null); setProfileId(event.target.value) }}>{compatibleProfiles.map(item => <option key={item.profile.id} value={item.profile.id}>{item.profile.name}</option>)}</select></label><dl className="run-launcher__summary"><div><dt>Model</dt><dd>{selected.profile.model ?? 'CLI default'}</dd></div><div><dt>Scope</dt><dd>Current project workspace</dd></div><div><dt>Permissions</dt><dd>{selected.profile.permissionMode ?? 'Profile default'}</dd></div></dl></details> : null}
-    {preview ? <section className="execution-preview" aria-label="Handoff Preview"><h3>Review before Run</h3><p>Target: {preview.executorLabel} · {preview.profileName}</p><p>Working directory: <code>{preview.scope.workspacePath}</code></p><p>Included: {preview.context.itemCount} items · {preview.context.bytes} bytes · {preview.context.estimatedTokens} estimated tokens</p><ul>{preview.snapshot.manifest.items.map(item => <li key={item.contextItemId}>{item.sourceType} · {item.pathOrUrl ?? item.sourceId} · {item.inclusionReason}</li>)}</ul><details><summary>Excluded context</summary><p>All other project files, conversations, provider history and private integration content are outside this snapshot. The executor still has the workspace access defined by the selected Profile.</p><ul>{preview.excluded.map((item, index) => <li key={index}>{item.label} · {item.reason}</li>)}</ul></details><details open><summary>Exact compiled payload</summary><pre tabIndex={0}>{preview.snapshot.serialization}</pre></details><details><summary>Manifest and integrity hash</summary><pre>{JSON.stringify(preview.snapshot.manifest, null, 2)}</pre></details><p>Instruction: {preview.instruction}</p><p>{executorId === 'shell' ? 'Terminal runs the instruction as a shell command. Context is provided through NODUS_HANDOFF_CONTEXT.' : 'The official executor receives this instruction and compiled context.'}</p><button type="button" disabled={pending} onClick={() => void start()}>{pending ? 'Starting...' : `Run with ${preview.executorLabel}`}</button><button type="button" disabled={pending} onClick={() => setPreview(null)}>Back</button></section> : <button className="inspector-primary" disabled={pending || !profileId || !instruction.trim()} onClick={() => void prepare()} type="button">{pending ? 'Preparing...' : 'Preview Handoff'}</button>}
-    <button type="button" disabled={pending} onClick={onClose}>Cancel</button>
+  return <NavigationDialog title={t("ui.execute_with_661d5b")} onClose={() => { if (!pending) onClose() }}>
+    <p className="run-launcher__source">{t("ui.context_source_8db15e")}{' '}<strong>{request.label}</strong></p>
+    <div className="executor-card-grid" aria-label={t("ui.choose_an_executor_f6e4e4")}>{choices.map(choice => <button aria-pressed={executorId === choice.id} className="executor-card" data-state={choice.state} disabled={pending} key={choice.id} onClick={() => chooseExecutor(choice.id)} type="button"><ExecutorGlyph executor={choice.id} size={24} /><strong>{choice.label}</strong><span>{choice.provider}</span>{choice.state === 'UNAVAILABLE' ? <small>{t("ui.unavailable_ca1844")}</small> : null}</button>)}</div>
+    <label className="run-launcher__instruction">{t("ui.instruction_112f3c")}<textarea aria-label={t("ui.run_instruction_ebb2a1")} disabled={pending || request.source.kind === 'HANDOFF'} value={instruction} onChange={event => { setPreview(null); setInstruction(event.target.value) }} /></label>
+    {executorId === 'codex' ? <details><summary>{t("ui.official_codex_continuation_d93813")}</summary><p>{t("ui.leave_empty_for_a_new_session_from_compiled_context_to_resum_7d3e27")}</p><label>{t("ui.previous_nodus_run_e2b2fd")}<input aria-label={t("ui.previous_nodus_run_for_official_resume_772442")} disabled={pending} value={resumeRunId} onChange={event => { setPreview(null); setResumeRunId(event.target.value) }} /></label></details> : <p>{t("ui.continuation_uses_a_new_session_from_compiled_context_no_off_54870b")}</p>}
+    {preview ? <p role="status">{preview.continuation ? t("ui.official_codex_resume_value_prior_history_retained_by_the_ve_a63558", { value0: preview.continuation.vendorSessionId }) : executorId === 'codex' ? t("ui.new_official_codex_session_the_cli_persists_its_history_for__3ea165") : t("ui.new_session_from_compiled_context_2905ba")} {t("ui.execution_deadline_10_minutes_dc2e62")}</p> : null}
+    {selected ? <details className="run-launcher__advanced"><summary>{t("ui.advanced_9f088d")}</summary><label>{t("ui.execution_profile_9ab814")}<select aria-label={t("ui.run_profile_89a99e")} disabled={pending} value={profileId} onChange={event => { setPreview(null); setProfileId(event.target.value) }}>{compatibleProfiles.map(item => <option key={item.profile.id} value={item.profile.id}>{item.profile.name}</option>)}</select></label><dl className="run-launcher__summary"><div><dt>{t("ui.model_5e2c61")}</dt><dd>{selected.profile.model ?? 'CLI default'}</dd></div><div><dt>{t("ui.scope_b073f6")}</dt><dd>{t("ui.current_project_workspace_43695f")}</dd></div><div><dt>{t("ui.permissions_abccc7")}</dt><dd>{selected.profile.permissionMode ?? 'Profile default'}</dd></div></dl></details> : null}
+    {preview ? <section className="execution-preview" aria-label={t("ui.handoff_preview_e5b9ad")}><h3>{t("ui.review_before_run_be4877")}</h3><p>{t("ui.target_value_value_f860ba", { value0: preview.executorLabel, value1: preview.profileName })}</p><p>{t("ui.working_directory_e6a57e")}{' '}<code>{preview.scope.workspacePath}</code></p><p>{t("ui.included_value_items_value_bytes_value_estimated_tokens_7e5ae8", { value0: preview.context.itemCount, value1: preview.context.bytes, value2: preview.context.estimatedTokens })}</p><ul>{preview.snapshot.manifest.items.map(item => <li key={item.contextItemId}>{item.sourceType} · {item.pathOrUrl ?? item.sourceId} · {item.inclusionReason}</li>)}</ul><details><summary>{t("ui.excluded_context_36a116")}</summary><p>{t("ui.all_other_project_files_conversations_provider_history_and_p_7533f1")}</p><ul>{preview.excluded.map((item, index) => <li key={index}>{item.label} · {item.reason}</li>)}</ul></details><details open><summary>{t("ui.exact_compiled_payload_d9214a")}</summary><pre tabIndex={0}>{preview.snapshot.serialization}</pre></details><details><summary>{t("ui.manifest_and_integrity_hash_6559fd")}</summary><pre>{JSON.stringify(preview.snapshot.manifest, null, 2)}</pre></details><p>{t("ui.instruction_value_96bf14", { value0: preview.instruction })}</p><p>{executorId === 'shell' ? t("ui.terminal_runs_the_instruction_as_a_shell_command_context_is__e13ed4") : t("ui.the_official_executor_receives_this_instruction_and_compiled_2c3c14")}</p><button type="button" disabled={pending} onClick={() => void start()}>{pending ? t("ui.starting_82b936") : t("ui.run_with_value_aeb653", { value0: preview.executorLabel })}</button><button type="button" disabled={pending} onClick={() => setPreview(null)}>{t("ui.back_76900f")}</button></section> : <button className="inspector-primary" disabled={pending || !profileId || !instruction.trim()} onClick={() => void prepare()} type="button">{pending ? t("ui.preparing_74a6b5") : t("ui.preview_handoff_704609")}</button>}
+    <button type="button" disabled={pending} onClick={onClose}>{t("ui.cancel_19766e")}</button>
     {pending && preview ? <PermissionRequests projectId={projectId} compact /> : null}
     {error ? <p className="inspector-error" role="alert">{error}</p> : null}
   </NavigationDialog>

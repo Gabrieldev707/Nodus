@@ -1,0 +1,31 @@
+
+ RUN  v5.0.0 C:/Users/dluxa/Documents/Codex/Nodus
+
+ ❯ apps/desktop/src/i18n/permission-locale.test.tsx (2 tests | 1 failed) 46ms
+   ❯ localized permission decision contract (2)
+     × keeps stored decisions canonical while presenting pt-BR 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/desktop/src/i18n/permission-locale.test.tsx > localized permission decision contract > keeps stored decisions canonical while presenting pt-BR
+AssertionError: expected '<dialog class="navigation-dialog" ari…' to contain 'value="NETWORK_ACCESS">Acessar a rede'
+
+Expected: "value="NETWORK_ACCESS">Acessar a rede"
+Received: "<dialog class="navigation-dialog" aria-label="Central de permissões"><header><h2>Central de permissões</h2><button type="button" class="icon-button" aria-label="Fechar Central de permissões"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></header><p>Decisões controladas pelo Core. Regras mais específicas prevalecem; verificações de caminho, origem e propriedade dos processos continuam em vigor.</p><section class="permission-requests" aria-label="Solicitações de permissão pendentes"><p class="permission-empty">Nenhuma solicitação pendente.</p></section><details class="permission-section" open=""><summary>Configuração de políticas</summary><div class="permission-policy-form"><label>Capacidade<select><option value="FILESYSTEM_READ">Ler arquivos da área de trabalho</option><option value="FILESYSTEM_WRITE">Escrever arquivos da área de trabalho</option><option value="PROCESS_START">Iniciar um processo</option><option value="PROCESS_INTERRUPT">Interromper um processo</option><option value="PROCESS_TERMINATE">Encerrar um processo</option><option value="NETWORK_ACCESS" selected="">Acessar a rede</option><option value="BROWSER_NAVIGATE">Navegar no navegador isolado</option><option value="BROWSER_INTERACT">Interagir com o navegador isolado</option><option value="BROWSER_DOWNLOAD">Baixar pelo navegador</option><option value="BROWSER_UPLOAD">Enviar arquivo pelo navegador</option><option value="GIT_WRITE">Escrever estado do Git</option><option value="GIT_PUSH">Enviar alterações do Git</option><option value="GIT_DESTRUCTIVE">Executar ação destrutiva do Git</option><option value="OUTSIDE_WORKSPACE_ACCESS">Acessar fora da área de trabalho</option><option value="EXTERNAL_INTEGRATION_ACTION">Agir por integração externa</option></select></label><label>Decisão global<select><option value="ALLOW">PERMITIR</option><option value="ASK" selected="">PERGUNTAR</option><option value="DENY">NEGAR</option></select></label><button type="button">Salvar regra global</button></div><ul class="permission-rule-list"></ul><p>Nenhuma regra explícita. Os padrões seguros documentados são aplicados.</p></details><details class="permission-section"><summary>Decisões recentes</summary><ul class="permission-history"></ul><p>Nenhuma decisão registrada ainda.</p></details></dialog>"
+
+ ❯ apps/desktop/src/i18n/permission-locale.test.tsx:16:22
+     14|     if (locale === 'pt-BR') {
+     15|       expect(markup).toContain('value="ALLOW">PERMITIR')
+     16|       expect(markup).toContain('value="NETWORK_ACCESS">Acessar a rede')
+       |                      ^
+     17|     }
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed (7)
+   Start at  21:16:30
+   Duration  1.32s (transform 48%, import 40%, tests 11%, worker 2%)
+

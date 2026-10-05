@@ -1,3 +1,4 @@
+import { t, useLocale } from '../i18n/i18n.js'
 import { Handle, NodeResizer, Position, type NodeProps } from '@xyflow/react'
 import { memo, useRef } from 'react'
 import { useStore } from 'zustand'
@@ -12,6 +13,8 @@ import { NodeVisualSurface } from './NodeVisualSurface.js'
 import { canConnect } from './connection-actions.js'
 
 export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>) {
+  useLocale()
+
   const { id, selected } = props; const data = props.data as NodusNodeData
   const editor = useEditor()
   const editing = useEditorSlice(state => state.mode === 'EDIT')
@@ -24,7 +27,7 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
   const status = runtime ? runtimeStatus(runtime.status) : data.operationalStatus
   const renders = useRef(0); renders.current++
   return (
-    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={`${data.title} node`} data-node-type={data.nodeType.toLowerCase()} data-path-color={typeof data.configuration['pathColor'] === 'string' ? data.configuration['pathColor'] : undefined} style={{ opacity: emphasis }} data-render-count={renders.current}>
+    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={t("ui.value_node_7c57fa", { value0: data.title })} data-node-type={data.nodeType.toLowerCase()} data-path-color={typeof data.configuration['pathColor'] === 'string' ? data.configuration['pathColor'] : undefined} style={{ opacity: emphasis }} data-render-count={renders.current}>
       <NodeResizer
         color="var(--border-strong)"
         isVisible={selected && editing}
@@ -42,7 +45,7 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
       <NodeVisualSurface data={data} destinations={destinations} id={id} selected={selected} status={status} />
       <footer>
         <StatusLabel value={runtime?.status ?? status} />
-        {selected ? <span className="canvas-node__selected">Selected</span> : null}
+        {selected ? <span className="canvas-node__selected">{t("ui.selected_57fd7a")}</span> : null}
       </footer>
       <Handle className="canvas-handle canvas-handle--source" aria-hidden="true" tabIndex={-1} type="source" position={Position.Right} />
     </article>

@@ -1,3 +1,4 @@
+import { t, useLocale } from '../i18n/i18n.js'
 import type { FavoriteReference, NavigationPreferences, Project, WorkspaceLayout } from '@nodus/domain'
 import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Command } from '../navigation/command-registry.js'
@@ -18,8 +19,10 @@ import { BuilderTrigger } from '../library/LibraryView.js'
 import { PathControls } from '../library/PathControls.js'
 
 function SaveStatus({ flush }: { flush: () => Promise<void> }) {
+  useLocale()
+
   const dirty = useEditorSlice(state => state.dirty); const saving = useEditorSlice(state => state.saving); const error = useEditorSlice(state => state.error)
-  return <>{error ? <div className="canvas-error" role="alert">{error}<button type="button" onClick={() => void flush().catch(() => undefined)}>Retry save</button></div> : null}<span className="canvas-save-status" role="status">{saving ? 'Saving…' : dirty ? 'Unsaved changes' : 'Saved locally'}</span></>
+  return <>{error ? <div className="canvas-error" role="alert">{error}<button type="button" onClick={() => void flush().catch(() => undefined)}>{t("ui.retry_save_71fdfa")}</button></div> : null}<span className="canvas-save-status" role="status">{saving ? t("ui.saving_23e392") : dirty ? t("ui.unsaved_changes_a710c2") : t("ui.saved_locally_ea2c9d")}</span></>
 }
 interface Props {
   readonly visible?: boolean
@@ -36,6 +39,8 @@ function UnifiedDiagramFocus({ projectId, children }: { readonly projectId: stri
 }
 
 export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onCommands, revealNode, collapsed, layouts, favorites, onPreferences, onFocusChange, onExecute, visible = true }: Props) {
+  useLocale()
+
   const continuity = useSessionContext()
   const [initialVisual] = useState(() => continuity?.getVisual())
   const [editor, setEditor] = useState<CanvasEditor | null>(null)
@@ -48,13 +53,13 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
   useEffect(() => () => { inspectRequest.current++ }, [])
   useEffect(() => {
     let disposed = false
-    if (!window.nodus?.canvasStructure) { setError('Reopen Nodus to load Canvas Interaction. Save active work first.'); return }
+    if (!window.nodus?.canvasStructure) { setError(t("ui.reopen_nodus_to_load_canvas_interaction_save_active_work_fir_7ec8df")); return }
     void Promise.all([window.nodus.canvasStructure.snapshot(project.id), window.nodus.canvas.snapshot(project.id)]).then(([document, snapshot]) => {
       if (disposed) return
       const mapped = projectCanvas(snapshot)
       const next = new CanvasEditor(document, mapped.nodes, mapped.edges, [...(initialVisual?.selectedNodeIds ?? (initialVisual?.selectedNodeId ? [initialVisual.selectedNodeId] : [])), ...(initialVisual?.selectedFrameIds ?? [])])
       next.selectInspector(initialVisual?.selectedNodeId ?? null); setEditor(next)
-    }).catch((cause: unknown) => { if (!disposed) setError(cause instanceof Error ? cause.message : 'Canvas unavailable') })
+    }).catch((cause: unknown) => { if (!disposed) setError(cause instanceof Error ? cause.message : t("ui.canvas_unavailable_c7e179")) })
     return () => { disposed = true }
   }, [project.id, initialVisual])
   useEffect(() => {
@@ -66,7 +71,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
         const document = await window.nodus!.canvasStructure.commit({ projectId: project.id, expectedVersion: editor.version, structure: captured })
         editor.version = document.version
         editor.store.setState({ dirty: revision !== editor.store.getState().structureRevision, error: null })
-      } catch (cause) { editor.store.setState({ error: cause instanceof Error ? 'Canvas save failed: ' + cause.message + '. Local changes are retained.' : 'Canvas save failed. Local changes are retained.' }); throw cause }
+      } catch (cause) { editor.store.setState({ error: cause instanceof Error ? 'Canvas save failed: ' + cause.message + '. Local changes are retained.' : t("ui.canvas_save_failed_local_changes_are_retained_839e0b") }); throw cause }
       finally { editor.store.setState({ saving: false }) }
     })
     saver.current = autosave; editor.onChanged = () => autosave.changed()
@@ -76,7 +81,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
     let disposed = false; let pending = false
     const poll = () => {
       if (pending) return; pending = true
-      void window.nodus!.canvasStructure.runtime(project.id).then(items => { if (!disposed) editor.updateRuntime(items) }).catch(() => { if (!disposed) editor.store.setState({ error: 'Runtime status is unavailable. No process has been restarted.' }) }).finally(() => { pending = false })
+      void window.nodus!.canvasStructure.runtime(project.id).then(items => { if (!disposed) editor.updateRuntime(items) }).catch(() => { if (!disposed) editor.store.setState({ error: t("ui.runtime_status_is_unavailable_no_process_has_been_restarted_71b21b") }) }).finally(() => { pending = false })
     }
     poll(); const timer = setInterval(poll, 1000)
     return () => { disposed = true; clearInterval(timer); detach?.(); autosave.dispose(); editor.onChanged = () => undefined; editor.onSelection = () => undefined; editor.onConnectionTransition = async (_before, after) => after }
@@ -84,7 +89,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
   const flush = useCallback(async () => { editor?.flushGesture(); await saver.current?.flush() }, [editor])
   useEffect(() => {
     if (!editor || !window.nodus) return
-    const reload = () => { void Promise.all([window.nodus!.canvasStructure.snapshot(project.id), window.nodus!.canvas.snapshot(project.id)]).then(([document, snapshot]) => { const mapped = projectCanvas(snapshot); editor.adoptPersisted(document, mapped.nodes, mapped.edges) }).catch(cause => editor.store.setState({ error: cause instanceof Error ? cause.message : 'Applied Path could not be displayed. Reopen project to recover persisted structure.' })) }
+    const reload = () => { void Promise.all([window.nodus!.canvasStructure.snapshot(project.id), window.nodus!.canvas.snapshot(project.id)]).then(([document, snapshot]) => { const mapped = projectCanvas(snapshot); editor.adoptPersisted(document, mapped.nodes, mapped.edges) }).catch(cause => editor.store.setState({ error: cause instanceof Error ? cause.message : t("ui.applied_path_could_not_be_displayed_reopen_project_to_recove_0621f6") })) }
     window.addEventListener('nodus:canvas-persisted', reload)
     return () => window.removeEventListener('nodus:canvas-persisted', reload)
   }, [editor, project.id])
@@ -114,9 +119,9 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
       if (id) onInspect(id)
     }
   }, [editor, closeInspector, onInspect])
-  if (!editor) return <section className="canvas-workspace" aria-label={project.name + ' Canvas'}><p className="canvas-empty" role="status">{error ?? 'Loading Canvas…'}</p></section>
+  if (!editor) return <section className="canvas-workspace" aria-label={project.name + t("ui.canvas_c22a89")}><p className="canvas-empty" role="status">{error ?? 'Loading Canvas…'}</p></section>
   return <EditorContext.Provider value={editor}>
-    <section ref={workspace} className="canvas-workspace" aria-label={project.name + ' Canvas'} tabIndex={0}>
+    <section ref={workspace} className="canvas-workspace" aria-label={project.name + t("ui.canvas_c22a89")} tabIndex={0}>
       <SpatialNavigationProvider project={project} collapsed={collapsed} layouts={layouts} favorites={favorites} toolCommands={toolCommands} onCommands={onCommands} onPreferences={onPreferences} onFocusChange={onFocusChange} {...(revealNode !== undefined ? { revealNode } : {})} onInspect={onInspect}>
         <UnifiedDiagramFocus projectId={project.id}>
           <CanvasSurface projectId={project.id} initialViewport={initialVisual?.viewport ?? null} onViewport={onViewport} onInspect={onInspect} flush={flush} />

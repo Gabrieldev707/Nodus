@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n.js'
 import type { CanvasDocument, CanvasRuntimeItem, CanvasStructure } from '@nodus/domain'
 import { applyNodeChanges, MarkerType, type Node as FlowNode, type NodeChange } from '@xyflow/react'
 import { createStore } from 'zustand/vanilla'
@@ -128,7 +129,7 @@ export class CanvasEditor {
     } catch (cause) {
       if (direction === 'undo') this.history.redo(); else this.history.undo()
       this.historyPending = false; this.project(before)
-      this.store.setState({ error: cause instanceof Error ? `Connection history failed: ${cause.message}` : 'Connection history failed' })
+      this.store.setState({ error: cause instanceof Error ? `Connection history failed: ${cause.message}` : t("ui.connection_history_failed_600e29") })
     }
   }
   beginGesture = () => { if (this.store.getState().mode === 'EDIT') this.gesture ??= this.structure }

@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n.js'
 import { useEffect, useRef, useState } from 'react'
 import type { NavigationCommand, NavigationPreferences, NavigationSnapshot, SessionRestore, SessionVisual, WorkSession } from '@nodus/domain'
 import { SessionMutations } from './session-mutations.js'
@@ -57,7 +58,7 @@ export function useNavigation() {
       const saved = await api().command({ type: 'SAVE', input: { id: state.session.id, expectedVersion: state.session.version, visual: captured } }) as WorkSession
       if (currentRef.current?.session.id === saved.id) { currentRef.current = { ...state, session: saved }; persisted.current = rev; setCurrent(currentRef.current) }
       setError(null)
-    } catch { setError('Session could not be saved. Your draft stays open; switching is blocked. Retry saving.'); throw new Error('Session persistence failed') }
+    } catch { setError(t("ui.session_could_not_be_saved_your_draft_stays_open_switching_i_b7c47b")); throw new Error('Session persistence failed') }
     })
   }
   const changeVisual = (patch: Partial<SessionVisual>) => {
@@ -77,7 +78,7 @@ export function useNavigation() {
       await initialization.current?.catch(() => undefined)
       await transitionDone.current
       do { await flushRef.current() } while (revision.current !== persisted.current)
-    }, () => { closing.current = false; document.documentElement.inert = false; setError('Closing was cancelled because persistence did not finish. Your work remains open; retry saving.') })
+    }, () => { closing.current = false; document.documentElement.inert = false; setError(t("ui.closing_was_cancelled_because_persistence_did_not_finish_you_b92ee0")) })
     return () => { unsubscribe?.(); if (timer.current) clearTimeout(timer.current) }
   }, [])
   const transition = async (command: NavigationCommand) => {
@@ -95,7 +96,7 @@ export function useNavigation() {
         else if (currentRef.current?.session.id === result.id) { currentRef.current = { ...currentRef.current, session: result }; setCurrent(currentRef.current) }
       } else if (command.type === 'HIDE_PROJECT' && currentRef.current?.session.projectId === command.id) adopt(null)
       setSnapshot(await api().snapshot()); setError(null); return true
-    } catch (cause) { setError(cause instanceof Error && cause.message === 'Session persistence failed' ? 'Session could not be saved. Switching was cancelled; retry saving.' : 'Navigation change could not be saved. Your current work remains available.'); return false }
+    } catch (cause) { setError(cause instanceof Error && cause.message === 'Session persistence failed' ? t("ui.session_could_not_be_saved_switching_was_cancelled_retry_sav_48629f") : t("ui.navigation_change_could_not_be_saved_your_current_work_remai_164e06")); return false }
     finally { switching.current = false; setBusy(false); finish() }
   }
   const selectProject = async (projectId: string) => {

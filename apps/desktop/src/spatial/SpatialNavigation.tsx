@@ -1,3 +1,4 @@
+import { t, useLocale } from '../i18n/i18n.js'
 import { addFavorite, applyWorkspaceLayout, captureWorkspaceLayout, removeFavorite, spatialTargetKey, type FavoriteReference, type NavigationPreferences, type Project, type WorkspaceLayout } from '@nodus/domain'
 import { Heart, LayoutDashboard, Maximize2, ScanEye } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -31,6 +32,8 @@ interface Props {
 }
 
 export function SpatialNavigationProvider({ project, collapsed, layouts, favorites, toolCommands, onCommands, onPreferences, onFocusChange, revealNode, onInspect, children }: Props) {
+  const locale = useLocale()
+
   const editor = useEditor(); const continuity = useSessionContext()
   const nodes = useEditorSlice(state => state.nodes); const edges = useEditorSlice(state => state.edges); const selectedIds = useEditorSlice(state => state.selectedIds)
   const [focusId, setFocusId] = useState<string | null>(null); const [quickLookId, setQuickLookId] = useState<string | null>(null); const [layoutsOpen, setLayoutsOpen] = useState(false)
@@ -46,7 +49,7 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
   const targetFor = useCallback((id?: string | null) => { const node = findNode(id); return node ? spatialEntityTarget(project.id, { id: node.id, type: node.data.nodeType }) : null }, [findNode, project.id])
   const favoriteFor = useCallback((id?: string | null) => { const target = targetFor(id); return target ? favorites.find(item => spatialTargetKey(item.target) === spatialTargetKey(target)) ?? null : null }, [favorites, targetFor])
   const enterFocus = useCallback((id?: string | null) => {
-    const node = findNode(id); if (!node) { editor.store.setState({ error: 'Focus target is no longer available.' }); return }
+    const node = findNode(id); if (!node) { editor.store.setState({ error: t("ui.focus_target_is_no_longer_available_4118c5") }); return }
     origin.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const state = editor.store.getState(); returned.current = { viewport: getCanvasFlow(editor)?.getViewport() ?? continuity?.getVisual()?.viewport ?? null, selectedIds: [...state.selectedIds], inspectorId: state.inspectorId, inspectorPinned: state.inspectorPinned }
     setQuickLookId(null); setFocusId(node.id); onFocusChange(true)
@@ -75,7 +78,7 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
       if (!saved) setPreferenceError('The navigation change could not be saved. Retry when the current save finishes.')
       return saved
     } catch (cause) {
-      setPreferenceError(cause instanceof Error ? cause.message : 'The navigation change could not be saved.')
+      setPreferenceError(cause instanceof Error ? cause.message : t("ui.the_navigation_change_could_not_be_saved_0a22ce"))
       return false
     } finally { preferencePendingRef.current = false; setPreferencePending(false) }
   }, [onPreferences])
@@ -105,21 +108,21 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
   const renameLayout = useCallback((layout: WorkspaceLayout, name: string) => persistPreferences({ layouts: layoutMutation(layouts, { type: 'RENAME', id: layout.id, name, at: new Date().toISOString() }) }), [layouts, persistPreferences])
   const deleteLayout = useCallback((layout: WorkspaceLayout) => persistPreferences({ layouts: layoutMutation(layouts, { type: 'DELETE', id: layout.id }) }), [layouts, persistPreferences])
   const commands = useMemo<Command[]>(() => [
-    { id: 'focus.exit', title: 'Exit Focus Mode', scope: 'Canvas', shortcut: 'escape', enabled: () => Boolean(focusId), run: exitFocus },
-    { id: 'quick-look.close', title: 'Close Quick Look', scope: 'Canvas', shortcut: 'space', enabled: () => Boolean(quickLookId), run: closeQuickLook },
-    { id: 'focus.enter', title: 'Enter Focus Mode', scope: 'Canvas', shortcut: 'mod+enter', enabled: () => !focusId && Boolean(findNode()), run: () => enterFocus() },
-    { id: 'quick-look.open', title: 'Quick Look', scope: 'Canvas', shortcut: 'space', enabled: () => !focusId && !quickLookId && Boolean(findNode()), run: () => openQuickLook() },
-    { id: 'layout.manage', title: 'Workspace layouts', scope: 'Canvas', aliases: ['save layout', 'apply layout', 'rename layout', 'delete layout'], run: () => setLayoutsOpen(true) },
-    { id: 'layout.save', title: 'Save current layout', scope: 'Canvas', run: () => setLayoutsOpen(true) },
-    { id: 'favorite.add', title: 'Add selected to Favorites', scope: 'Canvas', enabled: () => !preferencePending && Boolean(findNode()) && !favoriteFor(), run: () => setFavorite(true) },
-    { id: 'favorite.remove', title: 'Remove selected from Favorites', scope: 'Canvas', enabled: () => !preferencePending && Boolean(findNode()) && Boolean(favoriteFor()), run: () => setFavorite(false) },
-    ...layouts.map(layout => ({ id: `layout.apply.${layout.id}`, title: `Apply layout: ${layout.name}`, scope: 'Canvas' as const, run: () => applyLayout(layout) })),
-    ...favorites.filter(item => item.target.projectId === project.id && item.target.kind !== 'PROJECT' && item.target.kind !== 'SESSION').map(item => ({ id: `favorite.open.${item.id}`, title: `Favorite: ${item.label}`, description: findNode(item.target.entityId) ? 'Open existing entity in Focus Mode' : 'Target is no longer available', scope: 'Canvas' as const, enabled: () => Boolean(findNode(item.target.entityId)), run: () => enterFocus(item.target.entityId) })),
-  ], [applyLayout, closeQuickLook, enterFocus, exitFocus, favoriteFor, favorites, findNode, focusId, layouts, preferencePending, project.id, quickLookId, setFavorite])
+    { id: 'focus.exit', title: t("ui.exit_focus_mode_be6837"), scope: 'Canvas', shortcut: 'escape', enabled: () => Boolean(focusId), run: exitFocus },
+    { id: 'quick-look.close', title: t("ui.close_quick_look_8c9e20"), scope: 'Canvas', shortcut: 'space', enabled: () => Boolean(quickLookId), run: closeQuickLook },
+    { id: 'focus.enter', title: t("ui.enter_focus_mode_196daf"), scope: 'Canvas', shortcut: 'mod+enter', enabled: () => !focusId && Boolean(findNode()), run: () => enterFocus() },
+    { id: 'quick-look.open', title: t("ui.quick_look_371e34"), scope: 'Canvas', shortcut: 'space', enabled: () => !focusId && !quickLookId && Boolean(findNode()), run: () => openQuickLook() },
+    { id: 'layout.manage', title: t("ui.workspace_layouts_a52587"), scope: 'Canvas', aliases: ['save layout', 'apply layout', 'rename layout', 'delete layout'], run: () => setLayoutsOpen(true) },
+    { id: 'layout.save', title: t("ui.save_current_layout_798c47"), scope: 'Canvas', run: () => setLayoutsOpen(true) },
+    { id: 'favorite.add', title: t("ui.add_selected_to_favorites_7d5282"), scope: 'Canvas', enabled: () => !preferencePending && Boolean(findNode()) && !favoriteFor(), run: () => setFavorite(true) },
+    { id: 'favorite.remove', title: t("ui.remove_selected_from_favorites_069b86"), scope: 'Canvas', enabled: () => !preferencePending && Boolean(findNode()) && Boolean(favoriteFor()), run: () => setFavorite(false) },
+    ...layouts.map(layout => ({ id: `layout.apply.${layout.id}`, title: t("ui.apply_layout_value_ea2954", { value0: layout.name }), scope: 'Canvas' as const, run: () => applyLayout(layout) })),
+    ...favorites.filter(item => item.target.projectId === project.id && item.target.kind !== 'PROJECT' && item.target.kind !== 'SESSION').map(item => ({ id: `favorite.open.${item.id}`, title: t("ui.favorite_value_5d82df", { value0: item.label }), description: findNode(item.target.entityId) ? t("ui.open_existing_entity_in_focus_mode_622c15") : t("ui.target_is_no_longer_available_98bad7"), scope: 'Canvas' as const, enabled: () => Boolean(findNode(item.target.entityId)), run: () => enterFocus(item.target.entityId) })),
+  ], [applyLayout, closeQuickLook, enterFocus, exitFocus, favoriteFor, favorites, findNode, focusId, layouts, preferencePending, project.id, quickLookId, setFavorite, locale])
   useEffect(() => { onCommands([...toolCommands, ...commands]); return () => onCommands([]) }, [commands, onCommands, toolCommands])
   useEffect(() => {
     if (!revealNode) return
-    const node = findNode(revealNode.id); if (!node) { editor.store.setState({ error: 'Navigation target is no longer available. Its reference was preserved.' }); return }
+    const node = findNode(revealNode.id); if (!node) { editor.store.setState({ error: t("ui.navigation_target_is_no_longer_available_its_reference_was_p_59f0d4") }); return }
     editor.store.setState({ selectedIds: [node.id] }); editor.onSelection([node.id]); onInspect(node.id); if (revealNode.focus) enterFocus(node.id)
   }, [editor, enterFocus, findNode, onInspect, revealNode])
   useEffect(() => () => onFocusChange(false), [onFocusChange])
@@ -127,7 +130,7 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
   const overlayActive = Boolean(focusNode || quickLookNode)
   const value = useMemo<SpatialContextValue>(() => ({ overlayActive, enterFocus, openQuickLook, toggleFavorite, isFavorite: id => Boolean(favoriteFor(id)) }), [overlayActive, enterFocus, favoriteFor, openQuickLook, toggleFavorite])
   return <SpatialContext.Provider value={value}>{children}
-    <div className="canvas-spatial-tools" aria-label="Spatial navigation"><button type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => enterFocus()} title="Focus Mode · Ctrl/Cmd+Enter"><Maximize2 />Focus</button><button type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => openQuickLook()} title="Quick Look · Space"><ScanEye />Quick Look</button><button type="button" aria-label="Layouts" title="Workspace layouts" disabled={preferencePending} onClick={() => setLayoutsOpen(true)}><LayoutDashboard /><span className="canvas-spatial-tools__secondary-label">Layouts</span></button><button type="button" aria-label="Favorite" title={favoriteFor() ? 'Remove selected favorite' : 'Add selected favorite'} disabled={preferencePending || !findNode()} aria-pressed={Boolean(favoriteFor())} onClick={() => toggleFavorite()}><Heart fill={favoriteFor() ? 'currentColor' : 'none'} /><span className="canvas-spatial-tools__secondary-label">Favorite</span></button></div>
+    <div className="canvas-spatial-tools" aria-label={t("ui.spatial_navigation_3e291b")}><button type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => enterFocus()} title={t("ui.focus_mode_ctrl_cmd_enter_5778e4")}><Maximize2 />{t("ui.focus_9d3cab")}</button><button type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => openQuickLook()} title={t("ui.quick_look_space_bfb80d")}><ScanEye />{t("ui.quick_look_371e34")}</button><button type="button" aria-label={t("ui.layouts_303bd0")} title={t("ui.workspace_layouts_a52587")} disabled={preferencePending} onClick={() => setLayoutsOpen(true)}><LayoutDashboard /><span className="canvas-spatial-tools__secondary-label">{t("ui.layouts_303bd0")}</span></button><button type="button" aria-label={t("ui.favorite_ea713e")} title={favoriteFor() ? t("ui.remove_selected_favorite_056f6d") : t("ui.add_selected_favorite_7f3e06")} disabled={preferencePending || !findNode()} aria-pressed={Boolean(favoriteFor())} onClick={() => toggleFavorite()}><Heart fill={favoriteFor() ? 'currentColor' : 'none'} /><span className="canvas-spatial-tools__secondary-label">{t("ui.favorite_ea713e")}</span></button></div>
     {preferenceError && !layoutsOpen ? <span className="canvas-spatial-error" role="alert">{preferenceError}</span> : null}
     {quickLookNode ? <QuickLook node={quickLookNode} onClose={closeQuickLook} /> : null}
     {focusNode ? <FocusMode node={focusNode} nodes={nodusNodes} edges={edges} favorite={Boolean(favoriteFor(focusNode.id))} favoritePending={preferencePending} onFavorite={() => toggleFavorite(focusNode.id)} onClose={exitFocus} /> : null}

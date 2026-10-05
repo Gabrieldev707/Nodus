@@ -8,7 +8,7 @@ import { ProviderFocusRuntime } from './provider-focus-runtime.js'
 import { createCoreApplication, type CoreApplication } from '@nodus/core'
 import { app, BrowserWindow, dialog, ipcMain, Notification, shell, type IpcMainInvokeEvent } from 'electron'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { tmpdir } from 'node:os'
 import { startEv3RuntimeFixture } from './ev3-runtime-fixture.js'
 import { ensureEv12Fixture } from './ev12-fixture.js'
@@ -27,6 +27,7 @@ import { ProviderExternalRuntime } from './provider-external-runtime.js'
 import { registerProviderSurfaceIpc } from './provider-surface-ipc.js'
 import { registerUsageIpc } from './usage-ipc.js'
 import { registerAppearanceIpc } from './appearance-ipc.js'
+import { registerLocaleIpc } from './locale-ipc.js'
 import { themePalettes } from '../shared/theme-palette.js'
 import { registerNavigationIpc } from './navigation-ipc.js'
 import { registerCanvasStructureIpc } from './canvas-structure-ipc.js'
@@ -42,8 +43,8 @@ import { registerEv12Ipc } from './ev12-ipc.js'
 const currentDirectory = dirname(fileURLToPath(import.meta.url))
 const preloadPath = join(currentDirectory, '..', 'preload', 'index.cjs')
 const rendererPath = join(currentDirectory, '..', '..', 'dist', 'index.html')
-const developmentUrl = process.env['VITE_DEV_SERVER_URL']
-const applicationOrigin = developmentUrl ? new URL(developmentUrl).origin : 'file://'
+const developmentUrl = app.isPackaged ? undefined : process.env['VITE_DEV_SERVER_URL']
+const applicationOrigin = developmentUrl ? new URL(developmentUrl).origin : pathToFileURL(rendererPath).href
 let core: CoreApplication | null = null
 let mainWindow: BrowserWindow | null = null
 let shutdownComplete = false
@@ -67,6 +68,7 @@ let disposeContextIpc: (() => void) | null = null
 let disposeBrowserIpc: (() => void) | null = null
 let disposeUsageIpc: (() => void) | null = null
 let disposeAppearanceIpc: (() => void) | null = null
+let disposeLocaleIpc: (() => void) | null = null
 let disposeNavigationIpc: (() => void) | null = null
 let disposeCanvasStructureIpc: (() => void) | null = null
 let disposeTerminalIpc: (() => void) | null = null
@@ -134,6 +136,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
     return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame
   })
   disposeAppearanceIpc?.()
+  disposeLocaleIpc?.()
+  disposeLocaleIpc = registerLocaleIpc(ipcMain, join(app.getPath('userData'), 'locale-preference.json'), event => trusted(event as IpcMainInvokeEvent))
   disposeAppearanceIpc = registerAppearanceIpc(ipcMain, (theme) => {
     if (window.isDestroyed()) return
     const palette = themePalettes[theme]
@@ -288,6 +292,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeExecutionIpc = null
       disposeAppearanceIpc?.()
       disposeAppearanceIpc = null
+      disposeLocaleIpc?.()
+      disposeLocaleIpc = null
       disposeCanvasIpc?.()
       disposeCanvasIpc = null
       disposeContextIpc?.()
@@ -331,9 +337,17 @@ async function createMainWindow(): Promise<BrowserWindow> {
   return window
 }
 
-app.whenReady().then(async () => {
+const ownsProfile = app.requestSingleInstanceLock()
+if (!ownsProfile) app.quit()
+app.on('second-instance', () => {
+  if (!mainWindow || mainWindow.isDestroyed()) return
+  if (mainWindow.isMinimized()) mainWindow.restore()
+  mainWindow.show(); mainWindow.focus()
+})
+
+if (ownsProfile) app.whenReady().then(async () => {
   const databasePath = process.env['NODUS_DATA_PATH'] ?? join(app.getPath('userData'), 'nodus.sqlite')
-  const syntheticEv12 = process.env['NODUS_EV12_FIXTURE'] === '1'
+  const syntheticEv12 = !app.isPackaged && process.env['NODUS_EV12_FIXTURE'] === '1'
   const nativeNotification = createNativeNotificationDelivery({
     supported: () => Notification.isSupported(),
     create: options => new Notification(options),
@@ -362,7 +376,7 @@ app.whenReady().then(async () => {
     },
   })
   core.start()
-  if (process.env['NODUS_CANVAS_FIXTURE'] === '1') {
+  if (!app.isPackaged && process.env['NODUS_CANVAS_FIXTURE'] === '1') {
     await ensureCanvasFixture(core, process.cwd())
     if (process.env['NODUS_EV3_PTY_NODE']) startEv3RuntimeFixture(core, app.isPackaged, process.cwd(), tmpdir(), process.env['NODUS_EV3_PTY_NODE'])
     if (process.env['NODUS_EV12_FIXTURE'] === '1') await ensureEv12Fixture(core, app.isPackaged, process.cwd(), tmpdir(), databasePath)
@@ -374,6 +388,12 @@ app.whenReady().then(async () => {
       void createMainWindow()
     }
   })
+}).catch(async () => {
+  // Never display raw database paths, SQL, credentials or provider diagnostics.
+  dialog.showErrorBox('Nodus', 'Nodus could not open local storage. Your data has not been reset. Close other instances, check storage permissions and retry.')
+  try { await core?.stop() } catch { /* bounded startup failure */ }
+  shutdownComplete = true
+  app.quit()
 })
 
 app.on('window-all-closed', () => {

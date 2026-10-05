@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n.js'
 import type { NavigationSnapshot, NotificationRecord } from '@nodus/domain'
 import type { NotificationPresentation } from '@nodus/orchestration'
 
@@ -8,7 +9,7 @@ export type NotificationNavigationTarget =
   | Readonly<{ kind: 'UNAVAILABLE'; reason: string }>
 
 export function notificationNavigationTarget(record: Pick<NotificationRecord, 'projectId' | 'deepLink'>, navigation: NavigationSnapshot): NotificationNavigationTarget {
-  if (!navigation.projects.some(project => project.id === record.projectId)) return { kind: 'UNAVAILABLE', reason: 'Project is not available in navigation.' }
+  if (!navigation.projects.some(project => project.id === record.projectId)) return { kind: 'UNAVAILABLE', reason: t('presentation.message_16') }
   const session = record.deepLink.workSessionId && navigation.sessions.some(candidate => candidate.id === record.deepLink.workSessionId && candidate.projectId === record.projectId)
     ? record.deepLink.workSessionId : null
   if (record.deepLink.permissionRequestId) return { kind: 'PERMISSIONS', projectId: record.projectId, permissionRequestId: record.deepLink.permissionRequestId }

@@ -1,3 +1,4 @@
+import { t, useLocale } from '../i18n/i18n.js'
 import type { NodusFlowNode } from '../canvas/canvas-model.js'
 import { FileText, Globe2, MessageSquareText, Network, SquareTerminal, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -6,6 +7,8 @@ import { quickLookCapability } from './spatial-model.js'
 import { useModalFocus } from '../accessibility/useModalFocus.js'
 
 export function QuickLook({ node, onClose }: { readonly node: NodusFlowNode; readonly onClose: () => void }) {
+  useLocale()
+
   const continuity = useSessionContext()
   const [content, setContent] = useState('Loading preview…')
   const panel = useRef<HTMLElement>(null)
@@ -37,15 +40,15 @@ export function QuickLook({ node, onClose }: { readonly node: NodusFlowNode; rea
       const provider = typeof node.data.configuration['providerId'] === 'string' ? node.data.configuration['providerId'] : null
       return `${provider ?? 'No provider linked'}\n\nConversation Bridge supports explicit user selection only. No remote conversation history is simulated.`
     }
-    void load().then(value => { if (!disposed) setContent(value) }, cause => { if (!disposed) setContent(cause instanceof Error ? cause.message : 'Preview unavailable') })
+    void load().then(value => { if (!disposed) setContent(value) }, cause => { if (!disposed) setContent(cause instanceof Error ? cause.message : t("ui.preview_unavailable_b99fa6")) })
     return () => { disposed = true }
   }, [continuity, node, type])
   const icon = type === 'NOTE' || type === 'FILES' ? <FileText /> : type === 'DIAGRAM' ? <Network /> : type === 'BROWSER' ? <Globe2 /> : type === 'TERMINAL' ? <SquareTerminal /> : <MessageSquareText />
   const capability = quickLookCapability(type)
-  return <div className="quick-look-backdrop" onPointerDown={event => { if (event.target === event.currentTarget) onClose() }}><section ref={panel} className="quick-look" role="dialog" aria-modal="true" aria-label={`Quick Look: ${node.data.title}`} tabIndex={-1} onKeyDown={event => {
+  return <div className="quick-look-backdrop" onPointerDown={event => { if (event.target === event.currentTarget) onClose() }}><section ref={panel} className="quick-look" role="dialog" aria-modal="true" aria-label={t("ui.quick_look_value_d119b7", { value0: node.data.title })} tabIndex={-1} onKeyDown={event => {
     if (event.key === 'Escape' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onClose(); return }
   }}>
-    <header><span>{icon}<small>Quick Look · {capability.label}</small><strong>{node.data.title}</strong></span><button type="button" aria-label="Close Quick Look" onClick={onClose}><X /></button></header>
-    <pre tabIndex={0}>{content}</pre><footer>Read-only preview · Space or Esc to close</footer>
+    <header><span>{icon}<small>{t("ui.quick_look_value_1dc74e", { value0: capability.label })}</small><strong>{node.data.title}</strong></span><button type="button" aria-label={t("ui.close_quick_look_8c9e20")} onClick={onClose}><X /></button></header>
+    <pre tabIndex={0}>{content}</pre><footer>{t("ui.read_only_preview_space_or_esc_to_close_0b1913")}</footer>
   </section></div>
 }

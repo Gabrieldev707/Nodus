@@ -1,30 +1,35 @@
+import { t, useLocale } from '../i18n/i18n.js'
 import { useEffect, useRef, useState } from 'react'
 import type { ArchiveCaptureInput, CapturePolicy } from '@nodus/domain'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 
 export const policyLabels: Record<CapturePolicy, string> = { OFF: 'Capture off', ASK: 'Ask before saving', ALWAYS: 'Auto-save eligible Nodus activity' }
 export function CapturePolicyControl() {
+  useLocale()
+
   const [policy, setPolicy] = useState<CapturePolicy | null>(null); const [error, setError] = useState('')
-  useEffect(() => { void window.nodus?.archive.policy().then(setPolicy).catch(() => setError('Capture settings unavailable')) }, [])
-  return <div className="history-policy"><label>History capture policy<select aria-label="History capture policy" value={policy ?? 'OFF'} disabled={!policy} onChange={event => { const next = event.target.value as CapturePolicy; void window.nodus?.archive.setPolicy(next).then(setPolicy).catch(() => setError('Policy was not saved')) }}>{Object.entries(policyLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><small>Global setting · default Off. Eligible activity means an explicit Conversation Use as Source or Add to Handoff action. Draft edits and external pages are never auto-captured. Explicit Save to History and imports work with capture Off.</small>{error ? <p role="alert">{error}</p> : null}</div>
+  useEffect(() => { void window.nodus?.archive.policy().then(setPolicy).catch(() => setError(t("ui.capture_settings_unavailable_891173"))) }, [])
+  return <div className="history-policy"><label>{t("ui.history_capture_policy_8f81ff")}<select aria-label={t("ui.history_capture_policy_8f81ff")} value={policy ?? 'OFF'} disabled={!policy} onChange={event => { const next = event.target.value as CapturePolicy; void window.nodus?.archive.setPolicy(next).then(setPolicy).catch(() => setError(t("ui.policy_was_not_saved_df005c"))) }}>{Object.entries(policyLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label><small>{t("ui.global_setting_default_off_eligible_activity_means_an_explic_4d910d")}</small>{error ? <p role="alert">{error}</p> : null}</div>
 }
 export function ConversationArchiveCapture({ projectId, nodeId, provider, content, eligibleEvent }: { projectId: string; nodeId: string; provider: string; content: string; eligibleEvent: string }) {
+  useLocale()
+
   const [policy, setPolicy] = useState<CapturePolicy | null>(null); const [status, setStatus] = useState('Not archived'); const [error, setError] = useState(''); const [busy, setBusy] = useState(false)
   const [ask, setAsk] = useState<ArchiveCaptureInput | null>(null)
-  useEffect(() => { setStatus('Not archived') }, [content,provider])
+  useEffect(() => { setStatus(t("ui.not_archived_9ab5e4")) }, [content,provider])
   const previous = useRef(eligibleEvent)
   const pending = useRef<ArchiveCaptureInput | null>(null)
-  useEffect(() => { void window.nodus?.archive.policy().then(setPolicy).catch(() => setError('History capture unavailable')) }, [])
-  const input = (mode: 'EXPLICIT' | 'ELIGIBLE_LOCAL_EVENT'): ArchiveCaptureInput => ({ requestId: crypto.randomUUID(), projectId, originNodeId: nodeId, title: `${provider === 'manual' ? 'Local Conversation' : provider} capture`, sourceKind: provider === 'chatgpt' ? 'CHATGPT_WEB' : provider === 'claude' ? 'CLAUDE_WEB' : provider === 'gemini' ? 'GEMINI_WEB' : 'NODUS_CONVERSATION', providerId: ['chatgpt','claude','gemini'].includes(provider) ? provider as 'chatgpt' | 'claude' | 'gemini' : null, content, captureMethod: 'EXPLICIT_USER_PASTE', mode })
+  useEffect(() => { void window.nodus?.archive.policy().then(setPolicy).catch(() => setError(t("ui.history_capture_unavailable_67ec3a"))) }, [])
+  const input = (mode: 'EXPLICIT' | 'ELIGIBLE_LOCAL_EVENT'): ArchiveCaptureInput => ({ requestId: crypto.randomUUID(), projectId, originNodeId: nodeId, title: t("ui.value_capture_2ecb61", { value0: provider === 'manual' ? 'Local Conversation' : provider }), sourceKind: provider === 'chatgpt' ? 'CHATGPT_WEB' : provider === 'claude' ? 'CLAUDE_WEB' : provider === 'gemini' ? 'GEMINI_WEB' : 'NODUS_CONVERSATION', providerId: ['chatgpt','claude','gemini'].includes(provider) ? provider as 'chatgpt' | 'claude' | 'gemini' : null, content, captureMethod: 'EXPLICIT_USER_PASTE', mode })
   const save = async (value: ArchiveCaptureInput) => {
     if (!window.nodus) return
     setBusy(true); setError(''); pending.current = value
     try {
       const result = await window.nodus.archive.capture(value)
-      if (result.status === 'ASK_REQUIRED') { setAsk(value); setStatus('Not archived · awaiting your choice') }
+      if (result.status === 'ASK_REQUIRED') { setAsk(value); setStatus(t("ui.not_archived_awaiting_your_choice_fce3c9")) }
       else { setAsk(null); pending.current = null; setStatus(result.status === 'CAPTURED' ? 'Captured in History' : 'Not archived') }
       setPolicy(await window.nodus.archive.policy())
-    } catch { setError('History capture failed. Your local content remains available. Retry uses the same capture request.') }
+    } catch { setError(t("ui.history_capture_failed_your_local_content_remains_available__02cf38")) }
     finally { setBusy(false) }
   }
   useEffect(() => {
@@ -32,5 +37,5 @@ export function ConversationArchiveCapture({ projectId, nodeId, provider, conten
     previous.current = eligibleEvent
     if (eligibleEvent && content.trim()) void save(input('ELIGIBLE_LOCAL_EVENT'))
   }, [eligibleEvent])
-  return <div className="conversation-history-capture"><small>{policy ? policyLabels[policy] : 'Loading capture policy…'} · <span role="status">{status}</span></small><button type="button" disabled={busy || !content.trim()} onClick={() => void save(input('EXPLICIT'))}>Save to History</button>{error ? <><small role="alert">{error}</small><button type="button" disabled={busy} onClick={() => { if (pending.current) void save(pending.current) }}>Retry archive</button></> : null}{ask ? <NavigationDialog title="Save this capture to History?" onClose={() => void save({ ...ask, decision: false })}><p>Save the explicit local excerpt as an immutable historical record? No provider history is read.</p><button type="button" disabled={busy} onClick={() => void save({ ...ask, decision: true })}>Save capture</button><button type="button" disabled={busy} onClick={() => void save({ ...ask, decision: false })}>Do not archive</button></NavigationDialog> : null}</div>
+  return <div className="conversation-history-capture"><small>{policy ? policyLabels[policy] : t("ui.loading_capture_policy_244da1")} · <span role="status">{status}</span></small><button type="button" disabled={busy || !content.trim()} onClick={() => void save(input('EXPLICIT'))}>{t("ui.save_to_history_12abfe")}</button>{error ? <><small role="alert">{error}</small><button type="button" disabled={busy} onClick={() => { if (pending.current) void save(pending.current) }}>{t("ui.retry_archive_0e8aad")}</button></> : null}{ask ? <NavigationDialog title={t("ui.save_this_capture_to_history_b01d96")} onClose={() => void save({ ...ask, decision: false })}><p>{t("ui.save_the_explicit_local_excerpt_as_an_immutable_historical_r_7f2b34")}</p><button type="button" disabled={busy} onClick={() => void save({ ...ask, decision: true })}>{t("ui.save_capture_c44da1")}</button><button type="button" disabled={busy} onClick={() => void save({ ...ask, decision: false })}>{t("ui.do_not_archive_756eea")}</button></NavigationDialog> : null}</div>
 }

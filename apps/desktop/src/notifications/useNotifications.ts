@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { NotificationSnapshot } from '@nodus/domain'
 import type { NotificationPresentation } from '@nodus/orchestration'
@@ -18,7 +19,7 @@ export function useNotifications(projectId: string | null) {
         currentProject ? window.nodus.notifications.snapshot(currentProject) : Promise.resolve(null),
       ])
       setCenter(all); setProject(scoped); setError(null)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Notifications unavailable') }
+    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.notifications_unavailable_163284")) }
   }, [])
   useEffect(() => { void refresh() }, [projectId, refresh])
   useEffect(() => {

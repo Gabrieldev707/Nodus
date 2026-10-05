@@ -1,0 +1,5542 @@
+[
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 199,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label={projectFavorite ? 'Remove project from Favorites' : 'Add project to Favorites'}",
+      "aria-pressed={projectFavorite}",
+      "onClick={() => execute('favorite.project')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 199,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Project environment\"",
+      "onClick={() => execute('project.environment')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 199,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Permission Center\"",
+      "onClick={() => execute('view.permissions')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 199,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button notification-trigger\"",
+      "type=\"button\"",
+      "aria-label={`${notifications.center?.unreadCount ?? 0} unread notifications`}",
+      "onClick={() => execute('view.notifications')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 199,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Commands\"",
+      "onClick={() => execute('commands.open')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 202,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"session-title\"",
+      "title={navigation.current.session.title}",
+      "onClick={() => execute('session.edit')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 202,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label={navigation.current.session.pinned ? 'Unpin session' : 'Pin session'}",
+      "aria-pressed={navigation.current.session.pinned}",
+      "disabled={navigation.busy}",
+      "onClick={() => execute('session.pin')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 202,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label={sessionFavorite ? 'Remove session from Favorites' : 'Add session to Favorites'}",
+      "aria-pressed={sessionFavorite}",
+      "disabled={navigation.busy}",
+      "onClick={() => execute('favorite.session')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 202,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"New work session\"",
+      "disabled={navigation.busy}",
+      "onClick={() => execute('session.new')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 203,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => execute('session.save')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 204,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { setRecovery(null); setEnvironmentActivityId('recovery-summary'); setDialog('environment') }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 204,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label=\"Dismiss recovery notice\"",
+      "onClick={() => setRecovery(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 207,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => execute('project.open')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 215,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"History capture settings\"",
+      "onClose={close}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 217,
+    "tag": "AppearanceSettings",
+    "attributes": [
+      "settings={appearance.settings}",
+      "onChange={appearance.update}",
+      "error={appearance.error}",
+      "onClose={close}",
+      "onSearch={() => setDialog('settings-search')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 218,
+    "tag": "CommandDialog",
+    "attributes": [
+      "registry={registry}",
+      "settingsOnly={dialog === 'settings-search'}",
+      "onClose={close}",
+      "onRun={id => { close(); execute(id) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 219,
+    "tag": "ProfileDialog",
+    "attributes": [
+      "profile={navigation.snapshot.preferences.profile}",
+      "onClose={close}",
+      "onSave={async profile => { if (await navigation.preferences({ profile })) close() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 220,
+    "tag": "SessionDialog",
+    "attributes": [
+      "current={navigation.current}",
+      "onClose={close}",
+      "onRename={async title => { if (navigation.current && await navigation.transition({ type: 'RENAME', id: navigation.current.session.id, title })) close() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 221,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Sidebar navigation\"",
+      "onClose={close}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 221,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-pressed={!navigation.snapshot?.preferences.collapsed}",
+      "onClick={() => { void navigation.preferences({ collapsed: false }) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 221,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-pressed={navigation.snapshot?.preferences.collapsed ?? false}",
+      "onClick={() => { void navigation.preferences({ collapsed: true }) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 222,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Remove project from Nodus\"",
+      "onClose={close}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 222,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={async () => { if (await navigation.transition({ type: 'HIDE_PROJECT', id: project.id })) { close(); setView('canvas') } }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 222,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={close}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 225,
+    "tag": "NotificationSettings",
+    "attributes": [
+      "globalSnapshot={notifications.center}",
+      "projectSnapshot={notifications.project}",
+      "projectId={project?.id ?? null}",
+      "projectName={project?.name ?? null}",
+      "onClose={close}",
+      "onSaved={() => { void notifications.refresh(); close() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 227,
+    "tag": "ProjectTransferDialog",
+    "attributes": [
+      "project={project}",
+      "onClose={close}",
+      "onImported={async imported => { await navigation.transition({ type: 'SHOW_PROJECT', id: imported.id }); await navigation.selectProject(imported.id); setView('canvas') }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/App.tsx",
+    "line": 228,
+    "tag": "ExecuteWithDialog",
+    "attributes": [
+      "projectId={project.id}",
+      "request={executeRequest}",
+      "onClose={() => { setExecuteRequest(null); close() }}",
+      "onStarted={handle => { executeRequest.onStarted?.(); setRunHandle(handle) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/appearance/AppearanceSettings.tsx",
+    "line": 8,
+    "tag": "button",
+    "attributes": [
+      "key={option.value}",
+      "type=\"button\"",
+      "aria-pressed={value === option.value}",
+      "onClick={() => onChange(option.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/appearance/AppearanceSettings.tsx",
+    "line": 22,
+    "tag": "dialog",
+    "attributes": [
+      "ref={dialog}",
+      "className=\"appearance-dialog\"",
+      "aria-labelledby=\"appearance-title\"",
+      "onCancel={event => { event.preventDefault(); onClose() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/appearance/AppearanceSettings.tsx",
+    "line": 24,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"icon-button\"",
+      "aria-label=\"Close appearance\"",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/appearance/AppearanceSettings.tsx",
+    "line": 27,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onSearch}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/appearance/AppearanceSettings.tsx",
+    "line": 33,
+    "tag": "select",
+    "attributes": [
+      "aria-labelledby=\"appearance-ui-font-label\"",
+      "value={settings.uiFont}",
+      "onChange={event => onChange({ uiFont: event.target.value === 'SYSTEM' ? 'SYSTEM' : 'GEIST' })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/appearance/AppearanceSettings.tsx",
+    "line": 34,
+    "tag": "select",
+    "attributes": [
+      "aria-labelledby=\"appearance-code-font-label\"",
+      "value={settings.monoFont}",
+      "onChange={event => onChange({ monoFont: event.target.value === 'SYSTEM' ? 'SYSTEM' : 'JETBRAINS_MONO' })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasFrame.tsx",
+    "line": 13,
+    "tag": "input",
+    "attributes": [
+      "className=\"nodrag nopan\"",
+      "autoFocus",
+      "aria-label=\"Frame name\"",
+      "maxLength={200}",
+      "value={draft}",
+      "onChange={event => setDraft(event.target.value)}",
+      "onBlur={save}",
+      "onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); save() } if (event.key === 'Escape') { event.stopPropagation(); setRenaming(false) } }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasFrame.tsx",
+    "line": 13,
+    "tag": "button",
+    "attributes": [
+      "className=\"nodrag\"",
+      "type=\"button\"",
+      "aria-label={`Rename frame ${data.title}`}",
+      "onClick={() => { setDraft(data.title); setRenaming(true) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 89,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "data-modal-dismiss",
+      "aria-hidden=\"true\"",
+      "className=\"canvas-inspector__backdrop\"",
+      "tabIndex={-1}",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 102,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"inspector-icon-button\"",
+      "aria-label={pinned ? 'Unpin Inspector' : 'Pin Inspector'}",
+      "aria-pressed={pinned}",
+      "onClick={() => editor.store.setState({ inspectorPinned: !pinned })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 102,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"inspector-icon-button\"",
+      "aria-label=\"Close inspector\"",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 106,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "key={value}",
+      "disabled={!editable}",
+      "onClick={() => editor.runCommand(`canvas.align.${value}`)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 107,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "key={value}",
+      "disabled={!editable || ids.length < 3}",
+      "onClick={() => editor.runCommand(`canvas.distribute.${value}`)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 108,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!editable || editor.structure.frames.some(frame => ids.includes(frame.id))}",
+      "onClick={() => editor.runCommand('canvas.frame')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 109,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!editable || !editor.structure.nodes.some(item => ids.includes(item.id) && item.frameId)}",
+      "onClick={() => editor.runCommand('canvas.detach')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 110,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!editable}",
+      "onClick={() => editor.runCommand('canvas.remove')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 111,
+    "tag": "ConnectionSettings",
+    "attributes": [
+      "key={edge.id}",
+      "projectId={projectId}",
+      "edgeId={edge.id}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 112,
+    "tag": "details",
+    "attributes": [
+      "className=\"inspector-technical\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 121,
+    "tag": "details",
+    "attributes": [
+      "className=\"inspector-section\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 151,
+    "tag": "NodeActionsMenu",
+    "attributes": [
+      "menuRef={menu}",
+      "editor={editor}",
+      "editing={editing}",
+      "spatial={spatial}",
+      "onInspect={id => callbacks.current.onInspect(id)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 152,
+    "tag": "DestinationDialog",
+    "attributes": [
+      "source={destination.source}",
+      "projectId={projectId}",
+      "position={destination.position}",
+      "flush={flush}",
+      "onClose={cancelConnection}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 159,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Node actions\"",
+      "onClose={() => setMenuNode(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 159,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 159,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 159,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 159,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { onInspect(menuNode); setMenuNode(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 159,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!editing}",
+      "onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 175,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Choose connection destination\"",
+      "onClose={() => { if (!pending) onClose() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 175,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Existing destination\"",
+      "value={target}",
+      "disabled={pending}",
+      "onChange={event => setTarget(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 175,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!target || pending}",
+      "onClick={() => void create(false)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 175,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"New destination type\"",
+      "value={type}",
+      "disabled={pending}",
+      "onChange={event => setType(event.target.value as NodeType)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 175,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void create(true)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 71,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={mode !== 'EDIT'}",
+      "onClick={() => run('canvas.connect')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 71,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => run('canvas.inspector')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 72,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-pressed={mode === 'VIEW'}",
+      "title=\"Work with content · V\"",
+      "onClick={() => run('canvas.view')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 72,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-pressed={mode === 'EDIT'}",
+      "title=\"Organize structure · E\"",
+      "onClick={() => run('canvas.edit')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 72,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Fit Canvas\"",
+      "title=\"Fit Canvas · F\"",
+      "onClick={() => run('canvas.fit')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 72,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Canvas settings\"",
+      "onClick={() => run('settings.canvas')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 72,
+    "tag": "Settings2",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 73,
+    "tag": "button",
+    "attributes": [
+      "key={type}",
+      "type=\"button\"",
+      "disabled={mode !== 'EDIT'}",
+      "title={`Add ${type.toLowerCase()} node${mode !== 'EDIT' ? ' · Switch to Edit' : ''}`}",
+      "aria-label={`Add ${type.toLowerCase()} node`}",
+      "onClick={() => run(`canvas.create.${type}`)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 74,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Undo Canvas change\"",
+      "title=\"Undo Canvas change · Ctrl/Cmd+Z\"",
+      "disabled={!canUndo}",
+      "onClick={() => run('canvas.undo')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 74,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Redo Canvas change\"",
+      "title=\"Redo Canvas change · Ctrl/Cmd+Shift+Z\"",
+      "disabled={!canRedo}",
+      "onClick={() => run('canvas.redo')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 74,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Frame selection\"",
+      "disabled={editor.structure.frames.some(frame => selectedIds.includes(frame.id))}",
+      "title=\"Frame selection · Ctrl/Cmd+G\"",
+      "onClick={() => run('canvas.frame')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 74,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Remove selected visual items\"",
+      "title=\"Remove visual items · Delete\"",
+      "onClick={() => run('canvas.remove')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 76,
+    "tag": "CanvasSettings",
+    "attributes": [
+      "onClose={() => setSettingsOpen(false)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 77,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Remove nodes with active processes\"",
+      "onClose={() => { if (!deleting) setRemoval(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 77,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={deleting}",
+      "onClick={() => { editor.perform(structure => removeItems(structure, removal.ids)); setRemoval(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 77,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={deleting || !removal.stoppable}",
+      "onClick={() => void stopAndRemove()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 77,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={deleting}",
+      "onClick={() => setRemoval(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 84,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Align or distribute selection\"",
+      "value=\"\"",
+      "onChange={event => run(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 84,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Frame membership\"",
+      "value=\"\"",
+      "onChange={event => editor.perform(structure => assignFrame(structure, ids.filter(id => structure.nodes.some(node => node.id === id)), event.target.value || null))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 88,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Canvas settings\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 88,
+    "tag": "button",
+    "attributes": [
+      "key={background}",
+      "type=\"button\"",
+      "aria-pressed={preferences.background === background}",
+      "onClick={() => editor.configure({ background })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 88,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Background intensity\"",
+      "type=\"range\"",
+      "min=\"0\"",
+      "max=\"1\"",
+      "step=\"0.05\"",
+      "value={preferences.intensity}",
+      "onChange={event => editor.configure({ intensity: Number(event.target.value) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 88,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={preferences.minimap}",
+      "onChange={event => editor.configure({ minimap: event.target.checked })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 88,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={preferences.snap}",
+      "onChange={event => editor.configure({ snap: event.target.checked })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/CanvasWorkspace.tsx",
+    "line": 22,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void flush().catch(() => undefined)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 14,
+    "tag": "button",
+    "attributes": [
+      "key={edge.id}",
+      "type=\"button\"",
+      "onClick={() => editor.selectInspector(edge.id)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 15,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Connection destination\"",
+      "disabled={!editing || pending}",
+      "value={value}",
+      "onChange={event => setTarget(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 16,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!editing || !value || pending}",
+      "onClick={() => { setPending(true); setError(''); void saveConnection(editor, projectId, nodeId, value, flush).catch(cause => setError(cause instanceof Error ? cause.message : 'Connection failed')).finally(() => setPending(false)) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 43,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Connection routing\"",
+      "value={routing}",
+      "onChange={event => setRouting(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 44,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={eligible.includes(type)}",
+      "onChange={event => setEligible(prior => event.target.checked ? [...prior, type] : prior.filter(item => item !== type))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 45,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void save()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 45,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void remove()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 45,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => editor.selectInspector(connection.sourceNodeId)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 25,
+    "tag": "div",
+    "attributes": [
+      "className=\"node-tabs nodrag nopan\"",
+      "role=\"tablist\"",
+      "aria-label={`${type.toLowerCase()} views`}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 26,
+    "tag": "button",
+    "attributes": [
+      "id={`${prefix}-tab-${index}`}",
+      "aria-controls={`${prefix}-panel`}",
+      "aria-selected={value === active}",
+      "className=\"nodrag nopan\"",
+      "key={value}",
+      "onClick={(event) => { event.stopPropagation(); onChange(value) }}",
+      "onKeyDown={event => {\n      const next = tabKeyIndex(event.key, index, values.length)\n      if (next === null) return; event.preventDefault(); event.stopPropagation(); onChange(values[next]!); (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus()\n    }}",
+      "role=\"tab\"",
+      "tabIndex={value === active ? 0 : -1}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 88,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "onClick={() => { const box = host.current?.getBoundingClientRect(); const dimensions = terminalDimensions(box?.width ?? 620, box?.height ?? 260); void perform(() => window.nodus!.terminal.start({ projectId, nodeId: id, ...dimensions })) }}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 89,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.terminal.interrupt(scope))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 89,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.terminal.stop(scope))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 173,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-expanded={contextOpen}",
+      "aria-controls={`conversation-context-${id}`}",
+      "onClick={() => setContextOpen(value => !value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 175,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Provider association\"",
+      "value={provider}",
+      "onChange={event => setProvider(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 180,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Conversation capture instruction\"",
+      "onChange={event => setInstruction(event.target.value)}",
+      "value={instruction}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 181,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Conversation capture destination\"",
+      "onChange={event => setDestinationId(event.target.value)}",
+      "value={destinationId}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 187,
+    "tag": "details",
+    "attributes": [
+      "key={source.id}",
+      "className=\"conversation-result\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 187,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setSelection(source.payload ?? '')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 190,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"conversation-focus__context-button\"",
+      "aria-label=\"Open capture settings\"",
+      "aria-expanded={contextOpen}",
+      "onClick={() => setContextOpen(value => !value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 191,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Explicit conversation selection\"",
+      "onChange={event => setSelection(event.target.value)}",
+      "placeholder=\"Paste a selected conversation excerpt…\"",
+      "rows={2}",
+      "value={selection}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 192,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !selection.trim()}",
+      "onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError('Copy failed. Your excerpt remains local; select it to copy manually.')) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 193,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !selection.trim()}",
+      "onClick={() => void addSource()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 194,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !selection.trim()}",
+      "onClick={() => setSendAgent(true)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 195,
+    "tag": "button",
+    "attributes": [
+      "className=\"conversation-focus__capture\"",
+      "disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId}",
+      "onClick={() => void capture()}",
+      "type=\"button\"",
+      "aria-label=\"Add to Handoff\"",
+      "title=\"Add to Handoff\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 231,
+    "tag": "button",
+    "attributes": [
+      "className=\"node-diagram__expand nodrag nopan\"",
+      "onClick={event => { event.stopPropagation(); focus?.open(id, title) }}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 256,
+    "tag": "div",
+    "attributes": [
+      "className=\"node-visual__content\"",
+      "id={`${tabId}-panel`}",
+      "role=\"tabpanel\"",
+      "aria-labelledby={`${tabId}-tab-${nodeTabs(data.nodeType).indexOf(active)}`}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 59,
+    "tag": "button",
+    "attributes": [
+      "key={adapter.providerId}",
+      "type=\"button\"",
+      "aria-pressed={selected === adapter.providerId}",
+      "disabled={pending}",
+      "onClick={() => {\n      onProvider(adapter.providerId)\n      void perform(() => window.nodus!.providerFocus.connect({ projectId, nodeId, provider: adapter.providerId, owner }))\n    }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 62,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label=\"More providers\"",
+      "aria-expanded={more}",
+      "onClick={() => setMore(!more)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 65,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void openBrowser()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 65,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void copyLink()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 66,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.disconnect(scope))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 66,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.connect(scope))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 67,
+    "tag": "details",
+    "attributes": [
+      "className=\"provider-menu\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 68,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.confirmAuth({ ...scope, event: 'USER_SIGNED_IN' }))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 68,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.confirmAuth({ ...scope, event: 'UNSUPPORTED' }))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 69,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.confirmAuth({ ...scope, event: 'USER_SIGNED_OUT' }))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 69,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.confirmAuth({ ...scope, event: 'EXPIRE' }))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 70,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.connect(scope))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 70,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.disconnect(scope))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 70,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => setResetGate(true)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 71,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => { setResetGate(false); void perform(() => window.nodus!.providerFocus.reset(scope)) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 71,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setResetGate(false)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 72,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => { const value = bounds(); if (value) void perform(() => window.nodus!.providerFocus.open({ ...scope, bounds: value })); else setError('Focus is too small for a provider surface.') }}",
+      "title=\"Try isolated sign-in inside Nodus\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 72,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.providerFocus.disconnect(scope))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/ProviderSurfaceControls.tsx",
+    "line": 28,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "type=\"button\"",
+      "onClick={() => void open()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/SendToAgent.tsx",
+    "line": 20,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Send to Agent\"",
+      "onClose={() => { if (!pending) onClose() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/SendToAgent.tsx",
+    "line": 20,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Agent instruction\"",
+      "value={instruction}",
+      "disabled={pending}",
+      "onChange={event => setInstruction(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/SendToAgent.tsx",
+    "line": 20,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/SendToAgent.tsx",
+    "line": 20,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={selected.includes(source.id)}",
+      "disabled={pending}",
+      "onChange={event => setSelected(event.target.checked ? [...selected, source.id] : selected.filter(id => id !== source.id))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/SendToAgent.tsx",
+    "line": 20,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !instruction.trim()}",
+      "onClick={() => void prepare()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/canvas/SendToAgent.tsx",
+    "line": 20,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 54,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Close inspector\"",
+      "className=\"inspector-icon-button\"",
+      "onClick={onClose}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 59,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Browser URL\"",
+      "value={url}",
+      "onChange={(event) => setUrl(event.target.value)}",
+      "spellCheck=\"false\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 61,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Allow exact origin\"",
+      "type=\"checkbox\"",
+      "checked={origin !== null && grantedOrigin === origin}",
+      "disabled={!origin || pending}",
+      "onChange={(event) => setGrantedOrigin(event.target.checked ? origin : null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 62,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "disabled={pending || !origin || grantedOrigin !== origin}",
+      "onClick={open}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 66,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.browser.navigate({ projectId, sessionId: session.id, url }))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 67,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.browser.reload(projectId, session.id))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 68,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.browser.close(projectId, session.id))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 70,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.browser.observe({ projectId, sessionId: session.id, runId: null }))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 74,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "onClick={() => void addObservationSource()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 99,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Handoff context selection\"",
+      "value={useSources ? 'sources' : 'surface'}",
+      "onChange={event => { setUseSources(event.target.value === 'sources'); setPreview(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 105,
+    "tag": "select",
+    "attributes": [
+      "value={destination}",
+      "onChange={(event) => setDestination(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 108,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Handoff instruction\"",
+      "value={instruction}",
+      "onChange={(event) => setInstruction(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 109,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "disabled={pending || !instruction.trim()}",
+      "onClick={() => void create()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 112,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Handoff Preview\"",
+      "onClose={() => { if (!pending) setPreview(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 117,
+    "tag": "details",
+    "attributes": [
+      "key={item.id}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 120,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => setPreview(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 120,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => setPreview(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 120,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Create local Handoff\"",
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void confirm()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 125,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { setExactItem(null); setHistoryView({ handoff: result.handoff, snapshot: result.snapshot }) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 126,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => onExecute(handoffExecutionEntry(result.handoff)!)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 128,
+    "tag": "details",
+    "attributes": [
+      "className=\"handoff-history\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 128,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { void window.nodus!.context.handoffSnapshot(projectId, handoff.id).then(snapshot => { setExactItem(null); setHistoryView({ handoff, snapshot }) }).catch(cause => setError(cause instanceof Error ? cause.message : 'Historical snapshot could not be opened')) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 128,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => onExecute(handoffExecutionEntry(handoff)!)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 129,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Historical Handoff Context\"",
+      "onClose={() => { setHistoryView(null); setExactItem(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 133,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setExactItem(index)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 36,
+    "tag": "details",
+    "attributes": [
+      "className=\"focus-context-disclosure\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 41,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Close inspector\"",
+      "className=\"inspector-icon-button\"",
+      "onClick={onClose}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 56,
+    "tag": "details",
+    "attributes": [
+      "open"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 63,
+    "tag": "input",
+    "attributes": [
+      "checked={entry.selected}",
+      "disabled={pending !== null}",
+      "onChange={() => onToggle(entry)}",
+      "type=\"checkbox\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 86,
+    "tag": "details",
+    "attributes": [
+      "open={open}",
+      "onToggle={(event) => setOpen(event.currentTarget.open)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 102,
+    "tag": "button",
+    "attributes": [
+      "className=\"files-focus__file\"",
+      "type=\"button\"",
+      "aria-current={entry.path === activePath ? 'true' : undefined}",
+      "title={entry.path}",
+      "onClick={() => onActivate(entry.path)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 103,
+    "tag": "input",
+    "attributes": [
+      "aria-label={`Use ${entry.path} as Source`}",
+      "checked={entry.selected}",
+      "disabled={pending !== null}",
+      "onChange={() => onToggle(entry)}",
+      "type=\"checkbox\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 163,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Browse workspace folder\"",
+      "value={folderPath}",
+      "onChange={event => setFolderPath(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 163,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { if (folderPath.trim() === currentFolder) void load(); else { activate(''); setCurrentFolder(folderPath.trim()) } }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 164,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Open workspace file path\"",
+      "value={openPath}",
+      "onChange={event => setOpenPath(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 164,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={previewPending || !openPath.trim()}",
+      "onClick={() => void loadPreview(openPath)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 164,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void load()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 167,
+    "tag": "nav",
+    "attributes": [
+      "aria-label=\"Workspace files\"",
+      "className=\"files-focus__tree\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 172,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={previewPending}",
+      "onClick={() => void loadPreview()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 172,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={previewPending}",
+      "onClick={() => void loadPreview(activeFile.path, 'diff')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 172,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending !== null}",
+      "onClick={() => void toggle(activeFile)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 213,
+    "tag": "details",
+    "attributes": [
+      "className=\"profile-editor\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 214,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Profile name\"",
+      "maxLength={80}",
+      "onChange={event => setDraft({ ...draft, name: event.target.value })}",
+      "value={draft.name}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 215,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Profile executor\"",
+      "onChange={event => changeExecutor(event.target.value as SaveExecutionProfileInput['executorId'])}",
+      "value={draft.executorId}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 216,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Profile model\"",
+      "onChange={event => setDraft({ ...draft, model: event.target.value || null })}",
+      "placeholder=\"Provider model id\"",
+      "value={draft.model ?? ''}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 217,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Profile reasoning\"",
+      "onChange={event => setDraft({ ...draft, reasoningMode: event.target.value || null })}",
+      "value={draft.reasoningMode ?? ''}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 218,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Profile sandbox\"",
+      "onChange={event => setDraft({ ...draft, sandboxMode: event.target.value || null })}",
+      "value={draft.sandboxMode ?? ''}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 219,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Profile permissions\"",
+      "onChange={event => setDraft({ ...draft, permissionMode: event.target.value || null })}",
+      "value={draft.permissionMode ?? ''}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 220,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Project default profile\"",
+      "checked={draft.isDefault}",
+      "onChange={event => setDraft({ ...draft, isDefault: event.target.checked })}",
+      "type=\"checkbox\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 221,
+    "tag": "button",
+    "attributes": [
+      "disabled={saving}",
+      "onClick={() => void save()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 221,
+    "tag": "button",
+    "attributes": [
+      "disabled={saving}",
+      "onClick={custom}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 221,
+    "tag": "button",
+    "attributes": [
+      "disabled={saving}",
+      "onClick={() => void remove()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 285,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Executable note\"",
+      "checked={enabled}",
+      "onChange={event => { setEnabled(event.target.checked); setPreview(null) }}",
+      "type=\"checkbox\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 286,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Execution profile\"",
+      "onChange={event => { setProfileId(event.target.value); setPreview(null) }}",
+      "value={profileId}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 287,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Checklist advance policy\"",
+      "onChange={event => { setAdvance(event.target.value as 'MANUAL' | 'ON_SUCCESS'); setPreview(null) }}",
+      "value={advance}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 298,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "disabled={busy !== null || !profileId}",
+      "onClick={() => void apply()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 312,
+    "tag": "button",
+    "attributes": [
+      "disabled={busy !== null}",
+      "onClick={() => void confirm()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 312,
+    "tag": "button",
+    "attributes": [
+      "disabled={busy !== null}",
+      "onClick={() => setPreview(null)}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 316,
+    "tag": "button",
+    "attributes": [
+      "aria-label={`Run ${item.text}`}",
+      "disabled={busy !== null || preview !== null || !executorAvailable}",
+      "onClick={() => void act(item, 'run')}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 317,
+    "tag": "button",
+    "attributes": [
+      "aria-label={`Skip ${item.text}`}",
+      "disabled={busy !== null || item.status === 'RUNNING'}",
+      "onClick={() => void act(item, 'skip')}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 318,
+    "tag": "button",
+    "attributes": [
+      "aria-label={`Restore ${item.text}`}",
+      "disabled={busy !== null}",
+      "onClick={() => void act(item, 'restore')}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 379,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Note Markdown\"",
+      "className=\"note-editor\"",
+      "disabled={loading}",
+      "onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }}",
+      "placeholder=\"# Note\"",
+      "spellCheck=\"false\"",
+      "value={markdown}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 380,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "disabled={saving || loading}",
+      "onClick={() => void save()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 382,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void selectSavedNote()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 383,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "type=\"button\"",
+      "onClick={() => onExecute(executionEntry)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 384,
+    "tag": "button",
+    "attributes": [
+      "disabled={!note || saving || markdown !== note.markdown}",
+      "key={item.line}",
+      "onClick={() => void toggle(item.line)}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 393,
+    "tag": "details",
+    "attributes": [
+      "className=\"note-focus__execution\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 462,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "onClick={() => focus?.open(node.id, 'Diagram')}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 463,
+    "tag": "input",
+    "attributes": [
+      "onChange={(event) => setTitle(event.target.value)}",
+      "value={title}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 464,
+    "tag": "button",
+    "attributes": [
+      "onClick={addElement}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 466,
+    "tag": "select",
+    "attributes": [
+      "aria-label={`${element.id} kind`}",
+      "onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, kind: event.target.value as DiagramElement['kind'] } : item))}",
+      "value={element.kind}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 469,
+    "tag": "input",
+    "attributes": [
+      "aria-label={`${element.id} label`}",
+      "onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item))}",
+      "value={element.label}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 470,
+    "tag": "button",
+    "attributes": [
+      "aria-label={`Remove ${element.id}`}",
+      "onClick={() => { setElements((items) => items.filter((item) => item.id !== element.id)); setEdges((items) => items.filter((edge) => edge.sourceId !== element.id && edge.targetId !== element.id)) }}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 473,
+    "tag": "button",
+    "attributes": [
+      "disabled={elements.length < 2}",
+      "onClick={addEdge}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 475,
+    "tag": "select",
+    "attributes": [
+      "aria-label={`${edge.id} source`}",
+      "onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, sourceId: event.target.value } : item))}",
+      "value={edge.sourceId}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 477,
+    "tag": "select",
+    "attributes": [
+      "aria-label={`${edge.id} target`}",
+      "onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, targetId: event.target.value } : item))}",
+      "value={edge.targetId}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 478,
+    "tag": "button",
+    "attributes": [
+      "aria-label={`Remove ${edge.id}`}",
+      "onClick={() => setEdges((items) => items.filter((item) => item.id !== edge.id))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 479,
+    "tag": "select",
+    "attributes": [
+      "aria-label={`${edge.id} relationship kind`}",
+      "className=\"diagram-edge-kind\"",
+      "onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, kind: event.target.value as DiagramEdge['kind'] } : item))}",
+      "value={edge.kind ?? 'ARROW'}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 480,
+    "tag": "input",
+    "attributes": [
+      "aria-label={`${edge.id} relationship label`}",
+      "className=\"diagram-edge-label\"",
+      "onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item))}",
+      "placeholder=\"Relationship label\"",
+      "value={edge.label}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 483,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "disabled={!loadedSuccessfully}",
+      "onClick={() => void save()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 22,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Research findings\"",
+      "onClose={() => { if (!pending) onClose() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 22,
+    "tag": "input",
+    "attributes": [
+      "value={title}",
+      "onChange={event => setTitle(event.target.value)}",
+      "maxLength={200}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 22,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Research destination Note\"",
+      "value={nodeId}",
+      "disabled={pending}",
+      "onChange={event => setNodeId(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 23,
+    "tag": "select",
+    "attributes": [
+      "aria-label={`Finding ${index + 1} kind`}",
+      "value={finding.kind}",
+      "onChange={event => update(finding.id, { kind: event.target.value as Finding['kind'] })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 23,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label={`Finding ${index + 1} statement`}",
+      "value={finding.statement}",
+      "onChange={event => update(finding.id, { statement: event.target.value })}",
+      "maxLength={4000}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 23,
+    "tag": "select",
+    "attributes": [
+      "aria-label={`Finding ${index + 1} evidence`}",
+      "value={finding.evidence}",
+      "onChange={event => update(finding.id, { evidence: event.target.value as Finding['evidence'] })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 23,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 23,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={finding.sourceIds.includes(source.id)}",
+      "onChange={event => update(finding.id, { sourceIds: event.target.checked ? [...finding.sourceIds, source.id] : finding.sourceIds.filter(id => id !== source.id) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 23,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => setFindings(findings.filter(item => item.id !== finding.id))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 24,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || findings.length >= 50}",
+      "onClick={() => setFindings([...findings, emptyFinding()])}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 24,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 24,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !nodeId || !ready || !title.trim() || findings.some(item => !item.statement.trim() || item.evidence === 'OBSERVED' && !item.sourceIds.length)}",
+      "onClick={() => void save()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 24,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 101,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Refresh Sources\"",
+      "onClick={() => void load()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 101,
+    "tag": "button",
+    "attributes": [
+      "onClick={() => setAdding(value => !value)}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 103,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setResearch(true)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 106,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Source type\"",
+      "value={type}",
+      "onChange={event => setType(event.target.value as SourceType)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 107,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Source origin reference\"",
+      "value={reference}",
+      "onChange={event => setReference(event.target.value)}",
+      "placeholder={type === 'FILE' || type === 'FOLDER' ? 'project/relative/path' : type.includes('URL') || type === 'WEB_SOURCE' ? 'https://…' : 'stable id or reference'}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 108,
+    "tag": "input",
+    "attributes": [
+      "inputMode=\"numeric\"",
+      "value={startLine}",
+      "onChange={event => setStartLine(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 108,
+    "tag": "input",
+    "attributes": [
+      "inputMode=\"numeric\"",
+      "value={endLine}",
+      "onChange={event => setEndLine(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 109,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Source captured data\"",
+      "value={content}",
+      "onChange={event => setContent(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 110,
+    "tag": "button",
+    "attributes": [
+      "onClick={() => setAdding(false)}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 110,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "disabled={needsReference && !reference.trim() || needsContent && !content.trim()}",
+      "onClick={() => void add()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 116,
+    "tag": "input",
+    "attributes": [
+      "checked={source.selected}",
+      "onChange={() => void toggle(source)}",
+      "type=\"checkbox\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 117,
+    "tag": "button",
+    "attributes": [
+      "aria-label={`Inspect ${description.title}`}",
+      "onClick={() => void inspect(source)}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 118,
+    "tag": "button",
+    "attributes": [
+      "aria-label={`Open origin ${description.title}`}",
+      "onClick={() => void inspect(source, true)}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 119,
+    "tag": "button",
+    "attributes": [
+      "aria-label={`Remove ${description.title}`}",
+      "onClick={() => void remove(source)}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 122,
+    "tag": "details",
+    "attributes": [
+      "className=\"source-detail\"",
+      "open"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 260,
+    "tag": "div",
+    "attributes": [
+      "className=\"diagram-focus\"",
+      "role=\"dialog\"",
+      "aria-modal=\"true\"",
+      "aria-label=\"Diagram editor\"",
+      "ref={root}",
+      "tabIndex={-1}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 261,
+    "tag": "div",
+    "attributes": [
+      "className=\"diagram-focus\"",
+      "tabIndex={-1}",
+      "role=\"dialog\"",
+      "aria-modal=\"true\"",
+      "aria-label={`${nodeTitle} Diagram editor`}",
+      "ref={root}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 262,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Diagram title\"",
+      "value={document.title}",
+      "onChange={event => commit({ ...document, title: event.target.value })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 262,
+    "tag": "button",
+    "attributes": [
+      "onClick={() => void save()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 262,
+    "tag": "button",
+    "attributes": [
+      "onClick={() => void selectSavedSource()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 262,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Back to Canvas\"",
+      "onClick={onClose}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 263,
+    "tag": "details",
+    "attributes": [
+      "aria-label=\"Saved Diagram context\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 265,
+    "tag": "nav",
+    "attributes": [
+      "className=\"diagram-tools\"",
+      "aria-label=\"Diagram tools\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 266,
+    "tag": "button",
+    "attributes": [
+      "aria-label={item.label}",
+      "aria-pressed={tool === item.tool}",
+      "className={tool === item.tool ? 'is-active' : ''}",
+      "key={item.tool}",
+      "onClick={() => { setTool(item.tool); setRelationSource(null) }}",
+      "title={item.label}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 268,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Add image\"",
+      "onClick={() => void addImage()}",
+      "title=\"Add image\"",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 269,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Undo Diagram\"",
+      "disabled={!history.past.length}",
+      "onClick={() => setHistory(undoDiagram(history))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 270,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Redo Diagram\"",
+      "disabled={!history.future.length}",
+      "onClick={() => setHistory(redoDiagram(history))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 276,
+    "tag": "g",
+    "attributes": [
+      "role=\"button\"",
+      "tabIndex={0}",
+      "aria-label={`${edge.kind?.toLowerCase() ?? 'line'} relationship: ${edge.label || `${source.label} to ${target.label}`}`}",
+      "aria-pressed={selectedEdge === edge.id}",
+      "onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) } }}",
+      "className={selectedEdge === edge.id ? 'is-selected' : ''}",
+      "key={edge.id}",
+      "onPointerDown={event => { event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 282,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Zoom out Diagram\"",
+      "title=\"Zoom out Diagram\"",
+      "onClick={() => setViewport(current => ({ ...current, zoom: Math.max(.2, current.zoom / 1.2) }))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 282,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Zoom in Diagram\"",
+      "title=\"Zoom in Diagram\"",
+      "onClick={() => setViewport(current => ({ ...current, zoom: Math.min(3, current.zoom * 1.2) }))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 286,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Relationship label\"",
+      "value={selectedRelationship.label}",
+      "onChange={event => commit({ ...document, edges: document.edges.map(edge => edge.id === selectedRelationship.id ? { ...edge, label: event.target.value.slice(0, 200) } : edge) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 287,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Selected element text\"",
+      "value={selectedElement.label}",
+      "onChange={event => updateLabel(selectedElement.id, event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 287,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Element fill color\"",
+      "type=\"color\"",
+      "value={selectedElement.style!.fill}",
+      "onChange={event => commit(updateDiagramElements(document, selection, element => ({ ...element, style: { ...element.style!, fill: event.target.value } })))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 289,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Align left\"",
+      "onClick={() => apply(value => alignDiagramSelection(value, selection, 'left'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 289,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Align center\"",
+      "onClick={() => apply(value => alignDiagramSelection(value, selection, 'center'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 289,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Align right\"",
+      "onClick={() => apply(value => alignDiagramSelection(value, selection, 'right'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 290,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Align top\"",
+      "onClick={() => apply(value => alignDiagramSelection(value, selection, 'top'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 290,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Align middle\"",
+      "onClick={() => apply(value => alignDiagramSelection(value, selection, 'middle'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 290,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Align bottom\"",
+      "onClick={() => apply(value => alignDiagramSelection(value, selection, 'bottom'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 291,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Distribute horizontally\"",
+      "onClick={() => apply(value => distributeDiagramSelection(value, selection, 'horizontal'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 291,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Distribute vertically\"",
+      "onClick={() => apply(value => distributeDiagramSelection(value, selection, 'vertical'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 291,
+    "tag": "button",
+    "attributes": [
+      "aria-label=\"Group selection\"",
+      "onClick={() => { const id = diagramId('frame'); apply(value => groupDiagramSelection(value, selection, id)); setSelection(new Set([id])) }}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 293,
+    "tag": "button",
+    "attributes": [
+      "onClick={duplicate}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 293,
+    "tag": "button",
+    "attributes": [
+      "onClick={() => apply(value => reorderDiagramSelection(value, selection, 'front'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 293,
+    "tag": "button",
+    "attributes": [
+      "onClick={() => apply(value => reorderDiagramSelection(value, selection, 'back'))}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 293,
+    "tag": "button",
+    "attributes": [
+      "onClick={deleteSelection}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 308,
+    "tag": "g",
+    "attributes": [
+      "role=\"button\"",
+      "tabIndex={0}",
+      "aria-label={`${element.kind.toLowerCase().replaceAll('_', ' ')}: ${element.label}`}",
+      "aria-pressed={selected}",
+      "onKeyDown={onKeyDown}",
+      "className={`diagram-element diagram-element--${element.kind.toLowerCase()}${selected ? ' is-selected' : ''}`}",
+      "data-element-id={element.id}",
+      "onDoubleClick={event => { event.stopPropagation(); onEdit() }}",
+      "onPointerDown={onSelect}",
+      "transform={transform}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 312,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Edit Diagram text\"",
+      "autoFocus",
+      "onBlur={event => onLabel(event.target.value)}",
+      "onChange={event => onLabel(event.target.value)}",
+      "onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); onFinishEdit() } }}",
+      "value={element.label}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 21,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => onOpenNode(process.nodeId!)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 22,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!process.canInterrupt || pending}",
+      "title={process.kind === 'BROWSER' ? 'Browser sessions do not support interruption.' : process.canInterrupt ? 'Send Ctrl+C to this managed Terminal.' : 'This Terminal is not live.'}",
+      "onClick={() => onAction('interrupt', process)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 23,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!process.canStop || pending}",
+      "onClick={() => onAction('stop', process)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 24,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!process.logAvailable || pending}",
+      "title={process.logAvailable ? 'Read the bounded local Terminal log tail.' : 'No Terminal log is available for this session.'}",
+      "onClick={() => onLog(process)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 64,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Project environment\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 65,
+    "tag": "div",
+    "attributes": [
+      "className=\"environment-tabs\"",
+      "role=\"tablist\"",
+      "aria-label=\"Project environment sections\"",
+      "onKeyDown={event => {\n      const next = tabKeyIndex(event.key, tabs.indexOf(tab), tabs.length)\n      if (next === null) return\n      event.preventDefault(); event.stopPropagation(); setTab(tabs[next]!); (event.currentTarget.children[next] as HTMLElement).focus()\n    }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 70,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "key={value}",
+      "id={`${tabId}-${value}`}",
+      "role=\"tab\"",
+      "aria-controls={`${tabId}-panel`}",
+      "tabIndex={tab === value ? 0 : -1}",
+      "aria-selected={tab === value}",
+      "onClick={() => setTab(value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 72,
+    "tag": "div",
+    "attributes": [
+      "role=\"tabpanel\"",
+      "id={`${tabId}-panel`}",
+      "aria-labelledby={`${tabId}-${tab}`}",
+      "tabIndex={0}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 79,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => onOpenNode(run.targetNodeId!)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 83,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Process filter\"",
+      "value={processScope}",
+      "onChange={event => setProcessScope(event.target.value as typeof processScope)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 83,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void refresh()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 84,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setLog(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 93,
+    "tag": "select",
+    "attributes": [
+      "value={category}",
+      "onChange={event => { setCategory(event.target.value as typeof category); setActivityLimit(ACTIVITY_PAGE_SIZE) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 94,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => onOpenNode(item.targetNodeId!)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 96,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setActivityLimit(limit => Math.min(limit + ACTIVITY_PAGE_SIZE, activity.length))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 72,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Execute with...\"",
+      "onClose={() => { if (!pending) onClose() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 74,
+    "tag": "button",
+    "attributes": [
+      "aria-pressed={executorId === choice.id}",
+      "className=\"executor-card\"",
+      "data-state={choice.state}",
+      "disabled={pending}",
+      "key={choice.id}",
+      "onClick={() => chooseExecutor(choice.id)}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 75,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Run instruction\"",
+      "disabled={pending || request.source.kind === 'HANDOFF'}",
+      "value={instruction}",
+      "onChange={event => { setPreview(null); setInstruction(event.target.value) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 76,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 76,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Previous Nodus Run for official resume\"",
+      "disabled={pending}",
+      "value={resumeRunId}",
+      "onChange={event => { setPreview(null); setResumeRunId(event.target.value) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 78,
+    "tag": "details",
+    "attributes": [
+      "className=\"run-launcher__advanced\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 78,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Run profile\"",
+      "disabled={pending}",
+      "value={profileId}",
+      "onChange={event => { setPreview(null); setProfileId(event.target.value) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 79,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 79,
+    "tag": "details",
+    "attributes": [
+      "open"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 79,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 79,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void start()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 79,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => setPreview(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 79,
+    "tag": "button",
+    "attributes": [
+      "className=\"inspector-primary\"",
+      "disabled={pending || !profileId || !instruction.trim()}",
+      "onClick={() => void prepare()}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 80,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 63,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label=\"Close Run workspace\"",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 70,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={openDiff}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 71,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void prepareConversation()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 72,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onOpenEnvironment}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 73,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onOpenEnvironment}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 74,
+    "tag": "button",
+    "attributes": [
+      "className=\"run-workspace__stop\"",
+      "type=\"button\"",
+      "onClick={() => void window.nodus!.environment.stop(projectId, handle.terminalSessionId).then(refresh).catch(cause => setError(cause instanceof Error ? cause.message : 'Run could not be stopped'))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 76,
+    "tag": "details",
+    "attributes": [
+      "className=\"run-workspace__details\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 80,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void openNodeType('FILES').catch(cause => setError(cause instanceof Error ? cause.message : 'Files unavailable'))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 81,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onOpenEnvironment}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 84,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setDiff(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 85,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setConversationText(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 85,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void navigator.clipboard.writeText(conversationText)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 88,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Add Result to Conversation\"",
+      "onClose={() => { if (!adding) setConversationTargets(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 88,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Result Conversation\"",
+      "value={targetId}",
+      "onChange={event => setTargetId(event.target.value)}",
+      "disabled={adding}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 88,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={adding || !targetId}",
+      "onClick={() => void addToConversation()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 88,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={adding}",
+      "onClick={() => setConversationTargets(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/CaptureControls.tsx",
+    "line": 9,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"History capture policy\"",
+      "value={policy ?? 'OFF'}",
+      "disabled={!policy}",
+      "onChange={event => { const next = event.target.value as CapturePolicy; void window.nodus?.archive.setPolicy(next).then(setPolicy).catch(() => setError('Policy was not saved')) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/CaptureControls.tsx",
+    "line": 35,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={busy || !content.trim()}",
+      "onClick={() => void save(input('EXPLICIT'))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/CaptureControls.tsx",
+    "line": 35,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={busy}",
+      "onClick={() => { if (pending.current) void save(pending.current) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/CaptureControls.tsx",
+    "line": 35,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Save this capture to History?\"",
+      "onClose={() => void save({ ...ask, decision: false })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/CaptureControls.tsx",
+    "line": 35,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={busy}",
+      "onClick={() => void save({ ...ask, decision: true })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/CaptureControls.tsx",
+    "line": 35,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={busy}",
+      "onClick={() => void save({ ...ask, decision: false })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 47,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onCanvas}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 47,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setImportOpen(v => !v)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 47,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setRevision(r => r+1)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 48,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 49,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 50,
+    "tag": "input",
+    "attributes": [
+      "autoFocus",
+      "aria-label=\"Search History\"",
+      "placeholder=\"Search title, content or source…\"",
+      "value={query}",
+      "onChange={e => { setQuery(e.target.value); setOffset(0) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 50,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"History project\"",
+      "value={projectId}",
+      "onChange={e => { setProjectId(e.target.value); setOffset(0) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 50,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"History source\"",
+      "value={kind}",
+      "onChange={e => { setKind(e.target.value); setOffset(0) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 50,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"History provider\"",
+      "value={provider}",
+      "onChange={e => { setProvider(e.target.value); setOffset(0) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 50,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={pinned}",
+      "onChange={e => { setPinned(e.target.checked); setOffset(0) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 51,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Import title\"",
+      "maxLength={200}",
+      "value={title}",
+      "onChange={e => { setTitle(e.target.value); setRequestId(crypto.randomUUID()) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 51,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Transcript file\"",
+      "type=\"file\"",
+      "accept=\".txt,.md,text/plain,text/markdown\"",
+      "onChange={e => { const file = e.target.files?.[0]; if (!file) return; if (!/\\.(txt|md)$/i.test(file.name) || file.size > 2_000_000) { setError('Choose .txt or .md up to 2 MB'); return } void file.arrayBuffer().then(bytes => { const decoded = new TextDecoder('utf-8',{ fatal: true }).decode(bytes); setText(decoded); setFileImport(true); setTitle(file.name); setRequestId(crypto.randomUUID()) }).catch(() => setError('File must contain valid UTF-8 text')) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 51,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Import transcript content\"",
+      "rows={6}",
+      "value={text}",
+      "onChange={e => { setText(e.target.value); setFileImport(false); setRequestId(crypto.randomUUID()) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 51,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={busy || !projectId || !text.trim() || !title.trim()}",
+      "onClick={() => void captureImport()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 53,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => window.dispatchEvent(new CustomEvent('nodus:execute-request', { detail: { projectId: preparedHandoff.projectId, source: { kind: 'HANDOFF', id: preparedHandoff.id }, instruction: preparedHandoff.instruction, label: 'Historical Handoff' } }))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 54,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label={`Open ${entry.title}`}",
+      "aria-pressed={opened?.entry.id === entry.id}",
+      "onClick={() => void open(entry)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 54,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label={`${entry.pinned ? 'Unpin' : 'Pin'} ${entry.title}`}",
+      "aria-pressed={entry.pinned}",
+      "onClick={() => { void window.nodus?.archive.pin({ projectId: entry.projectId, archiveId: entry.id, pinned: !entry.pinned }).then(result => { setRevision(r => r+1); setOpened(current => current?.entry.id === result.id ? { ...current, entry: result } : current) }).catch(() => setError('Pin could not be saved')) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 54,
+    "tag": "nav",
+    "attributes": [
+      "aria-label=\"History pages\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 54,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!offset}",
+      "onClick={() => setOffset(n => Math.max(0,n-30))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 54,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={entries.length < 30}",
+      "onClick={() => setOffset(n => n+30)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 55,
+    "tag": "textarea",
+    "attributes": [
+      "ref={contentRef}",
+      "className=\"history-transcript\"",
+      "aria-label=\"Immutable transcript\"",
+      "readOnly",
+      "value={opened.content}",
+      "onSelect={e => { const { selectionStart: start, selectionEnd: end } = e.currentTarget; if (end > start) { setRange({ start,end }); setPreparedHandoff(null); setPreview(null) } }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 55,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { setRange(null); setPreparedHandoff(null); setPreview(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 55,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { const el = contentRef.current; if (el && el.selectionEnd > el.selectionStart) { setRange({ start: el.selectionStart,end: el.selectionEnd }); setPreparedHandoff(null); setPreview(null) } }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 55,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 55,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"History continuation instruction\"",
+      "rows={2}",
+      "value={instruction}",
+      "onChange={e => { setInstruction(e.target.value); setPreparedHandoff(null); setPreview(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 55,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "key={name}",
+      "disabled={busy || opened.integrity !== 'VERIFIED'}",
+      "onClick={() => void action(name)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 55,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/history/HistoryView.tsx",
+    "line": 55,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { void navigator.clipboard.writeText(preview.serialization).then(() => setStatus('New context copied · open a new provider conversation yourself')).catch(() => setError('Copy failed; select preview text to copy manually')) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 12,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Builder model provider\"",
+      "disabled={pending}",
+      "value={status.provider}",
+      "onChange={event => void perform(() => window.nodus!.builderRemote.configure({ provider: event.target.value as 'NONE' | 'OPENROUTER', model: status.model }))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 13,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Builder free model\"",
+      "disabled={pending}",
+      "value={status.model}",
+      "onChange={event => void perform(() => window.nodus!.builderRemote.configure({ provider: status.provider, model: event.target.value as RemoteBuilderStatus['model'] }))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 14,
+    "tag": "input",
+    "attributes": [
+      "ref={credential}",
+      "aria-label=\"OpenRouter API key\"",
+      "type=\"password\"",
+      "autoComplete=\"off\"",
+      "spellCheck={false}",
+      "disabled={pending || !status.secureStorageAvailable}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 15,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !status.secureStorageAvailable}",
+      "onClick={() => { const value = credential.current?.value.trim() ?? ''; if (credential.current) credential.current.value = ''; void perform(() => window.nodus!.builderRemote.credential({ provider: 'OPENROUTER', secret: value })) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 17,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void perform(() => window.nodus!.builderRemote.disconnect())}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 28,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={disabled || pending || !ready || !answers.idea.trim()}",
+      "onClick={() => void prepare()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 29,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Authorize Builder assistance\"",
+      "onClose={() => { if (!pending) void decide('CANCEL') }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 29,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 29,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void decide('CANCEL')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 29,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void decide('ALLOW_ONCE')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/ConnectionsView.tsx",
+    "line": 11,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onCanvas}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/ConnectionsView.tsx",
+    "line": 11,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void open(adapter.providerId)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/ConnectionsView.tsx",
+    "line": 11,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onCanvas}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/ConnectionsView.tsx",
+    "line": 11,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/ConnectionsView.tsx",
+    "line": 11,
+    "tag": "BuilderConnectionSettings",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/ConnectionsView.tsx",
+    "line": 11,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onPermissions}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 29,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onCanvas}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 30,
+    "tag": "nav",
+    "attributes": [
+      "aria-label=\"Library sections\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 30,
+    "tag": "button",
+    "attributes": [
+      "key={name}",
+      "type=\"button\"",
+      "aria-pressed={tab === name}",
+      "onClick={() => setTab(name)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 31,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Search Library\"",
+      "value={search}",
+      "onChange={event => setSearch(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 31,
+    "tag": "select",
+    "attributes": [
+      "value={category}",
+      "onChange={event => setCategory(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 32,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void action(refresh)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 34,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"icon-button\"",
+      "aria-label={`${catalog?.favorites.includes(blueprint.id) ? 'Unfavorite' : 'Favorite'} ${blueprint.name}`}",
+      "aria-pressed={catalog?.favorites.includes(blueprint.id)}",
+      "disabled={pending}",
+      "onClick={() => void action(() => window.nodus!.library.favorite(blueprint.id, !catalog?.favorites.includes(blueprint.id)))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 35,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setPreview(blueprint)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 38,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title={preview.name}",
+      "onClose={() => setPreview(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 38,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!projectId || pending}",
+      "onClick={() => { onUse(preview); setPreview(null) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 38,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void action(() => window.nodus!.library.duplicateDefinition(preview.id, preview.version))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 38,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 38,
+    "tag": "input",
+    "attributes": [
+      "maxLength={200}",
+      "value={editName}",
+      "onChange={event => setEditName(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 38,
+    "tag": "textarea",
+    "attributes": [
+      "maxLength={2000}",
+      "value={editDescription}",
+      "onChange={event => setEditDescription(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 38,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !editName.trim()}",
+      "onClick={() => void action(async () => { const saved = await window.nodus!.library.saveDefinition({ ...preview, version: preview.version + 1, name: editName, description: editDescription }); setPreview(saved) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 38,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void action(async () => { await window.nodus!.library.deleteDefinition(preview.id); setPreview(null) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 78,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Start Builder\"",
+      "onClose={() => { if (!pending) onClose() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 80,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setStage('CONFIGURE')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 80,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setStage('CONFIGURE')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 80,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 81,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Builder idea\"",
+      "value={answers.idea}",
+      "onChange={event => setAnswers({ ...answers, idea: event.target.value })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 82,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!answers.idea.trim() || !catalog.length}",
+      "onClick={() => { setProposal(null); setBlueprintId(suggestBlueprint(answers.idea, catalog).id) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 83,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Builder Blueprint\"",
+      "value={blueprintId}",
+      "onChange={event => { setProposal(null); setBlueprintId(event.target.value) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 84,
+    "tag": "select",
+    "attributes": [
+      "value={answers.goal}",
+      "onChange={event => setAnswers({ ...answers, goal: event.target.value as BuilderAnswers['goal'] })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 85,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Builder region\"",
+      "value={answers.region}",
+      "onChange={event => setAnswers({ ...answers, region: event.target.value })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 86,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={answers.research}",
+      "onChange={event => setAnswers({ ...answers, research: event.target.checked })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 88,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={answers.acknowledgedMissing.includes(capability)}",
+      "onChange={event => setAnswers({ ...answers, acknowledgedMissing: event.target.checked ? [...answers.acknowledgedMissing, capability] : answers.acknowledgedMissing.filter(item => item !== capability) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 90,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 90,
+    "tag": "textarea",
+    "attributes": [
+      "aria-label=\"Structured Builder proposal\"",
+      "value={proposalText}",
+      "onChange={event => setProposalText(event.target.value)}",
+      "placeholder={'{\"blueprintId\":\"web_app\",\"blueprintVersion\":1,\"explanation\":\"...\",\"questions\":[]}'}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 90,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !proposalText.trim()}",
+      "onClick={() => { try { const value = builderProposalSchema.parse(JSON.parse(proposalText)); resolveBuilderProposal(value, catalog, ['MANUAL_SOURCES'], answers.acknowledgedMissing); setProposal(value); setBlueprintId(value.blueprintId); setError(null) } catch (cause) { setProposal(null); setError(cause instanceof Error ? cause.message : 'Invalid proposal') } }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 91,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setProposal(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 92,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending || !blueprint}",
+      "type=\"button\"",
+      "onClick={() => void preview()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 93,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void apply()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 93,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => setStage('CONFIGURE')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 94,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => { void (async () => { setPending(true); try { if (draft) await window.nodus!.library.discardDraft(projectId, draft.id); setAnswers(defaults); setDraft(null); setProposal(null); setProposalText(''); setStage('ENTRY'); setError(null) } catch (cause) { setError(cause instanceof Error ? cause.message : 'Reset failed') } finally { setPending(false) } })() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 94,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 99,
+    "tag": "button",
+    "attributes": [
+      "className=\"start-builder-trigger\"",
+      "type=\"button\"",
+      "onClick={onClick}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 16,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void refresh()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 17,
+    "tag": "select",
+    "attributes": [
+      "aria-label=\"Canvas Path\"",
+      "value={path?.id ?? ''}",
+      "onChange={event => { setSelected(event.target.value); setFocused(false) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 17,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-pressed={focused}",
+      "onClick={() => { setFocused(!focused); if (!focused && path) void getCanvasFlow(editor)?.fitView({ nodes: path.nodeIds.map(id => ({ id })), padding: .25 }) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 17,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setInspector(true)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 18,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Path\"",
+      "onClose={() => setInspector(false)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 18,
+    "tag": "input",
+    "attributes": [
+      "value={path.name}",
+      "onChange={event => setPaths(paths.map(item => item.id === path.id ? { ...item, name: event.target.value } : item))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 18,
+    "tag": "select",
+    "attributes": [
+      "value={path.color}",
+      "onChange={event => setPaths(paths.map(item => item.id === path.id ? { ...item, color: event.target.value as LibraryPath['color'] } : item))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 18,
+    "tag": "select",
+    "attributes": [
+      "value={path.status}",
+      "onChange={event => setPaths(paths.map(item => item.id === path.id ? { ...item, status: event.target.value as LibraryPath['status'] } : item))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 18,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending || !path.name.trim()}",
+      "onClick={() => void action(() => window.nodus!.library.editPath({ projectId, pathId: path.id, name: path.name, color: path.color, status: path.status }))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 18,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void action(() => window.nodus!.library.savePath(projectId, path.id, path.name))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 18,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void action(async () => { const blueprint = await window.nodus!.library.savePath(projectId, path.id, `${path.name} copy`.slice(0, 200)); await window.nodus!.library.propose({ projectId, blueprintId: blueprint.id, blueprintVersion: blueprint.version, answers: { idea: '', region: '', goal: 'BUILD', research: false, acknowledgedMissing: [] } }); setInspector(false); window.dispatchEvent(new CustomEvent('nodus:start-builder')) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 18,
+    "tag": "dialog",
+    "attributes": [
+      "ref={dialog}",
+      "className=\"navigation-dialog\"",
+      "aria-label={title}",
+      "onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }}",
+      "onCancel={event => { event.preventDefault(); onClose() }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 19,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"icon-button\"",
+      "aria-label={`Close ${title}`}",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 29,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title={settingsOnly ? 'Search settings' : 'Commands'}",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 30,
+    "tag": "input",
+    "attributes": [
+      "autoFocus",
+      "aria-label={settingsOnly ? 'Search settings' : 'Search commands, projects and sessions'}",
+      "role=\"combobox\"",
+      "aria-controls=\"command-results\"",
+      "aria-expanded=\"true\"",
+      "aria-activedescendant={rows[active] ? `command-${active}` : undefined}",
+      "placeholder={settingsOnly ? 'Theme, profile, sidebar…' : 'Search commands, projects and sessions…'}",
+      "value={query}",
+      "onChange={event => { setQuery(event.target.value); setCursor(0) }}",
+      "onKeyDown={event => {\n      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setCursor((active + (event.key === 'ArrowDown' ? 1 : -1) + Math.max(rows.length, 1)) % Math.max(rows.length, 1)) }\n      if (event.key === 'Enter' && rows[active]) { event.preventDefault(); if (rows[active]!.enabled?.() !== false) onRun(rows[active]!.id) }\n    }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 34,
+    "tag": "button",
+    "attributes": [
+      "role=\"option\"",
+      "aria-selected={index === active}",
+      "aria-disabled={command.enabled?.() === false}",
+      "tabIndex={-1}",
+      "id={`command-${index}`}",
+      "key={command.id}",
+      "type=\"button\"",
+      "disabled={command.enabled?.() === false}",
+      "onClick={() => onRun(command.id)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 48,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"User profile\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 51,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Display name\"",
+      "maxLength={100}",
+      "value={name}",
+      "onChange={event => setName(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 52,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Avatar file\"",
+      "type=\"file\"",
+      "accept=\"image/png,image/jpeg,image/webp\"",
+      "onChange={event => load(event.target.files?.[0])}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 53,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setAvatar(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 55,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!name.trim()}",
+      "onClick={() => { void onSave({ name: name.trim(), avatar }) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 61,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Work session\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 62,
+    "tag": "input",
+    "attributes": [
+      "aria-label=\"Session title\"",
+      "value={title}",
+      "maxLength={200}",
+      "onChange={event => setTitle(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 63,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => { void onRename(title) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/Sidebar.tsx",
+    "line": 10,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"navigation-row\"",
+      "data-selected={selected === id || activeSessionId === id.replace('session.', '')}",
+      "aria-current={selected === id ? 'page' : undefined}",
+      "aria-label={title}",
+      "title={title}",
+      "onClick={() => onCommand(id)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/Sidebar.tsx",
+    "line": 15,
+    "tag": "nav",
+    "attributes": [
+      "aria-label=\"Nodus navigation\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/Sidebar.tsx",
+    "line": 25,
+    "tag": "Settings",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/Sidebar.tsx",
+    "line": 26,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"profile-button\"",
+      "aria-label=\"User profile\"",
+      "title={profile.name}",
+      "onClick={() => onCommand('settings.profile')}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/navigation/Sidebar.tsx",
+    "line": 30,
+    "tag": "button",
+    "attributes": [
+      "className=\"navigation-collapse\"",
+      "type=\"button\"",
+      "disabled={narrow}",
+      "aria-label={narrow ? 'Sidebar compact for narrow window' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'}",
+      "title={narrow ? 'Widen window to expand sidebar' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'}",
+      "onClick={onCollapse}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 14,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Notifications\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 17,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!snapshot?.unreadCount}",
+      "onClick={onReadAll}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 17,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onSettings}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 17,
+    "tag": "Settings2",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 23,
+    "tag": "button",
+    "attributes": [
+      "className=\"notification-content\"",
+      "type=\"button\"",
+      "onClick={() => onOpen(record)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 29,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => onOpen(record)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 29,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => onFocus(record)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 29,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => onRead(record)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 14,
+    "tag": "select",
+    "attributes": [
+      "value={value.deliveryMode}",
+      "onChange={event => patch({ deliveryMode: event.target.value as NotificationPreferences['deliveryMode'] })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 15,
+    "tag": "select",
+    "attributes": [
+      "value={value.importance}",
+      "onChange={event => patch({ importance: event.target.value as NotificationPreferences['importance'] })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 16,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={value.sound}",
+      "disabled={value.deliveryMode !== 'SYSTEM'}",
+      "onChange={event => patch({ sound: event.target.checked })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 17,
+    "tag": "input",
+    "attributes": [
+      "type=\"checkbox\"",
+      "checked={value.categories[key as keyof NotificationPreferences['categories']]}",
+      "onChange={event => patch({ categories: { ...value.categories, [key]: event.target.checked } })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 18,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-pressed={Boolean(value.mutedUntil)}",
+      "onClick={() => patch({ mutedUntil: plusHours(1) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 18,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => patch({ mutedUntil: plusHours(8) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 18,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!value.mutedUntil}",
+      "onClick={() => patch({ mutedUntil: null })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 43,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Notification settings\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 45,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setProject(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 45,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => setProject(structuredClone(projectSnapshot.effective.preferences))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 47,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 47,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={pending}",
+      "onClick={() => void save()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationToasts.tsx",
+    "line": 12,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => onOpen(toast)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/notifications/NotificationToasts.tsx",
+    "line": 12,
+    "tag": "button",
+    "attributes": [
+      "className=\"icon-button\"",
+      "type=\"button\"",
+      "aria-label=\"Dismiss toast\"",
+      "onClick={() => onDismiss(toast.notificationId)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 27,
+    "tag": "details",
+    "attributes": [
+      "className=\"permission-context\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 28,
+    "tag": "button",
+    "attributes": [
+      "disabled={busy === request.id}",
+      "type=\"button\"",
+      "onClick={() => void resolve(request, 'DENY', null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 28,
+    "tag": "button",
+    "attributes": [
+      "className=\"permission-allow\"",
+      "disabled={busy === request.id}",
+      "type=\"button\"",
+      "onClick={() => void resolve(request, 'ALLOW', null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 29,
+    "tag": "details",
+    "attributes": [],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 30,
+    "tag": "button",
+    "attributes": [
+      "disabled={busy === request.id}",
+      "type=\"button\"",
+      "onClick={() => void resolve(request, 'DENY', scope)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 30,
+    "tag": "button",
+    "attributes": [
+      "disabled={busy === request.id}",
+      "type=\"button\"",
+      "onClick={() => void resolve(request, 'ALLOW', scope)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 40,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Permission Center\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 43,
+    "tag": "details",
+    "attributes": [
+      "className=\"permission-section\"",
+      "open"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 43,
+    "tag": "select",
+    "attributes": [
+      "value={capability}",
+      "onChange={event => setCapability(event.target.value as PermissionCapability)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 43,
+    "tag": "select",
+    "attributes": [
+      "value={decision}",
+      "onChange={event => setDecision(event.target.value as PermissionDecision)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 43,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "onClick={() => void window.nodus?.permissions.saveRule({ capability, decision, scope: 'GLOBAL', scopeId: null }).then(refresh).catch(cause => setError(cause instanceof Error ? cause.message : 'Rule could not be saved'))}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 44,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label={'Remove ' + rule.capability + ' rule'}",
+      "onClick={() => void window.nodus?.permissions.removeRule(rule.id).then(refresh)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 46,
+    "tag": "details",
+    "attributes": [
+      "className=\"permission-section\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/FocusMode.tsx",
+    "line": 23,
+    "tag": "section",
+    "attributes": [
+      "ref={root}",
+      "tabIndex={-1}",
+      "className={`focus-mode focus-mode--${node.data.nodeType.toLowerCase()}`}",
+      "role=\"dialog\"",
+      "aria-modal=\"true\"",
+      "aria-label={`${node.data.title} Focus Mode`}",
+      "onKeyDown={event => {\n    if (event.key === 'Escape' && !event.defaultPrevented) { if (event.target instanceof Element && event.target.closest(keyboardOwnerSelector)) return; event.preventDefault(); event.stopPropagation(); onClose(); return }\n  }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/FocusMode.tsx",
+    "line": 26,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "className=\"focus-mode__back\"",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/FocusMode.tsx",
+    "line": 26,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={favoritePending}",
+      "aria-pressed={favorite}",
+      "onClick={onFavorite}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 8,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Workspace layouts\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 11,
+    "tag": "input",
+    "attributes": [
+      "disabled={pending}",
+      "name=\"layout-name\"",
+      "maxLength={80}",
+      "placeholder=\"Deep work\"",
+      "required"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 11,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "type=\"submit\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 17,
+    "tag": "input",
+    "attributes": [
+      "autoFocus",
+      "disabled={pending}",
+      "aria-label={`Rename ${layout.name}`}",
+      "maxLength={80}",
+      "onChange={event => setRenameValue(event.target.value)}",
+      "value={renameValue}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 18,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "type=\"submit\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 18,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "type=\"button\"",
+      "onClick={() => setRenaming(null)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 19,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "type=\"button\"",
+      "onClick={() => { void onApply(layout) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 19,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "type=\"button\"",
+      "onClick={() => { void onUpdate(layout) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 19,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "type=\"button\"",
+      "onClick={() => { setRenaming(layout.id); setRenameValue(layout.name) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 19,
+    "tag": "button",
+    "attributes": [
+      "disabled={pending}",
+      "type=\"button\"",
+      "onClick={() => { void onDelete(layout) }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/QuickLook.tsx",
+    "line": 45,
+    "tag": "section",
+    "attributes": [
+      "ref={panel}",
+      "className=\"quick-look\"",
+      "role=\"dialog\"",
+      "aria-modal=\"true\"",
+      "aria-label={`Quick Look: ${node.data.title}`}",
+      "tabIndex={-1}",
+      "onKeyDown={event => {\n    if (event.key === 'Escape' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onClose(); return }\n  }}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/QuickLook.tsx",
+    "line": 48,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label=\"Close Quick Look\"",
+      "onClick={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "line": 130,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))}",
+      "onClick={() => enterFocus()}",
+      "title=\"Focus Mode · Ctrl/Cmd+Enter\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "line": 130,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))}",
+      "onClick={() => openQuickLook()}",
+      "title=\"Quick Look · Space\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "line": 130,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label=\"Layouts\"",
+      "title=\"Workspace layouts\"",
+      "disabled={preferencePending}",
+      "onClick={() => setLayoutsOpen(true)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "line": 130,
+    "tag": "button",
+    "attributes": [
+      "type=\"button\"",
+      "aria-label=\"Favorite\"",
+      "title={favoriteFor() ? 'Remove selected favorite' : 'Add selected favorite'}",
+      "disabled={preferencePending || !findNode()}",
+      "aria-pressed={Boolean(favoriteFor())}",
+      "onClick={() => toggleFavorite()}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "line": 132,
+    "tag": "QuickLook",
+    "attributes": [
+      "node={quickLookNode}",
+      "onClose={closeQuickLook}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "line": 134,
+    "tag": "LayoutsDialog",
+    "attributes": [
+      "layouts={layouts}",
+      "pending={preferencePending}",
+      "error={preferenceError}",
+      "onSave={saveLayout}",
+      "onApply={applyLayout}",
+      "onUpdate={updateLayout}",
+      "onRename={renameLayout}",
+      "onDelete={deleteLayout}",
+      "onClose={() => setLayoutsOpen(false)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/transfer/ProjectTransferDialog.tsx",
+    "line": 21,
+    "tag": "NavigationDialog",
+    "attributes": [
+      "title=\"Project transfer\"",
+      "onClose={onClose}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/transfer/ProjectTransferDialog.tsx",
+    "line": 24,
+    "tag": "button",
+    "attributes": [
+      "disabled={Boolean(busy)}",
+      "type=\"button\"",
+      "onClick={() => void run('export', () => window.nodus!.bundle.exportProject(project.id), value => { if (value) setMessage('Exported ' + value.preview.projectName + ' safely.') })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/transfer/ProjectTransferDialog.tsx",
+    "line": 24,
+    "tag": "button",
+    "attributes": [
+      "disabled={Boolean(busy)}",
+      "type=\"button\"",
+      "onClick={() => void run('preview', () => window.nodus!.bundle.previewImport(project.id), value => { if (value) setCandidate(value) })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/transfer/ProjectTransferDialog.tsx",
+    "line": 25,
+    "tag": "button",
+    "attributes": [
+      "disabled={Boolean(busy)}",
+      "type=\"button\"",
+      "onClick={() => void run('import', () => window.nodus!.bundle.importProject(project.id, candidate.path), async value => { if (value) { await onImported(value); setMessage('Imported ' + value.name + ' without executing project content.'); setCandidate(null) } })}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/usage/UsageView.tsx",
+    "line": 38,
+    "tag": "select",
+    "attributes": [
+      "value={scope}",
+      "onChange={event => setScope(event.target.value)}"
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/usage/UsageView.tsx",
+    "line": 38,
+    "tag": "button",
+    "attributes": [
+      "onClick={onCanvas}",
+      "type=\"button\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/usage/UsageView.tsx",
+    "line": 52,
+    "tag": "details",
+    "attributes": [
+      "className=\"usage-method\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/usage/UsageView.tsx",
+    "line": 63,
+    "tag": "details",
+    "attributes": [
+      "className=\"usage-method\""
+    ],
+    "classification": "USER_FACING"
+  },
+  {
+    "file": "apps/desktop/src/usage/UsageView.tsx",
+    "line": 71,
+    "tag": "details",
+    "attributes": [
+      "className=\"usage-method\""
+    ],
+    "classification": "USER_FACING"
+  }
+]

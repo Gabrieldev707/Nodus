@@ -1,3 +1,4 @@
+import { t, useLocale } from '../i18n/i18n.js'
 import type { NavigationSnapshot } from '@nodus/domain'
 import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings, ShieldCheck, Workflow } from 'lucide-react'
 import { profileInitials } from './command-registry.js'
@@ -7,27 +8,29 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
   unreadNotifications: number;
   onCommand: (id: string) => void; onCollapse: () => void;
 }) {
+  useLocale()
+
   const row = (id: string, title: string, icon: React.ReactNode) => <button type="button" className="navigation-row" data-selected={selected === id || activeSessionId === id.replace('session.', '')} aria-current={selected === id ? 'page' : undefined} aria-label={title} title={title} onClick={() => onCommand(id)}>{icon}<span className="navigation-label">{title}</span></button>
   const profile = snapshot?.preferences.profile ?? { name: 'Nodus User', avatar: null }
   const recents = [...(snapshot?.sessions ?? [])].filter(session => !session.pinned).sort((a, b) => b.lastOpenedAt.localeCompare(a.lastOpenedAt)).slice(0, 50)
-  return <aside className="navigation-sidebar" aria-label="Workspace navigation" data-collapsed={collapsed}>
-    <header><Workflow aria-hidden="true" /><span className="navigation-label">Nodus</span></header>
-    <nav aria-label="Nodus navigation">
-      <section aria-labelledby="projects-label"><h2 id="projects-label">Projects</h2><div className="navigation-list">{snapshot?.projects.map(project => <div key={project.id}>{row(`project.${project.id}`, project.name, <FolderGit2 />)}</div>)}</div>
-        {row('project.open', 'Open project folder', <Plus />)}
+  return <aside className="navigation-sidebar" aria-label={t("ui.workspace_navigation_30242d")} data-collapsed={collapsed}>
+    <header><Workflow aria-hidden="true" /><span className="navigation-label">{t("ui.nodus_e9fdd3")}</span></header>
+    <nav aria-label={t("ui.nodus_navigation_9cc6fb")}>
+      <section aria-labelledby="projects-label"><h2 id="projects-label">{t("ui.projects_04e2a9")}</h2><div className="navigation-list">{snapshot?.projects.map(project => <div key={project.id}>{row(`project.${project.id}`, project.name, <FolderGit2 />)}</div>)}</div>
+        {row('project.open', t("ui.open_project_folder_703864"), <Plus />)}
       </section>
-      <section aria-labelledby="general-label"><h2 id="general-label">General</h2>{row('view.library', 'Library', <BookOpen />)}{row('view.history', 'History', <Clock3 />)}{row('view.notifications', `Notifications${unreadNotifications ? ` (${unreadNotifications})` : ''}`, <Bell />)}{row('view.permissions', 'Permission Center', <ShieldCheck />)}{row('view.usage', 'Usage', <CircleGauge />)}{row('view.github', 'GitHub', <GitHubMark />)}{row('view.integrations', 'Connections', <Plug />)}</section>
-      <section aria-labelledby="pinned-label"><h2 id="pinned-label">Fixados</h2><div className="navigation-list">{snapshot?.sessions.filter(session => session.pinned).map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Pin />)}</div>)}</div>{!snapshot?.sessions.some(session => session.pinned) && !collapsed ? <p>No pinned sessions.</p> : null}</section>
-      <section aria-labelledby="recent-label"><h2 id="recent-label">Recentes</h2><div className="navigation-list">{recents.map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Clock3 />)}</div>)}</div>{!recents.length && !collapsed ? <p>No recent sessions.</p> : null}</section>
+      <section aria-labelledby="general-label"><h2 id="general-label">{t("ui.general_c910d4")}</h2>{row('view.library', t("ui.library_dc20b3"), <BookOpen />)}{row('view.history', t("ui.history_0e7696"), <Clock3 />)}{row('view.notifications', t("ui.notificationsvalue_d3327e", { value0: unreadNotifications ? ` (${unreadNotifications})` : '' }), <Bell />)}{row('view.permissions', t("ui.permission_center_30c38b"), <ShieldCheck />)}{row('view.usage', t("ui.usage_8d5982"), <CircleGauge />)}{row('view.github', t("ui.github_f911e4"), <GitHubMark />)}{row('view.integrations', t("ui.connections_dc2731"), <Plug />)}</section>
+      <section aria-labelledby="pinned-label"><h2 id="pinned-label">{t("ui.fixados_edd6dd")}</h2><div className="navigation-list">{snapshot?.sessions.filter(session => session.pinned).map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Pin />)}</div>)}</div>{!snapshot?.sessions.some(session => session.pinned) && !collapsed ? <p>{t("ui.no_pinned_sessions_c02230")}</p> : null}</section>
+      <section aria-labelledby="recent-label"><h2 id="recent-label">{t("ui.recentes_3068eb")}</h2><div className="navigation-list">{recents.map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Clock3 />)}</div>)}</div>{!recents.length && !collapsed ? <p>{t("ui.no_recent_sessions_b2fbba")}</p> : null}</section>
     </nav>
     <footer>
-      {row('commands.open', 'Commands', <Search />)}
-      <div className="navigation-footer-row">{row('settings.appearance', 'Settings', <Settings />)}
-        <button type="button" className="profile-button" aria-label="User profile" title={profile.name} onClick={() => onCommand('settings.profile')}>
+      {row('commands.open', t("ui.commands_b269dc"), <Search />)}
+      <div className="navigation-footer-row">{row('settings.appearance', t("ui.settings_74a883"), <Settings />)}
+        <button type="button" className="profile-button" aria-label={t("ui.user_profile_8675f9")} title={profile.name} onClick={() => onCommand('settings.profile')}>
           {profile.avatar ? <img src={profile.avatar} alt="" onError={event => { event.currentTarget.hidden = true }} /> : null}<span className="avatar-initials" aria-hidden="true">{profileInitials(profile.name)}</span><span className="navigation-label profile-name">{profile.name}</span>
         </button>
       </div>
-      <button className="navigation-collapse" type="button" disabled={narrow} aria-label={narrow ? 'Sidebar compact for narrow window' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'} title={narrow ? 'Widen window to expand sidebar' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'} onClick={onCollapse}>{collapsed ? <ChevronRight /> : <ChevronLeft />}<span className="navigation-label">Collapse</span></button>
+      <button className="navigation-collapse" type="button" disabled={narrow} aria-label={narrow ? t("labels.product_9") : collapsed ? t("labels.product_7") : t("labels.product_8")} title={narrow ? t("labels.product_10") : collapsed ? t("labels.product_7") : t("labels.product_8")} onClick={onCollapse}>{collapsed ? <ChevronRight /> : <ChevronLeft />}<span className="navigation-label">{t("ui.collapse_be6eb1")}</span></button>
     </footer>
   </aside>
 }

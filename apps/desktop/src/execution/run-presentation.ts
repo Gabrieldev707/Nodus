@@ -1,3 +1,4 @@
+import { t, productLabel, plural } from '../i18n/i18n.js'
 import type { ExecutionProfile } from '@nodus/domain'
 import type { StructuredRunDetail } from '@nodus/orchestration'
 import type { AdapterCapabilities, AvailabilityResult } from '@nodus/terminal-runtime'
@@ -32,19 +33,19 @@ export function executorChoices(profiles: readonly ExecutionProfile[], catalog: 
       id, label, provider,
       state: available ? 'AVAILABLE' : 'UNAVAILABLE',
       profileId: available ? profile!.id : null,
-      unavailableReason: available ? null : descriptor?.availability?.available === false ? descriptor.availability.reason ?? `${label} is unavailable` : profile ? `${label} adapter is unavailable` : `Configure a ${label} Execution Profile`,
+      unavailableReason: available ? null : descriptor?.availability?.available === false ? descriptor.availability.reason ?? `${label} is unavailable` : profile ? t("ui.value_adapter_is_unavailable_bbd863", { value0: label }) : t("ui.configure_a_value_execution_profile_25ade8", { value0: label }),
     }
   }
   return [
     cliChoice('codex', 'Codex', 'OpenAI'),
     cliChoice('claude', 'Claude Code', 'Anthropic'),
     ...(profiles.some(profile => profile.executorId === 'shell') ? [cliChoice('shell', 'Terminal', 'Local shell')] : []),
-    { id: 'api', label: 'API', provider: 'Configure provider', state: 'CONFIGURE', profileId: null, unavailableReason: 'Direct API execution is not configured. No provider request will be sent.' },
+    { id: 'api', label: t("ui.api_c8e599"), provider: 'Configure provider', state: 'CONFIGURE', profileId: null, unavailableReason: t("labels.product_40") },
   ]
 }
 
 export function structuredRunCommand(enabled: () => boolean, run: () => void): Command {
-  return { id: 'execution.run', title: 'Execute with...', scope: 'Project', description: 'Start a structured Codex, Claude Code, or Gemini CLI Run', aliases: ['run', 'codex', 'claude', 'gemini', 'ai cli'], enabled, run }
+  return { id: 'execution.run', title: t("ui.execute_with_661d5b"), scope: 'Project', description: t("ui.start_a_structured_codex_claude_code_or_gemini_cli_run_2dfde0"), aliases: ['run', 'codex', 'claude', 'gemini', 'ai cli'], enabled, run }
 }
 
 export function availableAiProfiles(profiles: readonly ExecutionProfile[], catalog: ExecutionCatalog) {
@@ -60,7 +61,7 @@ export function availableAiProfiles(profiles: readonly ExecutionProfile[], catal
 export function availableRunProfiles(profiles: readonly ExecutionProfile[], catalog: ExecutionCatalog) {
   return [...availableAiProfiles(profiles, catalog), ...profiles.flatMap(profile => {
     const descriptor = catalog.find(item => item.capabilities.adapterId === 'shell')
-    return profile.executorId === 'shell' && descriptor?.availability?.available ? [{ profile, label: 'Terminal', capabilities: descriptor.capabilities }] : []
+    return profile.executorId === 'shell' && descriptor?.availability?.available ? [{ profile, label: t("enum.TERMINAL"), capabilities: descriptor.capabilities }] : []
   })]
 }
 
@@ -86,36 +87,36 @@ export function runPresentation(detail: StructuredRunDetail, currentTime = Date.
   if (detail.run.status === 'COMPLETED' && detail.actions.continueInConversation) actions.push('CONTINUE_IN_CONVERSATION')
   if (active) actions.push('STOP')
   const changedFiles = detail.result?.changedFiles.length ?? 0
-  const fileMetric = `${changedFiles} ${changedFiles === 1 ? 'file' : 'files'} changed`
+  const fileMetric = plural('counts.filesChanged', changedFiles)
   const deterministicReason = ['failureReason', 'errorMessage'].map(key => detail.run.metadata[key]).find(value => typeof value === 'string' && value.trim())
-  let headline = `${detail.executorLabel} ${labels[detail.run.status].toLowerCase()}`
+  let headline = `${detail.executorLabel} ${productLabel(labels[detail.run.status]).toLowerCase()}`
   let reason: string | null = null
   let failureKind: 'EXIT_CODE' | 'DETERMINISTIC' | 'UNKNOWN' | 'INTERRUPTED' | null = null
-  let metric = `${labels[detail.run.status]} · ${durationLabel}`
+  let metric = `${productLabel(labels[detail.run.status])} · ${durationLabel}`
   if (detail.run.status === 'COMPLETED') {
-    headline = `${detail.executorLabel} finished`
+    headline = t('presentation.message_1', { executor: detail.executorLabel })
     metric = `${durationLabel} · ${fileMetric}`
   } else if (detail.run.status === 'FAILED') {
-    headline = `${detail.executorLabel} failed`
+    headline = t('presentation.message_2', { executor: detail.executorLabel })
     metric = `${durationLabel} · ${fileMetric}`
     if (typeof deterministicReason === 'string') { reason = deterministicReason; failureKind = 'DETERMINISTIC' }
-    else if (detail.result?.exitCode !== null && detail.result?.exitCode !== undefined) { reason = `Process exited with code ${detail.result.exitCode}`; failureKind = 'EXIT_CODE' }
-    else if (detail.run.exitCode !== null) { reason = `Process exited with code ${detail.run.exitCode}`; failureKind = 'EXIT_CODE' }
-    else { reason = 'Execution failed'; failureKind = 'UNKNOWN' }
+    else if (detail.result?.exitCode !== null && detail.result?.exitCode !== undefined) { reason = t('presentation.message_5', { code: detail.result.exitCode }); failureKind = 'EXIT_CODE' }
+    else if (detail.run.exitCode !== null) { reason = t('presentation.message_5', { code: detail.run.exitCode }); failureKind = 'EXIT_CODE' }
+    else { reason = t('labels.product_35'); failureKind = 'UNKNOWN' }
   } else if (detail.run.status === 'INTERRUPTED') {
-    headline = `${detail.executorLabel} interrupted`
+    headline = t('presentation.message_3', { executor: detail.executorLabel })
     metric = `${durationLabel} · ${fileMetric}`
-    reason = 'Execution interrupted'; failureKind = 'INTERRUPTED'
+    reason = t('labels.product_36'); failureKind = 'INTERRUPTED'
   } else if (detail.run.status === 'RUNNING') {
-    headline = `${detail.executorLabel} running`
+    headline = t('presentation.message_4', { executor: detail.executorLabel })
   }
   return {
     status: detail.run.status,
-    statusLabel: labels[detail.run.status],
+    statusLabel: productLabel(labels[detail.run.status]),
     active,
     executor: detail.executorLabel,
-    profile: detail.profileName ?? 'Profile unavailable',
-    model: detail.run.executionConfig?.model ?? 'Provider default',
+    profile: detail.profileName ?? t('labels.product_37'),
+    model: detail.run.executionConfig?.model ?? t('ui.provider_default_352a25'),
     duration: durationLabel,
     headline,
     reason,

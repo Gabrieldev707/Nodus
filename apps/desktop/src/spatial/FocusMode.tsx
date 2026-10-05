@@ -1,3 +1,4 @@
+import { t, useLocale } from '../i18n/i18n.js'
 import type { Connection } from '@nodus/domain'
 import { ArrowLeft, Heart } from 'lucide-react'
 import { useMemo, useRef } from 'react'
@@ -13,6 +14,8 @@ import { useModalFocus } from '../accessibility/useModalFocus.js'
 import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 
 export function FocusMode({ node, nodes, edges, favorite, favoritePending, onFavorite, onClose }: { readonly node: NodusFlowNode; readonly nodes: readonly NodusFlowNode[]; readonly edges: readonly NodusFlowEdge[]; readonly favorite: boolean; readonly favoritePending: boolean; readonly onFavorite: () => void; readonly onClose: () => void }) {
+  useLocale()
+
   const root = useRef<HTMLElement>(null)
   useModalFocus(root, node.data.nodeType !== 'DIAGRAM')
   const destinations = useMemo(() => handoffDestinations(node.id, nodes, edges), [edges, node.id, nodes])
@@ -20,10 +23,10 @@ export function FocusMode({ node, nodes, edges, favorite, favoritePending, onFav
   if (node.data.nodeType === 'DIAGRAM') return <DiagramEditor projectId={node.data.projectId} nodeId={node.id} nodeTitle={node.data.title} onClose={onClose} />
   const updateConnection: (connection: Connection) => void = () => undefined
   const execute = (request: ExecuteWithSource) => window.dispatchEvent(new CustomEvent('nodus:execute-request', { detail: { projectId: node.data.projectId, ...request } }))
-  return <section ref={root} tabIndex={-1} className={`focus-mode focus-mode--${node.data.nodeType.toLowerCase()}`} role="dialog" aria-modal="true" aria-label={`${node.data.title} Focus Mode`} onKeyDown={event => {
+  return <section ref={root} tabIndex={-1} className={`focus-mode focus-mode--${node.data.nodeType.toLowerCase()}`} role="dialog" aria-modal="true" aria-label={t("ui.value_focus_mode_6a4e99", { value0: node.data.title })} onKeyDown={event => {
     if (event.key === 'Escape' && !event.defaultPrevented) { if (event.target instanceof Element && event.target.closest(keyboardOwnerSelector)) return; event.preventDefault(); event.stopPropagation(); onClose(); return }
   }}>
-    <header className="focus-mode__header"><button type="button" className="focus-mode__back" onClick={onClose}><ArrowLeft />Back to Canvas</button><span className="focus-mode__identity"><NodeTypeIcon type={node.data.nodeType} /><span><small>{node.data.nodeType.toLowerCase()} · Focus Mode</small><strong>{node.data.title}</strong></span></span><button type="button" disabled={favoritePending} aria-pressed={favorite} onClick={onFavorite}><Heart fill={favorite ? 'currentColor' : 'none'} />{favorite ? 'Remove favorite' : 'Add favorite'}</button></header>
+    <header className="focus-mode__header"><button type="button" className="focus-mode__back" onClick={onClose}><ArrowLeft />{t("ui.back_to_canvas_7fd47e")}</button><span className="focus-mode__identity"><NodeTypeIcon type={node.data.nodeType} /><span><small>{node.data.nodeType.toLowerCase()} {t("ui.focus_mode_a4e1ad")}</small><strong>{node.data.title}</strong></span></span><button type="button" disabled={favoritePending} aria-pressed={favorite} onClick={onFavorite}><Heart fill={favorite ? 'currentColor' : 'none'} />{favorite ? t("ui.remove_favorite_5bc0aa") : t("ui.add_favorite_65b52e")}</button></header>
     <main className="focus-mode__content">
       {node.data.nodeType === 'BROWSER' ? <BrowserInspector embedded focus projectId={node.data.projectId} nodeId={node.id} onClose={onClose} /> : null}
       {node.data.nodeType === 'NOTE' || node.data.nodeType === 'FILES' ? <section className="focus-mode__embedded-inspector"><ContextInspector embedded focus projectId={node.data.projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} /></section> : null}

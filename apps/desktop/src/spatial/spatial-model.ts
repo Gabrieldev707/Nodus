@@ -1,3 +1,4 @@
+import { t } from '../i18n/i18n.js'
 import type { FavoriteReference, NodeType, SpatialTarget, WorkspaceLayout, WorkspaceLayoutPresentation } from '@nodus/domain'
 
 export const keyboardOwnerSelector = 'input, textarea, select, [contenteditable="true"], .xterm, [data-canvas-keyboard-owner]'
@@ -11,12 +12,12 @@ export function spatialEntityTarget(projectId: string, entity: Readonly<{ id: st
 }
 
 export function quickLookCapability(type: NodeType): Readonly<{ mode: 'CONTENT' | 'STATUS'; readOnly: true; label: string }> {
-  if (type === 'NOTE') return { mode: 'CONTENT', readOnly: true, label: 'Markdown preview' }
-  if (type === 'DIAGRAM') return { mode: 'CONTENT', readOnly: true, label: 'Diagram preview' }
-  if (type === 'FILES') return { mode: 'CONTENT', readOnly: true, label: 'Files preview' }
-  if (type === 'BROWSER') return { mode: 'CONTENT', readOnly: true, label: 'Latest page observation' }
-  if (type === 'TERMINAL') return { mode: 'STATUS', readOnly: true, label: 'Terminal status and scrollback' }
-  return { mode: 'STATUS', readOnly: true, label: 'Conversation provider state' }
+  if (type === 'NOTE') return { mode: 'CONTENT', readOnly: true, label: t("ui.markdown_preview_c62183") }
+  if (type === 'DIAGRAM') return { mode: 'CONTENT', readOnly: true, label: t("ui.diagram_preview_34538f") }
+  if (type === 'FILES') return { mode: 'CONTENT', readOnly: true, label: t("ui.files_preview_241b6b") }
+  if (type === 'BROWSER') return { mode: 'CONTENT', readOnly: true, label: t("ui.latest_page_observation_89cbf2") }
+  if (type === 'TERMINAL') return { mode: 'STATUS', readOnly: true, label: t("ui.terminal_status_and_scrollback_d44fc9") }
+  return { mode: 'STATUS', readOnly: true, label: t("ui.conversation_provider_state_321f9f") }
 }
 
 export function favoriteAvailability(favorite: FavoriteReference, available: Readonly<{ projects: ReadonlySet<string>; sessions: ReadonlySet<string>; entities: ReadonlySet<string> }>): Readonly<{ available: boolean; reason: string | null }> {

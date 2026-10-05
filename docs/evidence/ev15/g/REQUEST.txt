@@ -1,0 +1,1119 @@
+NODUS — EV15-G
+FINAL PRODUCT READINESS / GOVERNANCE / I18N FOUNDATION / RELEASE CANDIDATE AUDIT
+
+AUTHORITATIVE BASELINE
+
+EV15-F is CLOSED.
+
+EV15_F_STATUS:
+PASS_WITH_EXECUTOR_LIMITATIONS
+
+Commit:
+9b2bf28
+
+Validation:
+869 unique automated tests PASS
+0 final FAIL
+0 pending
+
+116 distinct native checks
+22 accessibility checks
+
+Typecheck PASS
+Build PASS
+Product lint PASS
+Current-work lint failures = 0
+Secret scan PASS
+
+EV14:
+498/498 frozen hashes intact
+
+EV15-C:
+preserved
+
+EV15-D:
+preserved
+
+EV15-E:
+preserved
+
+Known external qualification debts:
+
+PROVIDER-AUTH-001
+= OPEN / UNQUALIFIED
+
+CLAUDE_CODE_LIVE
+= UNVERIFIED on this host
+
+Known visual/content debt:
+17 areas currently deferred
+
+EV15-G is the FINAL EV15 phase.
+
+============================================================
+1. PRIMARY GOAL
+============================================================
+
+EV15-G is the final engineering / governance / release-readiness pass
+before the visual baseline and product-polish phase.
+
+This is NOT the visual redesign phase.
+
+The objective is to determine whether Nodus is functionally and
+architecturally ready to freeze as the 0.0.1 functional baseline.
+
+Focus on:
+
+- product consistency
+- architectural integrity
+- release readiness
+- governance
+- packaging
+- install/startup behavior
+- migration safety
+- update/readiness boundaries
+- settings consistency
+- internationalization foundation
+- final open-debt classification
+- final product regression
+- final 0.0.1 readiness verdict
+
+Do not visually redesign the product.
+
+============================================================
+2. FINAL REPOSITORY AUDIT
+============================================================
+
+Before editing:
+
+audit the complete current repository.
+
+Map:
+
+- desktop shell
+- Canvas
+- primitive nodes
+- Conversation
+- History
+- Library
+- Builder
+- Paths
+- Files
+- Sources
+- Notes
+- Diagram
+- Browser
+- Terminal
+- Handoffs
+- Results
+- Permissions
+- Notifications
+- Connections
+- Usage
+- Settings
+- migrations
+- executor adapters
+- provider adapters
+- security boundaries
+- persistence owners
+- renderer/Core/Main boundaries
+
+Identify any duplicated architecture or conflicting ownership.
+
+Do not refactor healthy code merely for taste.
+
+============================================================
+3. PRODUCT CONTRACT AUDIT
+============================================================
+
+Verify the final product still obeys:
+
+"This product connects thinking to execution.
+It does not automate software development."
+
+"visual presence != live process"
+
+"Context is compiled, not copied."
+
+Verify:
+
+- execution remains explicit
+- Handoff remains explicit
+- Canvas edges do not execute
+- provider content cannot directly execute
+- remote Builder cannot mutate Canvas directly
+- History remains distinct from compiled continuation context
+- provider sessions remain truthful
+- Sources preserve provenance
+- Results preserve executor provenance
+
+============================================================
+4. SIX PRIMITIVE TYPES
+============================================================
+
+Confirm exactly six primitive node types remain:
+
+Conversation
+Terminal
+Note
+Diagram / Architecture
+Files
+Browser
+
+Recipes, Blueprints and Paths must remain composition/configuration layers.
+
+Do not introduce another primitive during G.
+
+============================================================
+5. 0.0.1 RELEASE BOUNDARY
+============================================================
+
+Define the exact 0.0.1 product boundary.
+
+Document clearly:
+
+SUPPORTED
+SUPPORTED_WITH_LIMITATIONS
+UNQUALIFIED
+DEFERRED
+
+Do not let README/UI/documentation claim features beyond evidence.
+
+Especially classify:
+
+ChatGPT embedded auth
+Claude embedded auth
+Gemini embedded auth
+Claude Code live execution
+remote Builder
+OpenRouter/Nemotron
+Codex continuation
+Terminal
+Library
+Builder
+History
+Handoff
+Files
+Browser
+integrations
+
+============================================================
+6. INTERNATIONALIZATION FOUNDATION
+============================================================
+
+Human product decision:
+
+Nodus should support:
+
+English
+Português (Brasil)
+
+Do NOT translate by scattering conditional strings throughout components.
+
+Create or validate a proper i18n architecture.
+
+Requirements:
+
+- centralized locale resources
+- stable translation keys
+- English locale
+- pt-BR locale
+- language setting
+- system/default language detection where appropriate
+- persisted explicit user preference
+- fallback locale
+- interpolation/plural support where needed
+
+Avoid hardcoded important user-facing strings in new work.
+
+============================================================
+7. I18N COVERAGE
+============================================================
+
+Cover at minimum:
+
+navigation
+Canvas commands
+Conversation
+Library
+Builder
+History
+Connections
+Permissions
+Notifications
+Settings
+Files
+Sources
+Handoffs
+Results
+Terminal controls
+Browser controls
+modals
+errors
+empty states
+loading states
+buttons
+tooltips
+
+Technical content that should NOT be translated includes where appropriate:
+
+file names
+project names
+commands
+Git refs
+paths
+provider/model names
+raw diagnostic details shown intentionally
+
+============================================================
+8. I18N UX VALIDATION
+============================================================
+
+Test both:
+
+English
+Português (Brasil)
+
+Check:
+
+- clipped buttons
+- overflow
+- modal width
+- labels wrapping
+- tooltips
+- dropdowns
+- tabs
+- empty states
+- error messages
+
+Do not perform aesthetic redesign.
+
+Only fix actual broken layout/readability caused by localization.
+
+============================================================
+9. CONTENT / INTERNAL LANGUAGE AUDIT
+============================================================
+
+Audit user-facing text for raw implementation language.
+
+Classify visible strings as:
+
+USER_FACING
+ADVANCED_DETAIL
+DEBUG_ONLY
+
+Do not perform the final wording polish yet.
+
+But immediately fix strings that are:
+
+factually wrong
+misleading
+unsafe
+internal enum leakage that breaks usability
+
+Record all remaining content debt for the visual/content phase.
+
+============================================================
+10. PACKAGING / STARTUP
+============================================================
+
+Validate the real packaged desktop application.
+
+Test:
+
+fresh install/build output
+first launch
+existing user data
+restart
+clean shutdown
+abnormal shutdown recovery
+multiple launches
+project reopen
+portable/build configuration if supported
+
+No development-only assumption should be required for core product startup.
+
+============================================================
+11. FIRST-RUN EXPERIENCE
+============================================================
+
+Audit the first-run state.
+
+Do NOT redesign onboarding.
+
+Verify only:
+
+- app opens successfully
+- user can create/open project
+- empty Canvas understandable enough to proceed
+- Library accessible
+- Builder accessible
+- no mandatory provider login
+- no mandatory remote AI
+- no dead-end requirement
+
+Nodus must remain useful locally.
+
+============================================================
+12. SETTINGS OWNERSHIP AUDIT
+============================================================
+
+Audit Settings categories.
+
+Known future visual/IA debt may include General being overloaded or
+duplicated.
+
+Do NOT redesign Settings yet.
+
+But identify:
+
+- duplicate state ownership
+- conflicting settings
+- dead controls
+- controls that do not persist
+- controls that point to the same underlying setting
+
+Functional duplicates must be resolved.
+
+Purely visual/navigation duplication may be deferred and documented.
+
+============================================================
+13. CONNECTIONS TRUTHFULNESS
+============================================================
+
+Verify:
+
+AI Accounts
+!=
+External Integrations
+
+Opening Chrome:
+!= Connected in Nodus
+
+Provider status must remain truthful.
+
+GitHub/Google/etc. must not display connected state without real evidence.
+
+Do not implement fake connectors merely to fill the UI.
+
+============================================================
+14. LIBRARY QUALITY AUDIT
+============================================================
+
+Review all 15 built-in Blueprints.
+
+Do not judge only by names.
+
+For every Blueprint validate:
+
+- meaningful purpose
+- coherent sequence
+- valid Recipes/primitives
+- useful inputs
+- useful output
+- no duplicate Blueprint with trivial rename
+- no nonsensical placeholder step
+- no automatic execution semantics
+- works in at least one realistic scenario
+
+Initial Blueprint set includes:
+
+1 Product Discovery
+2 Web App — Idea to Build
+3 Feature Development
+4 Bug Investigation
+5 Research
+6 Market Research
+7 Competitor Analysis
+8 UX Research
+9 Architecture Design
+10 Security Review
+11 Codebase Onboarding
+12 Refactor
+13 API Development
+14 Release Preparation
+15 Existing System / Project Investigation
+
+Improve structure where genuinely necessary.
+
+Do NOT visually polish the Library.
+
+============================================================
+15. BLUEPRINT FUNCTIONAL CONTRACTS
+============================================================
+
+For each built-in Blueprint document:
+
+PURPOSE
+EXPECTED INPUT
+STAGES
+EXPECTED OUTPUT
+OPTIONAL CAPABILITIES
+EXECUTION BOUNDARY
+
+The Library must contain actual reusable workflows,
+not decorative demo graphs.
+
+============================================================
+16. BUILDER DISCOVERABILITY
+============================================================
+
+The current Start Builder may have discoverability/layout debt.
+
+Do NOT visually redesign it in G.
+
+Verify only:
+
+- it is reachable
+- Describe an idea works
+- Choose from Library works
+- Blank Canvas works
+- Back works
+- Cancel works
+- Preview works
+- Apply works
+- keyboard access works
+
+Record visual hierarchy/discoverability debt for later.
+
+============================================================
+17. COMMAND / ACTION CONSISTENCY
+============================================================
+
+Audit actions with similar meaning.
+
+Examples:
+
+Open
+Open externally
+Connect
+Run
+Execute
+Send to Agent
+Add to Handoff
+Use as Source
+Copy
+Details
+Stop
+
+Verify semantics are not contradictory.
+
+Do NOT redesign button styles yet.
+
+Record button-density and button-system debt for visual audit.
+
+============================================================
+18. BUTTON INVENTORY PREPARATION
+============================================================
+
+Do NOT create the final screenshot inventory yet.
+
+But generate a machine-readable inventory of current interactive control
+types if practical:
+
+primary buttons
+secondary buttons
+ghost buttons
+icon buttons
+destructive buttons
+filter controls
+chips
+tabs
+menu triggers
+modal actions
+card actions
+toolbars
+
+This inventory will feed the later Button System audit.
+
+Do not refactor visual styles in G.
+
+============================================================
+19. MODAL / POPOVER / MENU INVENTORY
+============================================================
+
+Enumerate current:
+
+dialogs
+modals
+popovers
+menus
+context menus
+drawers
+inspectors
+
+Identify:
+
+duplicate patterns
+broken dismissal
+broken Escape
+broken focus restoration
+functional inconsistencies
+
+Fix functional defects only.
+
+Visual consistency is deferred.
+
+============================================================
+20. LOG / DEBUG LEAK AUDIT
+============================================================
+
+Search user-facing surfaces for accidental:
+
+debug logs
+raw JSON
+raw internal IDs
+enum names
+stack-like developer output
+unexpected runtime logs
+diagnostic payloads
+
+Classify:
+
+USER_REQUIRED
+ADVANCED_DETAIL
+REMOVE_FROM_PRIMARY_UI
+
+Remove only clearly accidental/debug-only leakage.
+
+Do not hide useful technical diagnostics from advanced/details areas.
+
+============================================================
+21. ASSETS AUDIT
+============================================================
+
+Audit the current Assets feature/surface.
+
+Determine exactly:
+
+what it owns
+what data it displays
+how assets originate
+how assets relate to project/Files/Sources/Results
+what persistence exists
+
+Do not visually redesign it.
+
+If its responsibility is ambiguous, document that as product debt.
+
+============================================================
+22. USAGE AUDIT
+============================================================
+
+Audit Usage functionality.
+
+Identify what metrics are real vs unavailable.
+
+Possible categories:
+
+remote Builder requests
+input/output tokens
+known cost
+unknown cost
+Codex runs
+Claude Code runs
+Terminal runs
+research usage
+
+Never invent cost.
+
+Free endpoint:
+may display 0 only when evidence supports it.
+
+Unknown:
+show unknown.
+
+Do not visually redesign Usage yet.
+
+============================================================
+23. VERSION / ABOUT / BUILD IDENTITY
+============================================================
+
+Verify current app/version metadata.
+
+If 0.0.1 is the intended release target:
+
+prepare the repository so the version contract is coherent.
+
+Do not prematurely publish a release if readiness is not achieved.
+
+Ensure:
+
+app version
+package metadata
+build metadata
+About/version display if present
+
+do not contradict each other.
+
+============================================================
+24. ERROR BOUNDARY AUDIT
+============================================================
+
+Audit failure paths across major surfaces.
+
+Ensure catastrophic renderer errors do not destroy unrelated durable state.
+
+Check:
+
+provider surface failure
+Files failure
+Library failure
+Builder failure
+History failure
+executor failure
+notification target missing
+settings corruption
+database failure
+
+No fake success.
+
+============================================================
+25. UPDATE / FUTURE UPDATE BOUNDARY
+============================================================
+
+If auto-update is not implemented:
+
+do not invent it.
+
+Document:
+
+SUPPORTED / DEFERRED
+
+Ensure no UI implies automatic update support if none exists.
+
+============================================================
+26. INSTALL / UNINSTALL DATA BOUNDARY
+============================================================
+
+Document where local durable data lives.
+
+Verify project data and local app settings are not accidentally mixed
+with disposable browser/provider cache in ways that make recovery
+unsafe.
+
+Do not expose secrets.
+
+============================================================
+27. FINAL SECURITY REVIEW
+============================================================
+
+Audit:
+
+Electron context isolation
+preload exposure
+IPC
+provider WebContentsView
+browser navigation
+popup handling
+permission gates
+remote consent
+credential storage
+logging
+file access
+execution dispatch
+child_process boundary
+database access
+Source provenance
+external links
+
+Any new Critical issue:
+
+STOP.
+
+============================================================
+28. FINAL ENGINEERING REVIEW
+============================================================
+
+Audit:
+
+state ownership
+module boundaries
+large/duplicate components
+dead code
+duplicate services
+event lifecycle
+subscriptions
+process cleanup
+WebContents cleanup
+migration ownership
+test ownership
+configuration ownership
+
+Do not refactor broad areas without evidence.
+
+============================================================
+29. FINAL GOVERNANCE REVIEW
+============================================================
+
+Verify historical evidence remains honest.
+
+Do not:
+
+rewrite failed runs
+delete old evidence
+convert UNQUALIFIED to PASS
+reinterpret external-browser auth as embedded auth
+claim Claude Code qualification without executable
+claim screen-reader certification
+claim EV14 recertification
+
+Preserve evidence provenance.
+
+============================================================
+30. VISUAL DEBT FREEZE
+============================================================
+
+Consolidate all deferred visual/content debt into one authoritative list.
+
+Include at minimum:
+
+Conversation
+Files card
+Terminal card
+Notes notebook identity
+Codex Run modal
+button density
+default-looking buttons
+filters
+modal consistency
+popover/menu consistency
+General overload
+duplicate settings/navigation
+Notifications
+Permission Center
+Connections
+Usage
+Assets
+raw technical text
+logs/debug leakage
+Library visual quality
+Start Builder hierarchy/discoverability
+icon consistency
+
+Do NOT fix these as part of EV15-G unless functionally blocking.
+
+============================================================
+31. PREPARE VISUAL BASELINE PLAN
+============================================================
+
+Create the plan for the NEXT phase only.
+
+Do not execute it.
+
+The future visual baseline should target approximately 150–250 systematic
+screenshots.
+
+It must include:
+
+all main screens
+all Focus surfaces
+all meaningful modals
+all menus
+all popovers
+all filters
+all important buttons
+provider states
+executor states
+empty/loading/error states
+Library
+Builder
+History
+Connections
+Settings
+Usage
+Assets
+Permissions
+Notifications
+Files
+Terminal
+Notes
+Diagram
+Browser
+Sources
+Handoffs
+Results
+
+Themes:
+Pure Light
+Graphite Dark
+True Black
+
+Important EN/PT-BR states where localization changes layout.
+
+============================================================
+32. BUTTON SCREENSHOT PLAN
+============================================================
+
+Future visual baseline MUST contain a dedicated button inventory.
+
+Capture examples of:
+
+primary
+secondary
+ghost
+destructive
+icon-only
+toolbar
+card actions
+modal actions
+filters
+chips
+tabs
+dropdown triggers
+ellipsis menus
+Run
+Stop
+Connect
+Open browser
+Copy link
+Send to Agent
+Add to Handoff
+Use as Source
+Details
+
+Include relevant states:
+
+default
+hover
+focus
+disabled
+loading
+active
+destructive
+
+Do NOT execute screenshot phase now.
+
+============================================================
+33. FINAL DOGFOOD
+============================================================
+
+Run one final representative product workflow covering:
+
+Library
+Builder
+Path
+Conversation/local context
+Files
+Sources
+Note
+Diagram
+Handoff
+Codex or Terminal
+Result
+notification
+restart
+Result return
+
+Do not duplicate all F dogfoods unnecessarily.
+
+This is release-readiness confirmation.
+
+============================================================
+34. FULL REGRESSION
+============================================================
+
+Run the complete qualified regression suite.
+
+Include:
+
+packages
+renderer
+Electron
+desktop scripts
+node harnesses
+live Codex opt-in tests if available
+native checks
+accessibility regression
+i18n checks
+migration checks
+restart checks
+secret scan
+
+Report unique totals.
+
+Do not double count subset reruns.
+
+============================================================
+35. EV14
+============================================================
+
+Do NOT reopen formal EV14 performance certification yet.
+
+Verify only:
+
+498/498 frozen hashes intact
+
+The formal final benchmark remains deferred until the later release
+stabilization step / eligible machine.
+
+============================================================
+36. RELEASE READINESS CLASSIFICATION
+============================================================
+
+Classify independently:
+
+FUNCTIONAL_CORE
+PERSISTENCE
+EXECUTION
+CONTEXT
+LIBRARY
+BUILDER
+HISTORY
+FILES
+BROWSER
+ACCESSIBILITY
+I18N
+SECURITY
+PACKAGING
+PROVIDER_AUTH
+CLAUDE_CODE
+VISUAL_POLISH
+EV14_PERFORMANCE_CERTIFICATION
+
+Do not flatten everything into one vague status.
+
+============================================================
+37. EV15-G PASS CRITERIA
+============================================================
+
+EV15-G may PASS if:
+
+- no new Critical issue
+- no new Important functional blocker
+- functional product loop remains PASS
+- persistence/recovery remains PASS
+- security passes
+- build/typecheck/product lint pass
+- no current-work lint regressions
+- i18n foundation is valid
+- EN/PT-BR core UI is functional
+- Library Blueprints are structurally valid
+- release boundary is truthful
+- visual debt is documented rather than hidden
+
+Provider auth and unavailable Claude Code may remain qualification debts
+if truthfully bounded.
+
+Visual polish is intentionally deferred.
+
+============================================================
+38. 0.0.1 DECISION
+============================================================
+
+Return one of:
+
+READY_FOR_VISUAL_POLISH
+BLOCKED_BEFORE_VISUAL_POLISH
+
+Do NOT publish 0.0.1 automatically.
+
+If READY_FOR_VISUAL_POLISH:
+
+the next phase is the full Visual Baseline Audit and Product Polish.
+
+============================================================
+39. VERSIONING
+============================================================
+
+If G passes:
+
+secret scan
+inspect staged diff
+commit legitimate G work
+push normally
+
+No force.
+
+Do NOT begin visual polish automatically.
+
+============================================================
+40. FINAL RETURN
+============================================================
+
+Return:
+
+EV15_G_STATUS
+
+FUNCTIONAL_CORE
+PERSISTENCE
+EXECUTION
+CONTEXT
+HISTORY
+FILES
+SOURCES
+NOTES
+DIAGRAM
+BROWSER
+LIBRARY
+BUILDER
+PATHS
+
+BLUEPRINT_QUALITY_AUDIT
+
+SETTINGS_OWNERSHIP
+CONNECTIONS_TRUTHFULNESS
+NOTIFICATIONS
+PERMISSIONS
+USAGE_STATUS
+ASSETS_STATUS
+
+I18N_ARCHITECTURE
+ENGLISH_STATUS
+PT_BR_STATUS
+I18N_LAYOUT_STATUS
+
+BUTTON_INVENTORY_STATUS
+MODAL_INVENTORY_STATUS
+LOG_DEBUG_LEAK_STATUS
+VISUAL_DEBT_TOTAL
+VISUAL_BASELINE_PLAN
+
+PACKAGING_STATUS
+FIRST_RUN_STATUS
+VERSION_METADATA_STATUS
+
+SECURITY_AUDIT
+ENGINEERING_AUDIT
+GOVERNANCE_AUDIT
+SPEC_AUDIT
+
+FINAL_DOGFOOD
+
+TESTS
+NATIVE_CHECKS
+ACCESSIBILITY_CHECKS
+I18N_CHECKS
+TYPECHECK
+PRODUCT_LINT
+GLOBAL_LINT
+BUILD
+SECRET_SCAN
+
+EV14_HASHES
+EV15_C_PRESERVATION
+EV15_D_PRESERVATION
+EV15_E_PRESERVATION
+EV15_F_PRESERVATION
+
+PROVIDER_AUTH_001_STATUS
+CLAUDE_CODE_LIVE_STATUS
+EV14_PERFORMANCE_STATUS
+
+OPEN_CRITICAL
+OPEN_IMPORTANT
+OPEN_POLISH
+
+RELEASE_READINESS
+
+COMMIT
+PUSH_RESULT
+BRANCH
+UPSTREAM
+WORKTREE_STATUS
+AHEAD_BEHIND
+
+STOP.
+
+Do NOT start the Visual Baseline Audit.
+Do NOT start product polish automatically.

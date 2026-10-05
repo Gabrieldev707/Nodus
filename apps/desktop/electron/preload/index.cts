@@ -180,7 +180,7 @@ const execution = Object.freeze({
   formatRunResult: (projectId: string, runId: string) => ipcRenderer.invoke('nodus:execution:format-run-result', { projectId, runId }),
   addResultToConversation: (projectId: string, runId: string, nodeId: string) => ipcRenderer.invoke('nodus:execution:add-result', { projectId, runId, nodeId }),
 })
-const appearance = Object.freeze({ apply: (theme: unknown) => ipcRenderer.invoke('nodus:appearance:apply', theme) })
+const appearance = Object.freeze({ apply: (theme: unknown) => ipcRenderer.invoke('nodus:appearance:apply', theme), localePreference: () => ipcRenderer.invoke('nodus:locale:read'), saveLocalePreference: (value: unknown) => ipcRenderer.invoke('nodus:locale:save', value) })
 const permissions = Object.freeze({
   snapshot: (projectId: string | null = null) => ipcRenderer.invoke('nodus:permissions:snapshot', { projectId }),
   resolve: (input: unknown) => ipcRenderer.invoke('nodus:permissions:resolve', input),

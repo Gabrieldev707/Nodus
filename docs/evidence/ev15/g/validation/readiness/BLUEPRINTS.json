@@ -1,0 +1,710 @@
+[
+  {
+    "id": "product_discovery",
+    "name": "Product Discovery",
+    "purpose": "Define users, pains, evidence, scope and measurable acceptance criteria before building.",
+    "scenario": "Validate whether local technicians need an offline appointment workspace",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Gather references",
+        "recipe": "research",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Understand"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Review evidence",
+        "recipe": "review",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "a1901c70-ca2b-4a76-abf7-6ba284d8e807",
+      "nodeCount": 4,
+      "relationshipCount": 3
+    },
+    "optionalCapabilities": [
+      "WEB_RESEARCH"
+    ],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "web_app",
+    "name": "Web App — Idea to Build",
+    "purpose": "Turn an app idea into requirements, architecture, explicit implementation and validation.",
+    "scenario": "Build a local appointment board with explicit acceptance checks",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Understand"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Map architecture",
+        "recipe": "architecture",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Implement explicitly",
+        "recipe": "execution",
+        "section": "Implement"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "dab56714-d533-44b8-82e8-a7a856a1cce1",
+      "nodeCount": 5,
+      "relationshipCount": 4
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "feature",
+    "name": "Feature Development",
+    "purpose": "Inspect the existing system, bound a feature, implement it and verify compatibility.",
+    "scenario": "Add an appointment filter while retaining existing records",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Understand"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Implement explicitly",
+        "recipe": "execution",
+        "section": "Implement"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "fcebfe3e-b856-4cd7-871d-8f64cce7f213",
+      "nodeCount": 5,
+      "relationshipCount": 4
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "bug",
+    "name": "Bug Investigation",
+    "purpose": "Collect reproduction evidence, inspect affected files, test a hypothesis and verify a focused fix.",
+    "scenario": "Investigate a reproducible duplicate appointment in saved data",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Implement explicitly",
+        "recipe": "execution",
+        "section": "Implement"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "e8065ea6-0f20-409f-9c82-f88fd3b967cb",
+      "nodeCount": 5,
+      "relationshipCount": 4
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "research",
+    "name": "Research",
+    "purpose": "Gather traceable references, separate findings from assumptions and record decisions.",
+    "scenario": "Find traceable public evidence on offline scheduling patterns",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Gather references",
+        "recipe": "research",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "2d7871f3-77ec-48e3-bfa6-2cbe323166e8",
+      "nodeCount": 4,
+      "relationshipCount": 3
+    },
+    "optionalCapabilities": [
+      "WEB_RESEARCH"
+    ],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "market",
+    "name": "Market Research",
+    "purpose": "Explore a region, market segments, pricing, demand signals and gaps using selected Sources.",
+    "scenario": "Compare regional demand for scheduling in Fortaleza",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Gather references",
+        "recipe": "research",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "9b839876-ccd2-44bf-8f13-e795dfbf667f",
+      "nodeCount": 4,
+      "relationshipCount": 3
+    },
+    "optionalCapabilities": [
+      "WEB_RESEARCH"
+    ],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "competitors",
+    "name": "Competitor Analysis",
+    "purpose": "Compare named competitors, positioning, pricing, UX and trust patterns with source evidence.",
+    "scenario": "Compare named scheduling products using selected public Sources",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Gather references",
+        "recipe": "research",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Review evidence",
+        "recipe": "review",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "4cde0e80-48a2-4498-908a-edfafae9fa38",
+      "nodeCount": 4,
+      "relationshipCount": 3
+    },
+    "optionalCapabilities": [
+      "WEB_RESEARCH"
+    ],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "ux",
+    "name": "UX Research",
+    "purpose": "Define user tasks, gather UX evidence, examine pain points and prioritize testable improvements.",
+    "scenario": "Review keyboard tasks for local scheduling operators",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Gather references",
+        "recipe": "research",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Map architecture",
+        "recipe": "architecture",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "50b90c86-2069-45dd-a0d9-55e910637dc7",
+      "nodeCount": 5,
+      "relationshipCount": 4
+    },
+    "optionalCapabilities": [
+      "WEB_RESEARCH"
+    ],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "architecture",
+    "name": "Architecture Design",
+    "purpose": "Inspect constraints and existing code; map ownership, dependencies and trust boundaries.",
+    "scenario": "Map data owners and trust boundaries in a local-first appointment system",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Understand"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Map architecture",
+        "recipe": "architecture",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Review evidence",
+        "recipe": "review",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "b7915ecc-f774-4f57-8b61-3f3b3e9b2913",
+      "nodeCount": 5,
+      "relationshipCount": 4
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "security",
+    "name": "Security Review",
+    "purpose": "Inspect threats and trust boundaries, preserve evidence, prioritize findings and validate remediation.",
+    "scenario": "Review file permissions and untrusted web-content boundaries",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Understand"
+      },
+      {
+        "title": "Map architecture",
+        "recipe": "architecture",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "f96d04cc-afaa-493e-a753-410995d6b900",
+      "nodeCount": 5,
+      "relationshipCount": 4
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "onboarding",
+    "name": "Codebase Onboarding",
+    "purpose": "Inspect entry points, modules and operational paths; build a source-backed system map.",
+    "scenario": "Map entry points and lifecycle owners for a new maintainer",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Understand"
+      },
+      {
+        "title": "Map architecture",
+        "recipe": "architecture",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "30119c5a-9fcd-4256-81aa-b27c9b7e91c8",
+      "nodeCount": 4,
+      "relationshipCount": 3
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "refactor",
+    "name": "Refactor",
+    "purpose": "Define behavior invariants and scope, inspect dependencies, implement a bounded change and check regressions.",
+    "scenario": "Refactor appointment formatting while preserving behavior invariants",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Understand"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Map architecture",
+        "recipe": "architecture",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Implement explicitly",
+        "recipe": "execution",
+        "section": "Implement"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "ad274612-d662-408c-989f-a37da9015531",
+      "nodeCount": 5,
+      "relationshipCount": 4
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "api",
+    "name": "API Development",
+    "purpose": "Define contracts and permissions, model the interface, implement explicitly and test consumers.",
+    "scenario": "Define a local scheduling API contract and permission model",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Map architecture",
+        "recipe": "architecture",
+        "section": "Understand"
+      },
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Implement explicitly",
+        "recipe": "execution",
+        "section": "Implement"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "693f04b7-a6cd-4c23-991a-e9ac9827bc17",
+      "nodeCount": 5,
+      "relationshipCount": 4
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "release",
+    "name": "Release Preparation",
+    "purpose": "Review Git and product evidence, validate release criteria, record risks and prepare an explicit release decision.",
+    "scenario": "Prepare an explicit readiness decision from Git and validation evidence",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Understand"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Understand"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Review evidence",
+        "recipe": "review",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "a10be818-1462-4ea9-9e74-d052b5f89733",
+      "nodeCount": 4,
+      "relationshipCount": 3
+    },
+    "optionalCapabilities": [
+      "GITHUB_READ",
+      "CALENDAR_READ"
+    ],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  },
+  {
+    "id": "existing_system",
+    "name": "Existing System / Project Investigation",
+    "purpose": "Investigate an existing codebase through Files, Conversation, Architecture and an explicit Terminal Handoff.",
+    "scenario": "Investigate lifecycle ownership in an existing scheduling project",
+    "region": "Fortaleza, CE",
+    "inputs": [
+      "explicit idea",
+      "goal",
+      "region",
+      "manual selected Sources"
+    ],
+    "stages": [
+      {
+        "title": "Inspect existing files",
+        "recipe": "files",
+        "section": "Understand"
+      },
+      {
+        "title": "Discuss decisions",
+        "recipe": "discussion",
+        "section": "Understand"
+      },
+      {
+        "title": "Map architecture",
+        "recipe": "architecture",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Define requirements",
+        "recipe": "requirements",
+        "section": "Decide and validate"
+      },
+      {
+        "title": "Implement explicitly",
+        "recipe": "execution",
+        "section": "Implement"
+      },
+      {
+        "title": "Validate outcomes",
+        "recipe": "validation",
+        "section": "Decide and validate"
+      }
+    ],
+    "output": {
+      "pathId": "7415b0cb-7b3c-4d04-841b-36ca4536feee",
+      "nodeCount": 6,
+      "relationshipCount": 5
+    },
+    "optionalCapabilities": [],
+    "status": "PASS",
+    "execution": "No process or permission request started"
+  }
+]

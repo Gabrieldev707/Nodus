@@ -1,0 +1,13 @@
+PASS Actual packaged executable opens local renderer without Vite
+PASS Native Open project with owned folder-dialog selection
+PASS Builder web_app Apply adds structure without execution
+locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Add files node', exact: true })
+
+    at C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\g\harness\native-final-loop.mjs:33:132 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Add files node', exact: true })"
+  ],
+  name: 'TimeoutError'
+}
