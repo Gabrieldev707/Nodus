@@ -1,3 +1,4 @@
+import { Settings } from 'lucide-react'
 import { Button } from './Button.js'
 import { t, useLocale, productLabel } from '../i18n/i18n.js'
 import { useEffect, useRef } from 'react'
@@ -26,11 +27,11 @@ export function AppearanceSettings({ settings, onChange, error, onClose, onSearc
     return () => { element.close(); if (previous instanceof HTMLElement && previous.isConnected) previous.focus() }
   }, [])
   return <dialog ref={dialog} className="appearance-dialog" aria-labelledby="appearance-title" onCancel={event => { event.preventDefault(); onClose() }}>
-    <LanguageSettings />
-    <p className="appearance-hint">{t('settings.version', { version: productVersion })}</p>
-    <header className="appearance-header"><div><span className="appearance-eyebrow">{t("ui.settings_74a883")}</span><h2 id="appearance-title">{t("ui.appearance_3907fa")}</h2></div>
+    <header className="appearance-header"><div><span className="appearance-eyebrow">{t("ui.settings_74a883")}</span><h2 id="appearance-title"><Settings aria-hidden="true" size={20} strokeWidth={1.7} />{t("ui.appearance_3907fa")}</h2></div>
       <Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_appearance_a4c30c")} onClick={onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></Button>
     </header>
+    <LanguageSettings />
+    <p className="appearance-hint">{t('settings.version', { version: productVersion })}</p>
     <p className="appearance-intro">{t("ui.a_quieter_space_for_your_work_changes_apply_immediately_c1bf85")}</p>
     {onSearch ? <Button variant="ghost" actionIcon="search" type="button" onClick={onSearch}>{t("ui.search_settings_255b07")}</Button> : null}
     <Choices label={t("ui.appearance_3907fa")} value={settings.appearance} onChange={appearance => onChange({ appearance })} options={[{ value: 'LIGHT', label: t("ui.pure_light_91a3cd") }, { value: 'DARK', label: t("ui.dark_60acc5") }, { value: 'SYSTEM', label: t("ui.system_6725e7") }]} />

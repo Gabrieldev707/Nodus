@@ -15,7 +15,7 @@ export function NotificationCenter({ snapshot, projects, error, onClose, onOpen,
   useLocale()
 
   const names = new Map(projects.map(project => [project.id, project.name]))
-  return <NavigationDialog title={t("ui.notifications_788011")} onClose={onClose}>
+  return <NavigationDialog size="M" family="notification" title={t("ui.notifications_788011")} onClose={onClose}>
     <div className="notification-center-toolbar">
       <span role="status">{snapshot ? `${snapshot.unreadCount} unread` : t("ui.loading_notifications_eae12e")}</span>
       <div><Button variant="secondary" type="button" disabled={!snapshot?.unreadCount} onClick={onReadAll}><CheckCheck />{t("ui.mark_all_read_3bc62a")}</Button><Button variant="secondary" type="button" onClick={onSettings}><Settings2 />{t("ui.settings_74a883")}</Button></div>
@@ -24,7 +24,7 @@ export function NotificationCenter({ snapshot, projects, error, onClose, onOpen,
     <ol className="notification-list">
       {snapshot?.notifications.map(record => <li key={record.id} data-read={Boolean(record.readAt)} data-severity={record.severity}>
         <span className="notification-severity" aria-label={record.severity} />
-        <Button variant="secondary" className="notification-content" type="button" onClick={() => onOpen(record)}>
+        <Button variant="ghost" className="notification-content" type="button" onClick={() => onOpen(record)}>
           <span><strong>{record.title}</strong>{record.groupCount > 1 ? <small>{record.groupCount} {t("ui.grouped_events_6d6397")}</small> : null}</span>
           <p>{record.body}</p>
           <small>{names.get(record.projectId) ?? 'Unavailable project'} · {record.sourceEventType} · <time dateTime={record.updatedAt}>{time(record.updatedAt)}</time></small>

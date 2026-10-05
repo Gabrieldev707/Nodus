@@ -24,7 +24,7 @@ export function ProjectTransferDialog({ project, onImported, onClose }: { projec
     setBusy(kind); setWaiting(false); setError(null); const timer = window.setTimeout(() => setWaiting(true), 250)
     try { await complete(await action()) } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.transfer_failed_safely_39f03f")) } finally { window.clearTimeout(timer); setWaiting(false); setBusy(null) }
   }
-  return <NavigationDialog title={t("ui.project_transfer_cfb2c1")} onClose={onClose}>
+  return <NavigationDialog size="M" family="settings" title={t("ui.project_transfer_cfb2c1")} onClose={onClose}>
     <p className="bundle-intro"><Archive />{t("ui.versioned_nodus_bundle_it_restores_authorized_project_data_o_9b61b4")}</p>
     {manifest ? <Summary manifest={manifest} /> : null}
     <div className="bundle-actions"><Button variant="ghost" disabled={Boolean(busy)} type="button" onClick={() => void run('export', () => window.nodus!.bundle.exportProject(project.id), value => { if (value) setMessage('Exported ' + value.preview.projectName + ' safely.') })}><Download />{t("ui.export_nodus_5be516")}</Button><Button variant="secondary" disabled={Boolean(busy)} type="button" onClick={() => void run('preview', () => window.nodus!.bundle.previewImport(project.id), value => { if (value) setCandidate(value) })}><Upload />{t("ui.choose_import_1315b9")}</Button></div>

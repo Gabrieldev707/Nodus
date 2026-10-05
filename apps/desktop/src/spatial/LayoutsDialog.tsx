@@ -9,7 +9,7 @@ export function LayoutsDialog({ layouts, pending, error, onSave, onApply, onUpda
 
   const [renaming, setRenaming] = useState<string | null>(null)
   const [renameValue, setRenameValue] = useState('')
-  return <NavigationDialog title={t("ui.workspace_layouts_a52587")} onClose={onClose}>
+  return <NavigationDialog size="M" family="settings" title={t("ui.workspace_layouts_a52587")} onClose={onClose}>
     <p>{t("ui.layouts_store_presentation_only_applying_one_never_duplicate_3ee85b")}</p>
     <form onSubmit={event => { event.preventDefault(); const form = event.currentTarget; const data = new FormData(form); const name = String(data.get('layout-name') ?? '').trim(); if (name) void onSave(name).then(saved => { if (saved) form.reset() }) }}>
       <label>{t("ui.layout_name_38a82a")}<input disabled={pending} name="layout-name" maxLength={80} placeholder={t("ui.deep_work_daef11")} required /></label><Button variant="secondary" disabled={pending} type="submit">{pending ? t("ui.saving_23e392") : t("ui.save_current_layout_798c47")}</Button>

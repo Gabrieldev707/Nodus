@@ -67,7 +67,7 @@ export function EnvironmentPanel({ projectId, initialTab, highlightActivityId, o
   const activity = useMemo(() => activitySource?.filter(item => category === 'ALL' || item.category === category) ?? [], [activitySource, category])
   const visibleActivity = useMemo(() => activity.slice(0, activityLimit), [activity, activityLimit])
   const processes = useMemo(() => snapshot?.processes.filter(item => processScope === 'ALL' || processScope === 'LIVE' && item.canStop || item.kind === processScope) ?? [], [snapshot, processScope])
-  return <NavigationDialog title={t("ui.project_environment_25d944")} onClose={onClose}>
+  return <NavigationDialog size="L" family="environment" title={t("ui.project_environment_25d944")} onClose={onClose}>
     <div className="environment-tabs" role="tablist" aria-label={t("ui.project_environment_sections_f39f46")} onKeyDown={event => {
       const next = tabKeyIndex(event.key, tabs.indexOf(tab), tabs.length)
       if (next === null) return

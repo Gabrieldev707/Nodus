@@ -1,13 +1,16 @@
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { X } from 'lucide-react'
+import { Bell, BookOpen, Command, FolderOutput, History, LayoutPanelLeft, Link2, Network, Play, Settings, ShieldCheck, Sparkles, UserRound, X } from 'lucide-react'
 import type { NavigationPreferences, SessionRestore } from '@nodus/domain'
 import { type CommandRegistry, profileInitials } from './command-registry.js'
 
-export function NavigationDialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+const dialogIcons = { notification: Bell, library: BookOpen, command: Command, transfer: FolderOutput, session: History, history: History, layout: LayoutPanelLeft, path: Link2, canvas: Network, execution: Play, settings: Settings, environment: Settings, permission: ShieldCheck, builder: Sparkles, source: BookOpen, profile: UserRound }
+type DialogFamily = keyof typeof dialogIcons
+export function NavigationDialog({ title, onClose, children, size = 'M', family = 'settings' }: { title: string; onClose: () => void; children: ReactNode; size?: 'S' | 'M' | 'L'; family?: DialogFamily }) {
   useLocale()
 
+  const Icon = dialogIcons[family]
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const previous = document.activeElement; const element = dialog.current!
@@ -19,8 +22,8 @@ export function NavigationDialog({ title, onClose, children }: { title: string; 
       else if (parentModal?.isConnected && !parentModal.closest('[inert]')) parentModal.focus()
     }
   }, [])
-  return <dialog ref={dialog} className="navigation-dialog" aria-label={title} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }} onCancel={event => { event.preventDefault(); onClose() }}>
-    <header><h2>{title}</h2><Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_value_312254", { value0: title })} onClick={onClose}><X /></Button></header>{children}
+  return <dialog ref={dialog} className="navigation-dialog" data-size={size} data-family={family} aria-label={title} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }} onCancel={event => { event.preventDefault(); onClose() }}>
+    <header><h2><Icon aria-hidden="true" strokeWidth={1.7} />{title}</h2><Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_value_312254", { value0: title })} onClick={onClose}><X /></Button></header>{children}
   </dialog>
 }
 
@@ -32,13 +35,13 @@ export function CommandDialog({ registry, settingsOnly, onClose, onRun }: { regi
   const rows = registry.search(query).filter(command => !settingsOnly || command.id.startsWith('settings.'))
   const active = Math.min(cursor, Math.max(0, rows.length - 1))
   useEffect(() => { document.getElementById(`command-${active}`)?.scrollIntoView({ block: 'nearest' }) }, [active, query])
-  return <NavigationDialog title={settingsOnly ? t("ui.search_settings_255b07") : t("ui.commands_b269dc")} onClose={onClose}>
+  return <NavigationDialog size="M" family="command" title={settingsOnly ? t("ui.search_settings_255b07") : t("ui.commands_b269dc")} onClose={onClose}>
     <input autoFocus aria-label={settingsOnly ? t("ui.search_settings_255b07") : t("ui.search_commands_projects_and_sessions_c91804")} role="combobox" aria-controls="command-results" aria-expanded="true" aria-activedescendant={rows[active] ? `command-${active}` : undefined} placeholder={settingsOnly ? t("ui.theme_profile_sidebar_3751ab") : t("ui.search_commands_projects_and_sessions_32c25c")} value={query} onChange={event => { setQuery(event.target.value); setCursor(0) }} onKeyDown={event => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setCursor((active + (event.key === 'ArrowDown' ? 1 : -1) + Math.max(rows.length, 1)) % Math.max(rows.length, 1)) }
       if (event.key === 'Enter' && rows[active]) { event.preventDefault(); if (rows[active]!.enabled?.() !== false) onRun(rows[active]!.id) }
     }} />
     <div id="command-results" role="listbox" aria-label={t("ui.results_219c4a")} className="command-results">{rows.map((command, index) => <Button variant="ghost" role="option" aria-selected={index === active} aria-disabled={command.enabled?.() === false} tabIndex={-1} id={`command-${index}`} key={command.id} type="button" disabled={command.enabled?.() === false} onClick={() => onRun(command.id)}>
-      <span><span>{command.title}</span><small>{command.description}</small></span><small>{command.scope}{command.shortcut ? t("ui.value_940234", { value0: command.shortcut }) : ''}</small>
+      <span className="command-label"><Command aria-hidden="true" strokeWidth={1.7} /><span><span>{command.title}</span><small>{command.description}</small></span></span><small>{command.scope}{command.shortcut ? t("ui.value_940234", { value0: command.shortcut }) : ''}</small>
     </Button>)}</div>{rows.length === 0 ? <p>{t("ui.no_matching_commands_or_settings_8e847f")}</p> : null}
   </NavigationDialog>
 }
@@ -53,7 +56,7 @@ export function ProfileDialog({ profile, onSave, onClose }: { profile: Navigatio
     const reader = new FileReader()
     reader.onload = () => { setAvatar(String(reader.result)); setError(null) }; reader.onerror = () => setError(t("ui.the_image_could_not_be_read_da2bff")); reader.readAsDataURL(file)
   }
-  return <NavigationDialog title={t("ui.user_profile_8675f9")} onClose={onClose}>
+  return <NavigationDialog size="S" family="settings" title={t("ui.user_profile_8675f9")} onClose={onClose}>
     <p>{t("ui.local_nodus_profile_no_external_account_is_connected_958115")}</p>
     <div className="profile-preview">{avatar ? <img src={avatar} alt={t("ui.profile_preview_937879")} onError={() => { setAvatar(null); setError(t("ui.image_unavailable_using_initials_40455c")) }} /> : <span>{profileInitials(name)}</span>}</div>
     <label>{t("ui.display_name_2b7f6a")}<input aria-label={t("ui.display_name_2b7f6a")} maxLength={100} value={name} onChange={event => setName(event.target.value)} /></label>
@@ -68,10 +71,11 @@ export function SessionDialog({ current, onRename, onClose }: { current: Session
   useLocale()
 
   const [title, setTitle] = useState(current.session.title)
-  return <NavigationDialog title={t("ui.work_session_21aa04")} onClose={onClose}>
+  return <NavigationDialog size="M" family="settings" title={t("ui.work_session_21aa04")} onClose={onClose}>
     <label>{t("ui.session_title_859694")}<input aria-label={t("ui.session_title_859694")} value={title} maxLength={200} onChange={event => setTitle(event.target.value)} /></label>
     <Button variant="primary" actionIcon="save" type="button" onClick={() => { void onRename(title) }}>{t("ui.save_title_c4ecfe")}</Button>
     <p>{t("ui.historical_work_context_restoring_never_starts_a_process_568232")}</p>
+    <details className="technical-details"><summary>{t("ui.details_45989d")}</summary>
     <h3>{t("ui.runtime_reconciliation_00ca43")}</h3>
     <ul className="history-references">{current.runtime.map(item => <li key={item.id}><span>{item.kind}</span><strong>{item.status}</strong><code>{item.id}</code></li>)}</ul>
     {!current.runtime.length ? <p>{t("ui.no_runtime_resources_recorded_1c7305")}</p> : null}
@@ -80,5 +84,6 @@ export function SessionDialog({ current, onRename, onClose }: { current: Session
     {!current.runs.length ? <p>{t("ui.no_runs_linked_to_this_session_c62cd2")}</p> : null}
     <h3>{t("ui.handoffs_29f217")}</h3><ul className="history-references">{current.session.handoffIds.map(id => <li key={id}><code>{id}</code></li>)}</ul>
     {!current.session.handoffIds.length ? <p>{t("ui.no_handoffs_linked_to_this_session_603d85")}</p> : null}
+    </details>
   </NavigationDialog>
 }

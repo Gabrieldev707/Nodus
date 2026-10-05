@@ -1,5 +1,5 @@
 import { Button } from '../appearance/Button.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, useLocale, productLabel } from '../i18n/i18n.js'
 import type { CreateSourceInput, Source, SourceInspection, SourceType } from '@nodus/domain'
 import { ExternalLink, GripVertical, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -115,16 +115,17 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
     </div> : null}
     {loading ? <p className="inspector-empty">{t("ui.loading_sources_0932cd")}</p> : sources.length === 0 ? <p className="inspector-empty">{t("ui.no_sources_yet_add_a_workspace_git_result_conversation_or_we_6b7860")}</p> : <ul className="source-list">{sources.map(source => {
       const description = describeSource(source)
+      const displayTitle = typeof source.metadata['title'] === 'string' && source.metadata['title'].trim() ? source.metadata['title'] : source.locator.path || source.locator.url || source.locator.reference ? description.title : productLabel(description.kind)
       return <li draggable key={source.id} onDragStart={event => { event.dataTransfer.effectAllowed = 'copy'; event.dataTransfer.setData(NODUS_SOURCE_DRAG_TYPE, sourceDragPayload(source)) }}>
         <GripVertical aria-hidden="true" size={14} />
-        <label><input checked={source.selected} onChange={() => void toggle(source)} type="checkbox" /><span><strong>{description.title}</strong><small>{description.kind} · {description.reference}</small></span></label>
-        <Button variant="ghost" aria-label={t("ui.inspect_value_29d232", { value0: description.title })} onClick={() => void inspect(source)} type="button">{t("ui.details_45989d")}</Button>
-        <Button variant="icon" aria-label={t("ui.open_origin_value_23a9c9", { value0: description.title })} onClick={() => void inspect(source, true)} type="button"><ExternalLink size={13} /></Button>
-        <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: description.title })} onClick={() => void remove(source)} type="button"><Trash2 size={13} /></Button>
+        <label><input checked={source.selected} onChange={() => void toggle(source)} type="checkbox" /><span><strong>{displayTitle}</strong><small>{productLabel(description.kind)} · {productLabel(description.reference)}</small></span></label>
+        <Button variant="ghost" aria-label={t("ui.inspect_value_29d232", { value0: displayTitle })} onClick={() => void inspect(source)} type="button">{t("ui.details_45989d")}</Button>
+        <Button variant="icon" aria-label={t("ui.open_origin_value_23a9c9", { value0: displayTitle })} onClick={() => void inspect(source, true)} type="button"><ExternalLink size={13} /></Button>
+        <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: displayTitle })} onClick={() => void remove(source)} type="button"><Trash2 size={13} /></Button>
       </li>
     })}</ul>}
     {detail ? <details className="source-detail" open><summary>{t("ui.source_provenance_cfcf1c")}</summary>{(() => { const view = describeSource(detail.inspection.source); return <>
-      <dl><dt>{t("ui.source_0e570c")}</dt><dd>{view.title}</dd><dt>{t("ui.type_baaddf")}</dt><dd>{view.kind}</dd><dt>{t("ui.origin_d3e1c5")}</dt><dd>{view.origin}</dd><dt>{t("ui.state_a3b50c")}</dt><dd>{sourceStates[detail.inspection.status]}</dd><dt>{t("ui.trust_ade924")}</dt><dd>{view.trust}</dd><dt>{t("ui.reference_71bf90")}</dt><dd>{view.reference}</dd><dt>{t("ui.range_5de74a")}</dt><dd>{view.range ?? 'Full source'}</dd><dt>{t("ui.size_1af851")}</dt><dd>{detail.inspection.currentBytes ?? detail.inspection.source.baselineBytes ?? 'Unavailable'} {t("ui.bytes_277089")}</dd><dt>{t("ui.hash_a91069")}</dt><dd><code>{detail.inspection.currentSha256 ?? detail.inspection.source.baselineSha256 ?? 'Unavailable'}</code></dd><dt>{t("ui.captured_8a03fa")}</dt><dd>{detail.inspection.source.createdAt}</dd></dl>
+      <dl><dt>{t("ui.source_0e570c")}</dt><dd>{view.title}</dd><dt>{t("ui.type_baaddf")}</dt><dd>{productLabel(view.kind)}</dd><dt>{t("ui.origin_d3e1c5")}</dt><dd>{view.origin}</dd><dt>{t("ui.state_a3b50c")}</dt><dd>{productLabel(sourceStates[detail.inspection.status])}</dd><dt>{t("ui.trust_ade924")}</dt><dd>{productLabel(view.trust)}</dd><dt>{t("ui.reference_71bf90")}</dt><dd>{productLabel(view.reference)}</dd><dt>{t("ui.range_5de74a")}</dt><dd>{view.range ?? 'Full source'}</dd><dt>{t("ui.size_1af851")}</dt><dd>{detail.inspection.currentBytes ?? detail.inspection.source.baselineBytes ?? 'Unavailable'} {t("ui.bytes_277089")}</dd><dt>{t("polish.sourceId")}</dt><dd><code>{detail.inspection.source.id}</code></dd><dt>{t("ui.hash_a91069")}</dt><dd><code>{detail.inspection.currentSha256 ?? detail.inspection.source.baselineSha256 ?? 'Unavailable'}</code></dd><dt>{t("ui.captured_8a03fa")}</dt><dd>{detail.inspection.source.createdAt}</dd></dl>
       {detail.inspection.status === 'MISSING' ? <p className="inspector-error">{t("ui.the_live_origin_is_missing_historical_handoffs_remain_unchan_472343")}</p> : detail.inspection.status === 'CHANGED' ? <p className="inspector-hint">{t("ui.changed_since_source_capture_a_new_handoff_will_snapshot_the_adb753")}</p> : null}
       {detail.preview !== null ? <pre>{detail.preview}</pre> : null}
     </> })()}</details> : null}

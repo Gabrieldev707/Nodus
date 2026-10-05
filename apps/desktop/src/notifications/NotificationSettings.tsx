@@ -47,7 +47,7 @@ export function NotificationSettings({ globalSnapshot, projectSnapshot, projectI
     } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.notification_settings_could_not_be_saved_dbf63d")) }
     finally { setPending(false) }
   }
-  return <NavigationDialog title={t("ui.notification_settings_63568f")} onClose={onClose}>
+  return <NavigationDialog size="M" family="notification" title={t("ui.notification_settings_63568f")} onClose={onClose}>
     <section className="notification-settings"><h3>{t("ui.global_a258b3")}</h3><Fields value={global} capabilities={globalSnapshot.capabilities} onChange={setGlobal} /></section>
     {projectSnapshot && projectName ? <section className="notification-settings"><header><div><h3>{projectName}</h3><p>{project ? t("ui.project_override_80d4d0") : t("ui.using_global_f2a8d3")}</p></div>{project ? <Button variant="secondary" type="button" onClick={() => setProject(null)}>{t("ui.use_global_0fa1cc")}</Button> : <Button variant="secondary" type="button" onClick={() => setProject(structuredClone(projectSnapshot.effective.preferences))}>{t("ui.customize_project_8e8148")}</Button>}</header>{project ? <Fields value={project} capabilities={projectSnapshot.capabilities} onChange={setProject} /> : null}</section> : null}
     <p className="notification-limitation">{t("ui.os_focus_dnd_state_cannot_be_observed_reliably_by_this_elect_f725c8")}</p>

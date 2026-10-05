@@ -73,7 +73,7 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
     finally { starting.current = false; setPending(false) }
   }
 
-  return <NavigationDialog title={t("ui.execute_with_661d5b")} onClose={() => { if (!pending) onClose() }}>
+  return <NavigationDialog size="L" family="execution" title={t("ui.execute_with_661d5b")} onClose={() => { if (!pending) onClose() }}>
     <p className="run-launcher__source">{t("ui.context_source_8db15e")}{' '}<strong>{request.label}</strong></p>
     <div className="executor-card-grid" aria-label={t("ui.choose_an_executor_f6e4e4")}>{choices.map(choice => <Button variant="ghost" aria-pressed={executorId === choice.id} className="executor-card" data-state={choice.state} disabled={pending} key={choice.id} onClick={() => chooseExecutor(choice.id)} type="button"><ExecutorGlyph executor={choice.id} size={24} /><strong>{choice.label}</strong><span>{choice.provider}</span>{choice.state === 'UNAVAILABLE' ? <small>{t("ui.unavailable_ca1844")}</small> : null}</Button>)}</div>
     <label className="run-launcher__instruction">{t("ui.instruction_112f3c")}<textarea aria-label={t("ui.run_instruction_ebb2a1")} disabled={pending || request.source.kind === 'HANDOFF'} value={instruction} onChange={event => { setPreview(null); setInstruction(event.target.value) }} /></label>

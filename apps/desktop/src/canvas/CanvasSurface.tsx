@@ -22,7 +22,6 @@ const nodeTypes = { nodus: NodusNode, frame: CanvasFrame }
 const edgeTypes = { semantic: SemanticEdge }
 const proOptions = { hideAttribution: true }
 const fitOptions = { padding: .22 }
-const panButtons = [1, 2]
 const multiSelectKeys = ['Shift', 'Control', 'Meta']
 const defaultViewport = { x: 0, y: 0, zoom: 1 }
 type NodeActionsMenuHandle = { open: (nodeId: string) => void }
@@ -33,7 +32,7 @@ function Guides() {
 const BackgroundLayer = memo(function BackgroundLayer() {
   const preferences = useEditorSlice(state => state.preferences)
   const gap = useStore(state => backgroundGridGap(state.transform[2]))
-  return <>{preferences.background !== 'PLAIN' ? <Background variant={preferences.background === 'GRID' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={gap} size={1} style={{ opacity: preferences.intensity }} /> : null}{preferences.minimap ? <CanvasMinimap /> : null}<Guides /></>
+  return <>{preferences.background !== 'PLAIN' ? <Background variant={preferences.background === 'GRID' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={gap} size={.8} style={{ opacity: preferences.intensity }} /> : null}{preferences.minimap ? <CanvasMinimap /> : null}<Guides /></>
 })
 /** Only this application component subscribes to whole geometry arrays. */
 export const CanvasSurface = memo(function CanvasSurface({ projectId, initialViewport, onViewport, onInspect, flush }: { projectId: string; initialViewport: Viewport | null; onViewport: (viewport: Viewport) => void; onInspect: (id: string | null) => void; flush: () => Promise<void> }) {
@@ -144,8 +143,8 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       }}
       defaultViewport={initialViewport ?? defaultViewport} onMoveStart={onMoveStart} onMove={onMove} onMoveEnd={onMoveEnd} fitView={!initialViewport} fitViewOptions={fitOptions}
       minZoom={.05} maxZoom={2.2} deleteKeyCode={null} proOptions={proOptions} nodesDraggable={editing} nodesConnectable={editing}
-      selectionOnDrag={editing} selectionMode={SelectionMode.Partial} multiSelectionKeyCode={multiSelectKeys} selectionKeyCode="Shift"
-      panOnDrag={editing ? panButtons : true} panOnScroll zoomOnScroll={false} zoomOnPinch panActivationKeyCode="Space" preventScrolling
+      selectionOnDrag={false} selectionMode={SelectionMode.Partial} multiSelectionKeyCode={multiSelectKeys} selectionKeyCode="Shift"
+      panOnDrag panOnScroll zoomOnScroll={false} zoomOnPinch panActivationKeyCode="Space" preventScrolling
       onlyRenderVisibleElements>
       <BackgroundLayer />
       <Controls position="bottom-left" showInteractive={false} />
@@ -162,7 +161,7 @@ function NodeActionsMenu({ menuRef, editor, editing, spatial, onInspect }: { men
 
   const [menuNode, setMenuNode] = useState<string | null>(null)
   useImperativeHandle(menuRef, () => ({ open: setMenuNode }), [])
-  return menuNode ? <NavigationDialog title={t("ui.node_actions_b2830b")} onClose={() => setMenuNode(null)}><Button variant="secondary" type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>{t("ui.enter_focus_mode_196daf")}</Button><Button variant="secondary" type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>{t("ui.quick_look_371e34")}</Button><Button variant="destructive" type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? t("ui.remove_from_favorites_33fb0d") : t("ui.add_to_favorites_2461cf")}</Button><Button variant="secondary" type="button" onClick={() => { onInspect(menuNode); setMenuNode(null) }}>{t("ui.inspect_node_f1414b")}</Button><Button variant="secondary" actionIcon="connect" type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>{t("ui.connect_from_this_node_77e40b")}</Button></NavigationDialog> : null
+  return menuNode ? <NavigationDialog size="S" family="canvas" title={t("ui.node_actions_b2830b")} onClose={() => setMenuNode(null)}><Button variant="secondary" type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>{t("ui.enter_focus_mode_196daf")}</Button><Button variant="secondary" type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>{t("ui.quick_look_371e34")}</Button><Button variant="destructive" type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? t("ui.remove_from_favorites_33fb0d") : t("ui.add_to_favorites_2461cf")}</Button><Button variant="secondary" type="button" onClick={() => { onInspect(menuNode); setMenuNode(null) }}>{t("ui.inspect_node_f1414b")}</Button><Button variant="secondary" actionIcon="connect" type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>{t("ui.connect_from_this_node_77e40b")}</Button></NavigationDialog> : null
 }
 
 function DestinationDialog({ source, projectId, position, flush, onClose }: { source: string; projectId: string; position: { x: number; y: number }; flush: () => Promise<void>; onClose: () => void }) {
@@ -180,5 +179,5 @@ function DestinationDialog({ source, projectId, position, flush, onClose }: { so
     } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.connection_failed_any_new_node_remains_available_on_canvas_15843c")) }
     finally { setPending(false) }
   }
-  return <NavigationDialog title={t("ui.choose_connection_destination_600df2")} onClose={() => { if (!pending) onClose() }}><p>{t("ui.connect_to_an_existing_node_or_create_a_destination_here_98ea30")}</p><label>{t("ui.existing_destination_2bb761")}<select aria-label={t("ui.existing_destination_2bb761")} value={target} disabled={pending} onChange={event => setTarget(event.target.value)}><option value="">{t("ui.choose_a_node_8e9aff")}</option>{available.map(node => <option value={node.id} key={node.id}>{node.data.title} · {node.id.slice(0, 8)}</option>)}</select></label><Button variant="primary" actionIcon="connect" type="button" disabled={!target || pending} onClick={() => void create(false)}>{t("ui.connect_existing_node_4e5c0d")}</Button><label>{t("ui.new_destination_type_af84eb")}<select aria-label={t("ui.new_destination_type_af84eb")} value={type} disabled={pending} onChange={event => setType(event.target.value as NodeType)}>{(['NOTE', 'CONVERSATION', 'TERMINAL', 'FILES', 'DIAGRAM', 'BROWSER'] as const).map(value => <option key={value} value={value}>{value.toLowerCase()}</option>)}</select></label><Button variant="primary" type="button" disabled={pending} onClick={() => void create(true)}>{t("ui.create_and_connect_2d267b")}</Button>{error ? <p role="alert">{error}</p> : null}</NavigationDialog>
+  return <NavigationDialog size="M" family="settings" title={t("ui.choose_connection_destination_600df2")} onClose={() => { if (!pending) onClose() }}><p>{t("ui.connect_to_an_existing_node_or_create_a_destination_here_98ea30")}</p><label>{t("ui.existing_destination_2bb761")}<select aria-label={t("ui.existing_destination_2bb761")} value={target} disabled={pending} onChange={event => setTarget(event.target.value)}><option value="">{t("ui.choose_a_node_8e9aff")}</option>{available.map(node => <option value={node.id} key={node.id}>{node.data.title} · {node.id.slice(0, 8)}</option>)}</select></label><Button variant="primary" actionIcon="connect" type="button" disabled={!target || pending} onClick={() => void create(false)}>{t("ui.connect_existing_node_4e5c0d")}</Button><label>{t("ui.new_destination_type_af84eb")}<select aria-label={t("ui.new_destination_type_af84eb")} value={type} disabled={pending} onChange={event => setType(event.target.value as NodeType)}>{(['NOTE', 'CONVERSATION', 'TERMINAL', 'FILES', 'DIAGRAM', 'BROWSER'] as const).map(value => <option key={value} value={value}>{value.toLowerCase()}</option>)}</select></label><Button variant="primary" type="button" disabled={pending} onClick={() => void create(true)}>{t("ui.create_and_connect_2d267b")}</Button>{error ? <p role="alert">{error}</p> : null}</NavigationDialog>
 }
