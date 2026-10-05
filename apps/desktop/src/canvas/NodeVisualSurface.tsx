@@ -1,3 +1,4 @@
+import { conversationProviderAdapters } from '../../electron/shared/conversation-provider.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { enumLabel, productLabel } from '../i18n/i18n.js'
@@ -177,7 +178,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     }
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
-        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? t("ui.conversation_ccca18") : provider}</strong><small>{t("ui.local_context_provider_sessions_remain_separate_fb3ed1")}</small></span></span>
+        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? t("ui.conversation_ccca18") : conversationProviderAdapters.find(adapter => adapter.providerId === provider)?.displayName ?? provider}</strong><small>{t("ui.local_context_provider_sessions_remain_separate_fb3ed1")}</small></span></span>
         <Button variant="secondary" type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />{t("ui.capture_settings_b615bb")}</Button>
       </header>
       <label className="conversation-provider-choice">{t("ui.provider_472590")}<select aria-label={t("ui.provider_association_298061")} value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">{t("ui.local_capture_only_1268d1")}</option><option value="chatgpt">{t("ui.chatgpt_isolated_page_browser_6198dc")}</option><option value="claude">{t("ui.claude_isolated_page_browser_adf604")}</option><option value="gemini">{t("ui.gemini_isolated_page_browser_def605")}</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} {t("ui.local_label_only_462b35")}</option> : null}</select></label>
@@ -200,13 +201,13 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
         <Button variant="ghost" actionIcon="copy" type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError(t("ui.copy_failed_your_excerpt_remains_local_select_it_to_copy_man_27f754"))) }}>{t("ui.copy_excerpt_b05f07")}</Button>
         <Button variant="secondary" type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>{t("ui.use_as_source_e05a55")}</Button>
         <Button variant="secondary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>{t("ui.send_to_agent_098182")}</Button>
-        <Button variant="secondary" className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label={t("ui.add_to_handoff_aab613")} title={t("ui.add_to_handoff_aab613")}><ArrowUp size={16} /><span>{t("ui.add_to_handoff_aab613")}</span></Button>
+        <Button variant="primary" className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label={t("ui.add_to_handoff_aab613")} title={t("ui.add_to_handoff_aab613")}><ArrowUp size={16} /><span>{t("ui.add_to_handoff_aab613")}</span></Button>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
       {sendAgent ? <SendToAgent projectId={data.projectId} nodeId={id} providerId={provider} selectedText={selection} instruction={instruction} onClose={() => setSendAgent(false)} /> : null}
     </section>
   }
-  return <div className="node-conversation nodrag nopan nowheel" onClick={event => event.stopPropagation()}><div className="node-provider"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? t("ui.local_conversation_acd3f7") : provider}</strong><small>{provider === 'manual' ? t("ui.local_only_3db5a5") : t("ui.external_provider_f849c2")} · {localActivity.capturedAt ? t("ui.local_capture_9a1411") : t("ui.local_draft_ccab6e")}</small></span></div>
+  return <div className="node-conversation nodrag nopan nowheel" onClick={event => event.stopPropagation()}><div className="node-provider"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? t("ui.local_conversation_acd3f7") : conversationProviderAdapters.find(adapter => adapter.providerId === provider)?.displayName ?? provider}</strong><small>{provider === 'manual' ? t("ui.local_only_3db5a5") : t("ui.external_provider_f849c2")} · {localActivity.capturedAt ? t("ui.local_capture_9a1411") : t("ui.local_draft_ccab6e")}</small></span></div>
     <small className="node-conversation__activity">{t("ui.sources_value_handoff_links_value_7dfed1", { value0: localActivity.sources, value1: localActivity.handoffs })}</small>
     {localActivity.capturedAt ? <small title={localActivity.capturedAt}>{t("ui.local_capture_value_c79395", { value0: new Date(localActivity.capturedAt).toLocaleString() })}</small> : null}
     {error ? <small className="node-visual-error">{error}</small> : null}
