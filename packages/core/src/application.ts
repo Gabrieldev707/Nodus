@@ -666,6 +666,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       return browserService.close(projectId, sessionId)
     },
     logRoot: terminalLogRoot,
+    runLogRoot: join(options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), 'projects'),
     activityTargetNodes: (activity: readonly ActivityEvent[]) => {
       const projectId = activity[0]?.projectId
       if (!projectId) return new Map<string, string>()

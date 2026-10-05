@@ -1,4 +1,7 @@
 import type { ActivityEvent, BrowserSession, ExecutableChecklistItem, ExecutionProfile, Note, Project, Run, RunResult, TerminalSession, UsageSnapshot } from '@nodus/domain'
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 
 import { EnvironmentService } from './environment-service.js'
@@ -26,7 +29,7 @@ const result: RunResult = { id: '10000000-0000-4000-8000-000000000012', runId, s
 const note: Note = { id: noteId, projectId, nodeId, markdown: '- [x] Work', version: 1, createdAt: now, updatedAt: now }
 const item: ExecutableChecklistItem = { id: '10000000-0000-4000-8000-000000000013', projectId, noteId, identityKey: 'Work\u00000', ordinal: 0, text: 'Work', status: 'DONE', active: true, runId, handoffId, lastReason: null, createdAt: now, updatedAt: now }
 
-function service() {
+function service(options: { terminal?: TerminalSession; runs?: readonly Run[]; readTerminalLog?: (path: string) => Promise<{ content: string; truncated: boolean; bytes: number }>; runLogRoot?: string } = {}) {
   const interrupt = vi.fn(); const terminate = vi.fn(); const closeBrowser = vi.fn()
   const catalog = vi.fn(async () => [{ capabilities: { adapterId: 'shell', label: 'Shell', adapterVersion: '1', supportsInteractiveInput: true, supportsResume: false, supportsModelSelection: false, models: [], reasoningOptions: [], sandboxModes: [], permissionModes: [] }, availability: { available: true, status: 'AVAILABLE' as const, version: '1' } }])
   return { interrupt, terminate, closeBrowser, catalog, value: new EnvironmentService({
@@ -34,12 +37,13 @@ function service() {
     git: { projectInfo: vi.fn(async () => ({ available: true, root: 'C:/work/nodus', branch: 'main', revision: 'abc123', changedFiles: 3 })) },
     catalog,
     listProfiles: () => [{ id: profileId, projectId, name: 'Quick', kind: 'QUICK', isDefault: true, version: 1, executorId: 'shell', model: null, reasoningMode: null, sandboxMode: null, permissionMode: null, createdAt: now, updatedAt: now } satisfies ExecutionProfile],
-    listTerminals: id => id === projectId ? [terminal] : [], listBrowsers: id => id === projectId ? [browser] : [],
-    listRuns: id => id === projectId ? [run] : [], listRunResults: id => id === projectId ? [result] : [],
+    listTerminals: id => id === projectId ? [options.terminal ?? terminal] : [], listBrowsers: id => id === projectId ? [browser] : [],
+    listRuns: id => id === projectId ? options.runs ?? [run] : [], listRunResults: id => id === projectId ? [result] : [],
     listChecklistItems: id => id === projectId ? [item] : [], getNote: id => id === noteId ? note : null,
     listRecentActivity: id => id === projectId ? activity : [], snapshotUsage: async () => usage,
     interruptTerminal: interrupt, stopTerminal: terminate, stopBrowser: closeBrowser,
-    readTerminalLog: vi.fn(async () => ({ content: 'last lines', truncated: true, bytes: 70_000 })),
+    readTerminalLog: options.runLogRoot ? undefined : options.readTerminalLog ?? vi.fn(async () => ({ content: 'last lines', truncated: true, bytes: 70_000 })),
+    runLogRoot: options.runLogRoot,
     activityTargetNodes: events => new Map(events.map(event => [event.id, nodeId])),
   }) }
 }
@@ -78,6 +82,39 @@ describe('EV9 EnvironmentService', () => {
     const { value } = service()
     await expect(value.log(projectId, terminalId)).resolves.toEqual({ sessionId: terminalId, content: 'last lines', truncated: true, bytes: 70_000 })
     await expect(value.log(projectId, browserId)).rejects.toThrow('Terminal session not found')
+  })
+
+  it('makes stopped structured Run logs available and chooses the latest owned Run', async () => {
+    const read = vi.fn(async () => ({ content: 'Codex diagnostic', truncated: false, bytes: 16 }))
+    const latest = { ...run, id: 'latest', logPath: 'latest.log', createdAt: '2026-09-11T12:00:00.000Z' }
+    const foreign = { ...latest, id: 'foreign', projectId: otherProjectId, logPath: 'foreign.log', createdAt: '2026-09-12T12:00:00.000Z' }
+    const { value } = service({ terminal: { ...terminal, status: 'STOPPED', nodeId: null, logPath: null }, runs: [run, foreign, latest], readTerminalLog: read })
+    expect((await value.snapshot(projectId)).processes[0]).toMatchObject({ logAvailable: true, canStop: false })
+    await expect(value.log(projectId, terminalId)).resolves.toMatchObject({ content: 'Codex diagnostic' })
+    expect(read).toHaveBeenCalledWith('latest.log')
+    await expect(value.log(projectId, browserId)).rejects.toThrow('Terminal session not found')
+  })
+
+  it('preserves PTY logs and rejects missing or foreign structured Run logs', async () => {
+    const read = vi.fn(async () => ({ content: 'PTY', truncated: false, bytes: 3 }))
+    await service({ readTerminalLog: read }).value.log(projectId, terminalId)
+    expect(read).toHaveBeenCalledWith('owned.log')
+    const { value } = service({ terminal: { ...terminal, logPath: null }, runs: [{ ...run, projectId: otherProjectId }] })
+    expect((await value.snapshot(projectId)).processes[0]).toMatchObject({ logAvailable: false })
+    await expect(value.log(projectId, terminalId)).rejects.toThrow('Terminal session log is unavailable')
+  })
+
+  it('bounds structured logs to the current project artifact directory', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'nodus-run-log-'))
+    try {
+      const runRoot = join(root, 'projects'), ownedDir = join(runRoot, projectId, 'runs', runId), foreignDir = join(runRoot, otherProjectId, 'runs', runId)
+      await mkdir(ownedDir, { recursive: true }); await mkdir(foreignDir, { recursive: true })
+      const ownedLog = join(ownedDir, 'terminal.log'), foreignLog = join(foreignDir, 'terminal.log')
+      await writeFile(ownedLog, 'Diagnostic'); await writeFile(foreignLog, 'Private')
+      const options = { terminal: { ...terminal, logPath: null }, runLogRoot: runRoot }
+      await expect(service({ ...options, runs: [{ ...run, logPath: ownedLog }] }).value.log(projectId, terminalId)).resolves.toMatchObject({ content: 'Diagnostic' })
+      await expect(service({ ...options, runs: [{ ...run, logPath: foreignLog }] }).value.log(projectId, terminalId)).rejects.toThrow('outside the managed log directory')
+    } finally { await rm(root, { recursive: true, force: true }) }
   })
 
   it('removes terminal control sequences from display text without changing byte evidence', async () => {
