@@ -1,7 +1,8 @@
+import { NodusMark } from '../appearance/NodusMark.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { NavigationSnapshot } from '@nodus/domain'
-import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings, ShieldCheck, Workflow } from 'lucide-react'
+import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings, ShieldCheck } from 'lucide-react'
 import { profileInitials } from './command-registry.js'
 
 export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId, unreadNotifications, onCommand, onCollapse }: {
@@ -15,7 +16,7 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
   const profile = snapshot?.preferences.profile ?? { name: 'Nodus User', avatar: null }
   const recents = [...(snapshot?.sessions ?? [])].filter(session => !session.pinned).sort((a, b) => b.lastOpenedAt.localeCompare(a.lastOpenedAt)).slice(0, 50)
   return <aside className="navigation-sidebar" aria-label={t("ui.workspace_navigation_30242d")} data-collapsed={collapsed}>
-    <header><Workflow aria-hidden="true" /><span className="navigation-label">{t("ui.nodus_e9fdd3")}</span></header>
+    <header><NodusMark /><span className="navigation-label">{t("ui.nodus_e9fdd3")}</span></header>
     <nav aria-label={t("ui.nodus_navigation_9cc6fb")}>
       <section aria-labelledby="projects-label"><h2 id="projects-label">{t("ui.projects_04e2a9")}</h2><div className="navigation-list">{snapshot?.projects.map(project => <div key={project.id}>{row(`project.${project.id}`, project.name, <FolderGit2 />)}</div>)}</div>
         {row('project.open', t("ui.open_project_folder_703864"), <Plus />)}

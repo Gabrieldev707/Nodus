@@ -2,6 +2,7 @@ import fs from 'node:fs/promises'
 import process from 'node:process'
 import console from 'node:console'
 import path from 'node:path'
+import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
@@ -56,6 +57,8 @@ async function include(name, from, parent = application) {
   for (const dependency of Object.keys(manifest.dependencies ?? {})) await include(dependency, original, destination)
 }
 for (const name of ['@nodus/core', '@nodus/domain', '@nodus/orchestration', '@nodus/terminal-runtime']) await include(name, runtime)
+// Apply approved artwork only to this newly created, unsigned Windows package.
+if (process.platform === 'win32') execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'RemoteSigned', '-File', repo + '/scripts/set-windows-icon.ps1', '-ExecutablePath', target + '/Nodus.exe', '-IconPath', application + '/dist/brand/nodus-app-icon.ico'], { stdio: 'inherit' })
 await fs.copyFile(repo + '/release/desktop.json', target + '/RELEASE.json')
 await fs.writeFile(target + '/PACKAGE.json', JSON.stringify({ ...metadata, selfContained: true, application: 'resources/app', runtimePackages: [...packages.entries()].map(([name, version]) => ({ name, version: name.startsWith('@nodus/') ? metadata.version : version })), qualifications: ['Unsigned Windows directory package', 'No installer or automatic updater', 'CLI executors require separately installed authorized tools', 'User data remains in the selected Electron userData profile; package deletion is not data deletion'] }, null, 2) + '\n')
 console.log(JSON.stringify({ packaged: target, version: metadata.version, packages: packages.size }))

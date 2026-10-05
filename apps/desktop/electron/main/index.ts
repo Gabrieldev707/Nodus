@@ -42,6 +42,7 @@ import { registerEv12Ipc } from './ev12-ipc.js'
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url))
 const preloadPath = join(currentDirectory, '..', 'preload', 'index.cjs')
+const brandIconPath = join(currentDirectory, '..', '..', 'dist', 'brand', 'nodus-icon-256.png')
 const rendererPath = join(currentDirectory, '..', '..', 'dist', 'index.html')
 const developmentUrl = app.isPackaged ? undefined : process.env['VITE_DEV_SERVER_URL']
 const applicationOrigin = developmentUrl ? new URL(developmentUrl).origin : pathToFileURL(rendererPath).href
@@ -88,7 +89,8 @@ function requireCore(): CoreApplication {
 }
 
 async function createMainWindow(): Promise<BrowserWindow> {
-  const window = new BrowserWindow(createMainWindowOptions(preloadPath))
+  const window = new BrowserWindow({ ...createMainWindowOptions(preloadPath), icon: brandIconPath })
+  if (process.platform === 'darwin') app.dock?.setIcon(brandIconPath)
   mainWindow = window
   let allowClose = false
   const closeGate = new ContinuityCloseGate(id => window.webContents.send('nodus:continuity:flush', id))
