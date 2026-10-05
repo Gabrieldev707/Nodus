@@ -36,6 +36,7 @@ const canvasStructure = Object.freeze({
   runtime: (projectId: string) => ipcRenderer.invoke('nodus:canvas-structure:runtime', projectId),
   stopNode: (input: unknown) => ipcRenderer.invoke('nodus:canvas-structure:stop', input),
 })
+const terminalAttachments = new Map<string, number>()
 const terminal = Object.freeze({
   snapshot: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:terminal:snapshot', { projectId, nodeId }),
   start: (input: unknown) => ipcRenderer.invoke('nodus:terminal:start', input),
@@ -43,8 +44,18 @@ const terminal = Object.freeze({
   resize: (input: unknown) => ipcRenderer.invoke('nodus:terminal:resize', input),
   interrupt: (input: unknown) => ipcRenderer.invoke('nodus:terminal:interrupt', input),
   stop: (input: unknown) => ipcRenderer.invoke('nodus:terminal:stop', input),
-  attach: (input: unknown) => ipcRenderer.invoke('nodus:terminal:attach', input),
-  detach: (input: unknown) => ipcRenderer.invoke('nodus:terminal:detach', input),
+  attach: (input: unknown) => {
+    const key = JSON.stringify(input); const count = terminalAttachments.get(key) ?? 0
+    terminalAttachments.set(key, count + 1)
+    if (count) return Promise.resolve(true)
+    return ipcRenderer.invoke('nodus:terminal:attach', input).catch((cause: unknown) => { terminalAttachments.delete(key); throw cause })
+  },
+  detach: (input: unknown) => {
+    const key = JSON.stringify(input); const count = terminalAttachments.get(key) ?? 0
+    if (count > 1) { terminalAttachments.set(key, count - 1); return Promise.resolve(true) }
+    terminalAttachments.delete(key)
+    return ipcRenderer.invoke('nodus:terminal:detach', input)
+  },
   onOutput: (listener: (event: unknown) => void) => {
     const handler = (_event: unknown, value: unknown) => listener(value)
     ipcRenderer.on('nodus:terminal:output', handler)

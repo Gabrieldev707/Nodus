@@ -39,4 +39,24 @@ describe('EV5 Terminal IPC boundary', () => {
     expect(iterators[0]!.return).toHaveBeenCalledOnce(); expect(iterators[1]!.return).not.toHaveBeenCalled()
     dispose(); expect(iterators[1]!.return).toHaveBeenCalledOnce()
   })
+
+  it('keeps a replacement stream owned when a detached iterator finishes late', async () => {
+    const handlers = new Map<string, (event: unknown, input?: unknown) => unknown>()
+    let finishOld!: (result: IteratorResult<never>) => void
+    const oldIterator = { next: vi.fn(() => new Promise<IteratorResult<never>>(resolve => { finishOld = resolve })), return: vi.fn(async () => ({ done: true as const, value: undefined })) }
+    const newIterator = { next: vi.fn(() => new Promise<IteratorResult<never>>(() => undefined)), return: vi.fn(async () => ({ done: true as const, value: undefined })) }
+    let index = 0
+    const service = { snapshot: vi.fn(), start: vi.fn(), write: vi.fn(), resize: vi.fn(), interrupt: vi.fn(), stop: vi.fn(), observe: vi.fn(() => ({ [Symbol.asyncIterator]: () => [oldIterator, newIterator][index++]! })) }
+    const dispose = registerTerminalIpc({ handle: (channel, handler) => handlers.set(channel, handler), removeHandler: channel => handlers.delete(channel) }, service, () => true)
+    const event = { sender: { send: vi.fn() } }; const scope = { projectId, nodeId, sessionId }
+    await handlers.get(terminalIpcChannels.attach)!(event, scope)
+    await handlers.get(terminalIpcChannels.detach)!(event, scope)
+    await handlers.get(terminalIpcChannels.attach)!(event, scope)
+    finishOld({ done: true, value: undefined }); await Promise.resolve(); await Promise.resolve()
+    await handlers.get(terminalIpcChannels.attach)!(event, scope)
+    expect(service.observe).toHaveBeenCalledTimes(2)
+    await handlers.get(terminalIpcChannels.detach)!(event, scope)
+    expect(newIterator.return).toHaveBeenCalledOnce()
+    dispose()
+  })
 })

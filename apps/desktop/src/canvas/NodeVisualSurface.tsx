@@ -35,9 +35,11 @@ function Tabs({ type, active, onChange, prefix }: { type: NodusNodeData['nodeTyp
   </div>
 }
 
-function TerminalSurface({ id, projectId, active }: { id: string; projectId: string; active: string }) {
+function TerminalSurface({ id, projectId, active, focus }: { id: string; projectId: string; active: string; focus: boolean }) {
   useLocale()
 
+  const overlayActive = useSpatialNavigation()?.overlayActive ?? false
+  const ownsViewport = focus || !overlayActive
   const host = useRef<HTMLDivElement>(null)
   const terminal = useRef<XtermTerminalInstance | null>(null)
   const [snapshot, setSnapshot] = useState<{ session: TerminalSession | null; scrollback: string }>({ session: null, scrollback: '' })
@@ -58,7 +60,7 @@ function TerminalSurface({ id, projectId, active }: { id: string; projectId: str
     return () => window.clearInterval(timer)
   }, [id, projectId, session?.id, session?.status])
   useEffect(() => {
-    if (!host.current || !scope || !live || active !== 'Terminal' || !window.nodus?.terminal) return
+    if (!ownsViewport || !host.current || !scope || !live || active !== 'Terminal' || !window.nodus?.terminal) return
     let disposed = false
     let disposeTerminal: (() => void) | undefined
     void import('@xterm/xterm').then(({ Terminal }) => {
@@ -68,8 +70,9 @@ function TerminalSurface({ id, projectId, active }: { id: string; projectId: str
       const input = instance.onData(data => { void window.nodus!.terminal.write({ ...scope, data }).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_input_failed_894ae1"))) })
       const detachOutput = window.nodus.terminal.onOutput(event => { if (event.sessionId === scope.sessionId) instance.write(event.data) })
       const resize = () => {
-        const box = host.current?.getBoundingClientRect(); if (!box) return
-        const dimensions = terminalDimensions(box.width, box.height); instance.resize(dimensions.columns, dimensions.rows)
+        const viewport = host.current; if (!viewport || viewport.closest('[inert]')) return
+        // Canvas transforms affect presentation; PTY cells use local CSS dimensions.
+        const dimensions = terminalDimensions(viewport.clientWidth, viewport.clientHeight); instance.resize(dimensions.columns, dimensions.rows)
         void window.nodus!.terminal.resize({ ...scope, ...dimensions }).catch(() => undefined)
       }
       const observer = new ResizeObserver(resize); observer.observe(host.current); resize()
@@ -83,7 +86,7 @@ function TerminalSurface({ id, projectId, active }: { id: string; projectId: str
       disposed = true
       disposeTerminal?.()
     }
-  }, [active, id, live, projectId, scope?.sessionId])
+  }, [active, id, live, ownsViewport, projectId, scope?.sessionId])
   const perform = async (operation: () => Promise<unknown>) => {
     if (pending) return; setPending(true)
     try { await operation(); await refresh() } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.terminal_action_failed_39ba00")) }
@@ -92,7 +95,7 @@ function TerminalSurface({ id, projectId, active }: { id: string; projectId: str
   if (active !== 'Terminal') return <TruthPanel title={active} text={active === 'Changes' ? t("ui.no_repository_change_is_inferred_from_terminal_output_73bf68") : active === 'Context' ? t("ui.context_is_attached_only_through_an_explicit_handoff_f2d24d") : t("ui.no_execution_profile_is_implied_by_this_shell_session_9ebd01")} />
   return <div className="node-terminal nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
     <div className="node-terminal__bar"><span>{session ? `${session.status.toLowerCase()} · pid ${session.processId ?? '—'}` : t("ui.no_shell_session_640b8a")}</span><div>
-      {!live ? <Button variant="secondary" disabled={pending} onClick={() => { const box = host.current?.getBoundingClientRect(); const dimensions = terminalDimensions(box?.width ?? 620, box?.height ?? 260); void perform(() => window.nodus!.terminal.start({ projectId, nodeId: id, ...dimensions })) }} type="button">{t("ui.start_e4bb9f")}</Button> : null}
+      {!live ? <Button variant="secondary" disabled={pending} onClick={() => { const viewport = host.current; const dimensions = terminalDimensions(viewport?.clientWidth ?? 620, viewport?.clientHeight ?? 260); void perform(() => window.nodus!.terminal.start({ projectId, nodeId: id, ...dimensions })) }} type="button">{t("ui.start_e4bb9f")}</Button> : null}
       {scope && live ? <><Button variant="secondary" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.interrupt(scope))} type="button">{t("ui.interrupt_b62523")}</Button><Button variant="destructive" actionIcon="stop" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.stop(scope))} type="button">{t("ui.stop_cae7d5")}</Button></> : null}
     </div></div>
     <div aria-label={t("ui.interactive_terminal_88fe72")} className="node-terminal__viewport" ref={host} />
@@ -273,7 +276,7 @@ export function NodeVisualSurface({ id, data, destinations, selected, status, va
   return <section className={`node-visual node-visual--${data.nodeType.toLowerCase()}${variant === 'focus' ? ' node-visual--focus' : ''}`} data-node-visual={data.nodeType}>
     <Tabs type={data.nodeType} active={active} onChange={setActive} prefix={tabId} />
     <div className="node-visual__content" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-tab-${nodeTabs(data.nodeType).indexOf(active)}`}>
-      {data.nodeType === 'TERMINAL' ? <TerminalSurface active={active} id={id} projectId={data.projectId} /> : null}
+      {data.nodeType === 'TERMINAL' ? <TerminalSurface active={active} focus={variant === 'focus'} id={id} projectId={data.projectId} /> : null}
       {data.nodeType === 'CONVERSATION' ? <ConversationSurface active={active} data={data} destinations={destinations} focus={variant === 'focus'} id={id} /> : null}
       {data.nodeType === 'CONVERSATION' && variant === 'focus' ? <div className="conversation-focus__secondary conversation-focus__handoffs" hidden={active !== 'Handoffs'}><ContextHandoff availableDestinations={destinations} projectId={data.projectId} nodeId={id} /></div> : null}
       {data.nodeType === 'NOTE' ? <NoteSurface id={id} projectId={data.projectId} /> : null}

@@ -1,0 +1,25 @@
+{
+  "freeze": {
+    "status": "PASS",
+    "checked": 498,
+    "mismatches": []
+  },
+  "secretScan": {
+    "status": "PASS",
+    "files": 4,
+    "detections": [],
+    "limitation": "Pattern scan plus code review; private profiles, SQLite databases and CLI authentication files are excluded from evidence."
+  },
+  "git": {
+    "commit": "1b528814325594e5d9aaad288c158f58af445d15",
+    "branch": "codex/nodus-brand-integration",
+    "upstream": "origin/codex/nodus-brand-integration",
+    "aheadBehind": "0\t0"
+  },
+  "files": [
+    "apps/desktop/electron/main/terminal-ipc.test.ts",
+    "apps/desktop/electron/main/terminal-ipc.ts",
+    "apps/desktop/electron/preload/index.cts",
+    "apps/desktop/src/canvas/NodeVisualSurface.tsx"
+  ]
+}

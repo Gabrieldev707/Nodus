@@ -57,7 +57,7 @@ export function registerTerminalIpc(ipc: ContextIpcMain, service: TerminalNodeSe
             ;(event as TerminalIpcEvent).sender?.send(terminalOutputChannel, next.value)
           }
         } catch { /* A stopped PTY closes the stream; renderer refreshes authoritative state. */ }
-        finally { owned.delete(value.sessionId); if (!owned.size) streams.delete(identity) }
+        finally { if (owned.get(value.sessionId) === iterator) owned.delete(value.sessionId); if (!owned.size && streams.get(identity) === owned) streams.delete(identity) }
       })()
       return true
     }],
