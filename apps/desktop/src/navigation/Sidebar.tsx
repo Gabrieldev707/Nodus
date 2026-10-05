@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { NavigationSnapshot } from '@nodus/domain'
 import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings, ShieldCheck, Workflow } from 'lucide-react'
@@ -10,7 +11,7 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
 }) {
   useLocale()
 
-  const row = (id: string, title: string, icon: React.ReactNode) => <button type="button" className="navigation-row" data-selected={selected === id || activeSessionId === id.replace('session.', '')} aria-current={selected === id ? 'page' : undefined} aria-label={title} title={title} onClick={() => onCommand(id)}>{icon}<span className="navigation-label">{title}</span></button>
+  const row = (id: string, title: string, icon: React.ReactNode) => <Button variant="ghost" type="button" className="navigation-row" data-selected={selected === id || activeSessionId === id.replace('session.', '')} aria-current={selected === id ? 'page' : undefined} aria-label={title} title={title} onClick={() => onCommand(id)}>{icon}<span className="navigation-label">{title}</span></Button>
   const profile = snapshot?.preferences.profile ?? { name: 'Nodus User', avatar: null }
   const recents = [...(snapshot?.sessions ?? [])].filter(session => !session.pinned).sort((a, b) => b.lastOpenedAt.localeCompare(a.lastOpenedAt)).slice(0, 50)
   return <aside className="navigation-sidebar" aria-label={t("ui.workspace_navigation_30242d")} data-collapsed={collapsed}>
@@ -26,11 +27,11 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
     <footer>
       {row('commands.open', t("ui.commands_b269dc"), <Search />)}
       <div className="navigation-footer-row">{row('settings.appearance', t("ui.settings_74a883"), <Settings />)}
-        <button type="button" className="profile-button" aria-label={t("ui.user_profile_8675f9")} title={profile.name} onClick={() => onCommand('settings.profile')}>
+        <Button variant="ghost" type="button" className="profile-button" aria-label={t("ui.user_profile_8675f9")} title={profile.name} onClick={() => onCommand('settings.profile')}>
           {profile.avatar ? <img src={profile.avatar} alt="" onError={event => { event.currentTarget.hidden = true }} /> : null}<span className="avatar-initials" aria-hidden="true">{profileInitials(profile.name)}</span><span className="navigation-label profile-name">{profile.name}</span>
-        </button>
+        </Button>
       </div>
-      <button className="navigation-collapse" type="button" disabled={narrow} aria-label={narrow ? t("labels.product_9") : collapsed ? t("labels.product_7") : t("labels.product_8")} title={narrow ? t("labels.product_10") : collapsed ? t("labels.product_7") : t("labels.product_8")} onClick={onCollapse}>{collapsed ? <ChevronRight /> : <ChevronLeft />}<span className="navigation-label">{t("ui.collapse_be6eb1")}</span></button>
+      <Button variant="ghost" className="navigation-collapse" type="button" disabled={narrow} aria-label={narrow ? t("labels.product_9") : collapsed ? t("labels.product_7") : t("labels.product_8")} title={narrow ? t("labels.product_10") : collapsed ? t("labels.product_7") : t("labels.product_8")} onClick={onCollapse}>{collapsed ? <ChevronRight /> : <ChevronLeft />}<span className="navigation-label">{t("ui.collapse_be6eb1")}</span></Button>
     </footer>
   </aside>
 }

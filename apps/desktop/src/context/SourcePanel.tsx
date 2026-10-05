@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { CreateSourceInput, Source, SourceInspection, SourceType } from '@nodus/domain'
 import { ExternalLink, GripVertical, Plus, RefreshCw, Trash2 } from 'lucide-react'
@@ -101,25 +102,25 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
   const needsReference = !['GIT_STATUS', 'GIT_DIFF'].includes(type)
   const needsContent = ['CONVERSATION_SELECTION', 'WEB_SOURCE', 'EXTERNAL_INTEGRATION'].includes(type)
   return <section className="source-panel" aria-label={t("ui.project_sources_ea6847")}>
-    <header><span><strong>{t("ui.sources_caf85b")}</strong><small>{selectedIds.length}/{sources.length} {t("ui.selected_d7cbbb")}</small></span><span><button aria-label={t("ui.refresh_sources_e8b8ae")} onClick={() => void load()} type="button"><RefreshCw size={13} /></button><button onClick={() => setAdding(value => !value)} type="button"><Plus size={13} />{t("ui.add_9fd728")}</button></span></header>
+    <header><span><strong>{t("ui.sources_caf85b")}</strong><small>{selectedIds.length}/{sources.length} {t("ui.selected_d7cbbb")}</small></span><span><Button variant="icon" aria-label={t("ui.refresh_sources_e8b8ae")} onClick={() => void load()} type="button"><RefreshCw size={13} /></Button><Button variant="secondary" onClick={() => setAdding(value => !value)} type="button"><Plus size={13} />{t("ui.add_9fd728")}</Button></span></header>
     <p className="inspector-hint">{t("ui.context_is_compiled_from_explicit_sources_membership_never_d_112cf5")}</p>
-    <button type="button" onClick={() => setResearch(true)}>{t("ui.research_findings_2ba7ac")}</button>
+    <Button variant="secondary" type="button" onClick={() => setResearch(true)}>{t("ui.research_findings_2ba7ac")}</Button>
     {error ? <p className="inspector-error" role="alert">{error}</p> : null}
     {adding ? <div className="source-add-form">
       <label className="field-label">{t("ui.type_baaddf")}<select aria-label={t("ui.source_type_24e59f")} value={type} onChange={event => setType(event.target.value as SourceType)}>{types.map(value => <option key={value} value={value}>{value.replaceAll('_', ' ').toLowerCase()}</option>)}</select></label>
       {needsReference ? <label className="field-label">{t("ui.origin_reference_d15efd")}<input aria-label={t("ui.source_origin_reference_410be6")} value={reference} onChange={event => setReference(event.target.value)} placeholder={type === 'FILE' || type === 'FOLDER' ? 'project/relative/path' : type.includes('URL') || type === 'WEB_SOURCE' ? 'https://…' : t("ui.stable_id_or_reference_017ff1")} /></label> : null}
       {type === 'FILE' ? <div className="source-range"><label>{t("ui.start_line_4fd59b")}<input inputMode="numeric" value={startLine} onChange={event => setStartLine(event.target.value)} /></label><label>{t("ui.end_line_fb1081")}<input inputMode="numeric" value={endLine} onChange={event => setEndLine(event.target.value)} /></label></div> : null}
       {needsContent || type === 'DOCUMENTATION_URL' ? <label className="field-label">{t("ui.captured_data_1d2997")}<textarea aria-label={t("ui.source_captured_data_a93634")} value={content} onChange={event => setContent(event.target.value)} /></label> : null}
-      <div className="source-actions"><button onClick={() => setAdding(false)} type="button">{t("ui.cancel_19766e")}</button><button className="inspector-primary" disabled={needsReference && !reference.trim() || needsContent && !content.trim()} onClick={() => void add()} type="button">{t("ui.add_source_0f0d18")}</button></div>
+      <div className="source-actions"><Button variant="ghost" onClick={() => setAdding(false)} type="button">{t("ui.cancel_19766e")}</Button><Button variant="primary" actionIcon="add" className="inspector-primary" disabled={needsReference && !reference.trim() || needsContent && !content.trim()} onClick={() => void add()} type="button">{t("ui.add_source_0f0d18")}</Button></div>
     </div> : null}
     {loading ? <p className="inspector-empty">{t("ui.loading_sources_0932cd")}</p> : sources.length === 0 ? <p className="inspector-empty">{t("ui.no_sources_yet_add_a_workspace_git_result_conversation_or_we_6b7860")}</p> : <ul className="source-list">{sources.map(source => {
       const description = describeSource(source)
       return <li draggable key={source.id} onDragStart={event => { event.dataTransfer.effectAllowed = 'copy'; event.dataTransfer.setData(NODUS_SOURCE_DRAG_TYPE, sourceDragPayload(source)) }}>
         <GripVertical aria-hidden="true" size={14} />
         <label><input checked={source.selected} onChange={() => void toggle(source)} type="checkbox" /><span><strong>{description.title}</strong><small>{description.kind} · {description.reference}</small></span></label>
-        <button aria-label={t("ui.inspect_value_29d232", { value0: description.title })} onClick={() => void inspect(source)} type="button">{t("ui.details_45989d")}</button>
-        <button aria-label={t("ui.open_origin_value_23a9c9", { value0: description.title })} onClick={() => void inspect(source, true)} type="button"><ExternalLink size={13} /></button>
-        <button aria-label={t("ui.remove_value_3028bf", { value0: description.title })} onClick={() => void remove(source)} type="button"><Trash2 size={13} /></button>
+        <Button variant="ghost" aria-label={t("ui.inspect_value_29d232", { value0: description.title })} onClick={() => void inspect(source)} type="button">{t("ui.details_45989d")}</Button>
+        <Button variant="icon" aria-label={t("ui.open_origin_value_23a9c9", { value0: description.title })} onClick={() => void inspect(source, true)} type="button"><ExternalLink size={13} /></Button>
+        <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: description.title })} onClick={() => void remove(source)} type="button"><Trash2 size={13} /></Button>
       </li>
     })}</ul>}
     {detail ? <details className="source-detail" open><summary>{t("ui.source_provenance_cfcf1c")}</summary>{(() => { const view = describeSource(detail.inspection.source); return <>

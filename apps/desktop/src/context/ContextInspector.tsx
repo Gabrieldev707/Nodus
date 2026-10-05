@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { enumLabel } from '../i18n/i18n.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { Connection, Diagram, DiagramEdge, DiagramElement, ExecutionProfile, ExecutableChecklistItem, ExecutableNoteConfig, Node, Note, SaveExecutionProfileInput, WorkspaceEntry } from '@nodus/domain'
@@ -42,7 +43,7 @@ function InspectorFrame({ node, projectId, onClose, children, embedded, focus, h
     <aside className="context-inspector" aria-label={t("ui.value_inspector_3243d2", { value0: node.type.toLowerCase() })}>
       <header className="context-inspector__header">
         <span><NodeTypeIcon type={node.type} /><strong>{node.type.charAt(0) + node.type.slice(1).toLowerCase()}</strong></span>
-        <button aria-label={t("ui.close_inspector_5ac712")} className="inspector-icon-button" onClick={onClose} type="button"><X size={16} /></button>
+        <Button variant="icon" aria-label={t("ui.close_inspector_5ac712")} className="inspector-icon-button" onClick={onClose} type="button"><X size={16} /></Button>
       </header>
       {children}
       <ContextHandoff availableDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} projectId={projectId} nodeId={node.id} />
@@ -105,7 +106,7 @@ function FocusFileTree({ entries, depth, activePath, pending, onActivate, onTogg
 
   return <ul className="files-focus__tree-list">{entries.map(entry => <li key={entry.path}>
     {entry.kind === 'DIRECTORY' ? <FocusDirectory entry={entry} depth={depth} activePath={activePath} pending={pending} onActivate={onActivate} onToggle={onToggle} /> : <div className="files-focus__row" data-active={entry.path === activePath}>
-      <button className="files-focus__file" type="button" aria-current={entry.path === activePath ? 'true' : undefined} title={entry.path} onClick={() => onActivate(entry.path)}><File size={15} /><span>{entry.name}</span>{entry.gitStatus !== 'CLEAN' ? <small>{entry.gitStatus.toLowerCase()}</small> : null}</button>
+      <Button variant="secondary" className="files-focus__file" type="button" aria-current={entry.path === activePath ? 'true' : undefined} title={entry.path} onClick={() => onActivate(entry.path)}><File size={15} /><span>{entry.name}</span>{entry.gitStatus !== 'CLEAN' ? <small>{entry.gitStatus.toLowerCase()}</small> : null}</Button>
       <label title={t("ui.include_this_file_as_a_source_618fc6")}><input aria-label={t("ui.use_value_as_source_c88793", { value0: entry.path })} checked={entry.selected} disabled={pending !== null} onChange={() => onToggle(entry)} type="checkbox" /><span>{t("ui.source_0e570c")}</span></label>
     </div>}
   </li>)}</ul>
@@ -168,8 +169,8 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
   return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} node={node} projectId={projectId} onClose={onClose}>
     {focus ? <section className="files-focus" aria-label={t("ui.files_workspace_3679f6")}>
       <header><strong>{t("ui.workspace_files_bb2e2d")}</strong><span>{selected} {t("ui.selected_as_source_3a58b3")}</span></header>
-      <label className="field-label">{t("ui.workspace_folder_blank_for_root_5f1d3f")}<input aria-label={t("ui.browse_workspace_folder_02d43d")} value={folderPath} onChange={event => setFolderPath(event.target.value)} /></label><button type="button" onClick={() => { if (folderPath.trim() === currentFolder) void load(); else { activate(''); setCurrentFolder(folderPath.trim()) } }}>{t("ui.browse_folder_a06957")}</button><p>{t("ui.tree_limited_to_2_000_entries_and_12_levels_browse_a_narrowe_c53695")}</p>
-      <label className="field-label">{t("ui.workspace_relative_path_c277b4")}<input aria-label={t("ui.open_workspace_file_path_b4396f")} value={openPath} onChange={event => setOpenPath(event.target.value)} /></label><button type="button" disabled={previewPending || !openPath.trim()} onClick={() => void loadPreview(openPath)}>{t("ui.open_file_4190c0")}</button><button type="button" onClick={() => void load()}>{t("ui.refresh_files_e2b488")}</button>
+      <label className="field-label">{t("ui.workspace_folder_blank_for_root_5f1d3f")}<input aria-label={t("ui.browse_workspace_folder_02d43d")} value={folderPath} onChange={event => setFolderPath(event.target.value)} /></label><Button variant="secondary" type="button" onClick={() => { if (folderPath.trim() === currentFolder) void load(); else { activate(''); setCurrentFolder(folderPath.trim()) } }}>{t("ui.browse_folder_a06957")}</Button><p>{t("ui.tree_limited_to_2_000_entries_and_12_levels_browse_a_narrowe_c53695")}</p>
+      <label className="field-label">{t("ui.workspace_relative_path_c277b4")}<input aria-label={t("ui.open_workspace_file_path_b4396f")} value={openPath} onChange={event => setOpenPath(event.target.value)} /></label><Button variant="ghost" type="button" disabled={previewPending || !openPath.trim()} onClick={() => void loadPreview(openPath)}>{t("ui.open_file_4190c0")}</Button><Button variant="ghost" actionIcon="refresh" type="button" onClick={() => void load()}>{t("ui.refresh_files_e2b488")}</Button>
       {error ? <p className="inspector-error" role="status">{error}</p> : null}
       <div className="files-focus__workspace">
         <nav aria-label={t("ui.workspace_files_bb2e2d")} className="files-focus__tree">{entries.length ? <FocusFileTree entries={entries} depth={0} activePath={activeFile?.path ?? null} pending={pending} onActivate={activate} onToggle={(entry) => void toggle(entry)} /> : <p className="inspector-empty">{t("ui.no_files_available_in_this_workspace_865b8b")}</p>}</nav>
@@ -177,7 +178,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
           <header><span><File size={18} /><strong title={activeFile.path}>{activeFile.name}</strong></span><small>{activeFile.gitStatus.toLowerCase()}</small></header>
           <p className="files-focus__path" title={activeFile.path}>{activeFile.path}</p>
           <p>{activeFile.selected ? t("ui.selected_as_a_source_review_sources_and_handoff_below_before_f57ef7") : t("ui.viewing_does_not_select_or_send_this_file_90d540")}</p>
-          <button type="button" disabled={previewPending} onClick={() => void loadPreview()}>{previewPending ? t("ui.loading_file_0e2f1a") : t("ui.view_text_code_0c918f")}</button><button type="button" disabled={previewPending} onClick={() => void loadPreview(activeFile.path, 'diff')}>{t("ui.view_git_diff_6b7013")}</button><button type="button" disabled={pending !== null} onClick={() => void toggle(activeFile)}>{activeFile.selected ? t("ui.remove_from_handoff_selection_c755d8") : t("ui.add_to_handoff_selection_845e85")}</button>
+          <Button variant="secondary" type="button" disabled={previewPending} onClick={() => void loadPreview()}>{previewPending ? t("ui.loading_file_0e2f1a") : t("ui.view_text_code_0c918f")}</Button><Button variant="ghost" actionIcon="preview" type="button" disabled={previewPending} onClick={() => void loadPreview(activeFile.path, 'diff')}>{t("ui.view_git_diff_6b7013")}</Button><Button variant="destructive" type="button" disabled={pending !== null} onClick={() => void toggle(activeFile)}>{activeFile.selected ? t("ui.remove_from_handoff_selection_c755d8") : t("ui.add_to_handoff_selection_845e85")}</Button>
           {previewError ? <p className="inspector-error" role="status">{previewError}</p> : null}
         </> : <p className="inspector-empty">{t("ui.choose_a_file_in_the_tree_to_inspect_its_identity_and_source_a02fb5")}</p>}</section>
       </div>
@@ -228,7 +229,7 @@ function ProfileEditor({ projectId, profile, catalog, onSaved, onDeleted, onErro
     {capabilities?.sandboxModes.length ? <label className="field-label">{t("ui.sandbox_67fc62")}<select aria-label={t("ui.profile_sandbox_a89b79")} onChange={event => setDraft({ ...draft, sandboxMode: event.target.value || null })} value={draft.sandboxMode ?? ''}><option value="">{t("ui.provider_default_352a25")}</option>{capabilities.sandboxModes.map(value => <option key={value} value={value}>{enumLabel(value)}</option>)}</select></label> : null}
     {capabilities?.permissionModes.length ? <label className="field-label">{t("ui.permissions_abccc7")}<select aria-label={t("ui.profile_permissions_453b79")} onChange={event => setDraft({ ...draft, permissionMode: event.target.value || null })} value={draft.permissionMode ?? ''}><option value="">{t("ui.provider_default_352a25")}</option>{capabilities.permissionModes.map(value => <option key={value} value={value}>{enumLabel(value)}</option>)}</select></label> : null}
     <label className="execution-toggle"><input aria-label={t("ui.project_default_profile_b42773")} checked={draft.isDefault} onChange={event => setDraft({ ...draft, isDefault: event.target.checked })} type="checkbox" />{t("ui.project_default_e8cb80")}</label>
-    <div className="profile-editor__actions"><button disabled={saving} onClick={() => void save()} type="button">{t("ui.save_profile_0c8209")}</button><button disabled={saving} onClick={custom} type="button">{t("ui.new_custom_f7649b")}</button>{draft.kind === 'CUSTOM' && draft.id ? <button disabled={saving} onClick={() => void remove()} type="button">{t("ui.delete_e2d0a5")}</button> : null}</div>
+    <div className="profile-editor__actions"><Button variant="primary" actionIcon="save" disabled={saving} onClick={() => void save()} type="button">{t("ui.save_profile_0c8209")}</Button><Button variant="secondary" disabled={saving} onClick={custom} type="button">{t("ui.new_custom_f7649b")}</Button>{draft.kind === 'CUSTOM' && draft.id ? <Button variant="destructive" actionIcon="remove" disabled={saving} onClick={() => void remove()} type="button">{t("ui.delete_e2d0a5")}</Button> : null}</div>
   </details>
 }
 
@@ -307,7 +308,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
       {adapter?.availability?.reason ? <small className="execution-reason">{adapter.availability.reason}</small> : null}
     </div> : null}
     <ProfileEditor catalog={catalog} onDeleted={() => { setPreview(null); void load() }} onError={setError} onSaved={saved => { setPreview(null); setError(null); void load().then(() => setProfileId(saved.id)) }} profile={selected} projectId={projectId} />
-    <button className="inspector-primary" disabled={busy !== null || !profileId} onClick={() => void apply()} type="button">{t("ui.apply_execution_c2caf8")}</button>
+    <Button variant="primary" className="inspector-primary" disabled={busy !== null || !profileId} onClick={() => void apply()} type="button">{t("ui.apply_execution_c2caf8")}</Button>
     {error ? <p className="inspector-error" role="status">{error}</p> : null}
     {preview ? <section className="execution-preview" aria-label={t("ui.handoff_preview_46cc12")} ref={previewRef}>
       <h4>{t("ui.handoff_preview_e5b9ad")}</h4>
@@ -321,13 +322,13 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
         <div><dt>{t("ui.advance_775988")}</dt><dd>{preview.advancePolicy === 'ON_SUCCESS' ? t("ui.on_success_same_frozen_sources_902738") : t("ui.manual_b0b9fe")}</dd></div>
       </dl>
       <ul>{preview.warnings.map(warning => <li key={warning}>{warning}</li>)}</ul>
-      <div className="execution-preview__actions"><button disabled={busy !== null} onClick={() => void confirm()} type="button">{t("ui.confirm_execution_c27abe")}</button><button disabled={busy !== null} onClick={() => setPreview(null)} type="button">{t("ui.cancel_19766e")}</button></div>
+      <div className="execution-preview__actions"><Button variant="secondary" disabled={busy !== null} onClick={() => void confirm()} type="button">{t("ui.confirm_execution_c27abe")}</Button><Button variant="ghost" disabled={busy !== null} onClick={() => setPreview(null)} type="button">{t("ui.cancel_19766e")}</Button></div>
     </section> : null}
     {config?.enabled ? <div className="execution-items">{items.map(item => <div className="execution-item" key={item.id}>
       <span><small>{item.status}</small>{item.text}</span>
-      <div>{item.status === 'TODO' || item.status === 'BLOCKED' ? <button aria-label={t("ui.run_value_89c408", { value0: item.text })} disabled={busy !== null || preview !== null || !executorAvailable} onClick={() => void act(item, 'run')} type="button"><Play size={13} /></button> : null}
-        {item.status === 'TODO' || item.status === 'RUNNING' || item.status === 'BLOCKED' ? <button aria-label={t("ui.skip_value_1807b4", { value0: item.text })} disabled={busy !== null || item.status === 'RUNNING'} onClick={() => void act(item, 'skip')} type="button"><SkipForward size={13} /></button> : null}
-        {item.status === 'SKIPPED' ? <button aria-label={t("ui.restore_value_5bc061", { value0: item.text })} disabled={busy !== null} onClick={() => void act(item, 'restore')} type="button"><RotateCcw size={13} /></button> : null}</div>
+      <div>{item.status === 'TODO' || item.status === 'BLOCKED' ? <Button variant="icon" aria-label={t("ui.run_value_89c408", { value0: item.text })} disabled={busy !== null || preview !== null || !executorAvailable} onClick={() => void act(item, 'run')} type="button"><Play size={13} /></Button> : null}
+        {item.status === 'TODO' || item.status === 'RUNNING' || item.status === 'BLOCKED' ? <Button variant="icon" aria-label={t("ui.skip_value_1807b4", { value0: item.text })} disabled={busy !== null || item.status === 'RUNNING'} onClick={() => void act(item, 'skip')} type="button"><SkipForward size={13} /></Button> : null}
+        {item.status === 'SKIPPED' ? <Button variant="icon" aria-label={t("ui.restore_value_5bc061", { value0: item.text })} disabled={busy !== null} onClick={() => void act(item, 'restore')} type="button"><RotateCcw size={13} /></Button> : null}</div>
       {item.lastReason ? <small className="execution-reason">{item.lastReason}</small> : null}
     </div>)}</div> : null}
   </section>
@@ -391,14 +392,14 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
     } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.note_source_unavailable_2b1fb0")) }
   }
   const editor = <textarea aria-label={t("ui.note_markdown_db6918")} className="note-editor" disabled={loading} onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }} placeholder="# Note" spellCheck="false" value={markdown} />
-  const saveButton = <button className="inspector-primary" disabled={saving || loading} onClick={() => void save()} type="button"><Save size={14} />{saving ? t("ui.saving_096b73") : t("ui.save_note_6501e1")}</button>
+  const saveButton = <Button variant="primary" className="inspector-primary" disabled={saving || loading} onClick={() => void save()} type="button"><Save size={14} />{saving ? t("ui.saving_096b73") : t("ui.save_note_6501e1")}</Button>
   const execution = <>{note && markdown === note.markdown ? <ExecutionPanel note={note} projectId={projectId} /> : null}
-    {executionEntry ? <button type="button" onClick={() => void selectSavedNote()}>{t("ui.select_saved_note_as_source_02e6dd")}</button> : null}
-    {executionEntry && onExecute ? <button className="inspector-primary" type="button" onClick={() => onExecute(executionEntry)}>{t("ui.execute_with_661d5b")}</button> : null}</>
+    {executionEntry ? <Button variant="secondary" type="button" onClick={() => void selectSavedNote()}>{t("ui.select_saved_note_as_source_02e6dd")}</Button> : null}
+    {executionEntry && onExecute ? <Button variant="primary" className="inspector-primary" type="button" onClick={() => onExecute(executionEntry)}>{t("ui.execute_with_661d5b")}</Button> : null}</>
   const checklistView = checklist.length ? <section className="checklist" aria-label={t("ui.note_checklist_0a5376")}><h3>{t("ui.checklist_734603")}</h3>{checklist.map((item) => (
-      <button disabled={!note || saving || markdown !== note.markdown} key={item.line} onClick={() => void toggle(item.line)} type="button">
+      <Button variant="secondary" disabled={!note || saving || markdown !== note.markdown} key={item.line} onClick={() => void toggle(item.line)} type="button">
         {item.checked ? <CheckSquare size={15} /> : <Square size={15} />}<span>{item.label || `Line ${item.line + 1}`}</span>
-      </button>
+      </Button>
     ))}</section> : null
   return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} node={node} projectId={projectId} onClose={onClose}>
     {focus ? <section className="note-focus" aria-label={t("ui.note_workspace_fa7ca0")}>
@@ -475,28 +476,28 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
   return <InspectorFrame embedded={embedded} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} node={node} projectId={projectId} onClose={onClose}>
     <div className="inspector-meta"><span>{t("ui.structured_diagram_6d2c99")}</span><strong>{t("ui.vvalue_a6d755", { value0: diagram?.version ?? 0 })}</strong></div>
     {error ? <p className="inspector-error" role="status">{error}</p> : null}
-    <button className="inspector-primary" onClick={() => focus?.open(node.id, 'Diagram')} type="button">{t("ui.open_diagram_whiteboard_eafdf2")}</button>
+    <Button variant="primary" className="inspector-primary" onClick={() => focus?.open(node.id, 'Diagram')} type="button">{t("ui.open_diagram_whiteboard_eafdf2")}</Button>
     <label className="field-label">{t("ui.title_7e8cd2")}<input onChange={(event) => setTitle(event.target.value)} value={title} /></label>
-    <section className="diagram-section"><header><h3>{t("ui.elements_e1ff7a")}</h3><button onClick={addElement} type="button"><Plus size={14} />{t("ui.add_9fd728")}</button></header>
+    <section className="diagram-section"><header><h3>{t("ui.elements_e1ff7a")}</h3><Button variant="secondary" onClick={addElement} type="button"><Plus size={14} />{t("ui.add_9fd728")}</Button></header>
       {elements.map((element, index) => <div className="diagram-row" key={element.id}>
         <select aria-label={t("ui.value_kind_77d403", { value0: element.id })} onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, kind: event.target.value as DiagramElement['kind'] } : item))} value={element.kind}>
           {diagramKindOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
         <input aria-label={t("ui.value_label_82fe43", { value0: element.id })} onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item))} value={element.label} />
-        <button aria-label={t("ui.remove_value_3028bf", { value0: element.id })} onClick={() => { setElements((items) => items.filter((item) => item.id !== element.id)); setEdges((items) => items.filter((edge) => edge.sourceId !== element.id && edge.targetId !== element.id)) }} type="button"><Trash2 size={13} /></button>
+        <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: element.id })} onClick={() => { setElements((items) => items.filter((item) => item.id !== element.id)); setEdges((items) => items.filter((edge) => edge.sourceId !== element.id && edge.targetId !== element.id)) }} type="button"><Trash2 size={13} /></Button>
       </div>)}
     </section>
-    <section className="diagram-section"><header><h3>{t("ui.relationships_85752a")}</h3><button disabled={elements.length < 2} onClick={addEdge} type="button"><Plus size={14} />{t("ui.add_9fd728")}</button></header>
+    <section className="diagram-section"><header><h3>{t("ui.relationships_85752a")}</h3><Button variant="secondary" disabled={elements.length < 2} onClick={addEdge} type="button"><Plus size={14} />{t("ui.add_9fd728")}</Button></header>
       {edges.map((edge, index) => <div className="diagram-edge-row" key={edge.id}>
         <select aria-label={t("ui.value_source_c55986", { value0: edge.id })} onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, sourceId: event.target.value } : item))} value={edge.sourceId}>{elements.map((element) => <option key={element.id} value={element.id}>{element.id}</option>)}</select>
         <span>{t("ui.to_663ea1")}</span>
         <select aria-label={t("ui.value_target_8418d3", { value0: edge.id })} onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, targetId: event.target.value } : item))} value={edge.targetId}>{elements.map((element) => <option key={element.id} value={element.id}>{element.id}</option>)}</select>
-        <button aria-label={t("ui.remove_value_3028bf", { value0: edge.id })} onClick={() => setEdges((items) => items.filter((item) => item.id !== edge.id))} type="button"><Trash2 size={13} /></button>
+        <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: edge.id })} onClick={() => setEdges((items) => items.filter((item) => item.id !== edge.id))} type="button"><Trash2 size={13} /></Button>
         <select aria-label={t("ui.value_relationship_kind_289377", { value0: edge.id })} className="diagram-edge-kind" onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, kind: event.target.value as DiagramEdge['kind'] } : item))} value={edge.kind ?? 'ARROW'}><option value="LINE">{t("ui.line_d7852c")}</option><option value="ARROW">{t("ui.arrow_05800e")}</option></select>
         <input aria-label={t("ui.value_relationship_label_57f694", { value0: edge.id })} className="diagram-edge-label" onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item))} placeholder={t("ui.relationship_label_e30c78")} value={edge.label} />
       </div>)}
     </section>
-    <button className="inspector-primary" disabled={!loadedSuccessfully} onClick={() => void save()} type="button"><Save size={14} />{t("ui.save_diagram_e55852")}</button>
+    <Button variant="primary" className="inspector-primary" disabled={!loadedSuccessfully} onClick={() => void save()} type="button"><Save size={14} />{t("ui.save_diagram_e55852")}</Button>
     {exportText ? <pre className="diagram-export">{exportText}</pre> : null}
   </InspectorFrame>
 }

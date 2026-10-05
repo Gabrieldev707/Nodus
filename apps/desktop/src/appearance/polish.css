@@ -1,0 +1,24 @@
+/* Post-EV15 presentation: existing palette, geometry, fonts and semantic Path colors. */
+:root { --modal-small: 440px; --modal-medium: 560px; --modal-large: 880px; --button-gap: 6px; }
+button.ui-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--button-gap); min-height: var(--control-height); padding: var(--space-1) var(--control-padding); border-radius: var(--radius-control); font-weight: var(--weight-body); line-height: var(--line-tight); text-wrap: pretty; }
+button.ui-button[data-variant="primary"] { color: var(--background); background: var(--text); border-color: var(--text); font-weight: var(--weight-section); }
+button.ui-button[data-variant="primary"]:not(:disabled):hover { background: var(--text-secondary); border-color: var(--text-secondary); }
+button.ui-button[data-variant="secondary"] { color: var(--text); background: var(--surface); border-color: var(--border-strong); }
+button.ui-button[data-variant="ghost"], button.ui-button[data-variant="icon"] { color: var(--text-secondary); background: transparent; border-color: transparent; }
+button.ui-button[data-variant="icon"] { width: var(--control-height); min-width: var(--control-height); padding: var(--space-1); flex: none; }
+button.ui-button[data-variant="destructive"] { color: var(--failed); background: transparent; border-color: color-mix(in srgb, var(--failed) 65%, var(--border)); }
+button.ui-button:not(:disabled):not([data-variant="primary"]):hover { color: var(--text); background: var(--hover); }
+button.ui-button[data-variant="destructive"]:not(:disabled):hover { color: var(--failed); background: color-mix(in srgb, var(--failed) 8%, var(--surface)); }
+button.ui-button:disabled { color: var(--text-muted); background: var(--surface-secondary); border-color: var(--border); cursor: not-allowed; }
+button.ui-button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button.ui-button svg { width: var(--icon-default); height: var(--icon-default); flex: none; stroke-width: 1.7; }
+button.ui-button[aria-pressed="true"], button.ui-button[aria-selected="true"], button.ui-button[data-selected="true"] { color: var(--text); background: var(--selected); }
+.navigation-sidebar button.ui-button { justify-content: flex-start; }
+.navigation-sidebar[data-collapsed="true"] button.ui-button, .navigation-sidebar button.navigation-collapse { justify-content: center; }
+.command-results button.ui-button { justify-content: space-between; }
+.node-conversation button.ui-button, .canvas-node button.ui-button { min-height: var(--control-small); font-size: var(--type-meta); }
+.executor-glyph, .executor-glyph[data-product="codex"], .provider-glyph--chatgpt { border: 0; background: transparent; padding: 0; }
+.executor-glyph img, .executor-glyph svg { width: 100%; height: 100%; }
+.executor-glyph .brand-mark-light, .provider-glyph .brand-mark-light { display: none; }
+html:not([data-theme="light"]) .executor-glyph .brand-mark-dark, html:not([data-theme="light"]) .provider-glyph .brand-mark-dark { display: none; }
+html:not([data-theme="light"]) .executor-glyph .brand-mark-light, html:not([data-theme="light"]) .provider-glyph .brand-mark-light { display: block; }

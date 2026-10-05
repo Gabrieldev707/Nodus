@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { CheckCheck, ExternalLink, Maximize2, Settings2 } from 'lucide-react'
 import type { NotificationRecord, NotificationSnapshot, Project } from '@nodus/domain'
@@ -17,19 +18,19 @@ export function NotificationCenter({ snapshot, projects, error, onClose, onOpen,
   return <NavigationDialog title={t("ui.notifications_788011")} onClose={onClose}>
     <div className="notification-center-toolbar">
       <span role="status">{snapshot ? `${snapshot.unreadCount} unread` : t("ui.loading_notifications_eae12e")}</span>
-      <div><button type="button" disabled={!snapshot?.unreadCount} onClick={onReadAll}><CheckCheck />{t("ui.mark_all_read_3bc62a")}</button><button type="button" onClick={onSettings}><Settings2 />{t("ui.settings_74a883")}</button></div>
+      <div><Button variant="secondary" type="button" disabled={!snapshot?.unreadCount} onClick={onReadAll}><CheckCheck />{t("ui.mark_all_read_3bc62a")}</Button><Button variant="secondary" type="button" onClick={onSettings}><Settings2 />{t("ui.settings_74a883")}</Button></div>
     </div>
     {error ? <p className="inspector-error" role="alert">{error}</p> : null}
     <ol className="notification-list">
       {snapshot?.notifications.map(record => <li key={record.id} data-read={Boolean(record.readAt)} data-severity={record.severity}>
         <span className="notification-severity" aria-label={record.severity} />
-        <button className="notification-content" type="button" onClick={() => onOpen(record)}>
+        <Button variant="secondary" className="notification-content" type="button" onClick={() => onOpen(record)}>
           <span><strong>{record.title}</strong>{record.groupCount > 1 ? <small>{record.groupCount} {t("ui.grouped_events_6d6397")}</small> : null}</span>
           <p>{record.body}</p>
           <small>{names.get(record.projectId) ?? 'Unavailable project'} · {record.sourceEventType} · <time dateTime={record.updatedAt}>{time(record.updatedAt)}</time></small>
           {!record.sourceEventAvailable ? <small className="notification-limitation">{t("ui.source_event_unavailable_opening_safe_historical_context_b3c892")}</small> : null}
-        </button>
-        <div className="notification-row-actions"><button type="button" onClick={() => onOpen(record)}><ExternalLink />{t("ui.open_ed077f")}</button>{record.deepLink.nodeId ? <button type="button" onClick={() => onFocus(record)}><Maximize2 />{t("ui.focus_9d3cab")}</button> : null}{!record.readAt ? <button type="button" onClick={() => onRead(record)}>{t("ui.mark_read_b49c9b")}</button> : null}</div>
+        </Button>
+        <div className="notification-row-actions"><Button variant="ghost" type="button" onClick={() => onOpen(record)}><ExternalLink />{t("ui.open_ed077f")}</Button>{record.deepLink.nodeId ? <Button variant="secondary" type="button" onClick={() => onFocus(record)}><Maximize2 />{t("ui.focus_9d3cab")}</Button> : null}{!record.readAt ? <Button variant="secondary" type="button" onClick={() => onRead(record)}>{t("ui.mark_read_b49c9b")}</Button> : null}</div>
       </li>)}
     </ol>
     {snapshot && !snapshot.notifications.length ? <div className="notification-empty"><strong>{t("ui.no_notifications_yet_37ecf3")}</strong><p>{t("ui.operational_history_remains_available_in_activity_0ee921")}</p></div> : null}

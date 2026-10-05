@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { Connection } from '@nodus/domain'
 import { ArrowLeft, Heart } from 'lucide-react'
@@ -26,7 +27,7 @@ export function FocusMode({ node, nodes, edges, favorite, favoritePending, onFav
   return <section ref={root} tabIndex={-1} className={`focus-mode focus-mode--${node.data.nodeType.toLowerCase()}`} role="dialog" aria-modal="true" aria-label={t("ui.value_focus_mode_6a4e99", { value0: node.data.title })} onKeyDown={event => {
     if (event.key === 'Escape' && !event.defaultPrevented) { if (event.target instanceof Element && event.target.closest(keyboardOwnerSelector)) return; event.preventDefault(); event.stopPropagation(); onClose(); return }
   }}>
-    <header className="focus-mode__header"><button type="button" className="focus-mode__back" onClick={onClose}><ArrowLeft />{t("ui.back_to_canvas_7fd47e")}</button><span className="focus-mode__identity"><NodeTypeIcon type={node.data.nodeType} /><span><small>{node.data.nodeType.toLowerCase()} {t("ui.focus_mode_a4e1ad")}</small><strong>{node.data.title}</strong></span></span><button type="button" disabled={favoritePending} aria-pressed={favorite} onClick={onFavorite}><Heart fill={favorite ? 'currentColor' : 'none'} />{favorite ? t("ui.remove_favorite_5bc0aa") : t("ui.add_favorite_65b52e")}</button></header>
+    <header className="focus-mode__header"><Button variant="ghost" type="button" className="focus-mode__back" onClick={onClose}><ArrowLeft />{t("ui.back_to_canvas_7fd47e")}</Button><span className="focus-mode__identity"><NodeTypeIcon type={node.data.nodeType} /><span><small>{node.data.nodeType.toLowerCase()} {t("ui.focus_mode_a4e1ad")}</small><strong>{node.data.title}</strong></span></span><Button variant="ghost" type="button" disabled={favoritePending} aria-pressed={favorite} onClick={onFavorite}><Heart fill={favorite ? 'currentColor' : 'none'} />{favorite ? t("ui.remove_favorite_5bc0aa") : t("ui.add_favorite_65b52e")}</Button></header>
     <main className="focus-mode__content">
       {node.data.nodeType === 'BROWSER' ? <BrowserInspector embedded focus projectId={node.data.projectId} nodeId={node.id} onClose={onClose} /> : null}
       {node.data.nodeType === 'NOTE' || node.data.nodeType === 'FILES' ? <section className="focus-mode__embedded-inspector"><ContextInspector embedded focus projectId={node.data.projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} /></section> : null}

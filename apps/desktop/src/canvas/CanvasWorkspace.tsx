@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { FavoriteReference, NavigationPreferences, Project, WorkspaceLayout } from '@nodus/domain'
 import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
@@ -22,7 +23,7 @@ function SaveStatus({ flush }: { flush: () => Promise<void> }) {
   useLocale()
 
   const dirty = useEditorSlice(state => state.dirty); const saving = useEditorSlice(state => state.saving); const error = useEditorSlice(state => state.error)
-  return <>{error ? <div className="canvas-error" role="alert">{error}<button type="button" onClick={() => void flush().catch(() => undefined)}>{t("ui.retry_save_71fdfa")}</button></div> : null}<span className="canvas-save-status" role="status">{saving ? t("ui.saving_23e392") : dirty ? t("ui.unsaved_changes_a710c2") : t("ui.saved_locally_ea2c9d")}</span></>
+  return <>{error ? <div className="canvas-error" role="alert">{error}<Button variant="secondary" type="button" onClick={() => void flush().catch(() => undefined)}>{t("ui.retry_save_71fdfa")}</Button></div> : null}<span className="canvas-save-status" role="status">{saving ? t("ui.saving_23e392") : dirty ? t("ui.unsaved_changes_a710c2") : t("ui.saved_locally_ea2c9d")}</span></>
 }
 interface Props {
   readonly visible?: boolean

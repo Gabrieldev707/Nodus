@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { X } from 'lucide-react'
@@ -19,7 +20,7 @@ export function NavigationDialog({ title, onClose, children }: { title: string; 
     }
   }, [])
   return <dialog ref={dialog} className="navigation-dialog" aria-label={title} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }} onCancel={event => { event.preventDefault(); onClose() }}>
-    <header><h2>{title}</h2><button type="button" className="icon-button" aria-label={t("ui.close_value_312254", { value0: title })} onClick={onClose}><X /></button></header>{children}
+    <header><h2>{title}</h2><Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_value_312254", { value0: title })} onClick={onClose}><X /></Button></header>{children}
   </dialog>
 }
 
@@ -36,9 +37,9 @@ export function CommandDialog({ registry, settingsOnly, onClose, onRun }: { regi
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setCursor((active + (event.key === 'ArrowDown' ? 1 : -1) + Math.max(rows.length, 1)) % Math.max(rows.length, 1)) }
       if (event.key === 'Enter' && rows[active]) { event.preventDefault(); if (rows[active]!.enabled?.() !== false) onRun(rows[active]!.id) }
     }} />
-    <div id="command-results" role="listbox" aria-label={t("ui.results_219c4a")} className="command-results">{rows.map((command, index) => <button role="option" aria-selected={index === active} aria-disabled={command.enabled?.() === false} tabIndex={-1} id={`command-${index}`} key={command.id} type="button" disabled={command.enabled?.() === false} onClick={() => onRun(command.id)}>
+    <div id="command-results" role="listbox" aria-label={t("ui.results_219c4a")} className="command-results">{rows.map((command, index) => <Button variant="ghost" role="option" aria-selected={index === active} aria-disabled={command.enabled?.() === false} tabIndex={-1} id={`command-${index}`} key={command.id} type="button" disabled={command.enabled?.() === false} onClick={() => onRun(command.id)}>
       <span><span>{command.title}</span><small>{command.description}</small></span><small>{command.scope}{command.shortcut ? t("ui.value_940234", { value0: command.shortcut }) : ''}</small>
-    </button>)}</div>{rows.length === 0 ? <p>{t("ui.no_matching_commands_or_settings_8e847f")}</p> : null}
+    </Button>)}</div>{rows.length === 0 ? <p>{t("ui.no_matching_commands_or_settings_8e847f")}</p> : null}
   </NavigationDialog>
 }
 
@@ -57,9 +58,9 @@ export function ProfileDialog({ profile, onSave, onClose }: { profile: Navigatio
     <div className="profile-preview">{avatar ? <img src={avatar} alt={t("ui.profile_preview_937879")} onError={() => { setAvatar(null); setError(t("ui.image_unavailable_using_initials_40455c")) }} /> : <span>{profileInitials(name)}</span>}</div>
     <label>{t("ui.display_name_2b7f6a")}<input aria-label={t("ui.display_name_2b7f6a")} maxLength={100} value={name} onChange={event => setName(event.target.value)} /></label>
     <label>{t("ui.avatar_ca8e82")}<input aria-label={t("ui.avatar_file_1a35e2")} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => load(event.target.files?.[0])} /></label>
-    <button type="button" onClick={() => setAvatar(null)}>{t("ui.use_initials_14c2e7")}</button>
+    <Button variant="ghost" type="button" onClick={() => setAvatar(null)}>{t("ui.use_initials_14c2e7")}</Button>
     {error ? <p role="alert">{error}</p> : null}
-    <button type="button" disabled={!name.trim()} onClick={() => { void onSave({ name: name.trim(), avatar }) }}>{t("ui.save_profile_0c8209")}</button>
+    <Button variant="primary" actionIcon="save" type="button" disabled={!name.trim()} onClick={() => { void onSave({ name: name.trim(), avatar }) }}>{t("ui.save_profile_0c8209")}</Button>
   </NavigationDialog>
 }
 
@@ -69,7 +70,7 @@ export function SessionDialog({ current, onRename, onClose }: { current: Session
   const [title, setTitle] = useState(current.session.title)
   return <NavigationDialog title={t("ui.work_session_21aa04")} onClose={onClose}>
     <label>{t("ui.session_title_859694")}<input aria-label={t("ui.session_title_859694")} value={title} maxLength={200} onChange={event => setTitle(event.target.value)} /></label>
-    <button type="button" onClick={() => { void onRename(title) }}>{t("ui.save_title_c4ecfe")}</button>
+    <Button variant="primary" actionIcon="save" type="button" onClick={() => { void onRename(title) }}>{t("ui.save_title_c4ecfe")}</Button>
     <p>{t("ui.historical_work_context_restoring_never_starts_a_process_568232")}</p>
     <h3>{t("ui.runtime_reconciliation_00ca43")}</h3>
     <ul className="history-references">{current.runtime.map(item => <li key={item.id}><span>{item.kind}</span><strong>{item.status}</strong><code>{item.id}</code></li>)}</ul>

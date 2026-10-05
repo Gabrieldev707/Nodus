@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { ContextUsageTotals, UsageSnapshot } from '@nodus/domain'
 import { ArrowLeft, CircleGauge } from 'lucide-react'
@@ -38,7 +39,7 @@ export function UsageView({ onCanvas, projectId }: { readonly onCanvas: () => vo
   const context = useMemo(() => snapshot?.context.filter(row => scope === 'ALL' || row.projectId === scope) ?? [], [snapshot, scope])
   const projects = useMemo(() => snapshot?.context.map(row => ({ id: row.projectId, name: row.projectName })) ?? [], [snapshot])
   return <section className="usage-view" aria-label={t("ui.local_usage_2ab94d")}>
-    <div className="usage-toolbar"><span><CircleGauge size={17} />{t("ui.local_measurements_62cb6a")}</span><label>{t("ui.project_985959")}<select value={scope} onChange={event => setScope(event.target.value)}><option value="ALL">{t("ui.all_projects_4b8727")}</option>{projects.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label><button onClick={onCanvas} type="button"><ArrowLeft size={14} />{t("ui.back_to_canvas_7fd47e")}</button></div>
+    <div className="usage-toolbar"><span><CircleGauge size={17} />{t("ui.local_measurements_62cb6a")}</span><label>{t("ui.project_985959")}<select value={scope} onChange={event => setScope(event.target.value)}><option value="ALL">{t("ui.all_projects_4b8727")}</option>{projects.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label><Button variant="ghost" onClick={onCanvas} type="button"><ArrowLeft size={14} />{t("ui.back_to_canvas_7fd47e")}</Button></div>
     {error ? <p role="alert" className="inspector-error">{error}</p> : null}
     <section aria-labelledby="process-heading">
       <h2 id="process-heading">{t("ui.managed_processes_b38c87")}</h2>

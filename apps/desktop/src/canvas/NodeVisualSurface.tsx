@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { enumLabel, productLabel } from '../i18n/i18n.js'
 import { ConversationArchiveCapture } from '../history/CaptureControls.js'
@@ -26,10 +27,10 @@ function Tabs({ type, active, onChange, prefix }: { type: NodusNodeData['nodeTyp
   useLocale()
   const values = nodeTabs(type)
   return <div className="node-tabs nodrag nopan" role="tablist" aria-label={t("ui.value_views_ec0f2e", { value0: type.toLowerCase() })}>
-    {values.map((value, index) => <button id={`${prefix}-tab-${index}`} aria-controls={`${prefix}-panel`} aria-selected={value === active} className="nodrag nopan" key={value} onClick={(event) => { event.stopPropagation(); onChange(value) }} onKeyDown={event => {
+    {values.map((value, index) => <Button variant="ghost" id={`${prefix}-tab-${index}`} aria-controls={`${prefix}-panel`} aria-selected={value === active} className="nodrag nopan" key={value} onClick={(event) => { event.stopPropagation(); onChange(value) }} onKeyDown={event => {
       const next = tabKeyIndex(event.key, index, values.length)
       if (next === null) return; event.preventDefault(); event.stopPropagation(); onChange(values[next]!); (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus()
-    }} role="tab" tabIndex={value === active ? 0 : -1} type="button">{productLabel(value)}</button>)}
+    }} role="tab" tabIndex={value === active ? 0 : -1} type="button">{productLabel(value)}</Button>)}
   </div>
 }
 
@@ -90,8 +91,8 @@ function TerminalSurface({ id, projectId, active }: { id: string; projectId: str
   if (active !== 'Terminal') return <TruthPanel title={active} text={active === 'Changes' ? t("ui.no_repository_change_is_inferred_from_terminal_output_73bf68") : active === 'Context' ? t("ui.context_is_attached_only_through_an_explicit_handoff_f2d24d") : t("ui.no_execution_profile_is_implied_by_this_shell_session_9ebd01")} />
   return <div className="node-terminal nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
     <div className="node-terminal__bar"><span>{session ? `${session.status.toLowerCase()} · pid ${session.processId ?? '—'}` : t("ui.no_shell_session_640b8a")}</span><div>
-      {!live ? <button disabled={pending} onClick={() => { const box = host.current?.getBoundingClientRect(); const dimensions = terminalDimensions(box?.width ?? 620, box?.height ?? 260); void perform(() => window.nodus!.terminal.start({ projectId, nodeId: id, ...dimensions })) }} type="button">{t("ui.start_e4bb9f")}</button> : null}
-      {scope && live ? <><button disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.interrupt(scope))} type="button">{t("ui.interrupt_b62523")}</button><button disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.stop(scope))} type="button">{t("ui.stop_cae7d5")}</button></> : null}
+      {!live ? <Button variant="secondary" disabled={pending} onClick={() => { const box = host.current?.getBoundingClientRect(); const dimensions = terminalDimensions(box?.width ?? 620, box?.height ?? 260); void perform(() => window.nodus!.terminal.start({ projectId, nodeId: id, ...dimensions })) }} type="button">{t("ui.start_e4bb9f")}</Button> : null}
+      {scope && live ? <><Button variant="secondary" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.interrupt(scope))} type="button">{t("ui.interrupt_b62523")}</Button><Button variant="destructive" actionIcon="stop" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.stop(scope))} type="button">{t("ui.stop_cae7d5")}</Button></> : null}
     </div></div>
     <div aria-label={t("ui.interactive_terminal_88fe72")} className="node-terminal__viewport" ref={host} />
     <code className="node-terminal__cwd">{session?.cwd ?? 'Project cwd will be used when started'}</code>
@@ -177,7 +178,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
         <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? t("ui.conversation_ccca18") : provider}</strong><small>{t("ui.local_context_provider_sessions_remain_separate_fb3ed1")}</small></span></span>
-        <button type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />{t("ui.capture_settings_b615bb")}</button>
+        <Button variant="secondary" type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />{t("ui.capture_settings_b615bb")}</Button>
       </header>
       <label className="conversation-provider-choice">{t("ui.provider_472590")}<select aria-label={t("ui.provider_association_298061")} value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">{t("ui.local_capture_only_1268d1")}</option><option value="chatgpt">{t("ui.chatgpt_isolated_page_browser_6198dc")}</option><option value="claude">{t("ui.claude_isolated_page_browser_adf604")}</option><option value="gemini">{t("ui.gemini_isolated_page_browser_def605")}</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} {t("ui.local_label_only_462b35")}</option> : null}</select></label>
       <ProviderFocusControls projectId={data.projectId} nodeId={id} provider={provider} onProvider={setProvider} />
@@ -191,15 +192,15 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
         {selection ? <><p className="conversation-focus__provenance">{t("ui.local_captured_content_markdown_source_preserved_4e2e91")}</p><pre tabIndex={0} className="conversation-excerpt">{selection}</pre></> : <div className="conversation-focus__empty"><MessageSquareText /><strong>{t("ui.no_local_excerpt_yet_e0c58d")}</strong><p>{t("ui.paste_only_the_conversation_text_you_selected_nodus_will_kee_e4d435")}</p></div>}
         {receipt ? <p className="conversation-focus__receipt" role="status">{t("ui.explicit_capture_value_is_ready_for_handoff_nothing_was_disp_a0d4a8", { value0: receipt.slice(0, 8) })}</p> : null}
         {sourceReceipt ? <p role="status">{t("ui.explicit_source_value_saved_locally_nothing_was_dispatched_76f107", { value0: sourceReceipt.slice(0, 8) })}</p> : null}
-        {localResults.map(source => <details key={source.id} className="conversation-result"><summary>{String(source.metadata['executorId'])} {t("ui.result_run_256bef")}{' '}{source.locator.runId?.slice(0, 8)} {t("ui.local_context_35c297")}</summary><p>{t("ui.executor_output_added_explicitly_excluded_from_future_handof_3ef215")}</p><pre tabIndex={0}>{source.payload ?? 'Open Sources to inspect the persisted Result artifact.'}</pre><button type="button" onClick={() => setSelection(source.payload ?? '')}>{t("ui.use_result_for_next_handoff_e3a8ff")}</button></details>)}
+        {localResults.map(source => <details key={source.id} className="conversation-result"><summary>{String(source.metadata['executorId'])} {t("ui.result_run_256bef")}{' '}{source.locator.runId?.slice(0, 8)} {t("ui.local_context_35c297")}</summary><p>{t("ui.executor_output_added_explicitly_excluded_from_future_handof_3ef215")}</p><pre tabIndex={0}>{source.payload ?? 'Open Sources to inspect the persisted Result artifact.'}</pre><Button variant="secondary" type="button" onClick={() => setSelection(source.payload ?? '')}>{t("ui.use_result_for_next_handoff_e3a8ff")}</Button></details>)}
       </div>
       <footer className="conversation-focus__composer">
-        <button type="button" className="conversation-focus__context-button" aria-label={t("ui.open_capture_settings_fb7f1e")} aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>{t("ui.context_a6e600")}</span></button>
+        <Button variant="secondary" type="button" className="conversation-focus__context-button" aria-label={t("ui.open_capture_settings_fb7f1e")} aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>{t("ui.context_a6e600")}</span></Button>
         <textarea aria-label={t("ui.explicit_conversation_selection_4a0a16")} onChange={event => setSelection(event.target.value)} placeholder={t("ui.paste_a_selected_conversation_excerpt_cf6379")} rows={2} value={selection} />
-        <button type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError(t("ui.copy_failed_your_excerpt_remains_local_select_it_to_copy_man_27f754"))) }}>{t("ui.copy_excerpt_b05f07")}</button>
-        <button type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>{t("ui.use_as_source_e05a55")}</button>
-        <button type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>{t("ui.send_to_agent_098182")}</button>
-        <button className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label={t("ui.add_to_handoff_aab613")} title={t("ui.add_to_handoff_aab613")}><ArrowUp size={16} /><span>{t("ui.add_to_handoff_aab613")}</span></button>
+        <Button variant="ghost" actionIcon="copy" type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError(t("ui.copy_failed_your_excerpt_remains_local_select_it_to_copy_man_27f754"))) }}>{t("ui.copy_excerpt_b05f07")}</Button>
+        <Button variant="secondary" type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>{t("ui.use_as_source_e05a55")}</Button>
+        <Button variant="secondary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>{t("ui.send_to_agent_098182")}</Button>
+        <Button variant="secondary" className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label={t("ui.add_to_handoff_aab613")} title={t("ui.add_to_handoff_aab613")}><ArrowUp size={16} /><span>{t("ui.add_to_handoff_aab613")}</span></Button>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
       {sendAgent ? <SendToAgent projectId={data.projectId} nodeId={id} providerId={provider} selectedText={selection} instruction={instruction} onClose={() => setSendAgent(false)} /> : null}
@@ -241,7 +242,7 @@ function DiagramSurface({ id, projectId, active, title }: { id: string; projectI
   if (active === 'Structure') return <TruthPanel title={t("ui.structure_7203c2")} text={t("ui.value_elements_value_relationships_bfad1a", { value0: diagram?.elements.length ?? 0, value1: diagram?.edges.length ?? 0 })} />
   if (active === 'Sources') return <TruthPanel title={t("ui.sources_caf85b")} text={diagram ? t("ui.deterministic_export_vvalue_available_f09e7a", { value0: diagram.version }) : t("ui.no_saved_diagram_source_611b78")} />
   const elements = previewDiagram(diagram)
-  return <div className="node-diagram"><Network size={22} /><div>{elements.map((item, index) => <span className={`node-diagram__shape node-diagram__shape--${item.kind.toLowerCase()}`} key={item.id} style={{ left: `${12 + (index % 3) * 30}%`, top: `${18 + Math.floor(index / 3) * 42}%` }}>{item.label}</span>)}</div>{!elements.length ? <small>{error ? t("ui.diagram_unavailable_a9e237") : t("ui.empty_structured_diagram_fad273")}</small> : null}<button className="node-diagram__expand nodrag nopan" onClick={event => { event.stopPropagation(); focus?.open(id, title) }} type="button">{t("ui.open_whiteboard_3cf987")}</button></div>
+  return <div className="node-diagram"><Network size={22} /><div>{elements.map((item, index) => <span className={`node-diagram__shape node-diagram__shape--${item.kind.toLowerCase()}`} key={item.id} style={{ left: `${12 + (index % 3) * 30}%`, top: `${18 + Math.floor(index / 3) * 42}%` }}>{item.label}</span>)}</div>{!elements.length ? <small>{error ? t("ui.diagram_unavailable_a9e237") : t("ui.empty_structured_diagram_fad273")}</small> : null}<Button variant="ghost" className="node-diagram__expand nodrag nopan" onClick={event => { event.stopPropagation(); focus?.open(id, title) }} type="button">{t("ui.open_whiteboard_3cf987")}</Button></div>
 }
 
 function BrowserSurface({ id, projectId, active }: { id: string; projectId: string; active: string }) {

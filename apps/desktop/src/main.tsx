@@ -24,3 +24,5 @@ createRoot(root!).render(
 )
 }
 void mount()
+
+import './appearance/polish.css'

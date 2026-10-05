@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { useEffect, useState } from 'react'
 import { providerIds, providerSurfaces, type ProviderId, type ProviderExternalState } from '../../electron/shared/provider-surface-policy.js'
@@ -28,7 +29,7 @@ export function ProviderSurfaceControls({ provider, compact = false }: { provide
   }
   return <div className="provider-surface-controls" aria-label={t("ui.external_provider_eda380")}>
     <small role="status">{status === 'PROVIDER_EXTERNAL' ? t("ui.external_browser_launch_requested_login_unknown_dc63ad") : status === 'PROVIDER_UNAVAILABLE' ? t("ui.external_browser_unavailable_retry_opening_924c74") : t("ui.external_provider_local_content_only_54440a")}</small>
-    {!compact ? <button disabled={pending} type="button" onClick={() => void open()}>{t("ui.open_in_value_589f4e", { value0: providerSurfaces[selected].label })}</button> : null}
+    {!compact ? <Button variant="ghost" disabled={pending} type="button" onClick={() => void open()}>{t("ui.open_in_value_589f4e", { value0: providerSurfaces[selected].label })}</Button> : null}
     {!compact ? <p>{t("ui.chat_and_sign_in_in_your_normal_browser_paste_a_selected_exc_a075c1")}</p> : null}
     {error ? <small role="alert">{error}</small> : null}
   </div>

@@ -1,3 +1,4 @@
+import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { X } from 'lucide-react'
 import type { NotificationPresentation } from '@nodus/orchestration'
@@ -12,7 +13,7 @@ export function NotificationToasts({ toasts, onOpen, onDismiss }: {
   return <div className="notification-toasts" aria-label={t("ui.recent_notifications_11bc04")} aria-live="polite">
     {toasts.map(toast => <article key={toast.notificationId} data-severity={toast.severity}>
       <div><strong>{toast.title}</strong><p>{toast.body}</p></div>
-      <div className="notification-toast-actions"><button type="button" onClick={() => onOpen(toast)}>{t("ui.open_ed077f")}</button><button className="icon-button" type="button" aria-label={t("ui.dismiss_toast_dfc6e1")} onClick={() => onDismiss(toast.notificationId)}><X /></button></div>
+      <div className="notification-toast-actions"><Button variant="ghost" type="button" onClick={() => onOpen(toast)}>{t("ui.open_ed077f")}</Button><Button variant="icon" className="icon-button" type="button" aria-label={t("ui.dismiss_toast_dfc6e1")} onClick={() => onDismiss(toast.notificationId)}><X /></Button></div>
     </article>)}
   </div>
 }

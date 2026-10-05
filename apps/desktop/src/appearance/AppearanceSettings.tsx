@@ -1,3 +1,4 @@
+import { Button } from './Button.js'
 import { t, useLocale, productLabel } from '../i18n/i18n.js'
 import { useEffect, useRef } from 'react'
 import { LanguageSettings } from '../i18n/LanguageSettings.js'
@@ -8,7 +9,7 @@ function Choices<Value extends string>({ label, value, options, onChange }: {
   label: string; value: Value; options: readonly { value: Value; label: string }[]; onChange: (value: Value) => void
 }) {
   return <fieldset className="appearance-field"><legend>{label}</legend><div className="segmented-control">
-    {options.map(option => <button key={option.value} type="button" aria-pressed={value === option.value} onClick={() => onChange(option.value)}>{option.label}</button>)}
+    {options.map(option => <Button variant="ghost" key={option.value} type="button" aria-pressed={value === option.value} onClick={() => onChange(option.value)}>{option.label}</Button>)}
   </div></fieldset>
 }
 
@@ -28,10 +29,10 @@ export function AppearanceSettings({ settings, onChange, error, onClose, onSearc
     <LanguageSettings />
     <p className="appearance-hint">{t('settings.version', { version: productVersion })}</p>
     <header className="appearance-header"><div><span className="appearance-eyebrow">{t("ui.settings_74a883")}</span><h2 id="appearance-title">{t("ui.appearance_3907fa")}</h2></div>
-      <button type="button" className="icon-button" aria-label={t("ui.close_appearance_a4c30c")} onClick={onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+      <Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_appearance_a4c30c")} onClick={onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></Button>
     </header>
     <p className="appearance-intro">{t("ui.a_quieter_space_for_your_work_changes_apply_immediately_c1bf85")}</p>
-    {onSearch ? <button type="button" onClick={onSearch}>{t("ui.search_settings_255b07")}</button> : null}
+    {onSearch ? <Button variant="ghost" actionIcon="search" type="button" onClick={onSearch}>{t("ui.search_settings_255b07")}</Button> : null}
     <Choices label={t("ui.appearance_3907fa")} value={settings.appearance} onChange={appearance => onChange({ appearance })} options={[{ value: 'LIGHT', label: t("ui.pure_light_91a3cd") }, { value: 'DARK', label: t("ui.dark_60acc5") }, { value: 'SYSTEM', label: t("ui.system_6725e7") }]} />
     <Choices label={t("ui.dark_tone_239204")} value={settings.darkTone} onChange={darkTone => onChange({ darkTone })} options={[{ value: 'GRAPHITE', label: t("ui.graphite_1d261a") }, { value: 'TRUE_BLACK', label: t("ui.true_black_2a2ad7") }]} />
     <p className="appearance-hint">{t("ui.system_follows_your_operating_system_using_your_selected_dar_570b78")}</p>

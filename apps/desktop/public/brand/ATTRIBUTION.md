@@ -5,3 +5,5 @@
 - `gemini-sparkle.png`: unmodified official [Gemini touch icon](https://www.gstatic.com/lamda/images/gemini_sparkle_4g_512_lt_f94943af3be039176192d.png), observed in the `apple-touch-icon-precomposed` link on `https://gemini.google.com/app` on 2026-10-04. Used to identify Gemini. The mark remains property of Google.
 
 Neither use implies sponsorship, partnership, certification, or endorsement.
+
+Polish: `openai-monoblossom-light.svg` is a white monochrome variant of the same official OpenAI mark. Only the path fill changes; viewBox, geometry and transparent background are identical. No CSS filter, blend or raster background removal is used.
