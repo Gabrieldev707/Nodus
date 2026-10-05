@@ -1,0 +1,153 @@
+{
+  "checks": [
+    {
+      "name": "Active Run has a real spinner",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Reduced motion disables Run spinner animation",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Normal motion enables restrained Run spinner",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Windows Stop truth is not relabeled Interrupted",
+      "status": "PASS",
+      "details": {
+        "status": "FAILED",
+        "exitCode": -1073741510
+      }
+    },
+    {
+      "name": "Shell success preserves observed terminal status",
+      "status": "PASS",
+      "details": {
+        "actual": "COMPLETED"
+      }
+    },
+    {
+      "name": "Shell success preserves observed exit code",
+      "status": "PASS",
+      "details": {
+        "actual": 0
+      }
+    },
+    {
+      "name": "Result return requires explicit local confirmation",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Result returns as explicit persisted local Conversation context",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Shell exit 7 preserves observed terminal status",
+      "status": "PASS",
+      "details": {
+        "actual": "FAILED"
+      }
+    },
+    {
+      "name": "Shell exit 7 preserves observed exit code",
+      "status": "PASS",
+      "details": {
+        "actual": 7
+      }
+    },
+    {
+      "name": "Codex quota failure is preserved as FAILED with real exit 1",
+      "status": "PASS"
+    },
+    {
+      "name": "Real dogfood preserves all 5 synthetic workspace files",
+      "status": "PASS"
+    }
+  ],
+  "runs": [
+    {
+      "name": "Windows Stop",
+      "runId": "d8bd7028-8608-4069-8255-419990c0b4d2",
+      "status": "FAILED",
+      "exitCode": -1073741510
+    },
+    {
+      "name": "Shell success",
+      "runId": "cb172b53-359f-4ed3-99ca-60f93da7b9f2",
+      "status": "COMPLETED",
+      "exitCode": 0
+    },
+    {
+      "name": "Shell exit 7",
+      "runId": "22f87032-5e71-40d1-83dd-6ef4a606ea01",
+      "status": "FAILED",
+      "exitCode": 7
+    },
+    {
+      "name": "Codex configured CLI",
+      "runId": "50a18aa9-7791-4623-9611-2835415f2069",
+      "status": "FAILED",
+      "exitCode": 1
+    }
+  ],
+  "before": [
+    {
+      "path": "docs\\architecture.md",
+      "sha256": "1065ee36c5bffe2821ae7b62935bee0ee1223d1bf3013802e19c83216af65a70"
+    },
+    {
+      "path": "large.txt",
+      "sha256": "ce9000d29ad79234946758fcc9ad8d4373a7584faf3050c9a4602c79e857606c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5e01dca73b90ae54fad598dabb5eeb15cc02a8cc9c163727a9e04175fe16c416"
+    },
+    {
+      "path": "sample.json",
+      "sha256": "5bc79f4e1e233042c9506fcf254e7a024e9df2ec2b94099ceff0c1831ab6a67a"
+    },
+    {
+      "path": "unsupported.bin",
+      "sha256": "fd383e0765a3aeff8fc2e5ae050f677bb24fa425c4797e4a0c397cb4a1a53213"
+    }
+  ],
+  "rendererErrors": [],
+  "liveCodex": {
+    "status": "BLOCKED_PROVIDER_QUOTA",
+    "expected": "COMPLETED",
+    "observed": "FAILED",
+    "exitCode": 1,
+    "diagnosis": "Configured Codex CLI launched, reported account usage limit and ended FAILED/1. No fallback, retry, model change or fabricated success.",
+    "runId": "50a18aa9-7791-4623-9611-2835415f2069"
+  },
+  "after": [
+    {
+      "path": "docs\\architecture.md",
+      "sha256": "1065ee36c5bffe2821ae7b62935bee0ee1223d1bf3013802e19c83216af65a70"
+    },
+    {
+      "path": "large.txt",
+      "sha256": "ce9000d29ad79234946758fcc9ad8d4373a7584faf3050c9a4602c79e857606c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5e01dca73b90ae54fad598dabb5eeb15cc02a8cc9c163727a9e04175fe16c416"
+    },
+    {
+      "path": "sample.json",
+      "sha256": "5bc79f4e1e233042c9506fcf254e7a024e9df2ec2b94099ceff0c1831ab6a67a"
+    },
+    {
+      "path": "unsupported.bin",
+      "sha256": "fd383e0765a3aeff8fc2e5ae050f677bb24fa425c4797e4a0c397cb4a1a53213"
+    }
+  ],
+  "status": "PASS_WITH_LIVE_CODEX_QUOTA_QUALIFICATION"
+}
