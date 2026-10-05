@@ -11,10 +11,12 @@ export default tseslint.config(
       '**/.data/**',
     ],
   },
+  { languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
+
     rules: {
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-explicit-any': 'error',

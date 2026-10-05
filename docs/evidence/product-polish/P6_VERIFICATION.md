@@ -1,0 +1,11 @@
+# P6 — verification corrections and preservation
+
+The first full production build passed but recreated ignored output files protected by the EV14 freeze. This was a task error. Recovery rebuilt historical 5c98f4e sources in an isolated directory using the existing installed toolchain. All 36 changed/missing frozen outputs were recoverable byte-for-byte. Each candidate SHA-256 was checked against the freeze manifest before any restore; all 498 protected hashes now match. Source/evidence was not rolled back. The polished package remains separate. Future renderer builds for this task write only to the owned package. Detailed receipt: FREEZE_RECOVERY.json.
+
+The original package's 43 hashes and the baseline's 535 manifest entries remain identical. C/D/E/F/G historical integrity manifests verify at their recorded commits; historical evidence and main/IPC/packages have no Git changes. Exactly 50 preexisting EV14 raw untracked files remain excluded.
+
+Global ESLint initially reported parser-root ambiguity for every source and the historical ignored .tmp copies. The root config now declares its TypeScript parser root. A fair static comparison lints exact fc49cf7 Git source and current files with the same explicit parser root, including unchanged .tmp inputs. It finds 187 existing diagnostics before and after, zero added occurrences, and zero product diagnostics. Root-default nested historical configs can still report inherited ambiguity; no historical config or temporary file was modified or ignored to suppress it. Original and resolved reports are retained locally.
+
+Native Result return was initially checked with an incorrect harness assumption: the existing action opens the destination Inspector, rather than automatically entering Focus. The result was already persisted under the correct Conversation node and is visible when the user opens its Conversation Focus tab. No routing code was changed. The original acquisition timeout remains recorded.
+
+Source rows now keep machine UUID references inside explicit provenance, using localized human kind labels in the main list. User titles, real paths, URLs and meaningful supplied references remain visible. Source objects, content, IDs, hashes, selection and Handoff compilation are unchanged.

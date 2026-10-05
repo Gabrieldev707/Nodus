@@ -115,10 +115,12 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
     </div> : null}
     {loading ? <p className="inspector-empty">{t("ui.loading_sources_0932cd")}</p> : sources.length === 0 ? <p className="inspector-empty">{t("ui.no_sources_yet_add_a_workspace_git_result_conversation_or_we_6b7860")}</p> : <ul className="source-list">{sources.map(source => {
       const description = describeSource(source)
-      const displayTitle = typeof source.metadata['title'] === 'string' && source.metadata['title'].trim() ? source.metadata['title'] : source.locator.path || source.locator.url || source.locator.reference ? description.title : productLabel(description.kind)
+      const kindLabel = source.type === 'CONVERSATION_SELECTION' ? t('polish.conversationSelection') : source.type === 'RUN_RESULT' ? t('polish.runResult') : productLabel(description.kind)
+      const machineReference = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?::[0-9a-f-]{36})?$/i.test(source.locator.reference ?? '')
+      const displayTitle = typeof source.metadata['title'] === 'string' && source.metadata['title'].trim() ? source.metadata['title'] : source.locator.path || source.locator.url || (source.locator.reference && !machineReference) ? description.title : kindLabel
       return <li draggable key={source.id} onDragStart={event => { event.dataTransfer.effectAllowed = 'copy'; event.dataTransfer.setData(NODUS_SOURCE_DRAG_TYPE, sourceDragPayload(source)) }}>
         <GripVertical aria-hidden="true" size={14} />
-        <label><input checked={source.selected} onChange={() => void toggle(source)} type="checkbox" /><span><strong>{displayTitle}</strong><small>{productLabel(description.kind)} · {productLabel(description.reference)}</small></span></label>
+        <label><input checked={source.selected} onChange={() => void toggle(source)} type="checkbox" /><span><strong>{displayTitle}</strong><small>{kindLabel} · {productLabel(description.reference)}</small></span></label>
         <Button variant="ghost" aria-label={t("ui.inspect_value_29d232", { value0: displayTitle })} onClick={() => void inspect(source)} type="button">{t("ui.details_45989d")}</Button>
         <Button variant="icon" aria-label={t("ui.open_origin_value_23a9c9", { value0: displayTitle })} onClick={() => void inspect(source, true)} type="button"><ExternalLink size={13} /></Button>
         <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: displayTitle })} onClick={() => void remove(source)} type="button"><Trash2 size={13} /></Button>
