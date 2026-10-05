@@ -1,4 +1,5 @@
 import { Button } from './appearance/Button.js'
+import { StartupSurface } from './appearance/StartupSurface.js'
 import { t, useLocale } from './i18n/i18n.js'
 import { HistoryView } from './history/HistoryView.js'
 import { LibraryView, StartBuilder } from './library/LibraryView.js'
@@ -193,6 +194,10 @@ export function App() {
   }
   useEffect(() => window.nodus?.notifications.onDeepLink(value => { void openNotification(value.notificationId, value.deepLink) }), [navigation.snapshot])
   useEffect(() => { if (notificationDialogOpen) notifications.clearToasts() }, [notificationDialogOpen, notifications.clearToasts])
+  if (!navigation.snapshot && !navigation.error) return <>
+    <div className="window-chrome" aria-label={t("ui.nodus_window_title_9546f6")}>{t("ui.nodus_e9fdd3")}</div>
+    <StartupSurface />
+  </>
   return <>
     <div className="window-chrome" aria-label={t("ui.nodus_window_title_9546f6")}>{t("ui.nodus_e9fdd3")}</div>
     <main className={`workspace-shell navigation-shell${collapsed ? ' navigation-shell--rail' : ''}${focusActive ? ' navigation-shell--focus' : ''}`}>

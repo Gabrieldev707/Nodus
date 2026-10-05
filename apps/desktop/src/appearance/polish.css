@@ -117,7 +117,11 @@ button.executor-card.ui-button[aria-pressed="true"] { border: 1px solid var(--te
 button.files-focus__file.ui-button { justify-content: flex-start; border: 0; background: transparent; padding-inline: var(--space-2); text-align: left; }
 .files-focus__detail > button.ui-button { align-self: flex-start; }
 .diagram-focus button.ui-button { min-height: var(--control-height); }
-.diagram-focus__tools button.ui-button { border-color: transparent; }
+.diagram-tools button.ui-button { border-color: transparent; }
+.diagram-focus__header > div:first-child { min-width: 0; flex: 1; }
+.diagram-focus__header input { min-width: 0; flex: 1; }
+.diagram-focus__header > div:first-child > span[role="status"] { min-width: 0; max-width: 24ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diagram-properties h2 { text-transform: none; letter-spacing: 0; font-weight: var(--weight-section); }
 .quick-look { border-radius: var(--radius-panel); border-color: var(--border); box-shadow: var(--elevation-overlay); }
 @media(max-width:1080px) {
  .navigation-dialog { padding: var(--space-5); }
