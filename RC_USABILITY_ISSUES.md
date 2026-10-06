@@ -16,7 +16,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: PASS: eight node switches on packaged Electron, Files→Note stale content removed; Files Focus return and Quick Look
 - **REGRESSION_RESULT**: No new failures in focused tests; renderer lint 113 files zero diagnostics; isolated 7-package/Electron/renderer typecheck + native build PASS
 - **STATUS**: CLOSED
-- **COMMIT**: PENDING
+- **COMMIT**: fbd8ed4
 
 ## UC-002 — Inspetor reabre nó lembrado antes da seleção atual
 
@@ -32,7 +32,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: PASS: eight node switches on packaged Electron, Files→Note stale content removed; Files Focus return and Quick Look
 - **REGRESSION_RESULT**: No new failures in focused tests; renderer lint 113 files zero diagnostics; isolated 7-package/Electron/renderer typecheck + native build PASS
 - **STATUS**: CLOSED
-- **COMMIT**: PENDING
+- **COMMIT**: fbd8ed4
 
 ## UC-003 — Caracteres UTF-8 são divididos no transporte Codex
 
@@ -58,12 +58,12 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: Deadline cause lost behind generic FAILED presentation
+- **FIX_SCOPE**: Truthful presentation and preserved failure metadata; no persisted status schema change
+- **TESTS**: 33 focused tests PASS
+- **UI_VALIDATION**: Deadline marker and legacy exact-cause classification PASS deterministically; headed historical timeout still pending
+- **REGRESSION_RESULT**: Upstream timeout text remains generic FAILED; no heuristic misclassification
+- **STATUS**: PARTIAL
 - **COMMIT**: PENDING
 
 ## UC-005 — Handoff pronto não indica despacho
@@ -80,7 +80,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: PASS: Conversation → local proposal → executor review → compiled one-item preview; exact instruction, unselected Sources excluded, technical content collapsed; cancel leaves no Run. Local capture receipt opens the same explicit review.
 - **REGRESSION_RESULT**: No Run started during capture/preview/cancellation; existing source compilation preserved
 - **STATUS**: CLOSED
-- **COMMIT**: PENDING
+- **COMMIT**: 81853d1
 
 ## UC-006 — Enviar descreve captura local
 
@@ -96,7 +96,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: PASS: Conversation → local proposal → executor review → compiled one-item preview; exact instruction, unselected Sources excluded, technical content collapsed; cancel leaves no Run. Local capture receipt opens the same explicit review.
 - **REGRESSION_RESULT**: No Run started during capture/preview/cancellation; existing source compilation preserved
 - **STATUS**: CLOSED
-- **COMMIT**: PENDING
+- **COMMIT**: 81853d1
 
 ## UC-007 — Diagnóstico exige procurar sessão em Ambiente
 
@@ -106,12 +106,12 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: Run log action navigated to Environment rather than reading its owned session log
+- **FIX_SCOPE**: Existing UI and scoped services only; no authorization or process semantics changed
+- **TESTS**: 33 focused Run/deadline/bridge/IPC/locale tests PASS; 116-file product lint, typecheck and native package PASS
+- **UI_VALIDATION**: Native C PASS: controlled shell exit 7 → failed Run → direct bounded log → add Result locally → same Conversation. Focus Permission Center opened; async executor detection showed loading then actual available choices.
+- **REGRESSION_RESULT**: Existing workspace/Path and stopped PTY recovered after normal restart; no policy/global settings change; no external model call
+- **STATUS**: CLOSED
 - **COMMIT**: PENDING
 
 ## UC-008 — Resultado de falha não continua na Conversation
@@ -122,12 +122,12 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: Result navigation was gated on COMPLETED instead of observable terminal result
+- **FIX_SCOPE**: Existing UI and scoped services only; no authorization or process semantics changed
+- **TESTS**: 33 focused Run/deadline/bridge/IPC/locale tests PASS; 116-file product lint, typecheck and native package PASS
+- **UI_VALIDATION**: Native C PASS: controlled shell exit 7 → failed Run → direct bounded log → add Result locally → same Conversation. Focus Permission Center opened; async executor detection showed loading then actual available choices.
+- **REGRESSION_RESULT**: Existing workspace/Path and stopped PTY recovered after normal restart; no policy/global settings change; no external model call
+- **STATUS**: CLOSED
 - **COMMIT**: PENDING
 
 ## UC-009 — Modelo e esforço ficam em padrão sem distinção de origem
@@ -138,12 +138,12 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: Adapter does not report effective CLI reasoning; default obscured that limitation
+- **FIX_SCOPE**: Truthful presentation and preserved failure metadata; no persisted status schema change
+- **TESTS**: 33 focused tests PASS
+- **UI_VALIDATION**: Native configured/unknown values visible in preview and Run; actual Codex model confirmation pending; shell should display not applicable
+- **REGRESSION_RESULT**: Upstream timeout text remains generic FAILED; no heuristic misclassification
+- **STATUS**: PARTIAL
 - **COMMIT**: PENDING
 
 ## UC-010 — Resultados e criação precisam próximo passo explícito
@@ -154,12 +154,12 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: No explicit next step on failed Run
+- **FIX_SCOPE**: Truthful presentation and preserved failure metadata; no persisted status schema change
+- **TESTS**: 33 focused tests PASS
+- **UI_VALIDATION**: Native failed Run next-step guidance PASS; Builder/success guidance still under review
+- **REGRESSION_RESULT**: Upstream timeout text remains generic FAILED; no heuristic misclassification
+- **STATUS**: PARTIAL
 - **COMMIT**: PENDING
 
 ## UC-011 — Central de permissões inacessível em Focus
@@ -170,12 +170,12 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: Focus owned navigation hid the only Permission Center entry
+- **FIX_SCOPE**: Existing UI and scoped services only; no authorization or process semantics changed
+- **TESTS**: 33 focused Run/deadline/bridge/IPC/locale tests PASS; 116-file product lint, typecheck and native package PASS
+- **UI_VALIDATION**: Native C PASS: controlled shell exit 7 → failed Run → direct bounded log → add Result locally → same Conversation. Focus Permission Center opened; async executor detection showed loading then actual available choices.
+- **REGRESSION_RESULT**: Existing workspace/Path and stopped PTY recovered after normal restart; no policy/global settings change; no external model call
+- **STATUS**: CLOSED
 - **COMMIT**: PENDING
 
 ## UC-012 — Files precisa hierarquia Explore / Open / Refresh
@@ -330,10 +330,10 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Open executor review: first snapshot shows Codex unavailable; after catalog resolves it is available
 - **EXPECTED**: Show loading while availability is unknown
 - **ACTUAL**: Unknown async state is presented as unavailable
-- **ROOT_CAUSE**: Initial empty profiles/catalog produce UNAVAILABLE choices
-- **FIX_SCOPE**: Local loading state only; do not alter adapter detection or settings
-- **TESTS**: PENDING
-- **UI_VALIDATION**: REPRODUCED
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: Empty initial async catalog was rendered as final UNAVAILABLE
+- **FIX_SCOPE**: Existing UI and scoped services only; no authorization or process semantics changed
+- **TESTS**: 33 focused Run/deadline/bridge/IPC/locale tests PASS; 116-file product lint, typecheck and native package PASS
+- **UI_VALIDATION**: Native C PASS: controlled shell exit 7 → failed Run → direct bounded log → add Result locally → same Conversation. Focus Permission Center opened; async executor detection showed loading then actual available choices.
+- **REGRESSION_RESULT**: Existing workspace/Path and stopped PTY recovered after normal restart; no policy/global settings change; no external model call
+- **STATUS**: CLOSED
 - **COMMIT**: PENDING

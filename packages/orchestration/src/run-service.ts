@@ -166,8 +166,9 @@ export class RunService {
     })[Symbol.asyncIterator]()
     let exitCode: number | null = null
     let failureReason: string | null = null
+    let deadlineExceeded = false
     let timeout: ReturnType<typeof setTimeout> | undefined
-    const deadline = new Promise<never>((_resolve, reject) => { timeout = setTimeout(() => reject(new Error('Execution timed out; adapter was stopped')), this.dependencies.timeoutMs ?? 600_000) })
+    const deadline = new Promise<never>((_resolve, reject) => { timeout = setTimeout(() => { deadlineExceeded = true; reject(new Error('Execution timed out; adapter was stopped')) }, this.dependencies.timeoutMs ?? 600_000) })
     try {
       while (exitCode === null) {
         const next = await Promise.race([stream.next(), deadline])
@@ -203,7 +204,7 @@ export class RunService {
     }
 
     const completedAt = this.clock()
-    if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason }, completedAt)
+    if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason, ...(deadlineExceeded ? { terminationReason: "TIMEOUT" } : {}) }, completedAt)
     const status = failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'
     const git = await this.dependencies.git.observe(input.cwd)
     const diffArtifact = git.diff ? diffPath : null

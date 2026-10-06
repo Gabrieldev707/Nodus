@@ -70,7 +70,7 @@ describe('structured Run presentation', () => {
     }))
   })
 
-  it('does not let result-navigation actions compete with failure recovery', () => {
+  it('keeps observed files and result continuation available after failure', () => {
     const detail = {
       run: { id: 'run', projectId: 'project', terminalSessionId: 'terminal', handoffId: 'handoff', adapterId: 'codex', status: 'FAILED', startedAt: now, completedAt: now, exitCode: 1, logPath: 'terminal.log', metadata: {}, executionConfig: null, createdAt: now, updatedAt: now },
       result: { id: 'result', runId: 'run', status: 'FAILED', changedFiles: ['src/app.ts'], diffArtifact: 'diff.patch', testResults: null, durationMs: 1250, exitCode: 1, sourcesConsulted: [], artifacts: [], createdAt: now },
@@ -78,7 +78,7 @@ describe('structured Run presentation', () => {
       actions: { viewDiff: true, viewLog: true, openTerminal: true, openFiles: true, continueInConversation: true },
     } satisfies StructuredRunDetail
 
-    expect(runPresentation(detail).actions).toEqual(['OPEN_TERMINAL', 'VIEW_LOG'])
+    expect(runPresentation(detail).actions).toEqual(['VIEW_DIFF', 'OPEN_FILES', 'OPEN_TERMINAL', 'VIEW_LOG', 'CONTINUE_IN_CONVERSATION'])
   })
 
   it.each([
@@ -99,5 +99,21 @@ describe('structured Run presentation', () => {
     expect(runPresentation(base, Date.parse(now) + 10_000)).toEqual(expect.objectContaining({
       headline: fixture.headline, reason: fixture.reason, metric: fixture.metric, failureKind: fixture.failureKind,
     }))
+  })
+
+  it.each([
+    [{ terminationReason: 'TIMEOUT', failureReason: 'Execution timed out; adapter was stopped' }, 'TIMEOUT'],
+    [{ failureReason: 'Execution timed out; adapter was stopped' }, 'TIMEOUT'],
+    [{ failureReason: 'Upstream connection timed out' }, 'FAILED'],
+  ] as const)('distinguishes execution deadlines from provider failures without changing stored status', (metadata, displayStatus) => {
+    const detail = {
+      run: { id: 'r', projectId: 'p', terminalSessionId: 't', handoffId: null, adapterId: 'codex', status: 'FAILED', startedAt: now, completedAt: now, exitCode: null, logPath: 'run.log', metadata, executionConfig: null, createdAt: now, updatedAt: now },
+      result: { id: 'result', runId: 'r', status: 'FAILED', changedFiles: ['existing.txt'], diffArtifact: null, testResults: null, durationMs: 600000, exitCode: null, sourcesConsulted: [], artifacts: [], createdAt: now },
+      profileName: null, executorLabel: 'Codex', context: null, actions: { viewDiff: false, viewLog: true, openTerminal: false, openFiles: true, continueInConversation: true },
+    } satisfies StructuredRunDetail
+    expect(runPresentation(detail).status).toBe(displayStatus)
+    expect(runPresentation(detail).reason).toBe(metadata.failureReason)
+    expect(runPresentation(detail).actions).toEqual(['OPEN_FILES', 'VIEW_LOG', 'CONTINUE_IN_CONVERSATION'])
+    expect(detail.run.status).toBe('FAILED')
   })
 })

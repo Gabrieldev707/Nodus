@@ -79,19 +79,20 @@ export function runPresentation(detail: StructuredRunDetail, currentTime = Date.
   const active = ['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(detail.run.status)
   const durationMs = detail.result?.durationMs ?? Math.max(0, currentTime - Date.parse(detail.run.startedAt ?? detail.run.createdAt))
   const durationLabel = duration(durationMs)
+  const deadlineTimeout = detail.run.status === "FAILED" && (detail.run.metadata["terminationReason"] === "TIMEOUT" || detail.run.metadata["failureReason"] === "Execution timed out; adapter was stopped")
   const actions: RunAction[] = []
-  if (detail.run.status === 'COMPLETED' && detail.actions.viewDiff) actions.push('VIEW_DIFF')
-  if (detail.run.status === 'COMPLETED' && detail.actions.openFiles) actions.push('OPEN_FILES')
+  if (!active && detail.actions.viewDiff) actions.push('VIEW_DIFF')
+  if (!active && detail.actions.openFiles) actions.push('OPEN_FILES')
   if (detail.actions.openTerminal) actions.push('OPEN_TERMINAL')
   if (detail.actions.viewLog) actions.push('VIEW_LOG')
-  if (detail.run.status === 'COMPLETED' && detail.actions.continueInConversation) actions.push('CONTINUE_IN_CONVERSATION')
+  if (!active && detail.actions.continueInConversation) actions.push('CONTINUE_IN_CONVERSATION')
   if (active) actions.push('STOP')
   const changedFiles = detail.result?.changedFiles.length ?? 0
   const fileMetric = plural('counts.filesChanged', changedFiles)
   const deterministicReason = ['failureReason', 'errorMessage'].map(key => detail.run.metadata[key]).find(value => typeof value === 'string' && value.trim())
   let headline = `${detail.executorLabel} ${productLabel(labels[detail.run.status]).toLowerCase()}`
   let reason: string | null = null
-  let failureKind: 'EXIT_CODE' | 'DETERMINISTIC' | 'UNKNOWN' | 'INTERRUPTED' | null = null
+  let failureKind: 'EXIT_CODE' | 'DETERMINISTIC' | 'UNKNOWN' | 'INTERRUPTED' | 'TIMEOUT' | null = null
   let metric = `${productLabel(labels[detail.run.status])} · ${durationLabel}`
   if (detail.run.status === 'COMPLETED') {
     headline = t('presentation.message_1', { executor: detail.executorLabel })
@@ -111,17 +112,18 @@ export function runPresentation(detail: StructuredRunDetail, currentTime = Date.
     headline = t('presentation.message_4', { executor: detail.executorLabel })
   }
   return {
-    status: detail.run.status,
-    statusLabel: productLabel(labels[detail.run.status]),
+    status: deadlineTimeout ? "TIMEOUT" : detail.run.status,
+    statusLabel: deadlineTimeout ? t("uc.timeout") : productLabel(labels[detail.run.status]),
     active,
     executor: detail.executorLabel,
     profile: detail.profileName ?? t('labels.product_37'),
-    model: detail.run.executionConfig?.model ?? t('ui.provider_default_352a25'),
+    model: detail.run.executionConfig?.model ?? t('uc.cliUnreported'),
+    reasoning: detail.run.executionConfig?.reasoningMode ?? t('uc.effortUnreported'),
     duration: durationLabel,
-    headline,
+    headline: deadlineTimeout ? t("uc.executorTimeout", { executor: detail.executorLabel }) : headline,
     reason,
     metric,
-    failureKind,
+    failureKind: deadlineTimeout ? "TIMEOUT" : failureKind,
     actions,
   } as const
 }

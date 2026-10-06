@@ -60,6 +60,11 @@ export function App() {
   const [environmentActivityId, setEnvironmentActivityId] = useState<string | null>(null)
   const [focusActive, setFocusActive] = useState(false)
   const [permissionHighlight, setPermissionHighlight] = useState<string | null>(null)
+  useEffect(() => {
+    const open = (event: Event) => { if ((event as CustomEvent<{ projectId?: string }>).detail?.projectId === project?.id) { setPermissionHighlight(null); setDialog("permissions") } }
+    window.addEventListener("nodus:permissions-open", open)
+    return () => window.removeEventListener("nodus:permissions-open", open)
+  }, [project?.id])
   const [recovery, setRecovery] = useState<Awaited<ReturnType<NonNullable<typeof window.nodus>['recovery']['snapshot']>>>(null)
   const collapsed = narrow || (navigation.snapshot?.preferences.collapsed ?? false)
   const favorites = navigation.snapshot?.preferences.favorites ?? []
@@ -235,7 +240,7 @@ export function App() {
     {dialog === 'permissions' ? <PermissionCenter projectId={project?.id ?? null} highlightId={permissionHighlight} onClose={() => { setPermissionHighlight(null); close() }} /> : null}
     {dialog === 'transfer' && project ? <ProjectTransferDialog project={project} onClose={close} onImported={async imported => { await navigation.transition({ type: 'SHOW_PROJECT', id: imported.id }); await navigation.selectProject(imported.id); setView('canvas') }} /> : null}
     {dialog === 'execute' && project && executeRequest ? <ExecuteWithDialog projectId={project.id} request={executeRequest} onClose={() => { setExecuteRequest(null); close() }} onStarted={handle => { executeRequest.onStarted?.(); setRunHandle(handle) }} /> : null}
-    {project && runHandle ? <RunWorkspace projectId={project.id} handle={runHandle} onClose={() => setRunHandle(null)} onOpenEnvironment={() => setDialog('environment')} onOpenNode={id => { setRevealNode({ id, request: Date.now() }); setView('canvas') }} /> : null}
+    {project && runHandle ? <RunWorkspace key={`${project.id}:${runHandle.runId}`} projectId={project.id} handle={runHandle} onClose={() => setRunHandle(null)} onOpenEnvironment={() => setDialog('environment')} onOpenNode={id => { setRevealNode({ id, request: Date.now() }); setView('canvas') }} /> : null}
     <NotificationToasts toasts={notificationDialogOpen ? [] : notifications.toasts} onOpen={toast => void openNotification(toast.notificationId, toast.deepLink)} onDismiss={notifications.dismissToast} />
   </>
 }

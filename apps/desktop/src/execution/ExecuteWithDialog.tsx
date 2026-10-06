@@ -25,6 +25,7 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
   useLocale()
 
   const [profiles, setProfiles] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['execution']['profiles']>>>([])
+  const [catalogLoading, setCatalogLoading] = useState(true)
   const [catalog, setCatalog] = useState<ExecutionCatalog>([])
   const [executorId, setExecutorId] = useState<PrimaryExecutorId>('codex')
   const [profileId, setProfileId] = useState('')
@@ -44,11 +45,11 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
     if (!window.nodus) return
     void Promise.all([window.nodus.execution.profiles(projectId), window.nodus.execution.catalog()]).then(([nextProfiles, nextCatalog]) => {
       if (!active) return
-      setProfiles(nextProfiles); setCatalog(nextCatalog)
+      setProfiles(nextProfiles); setCatalog(nextCatalog); setCatalogLoading(false)
       const preferred = executorChoices(nextProfiles, nextCatalog).find(item => item.state === 'AVAILABLE')
       setExecutorId(preferred?.id ?? 'codex')
       setProfileId(preferred?.profileId ?? '')
-    }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : t("ui.execution_choices_could_not_be_loaded_fd1589")) })
+    }).catch(cause => { if (active) { setCatalogLoading(false); setError(cause instanceof Error ? cause.message : t("ui.execution_choices_could_not_be_loaded_fd1589")) } })
     return () => { active = false }
   }, [projectId])
 
@@ -75,7 +76,7 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted }: {
 
   return <NavigationDialog size="L" family="execution" title={t("ui.execute_with_661d5b")} onClose={() => { if (!pending) onClose() }}>
     <p className="run-launcher__source">{t("ui.context_source_8db15e")}{' '}<strong>{request.label}</strong></p>
-    <div className="executor-card-grid" aria-label={t("ui.choose_an_executor_f6e4e4")}>{choices.map(choice => <Button variant="ghost" aria-pressed={executorId === choice.id} className="executor-card" data-state={choice.state} disabled={pending} key={choice.id} onClick={() => chooseExecutor(choice.id)} type="button"><ExecutorGlyph executor={choice.id} size={24} /><strong>{choice.label}</strong><span>{choice.provider}</span>{choice.state === 'UNAVAILABLE' ? <small>{t("ui.unavailable_ca1844")}</small> : null}</Button>)}</div>
+    <div className="executor-card-grid" aria-label={t("ui.choose_an_executor_f6e4e4")}>{choices.map(choice => <Button variant="ghost" aria-pressed={executorId === choice.id} className="executor-card" data-state={choice.state} disabled={pending || catalogLoading} key={choice.id} onClick={() => chooseExecutor(choice.id)} type="button"><ExecutorGlyph executor={choice.id} size={24} /><strong>{choice.label}</strong><span>{choice.provider}</span>{catalogLoading ? <small role="status">{t("uc.detectingExecutor")}</small> : choice.state === 'UNAVAILABLE' ? <small>{t("ui.unavailable_ca1844")}</small> : null}</Button>)}</div>
     <label className="run-launcher__instruction">{t("ui.instruction_112f3c")}<textarea aria-label={t("ui.run_instruction_ebb2a1")} disabled={pending || request.source.kind === 'HANDOFF'} value={instruction} onChange={event => { setPreview(null); setInstruction(event.target.value) }} /></label>
     {executorId === 'codex' ? <details><summary>{t("ui.official_codex_continuation_d93813")}</summary><p>{t("ui.leave_empty_for_a_new_session_from_compiled_context_to_resum_7d3e27")}</p><label>{t("ui.previous_nodus_run_e2b2fd")}<input aria-label={t("ui.previous_nodus_run_for_official_resume_772442")} disabled={pending} value={resumeRunId} onChange={event => { setPreview(null); setResumeRunId(event.target.value) }} /></label></details> : <p>{t("ui.continuation_uses_a_new_session_from_compiled_context_no_off_54870b")}</p>}
     {preview ? <p role="status">{preview.continuation ? t("ui.official_codex_resume_value_prior_history_retained_by_the_ve_a63558", { value0: preview.continuation.vendorSessionId }) : executorId === 'codex' ? t("ui.new_official_codex_session_the_cli_persists_its_history_for__3ea165") : t("ui.new_session_from_compiled_context_2905ba")} {t("ui.execution_deadline_10_minutes_dc2e62")}</p> : null}

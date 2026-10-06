@@ -48,11 +48,12 @@ export class ConversationBridgeService {
     return created.handoff
   }
 
-  formatResult(result: RunResult): string {
+  formatResult(result: RunResult, failureReason: string | null = null): string {
     return [
       'NODUS RUN RESULT',
       `Run: ${result.runId}`,
       `Status: ${result.status}`,
+      ...(failureReason ? [`Failure reason: ${failureReason}`] : []),
       `Exit code: ${result.exitCode ?? 'unavailable'}`,
       `Duration: ${result.durationMs} ms`,
       `Changed files (${result.changedFiles.length}):`,
