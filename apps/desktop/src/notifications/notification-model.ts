@@ -21,3 +21,8 @@ export function boundedToasts(current: readonly NotificationPresentation[], inco
   if (!Number.isSafeInteger(maximum) || maximum < 1) throw new Error('Toast limit must be a positive integer')
   return [...current.filter(item => item.notificationId !== incoming.notificationId), incoming].slice(-maximum)
 }
+
+/** Describe the public destination, including the saved-Run lookup and Activity fallback in App. */
+export function notificationDestination(record: Pick<NotificationRecord, 'deepLink'>): string {
+  return t(record.deepLink.permissionRequestId ? 'hp.destinationPermissions' : record.deepLink.nodeId && record.deepLink.fallback === 'PROJECT' ? 'hp.destinationCanvas' : record.deepLink.runId ? 'hp.destinationRun' : 'hp.destinationActivity')
+}

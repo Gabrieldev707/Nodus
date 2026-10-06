@@ -24,7 +24,7 @@ export const workSessionSchema = z.object({
 })
 export type WorkSession = z.infer<typeof workSessionSchema>
 export type WorkSessionSummary = Omit<WorkSession, 'visual' | 'runIds' | 'handoffIds'>
-export const localProfileSchema = z.object({ name: z.string().trim().min(1).max(100), avatar: z.string().max(350000).regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/).nullable() }).strict()
+export const localProfileSchema = z.object({ name: z.string().trim().min(1).max(100), role: z.string().trim().max(80).optional(), bio: z.string().trim().max(280).optional(), avatar: z.string().max(350000).regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/).nullable() }).strict()
 const layoutsSchema = z.array(workspaceLayoutSchema).max(100)
 const favoritesSchema = z.array(favoriteReferenceSchema).max(200)
 const navigationPreferencesFields = {

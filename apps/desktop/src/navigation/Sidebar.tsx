@@ -2,12 +2,11 @@ import { NodusMark } from '../appearance/NodusMark.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { NavigationSnapshot } from '@nodus/domain'
-import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings, ShieldCheck } from 'lucide-react'
+import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings } from 'lucide-react'
 import { profileInitials } from './command-registry.js'
 
-export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId, unreadNotifications, onCommand, onCollapse }: {
+export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId, onCommand, onCollapse }: {
   snapshot: NavigationSnapshot | null; collapsed: boolean; narrow: boolean; selected: string; activeSessionId: string | null;
-  unreadNotifications: number;
   onCommand: (id: string) => void; onCollapse: () => void;
 }) {
   useLocale()
@@ -21,13 +20,13 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
       <section aria-labelledby="projects-label"><h2 id="projects-label">{t("ui.projects_04e2a9")}</h2><div className="navigation-list">{snapshot?.projects.map(project => <div key={project.id}>{row(`project.${project.id}`, project.name, <FolderGit2 />)}</div>)}</div>
         {row('project.open', t("ui.open_project_folder_703864"), <Plus />)}
       </section>
-      <section aria-labelledby="general-label"><h2 id="general-label">{t("ui.general_c910d4")}</h2>{row('view.library', t("ui.library_dc20b3"), <BookOpen />)}{row('view.history', t("ui.history_0e7696"), <Clock3 />)}{row('view.notifications', t("ui.notificationsvalue_d3327e", { value0: unreadNotifications ? ` (${unreadNotifications})` : '' }), <Bell />)}{row('view.permissions', t("ui.permission_center_30c38b"), <ShieldCheck />)}{row('view.usage', t("ui.usage_8d5982"), <CircleGauge />)}{row('view.github', t("ui.github_f911e4"), <GitHubMark />)}{row('view.integrations', t("ui.connections_dc2731"), <Plug />)}</section>
+      <section aria-labelledby="general-label"><h2 id="general-label">{t("ui.general_c910d4")}</h2>{row('view.library', t("ui.library_dc20b3"), <BookOpen />)}{row('view.history', t("ui.history_0e7696"), <Clock3 />)}{row('settings.notifications', t("ui.notification_settings_63568f"), <Bell />)}{row('view.usage', t("ui.usage_8d5982"), <CircleGauge />)}{row('view.github', t("ui.github_f911e4"), <GitHubMark />)}{row('view.integrations', t("ui.connections_dc2731"), <Plug />)}</section>
       <section aria-labelledby="pinned-label"><h2 id="pinned-label">{t("ui.fixados_edd6dd")}</h2><div className="navigation-list">{snapshot?.sessions.filter(session => session.pinned).map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Pin />)}</div>)}</div>{!snapshot?.sessions.some(session => session.pinned) && !collapsed ? <p>{t("ui.no_pinned_sessions_c02230")}</p> : null}</section>
       <section aria-labelledby="recent-label"><h2 id="recent-label">{t("ui.recentes_3068eb")}</h2><div className="navigation-list">{recents.map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Clock3 />)}</div>)}</div>{!recents.length && !collapsed ? <p>{t("ui.no_recent_sessions_b2fbba")}</p> : null}</section>
     </nav>
     <footer>
       {row('commands.open', t("ui.commands_b269dc"), <Search />)}
-      <div className="navigation-footer-row">{row('settings.appearance', t("ui.settings_74a883"), <Settings />)}
+      <div className="navigation-footer-row">{row('settings.search', t("ui.settings_74a883"), <Settings />)}
         <Button variant="ghost" type="button" className="profile-button" aria-label={t("ui.user_profile_8675f9")} title={profile.name} onClick={() => onCommand('settings.profile')}>
           {profile.avatar ? <img src={profile.avatar} alt="" onError={event => { event.currentTarget.hidden = true }} /> : null}<span className="avatar-initials" aria-hidden="true">{profileInitials(profile.name)}</span><span className="navigation-label profile-name">{profile.name}</span>
         </Button>
@@ -38,4 +37,4 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
 }
 
 // GitHub's standard mark; operational integration state is not implied by branding.
-function GitHubMark() { return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.09c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.55 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.97 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.13-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.69.12 2.97.72.79 1.15 1.8 1.15 3.03 0 4.31-2.63 5.26-5.14 5.54.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z" /></svg> }
+export function GitHubMark() { return <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.09c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.22 3.26.93.1-.72.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.55 0-1.23.44-2.24 1.16-3.03-.12-.28-.5-1.43.11-2.97 0 0 .95-.3 3.08 1.15a10.7 10.7 0 0 1 5.61 0c2.13-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.69.12 2.97.72.79 1.15 1.8 1.15 3.03 0 4.31-2.63 5.26-5.14 5.54.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z" /></svg> }

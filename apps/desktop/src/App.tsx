@@ -4,6 +4,7 @@ import { t, useLocale } from './i18n/i18n.js'
 import { HistoryView } from './history/HistoryView.js'
 import { LibraryView, StartBuilder } from './library/LibraryView.js'
 import { ConnectionsView } from './library/ConnectionsView.js'
+import { GitHubView } from './library/GitHubView.js'
 import type { Blueprint } from '@nodus/domain'
 import { CapturePolicyControl } from './history/CaptureControls.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -49,6 +50,7 @@ export function App() {
   const [view, setView] = useState<'canvas' | 'library' | 'history' | 'usage' | 'github' | 'integrations'>('canvas')
   const [builder, setBuilder] = useState<{ blueprint: Blueprint | null } | null>(null)
   const [dialog, setDialog] = useState<'history-settings' | 'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | 'environment' | 'notifications' | 'notification-settings' | 'permissions' | 'transfer' | 'execute' | null>(null)
+  const [settingsOrigin, setSettingsOrigin] = useState(false)
   const [executeRequest, setExecuteRequest] = useState<ExecuteWithSource | null>(null)
   const [runHandle, setRunHandle] = useState<StructuredRunHandle | null>(null)
   const [revealNode, setRevealNode] = useState<{ readonly projectId: string; readonly id: string; readonly request: number; readonly focus?: boolean } | null>(null)
@@ -168,7 +170,8 @@ export function App() {
   })
   const sessionId = navigation.current?.session.id ?? null
   const context = useMemo(() => ({ ...sessionBoundVisual(sessionId, () => latestNavigation.current.getSessionId(), () => latestNavigation.current.visual.current, patch => latestNavigation.current.changeVisual(patch)), beginMutation: () => latestNavigation.current.beginMutation(), registerFlush: (flush: () => Promise<void>) => latestNavigation.current.registerFlush(flush) }), [sessionId])
-  const close = () => setDialog(null)
+  const close = () => { setSettingsOrigin(false); setDialog(null) }
+  const backToSettings = settingsOrigin ? () => { setSettingsOrigin(false); setDialog('settings-search') } : undefined
   const status = navigation.error ?? actionError
   const openNotification = async (notificationId: string, deepLink: NotificationDeepLink, focus = false) => {
     if (!navigation.snapshot || !window.nodus) return
@@ -206,7 +209,7 @@ export function App() {
   return <>
     <div className="window-chrome" aria-label={t("ui.nodus_window_title_9546f6")}>{t("ui.nodus_e9fdd3")}</div>
     <main className={`workspace-shell navigation-shell${collapsed ? ' navigation-shell--rail' : ''}${focusActive ? ' navigation-shell--focus' : ''}`}>
-      <Sidebar snapshot={navigation.snapshot} collapsed={collapsed} narrow={narrow} selected={view === 'canvas' ? `session.${navigation.current?.session.id ?? ''}` : `view.${view}`} activeSessionId={view === 'canvas' ? navigation.current?.session.id ?? null : null} unreadNotifications={notifications.center?.unreadCount ?? 0} onCommand={execute} onCollapse={() => execute('sidebar.toggle')} />
+      <Sidebar snapshot={navigation.snapshot} collapsed={collapsed} narrow={narrow} selected={view === 'canvas' ? `session.${navigation.current?.session.id ?? ''}` : `view.${view}`} activeSessionId={view === 'canvas' ? navigation.current?.session.id ?? null : null} onCommand={execute} onCollapse={() => execute('sidebar.toggle')} />
       <section className="project-space">
         <header className="project-header">
           <div className="project-title"><span className="project-path" title={header.eyebrow}>{header.eyebrow}</span><h1 title={header.title}>{header.title}</h1></div>
@@ -222,22 +225,23 @@ export function App() {
           {view === 'library' ? <LibraryView projectId={project?.id ?? null} onUse={blueprint => setBuilder({ blueprint })} onCanvas={() => setView('canvas')} /> : null}
           {view === 'history' ? <HistoryView projects={navigation.snapshot?.projects ?? []} currentProjectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
           {view === 'usage' ? <UsageView projectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
-          {view === 'github' || view === 'integrations' ? <ConnectionsView onCanvas={() => setView('canvas')} onPermissions={() => setDialog('permissions')} /> : null}
+          {view === 'integrations' ? <ConnectionsView onCanvas={() => setView('canvas')} onPermissions={() => setDialog('permissions')} /> : null}
+          {view === 'github' ? <GitHubView project={project} onCanvas={() => setView('canvas')} onConnections={() => setView('integrations')} /> : null}
         </div>
       </section>
     </main>
-    {dialog === 'history-settings' ? <NavigationDialog size="M" family="history" title={t("ui.history_capture_settings_47e2ea")} onClose={close}><CapturePolicyControl /></NavigationDialog> : null}
+    {dialog === 'history-settings' ? <NavigationDialog size="M" family="history" title={t("ui.history_capture_settings_47e2ea")} onClose={close} onBack={backToSettings}><CapturePolicyControl /></NavigationDialog> : null}
     {builder && project ? <StartBuilder projectId={project.id} initialBlueprint={builder.blueprint} beforePreview={navigation.flush} onApplied={async path => { window.dispatchEvent(new CustomEvent('nodus:canvas-persisted', { detail: { projectId: project.id, createdPathId: path.id } })); setView('canvas') }} onClose={() => setBuilder(null)} /> : null}
-    {dialog === 'appearance' ? <AppearanceSettings settings={appearance.settings} onChange={appearance.update} error={appearance.error} onClose={close} onSearch={() => setDialog('settings-search')} /> : null}
-    {dialog === 'commands' || dialog === 'settings-search' ? <CommandDialog registry={registry} settingsOnly={dialog === 'settings-search'} onClose={close} onRun={id => { close(); execute(id) }} /> : null}
-    {dialog === 'profile' && navigation.snapshot ? <ProfileDialog profile={navigation.snapshot.preferences.profile} onClose={close} onSave={async profile => { if (await navigation.preferences({ profile })) close() }} /> : null}
+    {dialog === 'appearance' ? <AppearanceSettings settings={appearance.settings} onChange={appearance.update} error={appearance.error} onClose={close} onBack={backToSettings} onSearch={() => { setSettingsOrigin(false); setDialog('settings-search') }} /> : null}
+    {dialog === 'commands' || dialog === 'settings-search' ? <CommandDialog registry={registry} settingsOnly={dialog === 'settings-search'} onClose={close} onRun={id => { const fromSettings = dialog === 'settings-search'; close(); execute(id); setSettingsOrigin(fromSettings) }} /> : null}
+    {dialog === 'profile' && navigation.snapshot ? <ProfileDialog profile={navigation.snapshot.preferences.profile} onClose={close} onBack={backToSettings} onSave={async profile => { if (await navigation.preferences({ profile })) close(); else throw new Error("Profile was not saved") }} /> : null}
     {dialog === 'session' && navigation.current ? <SessionDialog current={navigation.current} onClose={close} onRename={async title => { if (navigation.current && await navigation.transition({ type: 'RENAME', id: navigation.current.session.id, title })) close() }} /> : null}
-    {dialog === 'navigation' ? <NavigationDialog size="S" family="layout" title={t("ui.sidebar_navigation_8856b2")} onClose={close}><p>{t("ui.global_preference_narrow_windows_temporarily_use_the_icon_ra_7afcc8")}</p><Button variant="ghost" type="button" aria-pressed={!navigation.snapshot?.preferences.collapsed} onClick={() => { void navigation.preferences({ collapsed: false }) }}>{t("ui.expanded_e72d5d")}</Button><Button variant="ghost" type="button" aria-pressed={navigation.snapshot?.preferences.collapsed ?? false} onClick={() => { void navigation.preferences({ collapsed: true }) }}>{t("ui.compact_icon_rail_9520a8")}</Button></NavigationDialog> : null}
+    {dialog === 'navigation' ? <NavigationDialog size="S" family="layout" title={t("ui.sidebar_navigation_8856b2")} onClose={close} onBack={backToSettings}><p>{t("ui.global_preference_narrow_windows_temporarily_use_the_icon_ra_7afcc8")}</p><Button variant="ghost" type="button" aria-pressed={!navigation.snapshot?.preferences.collapsed} onClick={() => { void navigation.preferences({ collapsed: false }) }}>{t("ui.expanded_e72d5d")}</Button><Button variant="ghost" type="button" aria-pressed={navigation.snapshot?.preferences.collapsed ?? false} onClick={() => { void navigation.preferences({ collapsed: true }) }}>{t("ui.compact_icon_rail_9520a8")}</Button></NavigationDialog> : null}
     {dialog === 'remove' && project ? <NavigationDialog size="S" family="settings" title={t("ui.remove_project_from_nodus_d272f2")} onClose={close}><p>{t("ui.hide_value_from_navigation_its_repository_files_and_all_hist_f66a84", { value0: project.name })}</p><Button variant="destructive" actionIcon="remove" type="button" onClick={async () => { if (await navigation.transition({ type: 'HIDE_PROJECT', id: project.id })) { close(); setView('canvas') } }}>{t("ui.remove_from_navigation_dcf9ae")}</Button><Button variant="ghost" type="button" onClick={close}>{t("ui.cancel_19766e")}</Button></NavigationDialog> : null}
     {dialog === 'environment' && project ? <EnvironmentPanel projectId={project.id} {...(environmentActivityId ? { initialTab: 'activity' as const } : {})} highlightActivityId={environmentActivityId} onClose={() => { setEnvironmentActivityId(null); close() }} onOpenNode={id => { setRevealNode({ projectId: project.id, id, request: Date.now() }); setEnvironmentActivityId(null); close(); setView('canvas') }} /> : null}
     {dialog === 'notifications' ? <NotificationCenter snapshot={notifications.center} projects={navigation.snapshot?.projects ?? []} error={notifications.error} onClose={close} onOpen={record => void openNotification(record.id, record.deepLink)} onFocus={record => void openNotification(record.id, record.deepLink, true)} onRead={record => void window.nodus?.notifications.markRead(record.id).then(() => notifications.refresh())} onReadAll={() => void window.nodus?.notifications.markAllRead(null).then(() => notifications.refresh())} onSettings={() => setDialog('notification-settings')} /> : null}
-    {dialog === 'notification-settings' && notifications.center ? <NotificationSettings globalSnapshot={notifications.center} projectSnapshot={notifications.project} projectId={project?.id ?? null} projectName={project?.name ?? null} onClose={close} onSaved={() => { void notifications.refresh(); close() }} /> : null}
-    {dialog === 'permissions' ? <PermissionCenter projectId={project?.id ?? null} highlightId={permissionHighlight} onClose={() => { setPermissionHighlight(null); close() }} /> : null}
+    {dialog === 'notification-settings' && notifications.center ? <NotificationSettings globalSnapshot={notifications.center} projectSnapshot={notifications.project} projectId={project?.id ?? null} projectName={project?.name ?? null} onClose={close} onBack={backToSettings} onSaved={() => { void notifications.refresh(); close() }} /> : null}
+    {dialog === 'permissions' ? <PermissionCenter projectName={project?.name ?? null} projectId={project?.id ?? null} highlightId={permissionHighlight} onClose={() => { setPermissionHighlight(null); close() }} /> : null}
     {dialog === 'transfer' && project ? <ProjectTransferDialog project={project} onClose={close} onImported={async imported => { await navigation.transition({ type: 'SHOW_PROJECT', id: imported.id }); await navigation.selectProject(imported.id); setView('canvas') }} /> : null}
     {dialog === 'execute' && project && executeRequest ? <ExecuteWithDialog projectId={project.id} request={executeRequest} onClose={() => { setExecuteRequest(null); close() }} onStarted={handle => { executeRequest.onStarted?.(); setRunHandle(handle) }} /> : null}
     {project && runHandle ? <RunWorkspace key={`${project.id}:${runHandle.runId}`} projectId={project.id} handle={runHandle} onClose={() => setRunHandle(null)} onOpenEnvironment={() => setDialog('environment')} onOpenNode={id => { setRevealNode({ projectId: project.id, id, request: Date.now() }); setView('canvas') }} /> : null}

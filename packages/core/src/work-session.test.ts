@@ -4,9 +4,17 @@ import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
 import { createCoreApplication } from './application.js'
-import { navigationCommandSchema } from '@nodus/domain'
+import { navigationCommandSchema, localProfileSchema } from '@nodus/domain'
 
 describe('historical work continuity', () => {
+  it('accepts legacy local profiles and keeps optional profile text bounded without accepting remote avatar URLs', () => {
+    expect(localProfileSchema.parse({ name: 'Legacy', avatar: null })).toEqual({ name: 'Legacy', avatar: null })
+    expect(localProfileSchema.parse({ name: ' Ana ', avatar: null, role: ' Developer ', bio: ' Construção local. ' })).toEqual({ name: 'Ana', avatar: null, role: 'Developer', bio: 'Construção local.' })
+    expect(localProfileSchema.safeParse({ name: 'Ana', avatar: 'https://example.com/avatar.png' }).success).toBe(false)
+    expect(localProfileSchema.safeParse({ name: 'Ana', avatar: null, role: 'x'.repeat(81) }).success).toBe(false)
+    expect(localProfileSchema.safeParse({ name: 'Ana', avatar: null, bio: 'x'.repeat(281) }).success).toBe(false)
+    expect(localProfileSchema.safeParse({ name: 'Ana', avatar: null, token: 'not-allowed' }).success).toBe(false)
+  })
   it('upgrades a populated frozen EV1 schema without replacing historical rows', async () => {
     const core = createCoreApplication({ databasePath: ':memory:' })
     core.database.sqlite.exec(readFileSync(new URL('./fixtures/ev1-schema.sql', import.meta.url), 'utf8'))
@@ -104,7 +112,7 @@ describe('historical work continuity', () => {
       const saved = core.workSessions.save({ id: session.id, expectedVersion: session.version, visual: { ...session.visual, viewport: { x: 125, y: -40, zoom: 1.2 }, selectedNodeId: node.id, noteDrafts: { [node.id]: { markdown: 'Unsaved context', baseVersion: null } } } })
       core.workSessions.rename({ id: saved.id, title: 'Gate 2 — context' })
       core.workSessions.pin({ id: saved.id, pinned: true })
-      core.workSessions.preferences({ collapsed: true, profile: { name: 'Gabriel Nodus', avatar: null } })
+      core.workSessions.preferences({ collapsed: true, profile: { name: 'Gabriel Nodus', avatar: null, role: 'Developer', bio: 'Build with explicit context.' } })
       expect(() => core.workSessions.save({ id: session.id, expectedVersion: session.version, visual: session.visual })).toThrow(/version/i)
       await core.stop()
       const next = createCoreApplication({ databasePath: path })
@@ -115,7 +123,7 @@ describe('historical work continuity', () => {
         expect(restored.session.pinned).toBe(true)
         expect(restored.session.visual.viewport).toEqual({ x: 125, y: -40, zoom: 1.2 })
         expect(restored.session.visual.noteDrafts[node.id]?.markdown).toBe('Unsaved context')
-        expect(next.workSessions.snapshot().preferences).toMatchObject({ collapsed: true, profile: { name: 'Gabriel Nodus' } })
+        expect(next.workSessions.snapshot().preferences).toMatchObject({ collapsed: true, profile: { name: 'Gabriel Nodus', role: 'Developer', bio: 'Build with explicit context.' } })
         expect(next.repositories.terminals.listByProject(project.id)).toEqual([])
         expect(next.contextSurfaces.getNote(project.id, node.id)).toBeNull()
       } finally { await next.stop() }
