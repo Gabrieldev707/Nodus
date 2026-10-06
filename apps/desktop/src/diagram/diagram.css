@@ -16,3 +16,6 @@
 .diagram-element--text>text,.diagram-element--frame>text{fill:var(--text)}
 .diagram-focus svg[tabindex]:focus-visible,.diagram-element:focus-visible, .diagram-relationships > g:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
+
+.diagram-element foreignObject:has(.diagram-element-label){overflow:hidden;pointer-events:none}
+.diagram-element-label{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;font:500 13px var(--font-ui);line-height:1.35;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}

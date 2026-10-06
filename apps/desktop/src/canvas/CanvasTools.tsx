@@ -8,7 +8,7 @@ import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 import type { Command } from '../navigation/command-registry.js'
 import { useEditor, useEditorSlice } from './EditorContext.js'
 import { getCanvasFlow } from './canvas-flow.js'
-import { alignItems, assignFrame, createFrame, distributeItems, moveItems, removeItems, type Alignment } from './structure-commands.js'
+import { vacantNodePosition, alignItems, assignFrame, createFrame, distributeItems, moveItems, removeItems, type Alignment } from './structure-commands.js'
 
 const types: readonly NodeType[] = ['CONVERSATION', 'TERMINAL', 'NOTE', 'DIAGRAM', 'FILES', 'BROWSER']
 const activeStatuses = new Set(['CREATED', 'ACTIVE', 'IDLE', 'STARTING', 'RUNNING', 'SUSPENDED', 'STOPPING'])
@@ -27,7 +27,7 @@ export const CanvasTools = memo(function CanvasTools({ projectId, onCommands, fl
       const element = document.querySelector('.canvas-flow-surface')?.getBoundingClientRect()
       const flow = getCanvasFlow(editor)
       const position = element && flow ? flow.screenToFlowPosition({ x: element.left + element.width / 2, y: element.top + element.height / 2 }) : { x: 120, y: 100 }
-      editor.perform(structure => ({ ...structure, nodes: [...structure.nodes, { id: crypto.randomUUID(), type, position, size: { width: 320, height: 220 }, frameId: null }] }))
+      editor.perform(structure => ({ ...structure, nodes: [...structure.nodes, { id: crypto.randomUUID(), type, position: vacantNodePosition(structure, position, { width: 320, height: 220 }), size: { width: 320, height: 220 }, frameId: null }] }))
     }
     const remove = async () => {
       const ids = [...selection()]; if (!ids.length) return

@@ -117,6 +117,8 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
   useLocale()
 
   const [entries, setEntries] = useState<readonly WorkspaceEntry[]>([])
+  const [loading, setLoading] = useState(true)
+  const loadRequest = useRef(0)
   const [pending, setPending] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [activePath, setActivePath] = useState<string | null>(null)
@@ -130,10 +132,12 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
   const [previewPending, setPreviewPending] = useState(false)
   const load = useCallback(async () => {
     if (!window.nodus) return
-    try { setEntries(await window.nodus.context.filesSnapshot(projectId, node.id, currentFolder || undefined)); setError(null) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.files_could_not_be_loaded_17a5d0")) }
+    const request = ++loadRequest.current; setLoading(true)
+    try { const value = await window.nodus.context.filesSnapshot(projectId, node.id, currentFolder || undefined); if (request === loadRequest.current) { setEntries(value); setError(null) } }
+    catch (cause) { if (request === loadRequest.current) setError(cause instanceof Error ? cause.message : t("ui.files_could_not_be_loaded_17a5d0")) }
+    finally { if (request === loadRequest.current) setLoading(false) }
   }, [currentFolder, node.id, projectId])
-  useEffect(() => { void load() }, [load])
+  useEffect(() => { void load(); return () => { loadRequest.current++ } }, [load])
   const selected = useMemo(() => {
     const count = (items: readonly WorkspaceEntry[]): number => items.reduce((sum, item) => sum + (item.selected ? 1 : 0) + count(item.children), 0)
     return count(entries)
@@ -170,11 +174,11 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
   return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} node={node} projectId={projectId} onClose={onClose}>
     {focus ? <section className="files-focus" aria-label={t("ui.files_workspace_3679f6")}>
       <header><strong>{t("ui.workspace_files_bb2e2d")}</strong><span>{selected} {t("ui.selected_as_source_3a58b3")}</span></header>
-      <label className="field-label">{t("ui.workspace_folder_blank_for_root_5f1d3f")}<input aria-label={t("ui.browse_workspace_folder_02d43d")} value={folderPath} onChange={event => setFolderPath(event.target.value)} /></label><Button variant="secondary" type="button" onClick={() => { if (folderPath.trim() === currentFolder) void load(); else { activate(''); setCurrentFolder(folderPath.trim()) } }}>{t("ui.browse_folder_a06957")}</Button><p>{t("ui.tree_limited_to_2_000_entries_and_12_levels_browse_a_narrowe_c53695")}</p>
-      <label className="field-label">{t("ui.workspace_relative_path_c277b4")}<input aria-label={t("ui.open_workspace_file_path_b4396f")} value={openPath} onChange={event => setOpenPath(event.target.value)} /></label><Button variant="ghost" type="button" disabled={previewPending || !openPath.trim()} onClick={() => void loadPreview(openPath)}>{t("ui.open_file_4190c0")}</Button><Button variant="ghost" actionIcon="refresh" type="button" onClick={() => void load()}>{t("ui.refresh_files_e2b488")}</Button>
+      <label className="field-label">{t("ui.workspace_folder_blank_for_root_5f1d3f")}<input aria-label={t("ui.browse_workspace_folder_02d43d")} value={folderPath} onChange={event => setFolderPath(event.target.value)} /></label><Button variant="primary" type="button" onClick={() => { if (folderPath.trim() === currentFolder) void load(); else { activate(''); setCurrentFolder(folderPath.trim()) } }}>{t("ui.browse_folder_a06957")}</Button><p>{t("ui.tree_limited_to_2_000_entries_and_12_levels_browse_a_narrowe_c53695")}</p>
+      <label className="field-label">{t("ui.workspace_relative_path_c277b4")}<input aria-label={t("ui.open_workspace_file_path_b4396f")} value={openPath} onChange={event => setOpenPath(event.target.value)} /></label><Button variant="secondary" type="button" disabled={previewPending || !openPath.trim()} onClick={() => void loadPreview(openPath)}>{t("ui.open_file_4190c0")}</Button><Button variant="ghost" actionIcon="refresh" type="button" onClick={() => void load()}>{t("ui.refresh_files_e2b488")}</Button>
       {error ? <p className="inspector-error" role="status">{error}</p> : null}
       <div className="files-focus__workspace">
-        <nav aria-label={t("ui.workspace_files_bb2e2d")} className="files-focus__tree">{entries.length ? <FocusFileTree entries={entries} depth={0} activePath={activeFile?.path ?? null} pending={pending} onActivate={activate} onToggle={(entry) => void toggle(entry)} /> : <p className="inspector-empty">{t("ui.no_files_available_in_this_workspace_865b8b")}</p>}</nav>
+        <nav aria-label={t("ui.workspace_files_bb2e2d")} className="files-focus__tree">{loading ? <p role="status">{t("uc.loadingFiles")}</p> : entries.length ? <FocusFileTree entries={entries} depth={0} activePath={activeFile?.path ?? null} pending={pending} onActivate={activate} onToggle={(entry) => void toggle(entry)} /> : <p className="inspector-empty">{t("ui.no_files_available_in_this_workspace_865b8b")}</p>}</nav>
         <section className="files-focus__detail" aria-label={t("ui.selected_file_2d7ad2")}>{activeFile ? <>
           <header><span><File size={18} /><strong title={activeFile.path}>{activeFile.name}</strong></span><small>{activeFile.gitStatus.toLowerCase()}</small></header>
           <p className="files-focus__path" title={activeFile.path}>{activeFile.path}</p>
@@ -188,7 +192,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
     </section> : <>
     <div className="inspector-meta"><span>{t("ui.workspace_files_bb2e2d")}</span><strong>{selected} {t("ui.selected_d7cbbb")}</strong></div>
     {error ? <p className="inspector-error" role="status">{error}</p> : null}
-    {entries.length ? <FileTree entries={entries} pending={pending} onToggle={(entry) => void toggle(entry)} />
+    {loading ? <p role="status">{t("uc.loadingFiles")}</p> : entries.length ? <FileTree entries={entries} pending={pending} onToggle={(entry) => void toggle(entry)} />
       : <p className="inspector-empty">{t("ui.no_files_available_in_this_workspace_865b8b")}</p>}
     </>}
   </InspectorFrame>

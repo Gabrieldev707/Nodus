@@ -39,6 +39,24 @@ function fixture(maxScrollbackLines = 3) {
 }
 
 describe('ProcessManager', () => {
+  it('bounds the default at five owned sessions and releases capacity on exit', async () => {
+    const root=mkdtempSync(join(tmpdir(),'nodus-five-pty-'))
+    const ptys:FakePty[]=[];let sequence=0
+    const manager=new ProcessManager({logRoot:join(root,'logs'),createId:()=> 's'+(++sequence),ptyFactory:{spawn:()=>{const pty=new FakePty();ptys.push(pty);return pty}}})
+    const sessions=Array.from({length:5},(_,i)=>manager.spawn({projectId:'p',nodeId:'n'+i,cwd:root}))
+    expect(manager.listLive()).toHaveLength(5)
+    expect(()=>manager.spawn({projectId:'p',cwd:root})).toThrow('Maximum active terminal sessions reached: 5')
+    for(let i=0;i<5;i++)ptys[i]!.output('owner-'+i+' ação →\n')
+    for(let i=0;i<5;i++)expect(manager.getScrollback(sessions[i]!.id)).toBe('owner-'+i+' ação →\n')
+    await Promise.all(sessions.map(s=>manager.flush(s.id)))
+    ptys[2]!.exit();ptys[2]!.output('late output must be ignored')
+    expect(manager.listLive()).toHaveLength(4)
+    manager.spawn({projectId:'p',cwd:root})
+    expect(manager.listLive()).toHaveLength(5)
+    for(const pty of ptys)pty.exit()
+    expect(manager.listLive()).toHaveLength(0)
+  })
+
   it('does not advertise output-flow pause as process suspension', () => {
     const { manager, root } = fixture()
     const session = manager.spawn({ projectId: 'project-1', cwd: root })

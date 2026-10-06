@@ -1,6 +1,6 @@
 # RC USABILITY ISSUES
 
-Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation registry. EV14 protocol frozen; EV16 not started.
+Living registry; observed native evidence and focused checks.
 
 ## UC-001 — Inspector conserva painéis sob identidade de outro nó
 
@@ -42,13 +42,13 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Buffer.toString called independently on arbitrary stdout/stderr chunks, losing split multibyte sequences
-- **FIX_SCOPE**: Per-stream StringDecoder, flush on end, dispose listeners; preserve raw malformed input
-- **TESTS**: 40 focused tests PASS (Inspector selection/pruning, editor state, Codex lifecycle, byte-fragmented UTF-8)
-- **UI_VALIDATION**: Pending live executor output in mini dogfood
-- **REGRESSION_RESULT**: No new failures in focused tests; renderer lint 113 files zero diagnostics; isolated 7-package/Electron/renderer typecheck + native build PASS
-- **STATUS**: PARTIAL
-- **COMMIT**: PENDING
+- **ROOT_CAUSE**: See linked cluster evidence
+- **FIX_SCOPE**: Minimal existing UI/runtime changes; no redesign, no new Library content
+- **TESTS**: 61 focused tests PASS (cluster D2); native typecheck/build/package PASS
+- **UI_VALIDATION**: Real Codex output preserved Portuguese agent text and source selection; five native PTYs preserved ação revisão conexão — → ✓ without replacement characters
+- **REGRESSION_RESULT**: Existing topology, geometry, explicit authorization and provider separation preserved
+- **STATUS**: CLOSED
+- **COMMIT**: pending
 
 ## UC-004 — TIMEOUT aparece como falha genérica
 
@@ -58,13 +58,13 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Deadline cause lost behind generic FAILED presentation
-- **FIX_SCOPE**: Truthful presentation and preserved failure metadata; no persisted status schema change
-- **TESTS**: 33 focused tests PASS
-- **UI_VALIDATION**: Deadline marker and legacy exact-cause classification PASS deterministically; headed historical timeout still pending
-- **REGRESSION_RESULT**: Upstream timeout text remains generic FAILED; no heuristic misclassification
-- **STATUS**: PARTIAL
-- **COMMIT**: PENDING
+- **ROOT_CAUSE**: See linked cluster evidence
+- **FIX_SCOPE**: Minimal existing UI/runtime changes; no redesign, no new Library content
+- **TESTS**: 61 focused tests PASS (cluster D2); native typecheck/build/package PASS
+- **UI_VALIDATION**: Historical genuine ten-minute timeout presented as TIMEOUT with 16 retained changed files; raw cause preserved in Result
+- **REGRESSION_RESULT**: Existing topology, geometry, explicit authorization and provider separation preserved
+- **STATUS**: CLOSED
+- **COMMIT**: 96d522d
 
 ## UC-005 — Handoff pronto não indica despacho
 
@@ -112,7 +112,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: Native C PASS: controlled shell exit 7 → failed Run → direct bounded log → add Result locally → same Conversation. Focus Permission Center opened; async executor detection showed loading then actual available choices.
 - **REGRESSION_RESULT**: Existing workspace/Path and stopped PTY recovered after normal restart; no policy/global settings change; no external model call
 - **STATUS**: CLOSED
-- **COMMIT**: PENDING
+- **COMMIT**: 96d522d
 
 ## UC-008 — Resultado de falha não continua na Conversation
 
@@ -128,7 +128,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: Native C PASS: controlled shell exit 7 → failed Run → direct bounded log → add Result locally → same Conversation. Focus Permission Center opened; async executor detection showed loading then actual available choices.
 - **REGRESSION_RESULT**: Existing workspace/Path and stopped PTY recovered after normal restart; no policy/global settings change; no external model call
 - **STATUS**: CLOSED
-- **COMMIT**: PENDING
+- **COMMIT**: 96d522d
 
 ## UC-009 — Modelo e esforço ficam em padrão sem distinção de origem
 
@@ -144,7 +144,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: Native configured/unknown values visible in preview and Run; actual Codex model confirmation pending; shell should display not applicable
 - **REGRESSION_RESULT**: Upstream timeout text remains generic FAILED; no heuristic misclassification
 - **STATUS**: PARTIAL
-- **COMMIT**: PENDING
+- **COMMIT**: pending
 
 ## UC-010 — Resultados e criação precisam próximo passo explícito
 
@@ -160,7 +160,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: Native failed Run next-step guidance PASS; Builder/success guidance still under review
 - **REGRESSION_RESULT**: Upstream timeout text remains generic FAILED; no heuristic misclassification
 - **STATUS**: PARTIAL
-- **COMMIT**: PENDING
+- **COMMIT**: pending
 
 ## UC-011 — Central de permissões inacessível em Focus
 
@@ -176,7 +176,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: Native C PASS: controlled shell exit 7 → failed Run → direct bounded log → add Result locally → same Conversation. Focus Permission Center opened; async executor detection showed loading then actual available choices.
 - **REGRESSION_RESULT**: Existing workspace/Path and stopped PTY recovered after normal restart; no policy/global settings change; no external model call
 - **STATUS**: CLOSED
-- **COMMIT**: PENDING
+- **COMMIT**: 96d522d
 
 ## UC-012 — Files precisa hierarquia Explore / Open / Refresh
 
@@ -186,13 +186,13 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **ROOT_CAUSE**: Equal command hierarchy and unguarded async folder refresh
+- **FIX_SCOPE**: Minimal existing UI/runtime changes; no redesign, no new Library content
+- **TESTS**: 61 focused tests PASS (cluster D2); native typecheck/build/package PASS
+- **UI_VALIDATION**: Native Files Focus primary Explore / secondary Open / ghost Refresh; loading state observed, scoped folder fetch guard
+- **REGRESSION_RESULT**: Existing topology, geometry, explicit authorization and provider separation preserved
+- **STATUS**: CLOSED
+- **COMMIT**: pending
 
 ## UC-013 — Nós novos sobrepõem geometria existente
 
@@ -202,13 +202,13 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **ROOT_CAUSE**: New nodes always used viewport center without checking occupancy
+- **FIX_SCOPE**: Minimal existing UI/runtime changes; no redesign, no new Library content
+- **TESTS**: 61 focused tests PASS (cluster D2); native typecheck/build/package PASS
+- **UI_VALIDATION**: Two baseline additions identical position; five sequential additions after fix occupied non-overlapping free slots; existing geometry untouched
+- **REGRESSION_RESULT**: Existing topology, geometry, explicit authorization and provider separation preserved
+- **STATUS**: CLOSED
+- **COMMIT**: pending
 
 ## UC-014 — Rótulos longos saem do Diagram
 
@@ -218,13 +218,13 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **ROOT_CAUSE**: Single SVG text baseline exceeded fixed diagram shape width
+- **FIX_SCOPE**: Minimal existing UI/runtime changes; no redesign, no new Library content
+- **TESTS**: 61 focused tests PASS (cluster D2); native typecheck/build/package PASS
+- **UI_VALIDATION**: Three overflowing labels now wrap within 148×76 inset of same 168×88 boxes; full label retained in accessible name/title
+- **REGRESSION_RESULT**: Existing topology, geometry, explicit authorization and provider separation preserved
+- **STATUS**: CLOSED
+- **COMMIT**: pending
 
 ## UC-015 — Cinco terminais exigem stress real
 
@@ -234,13 +234,13 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **ROOT_CAUSE**: Default runtime capacity was three, below required five
+- **FIX_SCOPE**: Bounded default five; sixth rejected; same ownership/permissions/process lifecycle
+- **TESTS**: 61 focused tests PASS, including five-session capacity, isolation, exit and slot reuse
+- **UI_VALIDATION**: Five native simultaneous PIDs, separate Unicode/stress output, all explicit stops PASS; final normal close/restart qualification pending
+- **REGRESSION_RESULT**: No cross-node output and no U+FFFD; capacity remains finite
+- **STATUS**: PARTIAL
+- **COMMIT**: pending
 
 ## UC-016 — PT-BR mantém controles e estados em inglês
 
@@ -256,7 +256,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: PENDING
 - **REGRESSION_RESULT**: PENDING
 - **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **COMMIT**: pending
 
 ## UC-017 — Glifos e caracteres exigem revisão em temas/idiomas
 
@@ -269,10 +269,10 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **ROOT_CAUSE**: Under investigation
 - **FIX_SCOPE**: Existing product services and layout only
 - **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
+- **UI_VALIDATION**: Five native PTYs and Diagram accents/arrows verified visually; no corrupted EN/PT catalog strings; theme/locale matrix pending
 - **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **STATUS**: PARTIAL
+- **COMMIT**: pending
 
 ## UC-018 — Browser precisa continuidade/lifecycle e largura real
 
@@ -288,7 +288,7 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: PENDING
 - **REGRESSION_RESULT**: PENDING
 - **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **COMMIT**: pending
 
 ## UC-019 — Library exige estabilidade antes de expansão
 
@@ -298,13 +298,13 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **ROOT_CAUSE**: See linked cluster evidence
+- **FIX_SCOPE**: Minimal existing UI/runtime changes; no redesign, no new Library content
+- **TESTS**: 61 focused tests PASS (cluster D2); native typecheck/build/package PASS
+- **UI_VALIDATION**: 15 existing catalog entries; security search returns 1, Research filter 3; immutable preview and explicit four-node Path apply without remote/execution
+- **REGRESSION_RESULT**: Existing topology, geometry, explicit authorization and provider separation preserved
+- **STATUS**: CLOSED
+- **COMMIT**: pending
 
 ## UC-020 — Builder disputa ideia com detalhes técnicos
 
@@ -314,13 +314,13 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: PENDING
+- **ROOT_CAUSE**: See linked cluster evidence
+- **FIX_SCOPE**: Minimal existing UI/runtime changes; no redesign, no new Library content
+- **TESTS**: 61 focused tests PASS (cluster D2); native typecheck/build/package PASS
+- **UI_VALIDATION**: Native Builder guided preview compact; structured proposal collapsed; explicit preview/apply. Product English labels addressed separately in UC-016
+- **REGRESSION_RESULT**: Existing topology, geometry, explicit authorization and provider separation preserved
+- **STATUS**: CLOSED
+- **COMMIT**: pending
 
 ## UC-021 — Executor aparece indisponível durante carregamento inicial
 
@@ -336,4 +336,52 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **UI_VALIDATION**: Native C PASS: controlled shell exit 7 → failed Run → direct bounded log → add Result locally → same Conversation. Focus Permission Center opened; async executor detection showed loading then actual available choices.
 - **REGRESSION_RESULT**: Existing workspace/Path and stopped PTY recovered after normal restart; no policy/global settings change; no external model call
 - **STATUS**: CLOSED
-- **COMMIT**: PENDING
+- **COMMIT**: 96d522d
+
+## UC-022 — Reveal de Result atravessa troca de projeto
+
+- **SURFACE**: Run / navigation
+- **SEVERITY**: P0
+- **CLASSIFICATION**: TRUST
+- **REPRODUCTION**: Return mini shell Result then open historical BikeStore timeout notification
+- **EXPECTED**: Requested cost, stop and project ownership remain explicit
+- **ACTUAL**: Run restored but stale mini reveal triggers target unavailable warning
+- **ROOT_CAUSE**: App revealNode has no project ownership tag
+- **FIX_SCOPE**: Tag existing reveal requests with source project; ignore across project switches
+- **TESTS**: PENDING
+- **UI_VALIDATION**: PENDING
+- **REGRESSION_RESULT**: PENDING
+- **STATUS**: OPEN
+- **COMMIT**: pending
+
+## UC-023 — Configuração de modelo não chega explicitamente ao Run
+
+- **SURFACE**: Run / navigation
+- **SEVERITY**: P0
+- **CLASSIFICATION**: TRUST
+- **REPRODUCTION**: Mini local config Terra/medium, Deep Work preview CLI unreported, verify actual official turn_context
+- **EXPECTED**: Requested cost, stop and project ownership remain explicit
+- **ACTUAL**: Actual gpt-6.1-sol/high; Run stopped by normal close after failed UI stop
+- **ROOT_CAUSE**: Local untrusted project config did not override CLI managed default; Run modal only selects profiles, existing profile editor inaccessible there
+- **FIX_SCOPE**: Reuse project profile editor; pass supported explicit model/effort settings, no global account change
+- **TESTS**: PENDING
+- **UI_VALIDATION**: PENDING
+- **REGRESSION_RESULT**: PENDING
+- **STATUS**: OPEN
+- **COMMIT**: pending
+
+## UC-024 — Parar Codex procura PTY inexistente
+
+- **SURFACE**: Run / navigation
+- **SEVERITY**: P0
+- **CLASSIFICATION**: TRUST
+- **REPRODUCTION**: Click Parar on actual Codex Run 0f0d70a5
+- **EXPECTED**: Requested cost, stop and project ownership remain explicit
+- **ACTUAL**: TerminalSessionNotFoundError; required normal application cleanup
+- **ROOT_CAUSE**: Environment stop routes all logical sessions to ProcessManager instead of their owned CLI Run
+- **FIX_SCOPE**: Route existing authorized stop to owner adapter/Run service; preserve permissions and interrupted result
+- **TESTS**: PENDING
+- **UI_VALIDATION**: PENDING
+- **REGRESSION_RESULT**: PENDING
+- **STATUS**: OPEN
+- **COMMIT**: pending

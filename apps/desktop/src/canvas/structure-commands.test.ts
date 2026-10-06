@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CanvasStructure } from '@nodus/domain'
-import { alignItems, assignFrame, createFrame, distributeItems, moveItems, removeItems, resizeItem, snapPosition, StructuralHistory } from './structure-commands.js'
+import { vacantNodePosition, alignItems, assignFrame, createFrame, distributeItems, moveItems, removeItems, resizeItem, snapPosition, StructuralHistory } from './structure-commands.js'
 
 const fixture = (): CanvasStructure => ({ nodes: [0, 1, 2].map(index => ({ id: `n${index}`, type: 'NOTE', position: { x: index * 400, y: index * 70 }, size: { width: 280, height: 180 }, frameId: null })), frames: [], preferences: { background: 'DOTS', intensity: .35, minimap: true, snap: true } })
 describe('EV3 spatial commands', () => {
@@ -75,5 +75,31 @@ describe('EV3 spatial commands', () => {
     const resized = resizeItem(grouped, 'f', { width: 320, height: 220 })
     expect(resized.frames[0]!.position.x + resized.frames[0]!.size.width).toBeGreaterThanOrEqual(1080)
     expect(resized.nodes[2]!.position).toEqual(fixture().nodes[2]!.position)
+  })
+})
+
+describe('RC sequential node placement', () => {
+  it('keeps repeated additions clear of nodes and frames without moving existing items', () => {
+    let structure = createFrame(fixture(), ['n0','n1'], 'f', 'Context')
+    const existing = JSON.stringify(structure)
+    const initial = structure
+    const size = {width:320,height:220}
+    for (let i=0;i<12;i++) {
+      const position = vacantNodePosition(structure,{x:100,y:100},size)
+      expect(vacantNodePosition(structure,{x:100,y:100},size)).toEqual(position)
+      for (const box of [...structure.nodes,...structure.frames]) expect(position.x+size.width<=box.position.x || box.position.x+box.size.width<=position.x || position.y+size.height<=box.position.y || box.position.y+box.size.height<=position.y).toBe(true)
+      structure={...structure,nodes:[...structure.nodes,{id:'new'+i,type:'NOTE',position,size,frameId:null}]}
+    }
+    expect(JSON.stringify(initial)).toBe(existing)
+    expect(structure.nodes.slice(0,3)).toEqual(initial.nodes)
+    expect(structure.frames).toBe(initial.frames)
+  })
+  it('retains an already free negative viewport origin and permits normal structural undo', () => {
+    const initial=fixture(), origin={x:-2000,y:-500}, size={width:320,height:220}
+    expect(vacantNodePosition(initial,origin,size)).toBe(origin)
+    const history=new StructuralHistory(initial)
+    history.commit({...initial,nodes:[...initial.nodes,{id:'added',type:'NOTE',position:origin,size,frameId:null}]})
+    expect(history.undo()).toEqual(initial)
+    expect(history.redo().nodes.at(-1)?.position).toEqual(origin)
   })
 })

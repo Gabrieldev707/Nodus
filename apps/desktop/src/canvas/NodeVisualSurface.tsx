@@ -66,7 +66,7 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
     let disposeTerminal: (() => void) | undefined
     void import('@xterm/xterm').then(({ Terminal }) => {
       if (disposed || !host.current || !window.nodus?.terminal) return
-      const instance = new Terminal({ convertEol: true, cursorBlink: true, fontFamily: '"JetBrains Mono Variable", monospace', fontSize: 12, scrollback: 10_000, theme: { background: '#00000000', foreground: '#c7c9cf', cursor: '#c7c9cf', selectionBackground: '#61708a66' } })
+      const instance = new Terminal({ convertEol: true, cursorBlink: true, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim() || '"JetBrains Mono Variable", Consolas, monospace', fontSize: 12, scrollback: 10_000, theme: { background: '#00000000', foreground: '#c7c9cf', cursor: '#c7c9cf', selectionBackground: '#61708a66' } })
       terminal.current = instance; instance.open(host.current); instance.write(snapshot.scrollback)
       const input = instance.onData(data => { void window.nodus!.terminal.write({ ...scope, data }).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_input_failed_894ae1"))) })
       const detachOutput = window.nodus.terminal.onOutput(event => { if (event.sessionId === scope.sessionId) instance.write(event.data) })
@@ -95,12 +95,12 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
   }
   if (active !== 'Terminal') return <TruthPanel title={active} text={active === 'Changes' ? t("ui.no_repository_change_is_inferred_from_terminal_output_73bf68") : active === 'Context' ? t("ui.context_is_attached_only_through_an_explicit_handoff_f2d24d") : t("ui.no_execution_profile_is_implied_by_this_shell_session_9ebd01")} />
   return <div className="node-terminal nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
-    <div className="node-terminal__bar"><span>{session ? `${session.status.toLowerCase()} · pid ${session.processId ?? '—'}` : t("ui.no_shell_session_640b8a")}</span><div>
+    <div className="node-terminal__bar"><span>{session ? `${enumLabel(session.status)} · pid ${session.processId ?? '—'}` : t("ui.no_shell_session_640b8a")}</span><div>
       {!live ? <Button variant="secondary" disabled={pending} onClick={() => { const viewport = host.current; const dimensions = terminalDimensions(viewport?.clientWidth ?? 620, viewport?.clientHeight ?? 260); void perform(() => window.nodus!.terminal.start({ projectId, nodeId: id, ...dimensions })) }} type="button">{t("ui.start_e4bb9f")}</Button> : null}
       {scope && live ? <><Button variant="secondary" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.interrupt(scope))} type="button">{t("ui.interrupt_b62523")}</Button><Button variant="destructive" actionIcon="stop" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.stop(scope))} type="button">{t("ui.stop_cae7d5")}</Button></> : null}
     </div></div>
     <div aria-label={t("ui.interactive_terminal_88fe72")} className="node-terminal__viewport" ref={host} />
-    <code className="node-terminal__cwd">{session?.cwd ?? 'Project cwd will be used when started'}</code>
+    <code className="node-terminal__cwd">{session?.cwd ?? t("uc.projectCwd")}</code>
     {error ? <span className="node-visual-error" role="status">{error}</span> : null}
   </div>
 }

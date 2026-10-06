@@ -171,7 +171,7 @@ export class ProcessManager {
     this.createId = options.createId ?? randomUUID
     this.clock = options.clock ?? (() => new Date().toISOString())
     this.maxScrollbackLines = options.maxScrollbackLines ?? 10_000
-    this.maxActiveSessions = options.maxActiveSessions ?? 3
+    this.maxActiveSessions = options.maxActiveSessions ?? 5
     this.shell = options.shell ?? platformShell.shell
     this.shellArgs = options.shellArgs ?? platformShell.args
   }

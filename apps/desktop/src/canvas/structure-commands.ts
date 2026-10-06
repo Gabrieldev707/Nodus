@@ -104,3 +104,18 @@ export class StructuralHistory {
   undo() { const previous = this.past.pop(); if (previous) { this.future.push(this.current); this.current = previous } return this.current }
   redo() { const next = this.future.pop(); if (next) { this.past.push(this.current); this.current = next } return this.current }
 }
+
+/** Find a deterministic free slot; existing geometry and semantic connections stay intact. */
+export function vacantNodePosition(structure: CanvasStructure, origin: Point, size: Box["size"]): Point {
+  const boxes = all(structure)
+  const gap = 24
+  const fits = (point: Point) => boxes.every(box => point.x + size.width + gap <= box.position.x || box.position.x + box.size.width + gap <= point.x || point.y + size.height + gap <= box.position.y || box.position.y + box.size.height + gap <= point.y)
+  if (fits(origin)) return origin
+  for (let ring = 1; ring <= boxes.length + 1; ring++) {
+    for (let row = 0; row <= ring; row++) {
+      const point = { x: origin.x + (ring - row) * (size.width + gap), y: origin.y + row * (size.height + gap) }
+      if (fits(point)) return point
+    }
+  }
+  return { x: Math.max(origin.x, ...boxes.map(box => box.position.x + box.size.width + gap)), y: origin.y }
+}
