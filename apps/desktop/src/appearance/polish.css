@@ -52,7 +52,7 @@ details > summary:hover { color: var(--text); }
 /* Canvas movement is inherited from React Flow; Shift continues to own marquee selection. */
 .canvas-flow-surface .react-flow__pane.draggable { cursor: grab; }
 .canvas-flow-surface[data-panning] .react-flow__pane { cursor: grabbing; }
-.canvas-flow-surface .react-flow__background pattern circle { fill: color-mix(in srgb, var(--border-strong) 70%, var(--canvas)); }
+.canvas-flow-surface .react-flow__background pattern circle { fill: var(--canvas-dot); }
 .canvas-mode-tools .segmented-control { padding: 3px; }
 .canvas-actionbar, .canvas-workspace .canvas-toolbar { box-shadow: 0 2px 8px rgb(0 0 0 / 8%); border-color: var(--border); }
 .canvas-toolbar button.ui-button { font-size: var(--type-body); }
@@ -130,3 +130,48 @@ button.files-focus__file.ui-button { justify-content: flex-start; border: 0; bac
  .library-filters label { min-width: 0; }
  .executor-card-grid { gap: var(--space-2); }
 }
+
+/* Human review: shared compact material, applied only to floating controls. */
+:root { --material-surface: color-mix(in srgb, var(--surface) 92%, transparent); }
+.canvas-mode-tools .segmented-control, .canvas-spatial-tools, .canvas-structure-tools, .canvas-workspace .canvas-toolbar, .path-controls {
+ background: var(--material-surface); backdrop-filter: blur(10px); border: 1px solid var(--border); box-shadow: 0 3px 12px rgb(0 0 0 / 10%);
+}
+.navigation-dialog, .appearance-dialog, .quick-look { background: color-mix(in srgb, var(--surface) 97%, transparent); }
+.navigation-dialog > header { position: sticky; top: calc(-1 * var(--space-6)); z-index: 2; background: var(--surface); padding-top: var(--space-2); }
+.navigation-dialog > header h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.appearance-header > div { flex: 1; min-width: 0; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea { padding: var(--space-2) var(--space-3); min-width: 0; }
+input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
+.focus-mode__header { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: var(--space-3); }
+.focus-mode__identity { min-width: 0; justify-self: center; }
+.focus-mode__identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.files-focus > button.ui-button { justify-self: start; width: auto; }
+.files-focus > label { max-width: 720px; }
+.files-focus > p { margin-block: 0; color: var(--text-muted); font-size: var(--type-meta); }
+.focus-mode__node-surface .node-terminal { border: 1px solid #363b45; border-radius: var(--radius-surface); background: #181c23; overflow: hidden; }
+.focus-mode__node-surface .node-terminal__bar { padding: 10px 12px; font-size: 12px; background: #20252e; color: #d4dae4; flex-wrap: wrap; }
+.focus-mode__node-surface .node-terminal__bar button { min-height: var(--control-small); font: var(--type-meta)/var(--line-body) var(--font-ui); }
+.focus-mode__node-surface .node-terminal__cwd { padding: 8px 12px; font-size: 11px; color: #c0c9d7; }
+.node-terminal__viewport .xterm-viewport { scrollbar-color: #566174 #181c23; }
+@media(max-width:760px) { .focus-mode__header { grid-template-columns: minmax(0,1fr) auto; } .focus-mode__header > button:last-child { grid-column: 2; grid-row: 2; } .focus-mode__identity { grid-column:1; grid-row:2; justify-self:start; } }
+@media(prefers-reduced-transparency:reduce) { .canvas-spatial-tools, .canvas-mode-tools .segmented-control, .canvas-structure-tools, .canvas-workspace .canvas-toolbar, .path-controls { background:var(--surface); backdrop-filter:none; } }
+
+.github-view .connection-provider-title > svg { width:24px; height:24px; flex:none; }
+.github-view code { overflow-wrap:anywhere; }
+.github-facts { display:grid; gap:var(--space-3); }
+.github-facts dt { color:var(--text-muted); }
+.github-facts dd { margin:0; overflow-wrap:anywhere; }
+.connection-limitation { max-width:80ch; color:var(--text-secondary); line-height:var(--line-body); }
+.execution-config-summary { display:flex; flex-wrap:wrap; gap:var(--space-1); padding:var(--space-3); border:1px solid var(--border); border-radius:var(--radius-control); background:var(--surface-secondary); }
+
+.permission-trust-intro { border-left:3px solid var(--path-blue); padding-left:var(--space-3); }
+.permission-duration { color:var(--text-muted); font-size:var(--type-meta); }
+.notification-destination { color:var(--text-secondary); }
+.history-toolbar { flex-wrap:wrap; }
+.history-toolbar > div { flex:1 1 300px; }
+.history-purpose { max-width:90ch; color:var(--text-secondary); }
+
+.notification-provenance { width:100%; font-size:var(--type-meta); overflow-wrap:anywhere; }
+
+/* The renderer layer must not cover the zoom-aware SVG paper beneath nodes. */
+.canvas-flow-surface .react-flow__renderer { background: transparent; }

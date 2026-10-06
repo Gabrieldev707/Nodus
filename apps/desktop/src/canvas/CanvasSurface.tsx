@@ -11,7 +11,7 @@ import { SemanticEdge } from './SemanticEdge.js'
 import { useEditor, useEditorSlice } from './EditorContext.js'
 import type { EditorNode } from './editor-store.js'
 import type { NodusFlowEdge } from './canvas-model.js'
-import { backgroundGridGap } from './background-grid.js'
+import { backgroundGridGap, backgroundDotSize } from './background-grid.js'
 import { CanvasMinimap } from './CanvasMinimap.js'
 import { NODUS_SOURCE_DRAG_TYPE, parseSourceDrag } from '../context/source-model.js'
 import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
@@ -31,8 +31,9 @@ function Guides() {
 }
 const BackgroundLayer = memo(function BackgroundLayer() {
   const preferences = useEditorSlice(state => state.preferences)
-  const gap = useStore(state => backgroundGridGap(state.transform[2]))
-  return <>{preferences.background !== 'PLAIN' ? <Background variant={preferences.background === 'GRID' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={gap} size={.8} style={{ opacity: preferences.intensity }} /> : null}{preferences.minimap ? <CanvasMinimap /> : null}<Guides /></>
+  const zoom = useStore(state => state.transform[2])
+  const gap = backgroundGridGap(zoom)
+  return <>{preferences.background !== 'PLAIN' ? <Background variant={preferences.background === 'GRID' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={gap} size={backgroundDotSize(zoom)} style={{ opacity: preferences.intensity }} /> : null}{preferences.minimap ? <CanvasMinimap /> : null}<Guides /></>
 })
 /** Only this application component subscribes to whole geometry arrays. */
 export const CanvasSurface = memo(function CanvasSurface({ projectId, initialViewport, onViewport, onInspect, flush }: { projectId: string; initialViewport: Viewport | null; onViewport: (viewport: Viewport) => void; onInspect: (id: string | null) => void; flush: () => Promise<void> }) {
@@ -161,7 +162,7 @@ function NodeActionsMenu({ menuRef, editor, editing, spatial, onInspect }: { men
 
   const [menuNode, setMenuNode] = useState<string | null>(null)
   useImperativeHandle(menuRef, () => ({ open: setMenuNode }), [])
-  return menuNode ? <NavigationDialog size="S" family="canvas" title={t("ui.node_actions_b2830b")} onClose={() => setMenuNode(null)}><Button variant="secondary" type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>{t("ui.enter_focus_mode_196daf")}</Button><Button variant="secondary" type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>{t("ui.quick_look_371e34")}</Button><Button variant="destructive" type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? t("ui.remove_from_favorites_33fb0d") : t("ui.add_to_favorites_2461cf")}</Button><Button variant="secondary" type="button" onClick={() => { onInspect(menuNode); setMenuNode(null) }}>{t("ui.inspect_node_f1414b")}</Button><Button variant="secondary" actionIcon="connect" type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>{t("ui.connect_from_this_node_77e40b")}</Button></NavigationDialog> : null
+  return menuNode ? <NavigationDialog size="S" family="canvas" title={t("ui.node_actions_b2830b")} onClose={() => setMenuNode(null)}><Button variant="secondary" type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>{t("ui.enter_focus_mode_196daf")}</Button><Button variant="secondary" type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>{t("ui.quick_look_371e34")}</Button><Button variant="ghost" type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? t("ui.remove_from_favorites_33fb0d") : t("ui.add_to_favorites_2461cf")}</Button><Button variant="secondary" type="button" onClick={() => { onInspect(menuNode); setMenuNode(null) }}>{t("ui.inspect_node_f1414b")}</Button><Button variant="secondary" actionIcon="connect" type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>{t("ui.connect_from_this_node_77e40b")}</Button></NavigationDialog> : null
 }
 
 function DestinationDialog({ source, projectId, position, flush, onClose }: { source: string; projectId: string; position: { x: number; y: number }; flush: () => Promise<void>; onClose: () => void }) {

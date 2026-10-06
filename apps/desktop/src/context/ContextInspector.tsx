@@ -323,7 +323,8 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
         <div><dt>{t("ui.bytes_4d8000")}</dt><dd>{preview.snapshot.metrics.bytes.toLocaleString()}</dd></div>
         <div><dt>{t("ui.estimated_tokens_4db775")}</dt><dd>{preview.snapshot.metrics.estimatedTokens.toLocaleString()}</dd></div>
         <div><dt>{t("ui.executor_bb1867")}</dt><dd>{preview.executionConfig.executorId}</dd></div>
-        <div><dt>{t("ui.model_5e2c61")}</dt><dd>{preview.executionConfig.model ?? 'Provider default'}</dd></div>
+        <div><dt>{t("ui.model_5e2c61")}</dt><dd>{preview.executionConfig.executorId === 'shell' ? t('uc.notApplicable') : preview.executionConfig.model ?? t('uc.cliUnreported')}</dd></div>
+        <div><dt>{t("ui.reasoning_d8211e")}</dt><dd>{preview.executionConfig.executorId === 'shell' ? t('uc.notApplicable') : preview.executionConfig.reasoningMode ? enumLabel(preview.executionConfig.reasoningMode) : t('uc.effortUnreported')}</dd></div>
         <div><dt>{t("ui.advance_775988")}</dt><dd>{preview.advancePolicy === 'ON_SUCCESS' ? t("ui.on_success_same_frozen_sources_902738") : t("ui.manual_b0b9fe")}</dd></div>
       </dl>
       <ul>{preview.warnings.map(warning => <li key={warning}>{warning}</li>)}</ul>

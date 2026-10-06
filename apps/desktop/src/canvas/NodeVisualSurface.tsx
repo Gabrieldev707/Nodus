@@ -66,7 +66,7 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
     let disposeTerminal: (() => void) | undefined
     void import('@xterm/xterm').then(({ Terminal }) => {
       if (disposed || !host.current || !window.nodus?.terminal) return
-      const instance = new Terminal({ convertEol: true, cursorBlink: true, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim() || '"JetBrains Mono Variable", Consolas, monospace', fontSize: 12, scrollback: 10_000, theme: { background: '#00000000', foreground: '#c7c9cf', cursor: '#c7c9cf', selectionBackground: '#61708a66' } })
+      const instance = new Terminal({ convertEol: true, cursorBlink: true, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim() || '"JetBrains Mono Variable", Consolas, monospace', fontSize: 12, scrollback: 10_000, theme: { background: '#00000000', foreground: '#c7c9cf', cursor: '#60a5fa', selectionBackground: '#60a5fa44' } })
       terminal.current = instance; instance.open(host.current); instance.write(snapshot.scrollback)
       const input = instance.onData(data => { void window.nodus!.terminal.write({ ...scope, data }).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_input_failed_894ae1"))) })
       const detachOutput = window.nodus.terminal.onOutput(event => { if (event.sessionId === scope.sessionId) instance.write(event.data) })
@@ -119,7 +119,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const [provider, setProvider] = useState(initialDraft?.providerId || configuredProvider || 'manual')
   const [sourceReceipt, setSourceReceipt] = useState<string | null>(null)
   const [selection, setSelection] = useState(initialDraft?.selection ?? '')
-  const [instruction, setInstruction] = useState(initialDraft?.instruction ?? 'Use this explicit conversation selection as context.')
+  const [instruction, setInstruction] = useState(initialDraft?.instruction ?? t('hp.conversationInstruction'))
   const [destinationId, setDestinationId] = useState(initialDraft?.destinationId ?? destinations[0]?.id ?? '')
   const [receipt, setReceipt] = useState<string | null>(null)
   const [capturedHandoff, setCapturedHandoff] = useState<Handoff | null>(null)

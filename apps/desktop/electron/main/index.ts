@@ -42,7 +42,7 @@ import { registerEv12Ipc } from './ev12-ipc.js'
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url))
 const preloadPath = join(currentDirectory, '..', 'preload', 'index.cjs')
-const brandIconPath = join(currentDirectory, '..', '..', 'dist', 'brand', 'nodus-icon-256.png')
+const brandIconPath = join(currentDirectory, '..', '..', 'dist', 'brand', 'nodus-icon-light-256.png')
 const rendererPath = join(currentDirectory, '..', '..', 'dist', 'index.html')
 const developmentUrl = app.isPackaged ? undefined : process.env['VITE_DEV_SERVER_URL']
 const applicationOrigin = developmentUrl ? new URL(developmentUrl).origin : pathToFileURL(rendererPath).href
