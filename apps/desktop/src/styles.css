@@ -258,6 +258,10 @@ button:focus-visible { outline: var(--focus-width) solid var(--text); outline-of
 .browser-actions button { display: flex; gap: var(--space-1); align-items: center; padding: var(--space-2); color: var(--text); background: var(--canvas); border: var(--border-width) solid var(--border); border-radius: var(--radius-control); font-size: var(--type-meta); }
 .browser-provenance, .browser-observation { overflow-wrap: anywhere; color: var(--text-secondary); font-size: var(--type-meta); }
 .browser-observation { display: grid; gap: var(--space-2); }
+.browser-observation > header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.browser-observation > header > span { display: grid; gap: var(--space-1); flex: 1 1 12rem; min-width: 0; }
+.browser-observation__meta { display: grid; gap: var(--space-1); min-width: 0; }
+.browser-observation__meta code, .browser-observation__meta time { overflow-wrap: anywhere; }
 .browser-observation h3 { margin: var(--space-3) 0 0; color: var(--text); font-size: var(--type-meta); }
 .browser-observation pre { max-height: 280px; padding: var(--space-2); overflow: auto; white-space: pre-wrap; background: var(--canvas); border: var(--border-width) solid var(--border); border-radius: var(--radius-control); }
 .handoff-receipt { display: grid; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--type-meta); }

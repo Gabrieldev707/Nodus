@@ -50,4 +50,8 @@ describe('interface locale boundary', () => {
     expect(plural('counts.filesChanged', 0)).toBe('0 files changed')
     expect(formatMessage('settings.version', { version: '0.0.1' })).toContain('0.0.1')
   })
+  it('keeps the product catalogs free of Unicode replacement characters and accidental control characters', () => {
+    for (const [locale, catalog] of Object.entries({ en, pt })) for (const [key, value] of Object.entries(catalog)) { expect([...value].some(char => { const code = char.codePointAt(0)!; return code === 0xfffd || code < 32 && ![9,10,13].includes(code) }), locale + ':' + key).toBe(false) }
+    expect(formatMessage('uc.builderNext', {}, 'pt-BR')).toContain('Aplicar um Path não o executa')
+  })
 })

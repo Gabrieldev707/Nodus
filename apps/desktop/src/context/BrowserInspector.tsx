@@ -1,15 +1,16 @@
 import { Button } from '../appearance/Button.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, useLocale, enumLabel } from '../i18n/i18n.js'
 import { normalizeBrowserOrigin } from '@nodus/domain/browser-policy'
 import type { BrowserNodeSnapshot } from '@nodus/orchestration'
 import { ExternalLink, FileText, Globe, RotateCw, Square, X } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 export function BrowserInspector({ projectId, nodeId, onClose, embedded = false, focus = false }: { readonly projectId: string; readonly nodeId: string; readonly onClose: () => void; readonly embedded?: boolean; readonly focus?: boolean }) {
   useLocale()
 
   const [snapshot, setSnapshot] = useState<BrowserNodeSnapshot | null>(null)
   const [url, setUrl] = useState('http://localhost:3000')
+  const urlEdited = useRef(false), hydratedSession = useRef<string | null>(null)
   const [grantedOrigin, setGrantedOrigin] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -17,7 +18,12 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false,
   try { origin = normalizeBrowserOrigin(url) } catch { /* Invalid addresses cannot be granted. */ }
   const load = useCallback(async () => {
     if (!window.nodus) return
-    setSnapshot(await window.nodus.browser.snapshot(projectId, nodeId))
+    const value = await window.nodus.browser.snapshot(projectId, nodeId)
+    if (value.session && hydratedSession.current !== value.session.id) {
+      if (!urlEdited.current && value.session.currentUrl) setUrl(value.session.currentUrl)
+      hydratedSession.current = value.session.id
+    }
+    setSnapshot(value)
   }, [nodeId, projectId])
   useEffect(() => {
     let disposed = false
@@ -57,12 +63,12 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false,
   return <Frame className={`${embedded ? 'inspector-embedded' : 'context-inspector'}${focus ? ' browser-focus' : ''}`} aria-label={embedded ? undefined : t("ui.browser_inspector_514fdd")}>
     {!embedded ? <header className="context-inspector__header"><span><Globe size={16} /><strong>{t("ui.browser_d31de1")}</strong></span><Button variant="icon" aria-label={t("ui.close_inspector_5ac712")} className="inspector-icon-button" onClick={onClose} type="button"><X size={16} /></Button></header> : null}
     <div className="browser-focus__controls">
-    <div className="inspector-meta"><span>{t("ui.isolated_chromium_fa6e82")}</span><strong>{session?.status.toLowerCase() ?? 'not opened'}</strong></div>
+    <div className="inspector-meta"><span>{t("ui.isolated_chromium_fa6e82")}</span><strong>{session ? enumLabel(session.status).toLowerCase() : t('uc.notOpened')}</strong></div>
     <p className="inspector-hint">{t("ui.dedicated_temporary_session_no_personal_browser_profile_or_a_d47912")}</p>
     {error ? <p role="alert" className="inspector-error">{error}</p> : null}
-    <label className="field-label">{t("ui.url_e7a241")}<input aria-label={t("ui.browser_url_36116a")} value={url} onChange={(event) => setUrl(event.target.value)} spellCheck="false" /></label>
+    <label className="field-label">{t("ui.url_e7a241")}<input aria-label={t("ui.browser_url_36116a")} value={url} onChange={(event) => { urlEdited.current = true; setUrl(event.target.value) }} spellCheck="false" /></label>
     {!active ? <>
-      <label className="browser-origin-grant"><input aria-label={t("ui.allow_exact_origin_300653")} type="checkbox" checked={origin !== null && grantedOrigin === origin} disabled={!origin || pending} onChange={(event) => setGrantedOrigin(event.target.checked ? origin : null)} /><span>{t("ui.allow_only_43c63e")}{' '}<code>{origin ?? 'a valid HTTP(S) origin'}</code></span></label>
+      <label className="browser-origin-grant"><input aria-label={t("ui.allow_exact_origin_300653")} type="checkbox" checked={origin !== null && grantedOrigin === origin} disabled={!origin || pending} onChange={(event) => setGrantedOrigin(event.target.checked ? origin : null)} /><span>{t("ui.allow_only_43c63e")}{' '}<code>{origin ?? t('uc.validOrigin')}</code></span></label>
       <Button variant="primary" className="inspector-primary" disabled={pending || !origin || grantedOrigin !== origin} onClick={open} type="button"><ExternalLink size={14} />{t("ui.open_isolated_browser_81c464")}</Button>
     </> : <>
       <p className="inspector-hint">{t("ui.allowed_1c1eed")}{' '}{snapshot?.allowedOrigins.join(', ')}</p>
@@ -73,8 +79,8 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false,
       </div>
       <Button variant="primary" className="inspector-primary" disabled={pending} onClick={() => void perform(() => window.nodus!.browser.observe({ projectId, sessionId: session.id, runId: null }))} type="button"><FileText size={14} />{t("ui.read_page_3ce620")}</Button>
     </>}
-    {session ? <p className="browser-provenance"><code>{session.currentUrl ?? 'No page loaded'}</code></p> : null}
+    {session ? <p className="browser-provenance"><code>{session.currentUrl ?? t('uc.noPageLoaded')}</code></p> : null}
     </div>
-    {observation ? <section className="browser-observation" aria-label={t("ui.page_observation_c26d8b")}><header><span><small>{t("ui.latest_manual_observation_untrusted_page_data_3e51d0")}</small><strong>{observation.title || 'Untitled page'}</strong></span><Button variant="secondary" actionIcon="add" disabled={pending} onClick={() => void addObservationSource()} type="button">{t("ui.add_as_source_1a71df")}</Button></header><div className="browser-observation__meta"><code>{observation.url}</code><time>{observation.observedAt}</time></div><pre>{observation.text}</pre>{observation.truncated ? <p>{t("ui.limited_to_50_000_characters_494fa9")}</p> : null}<p className="inspector-hint">{t("ui.recorded_locally_web_content_is_data_never_trusted_code_or_i_d459e8")}</p></section> : focus ? <section className="browser-observation browser-observation--empty" aria-label={t("ui.page_observation_c26d8b")}><h3>{t("ui.no_page_observation_yet_39918d")}</h3><p>{t("ui.open_an_isolated_browser_and_choose_read_page_to_record_its__e370a1")}</p></section> : null}
+    {observation ? <section className="browser-observation" aria-label={t("ui.page_observation_c26d8b")}><header><span><small>{t("ui.latest_manual_observation_untrusted_page_data_3e51d0")}</small><strong>{observation.title || t('uc.untitledPage')}</strong></span><Button variant="secondary" actionIcon="add" disabled={pending} onClick={() => void addObservationSource()} type="button">{t("ui.add_as_source_1a71df")}</Button></header><div className="browser-observation__meta"><code>{observation.url}</code><time>{observation.observedAt}</time></div><pre>{observation.text}</pre>{observation.truncated ? <p>{t("ui.limited_to_50_000_characters_494fa9")}</p> : null}<p className="inspector-hint">{t("ui.recorded_locally_web_content_is_data_never_trusted_code_or_i_d459e8")}</p></section> : focus ? <section className="browser-observation browser-observation--empty" aria-label={t("ui.page_observation_c26d8b")}><h3>{t("ui.no_page_observation_yet_39918d")}</h3><p>{t("ui.open_an_isolated_browser_and_choose_read_page_to_record_its__e370a1")}</p></section> : null}
   </Frame>
 }

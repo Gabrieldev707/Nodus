@@ -227,7 +227,7 @@ export function App() {
       </section>
     </main>
     {dialog === 'history-settings' ? <NavigationDialog size="M" family="history" title={t("ui.history_capture_settings_47e2ea")} onClose={close}><CapturePolicyControl /></NavigationDialog> : null}
-    {builder && project ? <StartBuilder projectId={project.id} initialBlueprint={builder.blueprint} beforePreview={navigation.flush} onApplied={async () => { window.dispatchEvent(new CustomEvent('nodus:canvas-persisted')); setView('canvas') }} onClose={() => setBuilder(null)} /> : null}
+    {builder && project ? <StartBuilder projectId={project.id} initialBlueprint={builder.blueprint} beforePreview={navigation.flush} onApplied={async path => { window.dispatchEvent(new CustomEvent('nodus:canvas-persisted', { detail: { projectId: project.id, createdPathId: path.id } })); setView('canvas') }} onClose={() => setBuilder(null)} /> : null}
     {dialog === 'appearance' ? <AppearanceSettings settings={appearance.settings} onChange={appearance.update} error={appearance.error} onClose={close} onSearch={() => setDialog('settings-search')} /> : null}
     {dialog === 'commands' || dialog === 'settings-search' ? <CommandDialog registry={registry} settingsOnly={dialog === 'settings-search'} onClose={close} onRun={id => { close(); execute(id) }} /> : null}
     {dialog === 'profile' && navigation.snapshot ? <ProfileDialog profile={navigation.snapshot.preferences.profile} onClose={close} onSave={async profile => { if (await navigation.preferences({ profile })) close() }} /> : null}

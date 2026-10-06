@@ -68,7 +68,7 @@ function FileTree({ entries, pending, onToggle }: {
         <label className="file-entry">
           <input checked={entry.selected} disabled={pending !== null} onChange={() => onToggle(entry)} type="checkbox" />
           <File size={14} /><span>{entry.name}</span>
-          {entry.gitStatus !== 'CLEAN' ? <small>{entry.gitStatus.toLowerCase()}</small> : null}
+          {entry.gitStatus !== 'CLEAN' ? <small>{enumLabel(entry.gitStatus).toLowerCase()}</small> : null}
         </label>
       )}
     </li>
@@ -107,7 +107,7 @@ function FocusFileTree({ entries, depth, activePath, pending, onActivate, onTogg
 
   return <ul className="files-focus__tree-list">{entries.map(entry => <li key={entry.path}>
     {entry.kind === 'DIRECTORY' ? <FocusDirectory entry={entry} depth={depth} activePath={activePath} pending={pending} onActivate={onActivate} onToggle={onToggle} /> : <div className="files-focus__row" data-active={entry.path === activePath}>
-      <Button variant="secondary" className="files-focus__file" type="button" aria-current={entry.path === activePath ? 'true' : undefined} title={entry.path} onClick={() => onActivate(entry.path)}><File size={15} /><span>{entry.name}</span>{entry.gitStatus !== 'CLEAN' ? <small>{entry.gitStatus.toLowerCase()}</small> : null}</Button>
+      <Button variant="secondary" className="files-focus__file" type="button" aria-current={entry.path === activePath ? 'true' : undefined} title={entry.path} onClick={() => onActivate(entry.path)}><File size={15} /><span>{entry.name}</span>{entry.gitStatus !== 'CLEAN' ? <small>{enumLabel(entry.gitStatus).toLowerCase()}</small> : null}</Button>
       <label title={t("ui.include_this_file_as_a_source_618fc6")}><input aria-label={t("ui.use_value_as_source_c88793", { value0: entry.path })} checked={entry.selected} disabled={pending !== null} onChange={() => onToggle(entry)} type="checkbox" /><span>{t("ui.source_0e570c")}</span></label>
     </div>}
   </li>)}</ul>
@@ -180,7 +180,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
       <div className="files-focus__workspace">
         <nav aria-label={t("ui.workspace_files_bb2e2d")} className="files-focus__tree">{loading ? <p role="status">{t("uc.loadingFiles")}</p> : entries.length ? <FocusFileTree entries={entries} depth={0} activePath={activeFile?.path ?? null} pending={pending} onActivate={activate} onToggle={(entry) => void toggle(entry)} /> : <p className="inspector-empty">{t("ui.no_files_available_in_this_workspace_865b8b")}</p>}</nav>
         <section className="files-focus__detail" aria-label={t("ui.selected_file_2d7ad2")}>{activeFile ? <>
-          <header><span><File size={18} /><strong title={activeFile.path}>{activeFile.name}</strong></span><small>{activeFile.gitStatus.toLowerCase()}</small></header>
+          <header><span><File size={18} /><strong title={activeFile.path}>{activeFile.name}</strong></span><small>{enumLabel(activeFile.gitStatus).toLowerCase()}</small></header>
           <p className="files-focus__path" title={activeFile.path}>{activeFile.path}</p>
           <p>{activeFile.selected ? t("ui.selected_as_a_source_review_sources_and_handoff_below_before_f57ef7") : t("ui.viewing_does_not_select_or_send_this_file_90d540")}</p>
           <Button variant="secondary" type="button" disabled={previewPending} onClick={() => void loadPreview()}>{previewPending ? t("ui.loading_file_0e2f1a") : t("ui.view_text_code_0c918f")}</Button><Button variant="ghost" actionIcon="preview" type="button" disabled={previewPending} onClick={() => void loadPreview(activeFile.path, 'diff')}>{t("ui.view_git_diff_6b7013")}</Button><Button variant={activeFile.selected ? 'ghost' : 'secondary'} type="button" disabled={pending !== null} onClick={() => void toggle(activeFile)}>{activeFile.selected ? t("ui.remove_from_handoff_selection_c755d8") : t("ui.add_to_handoff_selection_845e85")}</Button>
@@ -486,7 +486,7 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
     <section className="diagram-section"><header><h3>{t("ui.elements_e1ff7a")}</h3><Button variant="secondary" onClick={addElement} type="button"><Plus size={14} />{t("ui.add_9fd728")}</Button></header>
       {elements.map((element, index) => <div className="diagram-row" key={element.id}>
         <select aria-label={t("ui.value_kind_77d403", { value0: element.id })} onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, kind: event.target.value as DiagramElement['kind'] } : item))} value={element.kind}>
-          {diagramKindOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+          {diagramKindOptions.map(option => <option key={option.value} value={option.value}>{enumLabel(option.value)}</option>)}
         </select>
         <input aria-label={t("ui.value_label_82fe43", { value0: element.id })} onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item))} value={element.label} />
         <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: element.id })} onClick={() => { setElements((items) => items.filter((item) => item.id !== element.id)); setEdges((items) => items.filter((edge) => edge.sourceId !== element.id && edge.targetId !== element.id)) }} type="button"><Trash2 size={13} /></Button>

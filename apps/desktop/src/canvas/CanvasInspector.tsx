@@ -1,5 +1,5 @@
 import { Button } from '../appearance/Button.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, useLocale, productLabel } from '../i18n/i18n.js'
 import { Pin, X } from 'lucide-react'
 import type { Connection } from '@nodus/domain'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -117,7 +117,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
       </> : edge ? <ConnectionSettings key={edge.id} projectId={projectId} edgeId={edge.id} /> : node ? <>
         <div className="inspector-summary"><StatusLabel value={runtime?.status ?? (node.type === 'nodus' ? node.data.operationalStatus : 'Visual group')} /><details className="inspector-technical"><summary>{t("ui.geometry_fa9da5")}</summary><dl className="inspector-properties"><dt>{t("ui.position_6d031a")}</dt><dd>{Math.round(node.position.x)}, {Math.round(node.position.y)}</dd><dt>{t("ui.size_1af851")}</dt><dd>{Math.round(node.width ?? 0)} {t("ui._8db71e")}{' '}{Math.round(node.height ?? 0)}</dd></dl></details></div>
         {node.type === 'nodus' ? <>
-          <p className="inspector-hint">{node.data.detail}</p>
+          <p className="inspector-hint">{productLabel(node.data.detail)}</p>
           {nodeType === 'BROWSER' ? <BrowserInspector key={`context:${node.id}`} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? <ContextInspector key={`context:${node.id}`} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} /> : <>
             <section className="inspector-section"><h3>{t("ui.execution_permissions_19b553")}</h3><p className="inspector-hint">{nodeType === 'TERMINAL' ? t("ui.local_execution_session_opening_this_inspector_does_not_star_1364c1") : t("ui.discussion_context_opening_this_inspector_does_not_dispatch__772247")}</p><p className="inspector-hint">{t("ui.executor_and_profile_assignments_are_not_available_in_this_c_809370")}</p></section>
             <ContextHandoff key={node.id} availableDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} nodeId={node.id} />
