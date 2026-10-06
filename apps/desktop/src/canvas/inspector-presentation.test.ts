@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { inspectorPresentation } from './inspector-presentation.js'
+import { inspectorPresentation, inspectorTarget } from './inspector-presentation.js'
 
 describe('EV13-B Canvas-protecting Inspector', () => {
   it.each([
@@ -46,5 +46,16 @@ describe('EV13-B Canvas-protecting Inspector', () => {
       expect(presentation.reservesCanvas).toBe(false)
     }
     expect(inspectorPresentation(960, Number.NaN).width).toBe(340)
+  })
+})
+
+describe('Inspector identity recovery', () => {
+  it('opens the selected node instead of an unrelated remembered node', () => {
+    expect(inspectorTarget(['files'], 'note', ['files', 'note'])).toBe('files')
+  })
+  it('ignores deleted selections, recovers only a valid remembered identity, and otherwise clears', () => {
+    expect(inspectorTarget(['deleted', 'terminal'], 'note', ['terminal', 'note'])).toBe('terminal')
+    expect(inspectorTarget(['deleted'], 'note', ['note'])).toBe('note')
+    expect(inspectorTarget(['deleted'], 'deleted', ['note'])).toBeNull()
   })
 })

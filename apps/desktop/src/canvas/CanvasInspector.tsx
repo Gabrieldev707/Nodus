@@ -77,15 +77,17 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
     const flow = getCanvasFlow(editor)
     const previousViewport = flow?.getViewport() ?? null
     const workspace = panel.current?.closest<HTMLElement>('.canvas-workspace') ?? null
+    let disposed = false
     const restoreNodeFocus = document.activeElement instanceof Element && Boolean(document.activeElement.closest('.react-flow__node'))
     const selectedNode = editor.store.getState().nodes.find(candidate => candidate.id === id)
     if (flow && selectedNode) {
       const zoom = flow.getViewport().zoom
       void flow.fitView({ nodes: [selectedNode], padding: .45, minZoom: zoom, maxZoom: zoom, duration: 0 }).then(() => {
-        if (restoreNodeFocus) workspace?.querySelector<HTMLElement>(`.react-flow__node[data-id="${id}"]`)?.focus({ preventScroll: true })
+        if (!disposed && restoreNodeFocus) workspace?.querySelector<HTMLElement>(`.react-flow__node[data-id="${id}"]`)?.focus({ preventScroll: true })
       })
     }
     return () => {
+      disposed = true
       if (flow && previousViewport) void flow.setViewport(previousViewport, { duration: 0 })
     }
   }, [editor, id, presentation.reservesCanvas])
@@ -104,7 +106,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
       onPointerUp={event => { finishResize(); if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={finishResize}
       onKeyDown={event => { if (presentation.reservesCanvas && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) { event.preventDefault(); resize(presentation.width + (event.key === 'ArrowLeft' ? 20 : -20)) } }} />
     <header className="canvas-inspector__header"><div><small>{multi ? t("ui.selection_ca4067") : edge ? t("ui.connection_639a40") : nodeType?.toLowerCase() ?? 'Frame'}</small><strong>{title}</strong></div><Button variant="ghost" type="button" className="inspector-icon-button" aria-label={pinned ? t("ui.unpin_inspector_660c46") : t("ui.pin_inspector_32a51a")} aria-pressed={pinned} onClick={() => editor.store.setState({ inspectorPinned: !pinned })}><Pin size={16} /></Button><Button variant="icon" type="button" className="inspector-icon-button" aria-label={t("ui.close_inspector_5ac712")} onClick={onClose}><X size={16} /></Button></header>
-    <div className="canvas-inspector__body">
+    <div className="canvas-inspector__body" key={`${projectId}:${id}:${multi ? "selection" : nodeType ?? "connection"}`} data-inspector-node-id={id}>
       {multi ? <>
         <p className="inspector-hint">{editable ? t("ui.arrange_the_selected_visual_items_1e8afe") : t("ui.switch_to_edit_mode_to_arrange_this_selection_8f61c3")}</p>
         <section className="inspector-section"><h3>{t("ui.align_b1b1b4")}</h3><div className="inspector-command-grid">{['left', 'center', 'right', 'top', 'middle', 'bottom'].map(value => <Button variant="secondary" type="button" key={value} disabled={!editable} onClick={() => editor.runCommand(`canvas.align.${value}`)}>{t("ui.align_value_4015b3", { value0: value })}</Button>)}</div></section>
@@ -116,11 +118,11 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
         <div className="inspector-summary"><StatusLabel value={runtime?.status ?? (node.type === 'nodus' ? node.data.operationalStatus : 'Visual group')} /><details className="inspector-technical"><summary>{t("ui.geometry_fa9da5")}</summary><dl className="inspector-properties"><dt>{t("ui.position_6d031a")}</dt><dd>{Math.round(node.position.x)}, {Math.round(node.position.y)}</dd><dt>{t("ui.size_1af851")}</dt><dd>{Math.round(node.width ?? 0)} {t("ui._8db71e")}{' '}{Math.round(node.height ?? 0)}</dd></dl></details></div>
         {node.type === 'nodus' ? <>
           <p className="inspector-hint">{node.data.detail}</p>
-          {nodeType === 'BROWSER' ? <BrowserInspector key={node.id} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? <ContextInspector key={node.id} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} /> : <>
+          {nodeType === 'BROWSER' ? <BrowserInspector key={`context:${node.id}`} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? <ContextInspector key={`context:${node.id}`} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} /> : <>
             <section className="inspector-section"><h3>{t("ui.execution_permissions_19b553")}</h3><p className="inspector-hint">{nodeType === 'TERMINAL' ? t("ui.local_execution_session_opening_this_inspector_does_not_star_1364c1") : t("ui.discussion_context_opening_this_inspector_does_not_dispatch__772247")}</p><p className="inspector-hint">{t("ui.executor_and_profile_assignments_are_not_available_in_this_c_809370")}</p></section>
             <ContextHandoff key={node.id} availableDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} nodeId={node.id} />
           </>}
-          <NodeConnections key={node.id} projectId={projectId} nodeId={node.id} flush={flush} />
+          <NodeConnections key={`connections:${node.id}`} projectId={projectId} nodeId={node.id} flush={flush} />
         </> : <p className="inspector-hint">{t("ui.frame_groups_visual_items_move_and_resize_it_in_edit_mode_97351e")}</p>}
         <details className="inspector-section"><summary>{t("ui.metadata_9eddf5")}</summary><dl className="inspector-properties"><dt>{t("ui.node_id_692e6b")}</dt><dd>{node.id}</dd><dt>{t("ui.project_985959")}</dt><dd>{projectId}</dd></dl></details>
       </> : null}

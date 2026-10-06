@@ -1,5 +1,6 @@
 import { execFile, spawn } from 'node:child_process'
 import { dirname, join } from 'node:path'
+import { StringDecoder } from 'node:string_decoder'
 import { promisify } from 'node:util'
 
 import type { AvailabilityResult, RunExecutionAdapter, RunExecutionEvent, RunExecutionInput } from './execution-adapter.js'
@@ -65,11 +66,15 @@ const nodeProcessFactory: CliProcessFactory = {
     return {
       pid: child.pid ?? -1,
       onOutput(listener) {
-        const stdout = (chunk: Buffer) => listener(chunk.toString('utf8'), 'stdout')
-        const stderr = (chunk: Buffer) => listener(chunk.toString('utf8'), 'stderr')
+        const outDecoder = new StringDecoder('utf8'), errDecoder = new StringDecoder('utf8')
+        const stdout = (chunk: Buffer) => { const text = outDecoder.write(chunk); if (text) listener(text, 'stdout') }
+        const stderr = (chunk: Buffer) => { const text = errDecoder.write(chunk); if (text) listener(text, 'stderr') }
+        const endOut = () => { const text = outDecoder.end(); if (text) listener(text, 'stdout') }
+        const endErr = () => { const text = errDecoder.end(); if (text) listener(text, 'stderr') }
         child.stdout.on('data', stdout)
         child.stderr.on('data', stderr)
-        return { dispose() { child.stdout.off('data', stdout); child.stderr.off('data', stderr) } }
+        child.stdout.once('end', endOut); child.stderr.once('end', endErr)
+        return { dispose() { child.stdout.off('data', stdout); child.stderr.off('data', stderr); child.stdout.off('end', endOut); child.stderr.off('end', endErr) } }
       },
       onExit(listener) {
         const handler = (exitCode: number | null, signal: NodeJS.Signals | null) => listener({ exitCode, signal })

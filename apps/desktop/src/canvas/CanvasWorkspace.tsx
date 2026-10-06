@@ -10,6 +10,7 @@ import { CanvasAutosave } from './canvas-autosave.js'
 import { EditorContext, useEditorSlice } from './EditorContext.js'
 import { CanvasSurface } from './CanvasSurface.js'
 import { CanvasTools } from './CanvasTools.js'
+import { inspectorTarget } from './inspector-presentation.js'
 import { CanvasInspector } from './CanvasInspector.js'
 import { DiagramFocusProvider } from '../diagram/DiagramFocusContext.js'
 import { SpatialNavigationProvider, useSpatialNavigation } from '../spatial/SpatialNavigation.js'
@@ -116,7 +117,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
     else if (editor) {
       const last = editor.lastInspectorId
       const validLast = last && [...editor.structure.nodes, ...editor.structure.frames, ...editor.store.getState().edges].some(item => item.id === last) ? last : null
-      const id = validLast ?? editor.store.getState().selectedIds[0]
+      const id = inspectorTarget(editor.store.getState().selectedIds, validLast, [...editor.structure.nodes, ...editor.structure.frames, ...editor.store.getState().edges].map(item => item.id))
       if (id) onInspect(id)
     }
   }, [editor, closeInspector, onInspect])
