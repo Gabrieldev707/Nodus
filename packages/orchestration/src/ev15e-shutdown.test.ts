@@ -29,7 +29,8 @@ describe('EV15-E orderly executor shutdown', () => {
       expect(closed).toBe(false); expect(results.size).toBe(0)
       await expect(service.execute({ ...input, terminalSessionId: 'other' })).rejects.toThrow('shutting down')
       releaseGit(); await shutdown; const result = await operation
-      expect(result.status).toBe(phase === 'running' ? 'FAILED' : 'COMPLETED')
+      // Shutdown uses the existing owned stop path; it records an interrupted Run.
+      expect(result.status).toBe(phase === 'running' ? 'INTERRUPTED' : 'COMPLETED')
       expect(stopped).toBe(phase === 'running' ? result.runId : null)
       expect(results.get(result.runId)).toEqual(result); expect(runs.get(result.runId)?.status).toBe(result.status)
       expect(JSON.parse(await readFile(result.artifacts.find(file => file.endsWith('result.json'))!, 'utf8'))).toEqual(result)

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HR01",
+    "priority": "P1",
+    "observed": "Settings opened Appearance directly; root and section return were unclear",
+    "rootCauseAndFix": "Settings now opens a searchable root, sections provide Back, and the root omits its self-link",
+    "before": "02-before-settings.png",
+    "after": "42-final-settings-root.png",
+    "validation": "Native Back/Escape/narrow checks; command-registry regression",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR02",
+    "priority": "P1",
+    "observed": "General duplicated Permission Center and current Notifications quick access",
+    "rootCauseAndFix": "Removed duplicate Permissions row; General notifications owns configuration and top Bell owns the inbox",
+    "before": "01-before-canvas.png",
+    "after": "57-release-notification-destinations.png",
+    "validation": "Native navigation and read/open checks; permission boundary tests",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR03",
+    "priority": "P0",
+    "observed": "GitHub and Connections rendered the same page",
+    "rootCauseAndFix": "GitHub owns current local Git context and explicitly unavailable remote account; Connections owns registry/credentials",
+    "before": "04-before-github.png",
+    "after": "51-github-bikestore.png",
+    "validation": "Native project switch/loading/unavailable; existing environment service tests",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR04",
+    "priority": "P1",
+    "observed": "Main Canvas dots disappeared; zoom made dot size shrink",
+    "rootCauseAndFix": "Transparent renderer no longer covers SVG paper; inverse-zoom dot sizing and per-theme contrast",
+    "before": "01-before-canvas.png",
+    "after": "matrix-pt-BR-true-black-canvas.png",
+    "validation": "Grid unit cases for supported zooms; native three-theme matrix and pan",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR05",
+    "priority": "P2",
+    "observed": "Files actions stretched to roughly 1369 CSS pixels",
+    "rootCauseAndFix": "Content-sized actions retain primary/secondary/refresh hierarchy",
+    "before": "09-before-files.png",
+    "after": "30-after-files-light.png",
+    "validation": "Measured 111/97/151 CSS pixels; open file and explicit inclusion dogfood",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR06",
+    "priority": "P2",
+    "observed": "Four Focus header controls occupied a three-column layout",
+    "rootCauseAndFix": "Four-column layout centers identity and keeps controls on one line; visible type localized, CSS class unchanged",
+    "before": "10-before-terminal.png",
+    "after": "56-release-browser-focus.png",
+    "validation": "Native header bounds and semantic class check; nearby Focus/keyboard tests",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR07",
+    "priority": "P2",
+    "observed": "Terminal chrome lacked readable cwd/status hierarchy",
+    "rootCauseAndFix": "Graphite frame, readable session/cwd chrome, compact controls and accent selection/cursor",
+    "before": "10-before-terminal.png",
+    "after": "33-terminal-unicode-live.png",
+    "validation": "Actual local PTY echo with accents and Greek; normal exit; PTY/backend untouched",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR08",
+    "priority": "P1",
+    "observed": "Terminal Favorite appeared to imply favoriting a live process",
+    "rootCauseAndFix": "Ghost action explains persisted local navigation shortcut consumed by Commands/Favorites",
+    "before": "10-before-terminal.png",
+    "after": "32-after-terminal-light.png",
+    "validation": "Native tooltip; inspected existing favorite consumption/persistence tests",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR09",
+    "priority": "P3",
+    "observed": "Profile only supported name/avatar and did not surface save failure",
+    "rootCauseAndFix": "Optional bounded local role/bio, safe fit, pending/error save feedback, compatible old profile",
+    "before": "05-before-profile.png",
+    "after": "43-local-avatar-profile.png",
+    "validation": "Native save/reopen/restart/synthetic avatar; strict profile persistence tests",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR10",
+    "priority": "P1",
+    "observed": "Permission Center led with architecture details",
+    "rootCauseAndFix": "Purpose, current project and one-time versus remembered duration precede expandable technical details",
+    "before": "06-before-permissions.png",
+    "after": "20-after-permissions-light.png",
+    "validation": "Native trust UI; backend ownership/expiry/recovery tests; no policy grants changed",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR11",
+    "priority": "P1",
+    "observed": "Notifications foregrounded raw event type rather than project/destination",
+    "rootCauseAndFix": "Project/time/destination first; raw event identifiers retained in Details",
+    "before": "07-before-notifications.png",
+    "after": "57-release-notification-destinations.png",
+    "validation": "Individual read, reopen, restart and historical Run navigation",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR12",
+    "priority": "P0",
+    "observed": "Initial destination copy omitted the existing saved-Run lookup",
+    "rootCauseAndFix": "Copy now describes saved execution or project Activity fallback, preserving actual navigation",
+    "before": "48-notification-read.png",
+    "after": "57-release-notification-destinations.png",
+    "validation": "Observed first notification opening Shell Result; destination hierarchy regression",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR13",
+    "priority": "P1",
+    "observed": "History purpose and raw source labels were unclear; capture policies/default draft remained English",
+    "rootCauseAndFix": "Explain explicit archival; localize source/method/policy/default drafts without changing historical content or policies",
+    "before": "08-before-history.png",
+    "after": "55-release-history-continuation.png",
+    "validation": "Native UTF-8 import with policy OFF, immutable read, restart and local continuation; archive privacy regression",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR14",
+    "priority": "P1",
+    "observed": "Requested model/effort was buried before execution",
+    "rootCauseAndFix": "Requested executor/model/effort visible before preview; Shell not applicable and CLI-unreported remain truthful",
+    "before": "11-before-conversation.png",
+    "after": "35-requested-model-handoff.png",
+    "validation": "Native Handoff review with no dispatch; effective Run presentation tests",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR15",
+    "priority": "P1",
+    "observed": "Graphite versus Black choice was nested beneath Dark",
+    "rootCauseAndFix": "Existing three themes directly selectable; legacy preference mapping preserved",
+    "before": "02-before-settings.png",
+    "after": "matrix-en-graphite-settings.png",
+    "validation": "Six locale/theme observations, distinct RGB values and persistence",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR16",
+    "priority": "P2",
+    "observed": "Input padding and placeholder treatment varied across supported surfaces",
+    "rootCauseAndFix": "Shared spacing, muted placeholders and bounded text controls",
+    "before": "05-before-profile.png",
+    "after": "39-appearance-narrow-pt-BR.png",
+    "validation": "Native geometry/overflow and keyboard review; no functional placeholder trap reproduced",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR17",
+    "priority": "P2",
+    "observed": "Floating Canvas controls had fragmented surface treatment",
+    "rootCauseAndFix": "Bounded 10px blur on compact floating groups; dense content remains opaque and reduced-transparency disables blur",
+    "before": "01-before-canvas.png",
+    "after": "matrix-en-graphite-canvas.png",
+    "validation": "Visual matrix, selected states and reduced-motion checks; no performance certification claimed",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR18",
+    "priority": "P2",
+    "observed": "Approved dark OS icon lost small-size contrast",
+    "rootCauseAndFix": "Selected existing approved light PNG/ICO for native frame and package; geometry unchanged",
+    "before": "12-icon-comparison.png",
+    "after": "12-icon-comparison.png",
+    "validation": "Approved variants at 16/24/32/48; package startup; actual taskbar unqualified",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR19",
+    "priority": "P1",
+    "observed": "New Conversation draft used an English default instruction in PT-BR",
+    "rootCauseAndFix": "Localized only new default instructions; stored user drafts untouched",
+    "before": "11-before-conversation.png",
+    "after": "34-conversation-light.png",
+    "validation": "Renderer typecheck and locale regression; existing persisted draft preserved",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  },
+  {
+    "id": "HR20",
+    "priority": "P0_TEST",
+    "observed": "Shutdown assertion expected FAILED after owned stop semantics changed at baseline",
+    "rootCauseAndFix": "Stale test now expects INTERRUPTED; Run service remains unchanged",
+    "before": "",
+    "after": "",
+    "validation": "Shutdown/drain/ownership/result assertions pass in isolated recheck",
+    "status": "CLOSED_WITH_STATED_SCOPE"
+  }
+]
