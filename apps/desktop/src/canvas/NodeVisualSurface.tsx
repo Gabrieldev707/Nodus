@@ -5,7 +5,7 @@ import { enumLabel, productLabel } from '../i18n/i18n.js'
 import { ConversationArchiveCapture } from '../history/CaptureControls.js'
 import type { Terminal as XtermTerminalInstance } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
-import type { BrowserObservation, BrowserSession, Diagram, Note, TerminalSession, WorkspaceEntry } from '@nodus/domain'
+import type { BrowserObservation, BrowserSession, Diagram, Handoff, Note, TerminalSession, WorkspaceEntry } from '@nodus/domain'
 import { ArrowUp, File, Folder, Globe2, MessageSquareText, Network, NotebookPen, Plus, SlidersHorizontal, SquareTerminal } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { tabKeyIndex } from '../accessibility/keyboard.js'
@@ -19,6 +19,7 @@ import { useSessionContext } from '../navigation/SessionContext.js'
 import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 import { SourcePanel } from '../context/SourcePanel.js'
 import { ContextHandoff } from '../context/ContextHandoff.js'
+import { handoffExecutionEntry } from '../execution/execution-entry.js'
 import { SendToAgent } from './SendToAgent.js'
 
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
@@ -121,6 +122,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const [instruction, setInstruction] = useState(initialDraft?.instruction ?? 'Use this explicit conversation selection as context.')
   const [destinationId, setDestinationId] = useState(initialDraft?.destinationId ?? destinations[0]?.id ?? '')
   const [receipt, setReceipt] = useState<string | null>(null)
+  const [capturedHandoff, setCapturedHandoff] = useState<Handoff | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
   const [contextOpen, setContextOpen] = useState(false)
@@ -165,7 +167,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     setPending(true); setError(null)
     try {
       const handoff = await window.nodus.conversation.capture({ projectId: data.projectId, nodeId: id, providerId: provider.trim(), conversationSessionId: null, destination: { kind: destination.type, id: destination.id }, instruction: instruction.trim(), selectedText: selection })
-      setReceipt(handoff.id)
+      setReceipt(handoff.id); setCapturedHandoff(handoff)
     } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.conversation_capture_failed_b53f8f")) }
     finally { setPending(false) }
   }
@@ -194,7 +196,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       </aside> : null}
       <div className="conversation-focus__history" role="log" aria-label={t("ui.local_conversation_excerpt_05bd94")} aria-live="polite">
         {selection ? <><p className="conversation-focus__provenance">{t("ui.local_captured_content_markdown_source_preserved_4e2e91")}</p><pre tabIndex={0} className="conversation-excerpt">{selection}</pre></> : <div className="conversation-focus__empty"><MessageSquareText /><strong>{t("ui.no_local_excerpt_yet_e0c58d")}</strong><p>{t("ui.paste_only_the_conversation_text_you_selected_nodus_will_kee_e4d435")}</p></div>}
-        {receipt ? <p className="conversation-focus__receipt" role="status">{t("ui.explicit_capture_value_is_ready_for_handoff_nothing_was_disp_a0d4a8", { value0: receipt.slice(0, 8) })}</p> : null}
+        {receipt ? <p className="conversation-focus__receipt" role="status">{t("ui.explicit_capture_value_is_ready_for_handoff_nothing_was_disp_a0d4a8", { value0: receipt.slice(0, 8) })} {capturedHandoff && handoffExecutionEntry(capturedHandoff) ? <Button variant="primary" type="button" onClick={() => window.dispatchEvent(new CustomEvent("nodus:execute-request", { detail: { projectId: data.projectId, ...handoffExecutionEntry(capturedHandoff)! } }))}>{t("uc.reviewExecute")}</Button> : null}</p> : null}
         {sourceReceipt ? <p role="status">{t("ui.explicit_source_value_saved_locally_nothing_was_dispatched_76f107", { value0: sourceReceipt.slice(0, 8) })}</p> : null}
         {localResults.map(source => <details key={source.id} className="conversation-result"><summary>{String(source.metadata['executorId'])} {t("ui.result_run_256bef")}{' '}{source.locator.runId?.slice(0, 8)} {t("ui.local_context_35c297")}</summary><p>{t("ui.executor_output_added_explicitly_excluded_from_future_handof_3ef215")}</p><pre tabIndex={0}>{source.payload ?? 'Open Sources to inspect the persisted Result artifact.'}</pre><Button variant="secondary" type="button" onClick={() => setSelection(source.payload ?? '')}>{t("ui.use_result_for_next_handoff_e3a8ff")}</Button></details>)}
       </div>
@@ -203,8 +205,8 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
         <textarea aria-label={t("ui.explicit_conversation_selection_4a0a16")} onChange={event => setSelection(event.target.value)} placeholder={t("ui.paste_a_selected_conversation_excerpt_cf6379")} rows={2} value={selection} />
         <Button variant="ghost" actionIcon="copy" type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError(t("ui.copy_failed_your_excerpt_remains_local_select_it_to_copy_man_27f754"))) }}>{t("ui.copy_excerpt_b05f07")}</Button>
         <Button variant="secondary" type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>{t("ui.use_as_source_e05a55")}</Button>
-        <Button variant="secondary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>{t("ui.send_to_agent_098182")}</Button>
-        <Button variant="primary" className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label={t("ui.add_to_handoff_aab613")} title={t("ui.add_to_handoff_aab613")}><ArrowUp size={16} /><span>{t("ui.add_to_handoff_aab613")}</span></Button>
+        <Button variant="primary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>{t("uc.reviewExecute")}</Button>
+        <Button variant="secondary" className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label={t("ui.add_to_handoff_aab613")} title={t("ui.add_to_handoff_aab613")}><ArrowUp size={16} /><span>{t("ui.add_to_handoff_aab613")}</span></Button>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
       {sendAgent ? <SendToAgent projectId={data.projectId} nodeId={id} providerId={provider} selectedText={selection} instruction={instruction} onClose={() => setSendAgent(false)} /> : null}

@@ -74,12 +74,12 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: Local receipt had no explicit route to executor review; competing primary capture action
+- **FIX_SCOPE**: Reuse immutable handoffExecutionEntry and existing executor review; make review primary, capture secondary; no auto-dispatch
+- **TESTS**: Execution entry, Conversation loop and bridge, locale parity tests PASS
+- **UI_VALIDATION**: PASS: Conversation → local proposal → executor review → compiled one-item preview; exact instruction, unselected Sources excluded, technical content collapsed; cancel leaves no Run. Local capture receipt opens the same explicit review.
+- **REGRESSION_RESULT**: No Run started during capture/preview/cancellation; existing source compilation preserved
+- **STATUS**: CLOSED
 - **COMMIT**: PENDING
 
 ## UC-006 — Enviar descreve captura local
@@ -90,12 +90,12 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **REPRODUCTION**: Baseline dogfood friction; reproduce in current headed UI before fix
 - **EXPECTED**: Identity, state and next action stay explicit and accurate
 - **ACTUAL**: See reproduction evidence
-- **ROOT_CAUSE**: Under investigation
-- **FIX_SCOPE**: Existing product services and layout only
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
+- **ROOT_CAUSE**: Local capture confirmation was labeled Send although it creates READY local data
+- **FIX_SCOPE**: Reuse immutable handoffExecutionEntry and existing executor review; make review primary, capture secondary; no auto-dispatch
+- **TESTS**: Execution entry, Conversation loop and bridge, locale parity tests PASS
+- **UI_VALIDATION**: PASS: Conversation → local proposal → executor review → compiled one-item preview; exact instruction, unselected Sources excluded, technical content collapsed; cancel leaves no Run. Local capture receipt opens the same explicit review.
+- **REGRESSION_RESULT**: No Run started during capture/preview/cancellation; existing source compilation preserved
+- **STATUS**: CLOSED
 - **COMMIT**: PENDING
 
 ## UC-007 — Diagnóstico exige procurar sessão em Ambiente
@@ -318,6 +318,22 @@ Baseline: `9aa6447dc31be62916eb629eb8fd7e43030e1ca4`. Living RC consolidation re
 - **FIX_SCOPE**: Existing product services and layout only
 - **TESTS**: PENDING
 - **UI_VALIDATION**: PENDING
+- **REGRESSION_RESULT**: PENDING
+- **STATUS**: OPEN
+- **COMMIT**: PENDING
+
+## UC-021 — Executor aparece indisponível durante carregamento inicial
+
+- **SURFACE**: Execute with…
+- **SEVERITY**: P1
+- **CLASSIFICATION**: FEEDBACK
+- **REPRODUCTION**: Open executor review: first snapshot shows Codex unavailable; after catalog resolves it is available
+- **EXPECTED**: Show loading while availability is unknown
+- **ACTUAL**: Unknown async state is presented as unavailable
+- **ROOT_CAUSE**: Initial empty profiles/catalog produce UNAVAILABLE choices
+- **FIX_SCOPE**: Local loading state only; do not alter adapter detection or settings
+- **TESTS**: PENDING
+- **UI_VALIDATION**: REPRODUCED
 - **REGRESSION_RESULT**: PENDING
 - **STATUS**: OPEN
 - **COMMIT**: PENDING
