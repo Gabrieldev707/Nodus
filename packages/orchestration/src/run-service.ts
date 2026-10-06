@@ -48,6 +48,7 @@ export class RunService {
   private readonly executingSessions = new Set<string>()
   private readonly executingRuns = new Set<string>()
   private readonly pending = new Set<Promise<RunResult>>()
+  private readonly requestedStops = new Set<string>()
   private stopping = false
   ownsSession(sessionId: string): boolean { return this.executingSessions.has(sessionId) }
   reconcileOrphan(run: Run): void {
@@ -107,9 +108,16 @@ export class RunService {
     finally { this.pending.delete(task); this.executingSessions.delete(input.terminalSessionId) }
   }
 
+  async stop(runId: string): Promise<void> {
+    if (!this.executingRuns.has(runId)) throw new Error('Run is not owned by this live executor')
+    this.requestedStops.add(runId)
+    try { await this.dependencies.adapter.stopRun(runId) }
+    catch (cause) { this.requestedStops.delete(runId); throw cause }
+  }
+
   async shutdown(): Promise<void> {
     this.stopping = true
-    await Promise.allSettled([...this.executingRuns].map(id => this.dependencies.adapter.stopRun(id)))
+    await Promise.allSettled([...this.executingRuns].map(id => this.stop(id)))
     await Promise.allSettled([...this.pending])
   }
 
@@ -204,8 +212,10 @@ export class RunService {
     }
 
     const completedAt = this.clock()
-    if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason, ...(deadlineExceeded ? { terminationReason: "TIMEOUT" } : {}) }, completedAt)
-    const status = failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'
+    const userStopped = this.requestedStops.delete(runId)
+    if (userStopped) failureReason = 'Execution stopped by user'
+    if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason, ...(userStopped ? { terminationReason: 'USER_STOP' } : deadlineExceeded ? { terminationReason: "TIMEOUT" } : {}) }, completedAt)
+    const status: RunResult['status'] = userStopped ? 'INTERRUPTED' : failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'
     const git = await this.dependencies.git.observe(input.cwd)
     const diffArtifact = git.diff ? diffPath : null
     if (git.diff) await writeFile(diffPath, git.diff, 'utf8')
@@ -222,6 +232,8 @@ export class RunService {
       await this.dependencies.events.publish({
         type: 'RUN_COMPLETED', occurredAt: completedAt, payload: { projectId: input.projectId, runId, exitCode },
       })
+    } else if (status === 'INTERRUPTED') {
+      await this.dependencies.events.publish({ type: 'RUN_INTERRUPTED', occurredAt: completedAt, payload: { projectId: input.projectId, runId } })
     } else {
       await this.dependencies.events.publish({
         type: 'RUN_FAILED', occurredAt: completedAt,

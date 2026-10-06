@@ -654,12 +654,16 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     interruptTerminal: async sessionId => {
       const session = repositories.terminals.get(sessionId); if (!session) throw new Error('Terminal session not found')
       await permissionService.authorize({ projectId: session.projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: session.id, capability: 'PROCESS_INTERRUPT', resource: `terminal:${session.id}`, action: 'Interrupt managed terminal', reason: 'User requested interruption of a project-owned process' })
-      terminals.interrupt(sessionId)
+      const run = repositories.runs.listByProject(session.projectId).find(value => value.terminalSessionId === sessionId && runServices.get(value.adapterId)?.ownsSession(sessionId))
+      if (run && run.adapterId !== 'shell') await executionProfiles.getAdapter(run.adapterId).interruptRun(run.id)
+      else terminals.interrupt(sessionId)
     },
     stopTerminal: async sessionId => {
       const session = repositories.terminals.get(sessionId); if (!session) throw new Error('Terminal session not found')
       await permissionService.authorize({ projectId: session.projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: session.id, capability: 'PROCESS_TERMINATE', resource: `terminal:${session.id}`, action: 'Stop managed terminal', reason: 'User requested termination of a project-owned process' })
-      terminals.terminate(sessionId)
+      const run = repositories.runs.listByProject(session.projectId).find(value => value.terminalSessionId === sessionId && runServices.get(value.adapterId)?.ownsSession(sessionId))
+      if (run) await runServices.get(run.adapterId)!.stop(run.id)
+      else terminals.terminate(sessionId)
     },
     stopBrowser: async (projectId, sessionId) => {
       await permissionService.authorize({ projectId, workSessionId: null, nodeId: repositories.browsers.get(sessionId)?.nodeId ?? null, runId: null, terminalSessionId: null, capability: 'PROCESS_TERMINATE', resource: `browser:${sessionId}`, action: 'Stop isolated Browser session', reason: 'User requested termination of a project-owned Browser process' })

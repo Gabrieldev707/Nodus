@@ -141,7 +141,7 @@ Living registry; observed native evidence and focused checks.
 - **ROOT_CAUSE**: Adapter does not report effective CLI reasoning; default obscured that limitation
 - **FIX_SCOPE**: Truthful presentation and preserved failure metadata; no persisted status schema change
 - **TESTS**: 33 focused tests PASS
-- **UI_VALIDATION**: Native configured/unknown values visible in preview and Run; actual Codex model confirmation pending; shell should display not applicable
+- **UI_VALIDATION**: Actual native preview/Run and official CLI metadata Terra/medium PASS; legacy values honestly unreported; shell not-applicable polish pending
 - **REGRESSION_RESULT**: Upstream timeout text remains generic FAILED; no heuristic misclassification
 - **STATUS**: PARTIAL
 - **COMMIT**: pending
@@ -236,11 +236,11 @@ Living registry; observed native evidence and focused checks.
 - **ACTUAL**: See reproduction evidence
 - **ROOT_CAUSE**: Default runtime capacity was three, below required five
 - **FIX_SCOPE**: Bounded default five; sixth rejected; same ownership/permissions/process lifecycle
-- **TESTS**: 61 focused tests PASS, including five-session capacity, isolation, exit and slot reuse
-- **UI_VALIDATION**: Five native simultaneous PIDs, separate Unicode/stress output, all explicit stops PASS; final normal close/restart qualification pending
-- **REGRESSION_RESULT**: No cross-node output and no U+FFFD; capacity remains finite
-- **STATUS**: PARTIAL
-- **COMMIT**: pending
+- **TESTS**: 72 focused tests PASS; 119 linted files; isolated typecheck/build/native package PASS
+- **UI_VALIDATION**: Five owned PTYs stopped on normal close, all five native nodes recovered stopped; no auto-start. OS PIDs absent. FIVE_TERMINALS_AFTER_RESTART.json
+- **REGRESSION_RESULT**: PASS: cross-project and denied-permission stop rejected before CLI side effects; timeout/natural failure still FAILED; interrupted exit 0 never COMPLETED
+- **STATUS**: CLOSED
+- **COMMIT**: Cluster F
 
 ## UC-016 — PT-BR mantém controles e estados em inglês
 
@@ -348,11 +348,11 @@ Living registry; observed native evidence and focused checks.
 - **ACTUAL**: Run restored but stale mini reveal triggers target unavailable warning
 - **ROOT_CAUSE**: App revealNode has no project ownership tag
 - **FIX_SCOPE**: Tag existing reveal requests with source project; ignore across project switches
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: pending
+- **TESTS**: 72 focused tests PASS; 119 linted files; isolated typecheck/build/native package PASS
+- **UI_VALIDATION**: Native mini Result return then historic BikeStore Run opened with no stale-node warning. HEADED_CROSS_PROJECT_REVEAL.json
+- **REGRESSION_RESULT**: PASS: cross-project and denied-permission stop rejected before CLI side effects; timeout/natural failure still FAILED; interrupted exit 0 never COMPLETED
+- **STATUS**: CLOSED
+- **COMMIT**: Cluster F
 
 ## UC-023 — Configuração de modelo não chega explicitamente ao Run
 
@@ -364,11 +364,11 @@ Living registry; observed native evidence and focused checks.
 - **ACTUAL**: Actual gpt-6.1-sol/high; Run stopped by normal close after failed UI stop
 - **ROOT_CAUSE**: Local untrusted project config did not override CLI managed default; Run modal only selects profiles, existing profile editor inaccessible there
 - **FIX_SCOPE**: Reuse project profile editor; pass supported explicit model/effort settings, no global account change
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: pending
+- **TESTS**: 72 focused tests PASS; 119 linted files; isolated typecheck/build/native package PASS
+- **UI_VALIDATION**: Project-only profile edit Terra/medium, new exact preview, one-time authorization. Actual official CLI turn_context confirms gpt-5.6-terra / medium. MINI_CONTINUATION_MODEL_VERIFIED.json
+- **REGRESSION_RESULT**: PASS: cross-project and denied-permission stop rejected before CLI side effects; timeout/natural failure still FAILED; interrupted exit 0 never COMPLETED
+- **STATUS**: CLOSED
+- **COMMIT**: Cluster F
 
 ## UC-024 — Parar Codex procura PTY inexistente
 
@@ -380,8 +380,8 @@ Living registry; observed native evidence and focused checks.
 - **ACTUAL**: TerminalSessionNotFoundError; required normal application cleanup
 - **ROOT_CAUSE**: Environment stop routes all logical sessions to ProcessManager instead of their owned CLI Run
 - **FIX_SCOPE**: Route existing authorized stop to owner adapter/Run service; preserve permissions and interrupted result
-- **TESTS**: PENDING
-- **UI_VALIDATION**: PENDING
-- **REGRESSION_RESULT**: PENDING
-- **STATUS**: OPEN
-- **COMMIT**: pending
+- **TESTS**: 72 focused tests PASS; 119 linted files; isolated typecheck/build/native package PASS
+- **UI_VALIDATION**: Actual Codex Run b327aa8f stopped through public Parar and persisted INTERRUPTED; log and existing four files retained. HEADED_OWNED_STOP.json
+- **REGRESSION_RESULT**: PASS: cross-project and denied-permission stop rejected before CLI side effects; timeout/natural failure still FAILED; interrupted exit 0 never COMPLETED
+- **STATUS**: CLOSED
+- **COMMIT**: Cluster F

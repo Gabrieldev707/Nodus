@@ -121,7 +121,7 @@ export class CodexAdapter implements RunExecutionAdapter {
 
   getCapabilities() {
     return {
-      adapterId: this.id, label: 'Codex', adapterVersion: '1', models: [], reasoningOptions: [],
+      adapterId: this.id, label: 'Codex', adapterVersion: '1', models: [], reasoningOptions: ['low', 'medium', 'high'],
       sandboxModes: ['read-only', 'workspace-write'], permissionModes: ['deny', 'ask'],
       supportsResume: true, supportsInteractiveInput: false, supportsModelSelection: true,
     } as const
@@ -145,13 +145,14 @@ export class CodexAdapter implements RunExecutionAdapter {
     const selection = input.config
     const sandbox = selection?.sandboxMode ?? this.sandbox
     if (selection && selection.executorId !== this.id) throw new Error(`Execution config does not target ${this.id}`)
-    if (selection?.reasoningMode) throw new Error('Codex adapter does not expose reasoning selection in this contract')
+    if (selection?.reasoningMode && !this.getCapabilities().reasoningOptions.some(value => value === selection.reasoningMode)) throw new Error('Unsupported Codex reasoning effort')
     if (selection?.sandboxMode && !this.getCapabilities().sandboxModes.includes(selection.sandboxMode as 'read-only' | 'workspace-write')) throw new Error(`Unsupported Codex sandbox: ${selection.sandboxMode}`)
     if (selection?.permissionMode && !this.getCapabilities().permissionModes.includes(selection.permissionMode as 'deny' | 'ask')) throw new Error(`Unsupported Codex permission mode: ${selection.permissionMode}`)
     if (input.resumeSessionId && !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(input.resumeSessionId)) throw new Error('Resume requires an official Codex thread UUID')
     const args = [
       ...launch.argsPrefix,
       ...(selection?.permissionMode ? ['--ask-for-approval', selection.permissionMode === 'deny' ? 'never' : 'on-request'] : []),
+      ...(selection?.reasoningMode ? ['--config', `model_reasoning_effort=${JSON.stringify(selection.reasoningMode)}`] : []),
       '--sandbox', sandbox, '-C', input.cwd,
       'exec', ...(input.resumeSessionId ? ['resume'] : ['--color', 'never']), '--json',
       ...(selection?.model ? ['--model', selection.model] : []),

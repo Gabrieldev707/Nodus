@@ -201,7 +201,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
 type ExecutionCatalog = Awaited<ReturnType<NonNullable<typeof window.nodus>['execution']['catalog']>>
 type ExecutionPreview = Awaited<ReturnType<NonNullable<typeof window.nodus>['execution']['previewItem']>>
 
-function ProfileEditor({ projectId, profile, catalog, onSaved, onDeleted, onError }: { readonly projectId: string; readonly profile: ExecutionProfile | undefined; readonly catalog: ExecutionCatalog; readonly onSaved: (profile: ExecutionProfile) => void; readonly onDeleted: () => void; readonly onError: (message: string) => void }) {
+export function ProfileEditor({ projectId, profile, catalog, onSaved, onDeleted, onError }: { readonly projectId: string; readonly profile: ExecutionProfile | undefined; readonly catalog: ExecutionCatalog; readonly onSaved: (profile: ExecutionProfile) => void; readonly onDeleted: () => void; readonly onError: (message: string) => void }) {
   useLocale()
 
   const [draft, setDraft] = useState<SaveExecutionProfileInput | null>(null)
