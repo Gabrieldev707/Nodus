@@ -1,3 +1,9 @@
+# RC DOGFOOD 01 — encerramento final
+
+**Relatório atual: [closure/REPORT.md](closure/REPORT.md)** — três ciclos reais, correção BIK-001, 32 testes/build, modelo Terra medium e retomada normal demonstrados com fricções. [Galeria](closure/gallery.html), [trilha](closure/USER_ACTION_TRACE.md), [fricções](closure/FRICTION_LOG.md).
+
+Os artefatos abaixo registram o bloqueio inicial e suas correções; permanecem como histórico, não estado final. Nenhum benchmark EV14 foi iniciado, e seu freeze de 498 hashes continua intacto.
+
 # RC Dogfood 01 evidence
 
 Observed result: BLOCKED_EXTERNAL. Two real Codex Runs failed on usage limits before changing files. This is not a completed BikeStore or an RC certification.
