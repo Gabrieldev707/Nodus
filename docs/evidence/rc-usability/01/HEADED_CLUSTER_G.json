@@ -1,0 +1,40 @@
+{
+  "CLUSTER": "G",
+  "ISSUES_CLOSED": [
+    "UC-025",
+    "UC-026"
+  ],
+  "TESTS": {
+    "regression": 157,
+    "focused": 76,
+    "note": "Overlapping suites, not additive"
+  },
+  "TYPECHECK": "PASS",
+  "LINT": "PASS",
+  "BUILD": "PASS",
+  "HEADED_VALIDATION": "PASS",
+  "REGRESSIONS": 0,
+  "FILES_CHANGED": [
+    "apps/desktop/src/execution/RunWorkspace.tsx",
+    "apps/desktop/src/execution/run-presentation.ts",
+    "apps/desktop/src/execution/run-presentation.test.ts",
+    "packages/core/src/application.ts",
+    "packages/orchestration/src/conversation-bridge-service.ts",
+    "packages/orchestration/src/conversation-bridge-service.test.ts",
+    "packages/orchestration/src/ev15d-run-deadline.test.ts",
+    "packages/orchestration/src/notification-service.ts",
+    "packages/orchestration/src/run-service.ts",
+    "packages/terminal-runtime/src/provider-cli-adapter.ts",
+    "packages/terminal-runtime/src/provider-location.test.ts"
+  ],
+  "EVIDENCE": [
+    "HEADED_READABLE_CLI_DIAGNOSTICS.txt",
+    "HEADED_GIT_UNOBSERVED_RUN.txt",
+    "HEADED_GIT_UNOBSERVED_CONVERSATION.txt"
+  ],
+  "SHELL_RUN": "2b8930bd-a044-417a-9a91-55b2f4c25493",
+  "GIT_OBSERVATION": "Unavailable explicitly shown; zero changes not asserted",
+  "NEXT_CLUSTER": "Final publication only",
+  "EV14": "BLOCKED_BY_BENCHMARK_ENVIRONMENT",
+  "EV16": "NOT_STARTED"
+}

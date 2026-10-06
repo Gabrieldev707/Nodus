@@ -48,7 +48,7 @@ export class ConversationBridgeService {
     return created.handoff
   }
 
-  formatResult(result: RunResult, failureReason: string | null = null): string {
+  formatResult(result: RunResult, failureReason: string | null = null, gitObserved: boolean | null = null): string {
     return [
       'NODUS RUN RESULT',
       `Run: ${result.runId}`,
@@ -56,8 +56,8 @@ export class ConversationBridgeService {
       ...(failureReason ? [`Failure reason: ${failureReason}`] : []),
       `Exit code: ${result.exitCode ?? 'unavailable'}`,
       `Duration: ${result.durationMs} ms`,
-      `Changed files (${result.changedFiles.length}):`,
-      ...(result.changedFiles.length > 0 ? result.changedFiles.map((path) => `- ${path}`) : ['- none']),
+      result.changedFiles.length || gitObserved === true ? `Changed files (${result.changedFiles.length}):` : 'Changed files: not observed (Git unavailable or unreported)',
+      ...(result.changedFiles.length > 0 ? result.changedFiles.map((path) => `- ${path}`) : gitObserved === true ? ['- none'] : []),
       `Git diff artifact available locally: ${result.diffArtifact ? 'yes' : 'no'}`,
       `Generated from observable RunResult at: ${result.createdAt}`,
     ].join('\n')

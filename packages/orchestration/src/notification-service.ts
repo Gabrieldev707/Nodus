@@ -149,7 +149,7 @@ export class NotificationService {
     const run = entity.runId ? this.d.runs.get(entity.runId) : null
     const result = entity.runId ? this.d.results.getByRun(entity.runId) : null
     const adapter = run?.adapterId ? run.adapterId.charAt(0).toUpperCase() + run.adapterId.slice(1) : 'Run'
-    const resultBody = result ? `${project.name} · ${result.changedFiles.length} file${result.changedFiles.length === 1 ? '' : 's'} changed · ${duration(result.durationMs)}` : project.name
+    const resultBody = result ? `${project.name} · ${result.changedFiles.length > 0 || run?.metadata['gitObservationAvailable'] === true ? `${result.changedFiles.length} file${result.changedFiles.length === 1 ? '' : 's'} changed` : 'changes not observed'} · ${duration(result.durationMs)}` : project.name
     switch (event.type) {
       case 'RUN_STARTED': return { severity: 'informational', title: `${adapter} started`, body: project.name, groupKey: `run:${event.payload.runId}`, category: null, presentable: false, deepLink }
       case 'RUN_WAITING': return { severity: 'action-required', title: `${adapter} is waiting`, body: `${project.name} · input required`, groupKey: `run:${event.payload.runId}`, category: 'waitingActionRequired', presentable: true, deepLink }

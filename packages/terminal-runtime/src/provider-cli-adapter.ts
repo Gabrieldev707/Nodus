@@ -25,7 +25,11 @@ function environment(): Record<string, string> {
 }
 
 export async function locateProviderShim(command: string): Promise<string> {
-  const located = await executeFile('where.exe', [`${command}.cmd`], { encoding: 'utf8', windowsHide: true, timeout: 5_000 })
+  const located = await executeFile('where.exe', [`${command}.cmd`], { encoding: 'utf8', windowsHide: true, timeout: 5_000 }).catch((cause: unknown) => {
+    // where.exe emits localized console bytes on absence; exit code 1 is the reliable fact.
+    if (cause && typeof cause === 'object' && 'code' in cause && cause.code === 1) throw new Error(`${command} CLI shim was not found on PATH`, { cause })
+    throw cause
+  })
   const shim = located.stdout.split(/\r?\n/u).find(Boolean)
   if (!shim) throw new Error(`${command} CLI shim was not found on PATH`)
   return shim

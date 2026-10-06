@@ -26,6 +26,7 @@ describe('EV15-D Run failures and deadline', () => {
       expect(stopped).toBe(mode === 'timeout' ? result.runId : null)
       expect(await readFile(runs.get(result.runId)!.logPath, 'utf8')).toContain('stderr evidence')
       expect(results.get(result.runId)).toEqual(result)
+      expect(runs.get(result.runId)?.metadata['gitObservationAvailable']).toBe(false)
       if (mode === 'timeout') { expect(runs.get(result.runId)?.metadata['failureReason']).toContain('timed out'); expect(runs.get(result.runId)?.metadata['terminationReason']).toBe('TIMEOUT') }
       else expect(runs.get(result.runId)?.metadata['terminationReason']).toBeUndefined()
       expect(service.ownsSession('owned-local-session')).toBe(false)

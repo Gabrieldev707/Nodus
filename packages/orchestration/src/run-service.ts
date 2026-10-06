@@ -217,6 +217,7 @@ export class RunService {
     if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason, ...(userStopped ? { terminationReason: 'USER_STOP' } : deadlineExceeded ? { terminationReason: "TIMEOUT" } : {}) }, completedAt)
     const status: RunResult['status'] = userStopped ? 'INTERRUPTED' : failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'
     const git = await this.dependencies.git.observe(input.cwd)
+    this.dependencies.runs.updateMetadata?.(runId, { gitObservationAvailable: git.available }, completedAt)
     const diffArtifact = git.diff ? diffPath : null
     if (git.diff) await writeFile(diffPath, git.diff, 'utf8')
     const result: RunResult = {

@@ -1,4 +1,4 @@
-import { t, productLabel, plural } from '../i18n/i18n.js'
+import { t, productLabel, plural, enumLabel } from '../i18n/i18n.js'
 import type { ExecutionProfile } from '@nodus/domain'
 import type { StructuredRunDetail } from '@nodus/orchestration'
 import type { AdapterCapabilities, AvailabilityResult } from '@nodus/terminal-runtime'
@@ -39,8 +39,8 @@ export function executorChoices(profiles: readonly ExecutionProfile[], catalog: 
   return [
     cliChoice('codex', 'Codex', 'OpenAI'),
     cliChoice('claude', 'Claude Code', 'Anthropic'),
-    ...(profiles.some(profile => profile.executorId === 'shell') ? [cliChoice('shell', 'Terminal', 'Local shell')] : []),
-    { id: 'api', label: t("ui.api_c8e599"), provider: 'Configure provider', state: 'CONFIGURE', profileId: null, unavailableReason: t("labels.product_40") },
+    ...(profiles.some(profile => profile.executorId === 'shell') ? [cliChoice('shell', 'Terminal', productLabel('Local shell'))] : []),
+    { id: 'api', label: t("ui.api_c8e599"), provider: productLabel('Configure provider'), state: 'CONFIGURE', profileId: null, unavailableReason: t("labels.product_40") },
   ]
 }
 
@@ -88,7 +88,7 @@ export function runPresentation(detail: StructuredRunDetail, currentTime = Date.
   if (!active && detail.actions.continueInConversation) actions.push('CONTINUE_IN_CONVERSATION')
   if (active) actions.push('STOP')
   const changedFiles = detail.result?.changedFiles.length ?? 0
-  const fileMetric = plural('counts.filesChanged', changedFiles)
+  const fileMetric = changedFiles > 0 || detail.run.metadata['gitObservationAvailable'] === true ? plural('counts.filesChanged', changedFiles) : t('uc.changesUnreported')
   const deterministicReason = ['failureReason', 'errorMessage'].map(key => detail.run.metadata[key]).find(value => typeof value === 'string' && value.trim())
   let headline = `${detail.executorLabel} ${productLabel(labels[detail.run.status]).toLowerCase()}`
   let reason: string | null = null
@@ -117,8 +117,8 @@ export function runPresentation(detail: StructuredRunDetail, currentTime = Date.
     active,
     executor: detail.executorLabel,
     profile: detail.profileName ?? t('labels.product_37'),
-    model: detail.run.executionConfig?.model ?? t('uc.cliUnreported'),
-    reasoning: detail.run.executionConfig?.reasoningMode ?? t('uc.effortUnreported'),
+    model: detail.run.adapterId === 'shell' ? t('uc.notApplicable') : detail.run.executionConfig?.model ?? t('uc.cliUnreported'),
+    reasoning: detail.run.adapterId === 'shell' ? t('uc.notApplicable') : detail.run.executionConfig?.reasoningMode ? enumLabel(detail.run.executionConfig.reasoningMode) : t('uc.effortUnreported'),
     duration: durationLabel,
     headline: deadlineTimeout ? t("uc.executorTimeout", { executor: detail.executorLabel }) : headline,
     reason,

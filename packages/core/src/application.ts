@@ -522,14 +522,14 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!run || run.projectId !== projectId) throw new Error('Run not found in project')
       const result = repositories.results.getByRun(runId)
       if (!result) throw new Error('RunResult not found')
-      return conversationBridge.formatResult(result, typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null)
+      return conversationBridge.formatResult(result, typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null, typeof run.metadata['gitObservationAvailable'] === 'boolean' ? run.metadata['gitObservationAvailable'] : null)
     },
     addResultToConversation: async (projectId: string, runId: string, nodeId: string) => {
       const node = repositories.nodes.get(nodeId), run = repositories.runs.get(runId), result = repositories.results.getByRun(runId)
       if (!node || node.projectId !== projectId || node.type !== 'CONVERSATION' || !run || run.projectId !== projectId || !result) throw new Error('Run Result and Conversation must belong to this project')
       const existing = repositories.sources.listByProject(projectId).find(source => source.type === 'RUN_RESULT' && source.locator.runId === runId && source.metadata['conversationNodeId'] === nodeId)
       if (existing) return existing
-      return sources.create({ projectId, type: 'RUN_RESULT', origin: 'run', locator: { runId, reference: nodeId }, metadata: { conversationNodeId: nodeId, executorId: run.adapterId, handoffId: run.handoffId, resultId: result.id, captureMethod: 'EXPLICIT_OBSERVED_RUN_RESULT', remoteSessionId: null }, content: `${conversationBridge.formatResult(result, typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null)}\nExecutor: ${run.adapterId}\nHandoff: ${run.handoffId ?? 'none'}\nTests: ${result.testResults ? JSON.stringify(result.testResults) : 'Not observed'}\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.`, selected: false })
+      return sources.create({ projectId, type: 'RUN_RESULT', origin: 'run', locator: { runId, reference: nodeId }, metadata: { conversationNodeId: nodeId, executorId: run.adapterId, handoffId: run.handoffId, resultId: result.id, captureMethod: 'EXPLICIT_OBSERVED_RUN_RESULT', remoteSessionId: null }, content: `${conversationBridge.formatResult(result, typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null, typeof run.metadata['gitObservationAvailable'] === 'boolean' ? run.metadata['gitObservationAvailable'] : null)}\nExecutor: ${run.adapterId}\nHandoff: ${run.handoffId ?? 'none'}\nTests: ${result.testResults ? JSON.stringify(result.testResults) : 'Not observed'}\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.`, selected: false })
     },
     note: (projectId: string, noteId: string) => {
       const note = repositories.notes.get(noteId)
@@ -849,7 +849,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         const run = repositories.runs.get(runId)
         const result = repositories.results.getByRun(runId)
         if (!result) throw new Error(`RunResult not found: ${runId}`)
-        return conversationBridge.formatResult(result, typeof run?.metadata['failureReason'] === 'string' ? run?.metadata['failureReason'] : null)
+        return conversationBridge.formatResult(result, typeof run?.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null, typeof run?.metadata['gitObservationAvailable'] === 'boolean' ? run.metadata['gitObservationAvailable'] : null)
       },
       dispatch: async (handoffId, terminalSessionId) => {
         const handoff = repositories.handoffs.get(handoffId)

@@ -34,7 +34,7 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
     return () => {
       cancelAnimationFrame(frame)
       if (origin instanceof HTMLElement && origin.isConnected && origin.tabIndex >= 0 && origin.getClientRects().length > 0 && !origin.closest('[inert]')) origin.focus({ preventScroll: true })
-      else document.querySelector<HTMLButtonElement>('.project-header button[aria-label="Commands"]')?.focus({ preventScroll: true })
+      else document.querySelector<HTMLButtonElement>(`.project-header button[aria-label="${t('ui.commands_b269dc')}"]`)?.focus({ preventScroll: true })
     }
   }, [handle.runId])
   const refresh = useCallback(async () => {
@@ -91,7 +91,8 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
       </div>
       <details className="run-workspace__details"><summary>{t("ui.details_45989d")}</summary>
         <dl className="run-workspace__facts"><div><dt>{t("ui.profile_d696a3")}</dt><dd>{presentation.profile}</dd></div><div><dt>{t("ui.model_5e2c61")}</dt><dd>{presentation.model}</dd></div><div><dt>{t("ui.reasoning_d8211e")}</dt><dd>{presentation.reasoning}</dd></div><div><dt>{t("ui.duration_4fc52a")}</dt><dd>{presentation.duration}</dd></div><div><dt>{t("ui.context_a6e600")}</dt><dd>{detail.context ? t('polish.itemsBytes', { items: detail.context.itemCount, bytes: detail.context.bytes.toLocaleString() }) : t("ui.persisted_with_handoff_a7f740")}</dd></div><div><dt>{t("ui.run_00d60e")}</dt><dd><code>{detail.run.id}</code></dd></div><div><dt>{t("ui.exit_code_ccc6eb")}</dt><dd>{detail.result?.exitCode ?? t('polish.unavailable')}</dd></div></dl>
-        {detail.result ? <section className="run-workspace__result"><h3>{t("ui.observed_changes_4e87b8")}</h3><p>{detail.result.changedFiles.length ? t('polish.changedFiles', { count: detail.result.changedFiles.length }) : t("ui.no_changed_files_observed_009831")}</p>{detail.result.changedFiles.length ? <ul>{detail.result.changedFiles.map(file => <li key={file}><code>{file}</code></li>)}</ul> : null}</section> : null}
+        {typeof detail.run.metadata['failureReason'] === 'string' ? <p><strong>{t('uc.rawReason')}</strong> <code>{detail.run.metadata['failureReason']}</code></p> : null}
+        {detail.result ? <section className="run-workspace__result"><h3>{t("ui.observed_changes_4e87b8")}</h3><p>{detail.result.changedFiles.length ? t('polish.changedFiles', { count: detail.result.changedFiles.length }) : detail.run.metadata['gitObservationAvailable'] === true ? t("ui.no_changed_files_observed_009831") : t('uc.changesUnreported')}</p>{detail.result.changedFiles.length ? <ul>{detail.result.changedFiles.map(file => <li key={file}><code>{file}</code></li>)}</ul> : null}</section> : null}
         <div className="run-workspace__actions run-workspace__actions--secondary">
           {presentation.actions.includes('OPEN_FILES') ? <Button variant="ghost" type="button" onClick={() => void openNodeType('FILES').catch(cause => setError(cause instanceof Error ? cause.message : t("ui.files_unavailable_2c0cd8")))}><Files />{t("ui.open_files_6e60f9")}</Button> : null}
           {!failed && presentation.actions.includes('VIEW_LOG') ? <Button variant="ghost" type="button" disabled={logPending} onClick={() => void readLog()}><ScrollText />{t("ui.view_log_a76646")}</Button> : null}
