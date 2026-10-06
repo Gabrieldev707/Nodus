@@ -8,7 +8,7 @@ import { providerIds, type ProviderId } from '../../electron/shared/provider-sur
 import { providerSurfaces } from '../../electron/shared/provider-surface-policy.js'
 import { ProviderGlyph } from '../icons.js'
 
-export function ProviderFocusControls({ projectId, nodeId, provider, onProvider }: { projectId: string; nodeId: string; provider: string; onProvider: (provider: string) => void }) {
+export function ProviderFocusControls({ projectId, nodeId, provider, onProvider, compact = false }: { compact?: boolean; projectId: string; nodeId: string; provider: string; onProvider: (provider: string) => void }) {
   useLocale()
 
   const selected = providerIds.includes(provider as ProviderId) ? provider as ProviderId : null
@@ -61,8 +61,8 @@ export function ProviderFocusControls({ projectId, nodeId, provider, onProvider 
     window.addEventListener('resize', resize); window.addEventListener('scroll', resize, true); resize()
     return () => { observer.disconnect(); overlays.disconnect(); window.removeEventListener('resize', resize); window.removeEventListener('scroll', resize, true) }
   }, [selected, owner, resetGate, snapshot?.page, snapshot?.state])
-  return <section className="provider-focus-controls" aria-label={t("ui.conversation_providers_d24684")}>
-    <div className="provider-connect-row"><span>{t("ui.connect_1a2303")}</span>{conversationProviderAdapters.map(adapter => <Button variant="ghost" key={adapter.providerId} type="button" aria-pressed={selected === adapter.providerId} disabled={pending} onClick={() => {
+  return <section className={'provider-focus-controls' + (compact ? ' provider-focus-controls--compact' : '')} aria-label={t("ui.conversation_providers_d24684")}>
+    <div className="provider-connect-row"><span>{t("ui.connect_1a2303")}</span>{conversationProviderAdapters.filter(adapter => !compact || selected === adapter.providerId).map(adapter => <Button variant="ghost" key={adapter.providerId} type="button" aria-pressed={selected === adapter.providerId} disabled={pending} onClick={() => {
       onProvider(adapter.providerId)
       void perform(() => window.nodus!.providerFocus.connect({ projectId, nodeId, provider: adapter.providerId, owner }))
     }}><ProviderGlyph provider={adapter.providerId} />{adapter.displayName}</Button>)}<Button variant="icon" type="button" aria-label={t("ui.more_providers_985a42")} aria-expanded={more} onClick={() => setMore(!more)}><MoreHorizontal size={16} /></Button></div>

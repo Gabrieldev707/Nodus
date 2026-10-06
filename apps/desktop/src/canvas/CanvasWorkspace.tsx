@@ -124,7 +124,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
   if (!editor) return <section className="canvas-workspace" aria-label={project.name + t("ui.canvas_c22a89")}><p className="canvas-empty" role="status">{error ?? 'Loading Canvas…'}</p></section>
   return <EditorContext.Provider value={editor}>
     <section ref={workspace} className="canvas-workspace" aria-label={project.name + t("ui.canvas_c22a89")} tabIndex={0}>
-      <SpatialNavigationProvider project={project} collapsed={collapsed} layouts={layouts} favorites={favorites} toolCommands={toolCommands} onCommands={onCommands} onPreferences={onPreferences} onFocusChange={onFocusChange} {...(revealNode !== undefined ? { revealNode } : {})} onInspect={onInspect}>
+      <SpatialNavigationProvider flush={flush} project={project} collapsed={collapsed} layouts={layouts} favorites={favorites} toolCommands={toolCommands} onCommands={onCommands} onPreferences={onPreferences} onFocusChange={onFocusChange} {...(revealNode !== undefined ? { revealNode } : {})} onInspect={onInspect}>
         <UnifiedDiagramFocus projectId={project.id}>
           <CanvasSurface projectId={project.id} initialViewport={initialVisual?.viewport ?? null} onViewport={onViewport} onInspect={onInspect} flush={flush} />
           <CanvasTools onToggleInspector={toggleInspector} projectId={project.id} onCommands={setToolCommands} flush={flush} />

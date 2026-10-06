@@ -1,7 +1,7 @@
 // Pure design data shared by native chrome and renderer; no Electron capability.
 export const themePalettes = {
   light: {
-    background: '#ffffff', canvas: '#ffffff', 'canvas-dot': '#7a8493', surface: '#f7f7f7', 'surface-secondary': '#eeeeee',
+    background: '#ffffff', canvas: '#ffffff', 'canvas-dot': '#465469', surface: '#f7f7f7', 'surface-secondary': '#eeeeee',
     border: '#dedede', 'border-strong': '#888888', text: '#171717', 'text-secondary': '#525252',
     'text-muted': '#666666', hover: '#ebebeb', selected: '#e3e3e3',
     running: '#28753e', waiting: '#805610', blocked: '#984414', failed: '#b02e35',

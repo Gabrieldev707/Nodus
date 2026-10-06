@@ -16,6 +16,7 @@ import './spatial.css'
 
 interface SpatialContextValue {
   readonly overlayActive: boolean
+  readonly projectName: string
   enterFocus(id?: string | null): void
   openQuickLook(id?: string | null): void
   toggleFavorite(id?: string | null): void
@@ -28,11 +29,12 @@ interface Props {
   readonly project: Project; readonly collapsed: boolean; readonly layouts: readonly WorkspaceLayout[]; readonly favorites: readonly FavoriteReference[]
   readonly toolCommands: readonly Command[]; readonly onCommands: (commands: Command[]) => void
   readonly onPreferences: (patch: Partial<NavigationPreferences>) => Promise<boolean>; readonly onFocusChange: (active: boolean) => void
+  readonly flush: () => Promise<void>
   readonly revealNode?: { readonly id: string; readonly request: number; readonly focus?: boolean } | null
   readonly onInspect: (id: string | null) => void; readonly children: ReactNode
 }
 
-export function SpatialNavigationProvider({ project, collapsed, layouts, favorites, toolCommands, onCommands, onPreferences, onFocusChange, revealNode, onInspect, children }: Props) {
+export function SpatialNavigationProvider({ project, collapsed, layouts, favorites, toolCommands, onCommands, onPreferences, onFocusChange, flush, revealNode, onInspect, children }: Props) {
   const locale = useLocale()
 
   const editor = useEditor(); const continuity = useSessionContext()
@@ -40,6 +42,7 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
   const [focusId, setFocusId] = useState<string | null>(null); const [quickLookId, setQuickLookId] = useState<string | null>(null); const [layoutsOpen, setLayoutsOpen] = useState(false)
   const [preferencePending, setPreferencePending] = useState(false); const [preferenceError, setPreferenceError] = useState<string | null>(null)
   const preferencePendingRef = useRef(false)
+  const [creationPending, setCreationPending] = useState(false)
   const origin = useRef<HTMLElement | null>(null)
   const returned = useRef<{ viewport: { x: number; y: number; zoom: number } | null; selectedIds: string[]; inspectorId: string | null; inspectorPinned: boolean } | null>(null)
   const nodusNodes = useMemo(() => nodes.filter((node): node is NodusFlowNode => node.type === 'nodus'), [nodes])
@@ -127,14 +130,28 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
     editor.store.setState({ selectedIds: [node.id] }); editor.onSelection([node.id]); onInspect(node.id); if (revealNode.focus) enterFocus(node.id)
   }, [editor, enterFocus, findNode, onInspect, revealNode])
   useEffect(() => () => onFocusChange(false), [onFocusChange])
+  const switchFocus = (id: string) => { if (findNode(id)) setFocusId(id) }
+  const createFocusedSurface = async () => {
+    const current = findNode(focusId); if (!current || creationPending) return
+    setCreationPending(true)
+    try {
+      editor.runCommand('canvas.edit')
+      const before = new Set(editor.structure.nodes.map(node => node.id))
+      editor.runCommand('canvas.create.' + current.data.nodeType)
+      await flush()
+      const created = editor.structure.nodes.find(node => !before.has(node.id) && node.type === current.data.nodeType)
+      if (created) setFocusId(created.id)
+    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? cause.message : t('ui.canvas_save_failed_local_changes_are_retained_839e0b') }) }
+    finally { setCreationPending(false) }
+  }
   const focusNode = findNode(focusId); const quickLookNode = findNode(quickLookId)
   const overlayActive = Boolean(focusNode || quickLookNode)
-  const value = useMemo<SpatialContextValue>(() => ({ overlayActive, enterFocus, openQuickLook, toggleFavorite, isFavorite: id => Boolean(favoriteFor(id)) }), [overlayActive, enterFocus, favoriteFor, openQuickLook, toggleFavorite])
+  const value = useMemo<SpatialContextValue>(() => ({ overlayActive, projectName: project.name, enterFocus, openQuickLook, toggleFavorite, isFavorite: id => Boolean(favoriteFor(id)) }), [overlayActive, project.name, enterFocus, favoriteFor, openQuickLook, toggleFavorite])
   return <SpatialContext.Provider value={value}>{children}
     <div className="canvas-spatial-tools" aria-label={t("ui.spatial_navigation_3e291b")}><Button variant="secondary" type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => enterFocus()} title={t("ui.focus_mode_ctrl_cmd_enter_5778e4")}><Maximize2 />{t("ui.focus_9d3cab")}</Button><Button variant="secondary" type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => openQuickLook()} title={t("ui.quick_look_space_bfb80d")}><ScanEye />{t("ui.quick_look_371e34")}</Button><Button variant="secondary" type="button" aria-label={t("ui.layouts_303bd0")} title={t("ui.workspace_layouts_a52587")} disabled={preferencePending} onClick={() => setLayoutsOpen(true)}><LayoutDashboard /><span className="canvas-spatial-tools__secondary-label">{t("ui.layouts_303bd0")}</span></Button><Button variant="ghost" type="button" aria-label={t("ui.favorite_ea713e")} title={favoriteFor() ? t("ui.remove_selected_favorite_056f6d") : t("ui.add_selected_favorite_7f3e06")} disabled={preferencePending || !findNode()} aria-pressed={Boolean(favoriteFor())} onClick={() => toggleFavorite()}><Heart fill={favoriteFor() ? 'currentColor' : 'none'} /><span className="canvas-spatial-tools__secondary-label">{t("ui.favorite_ea713e")}</span></Button></div>
     {preferenceError && !layoutsOpen ? <span className="canvas-spatial-error" role="alert">{preferenceError}</span> : null}
     {quickLookNode ? <QuickLook node={quickLookNode} onClose={closeQuickLook} /> : null}
-    {focusNode ? <FocusMode key={`${project.id}:${focusNode.id}`} node={focusNode} nodes={nodusNodes} edges={edges} favorite={Boolean(favoriteFor(focusNode.id))} favoritePending={preferencePending} onFavorite={() => toggleFavorite(focusNode.id)} onClose={exitFocus} /> : null}
+    {focusNode ? <FocusMode key={`${project.id}:${focusNode.id}`} node={focusNode} nodes={nodusNodes} edges={edges} favorite={Boolean(favoriteFor(focusNode.id))} favoritePending={preferencePending} creationPending={creationPending} onSwitch={switchFocus} onCreate={() => void createFocusedSurface()} onFavorite={() => toggleFavorite(focusNode.id)} onClose={exitFocus} /> : null}
     {layoutsOpen ? <LayoutsDialog layouts={layouts} pending={preferencePending} error={preferenceError} onSave={saveLayout} onApply={applyLayout} onUpdate={updateLayout} onRename={renameLayout} onDelete={deleteLayout} onClose={() => setLayoutsOpen(false)} /> : null}
   </SpatialContext.Provider>
 }

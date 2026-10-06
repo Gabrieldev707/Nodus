@@ -6,7 +6,7 @@ import { ConversationArchiveCapture } from '../history/CaptureControls.js'
 import type { Terminal as XtermTerminalInstance } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
 import type { BrowserObservation, BrowserSession, Diagram, Handoff, Note, TerminalSession, WorkspaceEntry } from '@nodus/domain'
-import { ArrowUp, File, Folder, Globe2, MessageSquareText, Network, NotebookPen, Plus, SlidersHorizontal, SquareTerminal } from 'lucide-react'
+import { File, Folder, Globe2, MessageSquareText, Network, NotebookPen, Plus, SlidersHorizontal, SquareTerminal } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { tabKeyIndex } from '../accessibility/keyboard.js'
 
@@ -20,6 +20,7 @@ import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 import { SourcePanel } from '../context/SourcePanel.js'
 import { ContextHandoff } from '../context/ContextHandoff.js'
 import { handoffExecutionEntry } from '../execution/execution-entry.js'
+import { ConversationResultMessage } from './ConversationResultMessage.js'
 import { SendToAgent } from './SendToAgent.js'
 
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
@@ -39,7 +40,15 @@ function Tabs({ type, active, onChange, prefix }: { type: NodusNodeData['nodeTyp
 function TerminalSurface({ id, projectId, active, focus }: { id: string; projectId: string; active: string; focus: boolean }) {
   useLocale()
 
-  const overlayActive = useSpatialNavigation()?.overlayActive ?? false
+  const spatial = useSpatialNavigation()
+  const overlayActive = spatial?.overlayActive ?? false
+  const [shell, setShell] = useState('')
+  useEffect(() => {
+    if (!focus || !window.nodus) return
+    let current = true
+    void window.nodus.environment.snapshot(projectId).then(value => { if (current) setShell(value.shell) }, () => { if (current) setShell('') })
+    return () => { current = false }
+  }, [focus, projectId])
   const ownsViewport = focus || !overlayActive
   const host = useRef<HTMLDivElement>(null)
   const terminal = useRef<XtermTerminalInstance | null>(null)
@@ -61,33 +70,33 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
     return () => window.clearInterval(timer)
   }, [id, projectId, session?.id, session?.status])
   useEffect(() => {
-    if (!ownsViewport || !host.current || !scope || !live || active !== 'Terminal' || !window.nodus?.terminal) return
+    if (!ownsViewport || !host.current || !scope || active !== 'Terminal' || !window.nodus?.terminal) return
     let disposed = false
     let disposeTerminal: (() => void) | undefined
     void import('@xterm/xterm').then(({ Terminal }) => {
       if (disposed || !host.current || !window.nodus?.terminal) return
-      const instance = new Terminal({ convertEol: true, cursorBlink: true, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim() || '"JetBrains Mono Variable", Consolas, monospace', fontSize: 12, scrollback: 10_000, theme: { background: '#00000000', foreground: '#c7c9cf', cursor: '#60a5fa', selectionBackground: '#60a5fa44' } })
+      const instance = new Terminal({ disableStdin: !live, convertEol: true, cursorBlink: true, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim() || '"JetBrains Mono Variable", Consolas, monospace', fontSize: focus ? 13 : 12, scrollback: 10_000, theme: { background: '#00000000', foreground: '#c7c9cf', cursor: '#60a5fa', selectionBackground: '#60a5fa44' } })
       terminal.current = instance; instance.open(host.current); instance.write(snapshot.scrollback)
-      const input = instance.onData(data => { void window.nodus!.terminal.write({ ...scope, data }).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_input_failed_894ae1"))) })
-      const detachOutput = window.nodus.terminal.onOutput(event => { if (event.sessionId === scope.sessionId) instance.write(event.data) })
+      const input = instance.onData(data => { if (!live) return; void window.nodus!.terminal.write({ ...scope, data }).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_input_failed_894ae1"))) })
+      const detachOutput = live ? window.nodus.terminal.onOutput(event => { if (event.sessionId === scope.sessionId) instance.write(event.data) }) : () => undefined
       const resize = () => {
         const viewport = host.current; if (!viewport || viewport.closest('[inert]')) return
         // Canvas transforms affect presentation; PTY cells use local CSS dimensions.
         const dimensions = terminalDimensions(viewport.clientWidth, viewport.clientHeight); instance.resize(dimensions.columns, dimensions.rows)
-        void window.nodus!.terminal.resize({ ...scope, ...dimensions }).catch(() => undefined)
+        if (live) void window.nodus!.terminal.resize({ ...scope, ...dimensions }).catch(() => undefined)
       }
       const observer = new ResizeObserver(resize); observer.observe(host.current); resize()
-      void window.nodus.terminal.attach(scope).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_output_unavailable_42fcdc")))
+      if (live) void window.nodus.terminal.attach(scope).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_output_unavailable_42fcdc")))
       disposeTerminal = () => {
         observer.disconnect(); input.dispose(); detachOutput(); instance.dispose(); terminal.current = null
-        void window.nodus?.terminal.detach(scope).catch(() => undefined)
+        if (live) void window.nodus?.terminal.detach(scope).catch(() => undefined)
       }
     }, cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_renderer_unavailable_acf2b8")))
     return () => {
       disposed = true
       disposeTerminal?.()
     }
-  }, [active, id, live, ownsViewport, projectId, scope?.sessionId])
+  }, [active, focus, id, live, ownsViewport, projectId, scope?.sessionId])
   const perform = async (operation: () => Promise<unknown>) => {
     if (pending) return; setPending(true)
     try { await operation(); await refresh() } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.terminal_action_failed_39ba00")) }
@@ -95,9 +104,9 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
   }
   if (active !== 'Terminal') return <TruthPanel title={active} text={active === 'Changes' ? t("ui.no_repository_change_is_inferred_from_terminal_output_73bf68") : active === 'Context' ? t("ui.context_is_attached_only_through_an_explicit_handoff_f2d24d") : t("ui.no_execution_profile_is_implied_by_this_shell_session_9ebd01")} />
   return <div className="node-terminal nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
-    <div className="node-terminal__bar"><span>{session ? `${enumLabel(session.status)} · pid ${session.processId ?? '—'}` : t("ui.no_shell_session_640b8a")}</span><div>
+    <div className="node-terminal__bar"><span className="node-terminal__identity">{focus ? <strong>{spatial?.projectName}</strong> : null}<span role="status">{session ? enumLabel(session.status) : t('ct.noSession')}</span>{focus ? <small title={shell}>{shell ? shell.split(/[\\/]/).at(-1) : t('ct.shellUnknown')}{live && session?.processId ? ' · pid ' + session.processId : ''}</small> : null}</span><div>
       {!live ? <Button variant="secondary" disabled={pending} onClick={() => { const viewport = host.current; const dimensions = terminalDimensions(viewport?.clientWidth ?? 620, viewport?.clientHeight ?? 260); void perform(() => window.nodus!.terminal.start({ projectId, nodeId: id, ...dimensions })) }} type="button">{t("ui.start_e4bb9f")}</Button> : null}
-      {scope && live ? <><Button variant="secondary" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.interrupt(scope))} type="button">{t("ui.interrupt_b62523")}</Button><Button variant="destructive" actionIcon="stop" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.stop(scope))} type="button">{t("ui.stop_cae7d5")}</Button></> : null}
+      {scope && live ? <><Button variant="secondary" disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.interrupt(scope))} type="button">{t("ui.interrupt_b62523")}</Button><Button variant="destructive" actionIcon="stop" title={t("ct.closeHint")} disabled={pending} onClick={() => void perform(() => window.nodus!.terminal.stop(scope))} type="button">{focus ? t("ct.close") : t("ui.stop_cae7d5")}</Button></> : null}
     </div></div>
     <div aria-label={t("ui.interactive_terminal_88fe72")} className="node-terminal__viewport" ref={host} />
     <code className="node-terminal__cwd">{session?.cwd ?? t("uc.projectCwd")}</code>
@@ -127,14 +136,15 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const [pending, setPending] = useState(false)
   const [contextOpen, setContextOpen] = useState(false)
   const [sendAgent, setSendAgent] = useState(false)
+  const [availableSourceCount, setAvailableSourceCount] = useState(0)
   const [localResults, setLocalResults] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['listSources']>>>([])
   useEffect(() => {
     if (!focus || !window.nodus) return
     let live = true
-    const refresh = () => { void window.nodus!.context.listSources(data.projectId).then(sources => { if (live) setLocalResults(sources.filter(source => source.type === 'RUN_RESULT' && source.metadata['conversationNodeId'] === id)) }).catch(() => { if (live) setError(t("ui.local_executor_results_could_not_be_loaded_926725")) }) }
+    const refresh = () => { void window.nodus!.context.listSources(data.projectId).then(sources => { if (live) { setAvailableSourceCount(sources.length); setLocalResults(sources.filter(source => source.type === 'RUN_RESULT' && source.metadata['conversationNodeId'] === id)) } }).catch(() => { if (live) setError(t("ui.local_executor_results_could_not_be_loaded_926725")) }) }
     refresh(); window.addEventListener('nodus:conversation-result', refresh)
     return () => { live = false; window.removeEventListener('nodus:conversation-result', refresh) }
-  }, [focus, id, data.projectId])
+  }, [focus, id, data.projectId, sourceReceipt])
   const [localActivity, setLocalActivity] = useState({ sources: 0, handoffs: 0, capturedAt: '' })
   useEffect(() => {
     if (focus || overlayActive) return
@@ -183,30 +193,30 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     }
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
-        <span className="conversation-focus__provider-identity"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? t("ui.conversation_ccca18") : conversationProviderAdapters.find(adapter => adapter.providerId === provider)?.displayName ?? provider}</strong><small>{t("ui.local_context_provider_sessions_remain_separate_fb3ed1")}</small></span></span>
-        <Button variant="secondary" type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />{t("ui.capture_settings_b615bb")}</Button>
+        <label className="conversation-provider-choice"><MessageSquareText size={18} /><span className="sr-only">{t('ct.provider')}</span><select aria-label={t('ui.provider_association_298061')} value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">{t('ct.local')}</option>{conversationProviderAdapters.map(adapter => <option key={adapter.providerId} value={adapter.providerId}>{adapter.displayName}</option>)}{configuredProvider && !['manual','chatgpt','claude','gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider}</option> : null}</select></label>
+        <small>{provider === 'manual' ? t('ct.localTruth') : t('ct.managed')}</small>
+        <Button variant="ghost" type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} title={t('ct.detailsHint')} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />{t('ct.details')}</Button>
       </header>
-      <label className="conversation-provider-choice">{t("ui.provider_472590")}<select aria-label={t("ui.provider_association_298061")} value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">{t("ui.local_capture_only_1268d1")}</option><option value="chatgpt">{t("ui.chatgpt_isolated_page_browser_6198dc")}</option><option value="claude">{t("ui.claude_isolated_page_browser_adf604")}</option><option value="gemini">{t("ui.gemini_isolated_page_browser_def605")}</option>{configuredProvider && !['manual', 'chatgpt', 'claude', 'gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider} {t("ui.local_label_only_462b35")}</option> : null}</select></label>
-      <ProviderFocusControls projectId={data.projectId} nodeId={id} provider={provider} onProvider={setProvider} />
-      <div className="conversation-provider-history"><ProviderSurfaceControls provider={provider} />
-      <ConversationArchiveCapture projectId={data.projectId} nodeId={id} provider={provider} content={selection} eligibleEvent={`${sourceReceipt ?? ''}:${receipt ?? ''}`} /></div>
-      {contextOpen ? <aside className="conversation-focus__context" id={`conversation-context-${id}`} aria-label={t("ui.conversation_capture_settings_a5c5a5")}>
-        <label><span>{t("ui.instruction_112f3c")}</span><input aria-label={t("ui.conversation_capture_instruction_2331d6")} onChange={event => setInstruction(event.target.value)} value={instruction} /></label>
-        <label><span>{t("ui.destination_293d40")}</span><select aria-label={t("ui.conversation_capture_destination_22a417")} onChange={event => setDestinationId(event.target.value)} value={destinationId}><option value="">{t("ui.no_eligible_destination_4c14df")}</option>{destinations.map(destination => <option key={destination.id} value={destination.id}>{destination.title} · {destination.type.toLowerCase()}</option>)}</select></label>
-      </aside> : null}
-      <div className="conversation-focus__history" role="log" aria-label={t("ui.local_conversation_excerpt_05bd94")} aria-live="polite">
-        {selection ? <><p className="conversation-focus__provenance">{t("ui.local_captured_content_markdown_source_preserved_4e2e91")}</p><pre tabIndex={0} className="conversation-excerpt">{selection}</pre></> : <div className="conversation-focus__empty"><MessageSquareText /><strong>{t("ui.no_local_excerpt_yet_e0c58d")}</strong><p>{t("ui.paste_only_the_conversation_text_you_selected_nodus_will_kee_e4d435")}</p></div>}
-        {receipt ? <p className="conversation-focus__receipt" role="status">{t("ui.explicit_capture_value_is_ready_for_handoff_nothing_was_disp_a0d4a8", { value0: receipt.slice(0, 8) })} {capturedHandoff && handoffExecutionEntry(capturedHandoff) ? <Button variant="primary" type="button" onClick={() => window.dispatchEvent(new CustomEvent("nodus:execute-request", { detail: { projectId: data.projectId, ...handoffExecutionEntry(capturedHandoff)! } }))}>{t("uc.reviewExecute")}</Button> : null}</p> : null}
-        {sourceReceipt ? <p role="status">{t("ui.explicit_source_value_saved_locally_nothing_was_dispatched_76f107", { value0: sourceReceipt.slice(0, 8) })}</p> : null}
-        {localResults.map(source => <details key={source.id} className="conversation-result"><summary>{String(source.metadata['executorId'])} {t("ui.result_run_256bef")}{' '}{source.locator.runId?.slice(0, 8)} {t("ui.local_context_35c297")}</summary><p>{t("ui.executor_output_added_explicitly_excluded_from_future_handof_3ef215")}</p><pre tabIndex={0}>{source.payload ?? 'Open Sources to inspect the persisted Result artifact.'}</pre><Button variant="secondary" type="button" onClick={() => setSelection(source.payload ?? '')}>{t("ui.use_result_for_next_handoff_e3a8ff")}</Button></details>)}
+      {provider !== 'manual' ? <ProviderFocusControls compact projectId={data.projectId} nodeId={id} provider={provider} onProvider={setProvider} /> : null}
+      <div className="conversation-focus__body">
+      <div className="conversation-focus__history" role="log" aria-label={t('ui.local_conversation_excerpt_05bd94')}>
+        {selection ? <article className="conversation-focus__message conversation-focus__message--draft"><small>{t('ct.draft')}</small><div className="conversation-focus__text">{selection}</div></article> : <div className="conversation-focus__empty"><MessageSquareText /><strong>{t('ct.empty')}</strong><p>{t('ct.emptyHint')}</p></div>}
+        {receipt ? <p className="conversation-focus__receipt" role="status">{t('ct.saved')} {capturedHandoff && handoffExecutionEntry(capturedHandoff) ? <Button variant="secondary" type="button" onClick={() => window.dispatchEvent(new CustomEvent('nodus:execute-request', { detail: { projectId: data.projectId, ...handoffExecutionEntry(capturedHandoff)! } }))}>{t('uc.reviewExecute')}</Button> : null}</p> : null}
+        {sourceReceipt ? <p role="status">{t('ct.sourceSaved')}</p> : null}
+        {localResults.map(source => <ConversationResultMessage key={source.id} source={source} onUse={() => setSelection(source.payload ?? '')} />)}
+      </div>
+      <aside hidden={!contextOpen} className="conversation-focus__context" id={`conversation-context-${id}`} aria-label={t('ct.context')} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setContextOpen(false); document.querySelector<HTMLButtonElement>('.conversation-focus__provider button')?.focus() } }}>
+        <header><strong>{t('ct.context')}</strong><Button variant="ghost" type="button" onClick={() => setContextOpen(false)}>{t('ui.cancel_19766e')}</Button></header>
+        <label><span>{t('ui.instruction_112f3c')}</span><input aria-label={t('ui.conversation_capture_instruction_2331d6')} onChange={event => setInstruction(event.target.value)} value={instruction} /></label>
+        <label><span>{t('ct.destination')}</span><select aria-label={t('ui.conversation_capture_destination_22a417')} onChange={event => setDestinationId(event.target.value)} value={destinationId}><option value="">{t('ui.no_eligible_destination_4c14df')}</option>{destinations.map(destination => <option key={destination.id} value={destination.id}>{destination.title}</option>)}</select></label>
+        <div className="conversation-focus__actions">{destinationId ? <Button variant="secondary" disabled={pending || !selection.trim() || !instruction.trim()} onClick={() => void capture()} type="button">{t("ui.add_to_handoff_aab613")}</Button> : null}<Button variant="ghost" actionIcon="copy" type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError(t('ui.copy_failed_your_excerpt_remains_local_select_it_to_copy_man_27f754'))) }}>{t('ui.copy_excerpt_b05f07')}</Button><Button variant="secondary" type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>{t('ui.use_as_source_e05a55')}</Button></div>
+        <ProviderSurfaceControls provider={provider} compact />
+        <details><summary>{t('ct.history')}</summary><ConversationArchiveCapture projectId={data.projectId} nodeId={id} provider={provider} content={selection} eligibleEvent={`${sourceReceipt ?? ''}:${receipt ?? ''}`} /></details>
+      </aside>
       </div>
       <footer className="conversation-focus__composer">
-        <Button variant="secondary" type="button" className="conversation-focus__context-button" aria-label={t("ui.open_capture_settings_fb7f1e")} aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>{t("ui.context_a6e600")}</span></Button>
-        <textarea aria-label={t("ui.explicit_conversation_selection_4a0a16")} onChange={event => setSelection(event.target.value)} placeholder={t("ui.paste_a_selected_conversation_excerpt_cf6379")} rows={2} value={selection} />
-        <Button variant="ghost" actionIcon="copy" type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError(t("ui.copy_failed_your_excerpt_remains_local_select_it_to_copy_man_27f754"))) }}>{t("ui.copy_excerpt_b05f07")}</Button>
-        <Button variant="secondary" type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>{t("ui.use_as_source_e05a55")}</Button>
-        <Button variant="primary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>{t("uc.reviewExecute")}</Button>
-        <Button variant="secondary" className="conversation-focus__capture" disabled={pending || !provider.trim() || !selection.trim() || !instruction.trim() || !destinationId} onClick={() => void capture()} type="button" aria-label={t("ui.add_to_handoff_aab613")} title={t("ui.add_to_handoff_aab613")}><ArrowUp size={16} /><span>{t("ui.add_to_handoff_aab613")}</span></Button>
+        <textarea aria-label={t('ui.explicit_conversation_selection_4a0a16')} onChange={event => setSelection(event.target.value)} placeholder={t('ct.composer')} rows={3} value={selection} />
+        <div className="conversation-focus__composer-actions"><Button variant="ghost" type="button" className="conversation-focus__context-button" aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>{t('ui.context_a6e600')}</span></Button><small>{t('ct.contextCount', { value0: availableSourceCount })} · {t('ct.localTruth')}</small><Button variant="primary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>{pending ? t('ct.preparing') : t('ct.prepare')}</Button></div>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
       {sendAgent ? <SendToAgent projectId={data.projectId} nodeId={id} providerId={provider} selectedText={selection} instruction={instruction} onClose={() => setSendAgent(false)} /> : null}
