@@ -17,6 +17,7 @@ import './spatial.css'
 interface SpatialContextValue {
   readonly overlayActive: boolean
   readonly projectName: string
+  readonly conversationRunTarget: {runId: string; request: number} | null
   enterFocus(id?: string | null): void
   openQuickLook(id?: string | null): void
   toggleFavorite(id?: string | null): void
@@ -30,7 +31,7 @@ interface Props {
   readonly toolCommands: readonly Command[]; readonly onCommands: (commands: Command[]) => void
   readonly onPreferences: (patch: Partial<NavigationPreferences>) => Promise<boolean>; readonly onFocusChange: (active: boolean) => void
   readonly flush: () => Promise<void>
-  readonly revealNode?: { readonly id: string; readonly request: number; readonly focus?: boolean } | null
+  readonly revealNode?: { readonly id: string; readonly request: number; readonly focus?: boolean; readonly runId?: string } | null
   readonly onInspect: (id: string | null) => void; readonly children: ReactNode
 }
 
@@ -146,7 +147,7 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
   }
   const focusNode = findNode(focusId); const quickLookNode = findNode(quickLookId)
   const overlayActive = Boolean(focusNode || quickLookNode)
-  const value = useMemo<SpatialContextValue>(() => ({ overlayActive, projectName: project.name, enterFocus, openQuickLook, toggleFavorite, isFavorite: id => Boolean(favoriteFor(id)) }), [overlayActive, project.name, enterFocus, favoriteFor, openQuickLook, toggleFavorite])
+  const value = useMemo<SpatialContextValue>(() => ({ overlayActive, conversationRunTarget: revealNode?.runId ? {runId:revealNode.runId,request:revealNode.request} : null, projectName: project.name, enterFocus, openQuickLook, toggleFavorite, isFavorite: id => Boolean(favoriteFor(id)) }), [overlayActive, revealNode?.runId, revealNode?.request, project.name, enterFocus, favoriteFor, openQuickLook, toggleFavorite])
   return <SpatialContext.Provider value={value}>{children}
     <div className="canvas-spatial-tools" aria-label={t("ui.spatial_navigation_3e291b")}><Button variant="secondary" type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => enterFocus()} title={t("ui.focus_mode_ctrl_cmd_enter_5778e4")}><Maximize2 />{t("ui.focus_9d3cab")}</Button><Button variant="secondary" type="button" disabled={!selectedIds.some(id => nodusNodes.some(node => node.id === id))} onClick={() => openQuickLook()} title={t("ui.quick_look_space_bfb80d")}><ScanEye />{t("ui.quick_look_371e34")}</Button><Button variant="secondary" type="button" aria-label={t("ui.layouts_303bd0")} title={t("ui.workspace_layouts_a52587")} disabled={preferencePending} onClick={() => setLayoutsOpen(true)}><LayoutDashboard /><span className="canvas-spatial-tools__secondary-label">{t("ui.layouts_303bd0")}</span></Button><Button variant="ghost" type="button" aria-label={t("ui.favorite_ea713e")} title={favoriteFor() ? t("ui.remove_selected_favorite_056f6d") : t("ui.add_selected_favorite_7f3e06")} disabled={preferencePending || !findNode()} aria-pressed={Boolean(favoriteFor())} onClick={() => toggleFavorite()}><Heart fill={favoriteFor() ? 'currentColor' : 'none'} /><span className="canvas-spatial-tools__secondary-label">{t("ui.favorite_ea713e")}</span></Button></div>
     {preferenceError && !layoutsOpen ? <span className="canvas-spatial-error" role="alert">{preferenceError}</span> : null}

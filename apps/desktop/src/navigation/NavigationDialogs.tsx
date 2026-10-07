@@ -7,7 +7,7 @@ import { type CommandRegistry, profileInitials } from './command-registry.js'
 
 const dialogIcons = { notification: Bell, library: BookOpen, command: Command, transfer: FolderOutput, session: History, history: History, layout: LayoutPanelLeft, path: Link2, canvas: Network, execution: Play, settings: Settings, environment: Settings, permission: ShieldCheck, builder: Sparkles, source: BookOpen, profile: UserRound }
 type DialogFamily = keyof typeof dialogIcons
-export function NavigationDialog({ title, onClose, children, size = 'M', family = 'settings', onBack }: { title: string; onClose: () => void; onBack?: (() => void) | undefined; children: ReactNode; size?: 'S' | 'M' | 'L'; family?: DialogFamily }) {
+export function NavigationDialog({ title, onClose, children, size = 'M', family = 'settings', onBack, critical }: { critical?: boolean; title: string; onClose: () => void; onBack?: (() => void) | undefined; children: ReactNode; size?: 'S' | 'M' | 'L'; family?: DialogFamily }) {
   useLocale()
 
   const Icon = dialogIcons[family]
@@ -22,7 +22,7 @@ export function NavigationDialog({ title, onClose, children, size = 'M', family 
       else if (parentModal?.isConnected && !parentModal.closest('[inert]')) parentModal.focus()
     }
   }, [])
-  return <dialog ref={dialog} className="navigation-dialog" data-size={size} data-family={family} aria-label={title} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }} onCancel={event => { event.preventDefault(); onClose() }}>
+  return <dialog ref={dialog} className="navigation-dialog" data-size={size} data-family={family} aria-label={title} data-critical={critical ?? ['permission','execution','transfer'].includes(family)} onClick={event => { if (event.target !== event.currentTarget || (critical ?? ['permission','execution','transfer'].includes(family))) return; const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose() }} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }} onCancel={event => { event.preventDefault(); onClose() }}>
     <header>{onBack ? <Button variant="icon" type="button" aria-label={t("hp.backSettings")} onClick={onBack}><ArrowLeft /></Button> : null}<h2><Icon aria-hidden="true" strokeWidth={1.7} />{title}</h2><Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_value_312254", { value0: title })} onClick={onClose}><X /></Button></header>{children}
   </dialog>
 }

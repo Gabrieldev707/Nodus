@@ -21,6 +21,8 @@ import { SourcePanel } from '../context/SourcePanel.js'
 import { ContextHandoff } from '../context/ContextHandoff.js'
 import { handoffExecutionEntry } from '../execution/execution-entry.js'
 import { ConversationResultMessage } from './ConversationResultMessage.js'
+import { ExecuteWithDialog, type ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
+import { ConversationRunMessage } from './ConversationRunMessage.js'
 import { SendToAgent } from './SendToAgent.js'
 
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
@@ -122,7 +124,8 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   useLocale()
 
   const continuity = useSessionContext()
-  const overlayActive = useSpatialNavigation()?.overlayActive ?? false
+  const spatial = useSpatialNavigation()
+  const overlayActive = spatial?.overlayActive ?? false
   const configuredProvider = configurationText(data.configuration, 'providerId', '')
   const [initialDraft] = useState(() => continuity?.getVisual()?.conversationDrafts[id])
   const [provider, setProvider] = useState(initialDraft?.providerId || configuredProvider || 'manual')
@@ -136,6 +139,16 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const [pending, setPending] = useState(false)
   const [contextOpen, setContextOpen] = useState(false)
   const [sendAgent, setSendAgent] = useState(false)
+  const [review, setReview] = useState<ExecuteWithSource | null>(null)
+  const [contextIds, setContextIds] = useState<string[]>([])
+  const [timeline, setTimeline] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['conversation']['timeline']>>>({sources: [], runs: [], objectives: {}, availableSourceCount: 0})
+  const revealedRun = useRef<number | null>(null)
+  const history = useRef<HTMLDivElement>(null), composer = useRef<HTMLTextAreaElement>(null), followsBottom = useRef(true), sending = useRef(false)
+  const [scrollTail,setScrollTail] = useState(false)
+  const refreshTimeline = async () => { try { const value = await window.nodus!.conversation.timeline(data.projectId,id); setTimeline(value);setAvailableSourceCount(value.availableSourceCount) } catch (cause) {setError(String(cause))} }
+  useEffect(() => { if (!focus) return; let current = true, polling = false; const refresh = async () => { if(polling)return;polling=true; try { const value = await window.nodus!.conversation.timeline(data.projectId,id); if(current){setTimeline(value);setAvailableSourceCount(value.availableSourceCount)} }catch(cause){if(current)setError(String(cause))}finally{polling=false} }; void refresh(); const timer=window.setInterval(()=>void refresh(),1500);return()=>{current=false;window.clearInterval(timer)} },[data.projectId,id,focus])
+  const timelineRevision = timeline.sources.map(source=>source.id).join(',')+timeline.runs.map(detail=>detail.run.id+detail.run.status+String(Boolean(detail.result))).join(',')
+  useEffect(()=>{const element=history.current;if(element && followsBottom.current)element.scrollTop=element.scrollHeight},[timelineRevision,review])
   const [availableSourceCount, setAvailableSourceCount] = useState(0)
   const [localResults, setLocalResults] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['listSources']>>>([])
   useEffect(() => {
@@ -145,6 +158,12 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     refresh(); window.addEventListener('nodus:conversation-result', refresh)
     return () => { live = false; window.removeEventListener('nodus:conversation-result', refresh) }
   }, [focus, id, data.projectId, sourceReceipt])
+  useEffect(()=>{
+    const target=spatial?.conversationRunTarget
+    if(!focus || !target || revealedRun.current===target.request || !timeline.runs.some(detail=>detail.run.id===target.runId))return
+    const element=history.current?.querySelector<HTMLElement>('[data-run-id="'+target.runId+'"]')
+    if(element){revealedRun.current=target.request;followsBottom.current=false;element.scrollIntoView({block:'center',behavior:'instant'});element.focus({preventScroll:true})}
+  },[focus,spatial?.conversationRunTarget,timelineRevision])
   const [localActivity, setLocalActivity] = useState({ sources: 0, handoffs: 0, capturedAt: '' })
   useEffect(() => {
     if (focus || overlayActive) return
@@ -191,19 +210,33 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       } catch { setError(t("ui.selection_could_not_be_added_as_a_source_nothing_was_sent_f4be09")) }
       finally { setPending(false) }
     }
+    const sendMessage = async () => {
+      if (!selection.trim() || sending.current) return
+      sending.current = true; setPending(true); setError(null)
+      const text = selection
+      try {
+        await window.nodus!.context.createSource({projectId:data.projectId,type:'CONVERSATION_SELECTION',origin:'conversation',locator:{reference:id+':'+crypto.randomUUID()},metadata:{conversationNodeId:id,provider:'manual',associatedProvider:provider,captureMethod:'LOCAL_USER_MESSAGE',remoteSessionId:null},content:text,selected:false})
+        setSelection(current=>current===text ? '' : current);await refreshTimeline();composer.current?.focus({preventScroll:true})
+      }catch(cause){setError(String(cause))}finally{sending.current=false;setPending(false)}
+    }
+    const useResult = (source: (typeof localResults)[number]) => {setContextIds(current=>current.includes(source.id)?current:[...current,source.id]);composer.current?.focus({preventScroll:true})}
+    const prepared = (handoff: Handoff) => {followsBottom.current=true;setReview({source:{kind:'HANDOFF',id:handoff.id},instruction:handoff.instruction,label:handoff.id.slice(0,8)})}
+    const events = [...timeline.sources.filter(source=>source.metadata['captureMethod']==='LOCAL_USER_MESSAGE').map(source=>({key:source.id,at:source.createdAt,message:source,run:null})),...timeline.runs.map(run=>({key:run.run.id,at:run.run.createdAt,message:null,run}))].sort((a,b)=>a.at.localeCompare(b.at)||a.key.localeCompare(b.key))
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
         <label className="conversation-provider-choice"><MessageSquareText size={18} /><span className="sr-only">{t('ct.provider')}</span><select aria-label={t('ui.provider_association_298061')} value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">{t('ct.local')}</option>{conversationProviderAdapters.map(adapter => <option key={adapter.providerId} value={adapter.providerId}>{adapter.displayName}</option>)}{configuredProvider && !['manual','chatgpt','claude','gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider}</option> : null}</select></label>
-        <small>{provider === 'manual' ? t('ct.localTruth') : t('ct.managed')}</small>
+        <small>{provider === 'manual' ? t('loop.localStatus') : t('ct.managed')}</small>
         <Button variant="ghost" type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} title={t('ct.detailsHint')} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />{t('ct.details')}</Button>
       </header>
       {provider !== 'manual' ? <ProviderFocusControls compact projectId={data.projectId} nodeId={id} provider={provider} onProvider={setProvider} /> : null}
       <div className="conversation-focus__body">
-      <div className="conversation-focus__history" role="log" aria-label={t('ui.local_conversation_excerpt_05bd94')}>
-        {selection ? <article className="conversation-focus__message conversation-focus__message--draft"><small>{t('ct.draft')}</small><div className="conversation-focus__text">{selection}</div></article> : <div className="conversation-focus__empty"><MessageSquareText /><strong>{t('ct.empty')}</strong><p>{t('ct.emptyHint')}</p></div>}
+      <div ref={history} className="conversation-focus__history" onScroll={()=>{const element=history.current;if(element){followsBottom.current=element.scrollHeight-element.scrollTop-element.clientHeight<72;setScrollTail(!followsBottom.current)}}} role="log" aria-live="off" aria-label={t('ui.local_conversation_excerpt_05bd94')}>
+        {!events.length && !localResults.length ? <div className="conversation-focus__empty"><MessageSquareText /><strong>{t('ct.empty')}</strong><p>{t('loop.localHint')}</p></div> : null}
+        {events.map(event=>event.message ? <article key={event.key} className="conversation-focus__message conversation-focus__message--draft"><small>{t('loop.localMessage')} · <time dateTime={event.at}>{new Date(event.at).toLocaleString()}</time></small><div className="conversation-focus__text">{event.message.payload}</div><Button variant="ghost" type="button" onClick={()=>{setSelection(event.message!.payload ?? '');setInstruction(event.message!.payload ?? '');composer.current?.focus({preventScroll:true})}}>{t('ct.prepare')}</Button></article> : event.run ? <ConversationRunMessage key={event.key} detail={event.run} objective={timeline.objectives[event.run.run.id]} source={timeline.sources.find(source=>source.locator.runId===event.run!.run.id)} onUse={useResult} onCorrection={()=>composer.current?.focus({preventScroll:true})} onRefresh={()=>void refreshTimeline()} /> : null)}
         {receipt ? <p className="conversation-focus__receipt" role="status">{t('ct.saved')} {capturedHandoff && handoffExecutionEntry(capturedHandoff) ? <Button variant="secondary" type="button" onClick={() => window.dispatchEvent(new CustomEvent('nodus:execute-request', { detail: { projectId: data.projectId, ...handoffExecutionEntry(capturedHandoff)! } }))}>{t('uc.reviewExecute')}</Button> : null}</p> : null}
         {sourceReceipt ? <p role="status">{t('ct.sourceSaved')}</p> : null}
-        {localResults.map(source => <ConversationResultMessage key={source.id} source={source} onUse={() => setSelection(source.payload ?? '')} />)}
+        {localResults.filter(source=>!timeline.runs.some(detail=>detail.run.id===source.locator.runId)).map(source => <ConversationResultMessage key={source.id} source={source} onUse={() => useResult(source)} />)}
+        {review ? <ExecuteWithDialog inline projectId={data.projectId} request={review} onClose={()=>setReview(null)} onStarted={()=>{void refreshTimeline();setContextIds([]);composer.current?.focus({preventScroll:true})}} /> : null}
       </div>
       <aside hidden={!contextOpen} className="conversation-focus__context" id={`conversation-context-${id}`} aria-label={t('ct.context')} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setContextOpen(false); document.querySelector<HTMLButtonElement>('.conversation-focus__provider button')?.focus() } }}>
         <header><strong>{t('ct.context')}</strong><Button variant="ghost" type="button" onClick={() => setContextOpen(false)}>{t('ui.cancel_19766e')}</Button></header>
@@ -215,11 +248,13 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       </aside>
       </div>
       <footer className="conversation-focus__composer">
-        <textarea aria-label={t('ui.explicit_conversation_selection_4a0a16')} onChange={event => setSelection(event.target.value)} placeholder={t('ct.composer')} rows={3} value={selection} />
-        <div className="conversation-focus__composer-actions"><Button variant="ghost" type="button" className="conversation-focus__context-button" aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>{t('ui.context_a6e600')}</span></Button><small>{t('ct.contextCount', { value0: availableSourceCount })} · {t('ct.localTruth')}</small><Button variant="primary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={() => setSendAgent(true)}>{pending ? t('ct.preparing') : t('ct.prepare')}</Button></div>
+        {scrollTail ? <Button variant="ghost" type="button" onClick={()=>{followsBottom.current=true;if(history.current)history.current.scrollTop=history.current.scrollHeight;setScrollTail(false)}}>{t('loop.latest')}</Button> : null}
+        <small className="conversation-project-scope">{t('loop.project', {name:spatial?.projectName ?? data.projectId.slice(0,8)})}</small>
+        <textarea ref={composer} maxLength={100000} onKeyDown={event=>{if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();void sendMessage()}}} aria-label={t('ui.explicit_conversation_selection_4a0a16')} onChange={event => setSelection(event.target.value)} placeholder={t('ct.composer')} rows={3} value={selection} />
+        <div className="conversation-focus__composer-actions"><Button variant="ghost" type="button" className="conversation-focus__context-button" aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>{t('ui.context_a6e600')}</span></Button><small>{t('ct.contextCount', { value0: availableSourceCount })} · {t('loop.localStatus')}</small>{contextIds.length ? <Button variant="ghost" type="button" onClick={()=>setContextIds([])}>{t('loop.selectedResult',{count:contextIds.length})} ×</Button> : null}<Button variant="secondary" type="button" disabled={pending || !selection.trim() || Boolean(review)} onClick={() => {setInstruction(selection);setSendAgent(true)}}>{t('ct.prepare')}</Button><Button variant="primary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={()=>void sendMessage()}>{pending ? t('loop.sending') : t('loop.send')}</Button></div>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
-      {sendAgent ? <SendToAgent projectId={data.projectId} nodeId={id} providerId={provider} selectedText={selection} instruction={instruction} onClose={() => setSendAgent(false)} /> : null}
+      {sendAgent ? <SendToAgent projectId={data.projectId} nodeId={id} providerId={provider} selectedText={selection} instruction={instruction} sourceIds={contextIds} onPrepared={prepared} onClose={() => setSendAgent(false)} /> : null}
     </section>
   }
   return <div className="node-conversation nodrag nopan nowheel" onClick={event => event.stopPropagation()}><div className="node-provider"><MessageSquareText size={18} /><span><strong>{provider === 'manual' ? t("ui.local_conversation_acd3f7") : conversationProviderAdapters.find(adapter => adapter.providerId === provider)?.displayName ?? provider}</strong><small>{provider === 'manual' ? t("ui.local_only_3db5a5") : t("ui.external_provider_f849c2")} · {localActivity.capturedAt ? t("ui.local_capture_9a1411") : t("ui.local_draft_ccab6e")}</small></span></div>

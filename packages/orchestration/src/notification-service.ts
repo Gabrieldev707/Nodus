@@ -192,7 +192,16 @@ export class NotificationService {
   private link(event: NodusEvent, entity: ReturnType<NotificationService['entity']>): NotificationDeepLink {
     const terminal = entity.terminalSessionId ? this.d.terminals.get(entity.terminalSessionId) : null
     const note = entity.noteId ? this.d.notes.get(entity.noteId) : null
-    const candidateNodeId = terminal?.nodeId ?? note?.nodeId ?? null
+    let conversationId: string | null = null, handoffId = entity.handoffId
+    const visited = new Set<string>()
+    while (handoffId && visited.size < 100 && !visited.has(handoffId)) {
+      visited.add(handoffId)
+      const handoff = this.d.handoffs.get(handoffId)
+      if (!handoff || handoff.projectId !== event.payload.projectId) break
+      if (handoff.source.kind === 'CONVERSATION') { conversationId = handoff.source.id; break }
+      handoffId = handoff.source.kind === 'HANDOFF' ? handoff.source.id : null
+    }
+    const candidateNodeId = conversationId ?? terminal?.nodeId ?? note?.nodeId ?? null
     const node = candidateNodeId ? this.d.nodes.get(candidateNodeId) : null
     const workSessionId = this.d.workSessions.forEntity(event.payload.projectId, { runId: entity.runId, handoffId: entity.handoffId })
     return {

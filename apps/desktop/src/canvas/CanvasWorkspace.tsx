@@ -29,7 +29,7 @@ function SaveStatus({ flush }: { flush: () => Promise<void> }) {
 interface Props {
   readonly visible?: boolean
   readonly project: Project; readonly onCommands: (commands: Command[]) => void
-  readonly revealNode?: { readonly id: string; readonly request: number; readonly focus?: boolean } | null
+  readonly revealNode?: { readonly id: string; readonly request: number; readonly focus?: boolean; readonly runId?: string } | null
   readonly collapsed: boolean; readonly layouts: readonly WorkspaceLayout[]; readonly favorites: readonly FavoriteReference[]
   readonly onPreferences: (patch: Partial<NavigationPreferences>) => Promise<boolean>; readonly onFocusChange: (active: boolean) => void
   readonly onExecute: (request: ExecuteWithSource) => void

@@ -88,7 +88,7 @@ const library = Object.freeze({
   discardDraft: (projectId: string, draftId: string) => ipcRenderer.invoke('nodus:library:discardDraft', { projectId, draftId }),
   recordResearch: (input: unknown) => ipcRenderer.invoke('nodus:library:recordResearch', input),
 })
-const conversation = Object.freeze({ capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
+const conversation = Object.freeze({ timeline: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:conversation:timeline', { projectId, nodeId }), capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
   propose: (input: unknown) => ipcRenderer.invoke('nodus:conversation:propose', input),
   providerSnapshot: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:snapshot', provider),
   openProvider: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:open', provider),

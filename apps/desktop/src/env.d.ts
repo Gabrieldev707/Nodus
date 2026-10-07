@@ -128,6 +128,7 @@ declare global {
         continuation(input: ArchiveSelectionInput): Promise<ContextSnapshot>
       }
       readonly conversation: {
+        timeline(projectId: string, nodeId: string): Promise<{ availableSourceCount: number; objectives: Record<string,string>; sources: Source[]; runs: StructuredRunDetail[] }>
         propose(input: { projectId: string; nodeId: string; providerId: string; instruction: string; selectedText: string; sourceIds: string[] }): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }>
         providerSnapshot(provider: string): Promise<ProviderExternalState>
         openProvider(provider: string): Promise<ProviderExternalState>

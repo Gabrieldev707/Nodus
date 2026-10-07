@@ -227,6 +227,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeConversationIpc = registerConversationIpc(ipcMain, {
     capture: (input) => requireCore().conversationNodes.capture(input),
     propose: input => requireCore().conversationNodes.propose(input),
+    timeline: (projectId, nodeId) => requireCore().conversationNodes.timeline(projectId, nodeId),
   }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeProviderSurfaceIpc?.()
   disposeProviderSurfaceIpc = registerProviderSurfaceIpc(ipcMain, providerSurfaceRuntime, event => trusted(event as IpcMainInvokeEvent))

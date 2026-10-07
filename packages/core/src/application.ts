@@ -1,3 +1,4 @@
+import { conversationOrigin } from './conversation-continuity.js'
 import { ArchiveService } from './archive-service.js'
 import { LibraryService } from './library-service.js'
 import { randomUUID } from 'node:crypto'
@@ -211,6 +212,14 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
   const conversationBridge = new ConversationBridgeService({ handoffs: handoffService, createId })
   const conversationNodes = {
+    timeline: async (projectId: string, nodeId: string) => {
+      const node = repositories.nodes.get(nodeId)
+      if (!node || node.projectId !== projectId || node.type !== 'CONVERSATION') throw new Error('Conversation not found in project')
+      const runs = repositories.runs.listByProject(projectId).filter(run => conversationOrigin(projectId, run.handoffId, id => repositories.handoffs.get(id)) === nodeId)
+      // Reconcile durable results after restart or interrupted presentation. No dispatch and no implicit context selection.
+      for (const run of runs) if (repositories.results.getByRun(run.id)) await execution.addResultToConversation(projectId, run.id, nodeId)
+      return { availableSourceCount: repositories.sources.listByProject(projectId).length, objectives: Object.fromEntries(runs.map(run => [run.id, run.handoffId ? repositories.handoffs.get(run.handoffId)?.instruction ?? '' : ''])), sources: repositories.sources.listByProject(projectId).filter(source => source.metadata['conversationNodeId'] === nodeId && (source.type === 'RUN_RESULT' || source.metadata['captureMethod'] === 'LOCAL_USER_MESSAGE')), runs: runs.map(run => structuredRuns.detail(projectId, run.id)).filter(value => value !== null) }
+    },
     propose: async (input: { projectId: string; nodeId: string; providerId: string; instruction: string; selectedText: string; sourceIds: string[] }) => {
       const node = repositories.nodes.get(input.nodeId)
       if (!node || node.projectId !== input.projectId || node.type !== 'CONVERSATION') throw new Error('Conversation node not found in project')
@@ -456,6 +465,11 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         } })
         if (executorId === 'shell') terminals.terminate(session.id)
         else { session = updateManagedSession(session, 'STOPPING', session.processId); updateManagedSession(session, 'STOPPED', null) }
+        const origin = conversationOrigin(input.projectId, input.handoffId ?? null, id => repositories.handoffs.get(id))
+        if (origin && repositories.nodes.get(origin)?.type === 'CONVERSATION') {
+          // Presentation persistence must not turn a completed execution into a failure. Timeline retries safely.
+          try { await execution.addResultToConversation(input.projectId, result.runId, origin) } catch { /* retried by timeline */ }
+        }
         return result
       } catch (cause) {
         if (executorId === 'shell') { if (terminals.listLive().some(item => item.id === session!.id)) terminals.terminate(session.id) }

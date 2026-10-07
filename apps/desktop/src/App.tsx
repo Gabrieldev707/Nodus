@@ -53,7 +53,7 @@ export function App() {
   const [settingsOrigin, setSettingsOrigin] = useState(false)
   const [executeRequest, setExecuteRequest] = useState<ExecuteWithSource | null>(null)
   const [runHandle, setRunHandle] = useState<StructuredRunHandle | null>(null)
-  const [revealNode, setRevealNode] = useState<{ readonly projectId: string; readonly id: string; readonly request: number; readonly focus?: boolean } | null>(null)
+  const [revealNode, setRevealNode] = useState<{ readonly projectId: string; readonly id: string; readonly request: number; readonly focus?: boolean; readonly runId?: string } | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 1080px)').matches)
   const project = navigation.snapshot?.projects.find(item => item.id === navigation.current?.session.projectId) ?? null
@@ -114,6 +114,10 @@ export function App() {
     }
     window.addEventListener('nodus:execute-request', open)
     return () => window.removeEventListener('nodus:execute-request', open)
+  }, [project?.id])
+  useEffect(() => {
+    const open = (event: Event) => { const value = (event as CustomEvent<{projectId: string; handle: StructuredRunHandle}>).detail; if (value?.projectId === project?.id) setRunHandle(value.handle) }
+    window.addEventListener('nodus:run-details', open); return () => window.removeEventListener('nodus:run-details', open)
   }, [project?.id])
   const commands: Command[] = [
     ...canvasCommands.map(command => ({ ...command, enabled: () => view === 'canvas' && !navigation.busy && (command.enabled?.() ?? true) })),
@@ -182,7 +186,7 @@ export function App() {
       if (target.kind === 'CANVAS') {
         if (target.workSessionId) await navigation.transition({ type: 'RESTORE', id: target.workSessionId })
         else await navigation.selectProject(target.projectId)
-        setRevealNode({ projectId: target.projectId, id: target.nodeId, request: Date.now(), focus }); setView('canvas'); setDialog(null)
+        setRevealNode({ projectId: target.projectId, id: target.nodeId, request: Date.now(), ...(deepLink.runId ? {runId:deepLink.runId} : {}), focus: focus || Boolean(deepLink.runId) }); setView('canvas'); setDialog(null)
       } else if (target.kind === 'PERMISSIONS') {
         await navigation.selectProject(target.projectId)
         setPermissionHighlight(target.permissionRequestId); setView('canvas'); setDialog('permissions')
@@ -237,7 +241,7 @@ export function App() {
     {dialog === 'profile' && navigation.snapshot ? <ProfileDialog profile={navigation.snapshot.preferences.profile} onClose={close} onBack={backToSettings} onSave={async profile => { if (await navigation.preferences({ profile })) close(); else throw new Error("Profile was not saved") }} /> : null}
     {dialog === 'session' && navigation.current ? <SessionDialog current={navigation.current} onClose={close} onRename={async title => { if (navigation.current && await navigation.transition({ type: 'RENAME', id: navigation.current.session.id, title })) close() }} /> : null}
     {dialog === 'navigation' ? <NavigationDialog size="S" family="layout" title={t("ui.sidebar_navigation_8856b2")} onClose={close} onBack={backToSettings}><p>{t("ui.global_preference_narrow_windows_temporarily_use_the_icon_ra_7afcc8")}</p><Button variant="ghost" type="button" aria-pressed={!navigation.snapshot?.preferences.collapsed} onClick={() => { void navigation.preferences({ collapsed: false }) }}>{t("ui.expanded_e72d5d")}</Button><Button variant="ghost" type="button" aria-pressed={navigation.snapshot?.preferences.collapsed ?? false} onClick={() => { void navigation.preferences({ collapsed: true }) }}>{t("ui.compact_icon_rail_9520a8")}</Button></NavigationDialog> : null}
-    {dialog === 'remove' && project ? <NavigationDialog size="S" family="settings" title={t("ui.remove_project_from_nodus_d272f2")} onClose={close}><p>{t("ui.hide_value_from_navigation_its_repository_files_and_all_hist_f66a84", { value0: project.name })}</p><Button variant="destructive" actionIcon="remove" type="button" onClick={async () => { if (await navigation.transition({ type: 'HIDE_PROJECT', id: project.id })) { close(); setView('canvas') } }}>{t("ui.remove_from_navigation_dcf9ae")}</Button><Button variant="ghost" type="button" onClick={close}>{t("ui.cancel_19766e")}</Button></NavigationDialog> : null}
+    {dialog === 'remove' && project ? <NavigationDialog critical size="S" family="settings" title={t("ui.remove_project_from_nodus_d272f2")} onClose={close}><p>{t("ui.hide_value_from_navigation_its_repository_files_and_all_hist_f66a84", { value0: project.name })}</p><Button variant="destructive" actionIcon="remove" type="button" onClick={async () => { if (await navigation.transition({ type: 'HIDE_PROJECT', id: project.id })) { close(); setView('canvas') } }}>{t("ui.remove_from_navigation_dcf9ae")}</Button><Button variant="ghost" type="button" onClick={close}>{t("ui.cancel_19766e")}</Button></NavigationDialog> : null}
     {dialog === 'environment' && project ? <EnvironmentPanel projectId={project.id} {...(environmentActivityId ? { initialTab: 'activity' as const } : {})} highlightActivityId={environmentActivityId} onClose={() => { setEnvironmentActivityId(null); close() }} onOpenNode={id => { setRevealNode({ projectId: project.id, id, request: Date.now() }); setEnvironmentActivityId(null); close(); setView('canvas') }} /> : null}
     {dialog === 'notifications' ? <NotificationCenter snapshot={notifications.center} projects={navigation.snapshot?.projects ?? []} error={notifications.error} onClose={close} onOpen={record => void openNotification(record.id, record.deepLink)} onFocus={record => void openNotification(record.id, record.deepLink, true)} onRead={record => void window.nodus?.notifications.markRead(record.id).then(() => notifications.refresh())} onReadAll={() => void window.nodus?.notifications.markAllRead(null).then(() => notifications.refresh())} onSettings={() => setDialog('notification-settings')} /> : null}
     {dialog === 'notification-settings' && notifications.center ? <NotificationSettings globalSnapshot={notifications.center} projectSnapshot={notifications.project} projectId={project?.id ?? null} projectName={project?.name ?? null} onClose={close} onBack={backToSettings} onSaved={() => { void notifications.refresh(); close() }} /> : null}
