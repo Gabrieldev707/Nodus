@@ -1,3 +1,4 @@
+import { diagramLabelBox } from './label-layout.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale, productLabel, enumLabel } from '../i18n/i18n.js'
 import type { DiagramElement, DiagramElementKind } from '@nodus/domain'
@@ -306,14 +307,16 @@ function DiagramElementView({ element, selected, editing, assetData, onSelect, o
 
   const geometry = element.geometry!; const style = element.style!; const transform = `translate(${geometry.x} ${geometry.y}) rotate(${geometry.rotation} ${geometry.width/2} ${geometry.height/2})`
   const common = { fill: style.fill, stroke: style.stroke, strokeWidth: style.strokeWidth }
+  const labelBox = diagramLabelBox(element.kind, geometry.width, geometry.height)
   const shape = element.kind === 'ELLIPSE' ? <ellipse {...common} cx={geometry.width/2} cy={geometry.height/2} rx={geometry.width/2} ry={geometry.height/2} />
     : element.kind === 'DIAMOND' || element.kind === 'DECISION' ? <polygon {...common} points={`${geometry.width/2},0 ${geometry.width},${geometry.height/2} ${geometry.width/2},${geometry.height} 0,${geometry.height/2}`} />
       : element.kind === 'FREEHAND' ? <polyline fill="none" points={element.points?.map(point => `${point.x},${point.y}`).join(' ')} stroke={style.stroke} strokeLinecap="round" strokeLinejoin="round" strokeWidth={style.strokeWidth} />
         : element.kind === 'IMAGE' ? <><rect {...common} height={geometry.height} width={geometry.width} />{assetData ? <image height={geometry.height} href={assetData} preserveAspectRatio="xMidYMid meet" width={geometry.width} /> : null}</>
           : element.kind === 'TEXT' ? <rect fill="transparent" height={geometry.height} width={geometry.width} /> : <rect {...common} height={geometry.height} pointerEvents={element.kind === 'FRAME' ? 'visibleStroke' : undefined} rx={element.kind === 'ROUNDED_RECTANGLE' || element.kind === 'PROCESS' ? 16 : element.kind === 'FRAME' ? 8 : 2} width={geometry.width} />
   return <g role="button" tabIndex={0} aria-label={t("ui.value_value_6a7768", { value0: enumLabel(element.kind), value1: element.label })} aria-pressed={selected} onKeyDown={onKeyDown} className={`diagram-element diagram-element--${element.kind.toLowerCase()}${selected ? ' is-selected' : ''}`} data-element-id={element.id} onDoubleClick={event => { event.stopPropagation(); onEdit() }} onPointerDown={onSelect} transform={transform}>
+    <title>{element.label}</title>
     {shape}
-    {element.kind !== 'FREEHAND' && element.kind !== 'IMAGE' && !editing ? <foreignObject x={10} y={6} width={Math.max(1, geometry.width-20)} height={Math.max(1, geometry.height-12)}><div className="diagram-element-label" style={{ color: style.textColor }} title={element.label}>{element.label}</div></foreignObject> : null}
+    {element.kind !== 'FREEHAND' && element.kind !== 'IMAGE' && !editing ? <foreignObject x={labelBox.x} y={labelBox.y} width={labelBox.width} height={labelBox.height}><div className="diagram-element-label" style={{ color: style.textColor }} title={element.label}><span style={{ WebkitLineClamp: labelBox.lines }}>{element.label}</span></div></foreignObject> : null}
     {element.kind === 'IMAGE' && <text className="diagram-image-label" textAnchor="middle" x={geometry.width/2} y={geometry.height+18}>{element.label}</text>}
     {editing ? <foreignObject height={Math.max(36, geometry.height)} width={geometry.width} x={0} y={Math.max(0, geometry.height/2-22)}><input aria-label={t("ui.edit_diagram_text_a9f29a")} autoFocus onBlur={event => onLabel(event.target.value)} onChange={event => onLabel(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); onFinishEdit() } }} value={element.label} /></foreignObject> : null}
     {selected ? <><rect className="diagram-selection" height={geometry.height} width={geometry.width} /><circle aria-label={t("ui.rotate_selected_element_9c383d")} className="diagram-handle diagram-handle--rotate" cx={geometry.width/2} cy={-22} onPointerDown={event => onBeginHandle(event,'rotate',element.id)} r={6} /><rect aria-label={t("ui.resize_selected_element_d5161b")} className="diagram-handle" height={10} onPointerDown={event => onBeginHandle(event,'resize',element.id)} width={10} x={geometry.width-5} y={geometry.height-5} /></> : null}

@@ -1,4 +1,6 @@
+import { conversationEvents } from './conversation-events.js'
 import { conversationProviderAdapters } from '../../electron/shared/conversation-provider.js'
+import { TechnicalError } from '../appearance/TechnicalError.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { enumLabel, productLabel } from '../i18n/i18n.js'
@@ -55,15 +57,18 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
   const host = useRef<HTMLDivElement>(null)
   const terminal = useRef<XtermTerminalInstance | null>(null)
   const [snapshot, setSnapshot] = useState<{ session: TerminalSession | null; scrollback: string }>({ session: null, scrollback: '' })
-  const [error, setError] = useState<string | null>(null)
+  const [actionError, setError] = useState<string | null>(null)
+  const [snapshotError, setSnapshotError] = useState<string | null>(null)
+  const error = actionError ?? snapshotError
   const [pending, setPending] = useState(false)
+  const capacityLimit = /TerminalCapacityError: Maximum active terminal sessions reached: (\d+)$/.exec(error ?? '')?.[1]
   const session = snapshot.session
   const live = session && ['CREATED', 'STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)
   const scope = session ? { projectId, nodeId: id, sessionId: session.id } : null
   const refresh = async () => {
     if (!window.nodus?.terminal) return
-    try { setSnapshot(await window.nodus.terminal.snapshot(projectId, id)); setError(null) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.terminal_state_unavailable_31f228")) }
+    try { setSnapshot(await window.nodus.terminal.snapshot(projectId, id)); setSnapshotError(null) }
+    catch (cause) { setSnapshotError(cause instanceof Error ? cause.message : t("ui.terminal_state_unavailable_31f228")) }
   }
   useEffect(() => { void refresh() }, [id, projectId])
   useEffect(() => {
@@ -100,7 +105,7 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
     }
   }, [active, focus, id, live, ownsViewport, projectId, scope?.sessionId])
   const perform = async (operation: () => Promise<unknown>) => {
-    if (pending) return; setPending(true)
+    if (pending) return; setPending(true); setError(null)
     try { await operation(); await refresh() } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.terminal_action_failed_39ba00")) }
     finally { setPending(false) }
   }
@@ -112,7 +117,7 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
     </div></div>
     <div aria-label={t("ui.interactive_terminal_88fe72")} className="node-terminal__viewport" ref={host} />
     <code className="node-terminal__cwd">{session?.cwd ?? t("uc.projectCwd")}</code>
-    {error ? <span className="node-visual-error" role="status">{error}</span> : null}
+    {error ? <TechnicalError message={capacityLimit ? t("audit.terminalCapacity", { limit: capacityLimit }) : t("ui.terminal_action_failed_39ba00")} detail={error} /> : null}
   </div>
 }
 
@@ -147,10 +152,11 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const [scrollTail,setScrollTail] = useState(false)
   const refreshTimeline = async () => { try { const value = await window.nodus!.conversation.timeline(data.projectId,id); setTimeline(value);setAvailableSourceCount(value.availableSourceCount) } catch (cause) {setError(String(cause))} }
   useEffect(() => { if (!focus) return; let current = true, polling = false; const refresh = async () => { if(polling)return;polling=true; try { const value = await window.nodus!.conversation.timeline(data.projectId,id); if(current){setTimeline(value);setAvailableSourceCount(value.availableSourceCount)} }catch(cause){if(current)setError(String(cause))}finally{polling=false} }; void refresh(); const timer=window.setInterval(()=>void refresh(),1500);return()=>{current=false;window.clearInterval(timer)} },[data.projectId,id,focus])
-  const timelineRevision = timeline.sources.map(source=>source.id).join(',')+timeline.runs.map(detail=>detail.run.id+detail.run.status+String(Boolean(detail.result))).join(',')
+  const [localResults, setLocalResults] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['listSources']>>>([])
+  const timelineRevision = localResults.map(source=>source.id).join(',')+timeline.sources.map(source=>source.id).join(',')+timeline.runs.map(detail=>detail.run.id+detail.run.status+String(Boolean(detail.result))).join(',')
   useEffect(()=>{const element=history.current;if(element && followsBottom.current)element.scrollTop=element.scrollHeight},[timelineRevision,review])
   const [availableSourceCount, setAvailableSourceCount] = useState(0)
-  const [localResults, setLocalResults] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['listSources']>>>([])
+
   useEffect(() => {
     if (!focus || !window.nodus) return
     let live = true
@@ -221,7 +227,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     }
     const useResult = (source: (typeof localResults)[number]) => {setContextIds(current=>current.includes(source.id)?current:[...current,source.id]);composer.current?.focus({preventScroll:true})}
     const prepared = (handoff: Handoff) => {followsBottom.current=true;setReview({source:{kind:'HANDOFF',id:handoff.id},instruction:handoff.instruction,label:handoff.id.slice(0,8)})}
-    const events = [...timeline.sources.filter(source=>source.metadata['captureMethod']==='LOCAL_USER_MESSAGE').map(source=>({key:source.id,at:source.createdAt,message:source,run:null})),...timeline.runs.map(run=>({key:run.run.id,at:run.run.createdAt,message:null,run}))].sort((a,b)=>a.at.localeCompare(b.at)||a.key.localeCompare(b.key))
+    const events = conversationEvents(timeline.sources,timeline.runs,localResults)
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
         <label className="conversation-provider-choice"><MessageSquareText size={18} /><span className="sr-only">{t('ct.provider')}</span><select aria-label={t('ui.provider_association_298061')} value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">{t('ct.local')}</option>{conversationProviderAdapters.map(adapter => <option key={adapter.providerId} value={adapter.providerId}>{adapter.displayName}</option>)}{configuredProvider && !['manual','chatgpt','claude','gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider}</option> : null}</select></label>
@@ -232,10 +238,10 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       <div className="conversation-focus__body">
       <div ref={history} className="conversation-focus__history" onScroll={()=>{const element=history.current;if(element){followsBottom.current=element.scrollHeight-element.scrollTop-element.clientHeight<72;setScrollTail(!followsBottom.current)}}} role="log" aria-live="off" aria-label={t('ui.local_conversation_excerpt_05bd94')}>
         {!events.length && !localResults.length ? <div className="conversation-focus__empty"><MessageSquareText /><strong>{t('ct.empty')}</strong><p>{t('loop.localHint')}</p></div> : null}
-        {events.map(event=>event.message ? <article key={event.key} className="conversation-focus__message conversation-focus__message--draft"><small>{t('loop.localMessage')} · <time dateTime={event.at}>{new Date(event.at).toLocaleString()}</time></small><div className="conversation-focus__text">{event.message.payload}</div><Button variant="ghost" type="button" onClick={()=>{setSelection(event.message!.payload ?? '');setInstruction(event.message!.payload ?? '');composer.current?.focus({preventScroll:true})}}>{t('ct.prepare')}</Button></article> : event.run ? <ConversationRunMessage key={event.key} detail={event.run} objective={timeline.objectives[event.run.run.id]} source={timeline.sources.find(source=>source.locator.runId===event.run!.run.id)} onUse={useResult} onCorrection={()=>composer.current?.focus({preventScroll:true})} onRefresh={()=>void refreshTimeline()} /> : null)}
+        {events.map(event=>event.message ? <article key={event.key} className="conversation-focus__message conversation-focus__message--draft"><small>{t('loop.localMessage')} · <time dateTime={event.at}>{new Date(event.at).toLocaleString()}</time></small><div className="conversation-focus__text">{event.message.payload}</div><Button variant="ghost" type="button" onClick={()=>{setSelection(event.message!.payload ?? '');setInstruction(event.message!.payload ?? '');composer.current?.focus({preventScroll:true})}}>{t('ct.prepare')}</Button></article> : event.run ? <ConversationRunMessage key={event.key} detail={event.run} objective={timeline.objectives[event.run.run.id]} source={timeline.sources.find(source=>source.locator.runId===event.run!.run.id)} onUse={useResult} onCorrection={()=>composer.current?.focus({preventScroll:true})} onRefresh={()=>void refreshTimeline()} /> : event.result ? <ConversationResultMessage key={event.key} source={event.result} onUse={()=>useResult(event.result!)} /> : null)}
         {receipt ? <p className="conversation-focus__receipt" role="status">{t('ct.saved')} {capturedHandoff && handoffExecutionEntry(capturedHandoff) ? <Button variant="secondary" type="button" onClick={() => window.dispatchEvent(new CustomEvent('nodus:execute-request', { detail: { projectId: data.projectId, ...handoffExecutionEntry(capturedHandoff)! } }))}>{t('uc.reviewExecute')}</Button> : null}</p> : null}
         {sourceReceipt ? <p role="status">{t('ct.sourceSaved')}</p> : null}
-        {localResults.filter(source=>!timeline.runs.some(detail=>detail.run.id===source.locator.runId)).map(source => <ConversationResultMessage key={source.id} source={source} onUse={() => useResult(source)} />)}
+
         {review ? <ExecuteWithDialog inline projectId={data.projectId} request={review} onClose={()=>setReview(null)} onStarted={()=>{void refreshTimeline();setContextIds([]);composer.current?.focus({preventScroll:true})}} /> : null}
       </div>
       <aside hidden={!contextOpen} className="conversation-focus__context" id={`conversation-context-${id}`} aria-label={t('ct.context')} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setContextOpen(false); document.querySelector<HTMLButtonElement>('.conversation-focus__provider button')?.focus() } }}>

@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { ProcessManager, type PtyProcess } from './process-manager.js'
 
@@ -39,6 +39,27 @@ function fixture(maxScrollbackLines = 3) {
 }
 
 describe('ProcessManager', () => {
+  it('waits for a previously requested Stop during shutdown without killing twice', async () => {
+    const {manager,pty,root}=fixture(),kill=vi.spyOn(pty,'kill')
+    const session=manager.spawn({projectId:'project-1',cwd:root})
+    manager.terminate(session.id)
+    const closing=manager.shutdown()
+    pty.exit()
+    await expect(closing).resolves.toBeUndefined()
+    expect(kill).toHaveBeenCalledTimes(1)
+    expect(manager.getStatus(session.id)).toBe('STOPPED')
+    expect(manager.listLive()).toHaveLength(0)
+  })
+  it('does not stop a session that exits while another session is draining', async () => {
+    const root=mkdtempSync(join(tmpdir(),'nodus-shutdown-race-')),ptys:FakePty[]=[];let sequence=0
+    const manager=new ProcessManager({logRoot:join(root,'logs'),createId:()=> 's'+(++sequence),ptyFactory:{spawn:()=>{const pty=new FakePty();ptys.push(pty);return pty}}})
+    manager.spawn({projectId:'p',cwd:root});const second=manager.spawn({projectId:'p',cwd:root})
+    const closing=manager.shutdown()
+    ptys[1]!.exit();ptys[0]!.exit()
+    await expect(closing).resolves.toBeUndefined()
+    expect(ptys[1]!.killed).toBe(false)
+    expect(manager.getStatus(second.id)).toBe('STOPPED')
+  })
   it('bounds the default at five owned sessions and releases capacity on exit', async () => {
     const root=mkdtempSync(join(tmpdir(),'nodus-five-pty-'))
     const ptys:FakePty[]=[];let sequence=0

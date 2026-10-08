@@ -1,7 +1,7 @@
 import { TechnicalError } from '../appearance/TechnicalError.js'
 import { Button } from '../appearance/Button.js'
 import { enumLabel } from '../i18n/i18n.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, useLocale, productLabel } from '../i18n/i18n.js'
 import type { Connection, Diagram, DiagramEdge, DiagramElement, ExecutionProfile, ExecutableChecklistItem, ExecutableNoteConfig, Node, Note, SaveExecutionProfileInput, WorkspaceEntry } from '@nodus/domain'
 import {
   CheckSquare, ChevronRight, File, Folder, Play, Plus, RotateCcw, Save, SkipForward, Square, Trash2, X,
@@ -327,7 +327,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
         <div><dt>{t("ui.reasoning_d8211e")}</dt><dd>{preview.executionConfig.executorId === 'shell' ? t('uc.notApplicable') : preview.executionConfig.reasoningMode ? enumLabel(preview.executionConfig.reasoningMode) : t('uc.effortUnreported')}</dd></div>
         <div><dt>{t("ui.advance_775988")}</dt><dd>{preview.advancePolicy === 'ON_SUCCESS' ? t("ui.on_success_same_frozen_sources_902738") : t("ui.manual_b0b9fe")}</dd></div>
       </dl>
-      <ul>{preview.warnings.map(warning => <li key={warning}>{warning}</li>)}</ul>
+      <ul>{preview.warnings.map(warning => <li key={warning}>{productLabel(warning)}</li>)}</ul>
       <div className="execution-preview__actions"><Button variant="secondary" disabled={busy !== null} onClick={() => void confirm()} type="button">{t("ui.confirm_execution_c27abe")}</Button><Button variant="ghost" disabled={busy !== null} onClick={() => setPreview(null)} type="button">{t("ui.cancel_19766e")}</Button></div>
     </section> : null}
     {config?.enabled ? <div className="execution-items">{items.map(item => <div className="execution-item" key={item.id}>

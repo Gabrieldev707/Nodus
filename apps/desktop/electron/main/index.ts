@@ -32,6 +32,7 @@ import { themePalettes } from '../shared/theme-palette.js'
 import { registerNavigationIpc } from './navigation-ipc.js'
 import { registerCanvasStructureIpc } from './canvas-structure-ipc.js'
 import { ContinuityCloseGate } from './continuity-close.js'
+import { readStoppedTerminalOutput } from './terminal-output-recovery.js'
 import { registerTerminalIpc } from './terminal-ipc.js'
 import { registerConversationIpc } from './conversation-ipc.js'
 import { registerExecutionIpc } from './execution-ipc.js'
@@ -202,12 +203,13 @@ async function createMainWindow(): Promise<BrowserWindow> {
   }
   disposeTerminalIpc?.()
   disposeTerminalIpc = registerTerminalIpc(ipcMain, {
-    snapshot: (projectId, nodeId) => {
+    snapshot: async (projectId, nodeId) => {
       const { application } = terminalScope(projectId, nodeId)
       const sessions = application.repositories.terminals.listByProject(projectId).filter(session => session.nodeId === nodeId)
       const session = sessions.at(-1) ?? null
       let scrollback = ''
       if (session && application.terminals.listLive().some(candidate => candidate.id === session.id)) scrollback = application.terminals.getScrollback(session.id)
+      else if (session) scrollback = await readStoppedTerminalOutput(join(dirname(process.env['NODUS_DATA_PATH'] ?? join(app.getPath('userData'), 'nodus.sqlite')), 'terminal-logs'), session)
       return { session, scrollback }
     },
     start: async (projectId, nodeId, columns, rows) => {

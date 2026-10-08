@@ -1,5 +1,5 @@
 import { Button } from '../appearance/Button.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, useLocale, productLabel } from '../i18n/i18n.js'
 import type { Connection, Handoff, Node } from '@nodus/domain'
 import type { ContextSnapshot } from '@nodus/orchestration'
 import { useCallback, useEffect, useState } from 'react'
@@ -120,7 +120,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
       <h3>{t("ui.included_ba829a")}</h3><p>{t("ui.instruction_value_chars_a50e91", { value0: preview.instruction.length })}</p>
       {preview.snapshot.items.map((item, index) => { const manifest = preview.snapshot.manifest.items[index]; return <details key={item.id}><summary>✓ {manifest?.sourceType.toLowerCase().replaceAll('_', ' ') ?? item.type.toLowerCase()} · {item.bytes} {t("ui.bytes_277089")}</summary><pre>{contextPreviewText(item.content)}</pre><dl><dt>{t("ui.origin_d3e1c5")}</dt><dd>{manifest?.origin}</dd><dt>{t("ui.path_url_dd70d3")}</dt><dd>{manifest?.pathOrUrl ?? 'n/a'}</dd><dt>{t("ui.revision_2e516d")}</dt><dd>{manifest?.gitRevision ?? 'n/a'}</dd><dt>{t("ui.range_5de74a")}</dt><dd>{manifest?.selectedRange ? t("ui.lvalue_lvalue_f2e625", { value0: manifest.selectedRange.startLine, value1: manifest.selectedRange.endLine }) : t("ui.full_source_f8650f")}</dd><dt>{t("ui.captured_8a03fa")}</dt><dd>{manifest?.capturedAt ?? 'At preview'}</dd><dt>{t("ui.hash_a91069")}</dt><dd><code>{manifest?.sha256}</code></dd><dt>{t("ui.trust_ade924")}</dt><dd>{manifest?.trust === 'UNTRUSTED_DATA' ? t("ui.untrusted_data_never_executed_079171") : t("ui.trusted_local_data_e4fd44")}</dd><dt>{t("ui.included_because_2a0ca9")}</dt><dd>{manifest?.inclusionReason}</dd></dl></details> })}
       <h3>{t("ui.excluded_context_36a116")}</h3>{preview.excluded.length ? preview.excluded.map(item => <p key={item.id}>{item.type.toLowerCase()} · {item.reason}</p>) : <p>{t("ui.no_selected_saved_items_excluded_c92641")}</p>}
-      {preview.warnings.map(warning => <p key={warning}>{warning}</p>)}<p>{t("ui.instruction_value_96bf14", { value0: preview.instruction })}</p><p>{t("ui.confirmation_preserves_exactly_these_captured_bytes_nothing__d8eaf9")}</p>
+      {preview.warnings.map(warning => <p key={warning}>{productLabel(warning)}</p>)}<p>{t("ui.instruction_value_96bf14", { value0: preview.instruction })}</p><p>{t("ui.confirmation_preserves_exactly_these_captured_bytes_nothing__d8eaf9")}</p>
       {error ? <p role="alert">{error}</p> : null}<Button variant="secondary" type="button" disabled={pending} onClick={() => setPreview(null)}>{t("ui.edit_context_3b290b")}</Button><Button variant="ghost" type="button" disabled={pending} onClick={() => setPreview(null)}>{t("ui.cancel_19766e")}</Button><Button variant="secondary" aria-label={t("ui.create_local_handoff_003119")} type="button" disabled={pending} onClick={() => void confirm()}>{t("uc.captureLocal")}</Button>
     </NavigationDialog> : null}
     {result ? <div className="handoff-receipt" role="status">

@@ -1,4 +1,4 @@
-﻿.diagram-focus{position:fixed;inset:var(--chrome-height,28px) 0 0;z-index:120;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:var(--canvas);box-shadow:0 24px 80px color-mix(in srgb,#000 36%,transparent);color:var(--text)}
+.diagram-focus{position:fixed;inset:var(--chrome-height,28px) 0 0;z-index:120;display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:var(--canvas);box-shadow:0 24px 80px color-mix(in srgb,#000 36%,transparent);color:var(--text)}
 .diagram-focus__header{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;border-bottom:1px solid var(--border);background:var(--surface)}
 .diagram-focus__header>div{display:flex;align-items:center;gap:10px}.diagram-focus__header input{width:min(36vw,420px);border:0;background:transparent;color:var(--text);font:600 14px var(--font-ui);outline:none}.diagram-focus__header span{font-size:11px;color:var(--text-muted)}
 .diagram-focus button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;border:1px solid var(--border);border-radius:7px;background:var(--surface-secondary);color:var(--text-secondary);font:500 11px var(--font-ui);cursor:pointer}.diagram-focus button:hover,.diagram-focus button.is-active{border-color:var(--border-strong);background:var(--selected);color:var(--text)}.diagram-focus button:disabled{opacity:.4;cursor:default}
@@ -19,3 +19,5 @@
 
 .diagram-element foreignObject:has(.diagram-element-label){overflow:hidden;pointer-events:none}
 .diagram-element-label{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;height:100%;overflow:hidden;font:500 13px var(--font-ui);line-height:1.35;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.diagram-element-label>span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;max-height:100%;text-overflow:ellipsis}

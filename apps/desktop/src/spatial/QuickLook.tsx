@@ -1,3 +1,4 @@
+import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale, enumLabel } from '../i18n/i18n.js'
 import type { NodusFlowNode } from '../canvas/canvas-model.js'
@@ -46,10 +47,10 @@ export function QuickLook({ node, onClose }: { readonly node: NodusFlowNode; rea
   }, [continuity, node, type, locale])
   const icon = type === 'NOTE' || type === 'FILES' ? <FileText /> : type === 'DIAGRAM' ? <Network /> : type === 'BROWSER' ? <Globe2 /> : type === 'TERMINAL' ? <SquareTerminal /> : <MessageSquareText />
   const capability = quickLookCapability(type)
-  return <div className="quick-look-backdrop" onPointerDown={event => { if (event.target === event.currentTarget) onClose() }}><section ref={panel} className="quick-look" role="dialog" aria-modal="true" aria-label={t("ui.quick_look_value_d119b7", { value0: node.data.title })} tabIndex={-1} onKeyDown={event => {
+  return <div className="quick-look-backdrop" onPointerDown={event => { if (event.target === event.currentTarget) onClose() }}><section ref={panel} className="quick-look" role="dialog" aria-modal="true" aria-label={t("ui.quick_look_value_d119b7", { value0: nodeDisplayTitle(node.data) })} tabIndex={-1} onKeyDown={event => {
     if (event.key === 'Escape' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onClose(); return }
   }}>
-    <header><span>{icon}<small>{t("ui.quick_look_value_1dc74e", { value0: capability.label })}</small><strong>{node.data.title}</strong></span><Button variant="icon" type="button" aria-label={t("ui.close_quick_look_8c9e20")} onClick={onClose}><X /></Button></header>
+    <header><span>{icon}<small>{t("ui.quick_look_value_1dc74e", { value0: capability.label })}</small><strong>{nodeDisplayTitle(node.data)}</strong></span><Button variant="icon" type="button" aria-label={t("ui.close_quick_look_8c9e20")} onClick={onClose}><X /></Button></header>
     <pre tabIndex={0}>{content}</pre><footer>{t("ui.read_only_preview_space_or_esc_to_close_0b1913")}</footer>
   </section></div>
 }

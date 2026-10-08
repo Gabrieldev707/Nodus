@@ -1,3 +1,4 @@
+import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { Handle, NodeResizer, Position, type NodeProps } from '@xyflow/react'
 import { memo, useRef } from 'react'
@@ -27,7 +28,7 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
   const status = runtime ? runtimeStatus(runtime.status) : data.operationalStatus
   const renders = useRef(0); renders.current++
   return (
-    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={t("ui.value_node_7c57fa", { value0: data.title })} data-node-type={data.nodeType.toLowerCase()} data-path-color={typeof data.configuration['pathColor'] === 'string' ? data.configuration['pathColor'] : undefined} style={{ opacity: emphasis }} data-render-count={renders.current}>
+    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={t("ui.value_node_7c57fa", { value0: nodeDisplayTitle(data) })} data-node-type={data.nodeType.toLowerCase()} data-path-color={typeof data.configuration['pathColor'] === 'string' ? data.configuration['pathColor'] : undefined} style={{ opacity: emphasis }} data-render-count={renders.current}>
       <NodeResizer
         color="var(--border-strong)"
         isVisible={selected && editing}
@@ -39,7 +40,7 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
       <Handle className="canvas-handle canvas-handle--target" aria-hidden="true" tabIndex={-1} type="target" position={Position.Left} />
       <header className="canvas-node__header">
         <span className="canvas-node__icon"><NodeTypeIcon type={data.nodeType} /></span>
-        <strong>{data.title}</strong>
+        <strong>{nodeDisplayTitle(data)}</strong>
         <span className="canvas-node__type">{data.nodeType.toLowerCase()}</span>
       </header>
       <NodeVisualSurface data={data} destinations={destinations} id={id} selected={selected} status={status} />

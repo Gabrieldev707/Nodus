@@ -32,11 +32,11 @@ export function resolveBuilderProposal(input: unknown, definitions: readonly Blu
 /** Connector support is separate from account authentication. No mutation capabilities are declared. */
 export const integrationConnectors = Object.freeze([
   { id: 'manual', name: 'Manual Sources / Browser', capabilities: ['MANUAL_SOURCES'] as const, status: 'AVAILABLE', detail: 'Select and capture Sources explicitly; no account is read.' },
-  { id: 'drive', name: 'Google Drive', capabilities: ['DRIVE_READ', 'DRIVE_SEARCH'] as const, status: 'BLOCKED', detail: 'OAuth client and scoped connector are not configured. No Drive access is available.' },
-  { id: 'calendar', name: 'Google Calendar', capabilities: ['CALENDAR_READ'] as const, status: 'BLOCKED', detail: 'OAuth client and read-events connector are not configured. No Calendar access is available.' },
-  { id: 'mail', name: 'Gmail', capabilities: ['MAIL_READ', 'MAIL_SEARCH'] as const, status: 'BLOCKED', detail: 'OAuth client and mail-read connector are not configured. No mail access or sending is available.' },
-  { id: 'github', name: 'GitHub', capabilities: ['GITHUB_READ'] as const, status: 'BLOCKED', detail: 'Product connector authentication is not configured. Local Git is independent of GitHub account access.' },
-  { id: 'search', name: 'Web research connector', capabilities: ['WEB_RESEARCH'] as const, status: 'BLOCKED', detail: 'No live search connector is configured. Use Browser and manual Sources.' },
+  { id: 'drive', name: 'Google Drive', capabilities: ['DRIVE_READ', 'DRIVE_SEARCH'] as const, status: 'BLOCKED', detail: 'The Drive connector is not implemented in this version. Signing in cannot enable Drive access.' },
+  { id: 'calendar', name: 'Google Calendar', capabilities: ['CALENDAR_READ'] as const, status: 'BLOCKED', detail: 'The Calendar connector is not implemented in this version. Signing in cannot enable Calendar access.' },
+  { id: 'mail', name: 'Gmail', capabilities: ['MAIL_READ', 'MAIL_SEARCH'] as const, status: 'BLOCKED', detail: 'The Gmail connector is not implemented in this version. Reading and sending mail are unavailable.' },
+  { id: 'github', name: 'GitHub', capabilities: ['GITHUB_READ'] as const, status: 'BLOCKED', detail: 'The GitHub account connector is not implemented in this version. Local Git remains available separately.' },
+  { id: 'search', name: 'Web research connector', capabilities: ['WEB_RESEARCH'] as const, status: 'BLOCKED', detail: 'Live web search is not implemented in this version. Use Browser and manual Sources.' },
 ])
 
 export const researchFindingSchema = z.object({ id: z.string().min(1).max(80), kind: z.enum(['COMPANY', 'PRODUCT', 'CATEGORY', 'UX_PATTERN', 'PRICING', 'TRUST', 'USER_PAIN', 'FINDING', 'OPPORTUNITY', 'QUESTION', 'RECOMMENDATION']), statement: z.string().min(1).max(4000), sourceIds: z.array(entityIdSchema).max(100), evidence: z.enum(['OBSERVED', 'INFERRED', 'OPEN_QUESTION']) }).strict().refine(item => item.evidence !== 'OBSERVED' || item.sourceIds.length > 0, 'Observed finding requires evidence')

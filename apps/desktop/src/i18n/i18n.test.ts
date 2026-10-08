@@ -1,10 +1,16 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import en from './en.json'
 import pt from './pt-BR.json'
-import { detectLocale, formatMessage, getLocale, initializeLocalePreference, localePersistenceFailed, localePersistencePending, LOCALE_STORAGE_KEY, plural, readLocalePreference, setLocalePreference } from './i18n.js'
+import { detectLocale, formatMessage, getLocale, initializeLocalePreference, localePersistenceFailed, localePersistencePending, LOCALE_STORAGE_KEY, plural, productLabel, readLocalePreference, setLocalePreference } from './i18n.js'
 
 afterEach(() => { setLocalePreference('system') })
 describe('interface locale boundary', () => {
+  it('translates controlled Handoff warnings without changing unknown content', async () => {
+    await setLocalePreference('pt-BR')
+    expect(productLabel('Uses saved context only. Confirmation captures this snapshot without dispatch.')).toBe('Usa apenas contexto salvo. A confirmação captura esta prévia sem enviá-la.')
+    expect(productLabel('No executor profile is selected for this capture.')).toBe('Nenhum perfil de executor está selecionado para esta captura.')
+    expect(productLabel('User note: ação')).toBe('User note: ação')
+  })
   it('hydrates the native owner and waits for confirmed writes; failures are visible', async () => {
     await initializeLocalePreference({ localePreference: async () => 'pt-BR', saveLocalePreference: async () => {} })
     expect(getLocale()).toBe('pt-BR')

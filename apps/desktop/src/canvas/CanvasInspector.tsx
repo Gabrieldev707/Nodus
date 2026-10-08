@@ -1,3 +1,4 @@
+import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale, productLabel } from '../i18n/i18n.js'
 import { Pin, X } from 'lucide-react'
@@ -42,7 +43,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
     if (current) editor.updateEdge({ ...current, data: { ...current.data, state: connection.state, direction: connection.direction, connection } })
   }, [editor])
   const multi = !!id && ids.length > 1 && !edge
-  const title = multi ? `${ids.length} selected` : edge ? 'Connection' : node?.data.title ?? 'Inspector'
+  const title = multi ? `${ids.length} selected` : edge ? 'Connection' : (node ? nodeDisplayTitle(node.data) : 'Inspector')
   const nodeType = node?.type === 'nodus' ? node.data.nodeType : null
   const editable = mode === 'EDIT'
   const presentation = inspectorPresentation(workspaceWidth, width)

@@ -296,8 +296,11 @@ export class ProcessManager {
   async shutdown(): Promise<void> {
     const live = [...this.sessions.values()]
     for (const managed of live) {
-      this.setStatus(managed, 'STOPPING')
-      managed.pty.kill()
+      if (!this.sessions.has(managed.session.id)) continue
+      if (managed.session.status !== 'STOPPING') {
+        this.setStatus(managed, 'STOPPING')
+        managed.pty.kill()
+      }
       const exited = await Promise.race([
         managed.exitPromise.then(() => true),
         new Promise<false>((resolveTimeout) => setTimeout(() => resolveTimeout(false), 2_000)),

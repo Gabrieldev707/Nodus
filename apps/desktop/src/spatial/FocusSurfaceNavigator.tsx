@@ -1,3 +1,4 @@
+import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
 import { useEffect, useRef, useState } from 'react'
 import type { TerminalSession } from '@nodus/domain'
 import { Plus } from 'lucide-react'
@@ -37,7 +38,7 @@ export function FocusSurfaceNavigator({ node, nodes, onSwitch, onCreate, pending
     <div className="focus-sessions__items">{peers.map((peer, index) => {
       const draft = continuity?.getVisual()?.conversationDrafts[peer.id]
       const duplicates = peers.filter(item => item.data.title === peer.data.title)
-      const title = peer.data.title === 'Terminal' ? 'Terminal ' + (index + 1) : peer.data.title + (duplicates.length > 1 ? ' · ' + (duplicates.findIndex(item => item.id === peer.id) + 1) : '')
+      const title = peer.data.title === 'Terminal' ? 'Terminal ' + (index + 1) : nodeDisplayTitle(peer.data) + (duplicates.length > 1 ? ' · ' + (duplicates.findIndex(item => item.id === peer.id) + 1) : '')
       const provider = draft?.providerId || configurationText(peer.data.configuration, 'providerId', 'manual')
       const session = sessions[peer.id]
       const identity = terminals ? sessions[peer.id] === undefined ? '—' : session ? enumLabel(session.status) : t('ct.noSession') : provider !== 'manual' ? provider : t('ct.local')
