@@ -1,0 +1,136 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "51cf032e2ae45e97c8e30dc85764dbc070e85d3b7bb03042758988c3e9346bf1",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T03:20:07.293Z",
+      "op": "click",
+      "role": "button",
+      "name": "Focar"
+    },
+    {
+      "at": "2026-10-08T03:20:07.482Z",
+      "op": "wait",
+      "selector": ".conversation-run-card[data-state=\"COMPLETED\"]"
+    },
+    {
+      "at": "2026-10-08T03:20:07.545Z",
+      "op": "wait",
+      "selector": ".conversation-run-card[data-state=\"FAILED\"]"
+    },
+    {
+      "at": "2026-10-08T03:20:07.592Z",
+      "op": "wait",
+      "selector": ".conversation-run-card[data-state=\"INTERRUPTED\"]"
+    },
+    {
+      "at": "2026-10-08T03:20:07.642Z",
+      "op": "assertChronology",
+      "selector": ".conversation-focus__history > article time",
+      "min": 2
+    },
+    {
+      "at": "2026-10-08T03:20:07.865Z",
+      "op": "screenshot",
+      "name": "56-closure-three-run-results-recovered"
+    },
+    {
+      "at": "2026-10-08T03:20:07.909Z",
+      "op": "snapshot"
+    },
+    {
+      "at": "2026-10-08T03:20:08.110Z",
+      "op": "click",
+      "role": "button",
+      "name": "Voltar ao Canvas"
+    },
+    {
+      "at": "2026-10-08T03:20:08.373Z",
+      "op": "click",
+      "role": "button",
+      "name": "Histórico"
+    },
+    {
+      "at": "2026-10-08T03:20:08.470Z",
+      "op": "click",
+      "selector": "summary:text-is(\"Política de captura\")"
+    },
+    {
+      "at": "2026-10-08T03:20:08.524Z",
+      "op": "assertValue",
+      "role": "combobox",
+      "name": "Política de captura do histórico",
+      "value": "OFF"
+    },
+    {
+      "at": "2026-10-08T03:20:08.632Z",
+      "op": "click",
+      "selector": ".history-list button:has-text(\"Auditoria explícita — café\")"
+    },
+    {
+      "at": "2026-10-08T03:20:08.699Z",
+      "op": "assertValue",
+      "role": "textbox",
+      "name": "Transcrição imutável",
+      "value": "User: Contexto local auditável — ação, café, 🚲.\nAssistant: Evidência importada manualmente; sem conexão remota ou execução."
+    },
+    {
+      "at": "2026-10-08T03:20:08.781Z",
+      "op": "click",
+      "selector": ".history-entry > details > summary"
+    },
+    {
+      "at": "2026-10-08T03:20:08.823Z",
+      "op": "assertContains",
+      "selector": ".history-entry"
+    },
+    {
+      "at": "2026-10-08T03:20:09.082Z",
+      "op": "screenshot",
+      "name": "57-closure-history-recovered"
+    },
+    {
+      "at": "2026-10-08T03:20:09.238Z",
+      "op": "click",
+      "role": "button",
+      "name": "Configurações de notificações"
+    },
+    {
+      "at": "2026-10-08T03:20:09.286Z",
+      "op": "wait",
+      "selector": ".notification-settings-fields"
+    },
+    {
+      "at": "2026-10-08T03:20:09.345Z",
+      "op": "assertValue",
+      "role": "combobox",
+      "name": "Entrega",
+      "value": "SYSTEM"
+    },
+    {
+      "at": "2026-10-08T03:20:09.402Z",
+      "op": "key",
+      "key": "Escape"
+    },
+    {
+      "at": "2026-10-08T03:20:09.605Z",
+      "op": "click",
+      "selector": ".notification-trigger"
+    },
+    {
+      "at": "2026-10-08T03:20:09.680Z",
+      "op": "assertContains",
+      "selector": ".notification-center-toolbar"
+    },
+    {
+      "at": "2026-10-08T03:20:09.966Z",
+      "op": "screenshot",
+      "name": "58-closure-notification-preferences-recovered"
+    },
+    {
+      "at": "2026-10-08T03:20:10.012Z",
+      "op": "snapshot"
+    }
+  ]
+}

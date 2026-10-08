@@ -1,0 +1,135 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "07c1f4bb4450cc00bd614cf751c67d115dbd4204aae074ccd6ad5b5156d586e8",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-07T23:50:34.443Z",
+      "op": "focus",
+      "selector": ".focus-mode textarea[aria-label=\"Terminal input\"]"
+    },
+    {
+      "at": "2026-10-07T23:50:34.628Z",
+      "op": "type",
+      "value": "echo AUDIT_SESSION_ONE_cafe && cd"
+    },
+    {
+      "at": "2026-10-07T23:50:34.688Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-07T23:50:34.769Z",
+      "op": "assertText"
+    },
+    {
+      "at": "2026-10-07T23:50:35.177Z",
+      "op": "click",
+      "selector": ".focus-mode button[aria-label^=\"Terminal 2\"]"
+    },
+    {
+      "at": "2026-10-07T23:50:35.541Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")"
+    },
+    {
+      "at": "2026-10-07T23:50:35.657Z",
+      "op": "focus",
+      "selector": ".focus-mode textarea[aria-label=\"Terminal input\"]"
+    },
+    {
+      "at": "2026-10-07T23:50:35.718Z",
+      "op": "type",
+      "value": "echo AUDIT_SESSION_TWO"
+    },
+    {
+      "at": "2026-10-07T23:50:35.821Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-07T23:50:36.198Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Adicionar terminal\")"
+    },
+    {
+      "at": "2026-10-07T23:50:36.738Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")"
+    },
+    {
+      "at": "2026-10-07T23:50:36.862Z",
+      "op": "focus",
+      "selector": ".focus-mode textarea[aria-label=\"Terminal input\"]"
+    },
+    {
+      "at": "2026-10-07T23:50:36.941Z",
+      "op": "type",
+      "value": "echo AUDIT_SESSION_THREE"
+    },
+    {
+      "at": "2026-10-07T23:50:37.026Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-07T23:50:37.400Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Adicionar terminal\")"
+    },
+    {
+      "at": "2026-10-07T23:50:38.115Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")"
+    },
+    {
+      "at": "2026-10-07T23:50:38.220Z",
+      "op": "focus",
+      "selector": ".focus-mode textarea[aria-label=\"Terminal input\"]"
+    },
+    {
+      "at": "2026-10-07T23:50:38.332Z",
+      "op": "type",
+      "value": "echo AUDIT_SESSION_FOUR"
+    },
+    {
+      "at": "2026-10-07T23:50:38.407Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-07T23:50:38.821Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Adicionar terminal\")"
+    },
+    {
+      "at": "2026-10-07T23:50:39.300Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")"
+    },
+    {
+      "at": "2026-10-07T23:50:39.405Z",
+      "op": "focus",
+      "selector": ".focus-mode textarea[aria-label=\"Terminal input\"]"
+    },
+    {
+      "at": "2026-10-07T23:50:39.456Z",
+      "op": "type",
+      "value": "echo AUDIT_SESSION_FIVE"
+    },
+    {
+      "at": "2026-10-07T23:50:39.518Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-07T23:50:39.820Z",
+      "op": "screenshot",
+      "name": "07-five-real-pty-sessions"
+    },
+    {
+      "at": "2026-10-07T23:50:39.868Z",
+      "op": "snapshot"
+    }
+  ]
+}

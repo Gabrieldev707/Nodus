@@ -1,0 +1,100 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "de9fbe7524043fa1b045dbda2912dfdabe22072567618d0be350ca89584ba0df",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T02:59:23.791Z",
+      "selector": ".focus-mode__header button[aria-label=\"Central de permissões\"]",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T02:59:24.055Z",
+      "selector": ".permission-section > summary:text-is(\"Configuração de políticas\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T02:59:24.119Z",
+      "selector": ".permission-rule-list",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:59:24.229Z",
+      "op": "click",
+      "name": "Remover PROCESS_START regra",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:59:24.286Z",
+      "selector": ".permission-rule-list button[aria-label=\"Remover PROCESS_START regra\"]",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:59:24.377Z",
+      "key": "Escape",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:59:24.898Z",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T02:59:25.022Z",
+      "selector": ".focus-mode button:text-is(\"Fechar sessão\")",
+      "op": "wait",
+      "timeout": 45000
+    },
+    {
+      "at": "2026-10-08T02:59:25.063Z",
+      "selector": ".focus-mode .technical-error",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:59:25.122Z",
+      "selector": ".focus-mode .xterm-helper-textarea",
+      "op": "focus"
+    },
+    {
+      "at": "2026-10-08T02:59:25.196Z",
+      "value": "echo AUDIT_PERMISSION_RETRY_cafe",
+      "op": "type"
+    },
+    {
+      "at": "2026-10-08T02:59:25.265Z",
+      "key": "Enter",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:59:25.414Z",
+      "selector": ".focus-mode .xterm-screen",
+      "op": "assertContains",
+      "timeout": 30000
+    },
+    {
+      "at": "2026-10-08T02:59:25.734Z",
+      "name": "43-permission-revoked-retry-pty",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T02:59:25.946Z",
+      "selector": ".focus-mode button:text-is(\"Fechar sessão\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T02:59:26.868Z",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:59:27.191Z",
+      "op": "click",
+      "name": "Voltar ao Canvas",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:59:27.484Z",
+      "op": "snapshot"
+    }
+  ]
+}

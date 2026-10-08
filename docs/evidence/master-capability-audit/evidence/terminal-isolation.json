@@ -1,0 +1,96 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "ffb8cfa0a4ee6b84620663042480df7f66b70a0523795362c6eceaa90814f691",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-07T23:51:35.074Z",
+      "op": "wait",
+      "selector": ".focus-mode button[aria-label=\"Terminal 5 · Ativo\"]"
+    },
+    {
+      "at": "2026-10-07T23:51:35.215Z",
+      "op": "assertContains",
+      "selector": ".focus-mode"
+    },
+    {
+      "at": "2026-10-07T23:51:35.286Z",
+      "op": "assertNotContains",
+      "selector": ".focus-mode"
+    },
+    {
+      "at": "2026-10-07T23:51:35.688Z",
+      "op": "click",
+      "selector": ".focus-mode button[aria-label^=\"Terminal 1 ·\"]"
+    },
+    {
+      "at": "2026-10-07T23:51:35.813Z",
+      "op": "assertContains",
+      "selector": ".focus-mode"
+    },
+    {
+      "at": "2026-10-07T23:51:35.873Z",
+      "op": "assertNotContains",
+      "selector": ".focus-mode"
+    },
+    {
+      "at": "2026-10-07T23:51:36.125Z",
+      "op": "click",
+      "selector": ".focus-mode button[aria-label^=\"Terminal 2 ·\"]"
+    },
+    {
+      "at": "2026-10-07T23:51:36.317Z",
+      "op": "assertContains",
+      "selector": ".focus-mode"
+    },
+    {
+      "at": "2026-10-07T23:51:36.591Z",
+      "op": "click",
+      "selector": ".focus-mode button[aria-label^=\"Terminal 3 ·\"]"
+    },
+    {
+      "at": "2026-10-07T23:51:36.733Z",
+      "op": "assertContains",
+      "selector": ".focus-mode"
+    },
+    {
+      "at": "2026-10-07T23:51:37.027Z",
+      "op": "click",
+      "selector": ".focus-mode button[aria-label^=\"Terminal 4 ·\"]"
+    },
+    {
+      "at": "2026-10-07T23:51:37.160Z",
+      "op": "assertContains",
+      "selector": ".focus-mode"
+    },
+    {
+      "at": "2026-10-07T23:51:37.404Z",
+      "op": "click",
+      "selector": ".focus-mode button[aria-label^=\"Terminal 5 ·\"]"
+    },
+    {
+      "at": "2026-10-07T23:51:37.649Z",
+      "op": "focus",
+      "selector": ".focus-mode textarea[aria-label=\"Terminal input\"]"
+    },
+    {
+      "at": "2026-10-07T23:51:37.707Z",
+      "op": "type",
+      "value": "\"C:\\Users\\dluxa\\OneDrive\\Desktop\\Lens\\.cache\\tools\\node-v24.21.0-win-x64\\node.exe\" server.mjs"
+    },
+    {
+      "at": "2026-10-07T23:51:37.818Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-07T23:51:38.138Z",
+      "op": "screenshot",
+      "name": "08-pty-isolation-dev-server"
+    },
+    {
+      "at": "2026-10-07T23:51:38.195Z",
+      "op": "snapshot"
+    }
+  ]
+}

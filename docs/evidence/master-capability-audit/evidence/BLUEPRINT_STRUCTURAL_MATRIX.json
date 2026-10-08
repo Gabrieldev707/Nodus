@@ -1,0 +1,978 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "ae8c305e7fdab3922bf12a1120b19126e1cfda215104ea7da93cac1da68554a2",
+  "level": "E1 deterministic contract, not headed Apply",
+  "blueprints": [
+    {
+      "id": "product_discovery",
+      "name": "Product Discovery",
+      "purpose": "Define users, pains, evidence, scope and measurable acceptance criteria before building.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "research",
+          "recipeVersion": 1,
+          "title": "Gather references",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "review",
+          "recipeVersion": 1,
+          "title": "Review evidence",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "EVIDENCE"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Gather public references explicitly. Save Sources with URL, retrieval time and selected evidence; distinguish observations from recommendations.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "web_app",
+      "name": "Web App — Idea to Build",
+      "purpose": "Turn an app idea into requirements, architecture, explicit implementation and validation.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "architecture",
+          "recipeVersion": 1,
+          "title": "Map architecture",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "execution",
+          "recipeVersion": 1,
+          "title": "Implement explicitly",
+          "section": "Implement"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Discuss selected evidence and constraints. Capture only useful excerpts. Provider messages never run code.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "feature",
+      "name": "Feature Development",
+      "purpose": "Inspect the existing system, bound a feature, implement it and verify compatibility.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "execution",
+          "recipeVersion": 1,
+          "title": "Implement explicitly",
+          "section": "Implement"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Choose relevant files from the current project. Include only explicit selections and inspect Git state.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "bug",
+      "name": "Bug Investigation",
+      "purpose": "Collect reproduction evidence, inspect affected files, test a hypothesis and verify a focused fix.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "execution",
+          "recipeVersion": 1,
+          "title": "Implement explicitly",
+          "section": "Implement"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Record the goal, users, constraints, acceptance criteria, assumptions and open questions.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "research",
+      "name": "Research",
+      "purpose": "Gather traceable references, separate findings from assumptions and record decisions.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "research",
+          "recipeVersion": 1,
+          "title": "Gather references",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "EVIDENCE"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Record the goal, users, constraints, acceptance criteria, assumptions and open questions.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "market",
+      "name": "Market Research",
+      "purpose": "Explore a region, market segments, pricing, demand signals and gaps using selected Sources.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "research",
+          "recipeVersion": 1,
+          "title": "Gather references",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "EVIDENCE"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Record the goal, users, constraints, acceptance criteria, assumptions and open questions.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "competitors",
+      "name": "Competitor Analysis",
+      "purpose": "Compare named competitors, positioning, pricing, UX and trust patterns with source evidence.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "research",
+          "recipeVersion": 1,
+          "title": "Gather references",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "review",
+          "recipeVersion": 1,
+          "title": "Review evidence",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "EVIDENCE"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Record the goal, users, constraints, acceptance criteria, assumptions and open questions.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "ux",
+      "name": "UX Research",
+      "purpose": "Define user tasks, gather UX evidence, examine pain points and prioritize testable improvements.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "research",
+          "recipeVersion": 1,
+          "title": "Gather references",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "architecture",
+          "recipeVersion": 1,
+          "title": "Map architecture",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "EVIDENCE"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Record the goal, users, constraints, acceptance criteria, assumptions and open questions.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture Design",
+      "purpose": "Inspect constraints and existing code; map ownership, dependencies and trust boundaries.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "architecture",
+          "recipeVersion": 1,
+          "title": "Map architecture",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "review",
+          "recipeVersion": 1,
+          "title": "Review evidence",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "CONTEXT"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Choose relevant files from the current project. Include only explicit selections and inspect Git state.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "security",
+      "name": "Security Review",
+      "purpose": "Inspect threats and trust boundaries, preserve evidence, prioritize findings and validate remediation.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "architecture",
+          "recipeVersion": 1,
+          "title": "Map architecture",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Choose relevant files from the current project. Include only explicit selections and inspect Git state.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "onboarding",
+      "name": "Codebase Onboarding",
+      "purpose": "Inspect entry points, modules and operational paths; build a source-backed system map.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "architecture",
+          "recipeVersion": 1,
+          "title": "Map architecture",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Choose relevant files from the current project. Include only explicit selections and inspect Git state.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "refactor",
+      "name": "Refactor",
+      "purpose": "Define behavior invariants and scope, inspect dependencies, implement a bounded change and check regressions.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "architecture",
+          "recipeVersion": 1,
+          "title": "Map architecture",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "execution",
+          "recipeVersion": 1,
+          "title": "Implement explicitly",
+          "section": "Implement"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Choose relevant files from the current project. Include only explicit selections and inspect Git state.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "api",
+      "name": "API Development",
+      "purpose": "Define contracts and permissions, model the interface, implement explicitly and test consumers.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "architecture",
+          "recipeVersion": 1,
+          "title": "Map architecture",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "execution",
+          "recipeVersion": 1,
+          "title": "Implement explicitly",
+          "section": "Implement"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Record the goal, users, constraints, acceptance criteria, assumptions and open questions.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "release",
+      "name": "Release Preparation",
+      "purpose": "Review Git and product evidence, validate release criteria, record risks and prepare an explicit release decision.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "review",
+          "recipeVersion": 1,
+          "title": "Review evidence",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "VALIDATION"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Choose relevant files from the current project. Include only explicit selections and inspect Git state.",
+      "status": "PASS_STRUCTURAL"
+    },
+    {
+      "id": "existing_system",
+      "name": "Existing System / Project Investigation",
+      "purpose": "Investigate an existing codebase through Files, Conversation, Architecture and an explicit Terminal Handoff.",
+      "nodes": [
+        {
+          "key": "step_0",
+          "recipeId": "files",
+          "recipeVersion": 1,
+          "title": "Inspect existing files",
+          "section": "Understand"
+        },
+        {
+          "key": "step_1",
+          "recipeId": "discussion",
+          "recipeVersion": 1,
+          "title": "Discuss decisions",
+          "section": "Understand"
+        },
+        {
+          "key": "step_2",
+          "recipeId": "architecture",
+          "recipeVersion": 1,
+          "title": "Map architecture",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_3",
+          "recipeId": "requirements",
+          "recipeVersion": 1,
+          "title": "Define requirements",
+          "section": "Decide and validate"
+        },
+        {
+          "key": "step_4",
+          "recipeId": "execution",
+          "recipeVersion": 1,
+          "title": "Implement explicitly",
+          "section": "Implement"
+        },
+        {
+          "key": "step_5",
+          "recipeId": "validation",
+          "recipeVersion": 1,
+          "title": "Validate outcomes",
+          "section": "Decide and validate"
+        }
+      ],
+      "connections": [
+        {
+          "source": "step_0",
+          "target": "step_1",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_1",
+          "target": "step_2",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_2",
+          "target": "step_3",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_3",
+          "target": "step_4",
+          "semantic": "CONTEXT"
+        },
+        {
+          "source": "step_4",
+          "target": "step_5",
+          "semantic": "VALIDATION"
+        }
+      ],
+      "overlaps": [],
+      "nextStep": "Choose relevant files from the current project. Include only explicit selections and inspect Git state.",
+      "status": "PASS_STRUCTURAL"
+    }
+  ],
+  "recommendations": [
+    {
+      "idea": "A simple web app to organize tasks",
+      "blueprint": "web_app"
+    },
+    {
+      "idea": "An ecommerce store for bicycles",
+      "blueprint": "web_app"
+    },
+    {
+      "idea": "An API for inventory",
+      "blueprint": "api"
+    },
+    {
+      "idea": "A research project on local transport",
+      "blueprint": "research"
+    },
+    {
+      "idea": "Debug an intermittent crash",
+      "blueprint": "bug"
+    },
+    {
+      "idea": "Investigate an existing project and map its code",
+      "blueprint": "existing_system"
+    }
+  ]
+}

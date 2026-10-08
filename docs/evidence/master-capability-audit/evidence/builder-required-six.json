@@ -1,0 +1,52 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "c4e4e3015c6e37b923c95db926a4e14e491f38bb768be1be5761f54bf82754cc",
+  "status": "FAIL_OBSERVATION",
+  "error": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Recomeçar', exact: true })\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T03:10:46.540Z",
+      "op": "click",
+      "name": "Descrever uma ideia",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:10:46.773Z",
+      "op": "fill",
+      "name": "Ideia do Builder",
+      "value": "Criar um app web simples para catálogo local de bicicletas",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T03:10:46.896Z",
+      "op": "click",
+      "name": "Sugerir da biblioteca",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:10:46.959Z",
+      "selector": "dialog[open] select[aria-label=\"Blueprint do Builder\"] option:checked",
+      "op": "inspect"
+    },
+    {
+      "at": "2026-10-08T03:10:47.106Z",
+      "op": "click",
+      "name": "Ver alterações propostas",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:10:47.189Z",
+      "selector": "dialog[open] button:text-is(\"Aplicar\")",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:10:47.557Z",
+      "name": "54-builder-required-idea-1",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T03:10:47.596Z",
+      "op": "snapshot"
+    }
+  ]
+}

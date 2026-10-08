@@ -1,0 +1,47 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "e37e379637ae1e2505e9b4a5c1f5bf914d6419ed880fbb6b24d8f63f53233d0f",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T02:58:11.484Z",
+      "op": "click",
+      "name": "Focar",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:58:11.848Z",
+      "selector": ".focus-mode--terminal",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:58:12.148Z",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T02:58:12.225Z",
+      "selector": ".focus-mode .technical-error",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:58:12.401Z",
+      "selector": ".focus-mode .technical-error summary",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T02:58:12.455Z",
+      "selector": ".focus-mode .technical-error",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:58:12.506Z",
+      "op": "snapshot"
+    },
+    {
+      "at": "2026-10-08T02:58:12.774Z",
+      "name": "42-terminal-deny-feedback-after",
+      "op": "screenshot"
+    }
+  ]
+}

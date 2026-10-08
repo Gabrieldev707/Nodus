@@ -1,0 +1,47 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "0fdabedaea45b1dc67cc2cb1a921fe9d820ad6d21544fc84f18e7f003cc6abc1",
+  "status": "FAIL_OBSERVATION",
+  "error": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('dialog.appearance-dialog[open]') to be visible\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T02:37:54.764Z",
+      "value": "reduce",
+      "op": "emulateMotion"
+    },
+    {
+      "at": "2026-10-08T02:37:55.134Z",
+      "op": "dimensions"
+    },
+    {
+      "at": "2026-10-08T02:37:55.209Z",
+      "key": "Tab",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:37:55.276Z",
+      "key": "Shift+Tab",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:37:55.500Z",
+      "name": "36-conversation-narrow-reduced-motion",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T02:37:55.653Z",
+      "key": "Escape",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:37:55.857Z",
+      "selector": ".focus-mode",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:37:55.903Z",
+      "key": "Control+,",
+      "op": "key"
+    }
+  ]
+}
