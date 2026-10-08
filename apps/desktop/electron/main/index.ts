@@ -3,6 +3,11 @@ import { registerLibraryIpc } from './library-ipc.js'
 import { BuilderRemoteService } from './builder-remote-service.js'
 import { builderRemoteStorage } from './builder-remote-storage.js'
 import { registerBuilderRemoteIpc } from './builder-remote-ipc.js'
+import { GitHubService } from './github-service.js'
+import { githubStorage, githubCliCredential } from './github-storage.js'
+import { registerGitHubIpc } from './github-ipc.js'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { registerProviderFocusIpc } from './provider-focus-ipc.js'
 import { ProviderFocusRuntime } from './provider-focus-runtime.js'
 import { createCoreApplication, type CoreApplication } from '@nodus/core'
@@ -77,6 +82,7 @@ let disposeTerminalIpc: (() => void) | null = null
 let disposeArchiveIpc: (() => void) | null = null
 let disposeLibraryIpc: (() => void) | null = null
 let disposeBuilderRemoteIpc: (() => void) | null = null
+let disposeGitHubIpc: (() => void) | null = null
 let disposeConversationIpc: (() => void) | null = null
 let disposeExecutionIpc: (() => void) | null = null
 let disposeEnvironmentIpc: (() => void) | null = null
@@ -103,6 +109,24 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeBuilderRemoteIpc?.()
   const builderRemote = new BuilderRemoteService({ ...builderRemoteStorage(app.getPath('userData')), fetch, validateProject: id => { if (!requireCore().repositories.projects.get(id)) throw new Error('Builder project not found') } })
   disposeBuilderRemoteIpc = registerBuilderRemoteIpc(ipcMain, builderRemote, event => trusted(event as IpcMainInvokeEvent))
+  disposeGitHubIpc?.()
+  const github = new GitHubService({ credentials: githubStorage(app.getPath('userData')), cliCredential: githubCliCredential, fetch,
+    localProject: async id => {
+      const project = requireCore().repositories.projects.get(id)
+      if (!project) throw new Error('Project not found')
+      const snapshot = await requireCore().environmentService.snapshot(id)
+      const remotes: { name: string; url: string }[] = []
+      let remotesAvailable = snapshot.git.available
+      if (snapshot.git.available) {
+        try {
+          const result = await promisify(execFile)('git', ['-C', project.workspacePath, 'config', '--get-regexp', '^remote\\..*\\.url$'], { encoding: 'utf8', windowsHide: true, timeout: 10_000, maxBuffer: 64_000 })
+          for (const line of result.stdout.split(/\r?\n/u)) { const match = /^remote\.(.+)\.url\s+(.+)$/u.exec(line); if (match) remotes.push({ name: match[1]!, url: match[2]! }) }
+        } catch (error) { remotesAvailable = error instanceof Error && 'code' in error && error.code === 1 /* Git config exits 1 when no remote matches. */ }
+      }
+      return { branch: snapshot.git.branch, revision: snapshot.git.revision, remotes, remotesAvailable }
+    }, createSource: input => requireCore().sources.create(input),
+  })
+  disposeGitHubIpc = registerGitHubIpc(ipcMain, github, event => trusted(event as IpcMainInvokeEvent))
   disposeProviderFocusIpc?.()
   disposeProviderFocusIpc = registerProviderFocusIpc(ipcMain, providerFocusRuntime, window, event => trusted(event as IpcMainInvokeEvent), (projectId, nodeId) => {
     const node = requireCore().repositories.nodes.get(nodeId)
@@ -277,6 +301,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeProviderSurfaceIpc = null
       disposeBuilderRemoteIpc?.()
       disposeBuilderRemoteIpc = null
+      disposeGitHubIpc?.()
+      disposeGitHubIpc = null
       ipcMain.removeListener('nodus:continuity:ack', acknowledge)
       ipcMain.removeListener('nodus:continuity:ready', ready)
       disposeNavigationIpc?.()

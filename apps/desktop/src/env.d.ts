@@ -4,6 +4,7 @@ import type { WorkspaceFileView, WorkspaceFileDiff } from '@nodus/orchestration'
 import type { CapturePolicy, ArchiveCaptureInput, ArchiveCaptureResult, ArchiveQuery, CapturedTranscript, ArchiveEntryView, ArchiveSelectionInput } from '@nodus/domain'
 import type { Blueprint, BuilderAnswers, BuilderDraft, BuilderProposal, LibraryPath, Recipe, IntegrationCapability } from '@nodus/domain'
 import type { RemoteBuilderConfig, RemoteBuilderStatus, BuilderConsentPreview } from '../electron/shared/builder-remote.js'
+import type { GitHubBridge } from '../electron/shared/github.js'
 import type {
   UpdateCanvasConnectionInput,
   ConfirmSurfaceHandoffInput,
@@ -71,6 +72,7 @@ type ProviderFocusBounds = { x: number; y: number; width: number; height: number
 declare global {
   interface Window {
     readonly nodus?: {
+      readonly github: GitHubBridge
       readonly builderRemote: {
         status(): Promise<RemoteBuilderStatus>
         configure(input: RemoteBuilderConfig): Promise<RemoteBuilderStatus>
