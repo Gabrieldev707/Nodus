@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "total": 165,
+  "method": "146 unchanged broad regression checks plus 14 final backend checks and 5 final activity card checks; overlapping runs are not added twice",
+  "files": [
+    {
+      "file": "packages/domain/src/library.test.ts",
+      "passed": 30
+    },
+    {
+      "file": "packages/core/src/library-service.test.ts",
+      "passed": 6
+    },
+    {
+      "file": "packages/core/src/profile-persistence.test.ts",
+      "passed": 3
+    },
+    {
+      "file": "packages/core/src/targeted-flows.test.ts",
+      "passed": 1
+    },
+    {
+      "file": "packages/core/src/work-session.test.ts",
+      "passed": 10
+    },
+    {
+      "file": "apps/desktop/electron/main/builder-remote-service.test.ts",
+      "passed": 19
+    },
+    {
+      "file": "apps/desktop/electron/main/environment-ipc.test.ts",
+      "passed": 1
+    },
+    {
+      "file": "apps/desktop/electron/main/github-storage.test.ts",
+      "passed": 7
+    },
+    {
+      "file": "apps/desktop/electron/main/github.test.ts",
+      "passed": 44
+    },
+    {
+      "file": "packages/orchestration/src/git-service.test.ts",
+      "passed": 6
+    },
+    {
+      "file": "apps/desktop/src/i18n/built-in-titles.test.ts",
+      "passed": 5
+    },
+    {
+      "file": "apps/desktop/src/i18n/i18n.test.ts",
+      "passed": 8
+    },
+    {
+      "file": "apps/desktop/src/navigation/profile-avatar.test.ts",
+      "passed": 4
+    },
+    {
+      "file": "apps/desktop/src/library/ConnectionsView.test.tsx",
+      "passed": 2
+    },
+    {
+      "file": "apps/desktop/electron/main/github-activity-service.test.ts",
+      "passed": 14
+    },
+    {
+      "file": "apps/desktop/src/library/github-activity.test.tsx",
+      "passed": 5
+    }
+  ],
+  "typecheck": "PASS: seven packages; final Electron and renderer rechecked",
+  "lint": {
+    "status": "PASS",
+    "files": 170,
+    "diagnostics": 0
+  },
+  "build": {
+    "status": "PASS",
+    "package": "package-v7",
+    "isolatedOutput": true
+  },
+  "priorAttempt": "One unchanged Git fixture exceeded its original five-second test deadline on the busy host. The broad rerun passed with two workers and a twenty-second deadline; EV14 protocol was not changed.",
+  "warning": "Inherited non-failing renderer bundle-size warning"
+}

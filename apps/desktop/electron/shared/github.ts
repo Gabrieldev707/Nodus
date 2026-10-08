@@ -6,6 +6,12 @@ export const githubQuerySchema = z.object({ page: z.number().int().min(1).max(20
 export const githubRepositoryQuerySchema = z.object({ repository: repositoryNameSchema, branch: z.string().min(1).max(255).optional() }).strict()
 export const githubSourceSchema = z.object({ projectId: entityIdSchema, objectId: entityIdSchema }).strict()
 export const githubProjectSchema = z.object({ projectId: entityIdSchema }).strict()
+export const githubActivityQuerySchema = z.object({ year: z.number().int().min(2008).max(new Date().getUTCFullYear()), repository: repositoryNameSchema.nullable(), refresh: z.boolean().default(false) }).strict()
+export interface GitHubYearlyActivity {
+  account: string; repository: string | null; branch: string | null; year: number; semantics: 'CONTRIBUTIONS' | 'COMMITS'
+  branches?: number; counts: Record<string, number>; total: number; complete: boolean; pages: number; checkedAt: string; cached: boolean; stale: boolean
+  error: GitHubErrorCode | 'PAGE_LIMIT' | null; retryAt: string | null; years: number[]
+}
 export type GitHubState = 'NOT_CONNECTED' | 'AUTH_IN_PROGRESS' | 'CONNECTED' | 'REAUTH_REQUIRED' | 'ERROR' | 'UNAVAILABLE'
 export type GitHubErrorCode = 'AUTH_FAILED' | 'SCOPE_DENIED' | 'NETWORK_ERROR' | 'RATE_LIMIT' | 'REPO_NOT_FOUND' | 'REPO_ACCESS_DENIED' | 'REMOTE_UNAVAILABLE' | 'CONFIG_ERROR'
 export interface GitHubAccount { login: string; name: string | null; avatarUrl: string; url: string }
@@ -21,6 +27,8 @@ export interface GitHubBridge {
   repository(input: { repository: string; branch?: string }): Promise<GitHubRepositoryContext>
   project(input: { projectId: string }): Promise<GitHubProjectContext>
   source(input: { projectId: string; objectId: string }): Promise<{ id: string }>
+  activity(input: { year: number; repository: string | null; refresh?: boolean }): Promise<GitHubYearlyActivity>
+  cancelActivity(): Promise<void>
 }
 
 /** Only GitHub's exact public host; no credentials, folder-name inference, or enterprise guessing. */

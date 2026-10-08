@@ -209,5 +209,6 @@ const github = Object.freeze({
   open: (input: unknown) => ipcRenderer.invoke('nodus:github:open', input),
   status: () => ipcRenderer.invoke('nodus:github:status'), connect: () => ipcRenderer.invoke('nodus:github:connect'), cancel: () => ipcRenderer.invoke('nodus:github:cancel'), disconnect: () => ipcRenderer.invoke('nodus:github:disconnect'), refresh: () => ipcRenderer.invoke('nodus:github:refresh'),
   repositories: (input: unknown) => ipcRenderer.invoke('nodus:github:repositories', input), repository: (input: unknown) => ipcRenderer.invoke('nodus:github:repository', input), project: (input: unknown) => ipcRenderer.invoke('nodus:github:project', input), source: (input: unknown) => ipcRenderer.invoke('nodus:github:source', input),
+  activity: (input: unknown) => ipcRenderer.invoke('nodus:github:activity', input), cancelActivity: () => ipcRenderer.invoke('nodus:github:cancelActivity'),
 })
 contextBridge.exposeInMainWorld('nodus', Object.freeze({ github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))

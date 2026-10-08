@@ -81,8 +81,8 @@ describe('remote parsing and trusted IPC', () => {
     const f = fixture(), handlers = new Map<string, (event: unknown, input?: unknown) => unknown>()
     const removeHandler = vi.fn(); const dispose = registerGitHubIpc({ handle: (channel, handler) => { handlers.set(channel, handler) }, removeHandler }, f.service, event => event === 'owner')
     for (const handler of handlers.values()) expect(() => handler('other')).toThrow('Untrusted')
-    expect([...handlers.keys()]).toHaveLength(10); expect([...handlers.keys()].some(key => /callback|push|merge|write/u.test(key))).toBe(false)
-    dispose(); expect(removeHandler).toHaveBeenCalledTimes(10)
+    expect([...handlers.keys()]).toHaveLength(12); expect([...handlers.keys()].some(key => /callback|push|merge|write/u.test(key))).toBe(false)
+    dispose(); expect(removeHandler).toHaveBeenCalledTimes(12)
   })
 })
 

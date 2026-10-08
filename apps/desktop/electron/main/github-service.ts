@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { GitHubActivityService } from './github-activity-service.js'
 import { z } from 'zod'
 import type { CreateSourceInput } from '@nodus/domain'
 import { repositoryNameSchema, githubProjectSchema, githubQuerySchema, githubRepositoryQuerySchema, githubSourceSchema, parseGitHubRemote, type GitHubAccount, type GitHubErrorCode, type GitHubObject, type GitHubProjectContext, type GitHubRepository, type GitHubRepositoryContext, type GitHubStatus } from '../shared/github.js'
@@ -28,11 +29,14 @@ export class GitHubService {
   private authPrior: GitHubStatus | null = null
   private readonly controllers = new Set<AbortController>()
   private readonly objects = new Map<string, GitHubObject>()
+  private readonly yearlyActivity: GitHubActivityService
   constructor(private readonly dependencies: {
     openExternal?(url: string): Promise<void>; credentials: GitHubCredentialStore; cliCredential(signal: AbortSignal): Promise<string>; fetch: typeof fetch
     localProject(id: string): Promise<{ branch: string | null; revision: string | null; remotes: { name: string; url: string }[]; remotesAvailable?: boolean }>
     createSource(input: CreateSourceInput): Promise<{ id: string }>
-  }) {}
+  }) { this.yearlyActivity = new GitHubActivityService({ fetch: dependencies.fetch, authenticate: async () => { await this.status(); if (this.state !== 'CONNECTED' || !this.account) throw new Error(this.error ?? 'AUTH_FAILED'); return { login: this.account.login, token: this.token() } } }) }
+  async activity(input: unknown) { try { return await this.yearlyActivity.activity(input) } catch (error) { if (error instanceof Error && error.message === 'AUTH_FAILED') this.fail(error); throw error } }
+  cancelActivity(): void { this.yearlyActivity.cancel() }
   private snapshot(): GitHubStatus { return { state: this.state, account: this.account, checkedAt: this.checkedAt, stale: this.state !== 'CONNECTED', secureStorageAvailable: this.dependencies.credentials.available(), error: this.error, strategy: 'GITHUB_CLI_OAUTH' } }
   status(): Promise<GitHubStatus> {
     if (this.pending) return this.pending
@@ -96,7 +100,7 @@ export class GitHubService {
       try {
         if (!this.dependencies.credentials.available()) throw new Error('CONFIG_ERROR')
         const token = await this.dependencies.cliCredential(controller.signal); this.current(generation)
-        await this.identity(token, generation); this.dependencies.credentials.save(token); this.objects.clear()
+        await this.identity(token, generation); this.dependencies.credentials.save(token); this.objects.clear(); this.yearlyActivity.clear()
       } catch (error) { if (generation === this.generation) { this.account = null; this.fail(error) } }
       finally { this.controllers.delete(controller); if (generation === this.generation) { this.pending = null; this.authPrior = null } }
       return this.snapshot()
@@ -112,7 +116,7 @@ export class GitHubService {
   }
   cancel(): GitHubStatus { const prior = this.authPrior; this.shutdown(); if (prior) { this.state = prior.state; this.account = prior.account; this.checkedAt = prior.checkedAt; this.error = prior.error } else { this.state = this.dependencies.credentials.configured() ? 'REAUTH_REQUIRED' : 'NOT_CONNECTED'; this.account = null; this.error = null } this.authPrior = null; return this.snapshot() }
   disconnect(): GitHubStatus { this.shutdown(); this.dependencies.credentials.remove(); this.initialized = true; this.authPrior = null; this.state = 'NOT_CONNECTED'; this.account = null; this.checkedAt = null; this.error = null; this.objects.clear(); return this.snapshot() }
-  shutdown(): void { this.generation++; for (const controller of this.controllers) controller.abort(); this.controllers.clear(); this.pending = null }
+  shutdown(): void { this.generation++; for (const controller of this.controllers) controller.abort(); this.controllers.clear(); this.pending = null; this.yearlyActivity.clear() }
   private async authenticated<T>(operation: (token: string, generation: number) => Promise<T>): Promise<T> {
     await this.status()
     if (this.state !== 'CONNECTED' || !this.account) throw new Error(this.error ?? 'AUTH_FAILED')
