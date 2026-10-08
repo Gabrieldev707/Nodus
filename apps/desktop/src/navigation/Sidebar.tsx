@@ -28,7 +28,7 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
       {row('commands.open', t("ui.commands_b269dc"), <Search />)}
       <div className="navigation-footer-row">{row('settings.search', t("ui.settings_74a883"), <Settings />)}
         <Button variant="ghost" type="button" className="profile-button" aria-label={t("ui.user_profile_8675f9")} title={profile.name} onClick={() => onCommand('settings.profile')}>
-          {profile.avatar ? <img src={profile.avatar} alt="" onError={event => { event.currentTarget.hidden = true }} /> : null}<span className="avatar-initials" aria-hidden="true">{profileInitials(profile.name)}</span><span className="navigation-label profile-name">{profile.name}</span>
+          {profile.avatar ? <img src={profile.avatar} alt="" onLoad={event => { event.currentTarget.hidden = false }} onError={event => { event.currentTarget.hidden = true }} /> : null}<span className="avatar-initials" aria-hidden="true">{profileInitials(profile.name)}</span><span className="navigation-label profile-name">{profile.name}</span>
         </Button>
       </div>
       <Button variant="ghost" className="navigation-collapse" type="button" disabled={narrow} aria-label={narrow ? t("labels.product_9") : collapsed ? t("labels.product_7") : t("labels.product_8")} title={narrow ? t("labels.product_10") : collapsed ? t("labels.product_7") : t("labels.product_8")} onClick={onCollapse}>{collapsed ? <ChevronRight /> : <ChevronLeft />}<span className="navigation-label">{t("ui.collapse_be6eb1")}</span></Button>

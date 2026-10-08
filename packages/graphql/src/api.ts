@@ -57,7 +57,7 @@ import {
   type SourceInspection,
 } from '@nodus/domain'
 import { GraphQLError } from 'graphql'
-import { navigationCommandSchema, type NavigationCommand, type NavigationResult, type NavigationSnapshot } from '@nodus/domain'
+import { navigationCommandSchema, PROFILE_AVATAR_MAX_DATA_URI, type NavigationCommand, type NavigationResult, type NavigationSnapshot } from '@nodus/domain'
 import { canvasCommitInputSchema, canvasNodeScopeSchema, type CanvasCommitInput, type CanvasDocument, type CanvasRuntimeItem } from '@nodus/domain'
 import { createSchema, createYoga } from 'graphql-yoga'
 
@@ -620,8 +620,10 @@ export function createNodusGraphQLSchema(services: NodusGraphQLServices) {
         },
         navigationCommand: (_parent: unknown, input: { inputJson: string }) => {
           if (!services.navigation) throw new GraphQLError('Navigation unavailable')
-          if (input.inputJson.length > 900000) throw new GraphQLError('Navigation input exceeds limit')
-          return JSON.stringify(services.navigation.command(navigationCommandSchema.parse(JSON.parse(input.inputJson))))
+          if (input.inputJson.length > 900000 + PROFILE_AVATAR_MAX_DATA_URI) throw new GraphQLError('Navigation input exceeds limit')
+          const command = navigationCommandSchema.parse(JSON.parse(input.inputJson))
+          if (command.type !== 'PREFERENCES' && input.inputJson.length > 900000) throw new GraphQLError('Navigation input exceeds limit')
+          return JSON.stringify(services.navigation.command(command))
         },
         createBrowserSession: (_parent: unknown, input: { input: unknown }) => {
           const parsed = createBrowserSessionInputSchema.safeParse(input.input)

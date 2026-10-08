@@ -28,3 +28,5 @@ void mount()
 import './appearance/polish.css'
 
 import './appearance/connections-polish.css'
+
+import './appearance/targeted-product-pass.css'

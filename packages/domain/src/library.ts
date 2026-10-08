@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { entityIdSchema, nodeTypeSchema } from './schemas.js'
+import { targetedFlowDefinitions } from './targeted-flows.js'
 
 export const integrationCapabilitySchema = z.enum(['WEB_RESEARCH', 'MANUAL_SOURCES', 'DRIVE_READ', 'DRIVE_SEARCH', 'CALENDAR_READ', 'MAIL_READ', 'MAIL_SEARCH', 'GITHUB_READ'])
 export type IntegrationCapability = z.infer<typeof integrationCapabilitySchema>
@@ -18,6 +19,7 @@ export type Recipe = z.infer<typeof recipeSchema>
 export const blueprintSchema = z.object({
   id: key, version: z.number().int().positive(), name: label, description: z.string().min(1).max(2000), category: label,
   tags: z.array(label).max(20), builtIn: z.boolean(), color: pathColorSchema,
+  layout: z.enum(['LAYERED', 'ROWS']).optional(),
   nodes: z.array(z.object({ key, recipeId: key, recipeVersion: z.number().int().positive(), title: label, section: label }).strict()).min(1).max(100),
   connections: z.array(z.object({ source: key, target: key, semantic: relationshipSchema }).strict()).max(400),
   requiredCapabilities: z.array(integrationCapabilitySchema).max(8), optionalCapabilities: z.array(integrationCapabilitySchema).max(8),
@@ -80,12 +82,21 @@ const definitions: Array<[string, string, string, string, Blueprint['color'], st
   ['release', 'Release Preparation', 'Delivery', 'Review Git and product evidence, validate release criteria, record risks and prepare an explicit release decision.', 'AMBER', ['files', 'requirements', 'validation', 'review']],
   ['existing_system', 'Existing System / Project Investigation', 'Investigate', 'Investigate an existing codebase through Files, Conversation, Architecture and an explicit Terminal Handoff.', 'AMBER', ['files', 'discussion', 'architecture', 'requirements', 'execution', 'validation']],
 ]
-export const builtInBlueprints: readonly Blueprint[] = definitions.map(([id, name, category, description, color, recipeIds]) => blueprintSchema.parse({
+const originalBlueprints: readonly Blueprint[] = definitions.map(([id, name, category, description, color, recipeIds]) => blueprintSchema.parse({
   id, version: 1, name, description, category, color, builtIn: true, tags: [category.toLowerCase(), ...recipeIds],
   nodes: recipeIds.map((recipeId, index) => ({ key: `step_${index}`, recipeId, recipeVersion: 1, title: builtInRecipes.find(recipe => recipe.id === recipeId)!.name, section: index < 2 ? 'Understand' : recipeId === 'execution' ? 'Implement' : 'Decide and validate' })),
   connections: recipeIds.slice(1).map((recipeId, index) => ({ source: `step_${index}`, target: `step_${index + 1}`, semantic: recipeId === 'validation' ? 'VALIDATION' : recipeIds[index] === 'research' ? 'EVIDENCE' : 'CONTEXT' })),
   requiredCapabilities: [], optionalCapabilities: recipeIds.includes('research') ? ['WEB_RESEARCH'] : id === 'release' ? ['GITHUB_READ', 'CALENDAR_READ'] : [],
 }))
+
+export const builtInBlueprints: readonly Blueprint[] = [...originalBlueprints, ...targetedFlowDefinitions.map(flow => blueprintSchema.parse({
+  id: flow.id, version: 1, name: flow.name, description: flow.description, category: flow.category, color: flow.color, builtIn: true,
+  tags: [flow.category.toLowerCase(), 'flow', ...new Set(flow.steps.map(step => step.recipeId))],
+  layout: 'ROWS',
+  nodes: flow.steps.map((step, index) => ({ key: 'step_' + index, recipeId: step.recipeId, recipeVersion: 1, title: step.title, section: index < 2 ? 'Understand' : step.recipeId === 'execution' ? 'Implement' : 'Decide and validate' })),
+  connections: flow.steps.slice(1).map((step, index) => ({ source: 'step_' + index, target: 'step_' + (index + 1), semantic: step.recipeId === 'validation' ? 'VALIDATION' : flow.steps[index]!.recipeId === 'research' ? 'EVIDENCE' : 'PROGRESSION' })),
+  requiredCapabilities: [], optionalCapabilities: flow.steps.some(step => step.recipeId === 'research') ? ['WEB_RESEARCH'] : [],
+}))]
 
 /** Directed layered layout: deterministic topological ranks and per-layer geometry. Cycles are refused. */
 export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[] = builtInRecipes): Map<string, { x: number; y: number }> {
@@ -105,6 +116,23 @@ export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[]
   }
   if (visited !== value.nodes.length) throw new Error('Blueprint progression contains a cycle')
   const result = new Map<string, { x: number; y: number }>()
+  if (value.layout === 'ROWS') {
+    const ordered = [...value.nodes].sort((a, b) => ranks.get(a.key)! - ranks.get(b.key)! || value.nodes.indexOf(a) - value.nodes.indexOf(b))
+    const sizes = ordered.map(node => {
+      const recipe = recipes.find(recipe => recipe.id === node.recipeId && recipe.version === node.recipeVersion)
+      if (!recipe) throw new Error(`Unknown Recipe ${node.recipeId}@${node.recipeVersion}`)
+      return recipe.primitive === 'CONVERSATION' ? { width: 480, height: 380 } : { width: 420, height: 340 }
+    })
+    const columnWidth = Math.max(...sizes.map(size => size.width)) + 140
+    const rowHeight = Math.max(...sizes.map(size => size.height)) + 180
+    // Long flows have a spare cell for the existing Canvas HUD at overview fit.
+    const leadingSpace = ordered.length > 8 ? 1 : 0
+    ordered.forEach((node, index) => {
+      const slot = index + leadingSpace
+      result.set(node.key, { x: slot % 4 * columnWidth, y: Math.floor(slot / 4) * rowHeight })
+    })
+    return result
+  }
   const layers = [...new Set(ranks.values())].sort((a, b) => a - b)
   let x = 0
   for (const layer of layers) {

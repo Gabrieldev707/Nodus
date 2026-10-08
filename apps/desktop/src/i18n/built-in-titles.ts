@@ -6,6 +6,9 @@ export function nodeDisplayTitle(data: { readonly title: string; readonly nodeTy
   const config=data.configuration
   if (!config || typeof config['pathId'] !== 'string') return data.title
   const recipe=builtInRecipes.find(item=>item.id===config['recipeId'] && item.version===config['recipeVersion'] && item.primitive===data.nodeType)
+  const blueprint=builtInBlueprints.find(item=>item.id===config['originBlueprintId'] && item.version===config['originBlueprintVersion'])
+  const step=blueprint?.nodes.find(item=>item.key===config['blueprintNodeKey'] && item.recipeId===recipe?.id && item.recipeVersion===recipe?.version)
+  if (step && data.title===step.title) return productLabel(step.title)
   return recipe && data.title===recipe.name ? productLabel(recipe.name) : data.title
 }
 type PathIdentity=Pick<LibraryPath,'originBlueprintId'|'originBlueprintVersion'|'name'>

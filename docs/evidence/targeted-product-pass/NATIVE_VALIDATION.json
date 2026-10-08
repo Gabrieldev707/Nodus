@@ -1,0 +1,894 @@
+{
+  "environment": {
+    "headed": true,
+    "platform": "Windows",
+    "packagedElectron": true,
+    "publicDOMInteractions": true,
+    "dedicatedProfile": true,
+    "databaseReadOnlyCorroboration": true,
+    "databaseMutation": false
+  },
+  "avatar": {
+    "maximumBytes": 2097152,
+    "formats": [
+      "PNG",
+      "JPEG",
+      "WebP"
+    ],
+    "saveReopenNavigateRestartReplace": "PASS",
+    "originalPickerFileMoved": "PASS",
+    "invalidImageAndOverLimitPreservePrevious": "PASS",
+    "exactBoundaryPNG": "Valid decoded PNG padded after IEND to 2097152 bytes",
+    "realLargePNGBytes": 1051033,
+    "unreadableReaderAndAbort": "UNIT_TEST_PASS",
+    "physicalUnreadableFile": "NOT_PHYSICALLY_TESTED",
+    "storage": "SQLite navigation_state.id=1; profile.avatar is an app-owned Base64 data URI; no external file path",
+    "previousHumanProfileRestoredPrivately": true
+  },
+  "github": {
+    "status": "PASS",
+    "loadingObserved": true,
+    "branchChanged": true,
+    "localBranchUnchanged": true,
+    "calendarDays": 365,
+    "sampleCount": 10,
+    "partialScopeShown": true,
+    "arrowFocus": true,
+    "explicitSource": true,
+    "sourceStorage": [
+      {
+        "selected": 0,
+        "trust": "UNTRUSTED_DATA"
+      }
+    ],
+    "searchEmpty": true,
+    "disconnectClearsRemote": true,
+    "reconnect": true,
+    "repositories": 30,
+    "branches": 7,
+    "accountConnected": true,
+    "projectMapping": true
+  },
+  "modals": {
+    "status": "PASS",
+    "originalIntermittentFreezeReproduced": false,
+    "rows": [
+      {
+        "name": "Handoff",
+        "expectedBackdropProtection": true,
+        "hasScroll": true,
+        "scroll": [
+          689.5999755859375,
+          0,
+          689.5999755859375,
+          0
+        ],
+        "keyboard": {
+          "down": 442.3999938964844,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Profile",
+        "expectedBackdropProtection": false,
+        "hasScroll": true,
+        "scroll": [
+          198.39999389648438,
+          0,
+          198.39999389648438,
+          0
+        ],
+        "keyboard": {
+          "down": 198.39999389648438,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Appearance",
+        "expectedBackdropProtection": true,
+        "hasScroll": true,
+        "scroll": [
+          312,
+          0,
+          312,
+          0
+        ],
+        "keyboard": {
+          "down": 312,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "X"
+      },
+      {
+        "name": "Permission",
+        "expectedBackdropProtection": true,
+        "hasScroll": true,
+        "scroll": [
+          22.399999618530273,
+          0,
+          22.399999618530273,
+          0
+        ],
+        "keyboard": {
+          "down": 22.399999618530273,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Library",
+        "expectedBackdropProtection": false,
+        "hasScroll": true,
+        "scroll": [
+          37.599998474121094,
+          0,
+          37.599998474121094,
+          0
+        ],
+        "keyboard": {
+          "down": 37.599998474121094,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Builder",
+        "expectedBackdropProtection": false,
+        "hasScroll": true,
+        "scroll": [
+          384.79998779296875,
+          0,
+          384.79998779296875,
+          0
+        ],
+        "keyboard": {
+          "down": 384.79998779296875,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "X"
+      }
+    ],
+    "nestedInspectorPreserved": true,
+    "physicalTrackpad": "NOT_PHYSICALLY_TESTED",
+    "finalPublicHarness": {
+      "name": "Profile Final",
+      "expectedBackdropProtection": false,
+      "hasScroll": true,
+      "scroll": [
+        198.39999389648438,
+        0,
+        198.39999389648438,
+        0
+      ],
+      "keyboard": {
+        "down": 198.39999389648438,
+        "up": 0
+      },
+      "scrollbar": "PASS",
+      "headerFixed": true,
+      "backgroundPreserved": true,
+      "focusContained": true,
+      "backdropProtected": null,
+      "backdropClosed": true,
+      "dismiss": "Escape"
+    }
+  },
+  "flows": [
+    {
+      "id": "flow_product_discovery",
+      "nodes": 10,
+      "edges": 9,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 10,
+      "bodyHitTest": true
+    },
+    {
+      "id": "flow_web_app",
+      "nodes": 8,
+      "edges": 7,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 8,
+      "bodyHitTest": "NOT_REQUIRED"
+    },
+    {
+      "id": "flow_feature_delivery",
+      "nodes": 9,
+      "edges": 8,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 9,
+      "bodyHitTest": true
+    },
+    {
+      "id": "flow_bug_fix",
+      "nodes": 9,
+      "edges": 8,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 9,
+      "bodyHitTest": true
+    },
+    {
+      "id": "flow_ui_polish",
+      "nodes": 8,
+      "edges": 7,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 8,
+      "bodyHitTest": "NOT_REQUIRED"
+    },
+    {
+      "id": "flow_deep_research",
+      "nodes": 7,
+      "edges": 6,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 7,
+      "bodyHitTest": "NOT_REQUIRED"
+    },
+    {
+      "id": "flow_competitor_analysis",
+      "nodes": 8,
+      "edges": 7,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 8,
+      "bodyHitTest": "NOT_REQUIRED"
+    },
+    {
+      "id": "flow_conversation_execution",
+      "nodes": 8,
+      "edges": 7,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 8,
+      "bodyHitTest": "NOT_REQUIRED"
+    },
+    {
+      "id": "flow_builder_guided_plan",
+      "nodes": 8,
+      "edges": 7,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 8,
+      "bodyHitTest": "NOT_REQUIRED"
+    },
+    {
+      "id": "flow_project_intake",
+      "nodes": 9,
+      "edges": 8,
+      "ui": true,
+      "storedTypes": true,
+      "relations": true,
+      "overlap": false,
+      "restart": true,
+      "firstRender": 9,
+      "bodyHitTest": true
+    }
+  ],
+  "flowTotals": {
+    "nodes": 84,
+    "edges": 74
+  },
+  "previews": {
+    "status": "PASS",
+    "rows": [
+      {
+        "id": "product_discovery",
+        "locale": "pt-BR",
+        "title": "Descoberta do produto",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "web_app",
+        "locale": "pt-BR",
+        "title": "Aplicativo web — da ideia à construção",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "feature",
+        "locale": "pt-BR",
+        "title": "Desenvolvimento de funcionalidade",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "bug",
+        "locale": "pt-BR",
+        "title": "Investigação de bug",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "research",
+        "locale": "pt-BR",
+        "title": "Pesquisa",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "market",
+        "locale": "pt-BR",
+        "title": "Pesquisa de mercado",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "competitors",
+        "locale": "pt-BR",
+        "title": "Análise de concorrentes",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "ux",
+        "locale": "pt-BR",
+        "title": "Pesquisa de UX",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "architecture",
+        "locale": "pt-BR",
+        "title": "Design de arquitetura",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "security",
+        "locale": "pt-BR",
+        "title": "Revisão de segurança",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "onboarding",
+        "locale": "pt-BR",
+        "title": "Introdução à base de código",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "refactor",
+        "locale": "pt-BR",
+        "title": "Refatoração",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "api",
+        "locale": "pt-BR",
+        "title": "Desenvolvimento de API",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "release",
+        "locale": "pt-BR",
+        "title": "Preparação da entrega",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "existing_system",
+        "locale": "pt-BR",
+        "title": "Investigação de sistema / projeto existente",
+        "steps": 6,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_product_discovery",
+        "locale": "pt-BR",
+        "title": "Ideia → Descoberta de produto",
+        "steps": 10,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_web_app",
+        "locale": "pt-BR",
+        "title": "Ideia → Aplicativo web",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_feature_delivery",
+        "locale": "pt-BR",
+        "title": "Entrega de funcionalidade",
+        "steps": 9,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_bug_fix",
+        "locale": "pt-BR",
+        "title": "Correção de bug",
+        "steps": 9,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_ui_polish",
+        "locale": "pt-BR",
+        "title": "Polimento de interface",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_deep_research",
+        "locale": "pt-BR",
+        "title": "Pesquisa aprofundada",
+        "steps": 7,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_competitor_analysis",
+        "locale": "pt-BR",
+        "title": "Fluxo de análise de concorrentes",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_conversation_execution",
+        "locale": "pt-BR",
+        "title": "Conversation → Handoff → Execução",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_builder_guided_plan",
+        "locale": "pt-BR",
+        "title": "Start Builder → Plano guiado",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_project_intake",
+        "locale": "pt-BR",
+        "title": "Levantamento do projeto",
+        "steps": 9,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "product_discovery",
+        "locale": "en",
+        "title": "Product Discovery",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "web_app",
+        "locale": "en",
+        "title": "Web App — Idea to Build",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "feature",
+        "locale": "en",
+        "title": "Feature Development",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "bug",
+        "locale": "en",
+        "title": "Bug Investigation",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "research",
+        "locale": "en",
+        "title": "Research",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "market",
+        "locale": "en",
+        "title": "Market Research",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "competitors",
+        "locale": "en",
+        "title": "Competitor Analysis",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "ux",
+        "locale": "en",
+        "title": "UX Research",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "architecture",
+        "locale": "en",
+        "title": "Architecture Design",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "security",
+        "locale": "en",
+        "title": "Security Review",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "onboarding",
+        "locale": "en",
+        "title": "Codebase Onboarding",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "refactor",
+        "locale": "en",
+        "title": "Refactor",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "api",
+        "locale": "en",
+        "title": "API Development",
+        "steps": 5,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "release",
+        "locale": "en",
+        "title": "Release Preparation",
+        "steps": 4,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "existing_system",
+        "locale": "en",
+        "title": "Existing System / Project Investigation",
+        "steps": 6,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_product_discovery",
+        "locale": "en",
+        "title": "Idea → Product Discovery",
+        "steps": 10,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_web_app",
+        "locale": "en",
+        "title": "Idea → Web App",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_feature_delivery",
+        "locale": "en",
+        "title": "Feature Delivery",
+        "steps": 9,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_bug_fix",
+        "locale": "en",
+        "title": "Bug Fix",
+        "steps": 9,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_ui_polish",
+        "locale": "en",
+        "title": "UI Polish",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_deep_research",
+        "locale": "en",
+        "title": "Deep Research",
+        "steps": 7,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_competitor_analysis",
+        "locale": "en",
+        "title": "Competitor Analysis Flow",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_conversation_execution",
+        "locale": "en",
+        "title": "Conversation → Handoff → Execution",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_builder_guided_plan",
+        "locale": "en",
+        "title": "Start Builder → Guided Plan",
+        "steps": 8,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      },
+      {
+        "id": "flow_project_intake",
+        "locale": "en",
+        "title": "Project Intake",
+        "steps": 9,
+        "purposeShown": true,
+        "scrollOwner": "body",
+        "labelsClipped": false
+      }
+    ]
+  },
+  "themes": {
+    "status": "PASS",
+    "rows": [
+      {
+        "locale": "en",
+        "tone": "Pure Light",
+        "narrow": true,
+        "rootOverflow": false,
+        "calendarDays": 365,
+        "avatarLimit": "2 MB",
+        "flowSteps": 10,
+        "keyboardFocus": true,
+        "reducedMotionCondition": true
+      },
+      {
+        "locale": "en",
+        "tone": "Graphite",
+        "narrow": true,
+        "rootOverflow": false,
+        "calendarDays": 365,
+        "avatarLimit": "2 MB",
+        "flowSteps": 10,
+        "keyboardFocus": true,
+        "reducedMotionCondition": true
+      },
+      {
+        "locale": "en",
+        "tone": "True Black",
+        "narrow": true,
+        "rootOverflow": false,
+        "calendarDays": 365,
+        "avatarLimit": "2 MB",
+        "flowSteps": 10,
+        "keyboardFocus": true,
+        "reducedMotionCondition": true
+      },
+      {
+        "locale": "pt-BR",
+        "tone": "Pure Light",
+        "narrow": true,
+        "rootOverflow": false,
+        "calendarDays": 365,
+        "avatarLimit": "2 MB",
+        "flowSteps": 10,
+        "keyboardFocus": true,
+        "reducedMotionCondition": true
+      },
+      {
+        "locale": "pt-BR",
+        "tone": "Graphite",
+        "narrow": true,
+        "rootOverflow": false,
+        "calendarDays": 365,
+        "avatarLimit": "2 MB",
+        "flowSteps": 10,
+        "keyboardFocus": true,
+        "reducedMotionCondition": true
+      },
+      {
+        "locale": "pt-BR",
+        "tone": "True Black",
+        "narrow": true,
+        "rootOverflow": false,
+        "calendarDays": 365,
+        "avatarLimit": "2 MB",
+        "flowSteps": 10,
+        "keyboardFocus": true,
+        "reducedMotionCondition": true
+      }
+    ]
+  },
+  "restart": {
+    "status": "PASS",
+    "avatar": {
+      "bytes": 2097152,
+      "ui": true,
+      "sqlite": true,
+      "restart": true
+    },
+    "github": {
+      "connected": true,
+      "calendarDays": 365,
+      "sourcePreserved": true,
+      "sourceSelected": 0,
+      "sourceTrust": "UNTRUSTED_DATA"
+    },
+    "database": {
+      "integrity": "ok",
+      "fk": 0,
+      "runs": 0,
+      "terminals": 0
+    }
+  },
+  "originalLibrary": {
+    "definitionsPreserved": true,
+    "originalMapPreserved": true,
+    "legacyLayeredLayoutPreserved": true,
+    "definitionsSHA256": "cfaee43e4d262bbcd9ae4c2dd147c192fc873b1ea4b13d0986e9cf3c205a1f60"
+  }
+}

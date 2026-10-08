@@ -30,6 +30,7 @@ export function AppearanceSettings({ settings, onChange, error, onClose, onSearc
     <header className="appearance-header">{onBack ? <Button variant="icon" type="button" aria-label={t("hp.backSettings")} onClick={onBack}><ArrowLeft /></Button> : null}<div><span className="appearance-eyebrow">{t("ui.settings_74a883")}</span><h2 id="appearance-title"><Settings aria-hidden="true" size={20} strokeWidth={1.7} />{t("ui.appearance_3907fa")}</h2></div>
       <Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_appearance_a4c30c")} onClick={onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></Button>
     </header>
+    <div className="navigation-dialog__body" role="region" aria-labelledby="appearance-title" tabIndex={0}>
     <LanguageSettings />
     <p className="appearance-hint">{t('settings.version', { version: productVersion })}</p>
     <p className="appearance-intro">{t("ui.a_quieter_space_for_your_work_changes_apply_immediately_c1bf85")}</p>
@@ -45,5 +46,6 @@ export function AppearanceSettings({ settings, onChange, error, onClose, onSearc
     <div className="appearance-preview"><span>{t("ui.context_connected_d47f27")}</span><code className="appearance-code-sample">nodus / workspace / ação</code></div>
     <p className="appearance-hint">{t("ui.fonts_are_included_locally_reduced_motion_follows_your_opera_918886")}</p>
     {error ? <p role="alert" className="appearance-error">{productLabel(error)}</p> : <p className="appearance-saved" role="status">{t("ui.preferences_are_saved_locally_when_changed_feaf2e")}</p>}
+    </div>
   </dialog>
 }

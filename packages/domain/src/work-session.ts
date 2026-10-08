@@ -24,14 +24,21 @@ export const workSessionSchema = z.object({
 })
 export type WorkSession = z.infer<typeof workSessionSchema>
 export type WorkSessionSummary = Omit<WorkSession, 'visual' | 'runIds' | 'handoffIds'>
-export const localProfileSchema = z.object({ name: z.string().trim().min(1).max(100), role: z.string().trim().max(80).optional(), bio: z.string().trim().max(280).optional(), avatar: z.string().max(350000).regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/).nullable() }).strict()
+export const PROFILE_AVATAR_MAX_BYTES = 2 * 1024 * 1024
+export const PROFILE_AVATAR_MAX_DATA_URI = Math.ceil(PROFILE_AVATAR_MAX_BYTES / 3) * 4 + 32
+const avatarDataUri = z.string().max(PROFILE_AVATAR_MAX_DATA_URI).regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/).refine(value => {
+  const encoded = value.slice(value.indexOf(',') + 1)
+  const padding = encoded.endsWith('==') ? 2 : encoded.endsWith('=') ? 1 : 0
+  return encoded.length % 4 === 0 && encoded.length / 4 * 3 - padding <= PROFILE_AVATAR_MAX_BYTES
+}, 'Avatar image exceeds 2 MB')
+export const localProfileSchema = z.object({ name: z.string().trim().min(1).max(100), role: z.string().trim().max(80).optional(), bio: z.string().trim().max(280).optional(), avatar: avatarDataUri.nullable() }).strict()
 const layoutsSchema = z.array(workspaceLayoutSchema).max(100)
 const favoritesSchema = z.array(favoriteReferenceSchema).max(200)
 const navigationPreferencesFields = {
   collapsed: z.boolean(), activeSessionId: entityIdSchema.nullable(), profile: localProfileSchema,
   layouts: layoutsSchema.default([]), favorites: favoritesSchema.default([]),
 }
-export const navigationPreferencesSchema = z.object(navigationPreferencesFields).strict().refine(value => JSON.stringify(value).length <= 2_000_000, 'Navigation preferences exceed limit')
+export const navigationPreferencesSchema = z.object(navigationPreferencesFields).strict().refine(value => JSON.stringify(value).length <= 2_000_000 + PROFILE_AVATAR_MAX_DATA_URI, 'Navigation preferences exceed limit')
 export const navigationPreferencesPatchSchema = z.object({ collapsed: z.boolean(), activeSessionId: entityIdSchema.nullable(), profile: localProfileSchema, layouts: layoutsSchema, favorites: favoritesSchema }).partial().strict()
 export type NavigationPreferences = z.input<typeof navigationPreferencesSchema>
 export const defaultNavigationPreferences = (): NavigationPreferences => ({ collapsed: false, activeSessionId: null, profile: { name: 'Nodus User', avatar: null }, layouts: [], favorites: [] })

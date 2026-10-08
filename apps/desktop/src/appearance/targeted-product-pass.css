@@ -1,0 +1,24 @@
+/* One bounded activity card, and shared native dialog scroll ownership. */
+.github-activity-card { margin:0 0 20px; padding:16px; min-width:0; }
+.github-activity-card header,.github-activity-card footer { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.github-activity-card h3 { display:flex; align-items:center; gap:8px; font-size:14px; }
+.github-activity-card small,.github-activity-card footer { font-size:11px; color:var(--text-secondary); }
+.github-activity-scroll { overflow-x:auto; padding:8px 3px; min-width:0; }
+.github-activity-months,.github-activity-days { display:grid; grid-template-columns:repeat(54,12px); gap:3px; }
+.github-activity-months { margin:0 0 6px 44px; font-size:10px; color:var(--text-secondary); }
+.github-activity-chart { display:flex; gap:4px; }
+.github-activity-weekdays { display:grid; grid-template-rows:repeat(7,12px); gap:3px; width:40px; flex:none; font-size:9px; color:var(--text-secondary); }
+.github-activity-days { grid-template-rows:repeat(7,12px); }
+.github-activity-days button,.github-activity-legend i { width:12px; height:12px; min-height:0; padding:0; border:1px solid var(--border); border-radius:3px; background:var(--surface-secondary); }
+.github-activity-days button[data-level="1"],.github-activity-legend i[data-level="1"] { background:color-mix(in srgb,var(--running) 25%,var(--surface)); }
+.github-activity-days button[data-level="2"],.github-activity-legend i[data-level="2"] { background:color-mix(in srgb,var(--running) 45%,var(--surface)); }
+.github-activity-days button[data-level="3"],.github-activity-legend i[data-level="3"] { background:color-mix(in srgb,var(--running) 70%,var(--surface)); }
+.github-activity-days button[data-level="4"],.github-activity-legend i[data-level="4"] { background:var(--running); }
+.github-activity-legend { display:inline-flex; align-items:center; gap:4px; }
+.navigation-dialog[open],.appearance-dialog[open] { display:flex; flex-direction:column; overflow:hidden; }
+.navigation-dialog > header,.appearance-dialog > header { position:static; flex:none; margin-bottom:16px; padding-top:0; }
+.navigation-dialog__body { min-height:0; min-width:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; scrollbar-gutter:stable; padding:3px; }
+.navigation-dialog__body > button { margin:var(--space-2) var(--space-2) var(--space-2) 0; }
+.navigation-dialog__body > :first-child { margin-top:0; }
+.navigation-dialog__body .command-results { max-height:none; overflow:visible; }
+.navigation-dialog__body .blueprint-preview { height:160px; }

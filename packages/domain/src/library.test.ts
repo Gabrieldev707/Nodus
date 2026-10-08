@@ -10,7 +10,17 @@ describe('Library composition contracts', () => {
     const rectangles = blueprint.nodes.map(node => { const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId)!; return { ...validated.layout.get(node.key)!, width: recipe.primitive === 'CONVERSATION' ? 480 : 420, height: recipe.primitive === 'CONVERSATION' ? 380 : 340 } })
     rectangles.forEach((a, i) => rectangles.slice(i + 1).forEach(b => expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true)))
   })
-  it('preserves six primitives and exactly fifteen substantive built-ins', () => { expect(nodeTypeSchema.options).toHaveLength(6); expect(builtInBlueprints).toHaveLength(15); expect(new Set(builtInBlueprints.map(item => item.id)).size).toBe(15) })
+  it('preserves six primitives and all fifteen existing built-ins while adding ten flows', () => { expect(nodeTypeSchema.options).toHaveLength(6); expect(builtInBlueprints).toHaveLength(25); expect(builtInBlueprints.slice(0, 15).map(item => item.id)).toEqual(['product_discovery', 'web_app', 'feature', 'bug', 'research', 'market', 'competitors', 'ux', 'architecture', 'security', 'onboarding', 'refactor', 'api', 'release', 'existing_system']); expect(new Set(builtInBlueprints.map(item => item.id)).size).toBe(25) })
+  it('wraps only the new flows and retains layout when duplicated as private content', () => {
+    expect(builtInBlueprints.slice(0, 15).every(blueprint => blueprint.layout === undefined)).toBe(true)
+    for (const flow of builtInBlueprints.slice(15)) {
+      const positions = [...layoutBlueprint(flow).values()]
+      expect(new Set(positions.map(point => point.x)).size).toBeLessThanOrEqual(4)
+      expect(new Set(positions.map(point => point.y)).size).toBe(Math.ceil(flow.nodes.length / 4))
+      expect(positions[0]!.x > 0).toBe(flow.nodes.length > 8)
+      expect([...layoutBlueprint({ ...flow, id: 'user_copy', builtIn: false })]).toEqual([...layoutBlueprint(flow)])
+    }
+  })
   it('rejects invented recipes, wrong versions, duplicates, cycles and incompatible logical outputs', () => {
     const original = builtInBlueprints[0]!
     expect(() => validateComposition({ ...original, nodes: [{ ...original.nodes[0]!, recipeId: 'agent' }] }, builtInRecipes, [], [])).toThrow()

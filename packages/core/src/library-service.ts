@@ -95,7 +95,7 @@ export class LibraryService {
         const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId && recipe.version === node.recipeVersion)!
         const position = layout.get(node.key)!, id = ids.get(node.key)!
         const size = recipe.primitive === 'CONVERSATION' ? { width: 480, height: 380 } : { width: 420, height: 340 }
-        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, guidance: recipe.guidance }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
+        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
         if (recipe.primitive === 'NOTE') this.d.notes.insert({ id: randomUUID(), projectId, nodeId: id, markdown: `# ${node.title}\n\n${recipe.guidance}\n\nGoal: ${draft.answers.idea}\nRegion: ${draft.answers.region || 'Unspecified'}\n`, version: 1, createdAt: now, updatedAt: now })
         return { id, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, frameId: null }
       })

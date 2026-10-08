@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, Bell, BookOpen, Command, FolderOutput, History, LayoutPanelLeft, Link2, Network, Play, Settings, ShieldCheck, Sparkles, UserRound, X } from 'lucide-react'
 import type { NavigationPreferences, SessionRestore } from '@nodus/domain'
 import { type CommandRegistry, profileInitials } from './command-registry.js'
+import { AvatarError, readProfileAvatar } from './profile-avatar.js'
 
 const dialogIcons = { notification: Bell, library: BookOpen, command: Command, transfer: FolderOutput, session: History, history: History, layout: LayoutPanelLeft, path: Link2, canvas: Network, execution: Play, settings: Settings, environment: Settings, permission: ShieldCheck, builder: Sparkles, source: BookOpen, profile: UserRound }
 type DialogFamily = keyof typeof dialogIcons
@@ -23,7 +24,7 @@ export function NavigationDialog({ title, onClose, children, size = 'M', family 
     }
   }, [])
   return <dialog ref={dialog} className="navigation-dialog" data-size={size} data-family={family} aria-label={title} data-critical={critical ?? ['permission','execution','transfer'].includes(family)} onClick={event => { if (event.target !== event.currentTarget || (critical ?? ['permission','execution','transfer'].includes(family))) return; const bounds = event.currentTarget.getBoundingClientRect(); if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose() }} onKeyDown={event => { if (event.key === 'Escape') event.stopPropagation() }} onCancel={event => { event.preventDefault(); onClose() }}>
-    <header>{onBack ? <Button variant="icon" type="button" aria-label={t("hp.backSettings")} onClick={onBack}><ArrowLeft /></Button> : null}<h2><Icon aria-hidden="true" strokeWidth={1.7} />{title}</h2><Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_value_312254", { value0: title })} onClick={onClose}><X /></Button></header>{children}
+    <header>{onBack ? <Button variant="icon" type="button" aria-label={t("hp.backSettings")} onClick={onBack}><ArrowLeft /></Button> : null}<h2><Icon aria-hidden="true" strokeWidth={1.7} />{title}</h2><Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_value_312254", { value0: title })} onClick={onClose}><X /></Button></header><div className="navigation-dialog__body nowheel nodrag nopan" role="region" aria-label={title} tabIndex={0}>{children}</div>
   </dialog>
 }
 
@@ -52,11 +53,12 @@ export function ProfileDialog({ profile, onSave, onClose, onBack }: { profile: N
 
   const [role, setRole] = useState(profile.role ?? ''); const [bio, setBio] = useState(profile.bio ?? ''); const [saving, setSaving] = useState(false)
   const [name, setName] = useState(profile.name); const [avatar, setAvatar] = useState(profile.avatar); const [error, setError] = useState<string | null>(null)
+  const [loading, setLoading] = useState(false); const imageRequest = useRef(0)
+  useEffect(() => () => { imageRequest.current++ }, [])
   const load = (file: File | undefined) => {
     if (!file) return
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 250000) { setError(t("ui.choose_png_jpeg_or_webp_up_to_250_kb_1bc38a")); return }
-    const reader = new FileReader()
-    reader.onload = () => { setAvatar(String(reader.result)); setError(null) }; reader.onerror = () => setError(t("ui.the_image_could_not_be_read_da2bff")); reader.readAsDataURL(file)
+    const request = ++imageRequest.current; setLoading(true); setError(null)
+    void readProfileAvatar(file).then(value => { if (request === imageRequest.current) setAvatar(value) }).catch(cause => { if (request === imageRequest.current) setError(t(cause instanceof AvatarError && cause.code === 'LIMIT' ? 'ui.choose_png_jpeg_or_webp_up_to_250_kb_1bc38a' : cause instanceof AvatarError && cause.code === 'READ' ? 'ui.the_image_could_not_be_read_da2bff' : 'target.avatarInvalid')) }).finally(() => { if (request === imageRequest.current) setLoading(false) })
   }
   return <NavigationDialog size="M" family="profile" title={t("ui.user_profile_8675f9")} onClose={() => { if (!saving) onClose() }} onBack={saving ? undefined : onBack}>
     <p>{t("ui.local_nodus_profile_no_external_account_is_connected_958115")}</p>
@@ -64,12 +66,13 @@ export function ProfileDialog({ profile, onSave, onClose, onBack }: { profile: N
     <label>{t("ui.display_name_2b7f6a")}<input aria-label={t("ui.display_name_2b7f6a")} maxLength={100} value={name} onChange={event => setName(event.target.value)} /></label>
     <label>{t("hp.profileRole")}<input aria-label={t("hp.profileRole")} maxLength={80} value={role} onChange={event => setRole(event.target.value)} /></label>
     <label>{t("hp.profileBio")}<textarea aria-label={t("hp.profileBio")} maxLength={280} rows={2} value={bio} onChange={event => setBio(event.target.value)} /></label>
-    <label>{t("ui.avatar_ca8e82")}<input aria-label={t("ui.avatar_file_1a35e2")} type="file" accept="image/png,image/jpeg,image/webp" onChange={event => load(event.target.files?.[0])} /></label>
-    <Button variant="ghost" type="button" onClick={() => setAvatar(null)}>{t("ui.use_initials_14c2e7")}</Button>
+    <label>{t("ui.avatar_ca8e82")}<input aria-label={t("ui.avatar_file_1a35e2")} type="file" disabled={saving} accept="image/png,image/jpeg,image/webp" onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; load(file) }} /></label>
+    {loading ? <p role="status">{t('target.avatarLoading')}</p> : null}
+    <Button variant="ghost" type="button" disabled={saving} onClick={() => { imageRequest.current++; setLoading(false); setAvatar(null) }}>{t("ui.use_initials_14c2e7")}</Button>
     <p>{t("hp.avatarLocal")}</p>
     <p>{t("hp.profileAppearance")}</p>
     {error ? <p role="alert">{error}</p> : null}
-    <Button variant="primary" actionIcon="save" type="button" disabled={saving || !name.trim()} onClick={() => { setSaving(true); setError(null); void onSave({ name: name.trim(), avatar, role: role.trim(), bio: bio.trim() }).catch(() => setError(t("hp.profileSaveFailed"))).finally(() => setSaving(false)) }}>{t("ui.save_profile_0c8209")}</Button>
+    <Button variant="primary" actionIcon="save" type="button" disabled={saving || loading || !name.trim()} onClick={() => { setSaving(true); setError(null); void onSave({ name: name.trim(), avatar, role: role.trim(), bio: bio.trim() }).catch(() => setError(t("hp.profileSaveFailed"))).finally(() => setSaving(false)) }}>{t("ui.save_profile_0c8209")}</Button>
   </NavigationDialog>
 }
 
