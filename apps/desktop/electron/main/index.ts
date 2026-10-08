@@ -110,7 +110,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
   const builderRemote = new BuilderRemoteService({ ...builderRemoteStorage(app.getPath('userData')), fetch, validateProject: id => { if (!requireCore().repositories.projects.get(id)) throw new Error('Builder project not found') } })
   disposeBuilderRemoteIpc = registerBuilderRemoteIpc(ipcMain, builderRemote, event => trusted(event as IpcMainInvokeEvent))
   disposeGitHubIpc?.()
-  const github = new GitHubService({ credentials: githubStorage(app.getPath('userData')), cliCredential: githubCliCredential, fetch,
+  const github = new GitHubService({ openExternal: url => shell.openExternal(url, { activate: true }), credentials: githubStorage(app.getPath('userData')), cliCredential: githubCliCredential, fetch,
     localProject: async id => {
       const project = requireCore().repositories.projects.get(id)
       if (!project) throw new Error('Project not found')

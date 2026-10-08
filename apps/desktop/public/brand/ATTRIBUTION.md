@@ -7,3 +7,11 @@
 Neither use implies sponsorship, partnership, certification, or endorsement.
 
 Polish: `openai-monoblossom-light.svg` is a white monochrome variant of the same official OpenAI mark. Only the path fill changes; viewBox, geometry and transparent background are identical. No CSS filter, blend or raster background removal is used.
+
+## Google service logos
+
+Google Drive, Calendar and Gmail SVGs are unmodified assets downloaded from the Google-hosted product logos referenced by their official Google Workspace product pages. Branding does not indicate an implemented connector or account access. Exact URLs and SHA-256 values are recorded in GOOGLE_ASSET_PROVENANCE.json.
+
+- https://workspace.google.com/products/drive/
+- https://workspace.google.com/products/calendar/
+- https://workspace.google.com/products/gmail/

@@ -15,6 +15,7 @@ export interface GitHubObject { id: string; kind: 'README' | 'COMMIT' | 'ISSUE' 
 export interface GitHubRepositoryContext { repository: GitHubRepository; branches: { name: string; sha: string }[]; branch: string; commits: GitHubObject[]; objects: GitHubObject[]; checkedAt: string; limited: boolean; readmeFound: boolean; notices: GitHubErrorCode[] }
 export interface GitHubProjectContext { remotes: { name: string; repository: string | null }[]; repository: GitHubRepository | null; relation: 'UP_TO_DATE' | 'AHEAD' | 'BEHIND' | 'DIVERGED' | 'UNKNOWN'; ahead: number | null; behind: number | null; checkedAt: string; error: GitHubErrorCode | null }
 export interface GitHubBridge {
+  open(input: { repository?: string }): Promise<void>
   status(): Promise<GitHubStatus>; connect(): Promise<GitHubStatus>; cancel(): Promise<GitHubStatus>; disconnect(): Promise<GitHubStatus>; refresh(): Promise<GitHubStatus>
   repositories(input: { page: number }): Promise<{ repositories: GitHubRepository[]; nextPage: number | null; checkedAt: string }>
   repository(input: { repository: string; branch?: string }): Promise<GitHubRepositoryContext>

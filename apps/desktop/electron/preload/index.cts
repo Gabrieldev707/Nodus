@@ -206,6 +206,7 @@ const bundle = Object.freeze({
   importProject: (authorityProjectId: string, sourcePath: string) => ipcRenderer.invoke('nodus:bundle:import', { authorityProjectId, sourcePath }),
 })
 const github = Object.freeze({
+  open: (input: unknown) => ipcRenderer.invoke('nodus:github:open', input),
   status: () => ipcRenderer.invoke('nodus:github:status'), connect: () => ipcRenderer.invoke('nodus:github:connect'), cancel: () => ipcRenderer.invoke('nodus:github:cancel'), disconnect: () => ipcRenderer.invoke('nodus:github:disconnect'), refresh: () => ipcRenderer.invoke('nodus:github:refresh'),
   repositories: (input: unknown) => ipcRenderer.invoke('nodus:github:repositories', input), repository: (input: unknown) => ipcRenderer.invoke('nodus:github:repository', input), project: (input: unknown) => ipcRenderer.invoke('nodus:github:project', input), source: (input: unknown) => ipcRenderer.invoke('nodus:github:source', input),
 })

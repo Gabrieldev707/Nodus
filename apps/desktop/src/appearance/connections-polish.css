@@ -1,0 +1,115 @@
+/* Scoped presentation: no provider state, permission or execution changes. */
+.github-view,.connections-view { max-width:none; }
+.github-view > header,.connections-view > header { margin-bottom:20px; gap:16px; flex-wrap:wrap; }
+.github-view h3,.connections-view h3,.connections-view h4,.github-view h4 { margin:0; }
+.github-view > header p,.connections-view > header p { margin:6px 0 0; max-width:76ch; color:var(--text-secondary); }
+.github-view :is(h3,h4) svg,.connections-view :is(h3,h4) svg { width:20px; height:20px; flex:none; }
+.github-overview { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:16px; align-items:start; margin-bottom:20px; }
+.github-overview .library-card { min-width:0; padding:18px; gap:12px; }
+.github-account-card header,.github-project-card header,.connection-integration header,.connections-providers header { align-items:flex-start; gap:12px; }
+.github-account-card h3,.github-project-card h3 { display:flex; align-items:center; gap:8px; font-size:14px; }
+.connection-status { display:inline-flex; align-items:center; flex:none; padding:3px 8px; border:1px solid var(--border); border-radius:999px; background:var(--background); color:var(--text-secondary); font-size:11px; line-height:1.5; }
+.connection-status[data-connected="true"] { color:var(--running); border-color:color-mix(in srgb,var(--running) 35%,var(--border)); }
+.github-account-identity { gap:12px; }
+.github-account-identity img { width:44px; height:44px; }
+.github-account-identity span { color:var(--text-secondary); font-size:12px; }
+.github-account-card .github-actions,.github-management .ui-button { justify-self:start; align-self:flex-start; }
+.github-management { padding-top:12px; border-top:1px solid var(--border); }
+.github-management p { margin:0; }
+.github-management code { padding:8px; border-radius:6px; background:var(--background); font-size:11px; white-space:normal; }
+.connection-help { font-size:12px; color:var(--text-secondary); line-height:1.6; }
+.connection-help svg { width:15px; height:15px; margin-right:6px; }
+.github-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0; padding:12px 0; border-block:1px solid var(--border); }
+.github-facts dt { font-size:11px; color:var(--text-secondary); }
+.github-facts dd { margin:5px 0 0; display:flex; align-items:center; gap:5px; }
+.github-facts dd svg { width:14px; height:14px; }
+.github-mapping { display:grid; gap:6px; }
+.github-sync { margin:0; font-size:12px; color:var(--text-secondary); line-height:1.5; }
+.github-local-details { font-size:12px; }
+.github-local-details dl { margin:10px 0; }
+.github-local-details dt { color:var(--text-secondary); margin-top:8px; }
+.github-local-details dd { margin:4px 0; }
+.github-workspace { display:grid; grid-template-columns:minmax(260px,.75fr) minmax(0,1.4fr); gap:20px; align-items:start; }
+.github-repositories,.github-context { min-width:0; border:1px solid var(--border); border-radius:12px; padding:16px; background:var(--surface); }
+.github-repositories > header,.github-context > header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.connection-count { padding:2px 7px; border-radius:6px; background:var(--hover); font-size:11px; font-weight:500; }
+.github-search { margin:14px 0 8px; gap:6px; max-width:none; font-size:11px; }
+.github-search > div { position:relative; }
+.github-search svg { position:absolute; top:9px; left:10px; width:16px; height:16px; color:var(--text-secondary); }
+.github-search input { width:100%; padding:7px 10px 7px 34px; min-width:0; }
+.github-repo-list { margin-top:12px; display:grid; gap:4px; max-height:560px; overflow:auto; padding:3px; }
+.github-repo-row.ui-button { display:flex; align-items:flex-start; justify-content:flex-start; text-align:left; gap:10px; min-width:0; width:100%; height:auto; padding:10px; border:1px solid transparent; }
+.github-repo-row > svg { margin-top:3px; }
+.github-repo-row > span { display:grid; gap:4px; min-width:0; }
+.github-repo-row strong { overflow-wrap:anywhere; font-weight:550; }
+.github-repo-row small { color:var(--text-secondary); font-size:11px; }
+.github-repo-row small svg { width:12px; height:12px; display:inline-block; margin-right:4px; }
+.github-repo-row[aria-pressed="true"] { background:var(--selected); border-color:var(--border-strong); }
+.github-context { margin:0; }
+.github-context > header h3 { font-size:15px; overflow-wrap:anywhere; }
+.github-context-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin:12px 0; font-size:11px; color:var(--text-secondary); }
+.github-context > label.github-branch-selector { display:grid; grid-template-columns:18px minmax(0,1fr); max-width:none; gap:7px; align-items:center; font-size:11px; }
+.github-branch-selector > svg { width:16px; height:16px; }
+.github-branch-selector select { grid-column:1 / -1; width:100%; min-width:0; }
+.github-metrics { display:flex; flex-wrap:wrap; gap:16px; margin:14px 0 20px; color:var(--text-secondary); font-size:11px; }
+.github-metrics span { display:flex; align-items:center; gap:5px; }
+.github-metrics svg { width:14px; height:14px; }
+.github-context h4 { margin:18px 0 8px; font-size:12px; }
+.github-object { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:8px; padding:12px 0; }
+.github-object summary { display:flex; align-items:flex-start; gap:8px; cursor:pointer; }
+.github-object summary > svg { width:16px; height:16px; flex:none; margin-top:3px; color:var(--text-secondary); }
+.github-object summary > span { display:grid; gap:4px; min-width:0; }
+.github-object summary strong { font-size:12px; line-height:1.5; font-weight:500; overflow-wrap:anywhere; }
+.github-object summary small { color:var(--text-secondary); font-size:11px; }
+.github-object details[open] { grid-column:1 / -1; }
+.github-object-detail { display:grid; gap:8px; padding:10px 0 0 24px; }
+.github-object-detail pre { background:var(--background); border:1px solid var(--border); border-radius:6px; padding:10px; }
+.github-object > button { font-size:11px; min-height:28px; padding:4px 7px; white-space:normal; }
+.connection-empty { color:var(--text-secondary); font-size:12px; line-height:1.6; padding:12px 0; }
+.github-context > .connection-empty { padding:36px 12px; text-align:center; }
+.connection-empty > svg { width:28px; height:28px; margin-bottom:12px; }
+.connection-notice { border:1px solid var(--border); border-radius:8px; padding:10px 12px; }
+.connections-section { margin-top:24px; }
+.connections-section > header { margin-bottom:12px; }
+.connections-section > header p { color:var(--text-secondary); margin:6px 0 0; max-width:88ch; font-size:12px; }
+.connections-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:12px; align-items:start; }
+.connections-grid .library-card { min-width:0; padding:16px; gap:12px; }
+.connections-grid .github-account-card { grid-column:1 / -1; max-width:none; }
+.connections-grid .github-account-card .github-account-identity { margin-block:0; }
+.connections-grid .github-account-card > header { justify-content:flex-start; }
+.connections-grid .github-account-card > p { font-size:12px; }
+.connections-grid .github-account-card { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+.connections-grid .github-account-card > header,.connections-grid .github-account-card > .github-account-identity,.connections-grid .github-account-card > .github-management,.connections-grid .github-account-card > .connection-help { grid-column:1 / -1; }
+.connections-grid .github-account-card > .github-actions { grid-column:2; grid-row:3 / 5; align-self:center; }
+.connection-integration header,.connections-providers header { flex-wrap:wrap; }
+.connection-integration h4,.connections-providers h4,.builder-connection-settings h4 { font-size:13px; }
+.integration-glyph { display:inline-grid; place-items:center; width:24px; height:24px; flex:none; }
+.integration-glyph img { width:24px; height:24px; object-fit:contain; }
+.integration-glyph svg { width:20px; height:20px; }
+.connection-integration p,.connections-providers p { font-size:12px; line-height:1.6; }
+.connection-requirements { font-size:12px; }
+.connection-requirements p { margin-top:8px; }
+.connections-providers { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.connections-providers .provider-glyph { width:24px; height:24px; }
+.builder-connection-settings { max-width:920px; gap:16px; }
+.builder-connection-settings > header { flex-wrap:wrap; }
+.builder-connection-settings > p { max-width:86ch; font-size:12px; }
+.builder-connection-fields { display:grid; grid-template-columns:minmax(180px,.8fr) minmax(220px,1.2fr); gap:16px; }
+.builder-connection-settings label { display:grid; gap:7px; font-size:12px; min-width:0; }
+.builder-connection-settings :is(input,select) { width:100%; min-width:0; max-width:100%; }
+.builder-credential-row { display:flex; align-items:end; gap:12px; }
+.builder-credential-row > label { flex:1; }
+.builder-credential-row input { padding:8px 10px; }
+.builder-credential-row > button { flex:none; white-space:normal; }
+.builder-security-note { display:flex; gap:8px; align-items:flex-start; color:var(--text-secondary); }
+.builder-security-note svg { flex:none; width:16px; height:16px; margin-top:2px; }
+.builder-disconnect-row { border-top:1px solid var(--border); padding-top:12px; }
+.builder-disconnect-row button { white-space:normal; text-align:left; }
+.github-view .ui-button,.connections-view .ui-button { max-width:100%; }
+@media(max-width:1180px) { .github-workspace { grid-template-columns:1fr; } .github-repo-list { max-height:300px; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:900px) { .github-overview,.connections-providers { grid-template-columns:1fr; } .connections-grid .github-account-card { display:flex; } .builder-connection-fields { grid-template-columns:1fr; } .builder-credential-row { align-items:stretch; flex-direction:column; } .builder-credential-row > button { align-self:flex-start; } }
+@media(max-width:600px) { .github-repo-list { grid-template-columns:1fr; } .github-object { grid-template-columns:1fr; } }
+
+.github-view .github-search input.github-search-control[type="search"] { padding-inline-start:34px; }
+.github-object summary > .github-disclosure { width:12px; height:12px; margin-top:5px; transform:rotate(-90deg); }
+.github-object details[open] .github-disclosure { transform:none; }

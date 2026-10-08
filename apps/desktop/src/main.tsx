@@ -26,3 +26,5 @@ createRoot(root!).render(
 void mount()
 
 import './appearance/polish.css'
+
+import './appearance/connections-polish.css'

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import type { CreateSourceInput } from '@nodus/domain'
-import { githubProjectSchema, githubQuerySchema, githubRepositoryQuerySchema, githubSourceSchema, parseGitHubRemote, type GitHubAccount, type GitHubErrorCode, type GitHubObject, type GitHubProjectContext, type GitHubRepository, type GitHubRepositoryContext, type GitHubStatus } from '../shared/github.js'
+import { repositoryNameSchema, githubProjectSchema, githubQuerySchema, githubRepositoryQuerySchema, githubSourceSchema, parseGitHubRemote, type GitHubAccount, type GitHubErrorCode, type GitHubObject, type GitHubProjectContext, type GitHubRepository, type GitHubRepositoryContext, type GitHubStatus } from '../shared/github.js'
 
 export interface GitHubCredentialStore { available(): boolean; configured(): boolean; read(): string | null; save(secret: string): void; remove(): void }
 const text = z.string().max(100_000)
@@ -29,7 +29,7 @@ export class GitHubService {
   private readonly controllers = new Set<AbortController>()
   private readonly objects = new Map<string, GitHubObject>()
   constructor(private readonly dependencies: {
-    credentials: GitHubCredentialStore; cliCredential(signal: AbortSignal): Promise<string>; fetch: typeof fetch
+    openExternal?(url: string): Promise<void>; credentials: GitHubCredentialStore; cliCredential(signal: AbortSignal): Promise<string>; fetch: typeof fetch
     localProject(id: string): Promise<{ branch: string | null; revision: string | null; remotes: { name: string; url: string }[]; remotesAvailable?: boolean }>
     createSource(input: CreateSourceInput): Promise<{ id: string }>
   }) {}
@@ -175,6 +175,13 @@ export class GitHubService {
         return result
       })
     } catch (error) { result.error = safeCode(error); return result }
+  }
+  async open(input: unknown): Promise<void> {
+    const value = z.object({ repository: repositoryNameSchema.optional() }).strict().parse(input)
+    await this.status()
+    if (!this.account || this.state !== 'CONNECTED' || !this.dependencies.openExternal) throw new Error('AUTH_FAILED')
+    const path = value.repository ?? this.account.login
+    await this.dependencies.openExternal('https://github.com/' + path.split('/').map(encodeURIComponent).join('/'))
   }
   async source(input: unknown): Promise<{ id: string }> {
     const { projectId, objectId } = githubSourceSchema.parse(input)

@@ -28,8 +28,8 @@ function fixture(stored: string | null = null) {
     return response(repo)
   })
   const cliCredential = vi.fn(async () => 'synthetic-test-credential')
-  const service = new GitHubService({ credentials, fetch: fetcher as typeof fetch, cliCredential, localProject, createSource })
-  return { service, credentials, fetcher, cliCredential, localProject, createSource }
+  const openExternal = vi.fn(async (url: string) => { expect(url).toMatch(/^https:\/\/github\.com\//u) }); const service = new GitHubService({ openExternal, credentials, fetch: fetcher as typeof fetch, cliCredential, localProject, createSource })
+  return { service, openExternal, credentials, fetcher, cliCredential, localProject, createSource }
 }
 
 describe('real GitHub service boundaries', () => {
@@ -81,7 +81,9 @@ describe('remote parsing and trusted IPC', () => {
     const f = fixture(), handlers = new Map<string, (event: unknown, input?: unknown) => unknown>()
     const removeHandler = vi.fn(); const dispose = registerGitHubIpc({ handle: (channel, handler) => { handlers.set(channel, handler) }, removeHandler }, f.service, event => event === 'owner')
     for (const handler of handlers.values()) expect(() => handler('other')).toThrow('Untrusted')
-    expect([...handlers.keys()]).toHaveLength(9); expect([...handlers.keys()].some(key => /callback|push|merge|write/u.test(key))).toBe(false)
-    dispose(); expect(removeHandler).toHaveBeenCalledTimes(9)
+    expect([...handlers.keys()]).toHaveLength(10); expect([...handlers.keys()].some(key => /callback|push|merge|write/u.test(key))).toBe(false)
+    dispose(); expect(removeHandler).toHaveBeenCalledTimes(10)
   })
 })
+
+it('opens only validated GitHub profile/repository destinations after a verified connection', async () => { const f = fixture(); await expect(f.service.open({})).rejects.toThrow(); await f.service.connect(); await f.service.open({}); expect(f.openExternal).toHaveBeenLastCalledWith('https://github.com/actual'); await f.service.open({ repository: 'actual/example' }); expect(f.openExternal).toHaveBeenLastCalledWith('https://github.com/actual/example'); for (const repository of ['https://evil.test', '../secret', 'actual/example?token=unsafe']) await expect(f.service.open({ repository })).rejects.toThrow(); expect(f.openExternal).toHaveBeenCalledTimes(2) })
