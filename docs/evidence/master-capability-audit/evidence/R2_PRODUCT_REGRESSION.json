@@ -1,0 +1,4731 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "be1255cbc085ae5db1277735397c83dcc35ecca124da0f770b4ee9881de984a0",
+  "numTotalTestSuites": 293,
+  "numPassedTestSuites": 291,
+  "numFailedTestSuites": 2,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 627,
+  "numPassedTests": 623,
+  "numFailedTests": 1,
+  "numPendingTests": 3,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791438359410,
+  "success": false,
+  "testFiles": [
+    {
+      "name": "<repo>/packages/core/src/activity-projector.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Activity projection persists human-readable lifecycle entries with entity provenance",
+          "status": "passed",
+          "durationMs": 57.664900000000216,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/application.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Core application composition owns migrations, GraphQL services, Activity, and durable project history",
+          "status": "passed",
+          "durationMs": 540.6059000000005,
+          "failureMessages": []
+        },
+        {
+          "name": "Core application composition keeps an interactive terminal owned by Core across independent GraphQL operations",
+          "status": "passed",
+          "durationMs": 277.8914999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "Core application composition records startup reconciliation for only sessions that were live before restart",
+          "status": "passed",
+          "durationMs": 323.14050000000043,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/conversation-continuity.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "durable conversation continuity boundary rejects provenance cycles and cross-project chains",
+          "status": "passed",
+          "durationMs": 6.277900000000045,
+          "failureMessages": []
+        },
+        {
+          "name": "durable conversation continuity boundary reconciles actual nested Handoff results once, isolates conversations and leaves context unselected",
+          "status": "passed",
+          "durationMs": 295.7040999999999,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/conversation-loop.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Conversation Handoff and local Result return compiles only chosen Sources and the excerpt without requiring a connection or executing",
+          "status": "passed",
+          "durationMs": 242.35509999999977,
+          "failureMessages": []
+        },
+        {
+          "name": "Conversation Handoff and local Result return returns an observed Result idempotently to one Conversation with executor provenance and no hidden inclusion",
+          "status": "passed",
+          "durationMs": 92.98789999999963,
+          "failureMessages": []
+        },
+        {
+          "name": "Conversation Handoff and local Result return records source-backed research in an existing Note with version conflict protection",
+          "status": "passed",
+          "durationMs": 137.1833000000006,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/environment-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV9 EnvironmentService returns complete scoped Activity without waiting for unrelated adapter discovery",
+          "status": "passed",
+          "durationMs": 14.363100000000031,
+          "failureMessages": []
+        },
+        {
+          "name": "EV9 EnvironmentService composes scoped truthful environment, process, activity and Usage data",
+          "status": "passed",
+          "durationMs": 40.84069999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "EV9 EnvironmentService revalidates project ownership and legal action state instead of accepting PIDs",
+          "status": "passed",
+          "durationMs": 7.960800000000063,
+          "failureMessages": []
+        },
+        {
+          "name": "EV9 EnvironmentService returns a bounded log only after terminal ownership validation",
+          "status": "passed",
+          "durationMs": 4.478599999999915,
+          "failureMessages": []
+        },
+        {
+          "name": "EV9 EnvironmentService makes stopped structured Run logs available and chooses the latest owned Run",
+          "status": "passed",
+          "durationMs": 2.9623000000000275,
+          "failureMessages": []
+        },
+        {
+          "name": "EV9 EnvironmentService preserves PTY logs and rejects missing or foreign structured Run logs",
+          "status": "passed",
+          "durationMs": 2.5907999999999447,
+          "failureMessages": []
+        },
+        {
+          "name": "EV9 EnvironmentService bounds structured logs to the current project artifact directory",
+          "status": "passed",
+          "durationMs": 44.05020000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "EV9 EnvironmentService removes terminal control sequences from display text without changing byte evidence",
+          "status": "passed",
+          "durationMs": 2.115699999999947,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev10-notifications.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 Core notification projection attaches after Activity, persists across restart and never fails the source event when delivery throws",
+          "status": "passed",
+          "durationMs": 584.6693999999998,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev12-permission-recovery.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 Core permission and recovery boundaries blocks external Browser creation before runtime side effects and resumes only after a human grant",
+          "status": "passed",
+          "durationMs": 385.6090000000004,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 Core permission and recovery boundaries expires dead-epoch permission prompts and exposes a truthful bounded recovery summary",
+          "status": "passed",
+          "durationMs": 282.46960000000036,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev15-archive.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-C durable archive and truthful continuation canonicalizes CRLF only, preserves Markdown/code/Unicode, separates duplicate events and request retry identities",
+          "status": "passed",
+          "durationMs": 519.7073999999993,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation enforces Off / Ask decline and accept / Always only for explicit eligible local events",
+          "status": "passed",
+          "durationMs": 181.1959999999999,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation blocks finalized content/provenance writes, audits pin changes without affecting selections or hashes",
+          "status": "passed",
+          "durationMs": 137.81820000000062,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation searches content/title/source literally and paginates/filter projects/provider/pins without returning full content",
+          "status": "passed",
+          "durationMs": 357.27289999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation compiles exact selected ranges and new context deterministically; Source/Handoff preserve archive provenance and content remains unchanged",
+          "status": "passed",
+          "durationMs": 260.45979999999963,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation rejects corruption and missing archives on Source refresh/compile while frozen Handoff snapshots remain unchanged",
+          "status": "passed",
+          "durationMs": 150.183,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation keeps sensitive literal historical text local and applies existing redaction only to derived context",
+          "status": "passed",
+          "durationMs": 132.47230000000036,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation survives existing database migration and restart with policy/metadata/content unchanged",
+          "status": "passed",
+          "durationMs": 257.859300000001,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation does not create phantom captures on transaction interruption; retry after durable commit is idempotent",
+          "status": "passed",
+          "durationMs": 80.03560000000107,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation keeps History out of project export and rejects forged capture provenance",
+          "status": "passed",
+          "durationMs": 126.47839999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation bounds imports, rejects remote identity and capabilities rather than inferring official sessions",
+          "status": "passed",
+          "durationMs": 177.4951000000001,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev15e-file-recovery.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E file and Source lifecycle reports deleted live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "durationMs": 2261.1436999999996,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports renamed live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "durationMs": 673.4076999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports binary live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "durationMs": 245.25550000000112,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports oversized live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "durationMs": 275.1424999999999,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports workspace-moved live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "durationMs": 421.45620000000054,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports source-deleted live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "durationMs": 258.8027999999995,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev15e-lifecycle.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E runtime boundaries upgrades a populated pre-Library database without changing immutable History or Handoffs",
+          "status": "passed",
+          "durationMs": 636.2645999999995,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries derives Run context after restart from its immutable project-scoped Handoff",
+          "status": "passed",
+          "durationMs": 289.28870000000006,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries retains a historical draft for a missing node without blocking unrelated session checkpoints",
+          "status": "passed",
+          "durationMs": 206.9973,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries expires SESSION decisions on clean restart but preserves scoped persistent decisions",
+          "status": "passed",
+          "durationMs": 206.4907000000003,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries expires SESSION decisions on crash restart but preserves scoped persistent decisions",
+          "status": "passed",
+          "durationMs": 188.1907999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries terminates pending permission waiters on clean close and requires a new decision after restart",
+          "status": "passed",
+          "durationMs": 246.10189999999966,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries does not reuse an ALLOW_ONCE grant and revocation returns the relevant capability to ASK",
+          "status": "passed",
+          "durationMs": 241.69140000000152,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries recovers orphan CREATED without trusting its stale PID or inventing a resume",
+          "status": "passed",
+          "durationMs": 240.2481000000007,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries recovers orphan STARTING without trusting its stale PID or inventing a resume",
+          "status": "passed",
+          "durationMs": 217.07669999999962,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries recovers orphan RUNNING without trusting its stale PID or inventing a resume",
+          "status": "passed",
+          "durationMs": 233.452299999999,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries recovers orphan WAITING_FOR_INPUT without trusting its stale PID or inventing a resume",
+          "status": "passed",
+          "durationMs": 278.35339999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries retains durable COMPLETED Result when killed before Run lifecycle update",
+          "status": "passed",
+          "durationMs": 307.0152999999991,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E runtime boundaries retains durable FAILED Result when killed before Run lifecycle update",
+          "status": "passed",
+          "durationMs": 268.27920000000086,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev15f-permission-session.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "routes structured Run authorization to its own active session (other project: false)",
+          "status": "passed",
+          "durationMs": 404.6161999999995,
+          "failureMessages": []
+        },
+        {
+          "name": "routes structured Run authorization to its own active session (other project: true)",
+          "status": "passed",
+          "durationMs": 282.8742000000002,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev3-canvas-structure.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 atomic Canvas structure reports owned Browser startup as live and refuses false stop acknowledgement",
+          "status": "passed",
+          "durationMs": 277.47659999999996,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 atomic Canvas structure persists an overview zoom needed to fit a large supported Canvas",
+          "status": "passed",
+          "durationMs": 6.419200000000274,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 atomic Canvas structure keeps legacy creation and geometry atomic with an existing Canvas document",
+          "status": "passed",
+          "durationMs": 101.84010000000035,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 atomic Canvas structure validates geometry, frame identities and nesting",
+          "status": "passed",
+          "durationMs": 6.246000000000095,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 atomic Canvas structure bootstraps legacy geometry, atomically saves, hides reversibly and keeps content/history/runtime",
+          "status": "passed",
+          "durationMs": 86.45449999999983,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 atomic Canvas structure rolls back node creation when the document write fails",
+          "status": "passed",
+          "durationMs": 96.58079999999973,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 atomic Canvas structure only explicit stop terminates all owned attached processes; Undo and orphan restore never spawn",
+          "status": "passed",
+          "durationMs": 205.39869999999974,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 atomic Canvas structure rejects using a retained node identity as a Frame",
+          "status": "passed",
+          "durationMs": 55.88770000000022,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev4-connections.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV4 connection policy and exact preview preserves settings and exact confirmed manifest across restart through the GraphQL boundary",
+          "status": "passed",
+          "durationMs": 555.7636000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection policy and exact preview validates ownership and settings, persists eligibility, confirms only preview bytes once",
+          "status": "passed",
+          "durationMs": 106.11020000000008,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection policy and exact preview rolls back Handoff persistence when its Connection cannot be linked",
+          "status": "passed",
+          "durationMs": 61.089500000000044,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev5-node-visual.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV5 Core-owned Conversation capture policy requires an eligible explicit Connection and persists a ready Handoff without dispatch",
+          "status": "passed",
+          "durationMs": 253.89080000000013,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev7-sources.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest preserves exact file, selected range, Note and Diagram bytes after live origins change, move or disappear",
+          "status": "passed",
+          "durationMs": 1389.9143999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries",
+          "status": "passed",
+          "durationMs": 8283.474199999999,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest rejects traversal and symlink escape, excludes missing/oversize Sources, and detects artifact corruption",
+          "status": "passed",
+          "durationMs": 544.1107999999986,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest redacts conservative secret forms before context is persisted or previewed",
+          "status": "passed",
+          "durationMs": 212.11669999999867,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest fails closed on corrupted metadata and excludes aggregate context beyond the frozen total limit",
+          "status": "passed",
+          "durationMs": 1139.405200000001,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest keeps Source scope isolated across project switching and reuses the exact snapshot after a pre-dispatch failure",
+          "status": "passed",
+          "durationMs": 1133.6091000000015,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev8-ev9-reconciliation.test.ts",
+      "status": "failed",
+      "assertions": [
+        {
+          "name": "EV8 to EV9 retrospective integration projects immutable successful and failed Shell Runs through Environment, Activity and Usage",
+          "status": "failed",
+          "durationMs": 30031.488900000004,
+          "failureMessages": [
+            "Error: Test timed out in 30000ms.",
+            "Error: EBUSY: resource busy or locked, rmdir 'C:\\Users\\dluxa\\AppData\\Local\\Temp\\nodus-ev8-ev9-AJwFX0'"
+          ]
+        },
+        {
+          "name": "EV8 to EV9 retrospective integration turns orphaned EV8 work into one durable INTERRUPTED result and truthful EV9 projections",
+          "status": "passed",
+          "durationMs": 2415.7584999999963,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev8-execution-preview.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 executable checklist Handoff Preview freezes Context and Profile, rejects stale confirmations and has no direct execution bypass",
+          "status": "passed",
+          "durationMs": 397.53740000000016,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate3-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 3 deterministic roundtrip persists Handoff, Shell Run, Git result, Activity, notification, and restart history",
+          "status": "passed",
+          "durationMs": 16247.2395,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate6-canvas-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 6 persisted Canvas roundtrip reopens six node types, geometry, and a semantic connection from SQLite",
+          "status": "passed",
+          "durationMs": 598.5946000000004,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate7-context-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "snapshots explicitly connected Files/Note/Diagram locally and preserves history across restart",
+          "status": "passed",
+          "durationMs": 802.2154,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate8-browser-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "composes Browser GraphQL, Activity and restart provenance using a simulated runtime port",
+          "status": "passed",
+          "durationMs": 533.6433999999999,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate9-usage.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "exposes durable context metrics through composed GraphQL without dispatching an adapter",
+          "status": "passed",
+          "durationMs": 410.72810000000027,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/library-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Library Apply and durable composition proposes without changing Canvas, then inserts exactly once with no live processes",
+          "status": "passed",
+          "durationMs": 255.3202000000001,
+          "failureMessages": []
+        },
+        {
+          "name": "Library Apply and durable composition rejects stale Apply and foreign project/draft ownership",
+          "status": "passed",
+          "durationMs": 119.2474000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "Library Apply and durable composition reflects Canvas undo and redo without destroying retained Path provenance",
+          "status": "passed",
+          "durationMs": 118.0036,
+          "failureMessages": []
+        },
+        {
+          "name": "Library Apply and durable composition rolls back nodes, Notes, links and draft status when insertion fails",
+          "status": "passed",
+          "durationMs": 130.46849999999995,
+          "failureMessages": []
+        },
+        {
+          "name": "Library Apply and durable composition pins old definition versions and excludes private content from saved Blueprints",
+          "status": "passed",
+          "durationMs": 134.90759999999955,
+          "failureMessages": []
+        },
+        {
+          "name": "Library Apply and durable composition survives a real SQLite restart and idempotent migrations",
+          "status": "passed",
+          "durationMs": 271.7422999999999,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/live-codex-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 4 live Codex roundtrip turns an explicit Handoff into a deterministic persisted RunResult through the official CLI",
+          "status": "skipped",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/live-conversation-bridge-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 5 live explicit conversation bridge transfers an explicit selection through real Codex and renders observable result text",
+          "status": "skipped",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/owned-run-control.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Core owned CLI controls through Environment checks project ownership and permission before stopping the actual CLI, without a PTY lookup",
+          "status": "passed",
+          "durationMs": 935.1235000000001,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/pre-ev13-structured-run.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "PRE-EV13 structured Run composition previews saved Note context through an actual AI CLI profile without changing Terminal behavior",
+          "status": "passed",
+          "durationMs": 434.66539999999986,
+          "failureMessages": []
+        },
+        {
+          "name": "PRE-EV13 structured Run composition reuses an immutable confirmed Handoff snapshot instead of recompiling current Sources",
+          "status": "passed",
+          "durationMs": 129.39539999999943,
+          "failureMessages": []
+        },
+        {
+          "name": "PRE-EV13 structured Run composition returns only a project-owned bounded diff and deterministic conversation text",
+          "status": "passed",
+          "durationMs": 181.69909999999982,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/runtime.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Core runtime lifecycle starts from a deterministic CREATED snapshot",
+          "status": "passed",
+          "durationMs": 5.136799999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "Core runtime lifecycle moves through the only valid Gate 0 lifecycle",
+          "status": "passed",
+          "durationMs": 0.8104999999999905,
+          "failureMessages": []
+        },
+        {
+          "name": "Core runtime lifecycle rejects duplicate starts instead of silently corrupting state",
+          "status": "passed",
+          "durationMs": 1.0808000000000106,
+          "failureMessages": []
+        },
+        {
+          "name": "Core runtime lifecycle rejects stopping a runtime that never started",
+          "status": "passed",
+          "durationMs": 0.6924999999999955,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/work-session.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "historical work continuity accepts legacy local profiles and keeps optional profile text bounded without accepting remote avatar URLs",
+          "status": "passed",
+          "durationMs": 15.970000000000255,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity upgrades a populated frozen EV1 schema without replacing historical rows",
+          "status": "passed",
+          "durationMs": 538.3411999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity restores around a real local PTY exit without respawning or claiming it remains ACTIVE",
+          "status": "passed",
+          "durationMs": 1863.3986999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity keeps visible recents when a hidden project has more than 200 newer sessions",
+          "status": "passed",
+          "durationMs": 2401.0444000000007,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity preserves more than 2000 Core-owned historical references without blocking saves",
+          "status": "passed",
+          "durationMs": 1337.0470999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity fails persistence atomically and leaves the previous session available for retry",
+          "status": "passed",
+          "durationMs": 100.69620000000032,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity exposes validated navigation through the GraphQL boundary",
+          "status": "passed",
+          "durationMs": 190.10289999999986,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity persists visual context, pins, profile and history through restart without spawning",
+          "status": "passed",
+          "durationMs": 325.9279999999999,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity hides only navigation membership, preserves folders/history and rejects cross-project drafts",
+          "status": "passed",
+          "durationMs": 409.1980999999996,
+          "failureMessages": []
+        },
+        {
+          "name": "historical work continuity restores stale terminal/run references as historical, never ACTIVE and never respawns",
+          "status": "passed",
+          "durationMs": 358.493199999999,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/browser-policy.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "isolated Browser origin policy allows only an explicitly granted exact web origin including its port",
+          "status": "passed",
+          "durationMs": 5.638900000000035,
+          "failureMessages": []
+        },
+        {
+          "name": "isolated Browser origin policy rejects non-web schemes, credentials and malformed input",
+          "status": "passed",
+          "durationMs": 5.255899999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "isolated Browser origin policy requires the initial URL to be covered by an explicit origin grant",
+          "status": "passed",
+          "durationMs": 12.1339999999999,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/builder-intelligence.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Optional Composer and structured research boundaries resolves an explicit structured proposal without granting tools or Canvas authority",
+          "status": "passed",
+          "durationMs": 45.012300000000096,
+          "failureMessages": []
+        },
+        {
+          "name": "Optional Composer and structured research boundaries accepts only explicit loopback endpoints and never accepts credentials in configuration",
+          "status": "passed",
+          "durationMs": 5.178299999999808,
+          "failureMessages": []
+        },
+        {
+          "name": "Optional Composer and structured research boundaries preserves research traceability and separates inferred claims from observed evidence",
+          "status": "passed",
+          "durationMs": 8.87869999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "Optional Composer and structured research boundaries evaluates 50 deterministic intents repeatedly without claiming a live-model ranking",
+          "status": "passed",
+          "durationMs": 10.61869999999999,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/canvas-schemas.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas boundary schemas accepts only the frozen V1 node taxonomy with bounded geometry",
+          "status": "passed",
+          "durationMs": 30.67459999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas boundary schemas rejects non-finite positions and unusably small nodes",
+          "status": "passed",
+          "durationMs": 3.598700000000008,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas boundary schemas requires two valid node IDs for an explicit connection command",
+          "status": "passed",
+          "durationMs": 1.9500999999999067,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/execution.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 deterministic executable Markdown parses only canonical checkboxes and gives duplicate text distinct stable occurrence keys",
+          "status": "passed",
+          "durationMs": 6.501800000000003,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 deterministic executable Markdown rejects illegal state transitions and allows explicit recovery from BLOCKED or SKIPPED",
+          "status": "passed",
+          "durationMs": 6.775199999999984,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/gate7-schemas.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 context-surface boundaries accepts only normalized project-relative file selections",
+          "status": "passed",
+          "durationMs": 71.80819999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "Gate 7 context-surface boundaries bounds Markdown, checklist lines, and optimistic versions",
+          "status": "passed",
+          "durationMs": 15.74180000000024,
+          "failureMessages": []
+        },
+        {
+          "name": "Gate 7 context-surface boundaries accepts a small valid diagram and rejects dangling or duplicate structure",
+          "status": "passed",
+          "durationMs": 45.235999999999876,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/library.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of product_discovery deterministically",
+          "status": "passed",
+          "durationMs": 13.9217000000001,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of web_app deterministically",
+          "status": "passed",
+          "durationMs": 2.406199999999899,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of feature deterministically",
+          "status": "passed",
+          "durationMs": 6.009999999999991,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of bug deterministically",
+          "status": "passed",
+          "durationMs": 2.5074999999999363,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of research deterministically",
+          "status": "passed",
+          "durationMs": 3.8356999999998607,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of market deterministically",
+          "status": "passed",
+          "durationMs": 1.2976000000001022,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of competitors deterministically",
+          "status": "passed",
+          "durationMs": 1.2278000000001157,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of ux deterministically",
+          "status": "passed",
+          "durationMs": 4.920000000000073,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of architecture deterministically",
+          "status": "passed",
+          "durationMs": 2.403400000000147,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of security deterministically",
+          "status": "passed",
+          "durationMs": 3.8989000000001397,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of onboarding deterministically",
+          "status": "passed",
+          "durationMs": 1.2290000000000418,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of refactor deterministically",
+          "status": "passed",
+          "durationMs": 3.1603000000000065,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of api deterministically",
+          "status": "passed",
+          "durationMs": 6.065499999999929,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of release deterministically",
+          "status": "passed",
+          "durationMs": 2.7924000000000433,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of existing_system deterministically",
+          "status": "passed",
+          "durationMs": 14.29950000000008,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts preserves six primitives and exactly fifteen substantive built-ins",
+          "status": "passed",
+          "durationMs": 17.3599999999999,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts rejects invented recipes, wrong versions, duplicates, cycles and incompatible logical outputs",
+          "status": "passed",
+          "durationMs": 18.918699999999944,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts requires explicit acknowledgement of missing required capabilities",
+          "status": "passed",
+          "durationMs": 23.954999999999927,
+          "failureMessages": []
+        },
+        {
+          "name": "Library composition contracts matches English and Portuguese intent without an LLM",
+          "status": "passed",
+          "durationMs": 2.2592999999999392,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/permission.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 permission domain accepts a strict scoped intent and derives a stable deduplication key",
+          "status": "passed",
+          "durationMs": 15.728999999999928,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 permission domain rejects unknown capabilities and unexpected intent fields",
+          "status": "passed",
+          "durationMs": 4.771200000000022,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 permission domain validates GLOBAL rules with deterministic scope identity",
+          "status": "passed",
+          "durationMs": 4.109399999999937,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 permission domain validates PROJECT rules with deterministic scope identity",
+          "status": "passed",
+          "durationMs": 0.7083999999999833,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 permission domain validates SESSION rules with deterministic scope identity",
+          "status": "passed",
+          "durationMs": 0.9303999999999633,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 permission domain validates NODE rules with deterministic scope identity",
+          "status": "passed",
+          "durationMs": 0.4920000000000755,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 permission domain validates RUN rules with deterministic scope identity",
+          "status": "passed",
+          "durationMs": 0.5763000000000602,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 permission domain requires null identity only for GLOBAL and a UUID for every specific scope",
+          "status": "passed",
+          "durationMs": 2.61970000000008,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/project-bundle.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 Nodus bundle V1 accepts a strict current-version empty bundle",
+          "status": "passed",
+          "durationMs": 33.4375,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects malformed and unsupported versions with readable errors",
+          "status": "passed",
+          "durationMs": 5.080600000000004,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects unknown fields and count mismatches",
+          "status": "passed",
+          "durationMs": 12.47609999999986,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects duplicate ids and traversal or absolute workspace references",
+          "status": "passed",
+          "durationMs": 6.114599999999882,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects secret-shaped fields anywhere in untrusted input",
+          "status": "passed",
+          "durationMs": 3.8343999999999596,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects dangling node references and inconsistent external reference metadata",
+          "status": "passed",
+          "durationMs": 5.535000000000082,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/schemas.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "conversation selection boundary schema preserves selected discussion text exactly",
+          "status": "passed",
+          "durationMs": 14.506199999999922,
+          "failureMessages": []
+        },
+        {
+          "name": "conversation selection boundary schema rejects an empty or whitespace-only transfer",
+          "status": "passed",
+          "durationMs": 3.716699999999946,
+          "failureMessages": []
+        },
+        {
+          "name": "Diagram hierarchy boundary schema rejects transitive parent cycles",
+          "status": "passed",
+          "durationMs": 9.224900000000048,
+          "failureMessages": []
+        },
+        {
+          "name": "Diagram hierarchy boundary schema accepts an acyclic nested group hierarchy",
+          "status": "passed",
+          "durationMs": 1.7843000000000302,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 Source provenance boundary schema accepts only the truthful origin assigned to each Source type",
+          "status": "passed",
+          "durationMs": 15.01909999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 Source provenance boundary schema rejects non-JSON or oversized metadata and duplicate compilation membership",
+          "status": "passed",
+          "durationMs": 12.689899999999966,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/spatial-navigation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV11 durable navigation contracts restores legacy Session visuals with an empty provider-neutral conversation draft map",
+          "status": "passed",
+          "durationMs": 15.758799999999837,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 durable navigation contracts restores legacy Navigation Preferences with empty layouts and favorites",
+          "status": "passed",
+          "durationMs": 6.231600000000071,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 durable navigation contracts does not erase EV11 collections when an unrelated preference is patched",
+          "status": "passed",
+          "durationMs": 2.3896000000002005,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 durable navigation contracts uses one stable identity for target navigation and favorite de-duplication",
+          "status": "passed",
+          "durationMs": 9.159400000000005,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 durable navigation contracts captures presentation and applies it only to entities that still exist",
+          "status": "passed",
+          "durationMs": 22.935399999999845,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 durable navigation contracts rejects layout payloads that can duplicate content or exceed bounded records",
+          "status": "passed",
+          "durationMs": 78.8893999999998,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/state-machines.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Run state machine allows the frozen execution lifecycle",
+          "status": "passed",
+          "durationMs": 7.032500000000027,
+          "failureMessages": []
+        },
+        {
+          "name": "Run state machine rejects skipping from creation to completion",
+          "status": "passed",
+          "durationMs": 1.9995000000000118,
+          "failureMessages": []
+        },
+        {
+          "name": "Run state machine keeps terminal Run states terminal",
+          "status": "passed",
+          "durationMs": 1.0112000000000307,
+          "failureMessages": []
+        },
+        {
+          "name": "Terminal session state machine allows an active session to become idle and active again",
+          "status": "passed",
+          "durationMs": 0.620900000000006,
+          "failureMessages": []
+        },
+        {
+          "name": "Terminal session state machine supports explicit shutdown",
+          "status": "passed",
+          "durationMs": 0.5715999999999894,
+          "failureMessages": []
+        },
+        {
+          "name": "Terminal session state machine rejects resurrection of a stopped session",
+          "status": "passed",
+          "durationMs": 0.6286999999999807,
+          "failureMessages": []
+        },
+        {
+          "name": "Handoff state machine requires readiness before dispatch and rejects redispatch",
+          "status": "passed",
+          "durationMs": 1.062400000000025,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/graphql/src/api.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "in-process GraphQL API reports health without opening a network listener",
+          "status": "passed",
+          "durationMs": 184.28990000000022,
+          "failureMessages": []
+        },
+        {
+          "name": "in-process GraphQL API creates and lists a validated Project",
+          "status": "passed",
+          "durationMs": 78.66040000000021,
+          "failureMessages": []
+        },
+        {
+          "name": "in-process GraphQL API rejects invalid project input at the boundary",
+          "status": "passed",
+          "durationMs": 55.798499999999876,
+          "failureMessages": []
+        },
+        {
+          "name": "in-process GraphQL API exposes terminal lifecycle, resources, and subscription output through injected services",
+          "status": "passed",
+          "durationMs": 72.65149999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "in-process GraphQL API exposes explicit conversation capture and deterministic result transfer",
+          "status": "passed",
+          "durationMs": 39.43600000000015,
+          "failureMessages": []
+        },
+        {
+          "name": "in-process GraphQL API exposes validated project Canvas snapshots and geometry commands",
+          "status": "passed",
+          "durationMs": 50.471100000000206,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/graphql/src/ev7-sources-api.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV7 Sources GraphQL boundary validates creation and exposes list, selection, inspection, compilation and removal",
+          "status": "passed",
+          "durationMs": 235.8742000000002,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/graphql/src/gate7-api.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 GraphQL boundary validates and exposes file selection, Note, Diagram, and context operations",
+          "status": "passed",
+          "durationMs": 181.39689999999996,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/events/src/event-bus.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EventBus delivers events to subscribers in registration order",
+          "status": "passed",
+          "durationMs": 6.041999999999973,
+          "failureMessages": []
+        },
+        {
+          "name": "EventBus stops delivering after unsubscribe",
+          "status": "passed",
+          "durationMs": 2.482399999999984,
+          "failureMessages": []
+        },
+        {
+          "name": "EventBus isolates a failing noncritical subscriber",
+          "status": "passed",
+          "durationMs": 3.1614999999999895,
+          "failureMessages": []
+        },
+        {
+          "name": "EventBus rejects when a critical subscriber fails",
+          "status": "passed",
+          "durationMs": 2.181100000000015,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/browser-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "enforces ownership and origins before runtime calls and persists explicit page provenance",
+          "status": "passed",
+          "durationMs": 87.43229999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "caps active sessions, isolates their partitions, and releases capacity after native close",
+          "status": "passed",
+          "durationMs": 37.48100000000022,
+          "failureMessages": []
+        },
+        {
+          "name": "ignores late runtime callbacks after shutdown and database disposal",
+          "status": "passed",
+          "durationMs": 37.658600000000206,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/canvas-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "CanvasService persists node geometry and returns a stable project snapshot",
+          "status": "passed",
+          "durationMs": 115.6835000000001,
+          "failureMessages": []
+        },
+        {
+          "name": "CanvasService creates one explicit project-local connection and rejects self or duplicate edges",
+          "status": "passed",
+          "durationMs": 43.17540000000008,
+          "failureMessages": []
+        },
+        {
+          "name": "CanvasService deletes only a project-owned connection",
+          "status": "passed",
+          "durationMs": 46.7474000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "CanvasService projects the latest observable terminal status without storing it on the node",
+          "status": "passed",
+          "durationMs": 50.27900000000045,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/context-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ContextService compiles only explicit inclusions in stable order with exact metrics",
+          "status": "passed",
+          "durationMs": 14.905499999999847,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextService returns a deeply immutable dispatch snapshot",
+          "status": "passed",
+          "durationMs": 10.646099999999933,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextService rejects duplicate ordinals because ordering would be ambiguous",
+          "status": "passed",
+          "durationMs": 1.3202000000001135,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/context-surface-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ContextSurfaceService views unselected text and real tracked diff without changing selection or executing files",
+          "status": "passed",
+          "durationMs": 2870.9461,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextSurfaceService reports missing, binary, large and redacted files explicitly with no partial full-file payload",
+          "status": "passed",
+          "durationMs": 1033.6800999999996,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextSurfaceService projects a real bounded file tree with Git status and exports only explicit selections",
+          "status": "passed",
+          "durationMs": 1734.6603999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextSurfaceService persists checklist state and deterministically exports Notes and structured Diagrams into a Handoff",
+          "status": "passed",
+          "durationMs": 1418.0887999999995,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextSurfaceService stores Diagram images as safe referenced artifacts and restores their bytes",
+          "status": "passed",
+          "durationMs": 1587.9905999999992,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextSurfaceService rejects traversal and a resolved junction escape before persisting selection",
+          "status": "passed",
+          "durationMs": 1822.0846000000001,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextSurfaceService rejects binary content instead of silently replacing bytes in a text snapshot",
+          "status": "passed",
+          "durationMs": 1390.0115999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "ContextSurfaceService keeps a missing selected file visible so the user can explicitly remove it",
+          "status": "passed",
+          "durationMs": 1862.7603000000017,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/conversation-bridge-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ConversationBridgeService turns only an explicit user selection into a provenance-bearing Handoff",
+          "status": "passed",
+          "durationMs": 7.057799999999986,
+          "failureMessages": []
+        },
+        {
+          "name": "ConversationBridgeService formats observable RunResult facts without inferred prose or local artifact paths",
+          "status": "passed",
+          "durationMs": 0.8315000000000055,
+          "failureMessages": []
+        },
+        {
+          "name": "ConversationBridgeService never turns unobserved Git changes into an assertion that no files changed",
+          "status": "passed",
+          "durationMs": 1.5445000000000277,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/ev15d-context.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-D compiler boundaries rejects invalid ordinals, duplicate identities, tampered content hashes and aggregate overflow",
+          "status": "passed",
+          "durationMs": 223.28150000000005,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D compiler boundaries retains distinct provenance for equal content, canonicalizes selection order and freezes metadata",
+          "status": "passed",
+          "durationMs": 55.05269999999996,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D compiler boundaries sanitizes fresh Notes and metadata idempotently without rewriting historical compilation",
+          "status": "passed",
+          "durationMs": 5.584899999999834,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/ev15d-continuation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-D official continuation boundaries resolves the official UUID separately from the local Run/process handles without dispatch",
+          "status": "passed",
+          "durationMs": 25.645399999999995,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects foreign project instead of faking resume",
+          "status": "passed",
+          "durationMs": 4.971200000000067,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects active Run instead of faking resume",
+          "status": "passed",
+          "durationMs": 1.4732000000000198,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects PID session instead of faking resume",
+          "status": "passed",
+          "durationMs": 1.1459999999999582,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects invented UUID instead of faking resume",
+          "status": "passed",
+          "durationMs": 0.966600000000085,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects changed workspace instead of faking resume",
+          "status": "passed",
+          "durationMs": 1.2948999999999842,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects legacy unverified Run instead of faking resume",
+          "status": "passed",
+          "durationMs": 1.4927000000000135,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects a changed permission profile",
+          "status": "passed",
+          "durationMs": 1.204900000000066,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/ev15d-run-deadline.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-D Run failures and deadline persists timeout as a structured failure and stops only its owned process",
+          "status": "passed",
+          "durationMs": 121.39350000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-D Run failures and deadline persists nonzero as a structured failure and stops only its owned process",
+          "status": "passed",
+          "durationMs": 31.297000000000025,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/ev15e-shutdown.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E orderly executor shutdown drains running work before releasing persistence ownership",
+          "status": "passed",
+          "durationMs": 161.9715,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E orderly executor shutdown drains finalizing work before releasing persistence ownership",
+          "status": "passed",
+          "durationMs": 78.07820000000004,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/executable-note-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 ExecutableNoteService keeps stable identities across reorder and preserves removed items as inactive history",
+          "status": "passed",
+          "durationMs": 13.565500000000156,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutableNoteService preserves edit and undo history without deriving an illegal transition from Markdown",
+          "status": "passed",
+          "durationMs": 71.49410000000012,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutableNoteService blocks interrupted work on restart and never resumes it automatically",
+          "status": "passed",
+          "durationMs": 1.692700000000059,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutableNoteService advances only on deterministic success and stops with a first-class BLOCKED item",
+          "status": "passed",
+          "durationMs": 4.02110000000016,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutableNoteService keeps manual advance manual after success and supports explicit skip and restore",
+          "status": "passed",
+          "durationMs": 1.55600000000004,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutableNoteService rejects a changed Profile after preview before entering RUNNING",
+          "status": "passed",
+          "durationMs": 6.291699999999992,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutableNoteService blocks on Handoff creation failure and does not invent work after the last item",
+          "status": "passed",
+          "durationMs": 4.4331999999999425,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/execution-profile-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 ExecutionProfileService seeds Quick, Deep Work and Review and snapshots an exact adapter contract",
+          "status": "passed",
+          "durationMs": 11.097100000000012,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutionProfileService rejects unsupported choices instead of silently selecting or weakening policy",
+          "status": "passed",
+          "durationMs": 5.361400000000003,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutionProfileService caches capability detection for one epoch and detects again only after explicit invalidation",
+          "status": "passed",
+          "durationMs": 1.6276000000000295,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutionProfileService does not clear the current default when an optimistic profile edit is stale",
+          "status": "passed",
+          "durationMs": 3.649499999999989,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutionProfileService adds built-in presets even when a Custom profile was created before first list",
+          "status": "passed",
+          "durationMs": 1.124499999999955,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutionProfileService edits and deletes Custom profiles while preserving snapshots and the Nodus policy ceiling",
+          "status": "passed",
+          "durationMs": 2.77780000000007,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 ExecutionProfileService requires an atomic replacement before a default Profile can be demoted or deleted",
+          "status": "passed",
+          "durationMs": 2.0092999999999392,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/git-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "GitService confines nested workspace Results and Git Sources to that workspace, preserving filename identity",
+          "status": "passed",
+          "durationMs": 3438.9537,
+          "failureMessages": []
+        },
+        {
+          "name": "GitService observes tracked and untracked changes without mutating the repository",
+          "status": "passed",
+          "durationMs": 3013.4712,
+          "failureMessages": []
+        },
+        {
+          "name": "GitService reports repository root, branch, revision and counts a rename as one changed file",
+          "status": "passed",
+          "durationMs": 2636.3255,
+          "failureMessages": []
+        },
+        {
+          "name": "GitService reports non-Git directories as unavailable rather than failing a Run",
+          "status": "passed",
+          "durationMs": 454.14060000000063,
+          "failureMessages": []
+        },
+        {
+          "name": "GitService preserves non-ASCII filenames in the status projection",
+          "status": "passed",
+          "durationMs": 690.2199999999993,
+          "failureMessages": []
+        },
+        {
+          "name": "GitService projects status relative to a workspace nested inside a repository",
+          "status": "passed",
+          "durationMs": 684.3968000000004,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/notification-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 NotificationService projects one grouped execution lineage and presents only the first terminal outcome",
+          "status": "passed",
+          "durationMs": 105.89800000000014,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 NotificationService ignores high-frequency output and applies event classifications to attention events",
+          "status": "passed",
+          "durationMs": 40.16370000000006,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 NotificationService preserves records while app DND, category policy and project override suppress presentation",
+          "status": "passed",
+          "durationMs": 40.88010000000031,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 NotificationService contains presentation failures and exposes safe snapshots/read operations",
+          "status": "passed",
+          "durationMs": 33.99240000000009,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 NotificationService degrades a deleted exact Canvas target to preserved historical context",
+          "status": "passed",
+          "durationMs": 25.789400000000114,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/permission-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 PermissionService uses exact capability rules and most-specific precedence",
+          "status": "passed",
+          "durationMs": 64.70409999999993,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 PermissionService allows bounded defaults but asks for non-local network and outside access",
+          "status": "passed",
+          "durationMs": 32.64110000000028,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 PermissionService creates one stable pending request and performs no guarded continuation before grant",
+          "status": "passed",
+          "durationMs": 58.50229999999965,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 PermissionService persists an explicit project denial and rejects the waiting operation",
+          "status": "passed",
+          "durationMs": 37.290899999999965,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 PermissionService never lets a generic allow authorize destructive Git",
+          "status": "passed",
+          "durationMs": 27.099099999999908,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/project-bundle-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 ProjectBundleService exports portable metadata without workspace, repository, profile, grants, credentials, or live state",
+          "status": "passed",
+          "durationMs": 35.24439999999993,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 ProjectBundleService checks permission before any external file write",
+          "status": "passed",
+          "durationMs": 13.045900000000074,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 ProjectBundleService fully validates before atomic import mutation and performs no executor side effect",
+          "status": "passed",
+          "durationMs": 4.892399999999952,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/recovery-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 RecoveryService starts a clean epoch without alarming the user or reconciling state",
+          "status": "passed",
+          "durationMs": 11.173400000000015,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 RecoveryService reconciles an unclean epoch once and publishes one bounded recovery event only when state changed",
+          "status": "passed",
+          "durationMs": 3.432200000000023,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 RecoveryService does not publish when an unclean marker has no stale state to change",
+          "status": "passed",
+          "durationMs": 1.087600000000009,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/run-reconciliation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 orphan Run reconciliation persists exactly one truthful INTERRUPTED RunResult and never claims an exit or Git observation",
+          "status": "passed",
+          "durationMs": 6.105899999999991,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/run-stop.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "owned Run stop retains artifacts and reports interruption even when the adapter exits with 0",
+          "status": "passed",
+          "durationMs": 104.59599999999995,
+          "failureMessages": []
+        },
+        {
+          "name": "owned Run stop retains artifacts and reports interruption even when the adapter exits with null",
+          "status": "passed",
+          "durationMs": 83.55989999999997,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/services.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "HandoffService and RunService persists an immutable ready Handoff and emits creation",
+          "status": "passed",
+          "durationMs": 23.48210000000006,
+          "failureMessages": []
+        },
+        {
+          "name": "HandoffService and RunService completes a Shell Run, publishes its authoritative event, captures Git provenance, and persists artifacts",
+          "status": "passed",
+          "durationMs": 36.51690000000008,
+          "failureMessages": []
+        },
+        {
+          "name": "HandoffService and RunService persists a deterministic failed RunResult when the execution adapter throws",
+          "status": "passed",
+          "durationMs": 21.87130000000002,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/structured-run-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "StructuredRunService previews the frozen profile, model, context provenance and project scope",
+          "status": "passed",
+          "durationMs": 13.288400000000024,
+          "failureMessages": []
+        },
+        {
+          "name": "StructuredRunService returns a Run handle after CREATED without waiting for execution completion",
+          "status": "passed",
+          "durationMs": 4.194499999999948,
+          "failureMessages": []
+        },
+        {
+          "name": "StructuredRunService rechecks adapter availability before creating a Handoff or Run",
+          "status": "passed",
+          "durationMs": 5.033300000000054,
+          "failureMessages": []
+        },
+        {
+          "name": "StructuredRunService rejects a profile changed while the user is resolving ASK",
+          "status": "passed",
+          "durationMs": 1.888400000000047,
+          "failureMessages": []
+        },
+        {
+          "name": "StructuredRunService rejects a preview that expires while the user is resolving ASK",
+          "status": "passed",
+          "durationMs": 1.871499999999969,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/usage-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "samples only managed live PIDs, calculates CPU deltas and resets reused PID baselines",
+          "status": "passed",
+          "durationMs": 10.787800000000004,
+          "failureMessages": []
+        },
+        {
+          "name": "separates prepared from sent context and does not invent omitted context or provider billing",
+          "status": "passed",
+          "durationMs": 1.2204000000000406,
+          "failureMessages": []
+        },
+        {
+          "name": "aggregates exact persisted Run lifecycle and duration without provider billing or quality inference",
+          "status": "passed",
+          "durationMs": 1.0656999999999925,
+          "failureMessages": []
+        },
+        {
+          "name": "does not report restart downtime as historical Browser runtime or missing counters as zero",
+          "status": "passed",
+          "durationMs": 1.2643000000000484,
+          "failureMessages": []
+        },
+        {
+          "name": "returns the last real UI sample immediately while a stale refresh runs in the background",
+          "status": "passed",
+          "durationMs": 10.428099999999972,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/codex-adapter.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "CodexAdapter captures only an official UUID from fragmented stdout and resumes it through the vendor command",
+          "status": "passed",
+          "durationMs": 13.543900000000008,
+          "failureMessages": []
+        },
+        {
+          "name": "CodexAdapter rejects PID handles as official IDs and never accepts a mismatched resumed thread",
+          "status": "passed",
+          "durationMs": 3.9955999999999676,
+          "failureMessages": []
+        },
+        {
+          "name": "CodexAdapter detects the official CLI and maps its piped lifecycle to provider-neutral Run events",
+          "status": "passed",
+          "durationMs": 4.43810000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "CodexAdapter keeps interruption and termination scoped to the adapter-owned process",
+          "status": "passed",
+          "durationMs": 3.8226999999999975,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/codex-byte-stream.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Codex UTF-8 transport preserves accents, arrows and emoji split across stdout/stderr chunks and flushes before completion",
+          "status": "passed",
+          "durationMs": 12.831199999999967,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/execution-capabilities.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 normalized adapter capabilities exposes only capabilities actually implemented by Shell and Codex",
+          "status": "passed",
+          "durationMs": 10.100599999999986,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 normalized adapter capabilities maps only supported normalized configuration inside each provider adapter",
+          "status": "passed",
+          "durationMs": 17.416099999999915,
+          "failureMessages": []
+        },
+        {
+          "name": "EV8 normalized adapter capabilities reports installed and absent executors without making Core startup depend on them",
+          "status": "passed",
+          "durationMs": 3.9368999999999232,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/live-codex.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "live Codex CLI adapter preserves official auth and maps a persisted read-only invocation to deterministic events",
+          "status": "skipped",
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/process-manager.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ProcessManager waits for a previously requested Stop during shutdown without killing twice",
+          "status": "passed",
+          "durationMs": 28.50419999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "ProcessManager does not stop a session that exits while another session is draining",
+          "status": "passed",
+          "durationMs": 10.105999999999995,
+          "failureMessages": []
+        },
+        {
+          "name": "ProcessManager bounds the default at five owned sessions and releases capacity on exit",
+          "status": "passed",
+          "durationMs": 23.213500000000067,
+          "failureMessages": []
+        },
+        {
+          "name": "ProcessManager does not advertise output-flow pause as process suspension",
+          "status": "passed",
+          "durationMs": 4.759800000000041,
+          "failureMessages": []
+        },
+        {
+          "name": "ProcessManager owns a session, streams output, writes input, resizes, and logs to disk",
+          "status": "passed",
+          "durationMs": 8.142299999999977,
+          "failureMessages": []
+        },
+        {
+          "name": "ProcessManager caps in-memory scrollback without truncating the disk log",
+          "status": "passed",
+          "durationMs": 6.985699999999952,
+          "failureMessages": []
+        },
+        {
+          "name": "ProcessManager interrupts, terminates, removes live ownership on exit, and reports resources",
+          "status": "passed",
+          "durationMs": 8.827599999999848,
+          "failureMessages": []
+        },
+        {
+          "name": "ProcessManager rejects a missing project directory before spawning",
+          "status": "passed",
+          "durationMs": 2.371399999999994,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/process-metrics.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejects invalid process identifiers before invoking a host command",
+          "status": "passed",
+          "durationMs": 16.3741,
+          "failureMessages": []
+        },
+        {
+          "name": "reads real counters only for the current test-owned worker",
+          "status": "passed",
+          "durationMs": 2702.2481000000002,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/provider-location.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Windows CLI absence diagnostics uses the missing-command exit code without decoding localized console bytes, preserving cause",
+          "status": "passed",
+          "durationMs": 9.517100000000028,
+          "failureMessages": []
+        },
+        {
+          "name": "Windows CLI absence diagnostics preserves timeout and other failures rather than calling them a missing installation",
+          "status": "passed",
+          "durationMs": 1.040300000000002,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/real-pty.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "real PTY acceptance runs an interactive shell in the project directory and streams its output to disk",
+          "status": "passed",
+          "durationMs": 7575.841699999999,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/shell-adapter.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ShellAdapter implements the provider-neutral session contract over ProcessManager",
+          "status": "passed",
+          "durationMs": 25.054000000000087,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-frame-undo-authority.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "one uninterrupted Frame drag is one history transaction and one Undo restores Frame and children",
+          "status": "passed",
+          "durationMs": 22.969800000000077,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-palette-policy.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "semantic Commands dialog must be actually open and visible",
+          "status": "passed",
+          "durationMs": 5.409599999999955,
+          "failureMessages": []
+        },
+        {
+          "name": "dispatch and trusted delivery alone never cross native Palette observation boundary",
+          "status": "passed",
+          "durationMs": 0.5038999999999874,
+          "failureMessages": []
+        },
+        {
+          "name": "input delivery requires a recorded matching trusted shortcut after dispatch",
+          "status": "passed",
+          "durationMs": 0.6021000000000072,
+          "failureMessages": []
+        },
+        {
+          "name": "renderer context cannot resolve a Node closure but can execute the self-contained validator",
+          "status": "passed",
+          "durationMs": 10.268100000000004,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-reset-policy.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "complete reset accepts equality and rejects stale frame, save, viewport and owned collector",
+          "status": "passed",
+          "durationMs": 13.170000000000073,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 authority requires continuous segments within each fresh workload fixture",
+          "status": "passed",
+          "durationMs": 0.9298999999999751,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas and Palette identities differ; a duplicate identity is rejected",
+          "status": "passed",
+          "durationMs": 24.050399999999968,
+          "failureMessages": []
+        },
+        {
+          "name": "one cell deadline bounds nested work and prevents the next operation",
+          "status": "passed",
+          "durationMs": 3.95920000000001,
+          "failureMessages": []
+        },
+        {
+          "name": "deadline aborts the current wait, settles cancellation, and rejects a late result",
+          "status": "passed",
+          "durationMs": 29.09680000000003,
+          "failureMessages": []
+        },
+        {
+          "name": "shared cell deadline propagates abort through an active wait before timeout cleanup",
+          "status": "passed",
+          "durationMs": 13.491300000000024,
+          "failureMessages": []
+        },
+        {
+          "name": "owned cleanup is complete only for proven close; rejection and timeout are distinct",
+          "status": "passed",
+          "durationMs": 13.129000000000019,
+          "failureMessages": []
+        },
+        {
+          "name": "reset failure preserves expected, actual and field diff",
+          "status": "passed",
+          "durationMs": 4.508100000000013,
+          "failureMessages": []
+        },
+        {
+          "name": "interaction evidence is on disk before rejecting cleanup and cleanup outcome is appended",
+          "status": "passed",
+          "durationMs": 29.93489999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "reset rejection is retained, cleanup still runs once, and no replacement executes",
+          "status": "passed",
+          "durationMs": 2.5002000000000635,
+          "failureMessages": []
+        },
+        {
+          "name": "one global deadline blocks cleanup and preserves captured evidence",
+          "status": "passed",
+          "durationMs": 3.1591999999999416,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-runtime-fixture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "real Core SQLite fixture 24/48 preserves full structure",
+          "status": "passed",
+          "durationMs": 527.9139999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "real Core SQLite fixture 100/200 preserves full structure",
+          "status": "passed",
+          "durationMs": 865.6826999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "real Core SQLite fixture 320/640 preserves full structure",
+          "status": "passed",
+          "durationMs": 2025.694300000001,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-runtime-policy.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "failure before native observation remains STATIC harness evidence with explicit blocked execution status",
+          "status": "passed",
+          "durationMs": 8.981699999999933,
+          "failureMessages": []
+        },
+        {
+          "name": "dispatch request alone cannot claim native observation; provisional capture is not valid",
+          "status": "passed",
+          "durationMs": 3.9091999999999416,
+          "failureMessages": []
+        },
+        {
+          "name": "failed gate refuses acceptance before any interaction; dry run retains failed synthetic metadata",
+          "status": "passed",
+          "durationMs": 4.800899999999956,
+          "failureMessages": []
+        },
+        {
+          "name": "passing synthetic or incomplete gate cannot expose an acceptance route",
+          "status": "passed",
+          "durationMs": 1.0226000000000113,
+          "failureMessages": []
+        },
+        {
+          "name": "runtime schema refuses absent lane, unregistered workload or fabricated product verdict",
+          "status": "passed",
+          "durationMs": 2.2491999999999734,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 interval statistic discards only first interval and preserves slow valid frames",
+          "status": "passed",
+          "durationMs": 0.7305000000000064,
+          "failureMessages": []
+        },
+        {
+          "name": "clock map is bracketing intersection and dispatch delay is included",
+          "status": "passed",
+          "durationMs": 1.1768000000000711,
+          "failureMessages": []
+        },
+        {
+          "name": "invalid actual dry path is emitted once and stops without replacement or fallback",
+          "status": "passed",
+          "durationMs": 1.2444999999999027,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/verify-utf8-ui.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "post-EV11 UTF-8 UI guard accepts valid Portuguese and rejects replacement/mojibake sequences",
+          "status": "passed",
+          "durationMs": 7.346600000000024,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/archive-migration.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-C nondestructive archive migration migrates an EV15-B-shaped schema without changing existing project data or prior migration identities",
+          "status": "passed",
+          "durationMs": 37.61040000000003,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-C nondestructive archive migration rolls back only the new migration transaction when conflicting schema causes failure",
+          "status": "passed",
+          "durationMs": 30.960999999999785,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/browser-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "preserves Browser policy/provenance across restart without restoring a dead runtime as active",
+          "status": "passed",
+          "durationMs": 118.20339999999987,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/canvas-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas repositories persists nodes in stable creation order and updates only geometry",
+          "status": "passed",
+          "durationMs": 66.5954999999999,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas repositories roundtrips first-class semantic connections",
+          "status": "passed",
+          "durationMs": 31.50570000000016,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/context-surface-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 context-surface repositories orders explicit file selections and removes only the scoped path",
+          "status": "passed",
+          "durationMs": 55.347999999999956,
+          "failureMessages": []
+        },
+        {
+          "name": "Gate 7 context-surface repositories persists Markdown with guarded monotonic versions",
+          "status": "passed",
+          "durationMs": 32.53430000000026,
+          "failureMessages": []
+        },
+        {
+          "name": "Gate 7 context-surface repositories roundtrips a structured Diagram with guarded monotonic versions",
+          "status": "passed",
+          "durationMs": 24.40650000000005,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/ev12-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 persistence makes WAL and synchronous FULL explicit on a real temporary database",
+          "status": "passed",
+          "durationMs": 30.538700000000063,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 persistence persists exact scoped rules and replaces only the same capability/scope key",
+          "status": "passed",
+          "durationMs": 43.65139999999974,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 persistence deduplicates pending intents, resolves them, and expires only remaining pending rows",
+          "status": "passed",
+          "durationMs": 30.27669999999989,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 persistence distinguishes clean and unclean epochs durably across reopen",
+          "status": "passed",
+          "durationMs": 115.20690000000013,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/ev15e-settings-migrations.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E settings and migration safety fails closed on corrupt SQLite without erasing it or retaining a file lock",
+          "status": "passed",
+          "durationMs": 24.80139999999983,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E settings and migration safety recovers invalid stored settings {} without erasing the original record",
+          "status": "passed",
+          "durationMs": 39.981500000000324,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E settings and migration safety recovers invalid stored settings {\"density\":\"invalid\"} without erasing the original record",
+          "status": "passed",
+          "durationMs": 17.118199999999888,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E settings and migration safety recovers invalid stored settings not-json without erasing the original record",
+          "status": "passed",
+          "durationMs": 17.301300000000083,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E settings and migration safety applies the fresh migration inventory idempotently without changing stored records",
+          "status": "passed",
+          "durationMs": 15.790700000000015,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E settings and migration safety rolls back a partial migration without deleting earlier archive or Handoff tables",
+          "status": "passed",
+          "durationMs": 15.900100000000293,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/execution-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 execution persistence roundtrips profiles, executable configuration and restart-queryable checklist history",
+          "status": "passed",
+          "durationMs": 83.54299999999967,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/notification-repository.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 NotificationRepository makes a distinct later grouped outcome unread while suppressing exact replay",
+          "status": "passed",
+          "durationMs": 61.902500000000146,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 NotificationRepository projects idempotent sources and deterministically groups a later event without losing source evidence",
+          "status": "passed",
+          "durationMs": 37.60169999999971,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 NotificationRepository keeps read state, mark-all scope and project isolation across database restart",
+          "status": "passed",
+          "durationMs": 86.33710000000019,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 NotificationRepository persists global settings and a removable project override without mutating either scope",
+          "status": "passed",
+          "durationMs": 28.10699999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 NotificationRepository degrades a missing or corrupt source event to an unavailable historical record",
+          "status": "passed",
+          "durationMs": 21.852499999999964,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/persistence.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 1 migrations creates every required metadata table and remains idempotent",
+          "status": "passed",
+          "durationMs": 34.356500000000324,
+          "failureMessages": []
+        },
+        {
+          "name": "repositories roundtrips a Project without changing repository metadata",
+          "status": "passed",
+          "durationMs": 39.37239999999974,
+          "failureMessages": []
+        },
+        {
+          "name": "repositories persists a Run and updates only through a guarded repository method",
+          "status": "passed",
+          "durationMs": 34.266000000000076,
+          "failureMessages": []
+        },
+        {
+          "name": "repositories orders Activity chronologically for one project",
+          "status": "passed",
+          "durationMs": 22.082800000000134,
+          "failureMessages": []
+        },
+        {
+          "name": "repositories bounds recent Activity in SQL and returns newest entries first",
+          "status": "passed",
+          "durationMs": 27.093599999999697,
+          "failureMessages": []
+        },
+        {
+          "name": "repositories persists terminal metadata, recovers active sessions as orphaned, and records resources",
+          "status": "passed",
+          "durationMs": 24.000600000000304,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/project-bundle-repository.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "roundtrips representative persisted project data with fresh identities and no process execution",
+          "status": "passed",
+          "durationMs": 428.8759,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/appearance-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "restricts window appearance to a trusted sender and three themes",
+          "status": "passed",
+          "durationMs": 15.095699999999965,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/archive-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "History IPC capability boundary exposes only bounded local operations and denies untrusted frames, arbitrary fields and invalid ranges",
+          "status": "passed",
+          "durationMs": 17.420299999999997,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/browser-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Browser capability IPC validates trusted sender, UUID scope and exact origin grants",
+          "status": "passed",
+          "durationMs": 12.456899999999905,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/browser-security.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "agent Browser Electron boundary rejects default/persistent partitions and grants no privileged preload or runtime",
+          "status": "passed",
+          "durationMs": 7.899300000000039,
+          "failureMessages": []
+        },
+        {
+          "name": "agent Browser Electron boundary independently rejects off-origin subrequests and non-web navigation",
+          "status": "passed",
+          "durationMs": 1.0988000000000966,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/builder-remote-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Remote Builder authorization boundary prepares exact public-only payload locally without reading a secret or calling a provider",
+          "status": "passed",
+          "durationMs": 25.956300000000283,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary cancel consumes consent and never calls a provider",
+          "status": "passed",
+          "durationMs": 6.728100000000268,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary enforces project scope without consuming another project authorization",
+          "status": "passed",
+          "durationMs": 2.6585000000000036,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects expiry and configuration changes before network activity",
+          "status": "passed",
+          "durationMs": 4.827700000000277,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects paid models, arbitrary destinations, capabilities and credential-like prompt values",
+          "status": "passed",
+          "durationMs": 3.346900000000005,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rechecks zero pricing before accessing credentials or sending a completion",
+          "status": "passed",
+          "durationMs": 77.50739999999996,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary sends exactly the reviewed payload once, through pinned HTTPS with redirects denied",
+          "status": "passed",
+          "durationMs": 11.783800000000156,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 0",
+          "status": "passed",
+          "durationMs": 7.565399999999954,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 1",
+          "status": "passed",
+          "durationMs": 4.413700000000063,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 2",
+          "status": "passed",
+          "durationMs": 4.000799999999799,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 3",
+          "status": "passed",
+          "durationMs": 3.2181000000000495,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 4",
+          "status": "passed",
+          "durationMs": 2.428399999999783,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary reports HTTP 401 without echoing provider body or credential",
+          "status": "passed",
+          "durationMs": 2.9542999999998756,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary reports HTTP 429 without echoing provider body or credential",
+          "status": "passed",
+          "durationMs": 2.0734999999999673,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary reports HTTP 503 without echoing provider body or credential",
+          "status": "passed",
+          "durationMs": 2.492699999999786,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary handles timeout and leaves deterministic composition untouched",
+          "status": "passed",
+          "durationMs": 26.739900000000034,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary revocation during public catalog fetch prevents credential access and completion dispatch",
+          "status": "passed",
+          "durationMs": 3.5371000000000095,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary fails closed when protected credential storage is unavailable",
+          "status": "passed",
+          "durationMs": 1.8166000000001077,
+          "failureMessages": []
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects remote-frame access to every IPC operation before any service call",
+          "status": "passed",
+          "durationMs": 5.758200000000215,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/canvas-fixture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 6 rendered Canvas fixture creates every frozen node type and representative directed connections once",
+          "status": "passed",
+          "durationMs": 8.044500000000028,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/canvas-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas IPC boundary registers only narrow channels, validates input, and rejects untrusted senders",
+          "status": "passed",
+          "durationMs": 26.228000000000065,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/canvas-structure-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejects untrusted and malformed input before fixed GraphQL execution",
+          "status": "passed",
+          "durationMs": 12.125499999999988,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/context-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 context IPC boundary allowlists narrow channels and validates trust and file-selection inputs",
+          "status": "passed",
+          "durationMs": 43.641200000000026,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/continuity-close.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "waits for matching renderer persistence acknowledgement before allowing close",
+          "status": "passed",
+          "durationMs": 7.6447,
+          "failureMessages": []
+        },
+        {
+          "name": "fails closed if renderer persistence does not acknowledge",
+          "status": "passed",
+          "durationMs": 10.232199999999978,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/conversation-continuity-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejects untrusted, extra-field and malformed timeline requests before Core access",
+          "status": "passed",
+          "durationMs": 17.971799999999917,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/conversation-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV5 Conversation capture IPC accepts only trusted explicit capture input",
+          "status": "passed",
+          "durationMs": 15.120999999999981,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/environment-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV9 environment IPC exposes only scoped identifiers, validates input and rejects untrusted senders",
+          "status": "passed",
+          "durationMs": 18.940799999999967,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev12-fixture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 native evidence fixture isolation accepts only an unpackaged synthetic temp workspace with a contained database",
+          "status": "passed",
+          "durationMs": 6.612199999999973,
+          "failureMessages": []
+        },
+        {
+          "name": "EV12 native evidence fixture isolation seeds all three policy decisions plus contextual pending and recent records without an external operation",
+          "status": "passed",
+          "durationMs": 5.847399999999993,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev12-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "exposes only validated trusted EV12 capabilities and unregisters them",
+          "status": "passed",
+          "durationMs": 12.717600000000061,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev15e-remote-lifecycle.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E remote consent lifecycle cannot transfer one-use authorization into a restarted service with the same persisted configuration",
+          "status": "passed",
+          "durationMs": 123.32659999999987,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15-E remote consent lifecycle consumes authorized offline attempts without reading credentials or inventing a proposal/fallback",
+          "status": "passed",
+          "durationMs": 11.205699999999979,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev3-runtime-fixture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 runtime fixture isolation allows only unpackaged synthetic temp workspace and an explicit local Node executable",
+          "status": "passed",
+          "durationMs": 8.708399999999983,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev4-connections-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV4 validated transport rejects untrusted, malformed and extra confirmation bytes before invoking Core",
+          "status": "passed",
+          "durationMs": 24.43520000000001,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/execution-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 execution IPC validates scope, rejects untrusted senders and exposes the complete bounded surface",
+          "status": "passed",
+          "durationMs": 25.242000000000075,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/locale-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "retains a confirmed explicit language through a new owner and recovers corrupt records",
+          "status": "passed",
+          "durationMs": 30.811199999999985,
+          "failureMessages": []
+        },
+        {
+          "name": "rejects untrusted callers and noncanonical settings without changing durable data",
+          "status": "passed",
+          "durationMs": 16.403400000000033,
+          "failureMessages": []
+        },
+        {
+          "name": "reports storage failure without exposing paths or pretending a save succeeded",
+          "status": "passed",
+          "durationMs": 3.7383000000000948,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/navigation-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejects untrusted callers and execution-shaped inputs before fixed GraphQL operations",
+          "status": "passed",
+          "durationMs": 19.02769999999998,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/notification-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 notification IPC exposes validated notification operations and rejects untrusted or oversized input",
+          "status": "passed",
+          "durationMs": 18.997799999999984,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/notification-native.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 native notification delivery shows with real sound policy and reveals/deep-links only after an explicit click",
+          "status": "passed",
+          "durationMs": 11.032400000000052,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 native notification delivery reports unsupported native delivery instead of simulating it",
+          "status": "passed",
+          "durationMs": 4.146000000000072,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/post-evolution-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Post EV15-C trust boundary rejects every Library operation from remote senders before invoking Core",
+          "status": "passed",
+          "durationMs": 24.959499999999935,
+          "failureMessages": []
+        },
+        {
+          "name": "Post EV15-C trust boundary rejects provider arbitrary URLs, invalid bounds and foreign node ownership",
+          "status": "passed",
+          "durationMs": 12.928899999999885,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/provider-focus-runtime.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Provider sign-in load failures drops human-confirmed auth when its surface is released, expired or restarted",
+          "status": "passed",
+          "durationMs": 11.490299999999934,
+          "failureMessages": []
+        },
+        {
+          "name": "Provider sign-in load failures replaces a failed subsequent email navigation with a visible local fallback state",
+          "status": "passed",
+          "durationMs": 4.775800000000004,
+          "failureMessages": []
+        },
+        {
+          "name": "Provider sign-in load failures preserves the external-auth explanation when a denied OAuth redirect aborts loading",
+          "status": "passed",
+          "durationMs": 2.7018999999999096,
+          "failureMessages": []
+        },
+        {
+          "name": "Provider sign-in load failures times out a later main-frame navigation without interpreting page content or retaining URLs",
+          "status": "passed",
+          "durationMs": 13.853899999999953,
+          "failureMessages": []
+        },
+        {
+          "name": "Provider sign-in load failures requires the owned active surface for human sign-in confirmation",
+          "status": "passed",
+          "durationMs": 1.9911999999999352,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/provider-surface-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15 provider surface authority isolates known providers and rejects arbitrary partitions",
+          "status": "passed",
+          "durationMs": 7.6416000000000395,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15 provider surface authority allows only exact HTTPS provider origins, without OAuth bypass",
+          "status": "passed",
+          "durationMs": 1.5183999999999287,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15 provider surface authority does not infer authentication or remote identity from a page",
+          "status": "passed",
+          "durationMs": 2.8220999999999776,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15 provider surface authority rejects untrusted callers and arbitrary input; exposes only launch intent",
+          "status": "passed",
+          "durationMs": 5.8115999999999985,
+          "failureMessages": []
+        },
+        {
+          "name": "EV15 provider surface authority keeps local state truthful on OS launch failure, retry and Nodus restart",
+          "status": "passed",
+          "durationMs": 1.497600000000034,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/terminal-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV5 Terminal IPC boundary validates sender and ownership before exposing PTY capabilities",
+          "status": "passed",
+          "durationMs": 18.47040000000004,
+          "failureMessages": []
+        },
+        {
+          "name": "EV5 Terminal IPC boundary isolates output observers by sender identity and session",
+          "status": "passed",
+          "durationMs": 4.694299999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "EV5 Terminal IPC boundary keeps a replacement stream owned when a detached iterator finishes late",
+          "status": "passed",
+          "durationMs": 2.4039999999999964,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/terminal-output-recovery.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "stopped terminal output recovery boundary retains earlier command output when Windows repaint sequences clear the final screen",
+          "status": "passed",
+          "durationMs": 23.326000000000022,
+          "failureMessages": []
+        },
+        {
+          "name": "stopped terminal output recovery boundary recovers exact Unicode output from the session-owned log",
+          "status": "passed",
+          "durationMs": 12.27209999999991,
+          "failureMessages": []
+        },
+        {
+          "name": "stopped terminal output recovery boundary never reads a substituted path, invalid identity or another session log",
+          "status": "passed",
+          "durationMs": 10.187999999999874,
+          "failureMessages": []
+        },
+        {
+          "name": "stopped terminal output recovery boundary bounds bytes and preserves UTF-8 boundaries in oversized output",
+          "status": "passed",
+          "durationMs": 43.12209999999982,
+          "failureMessages": []
+        },
+        {
+          "name": "stopped terminal output recovery boundary bounds retained lines and tolerates a missing log",
+          "status": "passed",
+          "durationMs": 33.37350000000015,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/usage-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "restricts Usage to the trusted renderer and never accepts arbitrary process ids",
+          "status": "passed",
+          "durationMs": 10.61160000000001,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/window-options.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Electron privileged boundary keeps Node and renderer capabilities isolated",
+          "status": "passed",
+          "durationMs": 6.363699999999994,
+          "failureMessages": []
+        },
+        {
+          "name": "Electron privileged boundary preserves native controls with platform-appropriate chrome",
+          "status": "passed",
+          "durationMs": 0.8772000000000162,
+          "failureMessages": []
+        },
+        {
+          "name": "Electron privileged boundary does not permit renderer-created windows",
+          "status": "passed",
+          "durationMs": 0.804300000000012,
+          "failureMessages": []
+        },
+        {
+          "name": "Electron privileged boundary allows only the configured application origin to navigate",
+          "status": "passed",
+          "durationMs": 0.6969000000000278,
+          "failureMessages": []
+        },
+        {
+          "name": "Electron privileged boundary rejects malformed navigation targets",
+          "status": "passed",
+          "durationMs": 0.5285000000000082,
+          "failureMessages": []
+        },
+        {
+          "name": "Electron privileged boundary rejects other local documents and UNC hosts in the privileged renderer",
+          "status": "passed",
+          "durationMs": 1.0147000000000048,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/shared/conversation-provider.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Truthful provider Focus contract keeps chatgpt authentication and identity unknown until evidence exists",
+          "status": "passed",
+          "durationMs": 5.993200000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "Truthful provider Focus contract keeps claude authentication and identity unknown until evidence exists",
+          "status": "passed",
+          "durationMs": 1.641399999999976,
+          "failureMessages": []
+        },
+        {
+          "name": "Truthful provider Focus contract keeps gemini authentication and identity unknown until evidence exists",
+          "status": "passed",
+          "durationMs": 2.5172000000000025,
+          "failureMessages": []
+        },
+        {
+          "name": "Truthful provider Focus contract uses distinct persistent partitions, exact allowed origins, and no embedded Google continuation",
+          "status": "passed",
+          "durationMs": 1.3371999999999957,
+          "failureMessages": []
+        },
+        {
+          "name": "Truthful provider Focus contract requires explicit human confirmation rather than page load for connected, logout and expiry states",
+          "status": "passed",
+          "durationMs": 1.4951000000000363,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/accessibility/contrast.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "light accessibility contrast ordinary text and semantic operational text retain AA across reading surfaces",
+          "status": "passed",
+          "durationMs": 4.814099999999996,
+          "failureMessages": []
+        },
+        {
+          "name": "light accessibility contrast focus and meaningful control boundaries remain perceivable at 3:1",
+          "status": "passed",
+          "durationMs": 0.9710999999999785,
+          "failureMessages": []
+        },
+        {
+          "name": "graphite accessibility contrast ordinary text and semantic operational text retain AA across reading surfaces",
+          "status": "passed",
+          "durationMs": 1.0890999999999735,
+          "failureMessages": []
+        },
+        {
+          "name": "graphite accessibility contrast focus and meaningful control boundaries remain perceivable at 3:1",
+          "status": "passed",
+          "durationMs": 0.3616000000000099,
+          "failureMessages": []
+        },
+        {
+          "name": "true-black accessibility contrast ordinary text and semantic operational text retain AA across reading surfaces",
+          "status": "passed",
+          "durationMs": 0.9746999999999844,
+          "failureMessages": []
+        },
+        {
+          "name": "true-black accessibility contrast focus and meaningful control boundaries remain perceivable at 3:1",
+          "status": "passed",
+          "durationMs": 0.3129999999999882,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/accessibility/keyboard.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "tab keyboard navigation wraps arrow navigation and supports Home/End without stealing unrelated keys",
+          "status": "passed",
+          "durationMs": 5.8297000000000025,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/appearance/appearance.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Appearance preference contract starts following OS with Graphite dark and Comfortable density",
+          "status": "passed",
+          "durationMs": 7.206099999999992,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract resolves LIGHT / TRUE_BLACK with OS dark=true",
+          "status": "passed",
+          "durationMs": 1.4254000000000246,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract resolves DARK / GRAPHITE with OS dark=false",
+          "status": "passed",
+          "durationMs": 0.5223000000000297,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract resolves DARK / TRUE_BLACK with OS dark=false",
+          "status": "passed",
+          "durationMs": 0.48270000000002256,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract resolves SYSTEM / GRAPHITE with OS dark=true",
+          "status": "passed",
+          "durationMs": 0.5876999999999839,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract resolves SYSTEM / TRUE_BLACK with OS dark=true",
+          "status": "passed",
+          "durationMs": 0.4560999999999922,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract resolves SYSTEM / TRUE_BLACK with OS dark=false",
+          "status": "passed",
+          "durationMs": 0.45170000000001664,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract migrates legacy themes without deleting the old preference",
+          "status": "passed",
+          "durationMs": 0.933400000000006,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract roundtrips settings and strips unknown properties",
+          "status": "passed",
+          "durationMs": 4.076400000000035,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract recovers invalid stored data {",
+          "status": "passed",
+          "durationMs": 1.2742999999999824,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract recovers invalid stored data null",
+          "status": "passed",
+          "durationMs": 0.7214000000000169,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract recovers invalid stored data {\"version\":2}",
+          "status": "passed",
+          "durationMs": 0.6102000000000203,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract recovers invalid stored data {\"version\":1,\"density\":\"GIANT\"}",
+          "status": "passed",
+          "durationMs": 0.8203000000000316,
+          "failureMessages": []
+        },
+        {
+          "name": "Appearance preference contract survives denied reads and reports failed writes",
+          "status": "passed",
+          "durationMs": 0.9433999999999969,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/appearance/StatusLabel.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "StatusLabel retains the Canvas operational tone for ACTIVE",
+          "status": "passed",
+          "durationMs": 27.396799999999985,
+          "failureMessages": []
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for STARTING",
+          "status": "passed",
+          "durationMs": 1.7910999999999149,
+          "failureMessages": []
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for STOPPING",
+          "status": "passed",
+          "durationMs": 2.067099999999982,
+          "failureMessages": []
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for CREATED",
+          "status": "passed",
+          "durationMs": 2.2574999999999363,
+          "failureMessages": []
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for ORPHANED",
+          "status": "passed",
+          "durationMs": 1.421799999999962,
+          "failureMessages": []
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for FAILED",
+          "status": "passed",
+          "durationMs": 2.051499999999919,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/background-grid.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "bounds visible background density at overview while staying aligned to world grid multiples",
+          "status": "passed",
+          "durationMs": 4.628300000000024,
+          "failureMessages": []
+        },
+        {
+          "name": "keeps dots one CSS pixel wide through the supported zoom range without changing world geometry",
+          "status": "passed",
+          "durationMs": 0.8822999999999865,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/canvas-autosave.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 autosave boundary serializes latest structure, drains during explicit flush and never overwrites edits with old acknowledgements",
+          "status": "passed",
+          "durationMs": 7.03589999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 autosave boundary retains unsaved revision after persistence failure and retries explicitly",
+          "status": "passed",
+          "durationMs": 5.560900000000004,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/canvas-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas renderer projection maps persisted geometry and observable runtime into controlled flow nodes",
+          "status": "passed",
+          "durationMs": 9.538299999999936,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas renderer projection creates a persistence command from final controlled node geometry",
+          "status": "passed",
+          "durationMs": 1.0358999999999696,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/connection-actions.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV4 connection interaction boundary rejects View, self, missing and existing destinations",
+          "status": "passed",
+          "durationMs": 8.732500000000073,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary keeps selected connection and unrelated geometry stable on policy update",
+          "status": "passed",
+          "durationMs": 1.7059000000000424,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary derives a newly created Handoff destination from the live editor edge",
+          "status": "passed",
+          "durationMs": 2.4741000000000213,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary persists deletion before recording the reversible editor transition",
+          "status": "passed",
+          "durationMs": 6.642499999999927,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary refuses connection deletion in View mode without calling persistence",
+          "status": "passed",
+          "durationMs": 5.1381000000000085,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary reconciles undo and redo using authoritative persisted connection ids",
+          "status": "passed",
+          "durationMs": 4.0330000000000155,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/connection-cancel-command.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas connection Escape ownership cancels a toolbar-owned connection gesture (dragging=false) without changing saved structure",
+          "status": "passed",
+          "durationMs": 9.061400000000049,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas connection Escape ownership cancels a toolbar-owned connection gesture (dragging=true) without changing saved structure",
+          "status": "passed",
+          "durationMs": 1.118199999999888,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas connection Escape ownership leaves idle Escape to its existing owner and does not steal editable input",
+          "status": "passed",
+          "durationMs": 0.9787999999998647,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/connection-gesture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "forgiving deterministic connection gesture acquires the nearest compatible node within a screen-space radius",
+          "status": "passed",
+          "durationMs": 6.594500000000039,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture never acquires self, incompatible, or distant nodes",
+          "status": "passed",
+          "durationMs": 1.0816999999999553,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture keeps acquisition radius in screen pixels at zoom in and zoom out",
+          "status": "passed",
+          "durationMs": 1.4501999999999953,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture tracks pan translation and current node geometry without stale targets",
+          "status": "passed",
+          "durationMs": 1.2069000000000187,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture uses stable id ordering when overlapping compatible targets are equally near",
+          "status": "passed",
+          "durationMs": 37.227199999999925,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture checks compatibility only for geometrically nearby targets in a large workspace",
+          "status": "passed",
+          "durationMs": 2.341099999999983,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture clears source, pointer and acquired target after cancellation",
+          "status": "passed",
+          "durationMs": 3.429399999999987,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture starts sequential gestures from clean state",
+          "status": "passed",
+          "durationMs": 1.2635000000000218,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture anchors preview endpoints to handle centers and routes a stable curve",
+          "status": "passed",
+          "durationMs": 1.4273000000000593,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture routes acquired and zoomed screen points without converting them twice",
+          "status": "passed",
+          "durationMs": 1.2744000000000142,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture routes the temporary preview above an intervening card instead of resembling two attached edges",
+          "status": "passed",
+          "durationMs": 2.022199999999998,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture returns no preview path after target cleanup",
+          "status": "passed",
+          "durationMs": 0.39780000000007476,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture maps node bounds into the preview mask with a one-pixel bleed guard",
+          "status": "passed",
+          "durationMs": 0.7502999999999247,
+          "failureMessages": []
+        },
+        {
+          "name": "forgiving deterministic connection gesture reuses occlusion state only when every measured rectangle is unchanged",
+          "status": "passed",
+          "durationMs": 1.1012000000000626,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/conversation-events.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "places an explicitly imported earlier Result before the new message and between earlier messages",
+          "status": "passed",
+          "durationMs": 46.460899999999924,
+          "failureMessages": []
+        },
+        {
+          "name": "shows a Run once when the same Result is also present as an explicit imported Source",
+          "status": "passed",
+          "durationMs": 1.768000000000029,
+          "failureMessages": []
+        },
+        {
+          "name": "deduplicates imported Run identities using the first capture and deterministically orders ties",
+          "status": "passed",
+          "durationMs": 0.7901000000000522,
+          "failureMessages": []
+        },
+        {
+          "name": "does not turn arbitrary captured context into a chat message or executor Result",
+          "status": "passed",
+          "durationMs": 1.0170000000000528,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/ConversationRunMessage.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "renders COMPLETED from authoritative detail without inventing validation",
+          "status": "passed",
+          "durationMs": 37.92599999999993,
+          "failureMessages": []
+        },
+        {
+          "name": "renders FAILED from authoritative detail without inventing validation",
+          "status": "passed",
+          "durationMs": 5.530099999999948,
+          "failureMessages": []
+        },
+        {
+          "name": "renders INTERRUPTED from authoritative detail without inventing validation",
+          "status": "passed",
+          "durationMs": 3.2777000000000953,
+          "failureMessages": []
+        },
+        {
+          "name": "renders TIMEOUT from authoritative detail without inventing validation",
+          "status": "passed",
+          "durationMs": 5.073399999999992,
+          "failureMessages": []
+        },
+        {
+          "name": "renders RUNNING from authoritative detail without inventing validation",
+          "status": "passed",
+          "durationMs": 3.5775000000001,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/editor-store.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 granular editor state keeps the owning project on nodes created from a genuinely empty Canvas",
+          "status": "passed",
+          "durationMs": 14.563499999999976,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state runtime ticks never notify structural subscribers or replace geometry",
+          "status": "passed",
+          "durationMs": 1.4616000000000895,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state drag has one undo step, stable unrelated node data and stable edges",
+          "status": "passed",
+          "durationMs": 4.184999999999945,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state View denies structural gestures, selection stays separate and stale selection is pruned",
+          "status": "passed",
+          "durationMs": 1.8536999999998898,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state clears every transient connection field on cancel and mode change",
+          "status": "passed",
+          "durationMs": 1.620200000000068,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state releasing a gesture after Undo cannot resurrect a discarded structural snapshot",
+          "status": "passed",
+          "durationMs": 2.574100000000044,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state makes the first in-progress drag undoable before pointer release",
+          "status": "passed",
+          "durationMs": 19.51279999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state does not split one pointer hold when a session flush occurs between updates",
+          "status": "passed",
+          "durationMs": 5.595700000000079,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state keeps settings and structural operations performed during a gesture on release",
+          "status": "passed",
+          "durationMs": 5.001600000000053,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state orders connection creation and deletion in the same undo/redo timeline as structure",
+          "status": "passed",
+          "durationMs": 25.019400000000132,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state reconciles recreated connections with their persisted replacement id",
+          "status": "passed",
+          "durationMs": 1.5297999999997955,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/inspector-presentation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 1368px to WIDE without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 7.607699999999966,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 1048px to MEDIUM without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.8385999999999854,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 960px to MEDIUM without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.49569999999999936,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 959px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.5578000000000429,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 880px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.5511999999999944,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 860px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.3824999999999932,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 859px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.41210000000000946,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 836px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.3800000000000523,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 656px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.49909999999999854,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 576px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.9443999999999733,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 256px to COMPACT without making the Canvas impossible",
+          "status": "passed",
+          "durationMs": 0.5083000000000197,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector keeps user width inside the presentation-specific safe range",
+          "status": "passed",
+          "durationMs": 1.2327999999999975,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 960px",
+          "status": "passed",
+          "durationMs": 0.7276999999999703,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 961px",
+          "status": "passed",
+          "durationMs": 0.289799999999957,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1000px",
+          "status": "passed",
+          "durationMs": 0.30520000000001346,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1048px",
+          "status": "passed",
+          "durationMs": 0.285699999999963,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1080px",
+          "status": "passed",
+          "durationMs": 0.2883000000000493,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1299px",
+          "status": "passed",
+          "durationMs": 0.25809999999995625,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1300px",
+          "status": "passed",
+          "durationMs": 0.29560000000003583,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1368px",
+          "status": "passed",
+          "durationMs": 0.27379999999999427,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector provides truthful accessible resize limits",
+          "status": "passed",
+          "durationMs": 1.171199999999999,
+          "failureMessages": []
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector keeps startup and malformed measurements finite and non-negative",
+          "status": "passed",
+          "durationMs": 0.633199999999988,
+          "failureMessages": []
+        },
+        {
+          "name": "Inspector identity recovery opens the selected node instead of an unrelated remembered node",
+          "status": "passed",
+          "durationMs": 0.5138999999999783,
+          "failureMessages": []
+        },
+        {
+          "name": "Inspector identity recovery ignores deleted selections, recovers only a valid remembered identity, and otherwise clears",
+          "status": "passed",
+          "durationMs": 0.45729999999997517,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/node-visual-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV5 node visual contract uses only the approved limited tab family for every node type",
+          "status": "passed",
+          "durationMs": 7.691699999999969,
+          "failureMessages": []
+        },
+        {
+          "name": "EV5 node visual contract builds bounded truthful previews from persisted data",
+          "status": "passed",
+          "durationMs": 2.5039999999999054,
+          "failureMessages": []
+        },
+        {
+          "name": "EV5 node visual contract derives safe PTY dimensions from the selected visual surface",
+          "status": "passed",
+          "durationMs": 0.7820000000000391,
+          "failureMessages": []
+        },
+        {
+          "name": "EV5 node visual contract presents only explicit local conversation lines as truthful transcript entries",
+          "status": "passed",
+          "durationMs": 1.521600000000035,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/structure-commands.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 spatial commands moves frame children exactly once even when children are selected",
+          "status": "passed",
+          "durationMs": 8.426400000000001,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 spatial commands frame removal detaches children preserving world position; rejects nesting",
+          "status": "passed",
+          "durationMs": 5.851099999999974,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 spatial commands membership changes and deletion are reversible without content/runtime state",
+          "status": "passed",
+          "durationMs": 2.2223999999999933,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 spatial commands history is bounded, skips no-ops and invalidates redo only on actual edits",
+          "status": "passed",
+          "durationMs": 1.1382000000000403,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 spatial commands resize is free above per-type minimum; align/distribute preserve frame membership",
+          "status": "passed",
+          "durationMs": 3.003600000000006,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 spatial commands snap uses screen-scaled threshold and provides semantic guide coordinates",
+          "status": "passed",
+          "durationMs": 1.5493000000000166,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 spatial commands scans large snap candidates without a quadratic walk over structure nodes",
+          "status": "passed",
+          "durationMs": 8.272100000000023,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 spatial commands membership expands spatial containment and frame resize cannot hide children",
+          "status": "passed",
+          "durationMs": 1.4483999999999924,
+          "failureMessages": []
+        },
+        {
+          "name": "RC sequential node placement keeps repeated additions clear of nodes and frames without moving existing items",
+          "status": "passed",
+          "durationMs": 7.829999999999984,
+          "failureMessages": []
+        },
+        {
+          "name": "RC sequential node placement retains an already free negative viewport origin and permits normal structural undo",
+          "status": "passed",
+          "durationMs": 1.0728000000000293,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/execution/execution-entry.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "structured execution entry points offers a saved Note and refuses unsaved editor bytes",
+          "status": "passed",
+          "durationMs": 5.747200000000021,
+          "failureMessages": []
+        },
+        {
+          "name": "structured execution entry points reuses the exact confirmed Handoff identity and instruction",
+          "status": "passed",
+          "durationMs": 0.7478000000000407,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/execution/icon-presentation.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "shared icon presentation renders official provider assets and a neutral system glyph at supported sizes",
+          "status": "passed",
+          "durationMs": 34.76459999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "shared icon presentation keeps reusable node icons decorative while the button owns the accessible name",
+          "status": "passed",
+          "durationMs": 3.389499999999998,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/execution/run-presentation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "structured Run presentation presents exactly Codex, Claude Code, and explicit API in the approved order",
+          "status": "passed",
+          "durationMs": 10.977800000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation chooses the executor default profile then the first compatible profile deterministically",
+          "status": "passed",
+          "durationMs": 2.369600000000105,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation offers only available implemented AI CLI profiles and never Terminal shell",
+          "status": "passed",
+          "durationMs": 1.4202999999999975,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation keeps canonical state and exposes only deterministic available actions",
+          "status": "passed",
+          "durationMs": 3.7618999999999687,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation keeps observed files and result continuation available after failure",
+          "status": "passed",
+          "durationMs": 1.372600000000034,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for RUNNING without fabricating a reason",
+          "status": "passed",
+          "durationMs": 1.1182000000000016,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for COMPLETED without fabricating a reason",
+          "status": "passed",
+          "durationMs": 1.0114999999999554,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for FAILED without fabricating a reason",
+          "status": "passed",
+          "durationMs": 0.7819999999999254,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for FAILED without fabricating a reason",
+          "status": "passed",
+          "durationMs": 0.7083999999999833,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for FAILED without fabricating a reason",
+          "status": "passed",
+          "durationMs": 1.0048000000000457,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for INTERRUPTED without fabricating a reason",
+          "status": "passed",
+          "durationMs": 0.5620000000000118,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation distinguishes execution deadlines from provider failures without changing stored status",
+          "status": "passed",
+          "durationMs": 2.231100000000083,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation distinguishes execution deadlines from provider failures without changing stored status",
+          "status": "passed",
+          "durationMs": 1.4003999999999905,
+          "failureMessages": []
+        },
+        {
+          "name": "structured Run presentation distinguishes execution deadlines from provider failures without changing stored status",
+          "status": "passed",
+          "durationMs": 5.574499999999944,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/context/context-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 renderer context model projects only canonical Markdown checklist lines with stable line indexes",
+          "status": "passed",
+          "durationMs": 6.559400000000039,
+          "failureMessages": []
+        },
+        {
+          "name": "Gate 7 renderer context model chooses the first unused deterministic diagram element id",
+          "status": "passed",
+          "durationMs": 0.9036000000000399,
+          "failureMessages": []
+        },
+        {
+          "name": "Gate 7 renderer context model preserves edits made after dispatch when a deferred save response resolves",
+          "status": "passed",
+          "durationMs": 0.6220000000000141,
+          "failureMessages": []
+        },
+        {
+          "name": "Gate 7 renderer context model applies a canonical checklist response when the draft has not changed",
+          "status": "passed",
+          "durationMs": 0.4340000000000259,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/context/source-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV7 Source UI model uses a narrow stable drag payload and rejects foreign or malformed data",
+          "status": "passed",
+          "durationMs": 6.327200000000005,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 Source UI model presents provenance without exposing stored payload bodies",
+          "status": "passed",
+          "durationMs": 44.738099999999974,
+          "failureMessages": []
+        },
+        {
+          "name": "EV7 Source UI model bounds preview rendering without changing the immutable source bytes",
+          "status": "passed",
+          "durationMs": 2.702699999999993,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/diagram/diagram-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Diagram structured operations adopts the normalized saved document without dropping the undo history",
+          "status": "passed",
+          "durationMs": 5.578900000000033,
+          "failureMessages": []
+        },
+        {
+          "name": "Diagram structured operations preserves edits made while a Diagram save is in flight",
+          "status": "passed",
+          "durationMs": 0.5662999999999556,
+          "failureMessages": []
+        },
+        {
+          "name": "Diagram structured operations moves, resizes and rotates explicit geometry without changing stable ids",
+          "status": "passed",
+          "durationMs": 2.7882000000000176,
+          "failureMessages": []
+        },
+        {
+          "name": "Diagram structured operations duplicates selected structure with new ids and remapped internal relationships",
+          "status": "passed",
+          "durationMs": 3.040399999999977,
+          "failureMessages": []
+        },
+        {
+          "name": "Diagram structured operations duplicates a selected group with transitive descendants, parent links and internal relationships",
+          "status": "passed",
+          "durationMs": 1.983000000000004,
+          "failureMessages": []
+        },
+        {
+          "name": "Diagram structured operations groups, aligns, distributes and deletes structural descendants and relationships",
+          "status": "passed",
+          "durationMs": 1.9379000000000133,
+          "failureMessages": []
+        },
+        {
+          "name": "Diagram structured operations keeps a bounded single history and clears redo after a new structural operation",
+          "status": "passed",
+          "durationMs": 0.8061999999999898,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/diagram/label-layout.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "shape label containment keeps every label-box corner within a DIAMOND at supported sizes",
+          "status": "passed",
+          "durationMs": 3.225999999999999,
+          "failureMessages": []
+        },
+        {
+          "name": "shape label containment keeps every label-box corner within a DECISION at supported sizes",
+          "status": "passed",
+          "durationMs": 0.5928000000000111,
+          "failureMessages": []
+        },
+        {
+          "name": "shape label containment keeps ellipse label-box corners inside the ellipse",
+          "status": "passed",
+          "durationMs": 0.3561000000000263,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/i18n/built-in-titles.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "built-in title presentation ownership localizes unchanged built-in recipe titles without modifying persisted configuration",
+          "status": "passed",
+          "durationMs": 9.53390000000013,
+          "failureMessages": []
+        },
+        {
+          "name": "built-in title presentation ownership preserves renamed and manual node titles even if they resemble known product labels",
+          "status": "passed",
+          "durationMs": 11.08400000000006,
+          "failureMessages": []
+        },
+        {
+          "name": "built-in title presentation ownership localizes only the matching immutable Blueprint name and its known sections",
+          "status": "passed",
+          "durationMs": 2.5586000000000695,
+          "failureMessages": []
+        },
+        {
+          "name": "built-in title presentation ownership presents the original names when the language changes back to English",
+          "status": "passed",
+          "durationMs": 1.2905000000000655,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/i18n/i18n.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "interface locale boundary translates controlled Handoff warnings without changing unknown content",
+          "status": "passed",
+          "durationMs": 6.032600000000002,
+          "failureMessages": []
+        },
+        {
+          "name": "interface locale boundary hydrates the native owner and waits for confirmed writes; failures are visible",
+          "status": "passed",
+          "durationMs": 1.6179999999999382,
+          "failureMessages": []
+        },
+        {
+          "name": "interface locale boundary selects supported system languages and falls back to English",
+          "status": "passed",
+          "durationMs": 0.767099999999914,
+          "failureMessages": []
+        },
+        {
+          "name": "interface locale boundary ignores corrupt, obsolete or unavailable preference storage",
+          "status": "passed",
+          "durationMs": 0.857599999999934,
+          "failureMessages": []
+        },
+        {
+          "name": "interface locale boundary requires complete locale parity and equal interpolation fields",
+          "status": "passed",
+          "durationMs": 120.5924,
+          "failureMessages": []
+        },
+        {
+          "name": "interface locale boundary falls back to English and interpolates literal content without HTML or recursive evaluation",
+          "status": "passed",
+          "durationMs": 0.8763999999999896,
+          "failureMessages": []
+        },
+        {
+          "name": "interface locale boundary uses locale plural rules and preserves exact identifier parameters",
+          "status": "passed",
+          "durationMs": 3.2502000000000635,
+          "failureMessages": []
+        },
+        {
+          "name": "interface locale boundary keeps the product catalogs free of Unicode replacement characters and accidental control characters",
+          "status": "passed",
+          "durationMs": 74.46789999999999,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/i18n/permission-locale.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "localized permission decision contract keeps stored decisions canonical while presenting en",
+          "status": "passed",
+          "durationMs": 41.74649999999997,
+          "failureMessages": []
+        },
+        {
+          "name": "localized permission decision contract keeps stored decisions canonical while presenting pt-BR",
+          "status": "passed",
+          "durationMs": 9.42899999999986,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/library/ConnectionsView.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "truthful external connector availability distinguishes absent connectors from usable local Sources in en",
+          "status": "passed",
+          "durationMs": 78.90129999999999,
+          "failureMessages": []
+        },
+        {
+          "name": "truthful external connector availability distinguishes absent connectors from usable local Sources in pt-BR",
+          "status": "passed",
+          "durationMs": 44.70330000000013,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/notifications/notification-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 notification UI model describes the same permission, Canvas and historical destination hierarchy as navigation",
+          "status": "passed",
+          "durationMs": 5.639800000000037,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 notification UI model routes a live target through exact project, work session and node",
+          "status": "passed",
+          "durationMs": 2.0274,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 notification UI model routes deleted or old entities to truthful project history and rejects an unavailable project",
+          "status": "passed",
+          "durationMs": 1.0324999999999704,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 notification UI model routes permission notifications to the Permission Center",
+          "status": "passed",
+          "durationMs": 0.7887000000000057,
+          "failureMessages": []
+        },
+        {
+          "name": "EV10 notification UI model deduplicates toast updates and bounds the visible stack",
+          "status": "passed",
+          "durationMs": 1.557899999999961,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/command-registry.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "single command foundation finds the structured AI CLI Run without presenting Terminal as an executor",
+          "status": "passed",
+          "durationMs": 6.484100000000012,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation routes structural redo through the same registry without stealing editor undo",
+          "status": "passed",
+          "durationMs": 1.046100000000024,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation uses aliases and settings metadata to find the same executable command",
+          "status": "passed",
+          "durationMs": 3.2444000000000415,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation does not execute disabled, missing or duplicate commands",
+          "status": "passed",
+          "durationMs": 2.9017000000000053,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation respects editor ownership and modifiers for shortcuts",
+          "status": "passed",
+          "durationMs": 1.091099999999983,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation normalizes the Space key for context-aware Quick Look",
+          "status": "passed",
+          "durationMs": 0.740099999999984,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation provides bounded deterministic initials without an avatar",
+          "status": "passed",
+          "durationMs": 1.2210000000000036,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/header-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "post-EV11 primary chrome hierarchy keeps a raw workspace path out of the primary header while retaining semantic context",
+          "status": "passed",
+          "durationMs": 11.670900000000074,
+          "failureMessages": []
+        },
+        {
+          "name": "post-EV11 primary chrome hierarchy labels the usage primary surface",
+          "status": "passed",
+          "durationMs": 0.6530999999999949,
+          "failureMessages": []
+        },
+        {
+          "name": "post-EV11 primary chrome hierarchy labels the github primary surface",
+          "status": "passed",
+          "durationMs": 0.4760999999998603,
+          "failureMessages": []
+        },
+        {
+          "name": "post-EV11 primary chrome hierarchy labels the integrations primary surface",
+          "status": "passed",
+          "durationMs": 0.4215999999998985,
+          "failureMessages": []
+        },
+        {
+          "name": "post-EV11 primary chrome hierarchy labels the library primary surface",
+          "status": "passed",
+          "durationMs": 0.44679999999993925,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/session-flushers.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "drains registered Canvas persistence before session transition and propagates storage failure",
+          "status": "passed",
+          "durationMs": 11.597500000000025,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/session-mutations.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "drains canonical mutations before switching and ignores callbacks from an old Session",
+          "status": "passed",
+          "durationMs": 5.771400000000028,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/permissions/permission-refresh.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "refreshes pending requests on notification change before the polling fallback and disposes both paths",
+          "status": "passed",
+          "durationMs": 13.526299999999992,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/spatial/FocusSurfaceNavigator.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Focus surface identity numbers anonymous terminals without inferring a live process before snapshot",
+          "status": "passed",
+          "durationMs": 49.482099999999946,
+          "failureMessages": []
+        },
+        {
+          "name": "Focus surface identity distinguishes repeated conversation titles and keeps draft provider identity separate",
+          "status": "passed",
+          "durationMs": 11.762099999999919,
+          "failureMessages": []
+        },
+        {
+          "name": "Focus surface identity keeps unrelated node types out of the switcher and disables creation while saving",
+          "status": "passed",
+          "durationMs": 5.444700000000012,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/spatial/spatial-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV11 renderer spatial rules keeps null as a closed transient surface and uses selection only for an omitted target",
+          "status": "passed",
+          "durationMs": 4.741300000000024,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 renderer spatial rules maps Note and Diagram nodes to their stable entity identity",
+          "status": "passed",
+          "durationMs": 2.2472999999999956,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 renderer spatial rules keeps Space owned by every editable or interactive work surface",
+          "status": "passed",
+          "durationMs": 0.8505999999999858,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 renderer spatial rules defines truthful read-mostly previews for every node type",
+          "status": "passed",
+          "durationMs": 2.5750999999999635,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 renderer spatial rules marks removed favorite targets unavailable without dropping their reference",
+          "status": "passed",
+          "durationMs": 0.8301000000000158,
+          "failureMessages": []
+        },
+        {
+          "name": "EV11 renderer spatial rules renames, updates and deletes layouts explicitly without affecting siblings",
+          "status": "passed",
+          "durationMs": 0.950999999999965,
+          "failureMessages": []
+        }
+      ]
+    }
+  ]
+}

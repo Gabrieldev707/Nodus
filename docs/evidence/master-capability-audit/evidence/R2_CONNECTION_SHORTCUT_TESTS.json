@@ -1,0 +1,219 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "32602502281654723cef0d5c4931a95717ffa55538c60fca8a3242854ef2481f",
+  "numTotalTestSuites": 8,
+  "numPassedTestSuites": 8,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 27,
+  "numPassedTests": 27,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791437806351,
+  "success": true,
+  "testFiles": [
+    {
+      "name": "<repo>/apps/desktop/src/canvas/connection-actions.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV4 connection interaction boundary rejects View, self, missing and existing destinations",
+          "status": "passed",
+          "durationMs": 12.516200000000026,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary keeps selected connection and unrelated geometry stable on policy update",
+          "status": "passed",
+          "durationMs": 3.0898000000001957,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary derives a newly created Handoff destination from the live editor edge",
+          "status": "passed",
+          "durationMs": 3.345399999999927,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary persists deletion before recording the reversible editor transition",
+          "status": "passed",
+          "durationMs": 10.2650000000001,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary refuses connection deletion in View mode without calling persistence",
+          "status": "passed",
+          "durationMs": 6.14689999999996,
+          "failureMessages": []
+        },
+        {
+          "name": "EV4 connection interaction boundary reconciles undo and redo using authoritative persisted connection ids",
+          "status": "passed",
+          "durationMs": 6.103199999999788,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/connection-cancel-command.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas connection Escape ownership cancels a toolbar-owned connection gesture (dragging=false) without changing saved structure",
+          "status": "passed",
+          "durationMs": 10.589099999999917,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas connection Escape ownership cancels a toolbar-owned connection gesture (dragging=true) without changing saved structure",
+          "status": "passed",
+          "durationMs": 1.4842999999998483,
+          "failureMessages": []
+        },
+        {
+          "name": "Canvas connection Escape ownership leaves idle Escape to its existing owner and does not steal editable input",
+          "status": "passed",
+          "durationMs": 1.0996999999999844,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/editor-store.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 granular editor state keeps the owning project on nodes created from a genuinely empty Canvas",
+          "status": "passed",
+          "durationMs": 13.417099999999664,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state runtime ticks never notify structural subscribers or replace geometry",
+          "status": "passed",
+          "durationMs": 1.4295000000001892,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state drag has one undo step, stable unrelated node data and stable edges",
+          "status": "passed",
+          "durationMs": 5.121299999999792,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state View denies structural gestures, selection stays separate and stale selection is pruned",
+          "status": "passed",
+          "durationMs": 2.7575999999999112,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state clears every transient connection field on cancel and mode change",
+          "status": "passed",
+          "durationMs": 2.2479000000002998,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state releasing a gesture after Undo cannot resurrect a discarded structural snapshot",
+          "status": "passed",
+          "durationMs": 2.7851000000000568,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state makes the first in-progress drag undoable before pointer release",
+          "status": "passed",
+          "durationMs": 7.556300000000192,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state does not split one pointer hold when a session flush occurs between updates",
+          "status": "passed",
+          "durationMs": 6.367499999999836,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state keeps settings and structural operations performed during a gesture on release",
+          "status": "passed",
+          "durationMs": 2.785699999999906,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state orders connection creation and deletion in the same undo/redo timeline as structure",
+          "status": "passed",
+          "durationMs": 4.418500000000222,
+          "failureMessages": []
+        },
+        {
+          "name": "EV3 granular editor state reconciles recreated connections with their persisted replacement id",
+          "status": "passed",
+          "durationMs": 4.554299999999785,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/command-registry.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "single command foundation finds the structured AI CLI Run without presenting Terminal as an executor",
+          "status": "passed",
+          "durationMs": 8.88650000000007,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation routes structural redo through the same registry without stealing editor undo",
+          "status": "passed",
+          "durationMs": 1.3772000000000162,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation uses aliases and settings metadata to find the same executable command",
+          "status": "passed",
+          "durationMs": 3.9980999999999085,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation does not execute disabled, missing or duplicate commands",
+          "status": "passed",
+          "durationMs": 4.156700000000001,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation respects editor ownership and modifiers for shortcuts",
+          "status": "passed",
+          "durationMs": 3.533999999999992,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation normalizes the Space key for context-aware Quick Look",
+          "status": "passed",
+          "durationMs": 1.0027000000000044,
+          "failureMessages": []
+        },
+        {
+          "name": "single command foundation provides bounded deterministic initials without an avatar",
+          "status": "passed",
+          "durationMs": 0.9812999999999192,
+          "failureMessages": []
+        }
+      ]
+    }
+  ]
+}

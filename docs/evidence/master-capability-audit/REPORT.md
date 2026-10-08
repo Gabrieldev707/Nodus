@@ -1,20 +1,22 @@
-# Nodus master capability audit — closure
+# Nodus master capability audit — R2 closure
 
-MASTER_CAPABILITY_AUDIT_STATUS = PARTIAL. Independent local audit/fixes/regression completed; remote/fresh-machine qualification remains blocked or unvalidated. This is not EV16, release approval or EV14 performance certification.
+MASTER_CAPABILITY_AUDIT_STATUS = PARTIAL. The reposted request matches the original. Current baseline 81cab055ebd9b6eb53b22dbf73a030269085ae77; two additional bounded fixes, twelve across R1/R2. No EV16 or EV14 certification.
 
-Baseline 4278375ed1bad0c89629153693f44830d8d36cf0; branch codex/nodus-brand-integration. Ten bounded fixes, 621/624 passed, 0 failed, 3 live skips. Product typecheck/lint/isolated build/native restart passed. Earlier timeout attempts remain as contradictory environment evidence; unchanged closure EV8/EV9 case passed in 29.216s against its original 30s bound.
+## Current result
 
-## Counts and interpretation
+Real official Codex native dispatch completed exit 0 in 45.2s and returned AUDIT_CODEX_R2_OK plus a factual README line. Requested gpt-5.6-sol / low / read-only / deny; project-only profile and one-request Nodus authorization. Effective model was not separately reported. Run recovered after restart. This is one tiny read task, not full working-project generation. Natural-language answer is in the log; imported Result contains deterministic execution facts.
 
-{"PASS":220,"NOT_VALIDATED":116,"PARTIAL":129,"BLOCKED_BY_AUTH":25,"NOT_IMPLEMENTED":85,"BLOCKED_BY_CONFIG":15,"BLOCKED_BY_ENVIRONMENT":1,"DEFERRED_BY_DESIGN":3}
+Canvas toolbar Escape and stale Diagram Inspector were reproduced and fixed. Native pointer pan/zoom/selection/multiselect, Diagram shapes/document arrow/resize/undo, shared draft and real PTY resize/exit qualified. Terminal mode con changed 33x192 -> 25x129 at native 1000x720. EN/PT, three themes and reduced motion qualified on targeted v8 surfaces.
 
-594 granular requirements were inventoried and classified; PASS count is not a count of complete features. NOT_VALIDATED rows explicitly preserve untested behavior rather than awarding code-only green. Status details and evidence limits: [matrix](MASTER_CAPABILITY_MATRIX.md), [status](AUDIT_STATUS.json), [fixes](ISSUES.md).
+## Validation
 
-## Validation scope
+R2 broad: 627 total, 623 PASS, 1 original EV8/EV9 timeout, 3 live SKIP (156 files). Unchanged isolated retake: 2 PASS / 0 FAIL, original 30s case passed at 26.480s; AttachConsole helper warnings remain in raw local log. Broad status stays PARTIAL, not a combined green result. New focused ownership suite: 27 PASS. Typecheck, lint 147 files/zero diagnostics and isolated v8 build/package PASS. Evidence: evidence/R2_REGRESSION_SUMMARY.json. Frozen protocol unchanged.
 
-Named native cases used public headed DOM, pointer and keyboard on an isolated normal RC profile and disposable local project. No project/database seeding or product IPC shortcuts. Separate fresh normal profile proved empty startup, unconfigured Connections and Library project gating; full chooser flow blocked because native OS automation is unavailable. CDP/Playwright is support transport, not a Nodus feature. Second executable retained one main window. All audit-owned PTYs were stopped. EN/PT, Pure Light/Graphite/True Black, real narrow 962x642 viewport, keyboard/focus and emulated reduced motion were tested on targeted surfaces, not every possible state.
+## Counts
 
-No current API key was available. The prior revoked secret was never recovered or reused. No provider password/cookie/token read; password input snapshots suppressed. No current live connection qualified. Current live CLI/model/quota execution not repeated; historical Runs do not qualify current account configuration. Sources and captured Results stayed untrusted context requiring explicit authorization. No remote writes, paid purchases or personal avatar publication.
+{"PASS":249,"NOT_VALIDATED":84,"PARTIAL":131,"BLOCKED_BY_AUTH":25,"NOT_IMPLEMENTED":85,"BLOCKED_BY_CONFIG":16,"BLOCKED_BY_ENVIRONMENT":1,"DEFERRED_BY_DESIGN":3}
+
+594 granular requirements classified, not 594 complete features. Each qualification has exact evidence and limits in [matrix](MASTER_CAPABILITY_MATRIX.md). Original R1 closure is retained in [REPORT_R1.md](REPORT_R1.md).
 
 ## Usability scores
 
@@ -56,40 +58,41 @@ Ordinal reviewer scores 1=poor, 3=usable with guidance, 5=clear self-guided work
 |Error recovery|3|
 |Consistency|3|
 
+
 ## Critical product questions
 
-1. Can reliably open a local project, compose primitives, inspect files, edit saved Notes/Diagram, explicitly select context, review/authorize Shell, see logs/Result and continue in Conversation. Qualified details and limits are in the matrix.
+1. Reliable qualified local work: project primitives, Files, saved Notes/Diagram, explicit Sources/Handoff, Shell and one authenticated official Codex read-only Run, owned log/Result, continuation and restart. See exact matrix scopes.
 
-2. Current provider login/session/chat, live LLM Builder quality, exhaustive Canvas/Diagram/Notes interactions, avatar uploads, OS delivery and current CLI effective model/effort are not newly proven.
+2. Provider website chat/auth continuity, full project generation, effective CLI telemetry, exhaustive Canvas/Diagram/Notes/avatar/OS/release behaviors and live Builder intelligence remain unproven.
 
-3. Builder live free-model requests need a new protected key/endpoint; optional local Composer needs a configured bounded endpoint. Missing Google/GitHub connectors are not solved by config.
+3. New protected free-model Builder key/endpoint and optional Composer endpoint; current Claude Code CLI is unavailable. Configuration does not create absent remote connectors.
 
-4. Provider-owned ChatGPT/Claude/Gemini website login/send/receive needs human official login. It does not enable absent Nodus Drive/Gmail/Calendar/GitHub APIs.
+4. Provider-owned ChatGPT/Claude/Gemini human login/CAPTCHA/MFA. CLI auth already worked in the single current Codex run; it does not authenticate Nodus embedded websites.
 
-5. Ten confirmed bounded defects were fixed. No remaining row is claimed BROKEN without reproduction; partial clarity issues and unvalidated states remain. Earlier environment-sensitive regression timeout is retained although closure passed.
+5. Twelve reproduced bounded defects fixed (two R2). No newly confirmed unfixed functional BROKEN row. Broad regression still has a timing failure despite a passing unchanged isolated retake; raw failure remains evidence.
 
-6. Remote Google/GitHub/Notion/search connectors, automated deep research, voice, cloud account/sync, semantic diagram layout, full reference asset packs and signed/public installation/update pipeline are absent or deliberately deferred.
+6. Real Google/GitHub/Notion/search connectors, voice/cloud sync, automated deep research, semantic Diagram layout and public signed distribution remain absent or deferred. Agent natural-language answer is not part of current deterministic Result import.
 
-7. Already present: local Result-to-Conversation continuation, immutable historical context, research finding schemas, diagram manual align/distribute, conservative Builder/Library composition, remote Builder consent/secure-storage boundaries. Presence is not live qualification.
+7. Existing but previously underqualified: real Codex structured dispatch, project-only profile selection, documented Diagram relationships, pointer resize/undo, shared Diagram drafts, Canvas pan/zoom/multiselect, real PTY resize/exit. R1 second-instance/failed Result/notification/next-Handoff mapping omissions corrected from actual evidence.
 
-8. Not established for a fresh user. Empty startup gives next actions, but native chooser blocked full fresh dogfood. Learned local use succeeds with explicit context/ownership knowledge; advanced setup still requires product internals.
+8. Fresh-user normal development is still not established: native folder chooser automation blocks full fresh-profile qualification. Advanced use required product knowledge. Do not infer first-use success from a learned isolated profile.
 
-9. Mostly for the qualified local loop: talk/local capture -> explicit Handoff review -> authorized Shell -> inline Result -> explicit next context. Live remote account continuity remains partial.
+9. Mostly continuous for the qualified local reviewed workflow. Live Codex completion stays visible and recovers; agent answer currently requires opening the log. Natural-language remote chat continuity remains partial.
 
-10. Local Git is real. Remote connector cards are still absent runtimes; provider website isolation/fallback and remote Builder transport boundaries exist but no current live connection was qualified.
+10. Official Codex CLI execution is now current live evidence. Product remote connector cards remain missing runtimes; website providers and remote Builder were not authenticated/configured during this round.
 
-11. Deterministic Builder is useful as conservative library composition: six required ideas preview, ecommerce maps to generic Web App. Live-model quality is unknown without the comparative benchmark, not inferred from preview screenshots.
+11. Builder deterministic six-idea previews and conservative library composition are qualified. Generic ecommerce depth is partial. Live free-model comparative quality benchmark remains blocked by a new protected credential.
 
-12. Highest value: (1) qualified real provider loop, (2) comparative live Builder, (3) fresh-user project-to-development completion, (4) Run-specific changed-file truth, (5) one real explicitly scoped connector.
+12. Highest-value gaps: real provider continuity; explicit answer transfer plus causal file-change truth; comparative live Builder quality; full fresh-user project completion; one explicitly scoped real remote connector.
 
 ## Top ten remaining gaps
 
 1. Qualify provider-owned login/send/receive and honest session identity; requires human official login.
 2. Configure a new protected free-model Builder key, then compare at least ten fixed prompts; no revoked-key reuse.
 3. Complete fresh-profile folder opening and full development dogfood with native chooser access.
-4. Distinguish Run-caused changed files from preexisting workspace changes; design baseline semantics before implementation.
+4. Run-specific changed-file attribution and explicit bounded natural-language agent-answer transfer; current import is a deterministic status summary.
 5. Implement one real remote connector under separately approved API/OAuth scope.
-6. Qualify current Codex/Claude CLI model/effort/auth/quota through bounded UI execution.
+6. Qualify effective CLI model/effort telemetry, Claude CLI setup, official continuation and full working-project execution; current tiny Codex read run is qualified.
 7. Improve generic ecommerce/frontend plans using evidence from a live comparative benchmark.
 8. Finish specialized Diagram geometry/semantic layout and Notes executable checklist qualification.
 9. Complete screen reader/OS notifications/taskbar/clean-machine release checks.
@@ -113,31 +116,31 @@ Ordinal reviewer scores 1=poor, 3=usable with guidance, 5=clear self-guided work
 ```json
 {
   "MASTER_CAPABILITY_AUDIT_STATUS": "PARTIAL",
-  "BASELINE_COMMIT": "4278375ed1bad0c89629153693f44830d8d36cf0",
-  "FINAL_COMMIT": "See PUBLICATION.json (written after commit; outside the commit to avoid circular hash)",
+  "BASELINE_COMMIT": "81cab055ebd9b6eb53b22dbf73a030269085ae77",
+  "FINAL_COMMIT": "See local PUBLICATION.json, written after commit to avoid circular hash",
   "BRANCH": "codex/nodus-brand-integration",
-  "PUSH_RESULT": "See PUBLICATION.json",
+  "PUSH_RESULT": "See local PUBLICATION.json",
   "TOTAL_CAPABILITIES_AUDITED": 594,
-  "PASS_COUNT": 220,
-  "PARTIAL_COUNT": 129,
-  "BLOCKED_BY_CONFIG_COUNT": 15,
+  "PASS_COUNT": 249,
+  "PARTIAL_COUNT": 131,
+  "BLOCKED_BY_CONFIG_COUNT": 16,
   "BLOCKED_BY_AUTH_COUNT": 25,
   "BLOCKED_BY_ENVIRONMENT_COUNT": 1,
   "BROKEN_COUNT": 0,
   "NOT_IMPLEMENTED_COUNT": 85,
-  "NOT_VALIDATED_COUNT": 116,
+  "NOT_VALIDATED_COUNT": 84,
   "DEFERRED_COUNT": 3,
-  "CORE_WORKFLOW_STATUS": "PASS for qualified explicit local Shell loop; live development intelligence remains NOT_VALIDATED",
+  "CORE_WORKFLOW_STATUS": "PASS for bounded explicit Shell and real Codex read-only dispatch/Result/restart. Full generated-project and remote website loop NOT_VALIDATED.",
   "CANVAS_STATUS": "PARTIAL",
   "CONVERSATION_LOCAL_STATUS": "PASS for qualified local message/draft/Result and review loop",
   "CONVERSATION_REMOTE_STATUS": "BLOCKED_BY_AUTH",
   "HANDOFF_STATUS": "PASS for explicit immutable local capture/review; exhaustive edge cases PARTIAL",
-  "RUN_STATUS": "PASS for qualified Shell success/failure/Stop/restart; live CLI NOT_VALIDATED",
-  "RESULT_STATUS": "PARTIAL: provenance/continuation PASS, causal changed-files attribution not proven",
+  "RUN_STATUS": "PASS for Shell states and one live official Codex read-only completion/restart; Claude CLI BLOCKED_BY_CONFIG; effective model telemetry PARTIAL.",
+  "RESULT_STATUS": "PARTIAL: deterministic import/dedup PASS; no causal changed-file baseline or natural-language agent-answer import.",
   "TERMINAL_STATUS": "PASS for qualified interactive PTY/isolation/capacity/denial/recovery; exhaustive terminal behavior PARTIAL",
   "FILES_STATUS": "PASS for qualified read/diff/tree/scope; other edge cases NOT_VALIDATED",
   "NOTES_STATUS": "PARTIAL",
-  "DIAGRAM_STATUS": "PARTIAL: bounded diamond fix PASS; semantic layout NOT_IMPLEMENTED",
+  "DIAGRAM_STATUS": "PARTIAL: three shapes/document arrow/resize/undo/recovery and current Inspector qualified; other shape tools/semantic layout unqualified or absent.",
   "BROWSER_STATUS": "PASS for explicit local origin/capture/Source; authenticated external providers NOT_VALIDATED",
   "BUILDER_DETERMINISTIC_STATUS": "PASS for six bounded idea previews and existing Path application; ecommerce specialist depth PARTIAL",
   "BUILDER_LLM_STATUS": "BLOCKED_BY_CONFIG",
@@ -169,7 +172,7 @@ Ordinal reviewer scores 1=poor, 3=usable with guidance, 5=clear self-guided work
   "LOCALIZATION_STATUS": "PARTIAL: EN/PT and Unicode targeted; controlled title/warning fixes; raw technical labels remain",
   "VOICE_STATUS": "NOT_IMPLEMENTED",
   "COMPLETION_REVIEW_STATUS": "PARTIAL: manual Result/validation review; no separate review agent",
-  "SECURITY_STATUS": "PASS for selected publication secret scan, 498 frozen hashes and qualified scope/ownership regression; not general penetration certification",
+  "SECURITY_STATUS": "PASS for selected publication guard and 498 frozen hashes; broad timing failure retained, not general security certification",
   "PACKAGING_STATUS": "PASS for internal unsigned Windows directory native startup",
   "INSTALLER_STATUS": "DEFERRED_BY_DESIGN",
   "SIGNING_STATUS": "NOT_IMPLEMENTED",
@@ -177,13 +180,13 @@ Ordinal reviewer scores 1=poor, 3=usable with guidance, 5=clear self-guided work
   "FRESH_PROFILE_DOGFOOD_STATUS": "PARTIAL / BLOCKED_BY_ENVIRONMENT at native folder chooser",
   "CONNECTED_PROFILE_DOGFOOD_STATUS": "BLOCKED_BY_AUTH for provider websites; remote GitHub/Google NOT_IMPLEMENTED",
   "BUILDER_INTELLIGENCE_DOGFOOD_STATUS": "PARTIAL: deterministic previews done; comparative live LLM BLOCKED_BY_CONFIG",
-  "ACTUAL_LIVE_CONNECTIONS": "NONE qualified in this audit. Protected Builder credential absent; revoked prior chat key not recovered.",
+  "ACTUAL_LIVE_CONNECTIONS": "One current authenticated official Codex CLI execution qualified. No provider website session or remote Builder API connection qualified.",
   "PROVEN_CAPABILITIES": "PROVEN_CAPABILITIES.md",
   "NEEDS_VALIDATION": "NEEDS_VALIDATION.md",
   "BLOCKED_CAPABILITIES": "BLOCKED_CAPABILITIES.md",
   "ACTUALLY_MISSING": "ACTUALLY_MISSING.md",
-  "BUGS_FOUND": 10,
-  "BUGS_FIXED": 10,
+  "BUGS_FOUND": 12,
+  "BUGS_FIXED": 12,
   "BUGS_OPEN": "No confirmed unfixed functional defect classified BROKEN; seven clarity/qualification findings remain in ISSUES.md",
   "USABILITY_BEFORE": "Known defects: reordered Result, transient permission error, lost stopped output, clipped diamond labels, raw capacity errors, untranslated owned titles and connector ambiguity.",
   "USABILITY_AFTER": "Observed local loop stays in Conversation, explicit review/authorization, honest failed/interrupted Result, retained output, bounded labels and persistent denial feedback. Broader first-use/live experience remains partial.",
@@ -191,13 +194,21 @@ Ordinal reviewer scores 1=poor, 3=usable with guidance, 5=clear self-guided work
   "NODUS_CENTER_OF_WORKFLOW": "MOSTLY for local Shell loop; PARTIALLY across remote services",
   "NODUS_TOLD_USER_WHAT_TO_DO_NEXT": "PARTIALLY",
   "TESTS": {
-    "status": "PASS",
-    "total": 624,
-    "passed": 621,
-    "failed": 0,
-    "skipped": 3,
-    "files": 155,
-    "previous": "Earlier broad run 612 passed/1 timeout/3 skipped; unchanged isolated retake repeated. Closure unchanged test passed at 29.216s against original 30s bound. Earlier evidence retained; no EV14 protocol or original test timeout changed.",
+    "status": "PARTIAL",
+    "broad": {
+      "total": 627,
+      "passed": 623,
+      "failed": 1,
+      "skipped": 3,
+      "files": 156
+    },
+    "unchangedIsolatedRetake": {
+      "passed": 2,
+      "failed": 0,
+      "success": true,
+      "durationMs": 26480.2923
+    },
+    "limitation": "Broad R2 had one original 30s EV8/EV9 timeout and follow-on EBUSY cleanup. Unchanged isolated two tests passed; AttachConsole helper warnings retained. Do not collapse these runs into a wholly green broad run. No frozen EV14 protocol/test timeout changed.",
     "skippedTests": [
       "Gate 4 live Codex roundtrip turns an explicit Handoff into a deterministic persisted RunResult through the official CLI",
       "Gate 5 live explicit conversation bridge transfers an explicit selection through real Codex and renders observable result text",
@@ -205,11 +216,11 @@ Ordinal reviewer scores 1=poor, 3=usable with guidance, 5=clear self-guided work
     ]
   },
   "TYPECHECK": "PASS",
-  "LINT": "PASS: 146 files, 0 diagnostics",
-  "BUILD": "PASS: isolated v6 package, existing large-chunk warning",
-  "SECRET_SCAN": "PASS: selected changed sources/tests and public audit evidence; high-confidence patterns, no matches. See evidence/PUBLICATION_CHECKS.json.",
-  "HEADED_UI_VALIDATION": "PASS for named qualified cases; observer failures preserved and do not qualify failed steps",
-  "RESTART_VALIDATION": "PASS for qualified normal recovery, including final three Run states/History/notifications",
+  "LINT": "PASS: 147 files, 0 diagnostics",
+  "BUILD": "PASS: isolated v8 package; existing large-chunk warning",
+  "SECRET_SCAN": "PASS: selected R2 sources/tests and sanitized evidence; zero high-confidence matches. evidence/R2_PUBLICATION_CHECKS.json",
+  "HEADED_UI_VALIDATION": "PASS only for named fulfilled assertions; failed observers and before-fix failures retained.",
+  "RESTART_VALIDATION": "PASS for v8 startup/Diagram/shared draft and current completed Codex Run recovery.",
   "EV14_STATUS": "BLOCKED_BY_BENCHMARK_ENVIRONMENT",
   "EV14_FREEZE": "PRESERVED: 498 hashes, no protocol changes",
   "EV16_STATUS": "NOT_STARTED",
@@ -217,9 +228,9 @@ Ordinal reviewer scores 1=poor, 3=usable with guidance, 5=clear self-guided work
     "Qualify provider-owned login/send/receive and honest session identity; requires human official login.",
     "Configure a new protected free-model Builder key, then compare at least ten fixed prompts; no revoked-key reuse.",
     "Complete fresh-profile folder opening and full development dogfood with native chooser access.",
-    "Distinguish Run-caused changed files from preexisting workspace changes; design baseline semantics before implementation.",
+    "Run-specific changed-file attribution and explicit bounded natural-language agent-answer transfer; current import is a deterministic status summary.",
     "Implement one real remote connector under separately approved API/OAuth scope.",
-    "Qualify current Codex/Claude CLI model/effort/auth/quota through bounded UI execution.",
+    "Qualify effective CLI model/effort telemetry, Claude CLI setup, official continuation and full working-project execution; current tiny Codex read run is qualified.",
     "Improve generic ecommerce/frontend plans using evidence from a live comparative benchmark.",
     "Finish specialized Diagram geometry/semantic layout and Notes executable checklist qualification.",
     "Complete screen reader/OS notifications/taskbar/clean-machine release checks.",
@@ -237,16 +248,12 @@ Ordinal reviewer scores 1=poor, 3=usable with guidance, 5=clear self-guided work
     "15 Library previews and conservative deterministic Builder composition",
     "Existing permission/IPC boundaries with broad green controlled regression"
   ],
-  "SOURCE_FIXES_COMMIT": "bfe1447e86e95d7ab26224837474fc10857e98ef"
+  "SOURCE_FIXES_COMMIT": "bfe1447e86e95d7ab26224837474fc10857e98ef",
+  "PREVIOUS_PUBLICATION_COMMIT": "81cab055ebd9b6eb53b22dbf73a030269085ae77",
+  "BUGS_FIXED_THIS_ROUND": 2
 }
 ```
 
-## Evidence and publication
+## Boundaries and publication
 
-Full UI DOM traces and PNGs remain in the local review package. Repository evidence contains sanitized assertion/action/test summaries and source pointers; it excludes profiles, credentials, personal images, fixture files, installers, caches and full unrelated historical project details. Evidence repo/ paths resolve from repository root. Publication commit/upstream result is recorded after commit in local PUBLICATION.json; repository report intentionally avoids a circular final-commit claim. EV14 frozen output was never rebuilt in place; all 498 hashes verified. Fifty preexisting untracked EV14 files remain outside this publication.
-
-
-
-
-
-Recorded UI support evidence: 817 fulfilled/controller operations across 76 headed observation cases, including 27 observer failures preserved. These are automation operations/retakes, not a measured human-user-study or 27 product defects. Case status and fulfilled assertions limit each qualification.
+No current Builder credential, provider website auth or full fresh chooser flow. Never recovered the revoked key or read passwords/cookies. Public evidence contains sanitized assertions and PNG hash receipts; full native DOM/log/screenshots/profile/fixture and unrelated historical content stay local. Native public DOM/pointer/keyboard only, no product IPC/database state seeding. Fifty preexisting untracked EV14 files excluded. All 498 frozen hashes are checked by final guard. Publication commit/upstream recorded after commit in local PUBLICATION.json.

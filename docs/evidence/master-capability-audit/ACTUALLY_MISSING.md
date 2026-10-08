@@ -1,6 +1,6 @@
-# ACTUALLY_MISSING
+# ACTUALLY_MISSING — R2
 
-Absence is asserted only where runtime/adapter/release/source inventory provides direct evidence. See dependency groups below; no major capability was invented during this audit.
+Only exactly qualified behaviors are proven. Auth, configuration, missing runtimes and untested states remain distinct.
 
 - CAP-17-010 · C Conversation remote · ChatGPT · account identity? — NOT_IMPLEMENTED / E0. Nodus adapter explicitly reports no qualified remote identity and no structured attachment support. Website-owned features are separate. Evidence: repo/apps/desktop/electron/shared/conversation-provider.ts; repo/apps/desktop/electron/main/provider-focus-runtime.ts; repo/apps/desktop/electron/main/provider-external-runtime.ts
 - CAP-17-013 · C Conversation remote · ChatGPT · attachment support? — NOT_IMPLEMENTED / E0. Nodus adapter explicitly reports no qualified remote identity and no structured attachment support. Website-owned features are separate. Evidence: repo/apps/desktop/electron/shared/conversation-provider.ts; repo/apps/desktop/electron/main/provider-focus-runtime.ts; repo/apps/desktop/electron/main/provider-external-runtime.ts

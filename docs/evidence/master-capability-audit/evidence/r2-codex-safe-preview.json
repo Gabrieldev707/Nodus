@@ -1,0 +1,88 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "c033822090fdb31de34a1a6762cc0ddba69308b1555c4c6f85a827a08ff9ef81",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T05:55:56.122Z",
+      "value": "read-only",
+      "op": "select",
+      "selector": ".conversation-execution-review select[aria-label=\"Sandbox do perfil\"]",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "INPUT",
+        "focusLabel": "Modelo do perfil"
+      }
+    },
+    {
+      "at": "2026-10-08T05:55:56.461Z",
+      "value": "deny",
+      "op": "select",
+      "selector": ".conversation-execution-review select[aria-label=\"Permissões do perfil\"]",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "INPUT",
+        "focusLabel": "Modelo do perfil"
+      }
+    },
+    {
+      "at": "2026-10-08T05:55:56.910Z",
+      "selector": ".conversation-execution-review .profile-editor button:text-is(\"Salvar perfil\")",
+      "op": "click",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:55:57.457Z",
+      "selector": ".conversation-execution-review button:text-is(\"Ver prévia do Handoff\")",
+      "op": "click",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BODY",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:55:57.749Z",
+      "op": "snapshot",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BODY",
+        "focusLabel": null
+      }
+    }
+  ]
+}

@@ -8,8 +8,14 @@ import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 import type { Command } from '../navigation/command-registry.js'
 import { useEditor, useEditorSlice } from './EditorContext.js'
 import { getCanvasFlow } from './canvas-flow.js'
+import type { CanvasEditor } from './editor-store.js'
 import { vacantNodePosition, alignItems, assignFrame, createFrame, distributeItems, moveItems, removeItems, type Alignment } from './structure-commands.js'
 
+export function connectionCancelCommand(editor: CanvasEditor): Command {
+  return { id: 'canvas.cancel-connect', title: `${t('ui.cancel_19766e')} · ${t('ui.connect_1a2303')}`, scope: 'Canvas', shortcut: 'escape',
+    enabled: () => { const state = editor.store.getState(); return state.mode === 'EDIT' && (state.connectMode || state.connectDragging) },
+    run: () => editor.clearConnection() }
+}
 const types: readonly NodeType[] = ['CONVERSATION', 'TERMINAL', 'NOTE', 'DIAGRAM', 'FILES', 'BROWSER']
 const activeStatuses = new Set(['CREATED', 'ACTIVE', 'IDLE', 'STARTING', 'RUNNING', 'SUSPENDED', 'STOPPING'])
 export const CanvasTools = memo(function CanvasTools({ projectId, onCommands, flush, onToggleInspector }: { projectId: string; onCommands: (commands: Command[]) => void; flush: () => Promise<void>; onToggleInspector?: () => void }) {
@@ -39,6 +45,7 @@ export const CanvasTools = memo(function CanvasTools({ projectId, onCommands, fl
       } catch { editor.store.setState({ error: t("ui.could_not_verify_process_state_nothing_was_removed_203920") }) }
     }
     const result: Command[] = [
+      connectionCancelCommand(editor),
       { id: 'canvas.view', title: t("ui.canvas_view_mode_ecb9b4"), scope: 'Canvas', shortcut: 'v', run: () => editor.setMode('VIEW') },
       { id: 'canvas.edit', title: t("ui.canvas_edit_mode_446710"), scope: 'Canvas', shortcut: 'e', run: () => editor.setMode('EDIT') },
       { id: 'canvas.fit', title: t("ui.fit_canvas_09f433"), scope: 'Canvas', shortcut: 'f', run: () => getCanvasFlow(editor)?.fitView({ padding: .22, duration: 0 }) },

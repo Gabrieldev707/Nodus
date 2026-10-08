@@ -1,0 +1,25 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "810e617f98f66a304a3bc3aeed52e2b0c8fa6a3b9d69353327e0a7dbb8f3be0b",
+  "status": "FAIL_OBSERVATION",
+  "error": "Error: Authoritative DOM timestamps are out of order: [\"2026-10-08T00:13:13.491Z\",\"2026-10-08T01:01:03.128Z\"]",
+  "trace": [
+    {
+      "at": "2026-10-08T06:11:01.662Z",
+      "op": "assertContains",
+      "text": "NODUS RUN RESULT",
+      "selector": ".conversation-focus__history",
+      "surfaceMetrics": {
+        "innerWidth": 1800,
+        "innerHeight": 1020,
+        "outerWidth": 1815,
+        "outerHeight": 1028,
+        "rootScrollWidth": 1800,
+        "rootClientWidth": 1800,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "ecaacfba1c944b8815ec25f66fc425b8e81e4c47f81e9d081b3fdb6838702bce",
+  "status": "FAIL_OBSERVATION",
+  "error": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.canvas-inspector').filter({ hasText: 'AUDIT_RECTANGLE_R2_DRAFT' }) to be visible\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T06:02:49.629Z",
+      "name": "66-r2-diagram-inspector-current",
+      "op": "screenshot",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T06:02:49.982Z",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")",
+      "op": "click",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Voltar ao Canvas"
+      }
+    },
+    {
+      "at": "2026-10-08T06:02:50.222Z",
+      "selector": ".diagram-element--rectangle",
+      "op": "click",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2_SAVED — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T06:02:50.307Z",
+      "role": "textbox",
+      "value": "AUDIT_RECTANGLE_R2_DRAFT — ação",
+      "op": "fill",
+      "name": "Texto do elemento selecionado",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "INPUT",
+        "focusLabel": "Texto do elemento selecionado"
+      }
+    },
+    {
+      "at": "2026-10-08T06:02:50.595Z",
+      "selector": ".diagram-focus [data-action=\"diagram.back\"]",
+      "op": "click",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    }
+  ]
+}
