@@ -191,6 +191,6 @@ export class GitHubService {
     const { projectId, objectId } = githubSourceSchema.parse(input)
     const object = this.objects.get(objectId)
     if (!object || object.account !== this.account?.login || this.state !== 'CONNECTED') throw new Error('GitHub context expired; refresh before capturing')
-    return this.dependencies.createSource({ projectId, type: 'WEB_SOURCE', origin: 'browser', locator: { url: object.url, reference: object.objectId }, metadata: { service: 'github', account: object.account, repository: object.repository, objectType: object.kind, objectId: object.objectId, retrievedAt: object.retrievedAt, captureMethod: 'EXPLICIT_GITHUB_SOURCE' }, content: object.content, selected: false })
+    return this.dependencies.createSource({ projectId, type: 'WEB_SOURCE', origin: 'browser', locator: { url: object.url, reference: object.objectId }, metadata: { title: object.title, service: 'github', account: object.account, repository: object.repository, objectType: object.kind, objectId: object.objectId, retrievedAt: object.retrievedAt, captureMethod: 'EXPLICIT_GITHUB_SOURCE' }, content: object.content, selected: false })
   }
 }

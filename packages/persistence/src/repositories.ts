@@ -624,6 +624,10 @@ export class HandoffRepository {
       .orderBy(asc(handoffContextItems.ordinal), asc(handoffContextItems.id)).all()
   }
 
+  listContextReferences(handoffId: string): Pick<HandoffContextItem, 'source'>[] {
+    return this.db.select({ source: handoffContextItems.source }).from(handoffContextItems).where(eq(handoffContextItems.handoffId, handoffId)).all()
+  }
+
   listContextMetrics(handoffId: string): Pick<HandoffContextItem, 'type' | 'characters' | 'bytes' | 'estimatedTokens'>[] {
     return this.db.select({ type: handoffContextItems.type, characters: handoffContextItems.characters,
       bytes: handoffContextItems.bytes, estimatedTokens: handoffContextItems.estimatedTokens })

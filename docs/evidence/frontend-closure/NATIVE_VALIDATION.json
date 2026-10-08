@@ -1,0 +1,807 @@
+{
+  "status": "PASS_WITH_STATED_LIMITS",
+  "platform": "Windows",
+  "headedPackagedElectron": true,
+  "finalPackage": "package-v6",
+  "publicDOMPointerKeyboardOnly": true,
+  "isolatedFreshProfile": true,
+  "returningProfile": "Consistent read-only backup of previously used RC dogfood DB; no credentials copied",
+  "supportDatabaseMutation": false,
+  "fresh": {
+    "firstUse": "PASS",
+    "partialResume": true,
+    "completion": true,
+    "settingsRerun": true,
+    "skip": true,
+    "finalRestart": {
+      "status": "PASS",
+      "package": "package-v6",
+      "skipSurvivesRestart": true,
+      "localProfilePreserved": true,
+      "settingsReentry": true,
+      "sourceEmptyState": true,
+      "usageZeroOperationalUnknownCost": true,
+      "noSyntheticProject": true,
+      "noNewExecutions": true,
+      "nativePicker": "NOT_AUTOMATED; supported no-project path was tested"
+    }
+  },
+  "returning": {
+    "status": "PASS",
+    "package": "package-v6",
+    "onboardingNoUnexpectedReappearance": true,
+    "runs": 20,
+    "conversationSpaces": 10,
+    "sources": 32,
+    "gitHubSources": 2,
+    "compactRealTitles": true,
+    "sourceFiltersFirstViewport": true,
+    "captureControlsPreserved": true,
+    "settingsKeyboardEnter": true,
+    "readyStartsExistingConversation": true,
+    "newExecution": 0,
+    "focusExit": "Observed .focus-mode__back control; English label Back to Canvas"
+  },
+  "readyBuilder": {
+    "status": "PASS",
+    "publicReadyAction": true,
+    "guidedBuilderOnly": true,
+    "noRemoteRequest": true,
+    "noExecution": true
+  },
+  "history": {
+    "status": "PASS",
+    "sourceCount": 32,
+    "types": [
+      [
+        "FILE",
+        2
+      ],
+      [
+        "WEB_SOURCE",
+        5
+      ],
+      [
+        "RUN_RESULT",
+        15
+      ]
+    ],
+    "runs": 20,
+    "results": 20,
+    "provenance": true,
+    "explicitLocalHandoff": true,
+    "explicitConversation": true,
+    "removeActiveContext": true,
+    "newExecutions": 0,
+    "focusExit": "Return to Canvas"
+  },
+  "gitHubSources": {
+    "status": "PASS",
+    "realPreviouslyCapturedSources": 2,
+    "externalTrust": true,
+    "unselected": true,
+    "provenance": true,
+    "newLogin": false
+  },
+  "usage": {
+    "status": "PASS",
+    "rows": [
+      {
+        "project": "ALL",
+        "executor": "ALL",
+        "runs": 20,
+        "unknownCost": true
+      },
+      {
+        "project": "ALL",
+        "executor": "codex",
+        "runs": 12,
+        "unknownCost": true
+      },
+      {
+        "project": "ALL",
+        "executor": "shell",
+        "runs": 8,
+        "unknownCost": true
+      },
+      {
+        "project": "CURRENT",
+        "executor": "ALL",
+        "runs": 8,
+        "unknownCost": true
+      }
+    ]
+  },
+  "durableCounts": {
+    "status": "PASS",
+    "counts": {
+      "projects": 3,
+      "runs": 20,
+      "run_results": 20,
+      "sources": 32,
+      "nodes": 54,
+      "handoffs": 52
+    },
+    "executors": [
+      {
+        "executor": "codex",
+        "n": 12
+      },
+      {
+        "executor": "shell",
+        "n": 8
+      }
+    ],
+    "githubSources": [
+      {
+        "trust": "UNTRUSTED_DATA",
+        "selected": 0
+      },
+      {
+        "trust": "UNTRUSTED_DATA",
+        "selected": 0
+      }
+    ],
+    "integrity": "ok",
+    "method": "Read-only corroboration of consistent SQLite backup of existing RC dogfood data; new local review Handoffs only; no DB mutation by support scripts; no new executions"
+  },
+  "modalStress": {
+    "status": "PASS",
+    "intermittentBaselineFreezeReproduced": false,
+    "rows": [
+      {
+        "name": "Profile 1",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          198.39999389648438,
+          0,
+          198.39999389648438,
+          0
+        ],
+        "keyboard": {
+          "down": 198.39999389648438,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Settings 1",
+        "critical": false,
+        "hasScroll": false,
+        "scroll": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "keyboard": {
+          "down": 0,
+          "up": 0
+        },
+        "scrollbar": "NOT_REQUIRED",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Appearance 1",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          312,
+          0,
+          312,
+          0
+        ],
+        "keyboard": {
+          "down": 312,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Permission 1",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          73.5999984741211,
+          0,
+          73.5999984741211,
+          0
+        ],
+        "keyboard": {
+          "down": 73.5999984741211,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Library 1",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          37.599998474121094,
+          0,
+          37.599998474121094,
+          0
+        ],
+        "keyboard": {
+          "down": 37.599998474121094,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Builder 1",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          384.79998779296875,
+          0,
+          384.79998779296875,
+          0
+        ],
+        "keyboard": {
+          "down": 384.79998779296875,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Profile 2",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          198.39999389648438,
+          0,
+          198.39999389648438,
+          0
+        ],
+        "keyboard": {
+          "down": 198.39999389648438,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Settings 2",
+        "critical": false,
+        "hasScroll": false,
+        "scroll": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "keyboard": {
+          "down": 0,
+          "up": 0
+        },
+        "scrollbar": "NOT_REQUIRED",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Appearance 2",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          312,
+          0,
+          312,
+          0
+        ],
+        "keyboard": {
+          "down": 312,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "X"
+      },
+      {
+        "name": "Permission 2",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          73.5999984741211,
+          0,
+          73.5999984741211,
+          0
+        ],
+        "keyboard": {
+          "down": 73.5999984741211,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Library 2",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          37.599998474121094,
+          0,
+          37.599998474121094,
+          0
+        ],
+        "keyboard": {
+          "down": 37.599998474121094,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Builder 2",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          384.79998779296875,
+          0,
+          384.79998779296875,
+          0
+        ],
+        "keyboard": {
+          "down": 384.79998779296875,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Profile 3",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          198.39999389648438,
+          0,
+          198.39999389648438,
+          0
+        ],
+        "keyboard": {
+          "down": 198.39999389648438,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Settings 3",
+        "critical": false,
+        "hasScroll": false,
+        "scroll": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "keyboard": {
+          "down": 0,
+          "up": 0
+        },
+        "scrollbar": "NOT_REQUIRED",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Appearance 3",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          312,
+          0,
+          312,
+          0
+        ],
+        "keyboard": {
+          "down": 312,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Permission 3",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          73.5999984741211,
+          0,
+          73.5999984741211,
+          0
+        ],
+        "keyboard": {
+          "down": 73.5999984741211,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Library 3",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          37.599998474121094,
+          0,
+          37.599998474121094,
+          0
+        ],
+        "keyboard": {
+          "down": 37.599998474121094,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Builder 3",
+        "critical": false,
+        "hasScroll": true,
+        "scroll": [
+          384.79998779296875,
+          0,
+          384.79998779296875,
+          0
+        ],
+        "keyboard": {
+          "down": 384.79998779296875,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": null,
+        "backdropClosed": true,
+        "dismiss": "Escape"
+      }
+    ],
+    "trackpad": "NOT_PHYSICALLY_TESTED"
+  },
+  "handoffStress": {
+    "status": "PASS",
+    "rows": [
+      {
+        "name": "Handoff 1",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          32.79999923706055,
+          0,
+          32.79999923706055,
+          0
+        ],
+        "keyboard": {
+          "down": 32.79999923706055,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Handoff 2",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          32.79999923706055,
+          0,
+          32.79999923706055,
+          0
+        ],
+        "keyboard": {
+          "down": 32.79999923706055,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      },
+      {
+        "name": "Handoff 3",
+        "critical": true,
+        "hasScroll": true,
+        "scroll": [
+          32.79999923706055,
+          0,
+          32.79999923706055,
+          0
+        ],
+        "keyboard": {
+          "down": 32.79999923706055,
+          "up": 0
+        },
+        "scrollbar": "PASS",
+        "headerFixed": true,
+        "backgroundPreserved": true,
+        "focusContained": true,
+        "backdropProtected": true,
+        "backdropClosed": null,
+        "dismiss": "Escape"
+      }
+    ],
+    "dispatches": 0
+  },
+  "connectionManagement": {
+    "status": "PASS",
+    "rows": [
+      {
+        "cycle": 1,
+        "wheel": [
+          1095.199951171875,
+          0,
+          1095.199951171875,
+          0
+        ],
+        "keyboard": 677.5999755859375,
+        "scrollbar": "PASS",
+        "inlineToggle": true,
+        "authenticationStarted": false,
+        "modalNotInvented": true
+      },
+      {
+        "cycle": 2,
+        "wheel": [
+          1095.199951171875,
+          0,
+          1095.199951171875,
+          0
+        ],
+        "keyboard": 677.5999755859375,
+        "scrollbar": "PASS",
+        "inlineToggle": true,
+        "authenticationStarted": false,
+        "modalNotInvented": true
+      },
+      {
+        "cycle": 3,
+        "wheel": [
+          1095.199951171875,
+          0,
+          1095.199951171875,
+          0
+        ],
+        "keyboard": 677.5999755859375,
+        "scrollbar": "PASS",
+        "inlineToggle": true,
+        "authenticationStarted": false,
+        "modalNotInvented": true
+      }
+    ],
+    "implementation": "Existing inline management, no modal backdrop or Escape behavior claimed"
+  },
+  "themes": {
+    "status": "PASS",
+    "rows": [
+      {
+        "locale": "en",
+        "tone": "Pure Light",
+        "nativeWindow": "960x640",
+        "historySources": true,
+        "usageRuns": 20,
+        "unknownCost": true,
+        "onboarding": true,
+        "dialogFocus": true,
+        "rootOverflow": false,
+        "reducedMotion": "EMULATED",
+        "computedBackground": "rgb(255, 255, 255)"
+      },
+      {
+        "locale": "en",
+        "tone": "Graphite",
+        "nativeWindow": "960x640",
+        "historySources": true,
+        "usageRuns": 20,
+        "unknownCost": true,
+        "onboarding": true,
+        "dialogFocus": true,
+        "rootOverflow": false,
+        "reducedMotion": "EMULATED",
+        "computedBackground": "rgb(24, 24, 24)"
+      },
+      {
+        "locale": "en",
+        "tone": "True Black",
+        "nativeWindow": "960x640",
+        "historySources": true,
+        "usageRuns": 20,
+        "unknownCost": true,
+        "onboarding": true,
+        "dialogFocus": true,
+        "rootOverflow": false,
+        "reducedMotion": "EMULATED",
+        "computedBackground": "rgb(0, 0, 0)"
+      },
+      {
+        "locale": "pt-BR",
+        "tone": "Pure Light",
+        "nativeWindow": "960x640",
+        "historySources": true,
+        "usageRuns": 20,
+        "unknownCost": true,
+        "onboarding": true,
+        "dialogFocus": true,
+        "rootOverflow": false,
+        "reducedMotion": "EMULATED",
+        "computedBackground": "rgb(255, 255, 255)"
+      },
+      {
+        "locale": "pt-BR",
+        "tone": "Graphite",
+        "nativeWindow": "960x640",
+        "historySources": true,
+        "usageRuns": 20,
+        "unknownCost": true,
+        "onboarding": true,
+        "dialogFocus": true,
+        "rootOverflow": false,
+        "reducedMotion": "EMULATED",
+        "computedBackground": "rgb(24, 24, 24)"
+      },
+      {
+        "locale": "pt-BR",
+        "tone": "True Black",
+        "nativeWindow": "960x640",
+        "historySources": true,
+        "usageRuns": 20,
+        "unknownCost": true,
+        "onboarding": true,
+        "dialogFocus": true,
+        "rootOverflow": false,
+        "reducedMotion": "EMULATED",
+        "computedBackground": "rgb(0, 0, 0)"
+      }
+    ],
+    "wholeProduct": [
+      "Connections",
+      "GitHub",
+      "Library",
+      "History",
+      "Usage",
+      "Conversation existing focus dogfood"
+    ],
+    "physicalTrackpad": "NOT_PHYSICALLY_TESTED"
+  },
+  "accessibility": {
+    "status": "PASS_TARGETED",
+    "rows": [
+      {
+        "name": "Profile",
+        "Tab": 10,
+        "ShiftTab": 10,
+        "enter": false,
+        "escape": true,
+        "restored": true
+      },
+      {
+        "name": "Settings",
+        "Tab": 10,
+        "ShiftTab": 10,
+        "enter": true,
+        "escape": false,
+        "restored": true
+      },
+      {
+        "name": "Permission",
+        "Tab": 10,
+        "ShiftTab": 10,
+        "enter": false,
+        "escape": true,
+        "restored": true
+      }
+    ],
+    "iconButtonsNamed": true,
+    "reducedMotion": "EMULATED_IN_THEME_MATRIX",
+    "fullCertification": false,
+    "rootOverflow": false
+  },
+  "nestedFocus": {
+    "status": "PASS",
+    "narrowInspectorOwnershipPreservedAfterFocus": true,
+    "sidebarInertWhileInspectorDrawerOpen": true,
+    "sidebarRestoredAfterClosingInspector": true,
+    "architectureChanged": false
+  },
+  "nativeFolderPicker": "NOT_AUTOMATED; retained existing production picker; supported no-project first-use path exercised",
+  "physicalTrackpad": "NOT_PHYSICALLY_TESTED",
+  "originalIntermittentFreeze": "NOT_REPRODUCED_IN_OBSERVED_CYCLES",
+  "privacy": "Screenshots, profile DB, avatar, raw Source contents, user/account identities, tokens, private paths and full public-UI trace remain local and are excluded from this commit"
+}

@@ -36,7 +36,11 @@ export interface RunUsageSummary {
   readonly durationMs: number
   readonly executors: readonly string[]
 }
+export interface UsageActivity {
+  readonly id:string; readonly projectId:string; readonly projectName:string; readonly kind:'RUN'|'CONVERSATION'; readonly createdAt:string; readonly provider:string|null; readonly executor:string|null; readonly status:string; readonly durationMs:number|null; readonly cost:{ readonly kind:'KNOWN_COST'|'ESTIMATED_COST'|'UNKNOWN_COST'|'NO_COST'; readonly amount:number|null; readonly currency:string|null }; readonly tokens:number|null
+}
 export interface UsageSnapshot {
+  readonly activity?:readonly UsageActivity[]
   readonly sampledAt: string
   readonly metricsAvailable: boolean
   readonly sessions: readonly UsageSession[]

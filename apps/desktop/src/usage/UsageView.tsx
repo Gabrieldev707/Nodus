@@ -1,3 +1,5 @@
+import { OperationalUsage } from './OperationalUsage.js'
+import '../onboarding/frontend-closure.css'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { ContextUsageTotals, UsageSnapshot } from '@nodus/domain'
@@ -39,8 +41,10 @@ export function UsageView({ onCanvas, projectId }: { readonly onCanvas: () => vo
   const context = useMemo(() => snapshot?.context.filter(row => scope === 'ALL' || row.projectId === scope) ?? [], [snapshot, scope])
   const projects = useMemo(() => snapshot?.context.map(row => ({ id: row.projectId, name: row.projectName })) ?? [], [snapshot])
   return <section className="usage-view" aria-label={t("ui.local_usage_2ab94d")}>
-    <div className="usage-toolbar"><span><CircleGauge size={17} />{t("ui.local_measurements_62cb6a")}</span><label>{t("ui.project_985959")}<select value={scope} onChange={event => setScope(event.target.value)}><option value="ALL">{t("ui.all_projects_4b8727")}</option>{projects.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label><Button variant="ghost" onClick={onCanvas} type="button"><ArrowLeft size={14} />{t("ui.back_to_canvas_7fd47e")}</Button></div>
+    <div className="usage-toolbar"><span><CircleGauge size={17} />{t("ui.local_measurements_62cb6a")}</span><label>{t("ui.project_985959")}<select aria-label={t("ui.project_985959")} value={scope} onChange={event => setScope(event.target.value)}><option value="ALL">{t("ui.all_projects_4b8727")}</option>{projects.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}</select></label><Button variant="ghost" onClick={onCanvas} type="button"><ArrowLeft size={14} />{t("ui.back_to_canvas_7fd47e")}</Button></div>
     {error ? <p role="alert" className="inspector-error">{error}</p> : null}
+    {snapshot ? <OperationalUsage rows={snapshot.activity ?? []} project={scope} /> : null}
+    <p>{t("fc.resourcesHelp")}</p>
     <section aria-labelledby="process-heading">
       <h2 id="process-heading">{t("ui.managed_processes_b38c87")}</h2>
       <p>{t("ui.root_terminal_and_browser_renderer_processes_only_child_proc_7254ea")}</p>
@@ -61,7 +65,7 @@ export function UsageView({ onCanvas, projectId }: { readonly onCanvas: () => vo
       <h2 id="runs-heading">{t("ui.run_history_addf32")}</h2>
       <p>{t("ui.exact_local_lifecycle_counts_and_observed_duration_from_pers_259ee1")}</p>
       <div className="usage-table-scroll"><table className="usage-table"><thead><tr><th scope="col">{t("ui.project_executors_0d1006")}</th><th scope="col">{t("ui.total_c9b3c3")}</th><th scope="col">{t("ui.active_923406")}</th><th scope="col">{t("ui.completed_22a970")}</th><th scope="col">{t("ui.failed_031a8f")}</th><th scope="col">{t("ui.interrupted_132d12")}</th><th scope="col">{t("ui.observed_duration_c61ae0")}</th></tr></thead><tbody>
-        {runs.map(row => <tr key={row.projectId}><th scope="row">{row.projectName}<span className="usage-detail">{row.executors.join(', ') || 'No executor history'}</span></th><td>{row.total}</td><td>{row.active}</td><td>{row.completed}</td><td>{row.failed}</td><td>{row.interrupted}</td><td>{duration(row.durationMs)}</td></tr>)}
+        {runs.map(row => <tr key={row.projectId}><th scope="row">{row.projectName}<span className="usage-detail">{row.executors.join(', ') || t('fc.noExecutor')}</span></th><td>{row.total}</td><td>{row.active}</td><td>{row.completed}</td><td>{row.failed}</td><td>{row.interrupted}</td><td>{duration(row.durationMs)}</td></tr>)}
         {!runs.length ? <tr><td colSpan={7}>{t("ui.no_run_history_in_this_scope_f08016")}</td></tr> : null}
       </tbody></table></div>
       <details className="usage-method"><summary>{t("ui.run_measurement_notes_70c7b0")}</summary><p>{t("ui.active_duration_ends_at_the_sample_timestamp_completed_faile_2ab1fd")}</p></details>

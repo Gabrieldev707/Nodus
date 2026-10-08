@@ -1,3 +1,5 @@
+import { OnboardingDialog } from './onboarding/OnboardingDialog.js'
+import { shouldOfferSetup, setupUpdate } from './onboarding/setup-model.js'
 import { Button } from './appearance/Button.js'
 import { StartupSurface } from './appearance/StartupSurface.js'
 import { t, useLocale } from './i18n/i18n.js'
@@ -44,6 +46,8 @@ export function App() {
 
   const navigation = useNavigation()
   const appearance = useAppearance()
+  const [setupOpen,setSetupOpen]=useState(false),setupObserved=useRef(false)
+  useEffect(()=>{if(navigation.snapshot&&!setupObserved.current){setupObserved.current=true;setSetupOpen(shouldOfferSetup(navigation.snapshot.preferences,navigation.snapshot.projects.length))}},[navigation.snapshot])
   const [canvasCommands, setCanvasCommands] = useState<Command[]>([])
   const latestNavigation = useRef(navigation)
   latestNavigation.current = navigation
@@ -101,6 +105,14 @@ export function App() {
     await navigation.selectProject(opened.id)
     setView('canvas')
   }
+  const startConversation = async (projectId:string,sourceId?:string) => {
+    if(!window.nodus)return
+    if(sourceId) { await window.nodus.context.setSourceSelected(projectId,sourceId,true);window.dispatchEvent(new CustomEvent('nodus:sources-changed',{detail:{projectId}})) }
+    await navigation.flush();if(!await navigation.selectProject(projectId))throw Error('Project unavailable')
+    const snapshot=await window.nodus.canvas.snapshot(projectId);let node=snapshot.nodes.find(n=>n.type==='CONVERSATION')
+    if(!node){node=await window.nodus.canvas.createNode({projectId,type:'CONVERSATION',position:{x:0,y:Math.max(0,...snapshot.nodes.map(n=>n.position.y+n.size.height))+80},size:{width:360,height:260}});window.dispatchEvent(new CustomEvent('nodus:canvas-persisted',{detail:{projectId}}))}
+    setView('canvas');setRevealNode({projectId,id:node.id,request:Date.now(),focus:true})
+  }
   const openExecuteWith = (request?: ExecuteWithSource) => {
     if (!project) return
     setExecuteRequest(request ?? { source: { kind: 'PROJECT', id: project.id }, instruction: '', label: project.name })
@@ -131,6 +143,7 @@ export function App() {
     { id: 'view.notifications', title: t("ui.notifications_788011"), scope: 'Global', description: t("ui.unread_work_outcomes_and_action_required_events_4f490b"), aliases: ['alerts', 'center'], run: () => setDialog('notifications') },
     { id: 'view.permissions', title: t("ui.permission_center_30c38b"), scope: 'Global', description: t("ui.pending_requests_recent_decisions_and_scoped_policies_06e204"), aliases: ['allow', 'deny', 'security'], run: () => { setPermissionHighlight(null); setDialog('permissions') } },
     { id: 'sidebar.toggle', title: collapsed ? t("labels.product_7") : t("labels.product_8"), scope: 'Global', enabled: () => !narrow, run: () => navigation.preferences({ collapsed: !collapsed }) },
+    { id: 'settings.setup', title:t('fc.setupAgain'), scope:'Global', run:async()=>{if(await navigation.preferences({setup:setupUpdate('IN_PROGRESS',0)}))setSetupOpen(true)} },
     { id: 'settings.history', title: t("ui.history_capture_ae638a"), scope: 'Global', description: t("ui.off_ask_or_always_for_explicit_eligible_local_activity_a6ab40"), run: () => setDialog('history-settings') },
     { id: 'view.history', title: t("ui.history_0e7696"), scope: 'Global', description: t("ui.explicit_captured_transcripts_and_new_continuation_context_dd73ab"), run: () => setView('history') },
     { id: 'view.library', title: t("ui.library_dc20b3"), scope: 'Global', description: t("ui.versioned_blueprints_and_recipes_works_offline_d3058e"), run: () => setView('library') },
@@ -227,13 +240,14 @@ export function App() {
         <div className="navigation-content" inert={navigation.busy}>
           {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace visible={view === 'canvas'} key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode?.projectId === project.id ? revealNode : null} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>{t("ui.open_a_project_c4c61e")}</strong><span>{t("ui.a_local_folder_becomes_your_workspace_bc7afc")}</span><Button variant="ghost" type="button" onClick={() => execute('project.open')}>{t("ui.open_project_folder_703864")}</Button></section> : null}
           {view === 'library' ? <LibraryView projectId={project?.id ?? null} onUse={blueprint => setBuilder({ blueprint })} onCanvas={() => setView('canvas')} /> : null}
-          {view === 'history' ? <HistoryView projects={navigation.snapshot?.projects ?? []} currentProjectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
+          {view === 'history' ? <HistoryView projects={navigation.snapshot?.projects ?? []} currentProjectId={project?.id ?? null} onCanvas={() => setView('canvas')} onSourceConversation={startConversation} /> : null}
           {view === 'usage' ? <UsageView projectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}
           {view === 'integrations' ? <ConnectionsView onGitHub={() => setView('github')} onCanvas={() => setView('canvas')} onPermissions={() => setDialog('permissions')} /> : null}
           {view === 'github' ? <GitHubView project={project} onCanvas={() => setView('canvas')} onConnections={() => setView('integrations')} /> : null}
         </div>
       </section>
     </main>
+    {setupOpen&&navigation.snapshot ? <OnboardingDialog preferences={navigation.snapshot.preferences} project={project} onSave={navigation.preferences} onOpenProject={openProject} onClose={()=>setSetupOpen(false)} onReady={action=>{if(action==='project')void openProject().catch(()=>setActionError(t('fc.saveFailed')));else if(project){if(action==='conversation')void startConversation(project.id).catch(()=>setActionError(t('fc.saveFailed')));else setBuilder({blueprint:null})}}}/> : null}
     {dialog === 'history-settings' ? <NavigationDialog size="M" family="history" title={t("ui.history_capture_settings_47e2ea")} onClose={close} onBack={backToSettings}><CapturePolicyControl /></NavigationDialog> : null}
     {builder && project ? <StartBuilder projectId={project.id} initialBlueprint={builder.blueprint} beforePreview={navigation.flush} onApplied={async path => { window.dispatchEvent(new CustomEvent('nodus:canvas-persisted', { detail: { projectId: project.id, createdPathId: path.id } })); setView('canvas') }} onClose={() => setBuilder(null)} /> : null}
     {dialog === 'appearance' ? <AppearanceSettings settings={appearance.settings} onChange={appearance.update} error={appearance.error} onClose={close} onBack={backToSettings} onSearch={() => { setSettingsOrigin(false); setDialog('settings-search') }} /> : null}

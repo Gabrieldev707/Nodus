@@ -1,4 +1,5 @@
 import { registerArchiveIpc } from './archive-ipc.js'
+import { registerFrontendClosureIpc } from './frontend-closure-ipc.js'
 import { registerLibraryIpc } from './library-ipc.js'
 import { BuilderRemoteService } from './builder-remote-service.js'
 import { builderRemoteStorage } from './builder-remote-storage.js'
@@ -105,6 +106,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
   flushBeforeClose = requestClose
   const trusted = (event: IpcMainInvokeEvent) => event.sender === window.webContents && event.senderFrame === window.webContents.mainFrame
   disposeLibraryIpc?.()
+  ipcMain.removeHandler('nodus:frontend:tools'); ipcMain.removeHandler('nodus:frontend:relations'); ipcMain.removeHandler('nodus:frontend:source-handoff'); ipcMain.removeHandler('nodus:frontend:history')
+  registerFrontendClosureIpc(ipcMain, requireCore(), event => trusted(event as IpcMainInvokeEvent))
   disposeLibraryIpc = registerLibraryIpc(ipcMain, requireCore().library, event => trusted(event as IpcMainInvokeEvent))
   disposeBuilderRemoteIpc?.()
   const builderRemote = new BuilderRemoteService({ ...builderRemoteStorage(app.getPath('userData')), fetch, validateProject: id => { if (!requireCore().repositories.projects.get(id)) throw new Error('Builder project not found') } })

@@ -165,6 +165,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     listHandoffs: (projectId) => repositories.handoffs.listByProject(projectId),
     contextMetrics: (handoffId) => repositories.handoffs.listContextMetrics(handoffId),
     listRuns: (projectId) => repositories.runs.listByProject(projectId),
+    runMetadata: projectId => repositories.runs.listByProject(projectId),
+    listConversations: projectId => repositories.nodes.listByProject(projectId).filter(node=>node.type==='CONVERSATION').map(node=>({id:node.id,provider:typeof node.configuration['providerId']==='string'?node.configuration['providerId']:null,createdAt:node.createdAt})),
     sampler: options.processMetrics ?? new WindowsProcessMetrics(), logicalCpuCount: availableParallelism(),
   })
   const terminalLogRoot = options.terminal?.logRoot ?? join(dirname(options.databasePath), 'terminal-logs')

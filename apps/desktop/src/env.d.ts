@@ -1,4 +1,6 @@
 /// <reference types="vite/client" />
+import type { SetupTool, SourceRelation, HistoryRecord } from '../electron/shared/frontend-closure.js'
+import type { SourceService } from '@nodus/orchestration'
 import type { WorkspaceFileView, WorkspaceFileDiff } from '@nodus/orchestration'
 
 import type { CapturePolicy, ArchiveCaptureInput, ArchiveCaptureResult, ArchiveQuery, CapturedTranscript, ArchiveEntryView, ArchiveSelectionInput } from '@nodus/domain'
@@ -138,6 +140,12 @@ declare global {
       }
       readonly navigation: { snapshot(): Promise<NavigationSnapshot>; command(input: NavigationCommand): Promise<NavigationResult>; onFlush(flush: () => Promise<void>, onCancel: () => void): () => void }
       readonly appearance: { apply(theme: 'light' | 'graphite' | 'true-black'): Promise<void>; localePreference(): Promise<'en' | 'pt-BR' | 'system'>; saveLocalePreference(value: 'en' | 'pt-BR' | 'system'): Promise<void> }
+      readonly frontend: {
+        history(projectId:string):Promise<HistoryRecord[]>
+        tools():Promise<SetupTool[]>
+        relations(projectId:string,sourceId:string):Promise<SourceRelation[]>
+        sourceHandoff(projectId:string,sourceId:string,instruction:string):ReturnType<SourceService['createSnapshotHandoff']>
+      }
       readonly usage: { snapshot(): Promise<UsageSnapshot> }
       readonly environment: {
         snapshot(projectId: string): Promise<EnvironmentSnapshot>
