@@ -4,14 +4,14 @@
 .github-view h3,.connections-view h3,.connections-view h4,.github-view h4 { margin:0; }
 .github-view > header p,.connections-view > header p { margin:6px 0 0; max-width:76ch; color:var(--text-secondary); }
 .github-view :is(h3,h4) svg,.connections-view :is(h3,h4) svg { width:20px; height:20px; flex:none; }
-.github-overview { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:16px; align-items:start; margin-bottom:20px; }
+.github-overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:stretch; margin-bottom:20px; }
 .github-overview .library-card { min-width:0; padding:18px; gap:12px; }
 .github-account-card header,.github-project-card header,.connection-integration header,.connections-providers header { align-items:flex-start; gap:12px; }
 .github-account-card h3,.github-project-card h3 { display:flex; align-items:center; gap:8px; font-size:14px; }
 .connection-status { display:inline-flex; align-items:center; flex:none; padding:3px 8px; border:1px solid var(--border); border-radius:999px; background:var(--background); color:var(--text-secondary); font-size:11px; line-height:1.5; }
 .connection-status[data-connected="true"] { color:var(--running); border-color:color-mix(in srgb,var(--running) 35%,var(--border)); }
 .github-account-identity { gap:12px; }
-.github-account-identity img { width:44px; height:44px; }
+.github-account-identity img { width:64px; height:64px; }
 .github-account-identity span { color:var(--text-secondary); font-size:12px; }
 .github-account-card .github-actions,.github-management .ui-button { justify-self:start; align-self:flex-start; }
 .github-management { padding-top:12px; border-top:1px solid var(--border); }
