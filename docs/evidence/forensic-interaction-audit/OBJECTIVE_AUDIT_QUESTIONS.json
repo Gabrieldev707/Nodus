@@ -1,0 +1,2418 @@
+[
+  {
+    "id": "Q001",
+    "domain": "Conversation",
+    "question": "What is normal Send implemented as?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "Creating an unselected CONVERSATION_SELECTION Source with LOCAL_USER_MESSAGE metadata."
+  },
+  {
+    "id": "Q002",
+    "domain": "Conversation",
+    "question": "Does Send request an assistant reply?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "No provider or LLM request exists on this Send path."
+  },
+  {
+    "id": "Q003",
+    "domain": "Conversation",
+    "question": "Does choosing ChatGPT change Send into an API request?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "No; it changes association metadata and provider controls."
+  },
+  {
+    "id": "Q004",
+    "domain": "Conversation",
+    "question": "Does normal Send create a Run?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "No; direct core observation had zero Run delta."
+  },
+  {
+    "id": "Q005",
+    "domain": "Conversation",
+    "question": "Does normal Send spawn a PTY?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "No; zero live PTYs after the audited message operation."
+  },
+  {
+    "id": "Q006",
+    "domain": "Conversation",
+    "question": "Where does local user text enter the timeline?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "timeline filters Sources by conversationNodeId and LOCAL_USER_MESSAGE."
+  },
+  {
+    "id": "Q007",
+    "domain": "Conversation",
+    "question": "Is Conversation a Result timeline as well as a message container?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "It combines local message Sources, provenance-related Runs and Result Sources."
+  },
+  {
+    "id": "Q008",
+    "domain": "Conversation",
+    "question": "Is this a provider-owned full conversation history?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E01/E02/R01",
+    "answer": "Local timeline owns no synchronized remote message history."
+  },
+  {
+    "id": "Q009",
+    "domain": "Conversation",
+    "question": "Is ordinary Send visually indistinguishable from provider chat?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E02/R01",
+    "answer": "Current headed comparison was blocked; code supplies explicit local-status labels."
+  },
+  {
+    "id": "Q010",
+    "domain": "Conversation",
+    "question": "Can preparing one historical message automatically select every prior message?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "The button copies only that message payload into the composer."
+  },
+  {
+    "id": "Q011",
+    "domain": "Conversation",
+    "question": "Can Ctrl+Enter send?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "The textarea key handler calls sendMessage for Ctrl or Meta plus Enter."
+  },
+  {
+    "id": "Q012",
+    "domain": "Conversation",
+    "question": "Is Enter alone a Send shortcut?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/R01",
+    "answer": "That handler does not send for unmodified Enter."
+  },
+  {
+    "id": "Q013",
+    "domain": "Local messages and drafts",
+    "question": "Is there a separate local Message table on the Send path?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "No; the Source record is the local message representation."
+  },
+  {
+    "id": "Q014",
+    "domain": "Local messages and drafts",
+    "question": "Is a sent message selected for context by default?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "selected is false."
+  },
+  {
+    "id": "Q015",
+    "domain": "Local messages and drafts",
+    "question": "Does sending clear the same composer text after persistence?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "It clears only if current selection still equals the submitted text."
+  },
+  {
+    "id": "Q016",
+    "domain": "Local messages and drafts",
+    "question": "Is a double Send guarded while saving?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "The sending ref guards concurrent Send invocation."
+  },
+  {
+    "id": "Q017",
+    "domain": "Local messages and drafts",
+    "question": "Are draft provider, selection, instruction and destination stored together?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "They are fields of WorkSession visual conversationDrafts."
+  },
+  {
+    "id": "Q018",
+    "domain": "Local messages and drafts",
+    "question": "What is the draft selection text limit?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "100000 characters in the WorkSession schema and composer."
+  },
+  {
+    "id": "Q019",
+    "domain": "Local messages and drafts",
+    "question": "What is the draft instruction limit?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "10000 characters in the WorkSession visual schema."
+  },
+  {
+    "id": "Q020",
+    "domain": "Local messages and drafts",
+    "question": "What is the total visual-state serialization limit?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "500000 characters in the Session visual schema."
+  },
+  {
+    "id": "Q021",
+    "domain": "Local messages and drafts",
+    "question": "Does WorkSession include a provider conversation UUID?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E01/E02/E17",
+    "answer": "Its visual draft has a provider label and local node key, not an official provider conversation ID."
+  },
+  {
+    "id": "Q022",
+    "domain": "Local messages and drafts",
+    "question": "Does changing project preserve this composer in visible runtime?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E02/E17",
+    "answer": "No current UI navigation trace; schema and save service exist."
+  },
+  {
+    "id": "Q023",
+    "domain": "Local messages and drafts",
+    "question": "Does a persisted local message survive clean core restart?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E17",
+    "answer": "The observed five Sources survived restart with no duplicate Result import."
+  },
+  {
+    "id": "Q024",
+    "domain": "Local messages and drafts",
+    "question": "Does a draft survive Electron restart in this audit?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E02/E17",
+    "answer": "Only the clean core restart was exercised."
+  },
+  {
+    "id": "Q025",
+    "domain": "Context inclusion",
+    "question": "What does Conversation propose include first?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "The explicit selectedText excerpt at ordinal zero."
+  },
+  {
+    "id": "Q026",
+    "domain": "Context inclusion",
+    "question": "Does propose include unchosen globally selected Sources?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "No; it passes explicit sourceIds, including an empty array."
+  },
+  {
+    "id": "Q027",
+    "domain": "Context inclusion",
+    "question": "Does Project execution use global Source selection?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "Yes; previewRun for PROJECT compiles Sources without an explicit ID list."
+  },
+  {
+    "id": "Q028",
+    "domain": "Context inclusion",
+    "question": "Does Handoff execution recompute current file Sources?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "It loads the captured Handoff snapshot instead."
+  },
+  {
+    "id": "Q029",
+    "domain": "Context inclusion",
+    "question": "Is a previous Result implicitly context after returning?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "No; the returned Source is selected false."
+  },
+  {
+    "id": "Q030",
+    "domain": "Context inclusion",
+    "question": "What does Use Result do in the composer?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "Adds its Source ID to local contextIds; it does not paste narrative or dispatch."
+  },
+  {
+    "id": "Q031",
+    "domain": "Context inclusion",
+    "question": "Are Notes included automatically in Conversation propose?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "Only if represented by explicitly chosen Sources."
+  },
+  {
+    "id": "Q032",
+    "domain": "Context inclusion",
+    "question": "Are all project files serialized automatically?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "No; the explicit context selection determines serialization."
+  },
+  {
+    "id": "Q033",
+    "domain": "Context inclusion",
+    "question": "Can an executor read workspace files beyond the snapshot?",
+    "classification": "PARTIAL",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "CLI tools retain their workspace/sandbox capabilities; inclusion is not filesystem access control."
+  },
+  {
+    "id": "Q034",
+    "domain": "Context inclusion",
+    "question": "Is remote provider history included by Conversation propose?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "There is no provider history extraction mechanism on this path."
+  },
+  {
+    "id": "Q035",
+    "domain": "Context inclusion",
+    "question": "Is a Run log automatically included with a Result Source?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "No; formatRunResult omits log bytes."
+  },
+  {
+    "id": "Q036",
+    "domain": "Context inclusion",
+    "question": "Does a Note-origin execution include the saved Note?",
+    "classification": "PROVEN",
+    "evidence": "E02/E03/E04/E12/R01",
+    "answer": "previewRun inserts it unless the selected compilation already includes that Note."
+  },
+  {
+    "id": "Q037",
+    "domain": "Compiler and tokens",
+    "question": "What is the default token estimator?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "ceil(JavaScript string length divided by four), per content item."
+  },
+  {
+    "id": "Q038",
+    "domain": "Compiler and tokens",
+    "question": "Is it a model tokenizer?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "No; it is a character heuristic."
+  },
+  {
+    "id": "Q039",
+    "domain": "Compiler and tokens",
+    "question": "Does the displayed metric count provenance serialization?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "No; content metrics exclude generated type/source headers."
+  },
+  {
+    "id": "Q040",
+    "domain": "Compiler and tokens",
+    "question": "What is the content byte hard limit?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "10000000 bytes, rejected rather than silently truncated."
+  },
+  {
+    "id": "Q041",
+    "domain": "Compiler and tokens",
+    "question": "Is serialized context also byte bounded?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "Yes, including provenance, at 10000000 bytes."
+  },
+  {
+    "id": "Q042",
+    "domain": "Compiler and tokens",
+    "question": "Are excluded items serialized?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "No; included false items are filtered out."
+  },
+  {
+    "id": "Q043",
+    "domain": "Compiler and tokens",
+    "question": "How is included context ordered?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "By ascending ordinal."
+  },
+  {
+    "id": "Q044",
+    "domain": "Compiler and tokens",
+    "question": "Are duplicate included ordinals allowed?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "No; compile throws."
+  },
+  {
+    "id": "Q045",
+    "domain": "Compiler and tokens",
+    "question": "Are duplicate included item IDs allowed?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "No; compile throws."
+  },
+  {
+    "id": "Q046",
+    "domain": "Compiler and tokens",
+    "question": "Is equal text under different IDs deduplicated?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "No; the runtime accepted two identical 1000-character contents."
+  },
+  {
+    "id": "Q047",
+    "domain": "Compiler and tokens",
+    "question": "What was the avoidable duplication in that fixture?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "1000 bytes and 250 estimated content tokens."
+  },
+  {
+    "id": "Q048",
+    "domain": "Compiler and tokens",
+    "question": "Does compilation summarize using an LLM?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "No; it validates, measures, hashes and serializes deterministic content."
+  },
+  {
+    "id": "Q049",
+    "domain": "Compiler and tokens",
+    "question": "Is context copied verbatim inside compiled serialization?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "Yes; compilation retains included content after capture sanitization."
+  },
+  {
+    "id": "Q050",
+    "domain": "Compiler and tokens",
+    "question": "Are actual CLI input tokens equal to context estimates?",
+    "classification": "PROVEN",
+    "evidence": "E03/E04/E12/R01",
+    "answer": "No; the observed CLI reported 38715 input tokens independently of the much smaller local snapshot."
+  },
+  {
+    "id": "Q051",
+    "domain": "Long Conversation behavior",
+    "question": "Does message count alone increase the implicit executor snapshot?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "No full history is included by propose; last-excerpt fixture remained 25 content tokens at every tested count."
+  },
+  {
+    "id": "Q052",
+    "domain": "Long Conversation behavior",
+    "question": "What did one-message no-Source fixture estimate?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "25 content tokens; 43 serialization-character tokens."
+  },
+  {
+    "id": "Q053",
+    "domain": "Long Conversation behavior",
+    "question": "What did ten-message no-Source fixture estimate?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "25 for the last excerpt; 250 only for explicitly selecting all synthetic messages."
+  },
+  {
+    "id": "Q054",
+    "domain": "Long Conversation behavior",
+    "question": "What did fifty-message no-Source fixture estimate?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "25 for the last excerpt; 1250 only for explicit all-history compilation."
+  },
+  {
+    "id": "Q055",
+    "domain": "Long Conversation behavior",
+    "question": "What did hundred-message no-Source fixture estimate?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "25 for the last excerpt; 2500 only for explicit all-history compilation."
+  },
+  {
+    "id": "Q056",
+    "domain": "Long Conversation behavior",
+    "question": "Was a two-hundred-message compiler fixture safe?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "It completed locally; last excerpt 25, explicit synthetic history 5000 estimated tokens."
+  },
+  {
+    "id": "Q057",
+    "domain": "Long Conversation behavior",
+    "question": "Were those compiler scenarios actual rendered long histories?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "No; controlled deterministic fixture, explicitly labeled separate from UI."
+  },
+  {
+    "id": "Q058",
+    "domain": "Long Conversation behavior",
+    "question": "Is the Conversation history list virtualized in this component?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "No; events.map mounts the complete returned event list."
+  },
+  {
+    "id": "Q059",
+    "domain": "Long Conversation behavior",
+    "question": "Does timeline load all project Sources before filtering?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "Yes; it calls listByProject and filters by local Conversation metadata."
+  },
+  {
+    "id": "Q060",
+    "domain": "Long Conversation behavior",
+    "question": "Is focus timeline polling independent of message count?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "The interval is 1500ms but per-poll work scans persisted project objects."
+  },
+  {
+    "id": "Q061",
+    "domain": "Long Conversation behavior",
+    "question": "What is actual render latency at 200 messages?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "No current headed long-history measurement."
+  },
+  {
+    "id": "Q062",
+    "domain": "Long Conversation behavior",
+    "question": "Does model history grow on official Codex resume?",
+    "classification": "PARTIAL",
+    "evidence": "E01/E02/E03/R01",
+    "answer": "Vendor history is retained by official resume; size is not represented by local context metrics."
+  },
+  {
+    "id": "Q063",
+    "domain": "Handoff",
+    "question": "What is Handoff currently?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "Durable instruction, origin/destination references, immutable context snapshot and lifecycle."
+  },
+  {
+    "id": "Q064",
+    "domain": "Handoff",
+    "question": "Does creating a Handoff execute immediately?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "No; creation publishes HANDOFF_CREATED only."
+  },
+  {
+    "id": "Q065",
+    "domain": "Handoff",
+    "question": "What are Handoff states?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "DRAFT, READY, SENT, FAILED."
+  },
+  {
+    "id": "Q066",
+    "domain": "Handoff",
+    "question": "Does propose require a Canvas connection?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "No; destination is EXECUTOR_SELECTION and no connection is passed."
+  },
+  {
+    "id": "Q067",
+    "domain": "Handoff",
+    "question": "Does node-scoped legacy capture require a directed eligible connection?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "Yes; source and destination project/type and explicit connection are validated. The separate generic bridge API has a different contract."
+  },
+  {
+    "id": "Q068",
+    "domain": "Handoff",
+    "question": "Does surface preview itself dispatch?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "No; it captures saved context into an in-memory preview."
+  },
+  {
+    "id": "Q069",
+    "domain": "Handoff",
+    "question": "How long does surface preview remain valid?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "Ten minutes."
+  },
+  {
+    "id": "Q070",
+    "domain": "Handoff",
+    "question": "Can a preview be confirmed concurrently twice?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "It is consumed before the asynchronous creation boundary."
+  },
+  {
+    "id": "Q071",
+    "domain": "Handoff",
+    "question": "What changes invalidate a surface Handoff preview?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "Expiry, connection fingerprint change and node kind/scope changes."
+  },
+  {
+    "id": "Q072",
+    "domain": "Handoff",
+    "question": "Where do large Handoff items live?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "Above 256KiB they are hash-named context-snapshot artifacts rather than inline DB content."
+  },
+  {
+    "id": "Q073",
+    "domain": "Handoff",
+    "question": "Are instruction and serialization hashes stored?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "Yes, in Handoff metadata."
+  },
+  {
+    "id": "Q074",
+    "domain": "Handoff",
+    "question": "Does execution create another Handoff from an existing Handoff source?",
+    "classification": "PROVEN",
+    "evidence": "E02/E04/E05/E06",
+    "answer": "StructuredRunService.start creates a child Handoff snapshot."
+  },
+  {
+    "id": "Q075",
+    "domain": "Executor selection and approval",
+    "question": "Which CLI executors are registered in core?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "Shell, Codex, Claude and Gemini adapters."
+  },
+  {
+    "id": "Q076",
+    "domain": "Executor selection and approval",
+    "question": "Which executors are primary UI choices?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "Codex, Claude Code, Terminal/Shell and an API card in CONFIGURE state; Gemini is not a primary card. See E42."
+  },
+  {
+    "id": "Q077",
+    "domain": "Executor selection and approval",
+    "question": "Does opening executor choices call a model?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "It reads profiles and CLI availability, not a model request."
+  },
+  {
+    "id": "Q078",
+    "domain": "Executor selection and approval",
+    "question": "Does availability detection establish login?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "No; Codex runs --version and provider adapters detect versions."
+  },
+  {
+    "id": "Q079",
+    "domain": "Executor selection and approval",
+    "question": "What is initially seeded Quick executor?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "The first interactive adapter, Shell."
+  },
+  {
+    "id": "Q080",
+    "domain": "Executor selection and approval",
+    "question": "What is initially seeded Deep Work executor?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "The first noninteractive adapter, Codex."
+  },
+  {
+    "id": "Q081",
+    "domain": "Executor selection and approval",
+    "question": "What does Review request for Codex?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "Read-only sandbox and deny approval mode; model and reasoning default null."
+  },
+  {
+    "id": "Q082",
+    "domain": "Executor selection and approval",
+    "question": "Is the launcher initialized to the stored default profile?",
+    "classification": "CONFUSING",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "It chooses the first AVAILABLE executor choice; the seeded default may instead be Quick/Shell."
+  },
+  {
+    "id": "Q083",
+    "domain": "Executor selection and approval",
+    "question": "Does a Run retain selected profile version?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "Yes, immutable executionConfig snapshots profileId and profileVersion."
+  },
+  {
+    "id": "Q084",
+    "domain": "Executor selection and approval",
+    "question": "Can changed profile settings start from an old preview?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "Start revalidates profile version before and after authorization."
+  },
+  {
+    "id": "Q085",
+    "domain": "Executor selection and approval",
+    "question": "What permission capability starts a Shell Run?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "PROCESS_START for executor:shell."
+  },
+  {
+    "id": "Q086",
+    "domain": "Executor selection and approval",
+    "question": "What permission capability starts an AI CLI Run?",
+    "classification": "PROVEN",
+    "evidence": "E06/E07/E08/E19",
+    "answer": "EXTERNAL_INTEGRATION_ACTION for its executor resource."
+  },
+  {
+    "id": "Q087",
+    "domain": "Codex launch and output",
+    "question": "Is the Codex execution path PTY-backed?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "No; child_process.spawn with ignored stdin and piped stdout/stderr."
+  },
+  {
+    "id": "Q088",
+    "domain": "Codex launch and output",
+    "question": "Which Codex subcommand is used?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "exec --json; continuation adds resume and the verified official thread ID."
+  },
+  {
+    "id": "Q089",
+    "domain": "Codex launch and output",
+    "question": "Can the Run write another user message to stdin?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "The child is spawned with stdin ignore; adapter advertises no interactive input."
+  },
+  {
+    "id": "Q090",
+    "domain": "Codex launch and output",
+    "question": "Does starting a Codex Run launch the interactive CLI menu?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "It uses batch exec, not the interactive command surface."
+  },
+  {
+    "id": "Q091",
+    "domain": "Codex launch and output",
+    "question": "How is the supporting snapshot conveyed?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "Prompt includes a path and an instruction to use the immutable context file."
+  },
+  {
+    "id": "Q092",
+    "domain": "Codex launch and output",
+    "question": "Is snapshot content necessarily read by the model?",
+    "classification": "PARTIAL",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "CLI decides tool use; passing a file path does not itself prove every byte entered a model request."
+  },
+  {
+    "id": "Q093",
+    "domain": "Codex launch and output",
+    "question": "How is requested model passed?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "Optional --model argument."
+  },
+  {
+    "id": "Q094",
+    "domain": "Codex launch and output",
+    "question": "How is requested effort passed?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "Optional --config model_reasoning_effort JSON value."
+  },
+  {
+    "id": "Q095",
+    "domain": "Codex launch and output",
+    "question": "Does Nodus expose the effective model from stdout?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "The adapter parses thread.started, not model-resolution telemetry."
+  },
+  {
+    "id": "Q096",
+    "domain": "Codex launch and output",
+    "question": "Did the real tiny Codex task complete?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "COMPLETED, exit 0, 36291ms, no changed files."
+  },
+  {
+    "id": "Q097",
+    "domain": "Codex launch and output",
+    "question": "Did stdout contain natural-language answer?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "The audit response token exists in raw log output."
+  },
+  {
+    "id": "Q098",
+    "domain": "Codex launch and output",
+    "question": "Did that answer reach the imported Result Source?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E02/R01",
+    "answer": "No; responseInResultSource is false."
+  },
+  {
+    "id": "Q099",
+    "domain": "Codex continuity",
+    "question": "Is an official Codex session identity persisted?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "Valid thread.started UUID is stored in Run.metadata.vendorSession."
+  },
+  {
+    "id": "Q100",
+    "domain": "Codex continuity",
+    "question": "Is the temporary codex-PID handle the durable official thread?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "No; process sessionId and vendorSessionId are distinct values."
+  },
+  {
+    "id": "Q101",
+    "domain": "Codex continuity",
+    "question": "Can the code launch a new process for the same official thread?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "It supplies codex exec resume with verified vendorSessionId."
+  },
+  {
+    "id": "Q102",
+    "domain": "Codex continuity",
+    "question": "Was official resume exercised in this audit's real task?",
+    "classification": "NOT_TESTED",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "One new real Codex task; no second paid continuation."
+  },
+  {
+    "id": "Q103",
+    "domain": "Codex continuity",
+    "question": "What identifies the previous Run for UI continuation?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "A manually entered previous Nodus Run ID in advanced continuation controls."
+  },
+  {
+    "id": "Q104",
+    "domain": "Codex continuity",
+    "question": "Can a foreign-project Run be resumed?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "resolveContinuation rejects mismatched project and adapter."
+  },
+  {
+    "id": "Q105",
+    "domain": "Codex continuity",
+    "question": "Can resume change the workspace?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "No; both recorded vendor cwd and Run cwd must match."
+  },
+  {
+    "id": "Q106",
+    "domain": "Codex continuity",
+    "question": "Can resume change model or effort?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "No; original execution profile fields/version must be unchanged."
+  },
+  {
+    "id": "Q107",
+    "domain": "Codex continuity",
+    "question": "Can two active continuations share a vendor session?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "Pending reservation and durable active-Run guards reject duplicates."
+  },
+  {
+    "id": "Q108",
+    "domain": "Codex continuity",
+    "question": "Can a completed Codex child remain live for another turn?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "A completed Run ends the child; continuation creates a different process."
+  },
+  {
+    "id": "Q109",
+    "domain": "Codex continuity",
+    "question": "Does the existing identity satisfy a full Agent Session abstraction?",
+    "classification": "PARTIAL",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "Durable vendor identity exists on Runs, but no independently owned interactive agent lifecycle/entity."
+  },
+  {
+    "id": "Q110",
+    "domain": "Codex continuity",
+    "question": "Does the code falsely claim that no durable Codex identity exists?",
+    "classification": "PROVEN",
+    "evidence": "E09/E10/E11/E07/R01",
+    "answer": "No; such a conclusion would ignore current vendorSession persistence."
+  },
+  {
+    "id": "Q111",
+    "domain": "Claude Code",
+    "question": "Does Claude Code adapter code exist?",
+    "classification": "PROVEN",
+    "evidence": "E13/E14/E08",
+    "answer": "ClaudeAdapter extends ProviderCliAdapter."
+  },
+  {
+    "id": "Q112",
+    "domain": "Claude Code",
+    "question": "What Claude command mode is constructed?",
+    "classification": "PROVEN",
+    "evidence": "E13/E14/E08",
+    "answer": "--print --output-format stream-json --verbose."
+  },
+  {
+    "id": "Q113",
+    "domain": "Claude Code",
+    "question": "Does the adapter offer interactive input?",
+    "classification": "PROVEN",
+    "evidence": "E13/E14/E08",
+    "answer": "No; piped output and ignored stdin."
+  },
+  {
+    "id": "Q114",
+    "domain": "Claude Code",
+    "question": "Does it support official resume in this contract?",
+    "classification": "PROVEN",
+    "evidence": "E13/E14/E08",
+    "answer": "No; supportsResume false and resume requests are rejected."
+  },
+  {
+    "id": "Q115",
+    "domain": "Claude Code",
+    "question": "Does it accept model selection?",
+    "classification": "PROVEN",
+    "evidence": "E13/E14/E08",
+    "answer": "Yes, optional --model."
+  },
+  {
+    "id": "Q116",
+    "domain": "Claude Code",
+    "question": "Does it accept effort selection?",
+    "classification": "PROVEN",
+    "evidence": "E13/E14/E08",
+    "answer": "Yes, validated --effort values."
+  },
+  {
+    "id": "Q117",
+    "domain": "Claude Code",
+    "question": "Does it expose sandbox/permission selection here?",
+    "classification": "PROVEN",
+    "evidence": "E13/E14/E08",
+    "answer": "No; non-null config values are rejected."
+  },
+  {
+    "id": "Q118",
+    "domain": "Claude Code",
+    "question": "Was Claude Code installed in the audited PATH?",
+    "classification": "BLOCKED_BY_CONFIG",
+    "evidence": "E13/E14/E08",
+    "answer": "Get-Command found no Claude command; none was installed."
+  },
+  {
+    "id": "Q119",
+    "domain": "Claude Code",
+    "question": "Was Claude Code run live?",
+    "classification": "NOT_TESTED",
+    "evidence": "E13/E14/E08",
+    "answer": "No purchase or installation; implementation inspected only."
+  },
+  {
+    "id": "Q120",
+    "domain": "Claude Code",
+    "question": "Can Nodus show a persistent Claude interactive narrative through this adapter?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E13/E14/E08",
+    "answer": "This adapter is a noninteractive print invocation with no continuation contract."
+  },
+  {
+    "id": "Q121",
+    "domain": "Terminal surface",
+    "question": "What is Terminal today?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "A project-owned terminal node rendering an interactive Shell PTY via xterm and scoped IPC."
+  },
+  {
+    "id": "Q122",
+    "domain": "Terminal surface",
+    "question": "Does opening Terminal automatically spawn a shell?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "No; explicit Start calls terminal.start."
+  },
+  {
+    "id": "Q123",
+    "domain": "Terminal surface",
+    "question": "Does Start select Codex or Claude?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "No; it starts the platform Shell."
+  },
+  {
+    "id": "Q124",
+    "domain": "Terminal surface",
+    "question": "Can Terminal type arbitrary shell bytes without Handoff?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "terminal.write forwards scoped data to the live PTY; safe echo was observed through core."
+  },
+  {
+    "id": "Q125",
+    "domain": "Terminal surface",
+    "question": "What Shell was actually selected on Windows?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "cmd.exe through ComSpec/platform default."
+  },
+  {
+    "id": "Q126",
+    "domain": "Terminal surface",
+    "question": "Does Terminal need Source selection for ordinary commands?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "No Source selection is part of Start/write."
+  },
+  {
+    "id": "Q127",
+    "domain": "Terminal surface",
+    "question": "Is shell cwd derived from project workspace?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "Main service passes project.workspacePath; direct core observation matched the disposable workspace."
+  },
+  {
+    "id": "Q128",
+    "domain": "Terminal surface",
+    "question": "Does the current node allow two live sessions at once?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "Main rejects another live session for the same node."
+  },
+  {
+    "id": "Q129",
+    "domain": "Terminal surface",
+    "question": "Are multiple terminal nodes possible?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "Each project Terminal node can own its own session within global capacity."
+  },
+  {
+    "id": "Q130",
+    "domain": "Terminal surface",
+    "question": "Is there an agent-selection launcher inside the free Terminal?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "TerminalSurface only supplies Start, Interrupt and Stop/Close."
+  },
+  {
+    "id": "Q131",
+    "domain": "Terminal surface",
+    "question": "Were actual viewport resize and text readability visually inspected?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "Core resize was invoked; visual renderer was not accessible."
+  },
+  {
+    "id": "Q132",
+    "domain": "Terminal surface",
+    "question": "Was project-to-free-shell click count measured?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E15/E16/E18/R01/R03",
+    "answer": "No current headed click trace; structural steps are separately documented."
+  },
+  {
+    "id": "Q133",
+    "domain": "PTY lifecycle",
+    "question": "Who creates the PTY?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "Core ProcessManager through node-pty.spawn in main-owned core."
+  },
+  {
+    "id": "Q134",
+    "domain": "PTY lifecycle",
+    "question": "Who owns stdin?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "ProcessManager holds the live PTY and forwards scoped write data."
+  },
+  {
+    "id": "Q135",
+    "domain": "PTY lifecycle",
+    "question": "Who receives stdout?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "ProcessManager updates scrollback/logs and observers; main forwards output to renderer."
+  },
+  {
+    "id": "Q136",
+    "domain": "PTY lifecycle",
+    "question": "Who resizes the PTY?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "Renderer dimensions pass through validated terminal.resize to ProcessManager."
+  },
+  {
+    "id": "Q137",
+    "domain": "PTY lifecycle",
+    "question": "What identifies the session?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "A local UUID distinct from process PID and node ID."
+  },
+  {
+    "id": "Q138",
+    "domain": "PTY lifecycle",
+    "question": "Does view unmount kill the PTY?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "xterm cleanup detaches output; only explicit Stop or shutdown kills the PTY."
+  },
+  {
+    "id": "Q139",
+    "domain": "PTY lifecycle",
+    "question": "Was navigation survival exercised in the headed product?",
+    "classification": "NOT_TESTED",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "Code shows separate ownership, but no current headed navigation trace."
+  },
+  {
+    "id": "Q140",
+    "domain": "PTY lifecycle",
+    "question": "Does a PTY process survive application restart by design?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "No; core shutdown terminates owned PTYs and startup reconciles stale metadata."
+  },
+  {
+    "id": "Q141",
+    "domain": "PTY lifecycle",
+    "question": "Does historical terminal output restore a live process?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "No; stopped-output recovery is a bounded transcript reader."
+  },
+  {
+    "id": "Q142",
+    "domain": "PTY lifecycle",
+    "question": "What is live scrollback bound?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "10000 lines in ProcessManager."
+  },
+  {
+    "id": "Q143",
+    "domain": "PTY lifecycle",
+    "question": "What is recovered stopped-log byte bound?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "Two MiB plus a final 10000-line limit, with VT controls stripped."
+  },
+  {
+    "id": "Q144",
+    "domain": "PTY lifecycle",
+    "question": "Were closed audit shell PIDs checked externally?",
+    "classification": "PROVEN",
+    "evidence": "E15/E16/E18/E20/R01/R03",
+    "answer": "PTY_RESOURCES records created PIDs and bounded survivor check; consult R03 result rather than infer from session count."
+  },
+  {
+    "id": "Q145",
+    "domain": "Shell execution",
+    "question": "Does structured Shell Run use the same PTY abstraction as free Terminal?",
+    "classification": "PROVEN",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "Yes, ShellAdapter and ProcessManager."
+  },
+  {
+    "id": "Q146",
+    "domain": "Shell execution",
+    "question": "Does it execute in the visible Terminal node's current PTY?",
+    "classification": "PROVEN",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "Structured launch creates a separate node-null terminal session."
+  },
+  {
+    "id": "Q147",
+    "domain": "Shell execution",
+    "question": "How is the command completed?",
+    "classification": "PROVEN",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "Adapter recognizes a Run-specific marker and captured exit code in output."
+  },
+  {
+    "id": "Q148",
+    "domain": "Shell execution",
+    "question": "Is Shell instruction passed as literal command text?",
+    "classification": "PROVEN",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "Yes; it is intentionally executable reviewed shell instruction."
+  },
+  {
+    "id": "Q149",
+    "domain": "Shell execution",
+    "question": "Is Source content itself sent as Shell command text?",
+    "classification": "PROVEN",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "No; context is referenced by NODUS_HANDOFF_CONTEXT file path."
+  },
+  {
+    "id": "Q150",
+    "domain": "Shell execution",
+    "question": "Does structured Shell leave its PTY open after Result?",
+    "classification": "PROVEN",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "Core terminates it after execution completes."
+  },
+  {
+    "id": "Q151",
+    "domain": "Shell execution",
+    "question": "How does Interrupt differ from Stop?",
+    "classification": "PROVEN",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "Interrupt writes Ctrl+C; Stop kills the PTY/process."
+  },
+  {
+    "id": "Q152",
+    "domain": "Shell execution",
+    "question": "Did three Shell cycles complete without model calls?",
+    "classification": "PROVEN",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "Three local cycles completed with markers and exit 0; no LLM adapter was involved."
+  },
+  {
+    "id": "Q153",
+    "domain": "Shell execution",
+    "question": "Was invalid shell command recovery dogfooded?",
+    "classification": "NOT_TESTED",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "No headed invalid-command flow in this audit."
+  },
+  {
+    "id": "Q154",
+    "domain": "Shell execution",
+    "question": "Was free-shell clear and exit visually tested?",
+    "classification": "NOT_TESTED",
+    "evidence": "E16/E21/E06/R01",
+    "answer": "Only safe echo and core resize/interrupt were exercised."
+  },
+  {
+    "id": "Q155",
+    "domain": "Run lifecycle",
+    "question": "What is a Run currently?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "One adapter execution with immutable config, origin Handoff, terminal metadata, lifecycle and local artifacts."
+  },
+  {
+    "id": "Q156",
+    "domain": "Run lifecycle",
+    "question": "Is a Run synonymous with a live agent session?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "No; it ends in a terminal status and may reference a reusable vendor thread."
+  },
+  {
+    "id": "Q157",
+    "domain": "Run lifecycle",
+    "question": "Which active Run states exist?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "CREATED, STARTING, RUNNING, WAITING_FOR_INPUT."
+  },
+  {
+    "id": "Q158",
+    "domain": "Run lifecycle",
+    "question": "Which terminal Run states exist?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "COMPLETED, FAILED, INTERRUPTED."
+  },
+  {
+    "id": "Q159",
+    "domain": "Run lifecycle",
+    "question": "Does RunService actually route stdin for WAITING_FOR_INPUT?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "The state exists but Codex adapter does not expose interactive input."
+  },
+  {
+    "id": "Q160",
+    "domain": "Run lifecycle",
+    "question": "What is the default execution deadline?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "600000ms, ten minutes."
+  },
+  {
+    "id": "Q161",
+    "domain": "Run lifecycle",
+    "question": "Does timeout issue adapter Stop?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "The failure path attempts stopRun and records timeout terminationReason."
+  },
+  {
+    "id": "Q162",
+    "domain": "Run lifecycle",
+    "question": "Does user Stop become FAILED?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "It is recorded as INTERRUPTED with USER_STOP."
+  },
+  {
+    "id": "Q163",
+    "domain": "Run lifecycle",
+    "question": "Can a Run be stopped by an unowned service?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "RunService rejects when executingRuns does not own its ID."
+  },
+  {
+    "id": "Q164",
+    "domain": "Run lifecycle",
+    "question": "What artifacts are created before Run insertion?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "Run directory, context.txt and empty terminal.log."
+  },
+  {
+    "id": "Q165",
+    "domain": "Run lifecycle",
+    "question": "Is Result inserted before final Run lifecycle publication?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "Yes; reconciliation explicitly accounts for that crash window."
+  },
+  {
+    "id": "Q166",
+    "domain": "Run lifecycle",
+    "question": "Does a missing live owner recreate execution at restart?",
+    "classification": "PROVEN",
+    "evidence": "E06/E10/E22/R01",
+    "answer": "No; it reconciles to durable Result status or INTERRUPTED."
+  },
+  {
+    "id": "Q167",
+    "domain": "Result and narrative",
+    "question": "What is RunResult currently?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "Structured observable completion data: status, files, diff reference, duration, exit code, artifacts and nullable tests."
+  },
+  {
+    "id": "Q168",
+    "domain": "Result and narrative",
+    "question": "Does RunResult have a natural-language answer field?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "No dedicated narrative field in the inspected schema/service."
+  },
+  {
+    "id": "Q169",
+    "domain": "Result and narrative",
+    "question": "Does formatter invoke another LLM?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "No; deterministic field-to-text formatting."
+  },
+  {
+    "id": "Q170",
+    "domain": "Result and narrative",
+    "question": "Are sourcesConsulted inferred from CLI tools?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "No; RunService stores an empty array in these executions."
+  },
+  {
+    "id": "Q171",
+    "domain": "Result and narrative",
+    "question": "Are successful tests inferred from exit 0?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "No; testResults remains null and UI says not observed."
+  },
+  {
+    "id": "Q172",
+    "domain": "Result and narrative",
+    "question": "Does formatted Result include full stdout?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "No."
+  },
+  {
+    "id": "Q173",
+    "domain": "Result and narrative",
+    "question": "Where is agent output durable?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "Run terminal.log, included among artifacts; JSON events and narrative remain raw log content."
+  },
+  {
+    "id": "Q174",
+    "domain": "Result and narrative",
+    "question": "Does Conversation reference the Run as well as import a Source?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "Timeline presents Run details plus Result Source metadata, reconciled without dispatch."
+  },
+  {
+    "id": "Q175",
+    "domain": "Result and narrative",
+    "question": "Can repeated timeline refresh duplicate the same Result Source?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "Existing runId and conversationNodeId Source is reused; observed restart counts were unchanged."
+  },
+  {
+    "id": "Q176",
+    "domain": "Result and narrative",
+    "question": "Can importing Result silently select it for execution?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "No; selected false."
+  },
+  {
+    "id": "Q177",
+    "domain": "Result and narrative",
+    "question": "What was lost in three Shell Result Sources?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "The echoed command output; Result Sources omitted audit markers."
+  },
+  {
+    "id": "Q178",
+    "domain": "Result and narrative",
+    "question": "What was lost in the Codex Result Source?",
+    "classification": "PROVEN",
+    "evidence": "E02/E10/E23/R01",
+    "answer": "The requested natural-language answer token present in the raw log."
+  },
+  {
+    "id": "Q179",
+    "domain": "Source provenance and selection",
+    "question": "What is Source currently?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "A project-scoped context candidate with locator, trust, selection, payload/hash and metadata."
+  },
+  {
+    "id": "Q180",
+    "domain": "Source provenance and selection",
+    "question": "Does sending a local message create a Source?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "Yes; local messages and context candidates share this entity family."
+  },
+  {
+    "id": "Q181",
+    "domain": "Source provenance and selection",
+    "question": "Does selected false prevent explicit Source-ID compilation?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "No; an explicitly passed sourceIds list determines inclusion."
+  },
+  {
+    "id": "Q182",
+    "domain": "Source provenance and selection",
+    "question": "Does deselecting a Source delete it?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "No; remove from active context changes selection while retaining historical data."
+  },
+  {
+    "id": "Q183",
+    "domain": "Source provenance and selection",
+    "question": "Are duplicate Source IDs in one compilation allowed?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "No."
+  },
+  {
+    "id": "Q184",
+    "domain": "Source provenance and selection",
+    "question": "Are web Sources treated as executable instructions?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "Compilation records trust and executable false; dispatch still requires explicit instruction review."
+  },
+  {
+    "id": "Q185",
+    "domain": "Source provenance and selection",
+    "question": "Is UNTRUSTED_DATA a model-enforced policy?",
+    "classification": "PARTIAL",
+    "evidence": "E12/E02/E24",
+    "answer": "It is serialized provenance, not proof of a model's instruction-following behavior."
+  },
+  {
+    "id": "Q186",
+    "domain": "Source provenance and selection",
+    "question": "Are file references resolved inside project scope?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "SourceService safePath enforces project ownership/path boundaries."
+  },
+  {
+    "id": "Q187",
+    "domain": "Source provenance and selection",
+    "question": "What is the file Source item limit?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "Two MB."
+  },
+  {
+    "id": "Q188",
+    "domain": "Source provenance and selection",
+    "question": "Do corrupt captured payload hashes compile silently?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "No; hash mismatch becomes an exclusion or rejected snapshot creation."
+  },
+  {
+    "id": "Q189",
+    "domain": "Source provenance and selection",
+    "question": "Does Source compilation fetch every URL automatically?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "Captured payload/reference resolution does not add a general remote Conversation scraper."
+  },
+  {
+    "id": "Q190",
+    "domain": "Source provenance and selection",
+    "question": "Can selecting the same text through two Source entities duplicate it?",
+    "classification": "PROVEN",
+    "evidence": "E12/E02/E24",
+    "answer": "Content deduplication is not part of ContextService identity validation."
+  },
+  {
+    "id": "Q191",
+    "domain": "Persistence and restart",
+    "question": "What database is actually used?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "Embedded node:sqlite DatabaseSync with Drizzle ORM."
+  },
+  {
+    "id": "Q192",
+    "domain": "Persistence and restart",
+    "question": "Does Nodus start a PostgreSQL child for this database?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "No such database process exists in the core database implementation."
+  },
+  {
+    "id": "Q193",
+    "domain": "Persistence and restart",
+    "question": "Which SQLite durability settings are enabled?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "Foreign keys, WAL journal and synchronous FULL."
+  },
+  {
+    "id": "Q194",
+    "domain": "Persistence and restart",
+    "question": "Where is Conversation node metadata stored?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "nodes plus Source metadata and WorkSession visual state; provider session table is distinct."
+  },
+  {
+    "id": "Q195",
+    "domain": "Persistence and restart",
+    "question": "Where are Terminal process IDs stored?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "terminal_sessions process_id metadata; live PTY objects remain in ProcessManager memory."
+  },
+  {
+    "id": "Q196",
+    "domain": "Persistence and restart",
+    "question": "Where are executor model and effort stored?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "execution_profiles and immutable runs.execution_config."
+  },
+  {
+    "id": "Q197",
+    "domain": "Persistence and restart",
+    "question": "Where is vendor identity stored?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "runs.metadata.vendorSession."
+  },
+  {
+    "id": "Q198",
+    "domain": "Persistence and restart",
+    "question": "Where is Usage billing data persisted?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "No billing ingestion populated by current CLI adapter; Usage aggregates durable metadata."
+  },
+  {
+    "id": "Q199",
+    "domain": "Persistence and restart",
+    "question": "Do completed Run/Result IDs persist after clean core restart?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "Four Runs and Results remained after reopen."
+  },
+  {
+    "id": "Q200",
+    "domain": "Persistence and restart",
+    "question": "Does restart increase Result Source count?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "No; five Sources before and after observed reconciliation."
+  },
+  {
+    "id": "Q201",
+    "domain": "Persistence and restart",
+    "question": "Was a running Electron process crash/restart tested?",
+    "classification": "NOT_TESTED",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "Only clean core lifecycle reopen was tested."
+  },
+  {
+    "id": "Q202",
+    "domain": "Persistence and restart",
+    "question": "Does historical display prove process continuation?",
+    "classification": "PROVEN",
+    "evidence": "E17/E24/E25/E10/R01",
+    "answer": "No; recovery displays durable state and does not resume an OS process."
+  },
+  {
+    "id": "Q203",
+    "domain": "Resources and CPU",
+    "question": "Was packaged Nodus launched in a separate local profile?",
+    "classification": "PROVEN",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "External monitor launched existing package with a new audit user-data directory."
+  },
+  {
+    "id": "Q204",
+    "domain": "Resources and CPU",
+    "question": "Was a responding native window handle present?",
+    "classification": "PROVEN",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "Host process reported Responding true and nonzero MainWindowHandle."
+  },
+  {
+    "id": "Q205",
+    "domain": "Resources and CPU",
+    "question": "Does that prove current visual layout was inspected?",
+    "classification": "PROVEN",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "No; host handle observation is separate from screenshot/interactive verification."
+  },
+  {
+    "id": "Q206",
+    "domain": "Resources and CPU",
+    "question": "What processes appeared after startup settled?",
+    "classification": "PROVEN",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "External sampling observed main, renderer, GPU and utility processes."
+  },
+  {
+    "id": "Q207",
+    "domain": "Resources and CPU",
+    "question": "What was initial six-second working set?",
+    "classification": "PROVEN",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "66584576 bytes for the early single-process sample; not stable full-app memory."
+  },
+  {
+    "id": "Q208",
+    "domain": "Resources and CPU",
+    "question": "What was settled 37-second working set?",
+    "classification": "PROVEN",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "378523648 aggregate bytes across four processes in this run."
+  },
+  {
+    "id": "Q209",
+    "domain": "Resources and CPU",
+    "question": "What is Conversation-open Electron memory?",
+    "classification": "NOT_TESTED",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "Fresh idle profile remained without an observed project/Conversation navigation."
+  },
+  {
+    "id": "Q210",
+    "domain": "Resources and CPU",
+    "question": "What is one-PTY and five-PTY Electron memory?",
+    "classification": "NOT_TESTED",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "Direct core host measurements exist separately; renderer-state equivalents were not measured."
+  },
+  {
+    "id": "Q211",
+    "domain": "Resources and CPU",
+    "question": "Was RAM during the real Codex child sampled?",
+    "classification": "NOT_TESTED",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "Its completion was traced, but no synchronized external memory sample was captured."
+  },
+  {
+    "id": "Q212",
+    "domain": "Resources and CPU",
+    "question": "Does RSS retention alone prove a leak?",
+    "classification": "PROVEN",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "No; GC/OS retention and synthetic fixture allocations were not controlled as a leak experiment."
+  },
+  {
+    "id": "Q213",
+    "domain": "Resources and CPU",
+    "question": "Did created shell processes survive the bounded close check?",
+    "classification": "PARTIAL",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "See R03 survivingShellPids; native helper cleanup diagnostics also occurred, so no general leak-free certification."
+  },
+  {
+    "id": "Q214",
+    "domain": "Resources and CPU",
+    "question": "Was 15-minute idle CPU externally sampled?",
+    "classification": "PARTIAL",
+    "evidence": "E16/E26/R02/R03",
+    "answer": "R02 records CPU-total samples; this is fresh packaged idle, not post-terminal-close idle."
+  },
+  {
+    "id": "Q215",
+    "domain": "Listeners and background work",
+    "question": "How often does focused Conversation poll timeline?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "Every 1500ms with a polling guard."
+  },
+  {
+    "id": "Q216",
+    "domain": "Listeners and background work",
+    "question": "How often does a terminal with session metadata refresh?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "Every 750ms, including stopped metadata while mounted."
+  },
+  {
+    "id": "Q217",
+    "domain": "Listeners and background work",
+    "question": "How often does RunWorkspace refresh?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "Every 1000ms while mounted."
+  },
+  {
+    "id": "Q218",
+    "domain": "Listeners and background work",
+    "question": "Does hidden Terminal ownership keep xterm necessarily mounted?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "No; ownsViewport and active-tab gates dispose/recreate xterm."
+  },
+  {
+    "id": "Q219",
+    "domain": "Listeners and background work",
+    "question": "Does xterm unmount disconnect its ResizeObserver?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "Yes; cleanup explicitly disconnects it."
+  },
+  {
+    "id": "Q220",
+    "domain": "Listeners and background work",
+    "question": "Does xterm cleanup dispose input and output subscriptions?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "Yes, including scoped terminal.detach."
+  },
+  {
+    "id": "Q221",
+    "domain": "Listeners and background work",
+    "question": "Does IPC attach duplicate an already attached session for the same sender?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "No; existing owned iterator returns true."
+  },
+  {
+    "id": "Q222",
+    "domain": "Listeners and background work",
+    "question": "Does TerminalOutputStream automatically close on PTY exit?",
+    "classification": "PARTIAL",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "It closes on return; its stream does not receive an exit-close event, requiring detach/shutdown cleanup."
+  },
+  {
+    "id": "Q223",
+    "domain": "Listeners and background work",
+    "question": "Is ProcessManager history bounded independently of live sessions?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "No size bound is shown for historical metadata during application lifetime."
+  },
+  {
+    "id": "Q224",
+    "domain": "Listeners and background work",
+    "question": "Is structured contextByRun bounded or evicted?",
+    "classification": "PROVEN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "No eviction is shown; it retains summaries per created Run until application lifetime ends."
+  },
+  {
+    "id": "Q225",
+    "domain": "Listeners and background work",
+    "question": "Were listener counts tested through repeated headed navigation?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "Native UI tool was unavailable; tests and cleanup inspection are not that measurement."
+  },
+  {
+    "id": "Q226",
+    "domain": "Listeners and background work",
+    "question": "Are idle DB writes completely absent?",
+    "classification": "UNKNOWN",
+    "evidence": "E01/E15/E16/E26/E27",
+    "answer": "Host sampled main DB timestamp only; WAL/query activity was not traced at statement level."
+  },
+  {
+    "id": "Q227",
+    "domain": "Model calls and retries",
+    "question": "How many Nodus model calls does normal Send make?",
+    "classification": "PROVEN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "Zero on the audited local Send implementation."
+  },
+  {
+    "id": "Q228",
+    "domain": "Model calls and retries",
+    "question": "How many model calls does preparing Handoff make?",
+    "classification": "PROVEN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "Zero; deterministic compilation and persistence."
+  },
+  {
+    "id": "Q229",
+    "domain": "Model calls and retries",
+    "question": "How many model calls does opening Result make?",
+    "classification": "PROVEN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "Zero on the local Result presentation path."
+  },
+  {
+    "id": "Q230",
+    "domain": "Model calls and retries",
+    "question": "Does Result return trigger an LLM summary?",
+    "classification": "PROVEN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "No; deterministic formatting."
+  },
+  {
+    "id": "Q231",
+    "domain": "Model calls and retries",
+    "question": "Does Use Result trigger a model request?",
+    "classification": "PROVEN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "No; it updates selected Source IDs in renderer state."
+  },
+  {
+    "id": "Q232",
+    "domain": "Model calls and retries",
+    "question": "Is there auto-title LLM logic in inspected production paths?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "Production source search found no auto-title model dispatch."
+  },
+  {
+    "id": "Q233",
+    "domain": "Model calls and retries",
+    "question": "Is there auto-summary LLM logic in these paths?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "Context/Result summaries are deterministic metadata, not model calls."
+  },
+  {
+    "id": "Q234",
+    "domain": "Model calls and retries",
+    "question": "Does one Codex execution imply one underlying model inference request?",
+    "classification": "UNKNOWN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "Nodus launches one CLI; CLI may make multiple requests/tool turns or internal retries."
+  },
+  {
+    "id": "Q235",
+    "domain": "Model calls and retries",
+    "question": "Does the Codex adapter automatically retry a failed Run?",
+    "classification": "PROVEN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "No retry loop in its execute implementation."
+  },
+  {
+    "id": "Q236",
+    "domain": "Model calls and retries",
+    "question": "Does opening guided Builder call an LLM?",
+    "classification": "PROVEN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "No; remote assistance requires a configured credential, explicit preview and confirmation."
+  },
+  {
+    "id": "Q237",
+    "domain": "Model calls and retries",
+    "question": "How many remote Builder LLM requests are coded per confirmed action?",
+    "classification": "PROVEN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "One chat completion after a separate model catalog GET; no automatic completion retry loop."
+  },
+  {
+    "id": "Q238",
+    "domain": "Model calls and retries",
+    "question": "Are provider website clicks covered by the local call ledger?",
+    "classification": "UNKNOWN",
+    "evidence": "E02/E09/E13/E28/E29/R01",
+    "answer": "Provider internals are outside Nodus adapter telemetry and were not exercised."
+  },
+  {
+    "id": "Q239",
+    "domain": "Usage and cost",
+    "question": "Does Usage record durable Run counts?",
+    "classification": "PROVEN",
+    "evidence": "E30/E31/R01",
+    "answer": "Observed four Runs grouped by executor."
+  },
+  {
+    "id": "Q240",
+    "domain": "Usage and cost",
+    "question": "Does Usage count Conversation messages?",
+    "classification": "PROVEN",
+    "evidence": "E30/E31/R01",
+    "answer": "No; it counts local Conversation spaces as activities."
+  },
+  {
+    "id": "Q241",
+    "domain": "Usage and cost",
+    "question": "Does Usage store tokens emitted by the Codex CLI?",
+    "classification": "PROVEN",
+    "evidence": "E30/E31/R01",
+    "answer": "No; current Run activities have tokens null despite usage in raw stdout."
+  },
+  {
+    "id": "Q242",
+    "domain": "Usage and cost",
+    "question": "Does Usage populate monetary cost from CLI events?",
+    "classification": "PROVEN",
+    "evidence": "E30/E31/R01",
+    "answer": "No; UNKNOWN_COST amount null currency null."
+  },
+  {
+    "id": "Q243",
+    "domain": "Usage and cost",
+    "question": "Does unknown cost appear as zero?",
+    "classification": "PROVEN",
+    "evidence": "E30/E31/R01",
+    "answer": "OperationalUsage distinguishes unknown cost; it does not zero-fill unknown records."
+  },
+  {
+    "id": "Q244",
+    "domain": "Usage and cost",
+    "question": "Does Usage know whether auth is subscription or API key?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E30/E31/R01",
+    "answer": "Current activity telemetry does not resolve billing route."
+  },
+  {
+    "id": "Q245",
+    "domain": "Usage and cost",
+    "question": "Were CLI input/output tokens available outside Usage?",
+    "classification": "PROVEN",
+    "evidence": "E30/E31/R01",
+    "answer": "Raw turn.completed usage reported 38715 input and 203 output tokens."
+  },
+  {
+    "id": "Q246",
+    "domain": "Usage and cost",
+    "question": "Does Usage context count represent actual billed tokens?",
+    "classification": "PROVEN",
+    "evidence": "E30/E31/R01",
+    "answer": "No; prepared/transferred context estimates are local metadata."
+  },
+  {
+    "id": "Q247",
+    "domain": "Usage and cost",
+    "question": "Can prepared context double-count copies through child Handoffs?",
+    "classification": "PROVEN",
+    "evidence": "E30/E31/R01",
+    "answer": "Observed eight prepared Handoffs versus four sent, 488 versus 244 estimated tokens."
+  },
+  {
+    "id": "Q248",
+    "domain": "Usage and cost",
+    "question": "Does a per-project monetary cap exist in this path?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E30/E31/R01",
+    "answer": "No monetary accounting/enforcement field in inspected Run/Usage services."
+  },
+  {
+    "id": "Q249",
+    "domain": "Usage and cost",
+    "question": "Does ten-minute deadline bound model cost?",
+    "classification": "PARTIAL",
+    "evidence": "E30/E31/R01",
+    "answer": "It bounds executor wall time, not tokens, calls or currency."
+  },
+  {
+    "id": "Q250",
+    "domain": "Usage and cost",
+    "question": "Can Nodus prove full per-cycle consumption today?",
+    "classification": "PARTIAL",
+    "evidence": "E30/E31/R01",
+    "answer": "Local snapshot and duration exist; billing/model-call telemetry is incomplete."
+  },
+  {
+    "id": "Q251",
+    "domain": "Remote provider surfaces",
+    "question": "Are ChatGPT, Claude and Gemini provider choices implemented?",
+    "classification": "PROVEN",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "Provider adapters configure embedded surfaces and external fallback."
+  },
+  {
+    "id": "Q252",
+    "domain": "Remote provider surfaces",
+    "question": "Does public page load prove sign-in?",
+    "classification": "PROVEN",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "No; transition leaves authentication unknown until explicit user confirmation."
+  },
+  {
+    "id": "Q253",
+    "domain": "Remote provider surfaces",
+    "question": "Does the provider embed get the privileged Nodus preload?",
+    "classification": "PROVEN",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "No; it has sandbox/contextIsolation and no Node integration or preload authority."
+  },
+  {
+    "id": "Q254",
+    "domain": "Remote provider surfaces",
+    "question": "Is provider remoteSessionId populated?",
+    "classification": "PROVEN",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "The gateway contract fixes it to null."
+  },
+  {
+    "id": "Q255",
+    "domain": "Remote provider surfaces",
+    "question": "Does Nodus read provider website messages automatically?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "No extraction bridge in the inspected provider runtime."
+  },
+  {
+    "id": "Q256",
+    "domain": "Remote provider surfaces",
+    "question": "Does Nodus send local composer text to provider web chat?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "Local Send creates Source; no supported message-send integration."
+  },
+  {
+    "id": "Q257",
+    "domain": "Remote provider surfaces",
+    "question": "Can external browser cookies be transferred into embedded provider?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "No session-transfer mechanism; runtime guidance explicitly separates them."
+  },
+  {
+    "id": "Q258",
+    "domain": "Remote provider surfaces",
+    "question": "What persists for a provider surface?",
+    "classification": "PROVEN",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "A provider-specific Electron browser partition; this is web storage, not owned message history."
+  },
+  {
+    "id": "Q259",
+    "domain": "Remote provider surfaces",
+    "question": "Is supportsPersistentSession the same as persistent agent session?",
+    "classification": "CONFUSING",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "The adapter flag describes browser storage/session surface, not an interactive executor entity."
+  },
+  {
+    "id": "Q260",
+    "domain": "Remote provider surfaces",
+    "question": "Can provider output directly trigger local execution IPC?",
+    "classification": "PROVEN",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "Provider WebContents has no privileged preload; local reviewed UI owns the execution boundary."
+  },
+  {
+    "id": "Q261",
+    "domain": "Remote provider surfaces",
+    "question": "Was provider sign-in exercised here?",
+    "classification": "NOT_TESTED",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "No authentication dialogs were automated or credentials inspected."
+  },
+  {
+    "id": "Q262",
+    "domain": "Remote provider surfaces",
+    "question": "Does signing into provider website establish an API billing capability in Nodus?",
+    "classification": "PROVEN",
+    "evidence": "E32/E33/E34/E02",
+    "answer": "No such capability is granted by the local gateway contract."
+  },
+  {
+    "id": "Q263",
+    "domain": "Security and command boundaries",
+    "question": "Can the main renderer directly use child_process via Node?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "WindowOptions uses nodeIntegration false, contextIsolation and sandbox."
+  },
+  {
+    "id": "Q264",
+    "domain": "Security and command boundaries",
+    "question": "Are terminal IPC requests sender-checked?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "Trusted main window/main frame check precedes scope validation."
+  },
+  {
+    "id": "Q265",
+    "domain": "Security and command boundaries",
+    "question": "Are Terminal project and node IDs validated?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "Zod schemas plus main terminalScope ownership/type checks."
+  },
+  {
+    "id": "Q266",
+    "domain": "Security and command boundaries",
+    "question": "Can renderer choose arbitrary cwd for terminal.start?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "Start schema omits cwd; main chooses the project's workspace."
+  },
+  {
+    "id": "Q267",
+    "domain": "Security and command boundaries",
+    "question": "Are CLI args passed as an argv array?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "Codex/Claude spawn use file plus separate args without shell:true."
+  },
+  {
+    "id": "Q268",
+    "domain": "Security and command boundaries",
+    "question": "Is a user-entered Shell instruction intentionally interpreted by the shell?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "Yes; explicit execution review and authorization precede it."
+  },
+  {
+    "id": "Q269",
+    "domain": "Security and command boundaries",
+    "question": "Is snapshot filename alone equivalent to a secure prompt boundary?",
+    "classification": "PARTIAL",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "It preserves local artifact provenance but cannot prove model resistance to untrusted content."
+  },
+  {
+    "id": "Q270",
+    "domain": "Security and command boundaries",
+    "question": "Are Source secrets redacted at capture/compilation?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "Source/Handoff services use redactContextContent and metadata redaction."
+  },
+  {
+    "id": "Q271",
+    "domain": "Security and command boundaries",
+    "question": "Were real credentials read or copied in this audit?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "No audit harness reads auth files, keys, cookies or personal database."
+  },
+  {
+    "id": "Q272",
+    "domain": "Security and command boundaries",
+    "question": "Can model output automatically execute another Run?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "No auto-dispatch loop connects Result output to new Run execution."
+  },
+  {
+    "id": "Q273",
+    "domain": "Security and command boundaries",
+    "question": "Are permission decisions persisted automatically as permanent grants?",
+    "classification": "PROVEN",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "The audit resolves one-shot ALLOW with persistScope null; product supports explicit scoped choices separately."
+  },
+  {
+    "id": "Q274",
+    "domain": "Security and command boundaries",
+    "question": "Were exploit/injection attacks performed?",
+    "classification": "NOT_TESTED",
+    "evidence": "E15/E19/E21/E12/E33/E35",
+    "answer": "No exploitation; construction and ownership boundaries were inspected only."
+  },
+  {
+    "id": "Q275",
+    "domain": "Interaction and visual friction",
+    "question": "How many actual clicks from project to Send were measured?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "No current headed UI tool access."
+  },
+  {
+    "id": "Q276",
+    "domain": "Interaction and visual friction",
+    "question": "How many actual clicks from message to Codex were measured?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "Only source-derived procedural lower bounds exist."
+  },
+  {
+    "id": "Q277",
+    "domain": "Interaction and visual friction",
+    "question": "How many actual clicks from Result to next execution were measured?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "No claimed measured count."
+  },
+  {
+    "id": "Q278",
+    "domain": "Interaction and visual friction",
+    "question": "Does executing from a sent message copy it into composer first?",
+    "classification": "PROVEN",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "The historical message Prepare button sets selection and instruction."
+  },
+  {
+    "id": "Q279",
+    "domain": "Interaction and visual friction",
+    "question": "Does composer Prepare immediately dispatch?",
+    "classification": "PROVEN",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "No; it opens SendToAgent, then Handoff preparation, inline executor preview and Run confirmation."
+  },
+  {
+    "id": "Q280",
+    "domain": "Interaction and visual friction",
+    "question": "Which observed code steps are security-required?",
+    "classification": "PROVEN",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "Review explicit transferred data, immutable execution snapshot and permission authorization boundaries."
+  },
+  {
+    "id": "Q281",
+    "domain": "Interaction and visual friction",
+    "question": "Which steps expose internal terms?",
+    "classification": "PROVEN",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "Handoff, execution profile, previous Run ID and exact snapshot manifest appear in normal execution controls."
+  },
+  {
+    "id": "Q282",
+    "domain": "Interaction and visual friction",
+    "question": "Which choices are reinitialized in each launcher?",
+    "classification": "PROVEN",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "Executor and profile state are recreated from first AVAILABLE choice; resumeRunId starts empty."
+  },
+  {
+    "id": "Q283",
+    "domain": "Interaction and visual friction",
+    "question": "Was five-second unfamiliar-user comprehension tested?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "No unfamiliar participant or headed UI session was available."
+  },
+  {
+    "id": "Q284",
+    "domain": "Interaction and visual friction",
+    "question": "Can current fatigue or cognitive-load scores be certified?",
+    "classification": "NOT_TESTED",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "No current visual observation; user report remains a hypothesis, with code-level density evidence."
+  },
+  {
+    "id": "Q285",
+    "domain": "Interaction and visual friction",
+    "question": "Does the context counter equal included items in next Handoff?",
+    "classification": "CONFUSING",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "It shows all project Source count, while propose includes excerpt plus explicit chosen IDs."
+  },
+  {
+    "id": "Q286",
+    "domain": "Interaction and visual friction",
+    "question": "Does Stop in Terminal mean close the surface or kill the shell?",
+    "classification": "CONFUSING",
+    "evidence": "E01/E07/E36/R04",
+    "answer": "The Close/Stop control invokes terminal.stop; navigation/dismissal has separate detach semantics."
+  },
+  {
+    "id": "Q287",
+    "domain": "Agent concept and feasibility",
+    "question": "Does WorkSession represent an agent process?",
+    "classification": "PROVEN",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "No; it stores navigation state, drafts and append-only Run/Handoff references."
+  },
+  {
+    "id": "Q288",
+    "domain": "Agent concept and feasibility",
+    "question": "Does Nodus have an independently owned AgentSession entity?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "No such schema/service lifecycle was found in audited production entity paths."
+  },
+  {
+    "id": "Q289",
+    "domain": "Agent concept and feasibility",
+    "question": "Does durable Codex thread metadata partly support continuation?",
+    "classification": "PROVEN",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "Yes; official thread UUID provenance and resume validation exist."
+  },
+  {
+    "id": "Q290",
+    "domain": "Agent concept and feasibility",
+    "question": "Can existing PTY technically keep a CLI process alive?",
+    "classification": "PARTIAL",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "PTY supports arbitrary input/output during its lifetime; agent-aware management is not implemented."
+  },
+  {
+    "id": "Q291",
+    "domain": "Agent concept and feasibility",
+    "question": "Can current adapters transfer Codex narrative directly to Claude automatically?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "No narrative extraction plus bounded orchestration loop exists."
+  },
+  {
+    "id": "Q292",
+    "domain": "Agent concept and feasibility",
+    "question": "Can local artifacts support manual agent-to-agent transfer?",
+    "classification": "PARTIAL",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "Explicit Sources/Handoffs and Run logs exist; Result summaries omit narrative and official Claude resume is absent."
+  },
+  {
+    "id": "Q293",
+    "domain": "Agent concept and feasibility",
+    "question": "Does current architecture implement recursive agent loops?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "No automatic agent-to-agent dispatch in inspected execution/Result paths."
+  },
+  {
+    "id": "Q294",
+    "domain": "Agent concept and feasibility",
+    "question": "Can provider-backed Conversation be claimed available now?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "Browser embedding exists; message read/send, remote identity and synchronized history do not."
+  },
+  {
+    "id": "Q295",
+    "domain": "Agent concept and feasibility",
+    "question": "What must any future agent orchestration evidence establish?",
+    "classification": "PARTIAL",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "Bounded steps, costs, explicit authorization, provenance, stop, project ownership and context isolation; implication only."
+  },
+  {
+    "id": "Q296",
+    "domain": "Agent concept and feasibility",
+    "question": "Is a full rewrite requirement established by this audit?",
+    "classification": "UNKNOWN",
+    "evidence": "E02/E06/E09/E11/E17/E13",
+    "answer": "Current primitives suggest reusable parts; an implementation feasibility claim needs design/runtime work beyond this audit."
+  },
+  {
+    "id": "Q297",
+    "domain": "API and Gemini exposure",
+    "question": "Is the primary API card a registered execution adapter?",
+    "classification": "NOT_IMPLEMENTED",
+    "evidence": "E02/E07/E42",
+    "answer": "No api adapter is registered in current core; CONFIGURE has no executable profile target."
+  },
+  {
+    "id": "Q298",
+    "domain": "API and Gemini exposure",
+    "question": "Is Gemini registered in core but omitted from primary executor cards?",
+    "classification": "PROVEN",
+    "evidence": "E02/E07/E42",
+    "answer": "Yes; GeminiAdapter is registered, while executorChoices only emits Codex, Claude, Shell and API Configure."
+  },
+  {
+    "id": "Q299",
+    "domain": "API and Gemini exposure",
+    "question": "Does the execution command description name Gemini despite that primary-card omission?",
+    "classification": "CONFUSING",
+    "evidence": "E02/E07/E42",
+    "answer": "Yes; the command advertises Codex/Claude/Gemini while the current primary launcher omits Gemini; headed discoverability not tested."
+  },
+  {
+    "id": "Q300",
+    "domain": "Legacy capture trust and origin",
+    "question": "Does node-scoped legacy capture preserve the same trust label as primary propose?",
+    "classification": "CONFUSING",
+    "evidence": "E01/E02/E03/E43/R07",
+    "answer": "No; controlled same-content/provider-association fixture produced TRUSTED_LOCAL for legacy capture and UNTRUSTED_DATA for primary propose."
+  },
+  {
+    "id": "Q301",
+    "domain": "Legacy capture trust and origin",
+    "question": "Does legacy capture with null conversationSessionId store the local node ID as Handoff source origin?",
+    "classification": "PROVEN",
+    "evidence": "E01/E02/E03/E43/R07",
+    "answer": "No; observed Handoff source.id was null despite a validated local node and eligible connection."
+  },
+  {
+    "id": "Q302",
+    "domain": "Legacy capture trust and origin",
+    "question": "Can that null legacy origin automatically resolve the originating local Conversation on Run return?",
+    "classification": "PARTIAL",
+    "evidence": "E01/E02/E03/E43/R07",
+    "answer": "conversationOrigin follows Handoff source.id and returns null; automatic local return is therefore unavailable on this origin chain. A legacy Run was not executed in this fixture."
+  }
+]
