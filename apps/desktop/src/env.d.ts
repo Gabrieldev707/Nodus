@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import type { SetupTool, SourceRelation, HistoryRecord } from '../electron/shared/frontend-closure.js'
-import type { AgentSession, PreparedExecutionContract } from '@nodus/domain'
+import type { ExecutionWorkspaceSnapshot, ExecutionPresentation, AgentSession, PreparedExecutionContract } from '@nodus/domain'
 import type { SourceService } from '@nodus/orchestration'
 import type { WorkspaceFileView, WorkspaceFileDiff } from '@nodus/orchestration'
 
@@ -113,13 +113,13 @@ declare global {
       readonly terminal: {
         snapshot(projectId: string, nodeId: string): Promise<{ readonly session: TerminalSession | null; readonly scrollback: string }>
         start(input: { projectId: string; nodeId: string; columns: number; rows: number }): Promise<TerminalSession>
-        write(input: { projectId: string; nodeId: string; sessionId: string; data: string }): Promise<void>
-        resize(input: { projectId: string; nodeId: string; sessionId: string; columns: number; rows: number }): Promise<void>
-        interrupt(input: { projectId: string; nodeId: string; sessionId: string }): Promise<void>
-        stop(input: { projectId: string; nodeId: string; sessionId: string }): Promise<void>
-        attach(input: { projectId: string; nodeId: string; sessionId: string }): Promise<boolean>
-        detach(input: { projectId: string; nodeId: string; sessionId: string }): Promise<boolean>
-        onOutput(listener: (event: { sessionId: string; sequence: number; data: string; occurredAt: string }) => void): () => void
+        write(input: { projectId: string; nodeId: string | null; sessionId: string; data: string }): Promise<void>
+        resize(input: { projectId: string; nodeId: string | null; sessionId: string; columns: number; rows: number }): Promise<void>
+        interrupt(input: { projectId: string; nodeId: string | null; sessionId: string }): Promise<void>
+        stop(input: { projectId: string; nodeId: string | null; sessionId: string }): Promise<void>
+        attach(input: { projectId: string; nodeId: string | null; sessionId: string; subscriptionId?: string }): Promise<boolean>
+        detach(input: { projectId: string; nodeId: string | null; sessionId: string; subscriptionId?: string }): Promise<boolean>
+        onOutput(listener: (event: { sessionId: string; sequence: number; data: string; occurredAt: string; subscriptionId?: string }) => void): () => void
       }
       readonly archive: {
         policy(): Promise<CapturePolicy>
@@ -219,9 +219,15 @@ declare global {
         handoffSnapshot(projectId: string, handoffId: string): Promise<ContextSnapshot>
       }
       readonly execution: {
+        workspace(projectId: string): Promise<ExecutionWorkspaceSnapshot>
+        updatePresentation(input: { projectId: string; id: string; title?: string | null; draft?: string; hidden?: boolean }): Promise<ExecutionPresentation>
+        selectSession(projectId: string, id: string | null): Promise<void>
+        createShellSession(projectId: string): Promise<TerminalSession>
+        workspaceShell(projectId: string, id: string): Promise<{ session: TerminalSession; live: boolean; scrollback: string; sequence: number }>
+        prepareAgentTask(input: { projectId: string; sessionId: string; instruction: string; sourceIds: readonly string[]; includePreviousResult: boolean }): Promise<StructuredRunPreview>
         createAgentSession(projectId: string, profileId: string): Promise<AgentSession>
         listAgentSessions(projectId: string): Promise<readonly AgentSession[]>
-        agentSessionDetail(projectId: string, sessionId: string): Promise<{ session: AgentSession; runs: readonly (StructuredRunDetail | null)[] }>
+        agentSessionDetail(projectId: string, sessionId: string): Promise<{ session: AgentSession; presentation: ExecutionPresentation | null; runs: readonly (StructuredRunDetail | null)[] }>
         catalog(): Promise<readonly { readonly capabilities: AdapterCapabilities; readonly availability: AvailabilityResult | null }[]>
         profiles(projectId: string): Promise<readonly ExecutionProfile[]>
         saveProfile(input: SaveExecutionProfileInput): Promise<ExecutionProfile>

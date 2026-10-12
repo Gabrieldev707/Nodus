@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 import { tabKeyIndex } from '../accessibility/keyboard.js'
 import { StatusLabel } from '../appearance/StatusLabel.js'
-import { AgentSessionsPanel } from '../execution/AgentSessionsPanel.js'
+
 
 type Tab = 'overview' | 'processes' | 'activity'
 const ACTIVITY_PAGE_SIZE = 100
@@ -80,7 +80,7 @@ export function EnvironmentPanel({ projectId, initialTab, highlightActivityId, o
     {error ? <p role="alert" className="inspector-error">{error}</p> : null}
     {!snapshot && !initialActivity ? <p role="status">{t("ui.reading_project_environment_f7c958")}</p> : null}
     {snapshot && tab === 'overview' ? <div className="environment-overview">
-      <AgentSessionsPanel projectId={projectId} cwd={snapshot.project.workspacePath} onOpenNode={onOpenNode} onPrepare={session => { onClose(); window.dispatchEvent(new CustomEvent('nodus:execute-request', { detail: { projectId, source: { kind: 'PROJECT', id: projectId }, instruction: '', label: session.agentType === 'CODEX' ? 'Codex Session' : 'Claude Code Session', agentSessionId: session.id, profileId: session.configuration.profileId, executorId: session.configuration.executorId } })) }} />
+      <Button variant="secondary" onClick={() => { onClose(); window.dispatchEvent(new CustomEvent('nodus:agent-session-open',{ detail: { projectId } })) }}>Terminal · Shell / Codex / Claude Code</Button>
       <section><h3>{t("ui.workspace_87bb59")}</h3><dl><div><dt>{t("ui.path_62fa5a")}</dt><dd><code>{snapshot.project.workspacePath}</code></dd></div><div><dt>{t("ui.platform_c78ffe")}</dt><dd>{snapshot.platform}</dd></div><div><dt>{t("ui.shell_a73328")}</dt><dd><code>{snapshot.shell}</code></dd></div></dl></section>
       <section><h3>{t("ui.repository_13d6ff")}</h3>{snapshot.git.available ? <dl><div><dt>{t("ui.root_44cb00")}</dt><dd><code>{snapshot.git.root}</code></dd></div><div><dt>{t("ui.branch_52656e")}</dt><dd>{snapshot.git.branch ?? 'Detached HEAD'}</dd></div><div><dt>{t("ui.revision_2e516d")}</dt><dd><code>{short(snapshot.git.revision)}</code></dd></div><div><dt>{t("ui.changes_bbd4b6")}</dt><dd>{snapshot.git.changedFiles}</dd></div></dl> : <p>{t("ui.git_repository_information_is_unavailable_for_this_workspace_b049cd")}</p>}</section>
       <section><h3>{t("ui.execution_a45cd4")}</h3><ul className="environment-adapters">{snapshot.adapters.map(adapter => <li key={adapter.id}><span><strong>{adapter.label}</strong><small>{adapter.version}</small></span><StatusLabel value={adapter.state} />{adapter.reason ? <small>{adapter.reason}</small> : null}</li>)}</ul><p>{snapshot.profiles.length} {t("ui.saved_project_profile_8a2cfd")}{snapshot.profiles.length === 1 ? '' : t("ui.s_043a71")}.</p>

@@ -418,6 +418,10 @@ export class DiagramRepository {
 
 export class SourceRepository {
   constructor(private readonly db: NodusOrm) {}
+  /** Cheap session-list projection: never materialize captured payloads. */
+  listHeadersByProject(projectId: string): Pick<Source,'id' | 'type' | 'locator'>[] {
+    return this.db.select({id:sources.id,type:sources.type,locator:sources.locator}).from(sources).where(eq(sources.projectId,projectId)).orderBy(asc(sources.createdAt),asc(sources.id)).all()
+  }
 
   insert(source: Source): void {
     const existing = this.db.select({ id: sources.id }).from(sources).where(and(

@@ -12,20 +12,22 @@ export const terminalIpcChannels = Object.freeze({
 export const terminalOutputChannel = 'nodus:terminal:output'
 
 const scopeSchema = z.object({ projectId: entityIdSchema, nodeId: entityIdSchema })
-const sessionScopeSchema = scopeSchema.extend({ sessionId: entityIdSchema })
+const sessionScopeSchema = scopeSchema.extend({ nodeId: entityIdSchema.nullable(), sessionId: entityIdSchema }).strict()
+const attachmentScopeSchema = sessionScopeSchema.extend({ subscriptionId: entityIdSchema.optional() }).strict()
 const startSchema = scopeSchema.extend({ columns: z.number().int().min(20).max(240), rows: z.number().int().min(4).max(80) })
 const writeSchema = sessionScopeSchema.extend({ data: z.string().min(1).max(1_000_000) })
 const resizeSchema = sessionScopeSchema.extend({ columns: z.number().int().min(20).max(240), rows: z.number().int().min(4).max(80) })
 
 export interface TerminalNodeSnapshot { readonly session: TerminalSession | null; readonly scrollback: string }
 export interface TerminalNodeService {
+  validate?(projectId: string, nodeId: string | null, sessionId: string): void
   snapshot(projectId: string, nodeId: string): TerminalNodeSnapshot | Promise<TerminalNodeSnapshot>
   start(projectId: string, nodeId: string, columns: number, rows: number): TerminalSession | Promise<TerminalSession>
-  write(projectId: string, nodeId: string, sessionId: string, data: string): void | Promise<void>
-  resize(projectId: string, nodeId: string, sessionId: string, columns: number, rows: number): void | Promise<void>
-  interrupt(projectId: string, nodeId: string, sessionId: string): void | Promise<void>
-  stop(projectId: string, nodeId: string, sessionId: string): void | Promise<void>
-  observe(projectId: string, nodeId: string, sessionId: string): AsyncIterable<TerminalOutputEvent>
+  write(projectId: string, nodeId: string | null, sessionId: string, data: string): void | Promise<void>
+  resize(projectId: string, nodeId: string | null, sessionId: string, columns: number, rows: number): void | Promise<void>
+  interrupt(projectId: string, nodeId: string | null, sessionId: string): void | Promise<void>
+  stop(projectId: string, nodeId: string | null, sessionId: string): void | Promise<void>
+  observe(projectId: string, nodeId: string | null, sessionId: string): AsyncIterable<TerminalOutputEvent>
 }
 
 interface TerminalIpcEvent { readonly sender?: { send(channel: string, value: unknown): void } }
@@ -47,23 +49,23 @@ export function registerTerminalIpc(ipc: ContextIpcMain, service: TerminalNodeSe
     [terminalIpcChannels.interrupt, (event, input) => { const value = parse(event, sessionScopeSchema, input); return service.interrupt(value.projectId, value.nodeId, value.sessionId) }],
     [terminalIpcChannels.stop, (event, input) => { const value = parse(event, sessionScopeSchema, input); return service.stop(value.projectId, value.nodeId, value.sessionId) }],
     [terminalIpcChannels.attach, (event, input) => {
-      const value = parse(event, sessionScopeSchema, input); const identity = sender(event); const owned = streams.get(identity) ?? new Map<string, AsyncIterator<TerminalOutputEvent>>()
-      if (owned.has(value.sessionId)) return true
-      const iterator = service.observe(value.projectId, value.nodeId, value.sessionId)[Symbol.asyncIterator](); owned.set(value.sessionId, iterator); streams.set(identity, owned)
+      const value = parse(event, attachmentScopeSchema, input); const identity = sender(event); const owned = streams.get(identity) ?? new Map<string, AsyncIterator<TerminalOutputEvent>>(); const key = value.sessionId + (value.subscriptionId ? ':' + value.subscriptionId : ''); service.validate?.(value.projectId,value.nodeId,value.sessionId)
+      if (owned.has(key)) return true
+      const iterator = service.observe(value.projectId, value.nodeId, value.sessionId)[Symbol.asyncIterator](); owned.set(key, iterator); streams.set(identity, owned)
       void (async () => {
         try {
           for (;;) {
             const next = await iterator.next(); if (next.done) break
-            ;(event as TerminalIpcEvent).sender?.send(terminalOutputChannel, next.value)
+            ;(event as TerminalIpcEvent).sender?.send(terminalOutputChannel, value.subscriptionId ? { ...next.value, subscriptionId: value.subscriptionId } : next.value)
           }
         } catch { /* A stopped PTY closes the stream; renderer refreshes authoritative state. */ }
-        finally { if (owned.get(value.sessionId) === iterator) owned.delete(value.sessionId); if (!owned.size && streams.get(identity) === owned) streams.delete(identity) }
+        finally { if (owned.get(key) === iterator) owned.delete(key); if (!owned.size && streams.get(identity) === owned) streams.delete(identity) }
       })()
       return true
     }],
     [terminalIpcChannels.detach, async (event, input) => {
-      const value = parse(event, sessionScopeSchema, input); const identity = sender(event); const owned = streams.get(identity); const iterator = owned?.get(value.sessionId)
-      owned?.delete(value.sessionId); if (owned && !owned.size) streams.delete(identity); await iterator?.return?.(); return true
+      const value = parse(event, attachmentScopeSchema, input); const identity = sender(event); const owned = streams.get(identity); const key = value.sessionId + (value.subscriptionId ? ':' + value.subscriptionId : ''); service.validate?.(value.projectId,value.nodeId,value.sessionId); const iterator = owned?.get(key)
+      owned?.delete(key); if (owned && !owned.size) streams.delete(identity); await iterator?.return?.(); return true
     }],
   ]
   for (const [channel, handler] of handlers) ipc.handle(channel, handler)

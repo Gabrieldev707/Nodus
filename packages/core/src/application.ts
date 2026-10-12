@@ -9,6 +9,8 @@ import { dirname, join, relative, resolve } from 'node:path'
 import {
   transitionTerminalSession,
   type CreateHandoffInput,
+  type ExecutionWorkspaceSnapshot,
+  type ExecutionPresentation,
   type CreateProjectInput,
   type ActivityEvent,
   type Project,
@@ -506,17 +508,80 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     hasConversationTarget: projectId => repositories.nodes.listByProject(projectId).some(node => node.type === 'CONVERSATION'),
   })
 
+  const requireWorkspaceEntity = (projectId: string, id: string) => {
+    if (!repositories.projects.get(projectId)) throw new Error('Project not found')
+    const agent = repositories.agents.session(id), shell = repositories.terminals.get(id)
+    const presentation = repositories.agents.presentation(id)
+    if (agent?.projectId === projectId) return { kind: 'AGENT' as const, createdAt: agent.createdAt, presentation }
+    if (shell?.projectId === projectId && shell.nodeId === null && presentation?.kind === 'SHELL' && presentation.projectId === projectId) return { kind: 'SHELL' as const, createdAt: shell.createdAt, presentation }
+    throw new Error('Execution session not found in project')
+  }
   const execution = {
+    workspace: (projectId: string): ExecutionWorkspaceSnapshot => {
+      if (!repositories.projects.get(projectId)) throw new Error('Project not found')
+      const presentations = new Map(repositories.agents.presentations(projectId).map(item => [item.id,item]))
+      const agents = repositories.agents.sessions(projectId), counters = { CODEX: 0, CLAUDE_CODE: 0 }
+      const agentEntries = agents.map(session => { const p = presentations.get(session.id); const ordinal = ++counters[session.agentType]; return { id: session.id, kind: 'AGENT' as const, name: p?.title ?? (session.agentType === 'CODEX' ? 'Codex ' : 'Claude Code ') + ordinal, status: session.status, updatedAt: session.updatedAt, hidden: p?.hidden ?? false, draft: p?.draft ?? '', agentType: session.agentType } })
+      const shells = repositories.terminals.listByProject(projectId).filter(session => session.nodeId === null && presentations.get(session.id)?.kind === 'SHELL')
+      const shellEntries = shells.map((session,index) => { const p = presentations.get(session.id)!; return { id: session.id, kind: 'SHELL' as const, name: p.title ?? 'Shell ' + (index+1), status: session.status, updatedAt: session.updatedAt, hidden: p.hidden, draft: '', agentType: null } })
+      return { entries: [...agentEntries,...shellEntries], ...repositories.agents.workspacePreferences(projectId), sources: repositories.sources.listHeadersByProject(projectId).map((source,index) => ({ id: source.id, type: source.type, label: (source.locator.path ?? source.locator.url ?? source.type.replaceAll('_',' ') + ' ' + (index+1)).slice(0,160) })) }
+    },
+    updatePresentation: (input: { projectId: string; id: string; title?: string | null | undefined; draft?: string | undefined; hidden?: boolean | undefined }) => {
+      const entity = requireWorkspaceEntity(input.projectId,input.id)
+      const current = entity.presentation
+      const value: ExecutionPresentation = { id: input.id, projectId: input.projectId, kind: entity.kind, title: input.title === undefined ? current?.title ?? null : input.title, draft: input.draft ?? current?.draft ?? '', hidden: input.hidden ?? current?.hidden ?? false, createdAt: entity.createdAt, updatedAt: clock() }
+      repositories.agents.savePresentation(value); return value
+    },
+    selectSession: (projectId: string, id: string | null) => {
+      if (!repositories.projects.get(projectId)) throw new Error('Project not found')
+      if (id) requireWorkspaceEntity(projectId,id)
+      const prefs = repositories.agents.workspacePreferences(projectId)
+      repositories.agents.saveWorkspacePreferences(projectId,id,prefs.preferredProfileId)
+    },
+    createShellSession: async (projectId: string) => {
+      const project = repositories.projects.get(projectId); if (!project) throw new Error('Project not found')
+      const session = await terminalActions.start({ projectId, nodeId: null, cwd: project.workspacePath, columns: 100, rows: 30 })
+      try { repositories.agents.savePresentation({ id: session.id, projectId, kind: 'SHELL', title: null, draft: '', hidden: false, createdAt: session.createdAt, updatedAt: clock() }); execution.selectSession(projectId,session.id); return session }
+      catch (error) { terminals.terminate(session.id); throw error }
+    },
+    workspaceShell: (projectId: string, id: string) => {
+      if (requireWorkspaceEntity(projectId,id).kind !== 'SHELL') throw new Error('Not a free Shell session')
+      const session = repositories.terminals.get(id)!
+      return { session, sequence: terminals.listLive().some(item => item.id === id) ? terminals.getOutputSequence(id) : 0, live: terminals.listLive().some(item => item.id === id), scrollback: terminals.listLive().some(item => item.id === id) ? terminals.getScrollback(id) : null }
+    },
+    prepareAgentTask: async (input: { projectId: string; sessionId: string; instruction: string; sourceIds: readonly string[]; includePreviousResult: boolean }) => {
+      const session = repositories.agents.session(input.sessionId)
+      if (!session || session.projectId !== input.projectId) throw new Error('AgentSession not found in project')
+      if(session.activeRunId || session.reservationId) throw new Error('This agent is already working; wait or stop the active task')
+      const ids = [...input.sourceIds]
+      if (input.includePreviousResult) {
+        const runId = session.lastRunId, result = runId ? repositories.results.getByRun(runId) : null
+        if (!runId || !result) throw new Error('Previous Result is unavailable')
+        let source = repositories.sources.listByProject(input.projectId).find(item => item.type === 'RUN_RESULT' && item.locator.runId === runId && item.metadata['captureMethod'] === 'EXPLICIT_AGENT_SESSION_RESULT')
+        if (!source) source = await sources.create({ projectId: input.projectId, type: 'RUN_RESULT', origin: 'run', locator: { runId }, metadata: { captureMethod: 'EXPLICIT_AGENT_SESSION_RESULT', agentResponseId: result.agentResponseId ?? null }, content: conversationBridge.formatResult(result) + '\nAgent response (bounded excerpt):\n' + (repositories.agents.response(runId)?.text.slice(0,8192) ?? 'Not reported'), selected: false })
+        ids.push(source.id)
+      }
+      const compilation = await sources.compile(input.projectId,[...new Set(ids)])
+      if (compilation.excluded.length) throw new Error('Selected context is unavailable; reselect Sources')
+      const instruction = redactContextContent(input.instruction).content
+      const selections: ContextSelection[] = [{ id: createId(), type: 'USER_INSTRUCTION', ordinal: 0, included: true, content: instruction, source: { inclusionReason: 'EXPLICIT_AGENT_TASK' } }, ...compilation.selections.map((item,index) => ({ ...item, ordinal: index+1 }))]
+      const created = await handoffService.create({ projectId: input.projectId, source: { kind: 'AGENT_SESSION', id: session.id }, destination: { kind: session.agentType, id: session.id }, instruction, context: selections })
+      return execution.previewRun({ projectId: input.projectId, profileId: session.configuration.profileId, agentSessionId: session.id, source: { kind: 'HANDOFF', id: created.handoff.id }, instruction })
+    },
     catalog: async () => (await executionProfiles.catalog()).map(({ capabilities, availability }) => ({ capabilities, availability })),
     listProfiles: (projectId: string) => executionProfiles.list(projectId),
     saveProfile: (input: Parameters<ExecutionProfileService['save']>[0]) => executionProfiles.save(input),
     deleteProfile: (projectId: string, profileId: string) => executionProfiles.delete(projectId, profileId),
-    createAgentSession: (projectId: string, profileId: string) => agentSessions.create(projectId, profileId),
+    createAgentSession: async (projectId: string, profileId: string) => {
+      const session = await agentSessions.create(projectId,profileId)
+      repositories.agents.saveWorkspacePreferences(projectId,session.id,profileId)
+      return session
+    },
     listAgentSessions: (projectId: string) => { if (!repositories.projects.get(projectId)) throw new Error('Project not found'); return repositories.agents.sessions(projectId) },
     agentSessionDetail: (projectId: string, sessionId: string) => {
       const session = repositories.agents.session(sessionId)
       if (!session || session.projectId !== projectId) throw new Error('AgentSession not found in project')
-      return { session, runs: repositories.runs.listByProject(projectId).filter(run => run.agentSessionId === sessionId).map(run => structuredRuns.detail(projectId, run.id)) }
+      return { session, presentation: repositories.agents.presentation(sessionId), runs: repositories.runs.listByProject(projectId).filter(run => run.agentSessionId === sessionId).map(run => structuredRuns.detail(projectId, run.id)) }
     },
     previewRun: async (input: { readonly agentSessionId?: string; readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }) => {
       const project = repositories.projects.get(input.projectId)

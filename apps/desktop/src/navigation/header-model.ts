@@ -1,5 +1,5 @@
 import { t } from '../i18n/i18n.js'
-export type PrimaryView = 'canvas' | 'library' | 'history' | 'usage' | 'github' | 'integrations'
+export type PrimaryView = 'canvas' | 'terminal' | 'library' | 'history' | 'usage' | 'github' | 'integrations'
 
 interface HeaderProject {
   readonly name: string
@@ -7,6 +7,7 @@ interface HeaderProject {
 }
 
 export function primaryHeader(view: PrimaryView, project: HeaderProject | null, sessionTitle: string | null): { eyebrow: string; title: string } {
+  if (view === 'terminal') return { eyebrow: project?.name ?? 'Local project', title: 'Terminal' }
   if (view === 'canvas') return {
     eyebrow: sessionTitle ? t('presentation.message_0', { session: sessionTitle }) : t('labels.product_6'),
     title: project?.name ?? 'Nodus',

@@ -176,7 +176,13 @@ CREATE TRIGGER execution_contracts_immutable BEFORE UPDATE ON execution_contract
 CREATE TRIGGER agent_responses_immutable BEFORE UPDATE ON agent_responses BEGIN SELECT RAISE(ABORT,'AgentResponse is immutable'); END;
 `,
 }
-const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration] as const
+const executionWorkspaceMigration = {
+  id: '0014_terminal_agent_productization',
+  sql: `CREATE TABLE execution_presentation (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), record TEXT NOT NULL);
+CREATE INDEX execution_presentation_project_idx ON execution_presentation(project_id,id);
+CREATE TABLE execution_workspace_preferences (project_id TEXT PRIMARY KEY REFERENCES projects(id), selected_id TEXT, preferred_profile_id TEXT);`,
+}
+const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration, executionWorkspaceMigration] as const
 
 export function migrate(database: NodusDatabase): void {
   database.sqlite.exec(

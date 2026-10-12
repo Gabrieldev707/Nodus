@@ -85,6 +85,23 @@ describe('ProcessManager', () => {
     expect(manager.getStatus(session.id)).toBe('ACTIVE')
     expect(manager.getCapabilities().processSuspension).toBe(false)
   })
+  it('finishes output streams on exit while draining the final queued bytes', async () => {
+    const {manager,pty,root}=fixture(), session=manager.spawn({projectId:'p',cwd:root})
+    const stream=manager.outputStream(session.id)[Symbol.asyncIterator]()
+    pty.output('first'); pty.output('last'); pty.exit()
+    expect(await stream.next()).toMatchObject({done:false,value:{data:'first'}})
+    expect(await stream.next()).toMatchObject({done:false,value:{data:'last'}})
+    expect(await stream.next()).toMatchObject({done:true})
+    expect(pty.listenerCount('data')).toBe(0)
+  })
+  it('caps a long single line in memory without splitting Unicode or truncating its saved log', async () => {
+    const {manager,pty,root}=fixture(), session=manager.spawn({projectId:'p',cwd:root})
+    const output='😀'.repeat(524288)+'z'; pty.output(output); await manager.flush(session.id)
+    const tail=manager.getScrollback(session.id)
+    expect(tail.length).toBeLessThanOrEqual(1048576); expect(tail.endsWith('z')).toBe(true)
+    expect(Buffer.from(tail,'utf8').toString('utf8')).toBe(tail)
+    expect(readFileSync(session.logPath!,'utf8')).toBe(output)
+  })
   it('owns a session, streams output, writes input, resizes, and logs to disk', async () => {
     const { manager, pty, root } = fixture()
     const session = manager.spawn({ projectId: 'project-1', cwd: root })

@@ -221,15 +221,18 @@ async function createMainWindow(): Promise<BrowserWindow> {
     deleteConnection: (input) => requireCore().canvasService.deleteConnection(input),
     updateConnection: (input) => requireCore().canvasService.updateConnection(input),
   }, (event) => (event as IpcMainInvokeEvent).sender === window.webContents)
-  const terminalScope = (projectId: string, nodeId: string, sessionId?: string) => {
-    const application = requireCore(); const project = application.repositories.projects.get(projectId); const node = application.repositories.nodes.get(nodeId)
-    if (!project || !node || node.projectId !== projectId || node.type !== 'TERMINAL') throw new Error('Terminal node not found in project')
+  const terminalScope = (projectId: string, nodeId: string | null, sessionId?: string) => {
+    const application = requireCore(); const project = application.repositories.projects.get(projectId); const node = nodeId ? application.repositories.nodes.get(nodeId) : null
+    if (!project) throw new Error('Project not found')
+    if (nodeId === null) { if (!sessionId) throw new Error('Shell session required'); application.execution.workspaceShell(projectId,sessionId) }
+    else if (!node || node.projectId !== projectId || node.type !== 'TERMINAL') throw new Error('Terminal node not found in project')
     const session = sessionId ? application.repositories.terminals.get(sessionId) : null
     if (sessionId && (!session || session.projectId !== projectId || session.nodeId !== nodeId)) throw new Error('Terminal session not found for node')
     return { application, project, session }
   }
   disposeTerminalIpc?.()
   disposeTerminalIpc = registerTerminalIpc(ipcMain, {
+    validate: (projectId,nodeId,sessionId) => { terminalScope(projectId,nodeId,sessionId) },
     snapshot: async (projectId, nodeId) => {
       const { application } = terminalScope(projectId, nodeId)
       const sessions = application.repositories.terminals.listByProject(projectId).filter(session => session.nodeId === nodeId)
@@ -261,7 +264,11 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeProviderSurfaceIpc?.()
   disposeProviderSurfaceIpc = registerProviderSurfaceIpc(ipcMain, providerSurfaceRuntime, event => trusted(event as IpcMainInvokeEvent))
   disposeExecutionIpc?.()
-  disposeExecutionIpc = registerExecutionIpc(ipcMain, requireCore().execution, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
+  disposeExecutionIpc = registerExecutionIpc(ipcMain, { ...requireCore().execution, workspaceShell: async (projectId,id) => {
+    const application = requireCore(), value = application.execution.workspaceShell(projectId,id)
+    const scrollback = value.scrollback ?? await readStoppedTerminalOutput(join(dirname(process.env['NODUS_DATA_PATH'] ?? join(app.getPath('userData'), 'nodus.sqlite')), 'terminal-logs'), value.session)
+    return { ...value, scrollback }
+  } }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeContextIpc?.()
   disposeContextIpc = registerContextIpc(ipcMain, requireCore().contextSurfaces, (event) =>
     (event as IpcMainInvokeEvent).sender === window.webContents && (event as IpcMainInvokeEvent).senderFrame === window.webContents.mainFrame,

@@ -1,3 +1,4 @@
+import { CanvasVisibility } from './CanvasVisibility.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { FavoriteReference, NavigationPreferences, Project, WorkspaceLayout } from '@nodus/domain'
@@ -122,7 +123,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
     }
   }, [editor, closeInspector, onInspect])
   if (!editor) return <section className="canvas-workspace" aria-label={project.name + t("ui.canvas_c22a89")}><p className="canvas-empty" role="status">{error ?? 'Loading Canvas…'}</p></section>
-  return <EditorContext.Provider value={editor}>
+  return <EditorContext.Provider value={editor}><CanvasVisibility.Provider value={visible}>
     <section ref={workspace} className="canvas-workspace" aria-label={project.name + t("ui.canvas_c22a89")} tabIndex={0}>
       <SpatialNavigationProvider flush={flush} project={project} collapsed={collapsed} layouts={layouts} favorites={favorites} toolCommands={toolCommands} onCommands={onCommands} onPreferences={onPreferences} onFocusChange={onFocusChange} {...(revealNode !== undefined ? { revealNode } : {})} onInspect={onInspect}>
         <UnifiedDiagramFocus projectId={project.id}>
@@ -134,5 +135,5 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
         </UnifiedDiagramFocus>
       </SpatialNavigationProvider>
     </section>
-  </EditorContext.Provider>
+  </CanvasVisibility.Provider></EditorContext.Provider>
 })

@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { CanvasVisibility } from './CanvasVisibility.js'
 import { conversationEvents } from './conversation-events.js'
 import { conversationProviderAdapters } from '../../electron/shared/conversation-provider.js'
 import { TechnicalError } from '../appearance/TechnicalError.js'
@@ -53,7 +55,8 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
     void window.nodus.environment.snapshot(projectId).then(value => { if (current) setShell(value.shell) }, () => { if (current) setShell('') })
     return () => { current = false }
   }, [focus, projectId])
-  const ownsViewport = focus || !overlayActive
+  const visible = useContext(CanvasVisibility)
+  const ownsViewport = visible && (focus || !overlayActive)
   const host = useRef<HTMLDivElement>(null)
   const terminal = useRef<XtermTerminalInstance | null>(null)
   const [snapshot, setSnapshot] = useState<{ session: TerminalSession | null; scrollback: string }>({ session: null, scrollback: '' })

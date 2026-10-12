@@ -92,6 +92,7 @@ class TerminalOutputStream implements AsyncIterable<TerminalOutputEvent>, AsyncI
   setDetach(detach: () => void): void { this.detach = detach }
 
   push(event: TerminalOutputEvent): void {
+    if (this.closed) return
     const waiter = this.waiters.shift()
     if (waiter) waiter({ done: false, value: event })
     else this.queue.push(event)
@@ -104,10 +105,14 @@ class TerminalOutputStream implements AsyncIterable<TerminalOutputEvent>, AsyncI
     return new Promise((resolve) => this.waiters.push(resolve))
   }
 
-  return(): Promise<IteratorResult<TerminalOutputEvent>> {
+  finish(): void {
     this.closed = true
-    this.detach()
+    const detach = this.detach; this.detach = () => {}; detach()
     for (const waiter of this.waiters.splice(0)) waiter({ done: true, value: undefined })
+  }
+  return(): Promise<IteratorResult<TerminalOutputEvent>> {
+    this.queue.length = 0
+    this.finish()
     return Promise.resolve({ done: true, value: undefined })
   }
 
@@ -146,7 +151,8 @@ const nodePtyFactory: PtyFactory = {
 }
 
 function boundedScrollback(current: string, addition: string, limit: number): string {
-  const combined = current + addition
+  let combined = (current + addition).slice(-1_048_576)
+  if (combined.charCodeAt(0) >= 0xdc00 && combined.charCodeAt(0) <= 0xdfff) combined = combined.slice(1)
   const trailingNewline = combined.endsWith('\n')
   const segments = combined.split('\n')
   if (trailingNewline) segments.pop()
@@ -268,10 +274,13 @@ export class ProcessManager {
 
   outputStream(sessionId: string): AsyncIterable<TerminalOutputEvent> {
     const stream = new TerminalOutputStream()
-    stream.setDetach(this.observe(sessionId, (event) => stream.push(event)))
+    const detachOutput = this.observe(sessionId, (event) => stream.push(event))
+    const detachExit = this.observeAdapter(sessionId, event => { if(event.type === 'EXIT') stream.finish() })
+    stream.setDetach(() => { detachOutput(); detachExit() })
     return stream
   }
 
+  getOutputSequence(sessionId: string): number { return this.requireKnown(sessionId).sequence }
   getScrollback(sessionId: string): string { return this.requireKnown(sessionId).scrollback }
   getStatus(sessionId: string): TerminalSessionStatus { return this.requireHistory(sessionId).status }
   getSession(sessionId: string): TerminalSession { return this.requireHistory(sessionId) }

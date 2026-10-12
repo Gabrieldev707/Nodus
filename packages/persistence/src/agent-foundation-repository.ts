@@ -1,9 +1,28 @@
 import { agentSessionSchema, agentResponseSchema, executionContractSchema, type AgentSession, type AgentResponse, type PreparedExecutionContract } from '@nodus/domain'
+import { executionPresentationSchema, type ExecutionPresentation } from '@nodus/domain'
 import type { NodusDatabase } from './database.js'
 
 /** No legacy backfill. Reads and reservations never launch an executor. */
 export class AgentFoundationRepository {
   constructor(private readonly database: NodusDatabase) {}
+  presentation(id: string): ExecutionPresentation | null {
+    const row = this.database.sqlite.prepare('SELECT record FROM execution_presentation WHERE id=?').get(id)
+    return row ? executionPresentationSchema.parse(JSON.parse(String(row['record']))) : null
+  }
+  presentations(projectId: string): ExecutionPresentation[] {
+    return this.database.sqlite.prepare('SELECT record FROM execution_presentation WHERE project_id=?').all(projectId).map(row => executionPresentationSchema.parse(JSON.parse(String(row['record']))))
+  }
+  savePresentation(value: ExecutionPresentation): void {
+    const record = executionPresentationSchema.parse(value)
+    this.database.sqlite.prepare('INSERT INTO execution_presentation(id,project_id,record) VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET record=excluded.record WHERE execution_presentation.project_id=excluded.project_id').run(record.id, record.projectId, JSON.stringify(record))
+  }
+  workspacePreferences(projectId: string): { selectedId: string | null; preferredProfileId: string | null } {
+    const row = this.database.sqlite.prepare('SELECT selected_id,preferred_profile_id FROM execution_workspace_preferences WHERE project_id=?').get(projectId)
+    return { selectedId: row?.['selected_id'] ? String(row['selected_id']) : null, preferredProfileId: row?.['preferred_profile_id'] ? String(row['preferred_profile_id']) : null }
+  }
+  saveWorkspacePreferences(projectId: string, selectedId: string | null, preferredProfileId: string | null): void {
+    this.database.sqlite.prepare('INSERT INTO execution_workspace_preferences VALUES(?,?,?) ON CONFLICT(project_id) DO UPDATE SET selected_id=excluded.selected_id,preferred_profile_id=excluded.preferred_profile_id').run(projectId, selectedId, preferredProfileId)
+  }
   session(id: string): AgentSession | null {
     const row = this.database.sqlite.prepare('SELECT record FROM agent_sessions WHERE id=?').get(id)
     return row ? agentSessionSchema.parse(JSON.parse(String(row['record']))) : null
