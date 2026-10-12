@@ -5,6 +5,7 @@ import type { StructuredRunDetail, StructuredRunHandle } from '@nodus/orchestrat
 import { CircleAlert, CircleCheck, ExternalLink, FileCode2, Files, LoaderCircle, MessageSquareText, ScrollText, Square, X } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import { AgentNarrative } from './AgentNarrative.js'
 import { runPresentation } from './run-presentation.js'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 
@@ -89,6 +90,7 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
         {presentation.actions.includes('OPEN_TERMINAL') ? <Button variant="ghost" type="button" onClick={onOpenEnvironment}><ExternalLink />{t("ui.open_terminal_ae088e")}</Button> : null}
         {presentation.actions.includes('STOP') ? <Button variant="destructive" className="run-workspace__stop" type="button" onClick={() => void window.nodus!.environment.stop(projectId, handle.terminalSessionId).then(refresh).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.run_could_not_be_stopped_713372")))}><Square />{t("ui.stop_cae7d5")}</Button> : null}
       </div>
+      <AgentNarrative response={detail.agentResponse} />
       <details className="run-workspace__details"><summary>{t("ui.details_45989d")}</summary>
         <dl className="run-workspace__facts"><div><dt>{t("ui.profile_d696a3")}</dt><dd>{presentation.profile}</dd></div><div><dt>{t("ui.model_5e2c61")}</dt><dd>{presentation.model}</dd></div><div><dt>{t("ui.reasoning_d8211e")}</dt><dd>{presentation.reasoning}</dd></div><div><dt>{t("ui.duration_4fc52a")}</dt><dd>{presentation.duration}</dd></div><div><dt>{t("ui.context_a6e600")}</dt><dd>{detail.context ? t('polish.itemsBytes', { items: detail.context.itemCount, bytes: detail.context.bytes.toLocaleString() }) : t("ui.persisted_with_handoff_a7f740")}</dd></div><div><dt>{t("ui.run_00d60e")}</dt><dd><code>{detail.run.id}</code></dd></div><div><dt>{t("ui.exit_code_ccc6eb")}</dt><dd>{detail.result?.exitCode ?? t('polish.unavailable')}</dd></div></dl>
         {typeof detail.run.metadata['failureReason'] === 'string' ? <p><strong>{t('uc.rawReason')}</strong> <code>{detail.run.metadata['failureReason']}</code></p> : null}

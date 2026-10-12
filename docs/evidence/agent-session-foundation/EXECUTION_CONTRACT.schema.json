@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "id",
+        "cwd"
+      ],
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "instruction": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        }
+      },
+      "required": [
+        "instruction"
+      ],
+      "additionalProperties": false
+    },
+    "agent": {
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "CODEX",
+            "CLAUDE_CODE"
+          ]
+        },
+        "configuration": {
+          "type": "object",
+          "properties": {
+            "profileId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "profileVersion": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "executorId": {
+              "type": "string",
+              "enum": [
+                "codex",
+                "claude"
+              ]
+            },
+            "adapterVersion": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "model": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reasoningMode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "xhigh",
+                    "max"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sandboxMode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "read-only",
+                    "workspace-write"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "permissionMode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "deny",
+                    "ask"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "profileId",
+            "profileVersion",
+            "executorId",
+            "adapterVersion",
+            "model",
+            "reasoningMode",
+            "sandboxMode",
+            "permissionMode"
+          ],
+          "additionalProperties": false
+        },
+        "continuation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "vendor": {
+                  "type": "string",
+                  "const": "codex"
+                },
+                "vendorSessionId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "previousRunId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                }
+              },
+              "required": [
+                "vendor",
+                "vendorSessionId",
+                "previousRunId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "sessionId",
+        "type",
+        "configuration",
+        "continuation"
+      ],
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "serializationSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "byteSize": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "references": {
+          "maxItems": 10000,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sourceId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "type": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "trust": {
+                "type": "string",
+                "enum": [
+                  "TRUSTED_LOCAL",
+                  "UNTRUSTED_DATA"
+                ]
+              },
+              "byteSize": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "sourceId",
+              "type",
+              "sha256",
+              "trust",
+              "byteSize"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "serializationSha256",
+        "byteSize",
+        "references"
+      ],
+      "additionalProperties": false
+    },
+    "permissions": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "const": "PROJECT"
+        },
+        "capability": {
+          "type": "string",
+          "const": "EXTERNAL_INTEGRATION_ACTION"
+        },
+        "resource": {
+          "type": "string",
+          "enum": [
+            "executor:codex",
+            "executor:claude"
+          ]
+        },
+        "gate": {
+          "type": "string",
+          "const": "NODUS_AUTHORIZE_BEFORE_DISPATCH"
+        },
+        "effectiveSandbox": {
+          "type": "string",
+          "enum": [
+            "read-only",
+            "workspace-write",
+            "CLI_MANAGED"
+          ]
+        },
+        "approvalPolicy": {
+          "type": "string",
+          "enum": [
+            "deny",
+            "ask",
+            "CLI_DEFAULT"
+          ]
+        },
+        "network": {
+          "type": "string",
+          "const": "CLI_MANAGED"
+        }
+      },
+      "required": [
+        "scope",
+        "capability",
+        "resource",
+        "gate",
+        "effectiveSandbox",
+        "approvalPolicy",
+        "network"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "handoffId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "conversationNodeId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "handoffCreatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "preparedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        }
+      },
+      "required": [
+        "handoffId",
+        "conversationNodeId",
+        "handoffCreatedAt",
+        "preparedAt"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "id",
+    "project",
+    "task",
+    "agent",
+    "context",
+    "permissions",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "description": "ExecutionContract v1. Runtime additionally verifies cross-field agent/permissions consistency, hash, Handoff/project/profile drift and owned session reservation."
+}

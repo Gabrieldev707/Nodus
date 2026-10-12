@@ -1,4 +1,5 @@
 export * from './entities.js'
+export * from './agent-session.js'
 export * from './execution.js'
 export * from './handoff-state.js'
 export * from './run-state.js'

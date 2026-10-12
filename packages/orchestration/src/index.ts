@@ -1,4 +1,5 @@
 export * from './context-service.js'
+export * from './agent-session-service.js'
 export * from './conversation-bridge-service.js'
 export * from './canvas-service.js'
 export * from './context-surface-service.js'

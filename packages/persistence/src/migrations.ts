@@ -160,7 +160,23 @@ CREATE INDEX library_drafts_project_idx ON library_drafts(project_id,updated_at 
 CREATE TRIGGER library_blueprints_immutable BEFORE UPDATE OF id,version,record ON library_blueprints BEGIN SELECT RAISE(ABORT,'Blueprint version is immutable'); END;
 `,
 }
-const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration] as const
+const agentFoundationMigration = {
+  id: '0013_agent_session_foundation',
+  sql: `
+CREATE TABLE agent_sessions (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), record TEXT NOT NULL);
+CREATE INDEX agent_sessions_project_idx ON agent_sessions(project_id,id);
+CREATE TABLE execution_contracts (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), agent_session_id TEXT NOT NULL REFERENCES agent_sessions(id), handoff_id TEXT NOT NULL REFERENCES handoffs(id), sha256 TEXT NOT NULL, record TEXT NOT NULL);
+CREATE TABLE agent_responses (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), agent_session_id TEXT REFERENCES agent_sessions(id), run_id TEXT NOT NULL UNIQUE REFERENCES runs(id), record TEXT NOT NULL);
+ALTER TABLE runs ADD COLUMN agent_session_id TEXT REFERENCES agent_sessions(id);
+ALTER TABLE runs ADD COLUMN execution_contract_id TEXT REFERENCES execution_contracts(id);
+ALTER TABLE runs ADD COLUMN execution_contract_sha256 TEXT;
+ALTER TABLE run_results ADD COLUMN agent_response_id TEXT REFERENCES agent_responses(id);
+CREATE INDEX runs_agent_session_idx ON runs(agent_session_id,created_at,id);
+CREATE TRIGGER execution_contracts_immutable BEFORE UPDATE ON execution_contracts BEGIN SELECT RAISE(ABORT,'Reviewed ExecutionContract is immutable'); END;
+CREATE TRIGGER agent_responses_immutable BEFORE UPDATE ON agent_responses BEGIN SELECT RAISE(ABORT,'AgentResponse is immutable'); END;
+`,
+}
+const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration] as const
 
 export function migrate(database: NodusDatabase): void {
   database.sqlite.exec(

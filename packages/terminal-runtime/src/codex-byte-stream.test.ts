@@ -1,7 +1,8 @@
 import { EventEmitter } from 'node:events'
+import type * as ChildProcessModule from 'node:child_process'
 import { describe, expect, it, vi } from 'vitest'
 const child = vi.hoisted(() => ({ current: null as unknown }))
-vi.mock('node:child_process', async importOriginal => ({ ...(await importOriginal<typeof import('node:child_process')>()), spawn: () => child.current }))
+vi.mock('node:child_process', async importOriginal => ({ ...(await importOriginal<typeof ChildProcessModule>()), spawn: () => child.current }))
 import { CodexAdapter } from './codex-adapter.js'
 
 describe('Codex UTF-8 transport', () => {

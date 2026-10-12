@@ -1,0 +1,317 @@
+{
+  "method": "External Windows process snapshot of isolated production-core Node host. Counts exclude observer PowerShell and console hosts. Includes vendor-managed helpers actually observed under active CLI; no Electron/xterm certification.",
+  "samples": [
+    {
+      "label": "core-idle",
+      "elapsedMs": 1608,
+      "hostWorkingSetBytes": 244969472,
+      "hostHeapUsedBytes": 97919848,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "shell-surface-created-no-PTY",
+      "elapsedMs": 2313,
+      "hostWorkingSetBytes": 245506048,
+      "hostHeapUsedBytes": 98712488,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "one-real-PTY",
+      "elapsedMs": 3113,
+      "hostWorkingSetBytes": 254517248,
+      "hostHeapUsedBytes": 83888120,
+      "descendants": [
+        {
+          "name": "cmd.exe",
+          "workingSetBytes": 8151040
+        }
+      ],
+      "livePTYs": 1,
+      "activeRuns": 0
+    },
+    {
+      "label": "shell-closed",
+      "elapsedMs": 3905,
+      "hostWorkingSetBytes": 254926848,
+      "hostHeapUsedBytes": 85001104,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-agent-session",
+      "elapsedMs": 4540,
+      "hostWorkingSetBytes": 248741888,
+      "hostHeapUsedBytes": 86188944,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "active-codex-turn-1",
+      "elapsedMs": 6145,
+      "hostWorkingSetBytes": 251068416,
+      "hostHeapUsedBytes": 93891328,
+      "descendants": [
+        {
+          "name": "codex.exe",
+          "workingSetBytes": 74809344
+        }
+      ],
+      "livePTYs": 0,
+      "activeRuns": 1
+    },
+    {
+      "label": "codex-completed-turn-1",
+      "elapsedMs": 22580,
+      "hostWorkingSetBytes": 87384064,
+      "hostHeapUsedBytes": 26359984,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "active-codex-turn-2",
+      "elapsedMs": 24461,
+      "hostWorkingSetBytes": 87552000,
+      "hostHeapUsedBytes": 26886880,
+      "descendants": [
+        {
+          "name": "codex.exe",
+          "workingSetBytes": 97804288
+        },
+        {
+          "name": "node.exe",
+          "workingSetBytes": 44228608
+        },
+        {
+          "name": "node_repl.exe",
+          "workingSetBytes": 11497472
+        },
+        {
+          "name": "node_repl.exe",
+          "workingSetBytes": 11608064
+        }
+      ],
+      "livePTYs": 0,
+      "activeRuns": 1
+    },
+    {
+      "label": "codex-completed-turn-2",
+      "elapsedMs": 37252,
+      "hostWorkingSetBytes": 87920640,
+      "hostHeapUsedBytes": 27000560,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "clean-restart-agent-surface-restored-no-child",
+      "elapsedMs": 38428,
+      "hostWorkingSetBytes": 90451968,
+      "hostHeapUsedBytes": 29953416,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-0",
+      "elapsedMs": 39078,
+      "hostWorkingSetBytes": 90787840,
+      "hostHeapUsedBytes": 28894200,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-1",
+      "elapsedMs": 69563,
+      "hostWorkingSetBytes": 90771456,
+      "hostHeapUsedBytes": 29205552,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-2",
+      "elapsedMs": 100302,
+      "hostWorkingSetBytes": 90796032,
+      "hostHeapUsedBytes": 29522904,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-3",
+      "elapsedMs": 130814,
+      "hostWorkingSetBytes": 90841088,
+      "hostHeapUsedBytes": 29833856,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-4",
+      "elapsedMs": 161671,
+      "hostWorkingSetBytes": 90832896,
+      "hostHeapUsedBytes": 30149136,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-5",
+      "elapsedMs": 192438,
+      "hostWorkingSetBytes": 91316224,
+      "hostHeapUsedBytes": 29210848,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-6",
+      "elapsedMs": 223199,
+      "hostWorkingSetBytes": 91299840,
+      "hostHeapUsedBytes": 29541304,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-7",
+      "elapsedMs": 253758,
+      "hostWorkingSetBytes": 91303936,
+      "hostHeapUsedBytes": 29855760,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-8",
+      "elapsedMs": 284372,
+      "hostWorkingSetBytes": 91303936,
+      "hostHeapUsedBytes": 30169032,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-9",
+      "elapsedMs": 314852,
+      "hostWorkingSetBytes": 91779072,
+      "hostHeapUsedBytes": 29363808,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-10",
+      "elapsedMs": 345390,
+      "hostWorkingSetBytes": 91779072,
+      "hostHeapUsedBytes": 29676456,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-11",
+      "elapsedMs": 377182,
+      "hostWorkingSetBytes": 91971584,
+      "hostHeapUsedBytes": 29533736,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-12",
+      "elapsedMs": 408215,
+      "hostWorkingSetBytes": 91951104,
+      "hostHeapUsedBytes": 29848320,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-13",
+      "elapsedMs": 439333,
+      "hostWorkingSetBytes": 92094464,
+      "hostHeapUsedBytes": 29563760,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-14",
+      "elapsedMs": 470124,
+      "hostWorkingSetBytes": 92078080,
+      "hostHeapUsedBytes": 29898880,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-15",
+      "elapsedMs": 500911,
+      "hostWorkingSetBytes": 92090368,
+      "hostHeapUsedBytes": 30216216,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-16",
+      "elapsedMs": 532291,
+      "hostWorkingSetBytes": 92090368,
+      "hostHeapUsedBytes": 29828168,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-17",
+      "elapsedMs": 562950,
+      "hostWorkingSetBytes": 92090368,
+      "hostHeapUsedBytes": 30146416,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-18",
+      "elapsedMs": 593748,
+      "hostWorkingSetBytes": 92221440,
+      "hostHeapUsedBytes": 29932768,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-19",
+      "elapsedMs": 624328,
+      "hostWorkingSetBytes": 92250112,
+      "hostHeapUsedBytes": 30247080,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    },
+    {
+      "label": "idle-10min-20",
+      "elapsedMs": 655567,
+      "hostWorkingSetBytes": 92254208,
+      "hostHeapUsedBytes": 29982112,
+      "descendants": [],
+      "livePTYs": 0,
+      "activeRuns": 0
+    }
+  ],
+  "initialCleanupAssertion": "Observed child remains",
+  "followup": {
+    "status": "PASS_CANDIDATES_ABSENT_ON_FOLLOWUP",
+    "remaining": 0
+  },
+  "formalEV14": false
+}

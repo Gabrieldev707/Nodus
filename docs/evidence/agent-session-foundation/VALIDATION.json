@@ -1,0 +1,130 @@
+{
+  "tests": {
+    "status": "PASS",
+    "passed": 499,
+    "total": 499,
+    "suites": 119,
+    "offline": true,
+    "liveSuitesExcluded": true,
+    "testTimeoutMs": 20000,
+    "timeoutNote": "Runner allowance for OS-backed tests; an earlier parallel-build pass hit the previous 5000 ms fixture deadline. Product Run deadlines unchanged."
+  },
+  "typecheck": "PASS_SEVEN_PACKAGES_ELECTRON_RENDERER",
+  "lint": {
+    "status": "PASS",
+    "files": 397,
+    "diagnostics": 0
+  },
+  "build": "PASS_ISOLATED",
+  "ev14Freeze": {
+    "status": "PASS",
+    "hashes": 498,
+    "mismatches": []
+  },
+  "realCodex": {
+    "status": "PASS_TWO_RUNS_OFFICIAL_RESUME",
+    "modelCalls": 2,
+    "summaryModelCalls": 0,
+    "turns": [
+      {
+        "turn": 1,
+        "status": "COMPLETED",
+        "newRun": true,
+        "newProcessRecord": true,
+        "sameAgentSession": true,
+        "sameVerifiedVendorUuid": true,
+        "officialResume": false,
+        "narrativeSource": "CODEX_ITEM_COMPLETED_AGENT_MESSAGE",
+        "resultResponseLinked": true,
+        "contractHashVerified": true,
+        "structuredUsage": {
+          "vendor": "codex",
+          "source": "CODEX_TURN_COMPLETED",
+          "tokens": {
+            "input_tokens": 18935,
+            "cached_input_tokens": 12544,
+            "output_tokens": 38,
+            "reasoning_output_tokens": 25
+          },
+          "billing": "NOT_INFERRED"
+        },
+        "exitCode": 0
+      },
+      {
+        "turn": 2,
+        "status": "COMPLETED",
+        "newRun": true,
+        "newProcessRecord": true,
+        "sameAgentSession": true,
+        "sameVerifiedVendorUuid": true,
+        "officialResume": true,
+        "narrativeSource": "CODEX_ITEM_COMPLETED_AGENT_MESSAGE",
+        "resultResponseLinked": true,
+        "contractHashVerified": true,
+        "structuredUsage": {
+          "vendor": "codex",
+          "source": "CODEX_TURN_COMPLETED",
+          "tokens": {
+            "input_tokens": 40206,
+            "cached_input_tokens": 25984,
+            "output_tokens": 49,
+            "reasoning_output_tokens": 25
+          },
+          "billing": "NOT_INFERRED"
+        },
+        "exitCode": 0
+      }
+    ],
+    "restart": "PASS",
+    "liveStdin": "NO",
+    "continuationSemantics": "OFFICIAL_CODEX_EXEC_RESUME_NEW_PROCESS"
+  },
+  "idle": {
+    "elapsedMs": 617138,
+    "observations": 21,
+    "activeRuns": 0,
+    "livePTYs": 0,
+    "observedExecutionChildren": 0,
+    "automaticModelCalls": 0
+  },
+  "nativeStop": {
+    "status": "PASS",
+    "providerCalls": 0,
+    "summaryCalls": 0,
+    "adapter": "CODEX_PRODUCTION_TRANSPORT_WITH_NATIVE_NODE_FIXTURE",
+    "officialCodexStop": "NOT_QUALIFIED_BY_THIS_FIXTURE",
+    "platform": "win32",
+    "childProcessesBefore": 2,
+    "childProcessesAfter": 0,
+    "runStatus": "INTERRUPTED",
+    "sessionStatus": "INTERRUPTED",
+    "resultStatus": "INTERRUPTED",
+    "trustedHandleOnly": true
+  },
+  "nativeUI": {
+    "status": "BLOCKED_BY_ENVIRONMENT",
+    "toolFailure": "trusted Node process exited unexpectedly; kernel reset",
+    "packageStartup": "FOUR_ELECTRON_PROCESSES_OBSERVED",
+    "visibleWindowVerified": false,
+    "headedCasesQualified": 0,
+    "shutdown": "EXACT_PATH_AND_ISOLATED_PROFILE_VERIFIED_THEN_TERMINATED",
+    "formalEV14": false
+  },
+  "resourceProbe": {
+    "status": "OBSERVATIONAL_WITH_LIMITATION",
+    "initialFinalAssertion": "Observed child remains",
+    "initialStatus": "FAIL",
+    "followupStatus": "PASS_CANDIDATES_ABSENT_ON_FOLLOWUP",
+    "remainingCandidates": 0,
+    "creationIdentityMissingFromInitialProbe": true,
+    "monitorAndConsoleHostsExcludedFromInitialCounts": true,
+    "formalBenchmark": false
+  },
+  "claude": {
+    "structuralType": "CLAUDE_CODE",
+    "availability": "UNAVAILABLE",
+    "liveExecution": "NOT_QUALIFIED"
+  },
+  "ev14": "BLOCKED_BY_BENCHMARK_ENVIRONMENT",
+  "ev16": "NOT_STARTED"
+}

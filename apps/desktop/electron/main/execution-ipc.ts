@@ -9,6 +9,7 @@ export const executionIpcChannels = Object.freeze({
   previewRun: 'nodus:execution:preview-run', startRun: 'nodus:execution:start-run', runDetail: 'nodus:execution:run-detail',
   runDiff: 'nodus:execution:run-diff', formatRunResult: 'nodus:execution:format-run-result',
   addResult: 'nodus:execution:add-result',
+  createAgentSession: 'nodus:execution:create-agent-session', listAgentSessions: 'nodus:execution:list-agent-sessions', agentSessionDetail: 'nodus:execution:agent-session-detail',
 })
 const project = z.object({ projectId: entityIdSchema }).strict()
 const profile = z.object({ projectId: entityIdSchema, profileId: entityIdSchema }).strict()
@@ -21,12 +22,16 @@ const previewRun = z.object({
   source: z.object({ kind: z.enum(['PROJECT', 'NOTE', 'HANDOFF']), id: entityIdSchema }).strict(),
   instruction: z.string().trim().min(1).max(32_768),
   resumeRunId: entityIdSchema.optional(),
+  agentSessionId: entityIdSchema.optional(),
 }).strict()
 const runPreview = z.object({ projectId: entityIdSchema, previewId: entityIdSchema }).strict()
 const run = z.object({ projectId: entityIdSchema, runId: entityIdSchema }).strict()
 
 export interface ExecutionIpcMain { handle(channel: string, handler: (event: unknown, input?: unknown) => unknown): void; removeHandler(channel: string): void }
 export interface ExecutionIpcService {
+  createAgentSession?(projectId: string, profileId: string): unknown
+  listAgentSessions?(projectId: string): unknown
+  agentSessionDetail?(projectId: string, sessionId: string): unknown
   catalog(): unknown
   listProfiles(projectId: string): ReturnType<ExecutionProfileService['list']>
   saveProfile(input: Parameters<ExecutionProfileService['save']>[0]): ReturnType<ExecutionProfileService['save']>
@@ -63,7 +68,12 @@ export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIp
     [executionIpcChannels.runDiff, (event, input) => { authorize(event); const value = parse(run, input); return service.runDiff(value.projectId, value.runId) }],
     [executionIpcChannels.formatRunResult, (event, input) => { authorize(event); const value = parse(run, input); return service.formatRunResult(value.projectId, value.runId) }],
   ]
-  for (const [channel, handler] of handlers) ipc.handle(channel, handler)
+  const sessionHandlers: typeof handlers = service.createAgentSession && service.listAgentSessions && service.agentSessionDetail ? [
+    [executionIpcChannels.createAgentSession, (event, input) => { authorize(event); const value = parse(profile, input); return service.createAgentSession!(value.projectId, value.profileId) }],
+    [executionIpcChannels.listAgentSessions, (event, input) => { authorize(event); return service.listAgentSessions!(parse(project, input).projectId) }],
+    [executionIpcChannels.agentSessionDetail, (event, input) => { authorize(event); const value = parse(project.extend({ sessionId: entityIdSchema }).strict(), input); return service.agentSessionDetail!(value.projectId, value.sessionId) }],
+  ] : []
+  for (const [channel, handler] of [...handlers, ...sessionHandlers]) ipc.handle(channel, handler)
   if (service.addResultToConversation) ipc.handle(executionIpcChannels.addResult, (event, input) => { authorize(event); const value = parse(run.extend({ nodeId: entityIdSchema }).strict(), input); return service.addResultToConversation!(value.projectId, value.runId, value.nodeId) })
-  return () => { for (const [channel] of handlers) ipc.removeHandler(channel); if (service.addResultToConversation) ipc.removeHandler(executionIpcChannels.addResult) }
+  return () => { for (const [channel] of [...handlers, ...sessionHandlers]) ipc.removeHandler(channel); if (service.addResultToConversation) ipc.removeHandler(executionIpcChannels.addResult) }
 }

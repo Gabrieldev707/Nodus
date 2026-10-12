@@ -1,5 +1,6 @@
 /// <reference types="vite/client" />
 import type { SetupTool, SourceRelation, HistoryRecord } from '../electron/shared/frontend-closure.js'
+import type { AgentSession, PreparedExecutionContract } from '@nodus/domain'
 import type { SourceService } from '@nodus/orchestration'
 import type { WorkspaceFileView, WorkspaceFileDiff } from '@nodus/orchestration'
 
@@ -218,6 +219,9 @@ declare global {
         handoffSnapshot(projectId: string, handoffId: string): Promise<ContextSnapshot>
       }
       readonly execution: {
+        createAgentSession(projectId: string, profileId: string): Promise<AgentSession>
+        listAgentSessions(projectId: string): Promise<readonly AgentSession[]>
+        agentSessionDetail(projectId: string, sessionId: string): Promise<{ session: AgentSession; runs: readonly (StructuredRunDetail | null)[] }>
         catalog(): Promise<readonly { readonly capabilities: AdapterCapabilities; readonly availability: AvailabilityResult | null }[]>
         profiles(projectId: string): Promise<readonly ExecutionProfile[]>
         saveProfile(input: SaveExecutionProfileInput): Promise<ExecutionProfile>
@@ -225,9 +229,9 @@ declare global {
         note(projectId: string, noteId: string): Promise<{ readonly config: ExecutableNoteConfig | null; readonly items: readonly ExecutableChecklistItem[] }>
         configureNote(input: ConfigureExecutableNoteInput): Promise<{ readonly config: ExecutableNoteConfig; readonly items: readonly ExecutableChecklistItem[] }>
         transitionItem(input: TransitionExecutableItemInput): Promise<ExecutableChecklistItem>
-        previewItem(projectId: string, noteId: string, itemId: string): Promise<{ readonly previewId: string; readonly projectId: string; readonly noteId: string; readonly itemId: string; readonly instruction: string; readonly snapshot: ContextSnapshot; readonly executionConfig: RunExecutionConfigSnapshot; readonly advancePolicy: 'MANUAL' | 'ON_SUCCESS'; readonly expiresAt: string; readonly warnings: readonly string[] }>
+        previewItem(projectId: string, noteId: string, itemId: string): Promise<{ readonly executionContract?: PreparedExecutionContract | null; readonly previewId: string; readonly projectId: string; readonly noteId: string; readonly itemId: string; readonly instruction: string; readonly snapshot: ContextSnapshot; readonly executionConfig: RunExecutionConfigSnapshot; readonly advancePolicy: 'MANUAL' | 'ON_SUCCESS'; readonly expiresAt: string; readonly warnings: readonly string[] }>
         executeItem(projectId: string, noteId: string, itemId: string, previewId: string): Promise<readonly ExecutableChecklistItem[]>
-        previewRun(input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }): Promise<StructuredRunPreview>
+        previewRun(input: { readonly agentSessionId?: string; readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }): Promise<StructuredRunPreview>
         startRun(projectId: string, previewId: string): Promise<StructuredRunHandle>
         runDetail(projectId: string, runId: string): Promise<StructuredRunDetail | null>
         runDiff(projectId: string, runId: string): Promise<string | null>

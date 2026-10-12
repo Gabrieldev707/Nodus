@@ -1,0 +1,24 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+const [app,root]=process.argv.slice(2);await fs.mkdir(root,{recursive:true});
+const {createCoreApplication}=await import(pathToFileURL(path.join(app,'node_modules/@nodus/core/dist/index.js')));
+const fixture=path.join(root,'fixture.cjs'),pids=path.join(root,'pids.local.json');
+await fs.writeFile(fixture,"const {spawn}=require('node:child_process');const fs=require('node:fs');const child=spawn(process.execPath,['-e','setInterval(()=>{},1000)'],{windowsHide:true,stdio:'ignore'});fs.writeFileSync(process.argv[2],JSON.stringify([process.pid,child.pid]));console.log(JSON.stringify({type:'thread.started',thread_id:'10000000-0000-4000-8000-000000000010'}));setInterval(()=>{},1000);");
+const core=createCoreApplication({databasePath:path.join(root,'state.sqlite'),artifactsRoot:path.join(root,'artifacts'),codex:{detect:async()=>({version:'NATIVE_OS_CONTROL_FIXTURE_NOT_VENDOR'}),resolveLaunch:async()=>({file:process.execPath,argsPrefix:[fixture,pids]})}});
+const exec=promisify(execFile),wait=async(test)=>{const deadline=Date.now()+10000;while(!await test()){if(Date.now()>deadline)throw Error('Native control timeout');await new Promise(r=>setTimeout(r,100));}};
+const result={status:'RUNNING',providerCalls:0,summaryCalls:0,adapter:'CODEX_PRODUCTION_TRANSPORT_WITH_NATIVE_NODE_FIXTURE',officialCodexStop:'NOT_QUALIFIED_BY_THIS_FIXTURE',platform:process.platform};
+try{core.start();const project=await core.projectService.create({name:'Native owned tree stop fixture',workspacePath:root}),profile=(await core.execution.listProfiles(project.id)).find(p=>p.kind==='REVIEW'),session=await core.execution.createAgentSession(project.id,profile.id);
+core.permissionService.saveRule({capability:'EXTERNAL_INTEGRATION_ACTION',decision:'ALLOW',scope:'PROJECT',scopeId:project.id});
+const preview=await core.execution.previewRun({projectId:project.id,profileId:profile.id,agentSessionId:session.id,source:{kind:'PROJECT',id:project.id},instruction:'Deterministic local transport fixture; no provider/model.'}),handle=await core.execution.startRun(project.id,preview.previewId);
+await wait(async()=>{try{await fs.access(pids);return true}catch{return false}});
+const tracked=JSON.parse(await fs.readFile(pids,'utf8'));await core.environmentService.stop(project.id,handle.terminalSessionId);
+await wait(()=>core.repositories.agents.session(session.id).activeRunId===null);
+const get=async()=>JSON.parse((await exec('powershell.exe',['-NoProfile','-Command','Get-CimInstance Win32_Process | Select-Object -ExpandProperty ProcessId | ConvertTo-Json -Compress'],{windowsHide:true})).stdout);
+await wait(async()=>{const ids=await get();return tracked.every(pid=>!ids.includes(pid));});
+const detail=core.execution.runDetail(project.id,handle.runId);if(detail.run.status!=='INTERRUPTED')throw Error('Wrong termination status');
+result.childProcessesBefore=tracked.length;result.childProcessesAfter=0;result.runStatus=detail.run.status;result.sessionStatus=core.repositories.agents.session(session.id).status;result.resultStatus=detail.result.status;result.trustedHandleOnly=true;result.status='PASS';await core.stop();
+}catch(cause){result.status='FAIL';result.error=cause.message;try{await core.stop()}catch{}process.exitCode=1;}
+await fs.writeFile(path.join(root,'STOP.local.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));

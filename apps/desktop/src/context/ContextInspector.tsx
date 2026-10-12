@@ -318,6 +318,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
     {preview ? <section className="execution-preview" aria-label={t("ui.handoff_preview_46cc12")} ref={previewRef}>
       <h4>{t("ui.handoff_preview_e5b9ad")}</h4>
       <p>{preview.instruction}</p>
+      {preview.executionContract ? <><p>{t('as.contract')} <code>{preview.executionContract.sha256}</code></p><p>{t('as.policy')} {preview.executionContract.contract.permissions.effectiveSandbox} · {preview.executionContract.contract.permissions.approvalPolicy} · {t('as.network')}</p><p>{t('as.contextBoundary')}</p><details><summary>{t('ui.exact_compiled_payload_d9214a')}</summary><pre>{preview.snapshot.serialization}</pre></details></> : null}
       <dl>
         <div><dt>{t("ui.context_items_b0d63b")}</dt><dd>{preview.snapshot.metrics.itemCount}</dd></div>
         <div><dt>{t("ui.bytes_4d8000")}</dt><dd>{preview.snapshot.metrics.bytes.toLocaleString()}</dd></div>

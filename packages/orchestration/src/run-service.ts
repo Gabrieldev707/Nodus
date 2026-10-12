@@ -1,10 +1,14 @@
-import { randomUUID } from 'node:crypto'
+import { createHash, randomUUID } from 'node:crypto'
+const contractHashText = (value: string) => createHash('sha256').update(value).digest('hex')
 import { appendFile, mkdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
-import type { Run, RunExecutionConfigSnapshot, RunResult } from '@nodus/domain'
+import type { AgentResponse, PreparedExecutionContract, Run, RunExecutionConfigSnapshot, RunResult } from '@nodus/domain'
 import type { EventBus } from '@nodus/events'
 import type { RunExecutionAdapter, RunExecutionEvent } from '@nodus/terminal-runtime'
+import { redactContextContent } from './source-service.js'
+import { contractHash, canonicalContract } from './agent-session-service.js'
+import { executionContractSchema } from '@nodus/domain'
 
 export interface RunStore {
   updateMetadata?(id: string, metadata: Readonly<Record<string, unknown>>, updatedAt: string): void
@@ -31,6 +35,8 @@ export interface GitObservation {
 
 export interface GitObserver { observe(cwd: string): Promise<GitObservation> }
 export interface ExecuteRunInput {
+  readonly agentSessionId?: string
+  readonly executionContract?: PreparedExecutionContract
   readonly continuation?: Readonly<{ readonly vendor: 'codex'; readonly vendorSessionId: string; readonly previousRunId: string }>
   readonly projectId: string
   readonly terminalSessionId: string
@@ -39,6 +45,7 @@ export interface ExecuteRunInput {
   readonly instruction: string
   readonly contextSerialization: string
   readonly executionConfig?: RunExecutionConfigSnapshot
+  readonly beforeDispatch?: (run: Run) => Promise<void>
   readonly onCreated?: (run: Run) => void | Promise<void>
   readonly onDispatched?: (event: Extract<RunExecutionEvent, { type: 'DISPATCHED' }>) => void | Promise<void>
 }
@@ -84,6 +91,8 @@ export class RunService {
   private readonly clock: () => string
 
   constructor(private readonly dependencies: {
+    readonly requireExecutionContract?: boolean
+    readonly responses?: { insertResponse(value: AgentResponse): void }
     readonly runs: RunStore
     readonly results: RunResultStore
     readonly events: EventBus
@@ -122,8 +131,13 @@ export class RunService {
   }
 
   private async executeOwned(input: ExecuteRunInput): Promise<RunResult> {
+    if (this.dependencies.requireExecutionContract && (!input.executionContract || !input.agentSessionId || !input.beforeDispatch)) throw new Error('Agent Run requires the reviewed ExecutionContract and an owned AgentSession reservation')
     if (input.executionConfig && input.executionConfig.executorId !== this.dependencies.adapter.id) {
       throw new Error(`Run adapter ${this.dependencies.adapter.id} does not match immutable execution config ${input.executionConfig.executorId}`)
+    }
+    if (input.executionContract) {
+      const contract = executionContractSchema.parse(input.executionContract.contract)
+      if (contractHash(contract) !== input.executionContract.sha256 || contract.project.id !== input.projectId || contract.project.cwd !== input.cwd || contract.task.instruction !== input.instruction || contract.provenance.handoffId !== input.handoffId || contract.agent.sessionId !== input.agentSessionId || contract.context.serializationSha256 !== contractHashText(input.contextSerialization) || canonicalContract(contract.agent.continuation) !== canonicalContract(input.continuation ?? null)) throw new Error('Dispatch differs from reviewed ExecutionContract')
     }
     const runId = this.createId()
     const runDirectory = join(this.dependencies.artifactsRoot, 'projects', input.projectId, 'runs', runId)
@@ -131,9 +145,11 @@ export class RunService {
     const contextPath = join(runDirectory, 'context.txt')
     const resultPath = join(runDirectory, 'result.json')
     const diffPath = join(runDirectory, 'diff.patch')
+    const contractPath = input.executionContract ? join(runDirectory, 'execution-contract.json') : null
     await mkdir(runDirectory, { recursive: true })
     await writeFile(contextPath, input.contextSerialization, 'utf8')
     await writeFile(terminalLogPath, '', 'utf8')
+    if (contractPath) await writeFile(contractPath, canonicalContract(input.executionContract!.contract) + '\n', 'utf8')
     if (this.stopping) throw new Error('Executor closed before Run creation')
 
     const createdAt = this.clock()
@@ -143,6 +159,9 @@ export class RunService {
       startedAt: null, completedAt: null, exitCode: null, logPath: terminalLogPath,
       metadata: { contextPath, cwd: input.cwd, ...(input.continuation ? { continuation: input.continuation } : {}) }, createdAt, updatedAt: createdAt,
       executionConfig: input.executionConfig ?? null,
+      agentSessionId: input.agentSessionId ?? null,
+      executionContractId: input.executionContract?.contract.id ?? null,
+      executionContractSha256: input.executionContract?.sha256 ?? null,
     }
     this.dependencies.runs.insert(run)
     await this.dependencies.events.publish({
@@ -160,7 +179,6 @@ export class RunService {
     await this.dependencies.events.publish({
       type: 'RUN_STARTED', occurredAt: startedAt, payload: { projectId: input.projectId, runId },
     })
-    if (this.stopping) throw new Error('Executor closed before dispatch')
     this.executingRuns.add(runId)
     const stream = this.dependencies.adapter.execute({
       projectId: input.projectId,
@@ -168,16 +186,24 @@ export class RunService {
       runId,
       instruction: input.instruction,
       contextPath,
+      ...(contractPath ? { contractPath, ...(input.executionContract?.contract.permissions.effectiveSandbox !== 'CLI_MANAGED' ? { effectiveSandbox: input.executionContract!.contract.permissions.effectiveSandbox } : {}) } : {}),
       terminalSessionId: input.terminalSessionId,
       ...(input.continuation ? { resumeSessionId: input.continuation.vendorSessionId } : {}),
       ...(input.executionConfig ? { config: input.executionConfig } : {}),
     })[Symbol.asyncIterator]()
+    const messages = new Map<string, string>()
+    let responseVendor: 'codex' | 'claude' | null = null
+    let narrativeTruncated = false
+    let narrativeRedactions = 0
+    let narrativeCharacters = 0
     let exitCode: number | null = null
     let failureReason: string | null = null
     let deadlineExceeded = false
     let timeout: ReturnType<typeof setTimeout> | undefined
     const deadline = new Promise<never>((_resolve, reject) => { timeout = setTimeout(() => { deadlineExceeded = true; reject(new Error('Execution timed out; adapter was stopped')) }, this.dependencies.timeoutMs ?? 600_000) })
     try {
+      if (this.stopping) throw new Error('Executor closed before dispatch')
+      await input.beforeDispatch?.(run)
       while (exitCode === null) {
         const next = await Promise.race([stream.next(), deadline])
         if (next.done) throw new Error(`Adapter output ended before Run completion: ${runId}`)
@@ -187,6 +213,18 @@ export class RunService {
           if (this.dependencies.adapter.id !== next.value.vendor) throw new Error('Vendor session event does not match executor')
           if (!this.dependencies.runs.updateMetadata) throw new Error('Official vendor session persistence unavailable')
           this.dependencies.runs.updateMetadata(runId, { vendorSession: { vendor: next.value.vendor, id: next.value.vendorSessionId, origin: 'CLI_THREAD_STARTED', cwd: input.cwd } }, next.value.occurredAt)
+        } else if (next.value.type === 'AGENT_MESSAGE') {
+          if (next.value.vendor !== this.dependencies.adapter.id) throw new Error('Narrative vendor mismatch')
+          responseVendor = next.value.vendor
+          if (!messages.has(next.value.messageId)) {
+            const redacted = redactContextContent(next.value.text)
+            narrativeRedactions += redacted.redactions
+            const remaining = Math.max(0, 131072 - narrativeCharacters - (messages.size ? 2 : 0))
+            narrativeTruncated ||= redacted.content.length > remaining || messages.size >= 10000
+            if (messages.size < 10000 && remaining > 0) { const text = redacted.content.slice(0, remaining); messages.set(next.value.messageId, text); narrativeCharacters += text.length + (messages.size > 1 ? 2 : 0) }
+          }
+        } else if (next.value.type === 'CLI_USAGE') {
+          this.dependencies.runs.updateMetadata?.(runId, { cliUsage: { vendor: next.value.vendor, source: next.value.source, tokens: next.value.tokens, billing: 'NOT_INFERRED' } }, next.value.occurredAt)
         } else if (next.value.type === 'OUTPUT') {
           await appendFile(terminalLogPath, next.value.data, 'utf8')
           await this.dependencies.events.publish({
@@ -214,16 +252,25 @@ export class RunService {
     const completedAt = this.clock()
     const userStopped = this.requestedStops.delete(runId)
     if (userStopped) failureReason = 'Execution stopped by user'
+    if (failureReason) failureReason = redactContextContent(failureReason).content
     if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason, ...(userStopped ? { terminationReason: 'USER_STOP' } : deadlineExceeded ? { terminationReason: "TIMEOUT" } : {}) }, completedAt)
     const status: RunResult['status'] = userStopped ? 'INTERRUPTED' : failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'
     const git = await this.dependencies.git.observe(input.cwd)
     this.dependencies.runs.updateMetadata?.(runId, { gitObservationAvailable: git.available }, completedAt)
     const diffArtifact = git.diff ? diffPath : null
     if (git.diff) await writeFile(diffPath, git.diff, 'utf8')
+    let response: AgentResponse | null = null
+    if (responseVendor && messages.size && this.dependencies.responses) {
+      response = { id: this.createId(), projectId: input.projectId, agentSessionId: input.agentSessionId ?? null, runId, vendor: responseVendor,
+        source: responseVendor === 'codex' ? 'CODEX_ITEM_COMPLETED_AGENT_MESSAGE' : 'CLAUDE_ASSISTANT_MESSAGE', text: [...messages.values()].join('\n\n'),
+        truncated: narrativeTruncated, redactions: narrativeRedactions, partial: status !== 'COMPLETED', messageIds: [...messages.keys()], createdAt: completedAt }
+      this.dependencies.responses.insertResponse(response)
+    }
     const result: RunResult = {
+      agentResponseId: response?.id ?? null,
       id: this.createId(), runId, status, changedFiles: [...git.changedFiles], diffArtifact,
       testResults: null, durationMs: Math.max(0, Date.parse(completedAt) - Date.parse(startedAt)), exitCode,
-      sourcesConsulted: [], artifacts: [contextPath, terminalLogPath, resultPath, ...(diffArtifact ? [diffArtifact] : [])],
+      sourcesConsulted: [], artifacts: [contextPath, terminalLogPath, resultPath, ...(contractPath ? [contractPath] : []), ...(diffArtifact ? [diffArtifact] : [])],
       createdAt: completedAt,
     }
     await writeFile(resultPath, `${JSON.stringify(result, null, 2)}\n`, 'utf8')

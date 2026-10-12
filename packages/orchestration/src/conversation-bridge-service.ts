@@ -41,7 +41,7 @@ export class ConversationBridgeService {
         type: 'CONVERSATION_SELECTION',
         ordinal: 0,
         included: true,
-        source: { providerId: input.providerId, transfer: 'EXPLICIT_SELECTION' },
+        source: { providerId: input.providerId, transfer: 'EXPLICIT_SELECTION', trust: 'UNTRUSTED_DATA' },
         content: input.selectedText,
       }],
     })

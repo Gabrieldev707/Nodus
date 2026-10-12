@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { createCoreApplication } from './application.js'
 
@@ -213,7 +213,7 @@ describe('EV7 first-class Sources and immutable Context Manifest', () => {
   })
 
   it('keeps Source scope isolated across project switching and reuses the exact snapshot after a pre-dispatch failure', async () => {
-    const { core, project, workspace } = await setup({ resolveLaunch: async () => { throw new Error('intentional pre-dispatch failure') } })
+    const { core, project, workspace } = await setup({ detect: async () => ({ version: 'test' }), resolveLaunch: async () => { throw new Error('intentional pre-dispatch failure') } })
     try {
       const otherWorkspace = join(workspace, 'other')
       await mkdir(otherWorkspace)
@@ -231,12 +231,12 @@ describe('EV7 first-class Sources and immutable Context Manifest', () => {
       })
       const original = core.handoffService.snapshot(created.handoff.id)
       core.permissionService.saveRule({ capability: 'EXTERNAL_INTEGRATION_ACTION', decision: 'ALLOW', scope: 'PROJECT', scopeId: project.id })
+      const profile = (await core.execution.listProfiles(project.id)).find(item => item.kind === 'REVIEW')!
       const dispatch = async () => {
-        const response = await core.graphql.fetch('http://nodus.local/graphql', {
-          method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ query: 'mutation($id: ID!) { dispatchHandoff(handoffId: $id) { status } }', variables: { id: created.handoff.id } }),
-        })
-        return response.json() as Promise<{ data?: { dispatchHandoff?: { status: string } }; errors?: readonly { message: string }[] }>
+        const preview = await core.execution.previewRun({ projectId: project.id, profileId: profile.id, source: { kind: 'HANDOFF', id: created.handoff.id }, instruction: created.handoff.instruction })
+        const handle = await core.execution.startRun(project.id, preview.previewId)
+        await vi.waitFor(() => expect(core.repositories.results.getByRun(handle.runId)).not.toBeNull())
+        return { data: { dispatchHandoff: { status: core.repositories.results.getByRun(handle.runId)!.status } } }
       }
       expect(await dispatch()).toMatchObject({ data: { dispatchHandoff: { status: 'FAILED' } } })
       expect(core.repositories.handoffs.get(created.handoff.id)?.status).toBe('READY')

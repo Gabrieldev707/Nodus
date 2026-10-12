@@ -27,7 +27,7 @@ describe('ConversationBridgeService', () => {
       projectId: 'project-1', source: { kind: 'CONVERSATION', id: null }, destination: { kind: 'CODEX', id: null },
       instruction: 'Implement the selected requirement', context: [{
         id: 'selection-1', type: 'CONVERSATION_SELECTION', ordinal: 0, included: true,
-        source: { providerId: 'chatgpt', transfer: 'EXPLICIT_SELECTION' },
+        source: { providerId: 'chatgpt', transfer: 'EXPLICIT_SELECTION', trust: 'UNTRUSTED_DATA' },
         content: 'Keep authentication inside the provider session.',
       }],
     }])

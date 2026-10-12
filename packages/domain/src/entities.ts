@@ -165,6 +165,9 @@ export interface HandoffContextItem {
 }
 
 export interface Run {
+  readonly agentSessionId?: EntityId | null
+  readonly executionContractId?: EntityId | null
+  readonly executionContractSha256?: string | null
   readonly id: EntityId
   readonly projectId: EntityId
   readonly terminalSessionId: EntityId
@@ -243,6 +246,7 @@ export interface RunEvent {
 }
 
 export interface RunResult {
+  readonly agentResponseId?: EntityId | null
   readonly id: EntityId
   readonly runId: EntityId
   readonly status: Extract<RunStatus, 'COMPLETED' | 'FAILED' | 'INTERRUPTED'>

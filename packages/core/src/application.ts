@@ -39,6 +39,7 @@ import {
   GitService,
   HandoffService,
   RunService,
+  AgentSessionService,
   StructuredRunService,
   ExecutionProfileService,
   ExecutableNoteService,
@@ -51,6 +52,7 @@ import {
 } from '@nodus/orchestration'
 import {
   ArchiveRepository,
+  AgentFoundationRepository,
   LibraryRepository,
   ActivityRepository,
   BrowserSessionRepository,
@@ -127,6 +129,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const database = openNodusDatabase(options.databasePath)
   const events = new EventBus()
   const repositories = {
+    agents: new AgentFoundationRepository(database),
     archives: new ArchiveRepository(database),
     library: new LibraryRepository(database),
     projects: new ProjectRepository(database.db),
@@ -240,7 +243,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         candidate.sourceNodeId === source.id && candidate.targetNodeId === destination.id || candidate.direction === 'BIDIRECTIONAL' && candidate.targetNodeId === source.id && candidate.sourceNodeId === destination.id
       ))
       if (!connection) throw new Error('Conversation capture requires an eligible explicit Connection')
-      return conversationBridge.captureSelection(input, connection.id)
+      return conversationBridge.captureSelection({ ...input, conversationSessionId: source.id }, connection.id)
     },
   }
   const canvasService = new CanvasService({
@@ -294,6 +297,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     runs: repositories.runs, events, runtime: options.browser ?? unavailableBrowserRuntime, clock, createId,
   })
   const codexRunService = new RunService({
+    requireExecutionContract: true,
+    responses: repositories.agents,
     runs: repositories.runs,
     results: repositories.results,
     events,
@@ -304,6 +309,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     createId,
   })
   const claudeRunService = new RunService({
+    requireExecutionContract: true,
+    responses: repositories.agents,
     runs: repositories.runs, results: repositories.results, events, adapter: claude,
     artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), git: new GitService(),
     clock, createId,
@@ -322,6 +329,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const executableNotes = new ExecutableNoteService({ store: repositories.executableNotes, events, clock, createId })
   const executionContext = new ContextService()
   const executionPreviews = new Map<string, {
+    readonly foundationPreview?: Awaited<ReturnType<StructuredRunService['preview']>>
     readonly projectId: string
     readonly noteId: string
     readonly noteVersion: number
@@ -420,7 +428,17 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     return updated
   }
 
+  const agentSessions = new AgentSessionService({
+    codexSandbox: options.codex?.sandbox ?? 'workspace-write',
+    store: repositories.agents, project: id => repositories.projects.get(id), profile: id => executionProfiles.snapshot(id),
+    profileProject: id => repositories.executionProfiles.get(id)?.projectId ?? null,
+    handoff: id => repositories.handoffs.get(id), snapshot: id => handoffService.snapshot(id),
+    origin: (projectId, handoffId) => conversationOrigin(projectId, handoffId, id => repositories.handoffs.get(id)), run: id => repositories.runs.get(id), clock, createId,
+  })
   const structuredRuns = new StructuredRunService({
+    agentSessions,
+    getResponse: runId => repositories.agents.response(runId),
+    getContract: id => repositories.agents.contract(id),
     clock,
     createId,
     handoffSnapshot: (projectId, handoffId) => repositories.handoffs.get(handoffId)?.projectId === projectId ? handoffService.snapshot(handoffId) : null,
@@ -493,7 +511,14 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     listProfiles: (projectId: string) => executionProfiles.list(projectId),
     saveProfile: (input: Parameters<ExecutionProfileService['save']>[0]) => executionProfiles.save(input),
     deleteProfile: (projectId: string, profileId: string) => executionProfiles.delete(projectId, profileId),
-    previewRun: async (input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }) => {
+    createAgentSession: (projectId: string, profileId: string) => agentSessions.create(projectId, profileId),
+    listAgentSessions: (projectId: string) => { if (!repositories.projects.get(projectId)) throw new Error('Project not found'); return repositories.agents.sessions(projectId) },
+    agentSessionDetail: (projectId: string, sessionId: string) => {
+      const session = repositories.agents.session(sessionId)
+      if (!session || session.projectId !== projectId) throw new Error('AgentSession not found in project')
+      return { session, runs: repositories.runs.listByProject(projectId).filter(run => run.agentSessionId === sessionId).map(run => structuredRuns.detail(projectId, run.id)) }
+    },
+    previewRun: async (input: { readonly agentSessionId?: string; readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }) => {
       const project = repositories.projects.get(input.projectId)
       if (!project) throw new Error('Project not found')
       let instruction = redactContextContent(input.instruction).content
@@ -545,7 +570,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!node || node.projectId !== projectId || node.type !== 'CONVERSATION' || !run || run.projectId !== projectId || !result) throw new Error('Run Result and Conversation must belong to this project')
       const existing = repositories.sources.listByProject(projectId).find(source => source.type === 'RUN_RESULT' && source.locator.runId === runId && source.metadata['conversationNodeId'] === nodeId)
       if (existing) return existing
-      return sources.create({ projectId, type: 'RUN_RESULT', origin: 'run', locator: { runId, reference: nodeId }, metadata: { conversationNodeId: nodeId, executorId: run.adapterId, handoffId: run.handoffId, resultId: result.id, captureMethod: 'EXPLICIT_OBSERVED_RUN_RESULT', remoteSessionId: null }, content: `${conversationBridge.formatResult(result, typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null, typeof run.metadata['gitObservationAvailable'] === 'boolean' ? run.metadata['gitObservationAvailable'] : null)}\nExecutor: ${run.adapterId}\nHandoff: ${run.handoffId ?? 'none'}\nTests: ${result.testResults ? JSON.stringify(result.testResults) : 'Not observed'}\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.`, selected: false })
+      return sources.create({ projectId, type: 'RUN_RESULT', origin: 'run', locator: { runId, reference: nodeId }, metadata: { conversationNodeId: nodeId, executorId: run.adapterId, handoffId: run.handoffId, resultId: result.id, agentResponseId: result.agentResponseId ?? null, agentSessionId: run.agentSessionId ?? null, captureMethod: 'EXPLICIT_OBSERVED_RUN_RESULT', remoteSessionId: null }, content: `${conversationBridge.formatResult(result, typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null, typeof run.metadata['gitObservationAvailable'] === 'boolean' ? run.metadata['gitObservationAvailable'] : null)}\nExecutor: ${run.adapterId}\nHandoff: ${run.handoffId ?? 'none'}\nTests: ${result.testResults ? JSON.stringify(result.testResults) : 'Not observed'}\nCommit: not inferred\nAgent response reference: ${result.agentResponseId ?? 'unavailable'}\n${repositories.agents.response(runId)?.text ? 'Agent narrative (bounded excerpt):\n' + repositories.agents.response(runId)!.text.slice(0, 8192) : 'Agent narrative: not reported'}\nWarnings: operational Result and agent narrative are separate; no summary model was called.`, selected: false })
     },
     note: (projectId: string, noteId: string) => {
       const note = repositories.notes.get(noteId)
@@ -556,6 +581,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       const note = repositories.notes.get(noteId)
       if (!note || note.projectId !== projectId) throw new Error('Note not found in project')
       if (profileId && repositories.executionProfiles.get(profileId)?.projectId !== projectId) throw new Error('Execution profile not found in project')
+      if (enabled && advancePolicy === 'ON_SUCCESS' && profileId && ['codex', 'claude'].includes(repositories.executionProfiles.get(profileId)!.executorId)) throw new Error('Agent checklist execution requires MANUAL review for each Run')
       const config = executableNotes.configure(projectId, noteId, enabled, profileId, advancePolicy)
       return { config, items: executableNotes.reconcile(projectId, noteId, note.markdown) }
     },
@@ -575,16 +601,25 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       const noteConfig = repositories.executableNotes.getConfig(noteId)
       if (!noteConfig?.enabled || !noteConfig.profileId) throw new Error('Executable Note requires an explicit Execution Profile')
       const config = deepFreeze(await executionProfiles.snapshot(noteConfig.profileId))
+      if (config.executorId === 'gemini') throw new Error('Gemini checklist execution is not qualified for Agent Session foundation')
       const compilation = await sources.compile(projectId)
       if (compilation.excluded.length) throw new Error(`Context compilation blocked: ${compilation.excluded.map(value => value.reasonCode).join(', ')}`)
       const snapshot = executionContext.compile([{ id: item.id, type: 'USER_INSTRUCTION', ordinal: 0, included: true, content: item.text,
         source: { noteId, checklistItemId: item.id, executable: true, inclusionReason: 'EXPLICIT_CHECKLIST_ITEM' } },
       ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: index + 1 }))])
+      let foundationPreview: Awaited<ReturnType<StructuredRunService['preview']>> | undefined
+      if (['codex', 'claude'].includes(config.executorId)) {
+        if (noteConfig.advancePolicy !== 'MANUAL') throw new Error('Agent checklist requires MANUAL review for each Run')
+        const project = repositories.projects.get(projectId)
+        if (!project) throw new Error('Project not found')
+        const created = await handoffService.create({ projectId, source: { kind: 'NOTE_CHECKLIST_ITEM', id: item.id }, destination: { kind: config.executorId.toUpperCase(), id: null }, instruction: item.text, context: snapshot.items.map(item => ({ ...item, included: true })) })
+        foundationPreview = await structuredRuns.preview({ projectId, profileId: config.profileId, source: { kind: 'HANDOFF', id: created.handoff.id }, instruction: created.handoff.instruction, snapshot: created.snapshot, workspacePath: project.workspacePath })
+      }
       const previewId = createId()
-      const expiresAt = new Date(now + 10 * 60_000).toISOString()
+      const expiresAt = foundationPreview?.expiresAt ?? new Date(now + 10 * 60_000).toISOString()
       executionPreviews.set(previewId, { projectId, noteId, noteVersion: note.version, itemId, itemIdentityKey: item.identityKey, itemText: item.text,
-        noteConfigUpdatedAt: noteConfig.updatedAt, advancePolicy: noteConfig.advancePolicy, config, snapshot, expiresAt })
-      return { previewId, projectId, noteId, itemId, instruction: item.text, snapshot, executionConfig: config, advancePolicy: noteConfig.advancePolicy, expiresAt,
+        noteConfigUpdatedAt: noteConfig.updatedAt, advancePolicy: noteConfig.advancePolicy, config, snapshot: foundationPreview?.snapshot ?? snapshot, expiresAt, ...(foundationPreview ? { foundationPreview } : {}) })
+      return { executionContract: foundationPreview?.executionContract ?? null, previewId, projectId, noteId, itemId, instruction: foundationPreview?.instruction ?? item.text, snapshot: foundationPreview?.snapshot ?? snapshot, executionConfig: config, advancePolicy: noteConfig.advancePolicy, expiresAt,
         warnings: ['Confirmation uses this immutable context and execution snapshot.', 'Changes to the Note or selected Profile require a new preview.'] }
     },
     executeItem: async (projectId: string, noteId: string, itemId: string, previewId: string) => {
@@ -598,13 +633,22 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!noteConfig?.enabled || noteConfig.profileId !== entry.config.profileId || noteConfig.advancePolicy !== entry.advancePolicy || noteConfig.updatedAt !== entry.noteConfigUpdatedAt) throw new Error('Execution configuration changed; preview again')
       const profile = repositories.executionProfiles.get(entry.config.profileId)
       if (!profile || profile.version !== entry.config.profileVersion) throw new Error('Execution Profile changed; preview again')
-      await permissionService.authorize({ projectId, workSessionId: null, nodeId: repositories.notes.get(noteId)?.nodeId ?? null, runId: null, terminalSessionId: null, capability: entry.config.executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${entry.config.executorId}`, action: 'Execute confirmed checklist item', reason: entry.config.executorId === 'shell' ? 'Start a project-owned shell process' : 'Dispatch work to an external CLI integration' })
+      if (!entry.foundationPreview) await permissionService.authorize({ projectId, workSessionId: null, nodeId: repositories.notes.get(noteId)?.nodeId ?? null, runId: null, terminalSessionId: null, capability: entry.config.executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${entry.config.executorId}`, action: 'Execute confirmed checklist item', reason: entry.config.executorId === 'shell' ? 'Start a project-owned shell process' : 'Dispatch work to an external CLI integration' })
       const currentItem = executableNotes.reconcile(projectId, noteId, note.markdown).find(candidate => candidate.id === itemId && candidate.active)
       if (!currentItem || currentItem.identityKey !== entry.itemIdentityKey || currentItem.text !== entry.itemText) throw new Error('Checklist item changed; preview again')
       return executableNotes.execute(itemId, noteId, async (item) => {
         const project = repositories.projects.get(projectId)
         if (!project) throw new Error('Project not found')
         const config = entry.config
+        if (entry.foundationPreview) {
+          const handle = await structuredRuns.start({ projectId, previewId: entry.foundationPreview.previewId })
+          await events.publish({ type: 'VALIDATION_STARTED', occurredAt: clock(), payload: { projectId, runId: handle.runId } })
+          const deadline = Date.now() + 610_000
+          while (!repositories.results.getByRun(handle.runId)) { if (Date.now() >= deadline) throw new Error('Run finalization timed out; inspect durable Run'); await new Promise(resolve => setTimeout(resolve, 25)) }
+          const result = repositories.results.getByRun(handle.runId)!
+          await events.publish(result.status === 'COMPLETED' ? { type: 'VALIDATION_PASSED', occurredAt: clock(), payload: { projectId, runId: result.runId } } : { type: 'VALIDATION_FAILED', occurredAt: clock(), payload: { projectId, runId: result.runId, reason: `Exit code ${result.exitCode}` } })
+          return { runId: result.runId, handoffId: handle.handoffId, success: result.status === 'COMPLETED', ...(result.status === 'COMPLETED' ? {} : { reason: `Exit code ${result.exitCode}` }) }
+        }
         const instructionContext = {
           ...entry.snapshot.items[0]!, id: item.id, content: item.text,
           source: { noteId, checklistItemId: item.id, executable: true, inclusionReason: 'EXPLICIT_CHECKLIST_ITEM' },
@@ -871,40 +915,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         const handoff = repositories.handoffs.get(handoffId)
         if (!handoff) throw new Error(`Handoff not found: ${handoffId}`)
         if (handoff.status !== 'READY') throw new Error(`Handoff is not ready: ${handoffId}`)
-        if (handoff.destination.kind === 'CODEX') {
-          if (terminalSessionId) throw new Error('Codex Handoff creates its own managed session')
-          const project = repositories.projects.get(handoff.projectId)
-          if (!project) throw new Error(`Project not found: ${handoff.projectId}`)
-          await permissionService.authorize({ projectId: project.id, workSessionId: null, nodeId: null, runId: null, terminalSessionId: null, capability: 'EXTERNAL_INTEGRATION_ACTION', resource: 'executor:codex', action: 'Dispatch Handoff to Codex CLI', reason: 'This operation starts an external provider CLI integration' })
-          const now = clock()
-          let session: TerminalSession = {
-            id: createId(), projectId: project.id, nodeId: null, status: 'CREATED', cwd: project.workspacePath,
-            processId: null, logPath: null, createdAt: now, updatedAt: now,
-          }
-          repositories.terminals.insert(session)
-          session = updateManagedSession(session, 'STARTING', null)
-          const snapshot = handoffService.snapshot(handoffId)
-          try {
-            const result = await codexRunService.execute({
-              projectId: handoff.projectId,
-              terminalSessionId: session.id,
-              handoffId,
-              cwd: session.cwd,
-              instruction: handoff.instruction,
-              contextSerialization: snapshot.serialization,
-              onDispatched: async (dispatched) => {
-                session = updateManagedSession(session, 'ACTIVE', dispatched.processId ?? null)
-                await handoffService.markSent(handoffId)
-              },
-            })
-            session = updateManagedSession(session, 'STOPPING', session.processId)
-            updateManagedSession(session, 'STOPPED', null)
-            return result
-          } catch (error) {
-            updateManagedSession(session, 'FAILED', null)
-            throw error
-          }
-        }
+        if (handoff.destination.kind === 'CODEX') throw new Error('Codex requires reviewed ExecutionContract: use execution.previewRun and execution.startRun')
         if (!terminalSessionId) throw new Error('Shell Handoff requires a terminal session')
         const terminal = repositories.terminals.get(terminalSessionId)
         if (!terminal || terminal.projectId !== handoff.projectId || terminal.status !== 'ACTIVE') {
@@ -952,6 +963,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const library = new LibraryService({ store: repositories.library, documents: repositories.canvasDocuments, canvas: canvasStructure, nodes: repositories.nodes, notes: repositories.notes, connections: repositories.connections, projects: repositories.projects, clock, listSources: projectId => [...sources.list(projectId)], saveNote: input => contextSurfaces.saveNote(input) })
   return {
     library,
+    agentSessions,
     runtime,
     database,
     events,
@@ -994,7 +1006,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       notificationService.attach()
       recoveryService.start()
       permissionService.expirePending()
-      for (const project of repositories.projects.list()) reconcileProject(project.id)
+      for (const project of repositories.projects.list()) { reconcileProject(project.id); agentSessions.reconcile(project.id) }
       return runtime.start()
     },
     async stop() {

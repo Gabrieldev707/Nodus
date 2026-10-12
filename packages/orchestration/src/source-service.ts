@@ -53,7 +53,7 @@ class SourceResolutionError extends Error {
 const MAX_ITEM_BYTES = 2_000_000
 const MAX_TOTAL_BYTES = 10_000_000
 const PAYLOAD_ARTIFACT_THRESHOLD = 256 * 1024
-const untrustedTypes = new Set<SourceType>(['CAPTURED_TRANSCRIPT_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
+const untrustedTypes = new Set<SourceType>(['RUN_RESULT', 'CAPTURED_TRANSCRIPT_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
 const capturedTypes = new Set<SourceType>(['CAPTURED_TRANSCRIPT_SELECTION', 'GIT_COMMIT', 'RUN_RESULT', 'CONVERSATION_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
 
 function stableValue(value: unknown): unknown {
@@ -73,6 +73,12 @@ export function redactContextContent(value: string): { readonly content: string;
     return next
   })
   let content = value
+  content = replace(/(\b(?:[A-Z][A-Z0-9]*_)*(?:API_KEY|ACCESS_TOKEN|REFRESH_TOKEN|CLIENT_SECRET|PASSWORD|SECRET)\b\s*[:=]\s*)(["']?)[^\s"',;&]+\2/gu, (_match, prefix, quote) => `${prefix}${quote}[REDACTED]${quote}`, content)
+  content = replace(/(\b(?:api[_-]?key|access[_-]?token|refresh[_-]?token|oauth[_-]?(?:code|token)|client[_-]?secret|session[_-]?cookie|cookie|password|secret|token)\b["']?\s*[:=]\s*)(["']?)[^\s"',;&]+\2/giu, (_match, prefix, quote) => `${prefix}${quote}[REDACTED]${quote}`, content)
+  content = replace(/([?&](?:code|access_token|refresh_token|oauth_code)=)[^&\s"'<>]+/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
+  content = replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/gu, '[REDACTED]', content)
+  content = replace(/((?:set-)?cookie\s*:\s*)[^\r\n]+/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
+  content = replace(/(\b(?:access[_-]?token|refresh[_-]?token|oauth[_-]?(?:code|token)|client[_-]?secret|session[_-]?cookie)\b\s*[:=]\s*)(["']?)[^\s"',;&]+\2/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
   content = replace(/\b(?:sk-(?:or-v1-|ant-api\d+-|proj-)?[A-Za-z0-9_-]{20,}|nvapi-[A-Za-z0-9_-]{20,})\b/gu, '[REDACTED]', content)
   content = replace(/(authorization\s*:\s*)(?:bearer\s+)?[^\s,;]+/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
   content = replace(/(\b(?:api[_-]?key|token|password|secret|github[_-]?token)\b\s*[:=]\s*)(["']?)[^\s"',;]+\2/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
@@ -81,7 +87,7 @@ export function redactContextContent(value: string): { readonly content: string;
   return { content, redactions }
 }
 
-const sensitiveMetadataKey = /^(?:authorization|api[_-]?key|access[_-]?token|refresh[_-]?token|token|password|secret|github[_-]?token)$/iu
+const sensitiveMetadataKey = /(?:^|[_-])(?:authorization|api[_-]?key|access[_-]?token|refresh[_-]?token|token|password|secret|github[_-]?token|(?:set[_-]?)?cookie|session[_-]?cookie|oauth[_-]?(?:code|token)|client[_-]?secret)$/iu
 
 export function redactMetadataValue(value: unknown, key?: string): { readonly value: unknown; readonly redactions: number } {
   if (key && sensitiveMetadataKey.test(key) && value !== '[REDACTED]') return { value: '[REDACTED]', redactions: 1 }

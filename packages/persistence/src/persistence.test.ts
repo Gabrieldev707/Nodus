@@ -37,6 +37,8 @@ describe('Gate 1 migrations', () => {
 
     expect(names).toEqual([
       'activity_events',
+      'agent_responses',
+      'agent_sessions',
       'archive_capture_policy',
       'archive_metadata_audit',
       'browser_observations',
@@ -50,6 +52,7 @@ describe('Gate 1 migrations', () => {
       'diagrams',
       'executable_checklist_items',
       'executable_note_configs',
+      'execution_contracts',
       'execution_profiles',
       'file_selections',
       'handoff_context_items',

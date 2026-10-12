@@ -105,6 +105,9 @@ export const handoffContextItems = sqliteTable('handoff_context_items', {
 })
 
 export const runs = sqliteTable('runs', {
+  agentSessionId: text('agent_session_id'),
+  executionContractId: text('execution_contract_id'),
+  executionContractSha256: text('execution_contract_sha256'),
   id: text('id').primaryKey(), projectId: text('project_id').notNull().references(() => projects.id, { onDelete: 'cascade' }),
   terminalSessionId: text('terminal_session_id').notNull().references(() => terminalSessions.id),
   handoffId: text('handoff_id').references(() => handoffs.id, { onDelete: 'set null' }), adapterId: text('adapter_id').notNull(),
@@ -125,6 +128,7 @@ export const executionProfiles = sqliteTable('execution_profiles', {
 })
 
 export const runResults = sqliteTable('run_results', {
+  agentResponseId: text('agent_response_id'),
   id: text('id').primaryKey(), runId: text('run_id').notNull().unique().references(() => runs.id, { onDelete: 'cascade' }),
   status: text('status').notNull(), changedFiles: text('changed_files', { mode: 'json' }).notNull(), diffArtifact: text('diff_artifact'),
   testResults: text('test_results', { mode: 'json' }), durationMs: integer('duration_ms').notNull(), exitCode: integer('exit_code'),

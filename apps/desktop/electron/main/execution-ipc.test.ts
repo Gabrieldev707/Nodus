@@ -11,7 +11,7 @@ describe('EV8 execution IPC', () => {
   it('validates scope, rejects untrusted senders and exposes the complete bounded surface', async () => {
     const handlers = new Map<string, (event: unknown, input?: unknown) => unknown>()
     const ipc: ExecutionIpcMain = { handle: (channel, handler) => handlers.set(channel, handler), removeHandler: channel => { handlers.delete(channel) } }
-    const service = { catalog: vi.fn(() => []), listProfiles: vi.fn(() => Promise.resolve([])), saveProfile: vi.fn(), deleteProfile: vi.fn(),
+    const service = { createAgentSession: vi.fn(() => ({ id: previewId })), listAgentSessions: vi.fn(() => []), agentSessionDetail: vi.fn(() => ({ session: { id: previewId }, runs: [] })), catalog: vi.fn(() => []), listProfiles: vi.fn(() => Promise.resolve([])), saveProfile: vi.fn(), deleteProfile: vi.fn(),
       note: vi.fn(() => ({ config: null, items: [] })), configureNote: vi.fn(), transitionItem: vi.fn(), previewItem: vi.fn(() => ({ previewId })), executeItem: vi.fn(),
       previewRun: vi.fn(() => ({ previewId })), startRun: vi.fn(() => ({ runId })), runDetail: vi.fn(() => ({ run: { id: runId } })),
       runDiff: vi.fn(() => 'diff --git a/file b/file'), formatRunResult: vi.fn(() => 'Completed Run'),
@@ -39,6 +39,13 @@ describe('EV8 execution IPC', () => {
     expect(() => handlers.get(executionIpcChannels.addResult)!('trusted', { projectId, runId, nodeId: '../escape' })).toThrow('Invalid execution input')
     expect(handlers.get(executionIpcChannels.addResult)!('trusted', { projectId, runId, nodeId: noteId })).toEqual({ id: 'local-result-source' })
     expect(service.addResultToConversation).toHaveBeenCalledWith(projectId, runId, noteId)
+    expect(() => handlers.get(executionIpcChannels.createAgentSession)!('untrusted', { projectId, profileId })).toThrow('Untrusted')
+    expect(() => handlers.get(executionIpcChannels.createAgentSession)!('trusted', { projectId, profileId, instruction: 'execute automatically' })).toThrow('Invalid')
+    expect(handlers.get(executionIpcChannels.createAgentSession)!('trusted', { projectId, profileId })).toEqual({ id: previewId })
+    expect(handlers.get(executionIpcChannels.listAgentSessions)!('trusted', { projectId })).toEqual([])
+    expect(() => handlers.get(executionIpcChannels.agentSessionDetail)!('trusted', { projectId, sessionId: '../escape' })).toThrow('Invalid')
+    expect(handlers.get(executionIpcChannels.agentSessionDetail)!('trusted', { projectId, sessionId: previewId })).toMatchObject({ session: { id: previewId } })
+    expect(service.startRun).toHaveBeenCalledTimes(1)
     dispose()
     expect(handlers.size).toBe(0)
   })
