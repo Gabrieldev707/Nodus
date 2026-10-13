@@ -1,3 +1,5 @@
+import {ConversationApiTransport} from './conversation-api-transport.js'
+import {registerNativeConversationIpc} from './native-conversation-ipc.js'
 import { registerArchiveIpc } from './archive-ipc.js'
 import { registerFrontendClosureIpc } from './frontend-closure-ipc.js'
 import { registerLibraryIpc } from './library-ipc.js'
@@ -84,6 +86,7 @@ let disposeArchiveIpc: (() => void) | null = null
 let disposeLibraryIpc: (() => void) | null = null
 let disposeBuilderRemoteIpc: (() => void) | null = null
 let disposeGitHubIpc: (() => void) | null = null
+let disposeNativeConversationIpc: (() => void) | null = null
 let disposeConversationIpc: (() => void) | null = null
 let disposeExecutionIpc: (() => void) | null = null
 let disposeEnvironmentIpc: (() => void) | null = null
@@ -253,6 +256,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
     stop: async (projectId, nodeId, sessionId) => { const { application } = terminalScope(projectId, nodeId, sessionId); await application.terminalActions.stop(sessionId) },
     observe: (projectId, nodeId, sessionId) => { const { application } = terminalScope(projectId, nodeId, sessionId); return application.terminals.outputStream(sessionId) },
   }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
+  disposeNativeConversationIpc?.()
+  disposeNativeConversationIpc=registerNativeConversationIpc(ipcMain,requireCore().nativeConversations,event=>{const incoming=event as IpcMainInvokeEvent;return incoming.sender===window.webContents&&incoming.senderFrame===window.webContents.mainFrame})
   disposeConversationIpc?.()
   disposeArchiveIpc?.()
   disposeArchiveIpc = registerArchiveIpc(ipcMain, requireCore().archive, event => (event as IpcMainInvokeEvent).sender === window.webContents && (event as IpcMainInvokeEvent).senderFrame === window.webContents.mainFrame)
@@ -327,6 +332,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeProviderFocusIpc?.()
       disposeProviderFocusIpc = null
       disposeArchiveIpc = null
+      disposeNativeConversationIpc?.()
+      disposeNativeConversationIpc=null
       disposeConversationIpc?.()
       disposeConversationIpc = null
       disposeExecutionIpc?.()
@@ -405,6 +412,7 @@ if (ownsProfile) app.whenReady().then(async () => {
   })
   core = createCoreApplication({
     databasePath,
+    conversationApi:new ConversationApiTransport({root:app.getPath('userData'),fetch:(input,init)=>fetch(input,init)}),
     browser: new ElectronBrowserRuntime(),
     notificationCapabilities: {
       nativeSupported: syntheticEv12 ? false : Notification.isSupported(), soundSupported: syntheticEv12 ? false : Notification.isSupported(),
@@ -463,6 +471,8 @@ app.on('before-quit', (event) => {
       disposeTerminalIpc = null
       disposeArchiveIpc?.()
       disposeArchiveIpc = null
+      disposeNativeConversationIpc?.()
+      disposeNativeConversationIpc=null
       disposeConversationIpc?.()
       disposeConversationIpc = null
       shutdownComplete = true

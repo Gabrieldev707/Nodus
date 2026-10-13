@@ -21,3 +21,5 @@ export * from './library.js'
 export * from './builder-intelligence.js'
 
 export * from './execution-workspace.js'
+
+export * from './native-conversation.js'

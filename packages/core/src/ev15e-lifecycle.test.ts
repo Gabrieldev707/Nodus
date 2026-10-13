@@ -31,7 +31,7 @@ describe('EV15-E runtime boundaries', () => {
     const builtInsBefore = first.library.catalog().blueprints.filter(item => item.builtIn).map(item => item.id)
     first.database.sqlite.exec("DROP TABLE library_drafts; DROP TABLE library_paths; DROP TABLE library_favorites; DROP TABLE library_blueprints; DELETE FROM schema_migrations WHERE id='0012_post_ev15_c_library';")
     await first.stop(); const second = create(databasePath); second.start()
-    expect(second.database.sqlite.prepare('SELECT id FROM schema_migrations').all()).toHaveLength(15)
+    expect(second.database.sqlite.prepare('SELECT id FROM schema_migrations').all()).toHaveLength(16)
     expect(second.library.catalog().blueprints.filter(item => item.builtIn).map(item => item.id)).toEqual(builtInsBefore)
     expect(second.archive.read(scope)).toEqual(original)
     expect(second.handoffService.snapshot(handoff.id).serialization).toBe(snapshot.serialization)

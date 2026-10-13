@@ -43,7 +43,7 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
         <strong>{nodeDisplayTitle(data)}</strong>
         <span className="canvas-node__type">{data.nodeType.toLowerCase()}</span>
       </header>
-      <NodeVisualSurface data={data} destinations={destinations} id={id} selected={selected} status={status} />
+      <NodeVisualSurface nodeSize={{width:props.width ?? 0,height:props.height ?? 0}} data={data} destinations={destinations} id={id} selected={selected} status={status} />
       <footer>
         <StatusLabel value={runtime?.status ?? status} />
         {selected ? <span className="canvas-node__selected">{t("ui.selected_57fd7a")}</span> : null}

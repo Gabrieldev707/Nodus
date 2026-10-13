@@ -1,3 +1,4 @@
+import type {NativeConversation,NativeConversationSnapshot,NativeMessage,NativeProviderStatus} from '@nodus/domain'
 /// <reference types="vite/client" />
 import type { SetupTool, SourceRelation, HistoryRecord } from '../electron/shared/frontend-closure.js'
 import type { ExecutionWorkspaceSnapshot, ExecutionPresentation, AgentSession, PreparedExecutionContract } from '@nodus/domain'
@@ -132,6 +133,7 @@ declare global {
         handoff(input: ArchiveSelectionInput): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }>
         continuation(input: ArchiveSelectionInput): Promise<ContextSnapshot>
       }
+      readonly nativeConversation: {snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;create(input:unknown):Promise<NativeConversation>;configure(input:unknown):Promise<readonly NativeProviderStatus[]>;select(input:unknown):Promise<void>;draft(input:unknown):Promise<NativeConversation>;messages(input:unknown):Promise<{messages:NativeMessage[];total:number;hasEarlier:boolean}>;send(input:unknown):Promise<NativeMessage>;cancel(input:unknown):Promise<void>;source(input:unknown):Promise<Source>}
       readonly conversation: {
         timeline(projectId: string, nodeId: string): Promise<{ availableSourceCount: number; objectives: Record<string,string>; sources: Source[]; runs: StructuredRunDetail[] }>
         propose(input: { projectId: string; nodeId: string; providerId: string; instruction: string; selectedText: string; sourceIds: string[] }): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }>

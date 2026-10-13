@@ -10,3 +10,5 @@ export * from './project-bundle-repository.js'
 
 export * from './archive-repository.js'
 export * from './library-repository.js'
+
+export * from './native-conversation-repository.js'

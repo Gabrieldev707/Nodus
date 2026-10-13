@@ -131,6 +131,7 @@ export class SourceService {
     readonly handoffs: HandoffService
     readonly events: EventBus
     readonly artifactsRoot: string
+    readonly verifyNativeSource?: (projectId: string, metadata: Readonly<Record<string,unknown>>, content?: string) => void
     readonly verifyArchiveSource?: (projectId: string, metadata: Readonly<Record<string, unknown>>, content?: string) => void
     readonly createId?: () => string
     readonly clock?: () => string
@@ -142,6 +143,7 @@ export class SourceService {
   async create(input: CreateSourceInput): Promise<Source> {
     const value = createSourceInputSchema.parse(input)
     this.project(value.projectId)
+    if(value.metadata['nativeMessageId']) { if(value.metadata['role']==='USER' ? value.type!=='CONVERSATION_SELECTION'||value.origin!=='conversation'||value.metadata['captureMethod']!=='LOCAL_USER_MESSAGE' : value.type!=='EXTERNAL_INTEGRATION'||value.origin!=='external'||value.locator.integrationKind!=='native-conversation')throw new Error('Native Conversation provenance requires an untrusted external Source');if(!this.dependencies.verifyNativeSource)throw new Error('Native Conversation provenance cannot be verified');this.dependencies.verifyNativeSource(value.projectId,value.metadata,value.content) }
     if (value.type === 'CAPTURED_TRANSCRIPT_SELECTION') this.verifyArchive(value.projectId, value.metadata, value.content)
     if (value.locator.path) this.assertRelativePath(value.locator.path)
     const locator = Object.fromEntries(Object.entries(value.locator).filter(([, item]) => item !== undefined)) as SourceLocator
@@ -170,7 +172,7 @@ export class SourceService {
         ...(captured?.redactions ? { redactionsAppliedAtCapture: captured.redactions } : {}),
         ...(sanitizedMetadata.redactions ? { metadataRedactionsApplied: sanitizedMetadata.redactions } : {}),
       },
-      trust: untrustedTypes.has(value.type) ? 'UNTRUSTED_DATA' : 'TRUSTED_LOCAL',
+      trust: untrustedTypes.has(value.type) || value.type === 'CONVERSATION_SELECTION' && value.metadata['captureMethod'] !== 'LOCAL_USER_MESSAGE' ? 'UNTRUSTED_DATA' : 'TRUSTED_LOCAL',
       referenceMode: capturedTypes.has(value.type) ? 'CAPTURED_REFERENCE' : 'LIVE_REFERENCE',
       selected: value.selected, payload, payloadArtifact, payloadSha256, payloadBytes,
       baselineSha256: null, baselineBytes: null, createdAt, updatedAt: createdAt,
@@ -201,7 +203,7 @@ export class SourceService {
 
   list(projectId: string): Source[] {
     this.project(projectId)
-    return this.dependencies.sources.listByProject(projectId)
+    return this.dependencies.sources.listByProject(projectId).map(source=>source.type==='CONVERSATION_SELECTION'&&source.metadata['captureMethod']!=='LOCAL_USER_MESSAGE'?{...source,trust:'UNTRUSTED_DATA' as const}:source)
   }
 
   async setSelected(projectId: string, sourceId: string, selected: boolean): Promise<Source> {
@@ -259,7 +261,7 @@ export class SourceService {
             ...(source.type === 'CAPTURED_TRANSCRIPT_SELECTION' ? source.metadata : {}),
             sourceId: source.id, sourceType: source.type, origin: source.origin,
             pathOrUrl: resolved.pathOrUrl, capturedAt: source.type === 'CAPTURED_TRANSCRIPT_SELECTION' ? source.metadata['capturedAt'] : this.clock(), selectedRange: source.locator.range ?? null,
-            gitRevision: resolved.revision, inclusionReason: 'USER_SELECTED', trust: source.trust,
+            gitRevision: resolved.revision, inclusionReason: 'USER_SELECTED', trust: source.type === 'CONVERSATION_SELECTION' && source.metadata['captureMethod'] !== 'LOCAL_USER_MESSAGE' ? 'UNTRUSTED_DATA' : source.trust,
             executable: false, referenceMode: source.referenceMode,
             changedSinceCapture: source.baselineSha256 !== null && source.baselineSha256 !== currentSha256,
             metadata: source.metadata,
@@ -298,6 +300,7 @@ export class SourceService {
   }
 
   private async resolve(source: Source): Promise<Resolution> {
+    if(source.metadata['nativeMessageId']) { if(!this.dependencies.verifyNativeSource)throw new SourceResolutionError('SOURCE_CORRUPT','Native Conversation provenance cannot be verified');try{this.dependencies.verifyNativeSource(source.projectId,{...source.metadata,_nativePayloadSha:source.payloadSha256},source.payload??undefined)}catch{throw new SourceResolutionError('SOURCE_CORRUPT','Native Conversation Source is missing, foreign or corrupt')} }
     if (source.type === 'CAPTURED_TRANSCRIPT_SELECTION') this.verifyArchive(source.projectId, source.metadata)
     if (source.payload !== null || source.payloadArtifact) {
       const content = source.payloadArtifact ? await readFile(this.resolveArtifact(source.payloadArtifact, 'source-payloads'), 'utf8') : source.payload!

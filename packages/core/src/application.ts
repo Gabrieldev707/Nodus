@@ -1,3 +1,4 @@
+import {NativeConversationService,type ConversationApiPort} from './native-conversation-service.js'
 import { conversationOrigin } from './conversation-continuity.js'
 import { ArchiveService } from './archive-service.js'
 import { LibraryService } from './library-service.js'
@@ -55,6 +56,7 @@ import {
 import {
   ArchiveRepository,
   AgentFoundationRepository,
+  NativeConversationRepository,
   LibraryRepository,
   ActivityRepository,
   BrowserSessionRepository,
@@ -100,6 +102,7 @@ import { EnvironmentService } from './environment-service.js'
 import { createCoreRuntime } from './runtime.js'
 
 export interface CoreApplicationOptions {
+  readonly conversationApi?: ConversationApiPort
   readonly databasePath: string
   readonly clock?: () => string
   readonly createId?: () => string
@@ -132,6 +135,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const events = new EventBus()
   const repositories = {
     agents: new AgentFoundationRepository(database),
+    nativeConversations: new NativeConversationRepository(database),
     archives: new ArchiveRepository(database),
     library: new LibraryRepository(database),
     projects: new ProjectRepository(database.db),
@@ -274,10 +278,12 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const sources = new SourceService({
     projects: repositories.projects, sources: repositories.sources, notes: repositories.notes,
     diagrams: repositories.diagrams, results: repositories.results, git: new GitService(),
+    verifyNativeSource: (projectId,metadata,content) => nativeConversations.verifySource(projectId,metadata,content),
     verifyArchiveSource: (projectId, metadata, content) => archive.verifySource(projectId, metadata, content),
     exportDiagram: (diagram) => contextSurfaces.exportDiagram(diagram), handoffs: handoffService, events,
     artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), clock, createId,
   })
+  const nativeConversations = new NativeConversationService({store:repositories.nativeConversations,sources,api:options.conversationApi??null,clock,validateOwner:(projectId,nodeId)=>{const project=repositories.projects.get(projectId),node=repositories.nodes.get(nodeId);if(!project||!node||node.projectId!==projectId||node.type!=='CONVERSATION')throw Error('Conversation node not found in project')},cancelAuthorization:async(projectId,nodeId,provider,conversationId)=>{const request=permissionService.snapshot(projectId).pending.find(item=>item.nodeId===nodeId&&item.resource==='conversation-api:'+provider+':'+conversationId);if(request)await permissionService.resolve({requestId:request.id,decision:'DENY',persistScope:null})},authorize:(projectId,nodeId,provider,reason,conversationId)=>permissionService.authorize({projectId,nodeId,workSessionId:null,runId:null,terminalSessionId:null,capability:'EXTERNAL_INTEGRATION_ACTION',resource:'conversation-api:'+provider+':'+conversationId,action:'Send native Conversation message to '+provider,reason}).then(()=>undefined)})
   const archive = new ArchiveService({ store: repositories.archives, projects: repositories.projects, nodes: repositories.nodes, sources, handoffs: handoffService, clock })
   const runService = new RunService({
     runs: repositories.runs,
@@ -1030,6 +1036,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
 
   const library = new LibraryService({ store: repositories.library, documents: repositories.canvasDocuments, canvas: canvasStructure, nodes: repositories.nodes, notes: repositories.notes, connections: repositories.connections, projects: repositories.projects, clock, listSources: projectId => [...sources.list(projectId)], saveNote: input => contextSurfaces.saveNote(input) })
   return {
+    nativeConversations,
     library,
     agentSessions,
     runtime,
@@ -1069,6 +1076,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     graphql,
     start() {
       migrate(database)
+      nativeConversations.reconcile()
       repositories.permissionRules.expireSessionRules()
       detachActivity = attachActivityProjector(events, repositories.activity)
       notificationService.attach()
@@ -1079,6 +1087,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     },
     async stop() {
       permissionService.expirePending()
+      await nativeConversations.shutdown()
       await browserService.shutdown()
       await Promise.all([...runServices.values()].map(service => service.shutdown()))
       notificationService.detach()

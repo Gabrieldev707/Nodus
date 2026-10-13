@@ -182,7 +182,14 @@ const executionWorkspaceMigration = {
 CREATE INDEX execution_presentation_project_idx ON execution_presentation(project_id,id);
 CREATE TABLE execution_workspace_preferences (project_id TEXT PRIMARY KEY REFERENCES projects(id), selected_id TEXT, preferred_profile_id TEXT);`,
 }
-const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration, executionWorkspaceMigration] as const
+const nativeConversationMigration = {
+ id:'0015_native_conversation_hybrid',
+ sql:`CREATE TABLE native_conversations(id TEXT PRIMARY KEY,project_id TEXT NOT NULL REFERENCES projects(id),node_id TEXT NOT NULL,updated_at TEXT NOT NULL,record TEXT NOT NULL);
+CREATE INDEX native_conversations_owner ON native_conversations(project_id,node_id,updated_at);
+CREATE TABLE native_conversation_messages(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL REFERENCES native_conversations(id),project_id TEXT NOT NULL REFERENCES projects(id),node_id TEXT NOT NULL,ordinal INTEGER NOT NULL,request_id TEXT NOT NULL,role TEXT NOT NULL,record TEXT NOT NULL,UNIQUE(conversation_id,ordinal),UNIQUE(conversation_id,request_id,role));
+CREATE TABLE native_conversation_selection(node_id TEXT PRIMARY KEY,project_id TEXT NOT NULL REFERENCES projects(id),selected_id TEXT REFERENCES native_conversations(id));`,
+}
+const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration, executionWorkspaceMigration,nativeConversationMigration] as const
 
 export function migrate(database: NodusDatabase): void {
   database.sqlite.exec(

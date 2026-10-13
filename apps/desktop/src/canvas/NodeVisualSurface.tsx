@@ -1,3 +1,4 @@
+import {HybridConversation} from '../conversation/HybridConversation.js'
 import { useContext } from 'react'
 import { CanvasVisibility } from './CanvasVisibility.js'
 import { conversationEvents } from './conversation-events.js'
@@ -30,7 +31,7 @@ import { ConversationRunMessage } from './ConversationRunMessage.js'
 import { SendToAgent } from './SendToAgent.js'
 
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
-interface Props { readonly id: string; readonly data: NodusNodeData; readonly destinations: readonly NodeDestination[]; readonly selected: boolean; readonly status: OperationalStatus; readonly variant?: 'node' | 'focus' }
+interface Props { readonly id: string; readonly data: NodusNodeData; readonly destinations: readonly NodeDestination[]; readonly selected: boolean; readonly status: OperationalStatus; readonly nodeSize?: {width:number;height:number}; readonly variant?: 'node' | 'focus' }
 
 function Tabs({ type, active, onChange, prefix }: { type: NodusNodeData['nodeType']; active: string; onChange: (value: string) => void; prefix: string }) {
   useLocale()
@@ -316,7 +317,7 @@ function BrowserSurface({ id, projectId, active }: { id: string; projectId: stri
   return <div className="node-browser"><div className="node-browser__chrome"><span /><span /><span /><Globe2 size={12} /><code>{state?.session?.currentUrl ?? t('uc.noIsolatedPage')}</code></div><div className="node-browser__page">{observation ? <><strong>{observation.title || t('uc.untitledPage')}</strong><p>{observation.text.slice(0, 260)}</p><small>{t("ui.untrusted_page_observation_eacab0")}</small></> : <p className="node-muted">{error ? t("ui.browser_state_unavailable_2283d1") : t("ui.open_and_read_a_page_from_the_inspector_92ce95")}</p>}</div></div>
 }
 
-export function NodeVisualSurface({ id, data, destinations, selected, status, variant = 'node' }: Props) {
+export function NodeVisualSurface({ id, data, destinations, selected, status, nodeSize, variant = 'node' }: Props) {
   useLocale()
 
   const tabId = useId()
@@ -333,7 +334,7 @@ export function NodeVisualSurface({ id, data, destinations, selected, status, va
     <Tabs type={data.nodeType} active={active} onChange={setActive} prefix={tabId} />
     <div className="node-visual__content" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-tab-${nodeTabs(data.nodeType).indexOf(active)}`}>
       {data.nodeType === 'TERMINAL' ? <TerminalSurface active={active} focus={variant === 'focus'} id={id} projectId={data.projectId} /> : null}
-      {data.nodeType === 'CONVERSATION' ? <ConversationSurface active={active} data={data} destinations={destinations} focus={variant === 'focus'} id={id} /> : null}
+      {data.nodeType === 'CONVERSATION' ? active === 'Conversation' ? <HybridConversation projectId={data.projectId} nodeId={id} focus={variant === 'focus'} full={variant === 'focus' || Boolean(nodeSize && nodeSize.width >= 720 && nodeSize.height >= 560)} legacy={<ConversationSurface active={active} data={data} destinations={destinations} focus id={id} />} /> : <ConversationSurface active={active} data={data} destinations={destinations} focus={variant === 'focus'} id={id} /> : null}
       {data.nodeType === 'CONVERSATION' && variant === 'focus' ? <div className="conversation-focus__secondary conversation-focus__handoffs" hidden={active !== 'Handoffs'}><ContextHandoff availableDestinations={destinations} projectId={data.projectId} nodeId={id} /></div> : null}
       {data.nodeType === 'NOTE' ? <NoteSurface id={id} projectId={data.projectId} /> : null}
       {data.nodeType === 'FILES' ? <FilesSurface active={active} id={id} projectId={data.projectId} /> : null}

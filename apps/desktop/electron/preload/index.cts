@@ -146,6 +146,7 @@ const browser = Object.freeze({
   observe: (input: unknown) => ipcRenderer.invoke('nodus:browser:observe', input),
   close: (projectId: string, sessionId: string) => ipcRenderer.invoke('nodus:browser:close', { projectId, sessionId }),
 })
+const nativeConversation=Object.freeze({snapshot:(projectId:string,nodeId:string)=>ipcRenderer.invoke('nodus:native-conversation:snapshot',{projectId,nodeId}),create:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:create',input),configure:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:configure',input),select:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:select',input),draft:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:draft',input),messages:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:messages',input),send:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:send',input),cancel:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:cancel',input),source:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:source',input)})
 const usage = Object.freeze({ snapshot: () => ipcRenderer.invoke('nodus:usage:snapshot') })
 const environment = Object.freeze({
   snapshot: (projectId: string) => ipcRenderer.invoke('nodus:environment:snapshot', { projectId }),
@@ -221,4 +222,4 @@ const github = Object.freeze({
   activity: (input: unknown) => ipcRenderer.invoke('nodus:github:activity', input), cancelActivity: () => ipcRenderer.invoke('nodus:github:cancelActivity'),
 })
 const frontend = Object.freeze({ history: (projectId:string) => ipcRenderer.invoke('nodus:frontend:history',{projectId}), tools: () => ipcRenderer.invoke('nodus:frontend:tools'), relations: (projectId:string,sourceId:string) => ipcRenderer.invoke('nodus:frontend:relations',{projectId,sourceId}), sourceHandoff: (projectId:string,sourceId:string,instruction:string) => ipcRenderer.invoke('nodus:frontend:source-handoff',{projectId,sourceId,instruction}) })
-contextBridge.exposeInMainWorld('nodus', Object.freeze({ frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))
+contextBridge.exposeInMainWorld('nodus', Object.freeze({ frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))
