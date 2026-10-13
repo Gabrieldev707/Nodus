@@ -31,6 +31,7 @@ import { useNotifications } from './notifications/useNotifications.js'
 import { primaryHeader } from './navigation/header-model.js'
 import { PermissionCenter } from './permissions/PermissionCenter.js'
 import { ProjectTransferDialog } from './transfer/ProjectTransferDialog.js'
+import { useAgentCompletion } from './execution/useAgentCompletion.js'
 import { TerminalWorkspace } from './execution/TerminalWorkspace.js'
 import { ExecuteWithDialog, type ExecuteWithSource } from './execution/ExecuteWithDialog.js'
 import { RunWorkspace } from './execution/RunWorkspace.js'
@@ -52,7 +53,7 @@ export function App() {
   const [canvasCommands, setCanvasCommands] = useState<Command[]>([])
   const latestNavigation = useRef(navigation)
   latestNavigation.current = navigation
-  const [view, setView] = useState<'canvas' | 'terminal' | 'library' | 'history' | 'usage' | 'github' | 'integrations'>('canvas')
+  const [view, setView] = useState<'canvas' | 'terminal' | 'agents' | 'library' | 'history' | 'usage' | 'github' | 'integrations'>('canvas')
   const [builder, setBuilder] = useState<{ blueprint: Blueprint | null } | null>(null)
   const [dialog, setDialog] = useState<'history-settings' | 'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | 'environment' | 'notifications' | 'notification-settings' | 'permissions' | 'transfer' | 'execute' | null>(null)
   const [settingsOrigin, setSettingsOrigin] = useState(false)
@@ -65,6 +66,7 @@ export function App() {
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 1080px)').matches)
   const project = navigation.snapshot?.projects.find(item => item.id === navigation.current?.session.projectId) ?? null
   const notifications = useNotifications(project?.id ?? null)
+  const completedAgents = useAgentCompletion(project?.id ?? null)
   const notificationDialogOpen = dialog === 'notifications' || dialog === 'notification-settings'
   const [environmentActivityId, setEnvironmentActivityId] = useState<string | null>(null)
   const [focusActive, setFocusActive] = useState(false)
@@ -141,15 +143,16 @@ export function App() {
       void (async () => { try {
         if(value.sessionId) await window.nodus!.execution.agentSessionDetail(value.projectId,value.sessionId)
         await latestNavigation.current.flush(); await latestNavigation.current.selectProject(value.projectId)
-        setTerminalRequest(0); setTerminalSessionId(value.sessionId ?? null); setDialog(null); setView('terminal')
-      } catch { setActionError('Terminal session could not be opened') } })()
+        setTerminalRequest(0); setTerminalSessionId(value.sessionId ?? null); setDialog(null); setView('agents')
+      } catch { setActionError('Agent session could not be opened') } })()
     }
     window.addEventListener('nodus:agent-session-open',open)
     return () => window.removeEventListener('nodus:agent-session-open',open)
   },[])
   const commands: Command[] = [
-    { id: 'terminal.open', title: 'Terminal', scope: 'Project', aliases: ['shell','sessions'], enabled: () => Boolean(project), run: () => { setTerminalRequest(0); setTerminalSessionId(null); setView('terminal') } },
-    { id: 'terminal.new', title: locale === 'pt-BR' ? 'Terminal: Nova sessão' : 'Terminal: New session', scope: 'Project', aliases: ['new shell','new agent'], enabled: () => Boolean(project), run: () => { setTerminalRequest(value => value+1); setView('terminal') } },
+    { id: 'terminal.open', title: 'Terminal', scope: 'Project', aliases: ['shell','powershell'], enabled: () => Boolean(project), run: async () => { await navigation.flush(); setTerminalRequest(0); setTerminalSessionId(null); setView('terminal') } },
+    { id: 'terminal.new', title: locale === 'pt-BR' ? 'Terminal: Nova sessão' : 'Terminal: New session', scope: 'Project', aliases: ['new shell'], enabled: () => Boolean(project), run: () => { setTerminalRequest(value => value+1); setView('terminal') } },
+    { id: 'agents.open', title: locale === 'pt-BR' ? 'Agentes · Codex' : 'Agents · Codex', scope: 'Project', aliases: ['codex','claude','agent'], enabled: () => Boolean(project), run: async () => { await navigation.flush(); setTerminalRequest(0); setTerminalSessionId(null); setView('agents') } },
     ...canvasCommands.map(command => ({ ...command, enabled: () => view === 'canvas' && !navigation.busy && (command.enabled?.() ?? true) })),
     { id: 'project.open', title: t("ui.open_project_folder_703864"), scope: 'Global', shortcut: 'mod+o', run: openProject },
     { id: 'commands.open', title: t("ui.commands_b269dc"), scope: 'Global', shortcut: 'mod+k', allowInInput: true, run: () => setDialog('commands') },
@@ -248,7 +251,7 @@ export function App() {
       <section className="project-space">
         <header className="project-header">
           <div className="project-title"><span className="project-path" title={header.eyebrow}>{header.eyebrow}</span><h1 title={header.title}>{header.title}</h1></div>
-          <div className="navigation-actions">{project ? <><Button variant="ghost" aria-pressed={view === 'canvas'} onClick={() => setView('canvas')}>Canvas</Button><Button variant="ghost" aria-pressed={view === 'terminal'} onClick={() => execute('terminal.open')}>Terminal</Button></> : null}{view === 'canvas' && project ? <><Button variant="ghost" className="icon-button" type="button" aria-label={projectFavorite ? t("labels.product_13") : t("labels.product_14")} aria-pressed={projectFavorite} onClick={() => execute('favorite.project')}><Heart fill={projectFavorite ? 'currentColor' : 'none'} /></Button><Button variant="icon" className="icon-button" type="button" aria-label={t("ui.project_environment_25d944")} onClick={() => execute('project.environment')}><Boxes /></Button></> : null}<Button variant="icon" className="icon-button" type="button" aria-label={t("ui.permission_center_30c38b")} onClick={() => execute('view.permissions')}><ShieldCheck /></Button><Button variant="icon" className="icon-button notification-trigger" type="button" aria-label={t("ui.value_unread_notifications_8ba1b6", { value0: notifications.center?.unreadCount ?? 0 })} onClick={() => execute('view.notifications')}><Bell />{notifications.center?.unreadCount ? <span className="notification-badge">{Math.min(99, notifications.center.unreadCount)}</span> : null}</Button><Button variant="icon" className="icon-button" type="button" aria-label={t("ui.commands_b269dc")} onClick={() => execute('commands.open')}><Search /></Button></div>
+          <div className="navigation-actions">{project ? <><Button variant="ghost" aria-pressed={view === 'canvas'} onClick={() => { void navigation.flush().then(() => setView('canvas')).catch(() => setActionError(t('ui.action_could_not_complete_current_work_was_not_discarded_8a0ab6'))) }}>Canvas</Button><Button variant="ghost" aria-pressed={view === 'terminal'} onClick={() => execute('terminal.open')}>Terminal</Button><Button variant="ghost" aria-label={locale === 'pt-BR' ? 'Agentes · Codex' : 'Agents · Codex'} aria-pressed={view === 'agents'} onClick={() => execute('agents.open')}>{locale === 'pt-BR' ? 'Agentes' : 'Agents'}{completedAgents.length ? <span className="agent-completion-mark" aria-label={locale === 'pt-BR' ? 'Novo resultado de agente' : 'New agent outcome'}> · {completedAgents.length}</span> : null}</Button></> : null}{view === 'canvas' && project ? <><Button variant="ghost" className="icon-button" type="button" aria-label={projectFavorite ? t("labels.product_13") : t("labels.product_14")} aria-pressed={projectFavorite} onClick={() => execute('favorite.project')}><Heart fill={projectFavorite ? 'currentColor' : 'none'} /></Button><Button variant="icon" className="icon-button" type="button" aria-label={t("ui.project_environment_25d944")} onClick={() => execute('project.environment')}><Boxes /></Button></> : null}<Button variant="icon" className="icon-button" type="button" aria-label={t("ui.permission_center_30c38b")} onClick={() => execute('view.permissions')}><ShieldCheck /></Button><Button variant="icon" className="icon-button notification-trigger" type="button" aria-label={t("ui.value_unread_notifications_8ba1b6", { value0: notifications.center?.unreadCount ?? 0 })} onClick={() => execute('view.notifications')}><Bell />{notifications.center?.unreadCount ? <span className="notification-badge">{Math.min(99, notifications.center.unreadCount)}</span> : null}</Button><Button variant="icon" className="icon-button" type="button" aria-label={t("ui.commands_b269dc")} onClick={() => execute('commands.open')}><Search /></Button></div>
         </header>
         <div className="session-strip">
           {navigation.current && view === 'canvas' ? <><Button variant="secondary" type="button" className="session-title" title={navigation.current.session.title} onClick={() => execute('session.edit')}>{navigation.current.session.title}</Button><Button variant="ghost" className="icon-button" type="button" aria-label={navigation.current.session.pinned ? t("labels.product_11") : t("labels.product_12")} aria-pressed={navigation.current.session.pinned} disabled={navigation.busy} onClick={() => execute('session.pin')}><Pin /></Button><Button variant="ghost" className="icon-button" type="button" aria-label={sessionFavorite ? t("labels.product_15") : t("labels.product_16")} aria-pressed={sessionFavorite} disabled={navigation.busy} onClick={() => execute('favorite.session')}><Heart fill={sessionFavorite ? 'currentColor' : 'none'} /></Button><Button variant="icon" className="icon-button" type="button" aria-label={t("ui.new_work_session_19d9c7")} disabled={navigation.busy} onClick={() => execute('session.new')}><Plus /></Button></> : <span>{view === 'canvas' ? t("ui.open_a_project_to_begin_339b3c") : view === 'terminal' ? 'Terminal · Shell / Codex / Claude Code' : (view === 'github' || view === 'integrations') ? t('gh.shellRemote') : t("ui.local_first_no_external_account_requests_4d62ce")}</span>}
@@ -257,7 +260,7 @@ export function App() {
         </div>
         <div className="navigation-content" inert={navigation.busy}>
           {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace visible={view === 'canvas'} key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode?.projectId === project.id ? revealNode : null} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>{t("ui.open_a_project_c4c61e")}</strong><span>{t("ui.a_local_folder_becomes_your_workspace_bc7afc")}</span><Button variant="ghost" type="button" onClick={() => execute('project.open')}>{t("ui.open_project_folder_703864")}</Button></section> : null}
-          {view === 'terminal' && project ? <SessionContext.Provider value={context}><TerminalWorkspace key={project.id} project={project} openSessionId={terminalSessionId} newRequest={terminalRequest} beforeSwitch={navigation.flush} /></SessionContext.Provider> : null}
+          {(view === 'terminal' || view === 'agents') && project ? <SessionContext.Provider value={context}><TerminalWorkspace key={project.id+view} project={project} mode={view === 'agents' ? 'AGENT' : 'SHELL'} completedIds={completedAgents} openSessionId={terminalSessionId} newRequest={terminalRequest} beforeSwitch={navigation.flush} /></SessionContext.Provider> : null}
           {view === 'library' ? <LibraryView projectId={project?.id ?? null} onUse={blueprint => setBuilder({ blueprint })} onCanvas={() => setView('canvas')} /> : null}
           {view === 'history' ? <HistoryView projects={navigation.snapshot?.projects ?? []} currentProjectId={project?.id ?? null} onCanvas={() => setView('canvas')} onSourceConversation={startConversation} /> : null}
           {view === 'usage' ? <UsageView projectId={project?.id ?? null} onCanvas={() => setView('canvas')} /> : null}

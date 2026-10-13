@@ -581,7 +581,10 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     agentSessionDetail: (projectId: string, sessionId: string) => {
       const session = repositories.agents.session(sessionId)
       if (!session || session.projectId !== projectId) throw new Error('AgentSession not found in project')
-      return { session, presentation: repositories.agents.presentation(sessionId), runs: repositories.runs.listByProject(projectId).filter(run => run.agentSessionId === sessionId).map(run => structuredRuns.detail(projectId, run.id)) }
+      const activeRun = session.activeRunId ? repositories.runs.get(session.activeRunId) : null
+      const process = activeRun ? repositories.terminals.get(activeRun.terminalSessionId) : null
+      const canStop = Boolean(activeRun && process?.projectId === projectId && process.status === 'ACTIVE' && runServices.get(activeRun.adapterId)?.ownsSession(process.id))
+      return { session, canStop, presentation: repositories.agents.presentation(sessionId), runs: repositories.runs.listByProject(projectId).filter(run => run.agentSessionId === sessionId).map(run => structuredRuns.detail(projectId, run.id)) }
     },
     previewRun: async (input: { readonly agentSessionId?: string; readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }) => {
       const project = repositories.projects.get(input.projectId)

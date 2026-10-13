@@ -20,11 +20,12 @@ class FakeProcess extends EventEmitter implements CliProcess {
 }
 async function fixture() {
   const root = await mkdtemp(join(tmpdir(), 'nodus-agent-foundation-')); roots.push(root)
+  let releaseLaunch: (() => void) | null = null, launchGate: Promise<void> | null = null
   let spawns = 0, detections = 0, mode: 'SUCCESS' | 'FAIL' | 'WAIT' | 'PRE_FAIL' = 'SUCCESS'
   const launches: readonly string[][] = []
   const core = createCoreApplication({ databasePath: join(root, 'nodus.sqlite'), artifactsRoot: join(root, 'artifacts'), codex: {
     detect: async () => { detections++; return { version: 'test' } },
-    resolveLaunch: async () => { if (mode === 'PRE_FAIL') throw new Error('Deterministic failure before vendor identity'); return { file: 'test-codex', argsPrefix: [] } },
+    resolveLaunch: async () => { if(launchGate) await launchGate; if (mode === 'PRE_FAIL') throw new Error('Deterministic failure before vendor identity'); return { file: 'test-codex', argsPrefix: [] } },
     processFactory: { spawn: (_file, args) => {
       const process = new FakeProcess(100 + ++spawns)
       ;(launches as string[][]).push([...args])
@@ -54,9 +55,20 @@ async function fixture() {
     await expect.poll(() => core.repositories.agents.session(session.id)?.activeRunId, { timeout: 5000 }).toBe(null)
     return core.execution.runDetail(project.id, id)!
   }
-  return { core, root, project, profile, node, session, prepare, allow, done, launches, counts: () => ({ spawns, detections }), mode: (next: typeof mode) => { mode = next } }
+  return { core, root, project, profile, node, session, prepare, allow, done, launches, delayLaunch: () => { launchGate = new Promise(resolve => { releaseLaunch = resolve }); return () => releaseLaunch!() }, counts: () => ({ spawns, detections }), mode: (next: typeof mode) => { mode = next } }
 }
 describe('AgentSession foundation through production core', () => {
+  it('enables Stop only after the live owned process is dispatched and clears readiness on completion', async () => {
+    const f = await fixture(); f.allow(); f.mode('WAIT'); const release = f.delayLaunch()
+    expect(f.core.execution.agentSessionDetail(f.project.id,f.session.id).canStop).toBe(false)
+    const prepared = await f.prepare(), handle = await f.core.execution.startRun(f.project.id,prepared.preview.previewId)
+    await expect.poll(() => f.core.repositories.runs.get(handle.runId)?.status).toBe('RUNNING')
+    expect(f.core.execution.agentSessionDetail(f.project.id,f.session.id).canStop).toBe(false)
+    release(); await expect.poll(() => f.core.execution.agentSessionDetail(f.project.id,f.session.id).canStop).toBe(true)
+    await f.core.environmentService.stop(f.project.id,handle.terminalSessionId)
+    expect((await f.done(handle.runId)).run.status).toBe('INTERRUPTED')
+    expect(f.core.execution.agentSessionDetail(f.project.id,f.session.id).canStop).toBe(false)
+  })
   it('keeps ten idle workspace agents, friendly names, drafts, selection and rename durable with zero dispatch', async () => {
     const f = await fixture()
     for(let i=0;i<9;i++) await f.core.execution.createAgentSession(f.project.id,f.profile.id)

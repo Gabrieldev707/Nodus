@@ -227,7 +227,7 @@ declare global {
         prepareAgentTask(input: { projectId: string; sessionId: string; instruction: string; sourceIds: readonly string[]; includePreviousResult: boolean }): Promise<StructuredRunPreview>
         createAgentSession(projectId: string, profileId: string): Promise<AgentSession>
         listAgentSessions(projectId: string): Promise<readonly AgentSession[]>
-        agentSessionDetail(projectId: string, sessionId: string): Promise<{ session: AgentSession; presentation: ExecutionPresentation | null; runs: readonly (StructuredRunDetail | null)[] }>
+        agentSessionDetail(projectId: string, sessionId: string): Promise<{ session: AgentSession; canStop: boolean; presentation: ExecutionPresentation | null; runs: readonly (StructuredRunDetail | null)[] }>
         catalog(): Promise<readonly { readonly capabilities: AdapterCapabilities; readonly availability: AvailabilityResult | null }[]>
         profiles(projectId: string): Promise<readonly ExecutionProfile[]>
         saveProfile(input: SaveExecutionProfileInput): Promise<ExecutionProfile>
