@@ -1,10 +1,11 @@
+import type { ChatGPTAccount } from './chatgpt-account.js'
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { safeStorage } from 'electron';
 import { nativeConfigSchema, type NativeMessage, type NativeProviderStatus } from '@nodus/domain';
 import type { ConversationApiPort } from '@nodus/core';
-type Provider = NativeProviderStatus['provider'];
+type Provider = Exclude<NativeProviderStatus['provider'], 'CHATGPT'>;
 interface Config {
     model: string | null;
     revision: number;
@@ -14,6 +15,7 @@ interface Config {
 export class ConversationApiTransport implements ConversationApiPort {
     constructor(private readonly dependencies: {
         root: string;
+        chatgpt?: ChatGPTAccount;
         fetch: typeof fetch;
         secure?: {
             available(): boolean;
@@ -32,8 +34,8 @@ export class ConversationApiTransport implements ConversationApiPort {
     } }
     private write(projectId: string, provider: Provider, value: Config) { const folder = this.directory(projectId); mkdirSync(folder, { recursive: true }); const path = join(folder, provider + '.json'); writeFileSync(path + '.tmp', JSON.stringify(value), { mode: 0o600 }); renameSync(path + '.tmp', path); }
     private keyPath(projectId: string, provider: Provider) { return join(this.directory(projectId), provider + '.encrypted'); }
-    status(projectId: string): readonly NativeProviderStatus[] { return (['OPENAI', 'ANTHROPIC', 'GEMINI'] as const).map(provider => { const value = this.config(projectId, provider); return { provider, model: value.model, revision: value.revision, credentialConfigured: this.secure().available() && existsSync(this.keyPath(projectId, provider)), secureStorageAvailable: this.secure().available(), qualification: value.qualification, text: true, attachments: 'TEXT_ONLY', streaming: false, tools: false, cost: 'UNKNOWN', requestsDispatched: value.requests }; }); }
-    configure(input: unknown) { const value = nativeConfigSchema.parse(input), previous = this.config(value.projectId, value.provider); if (value.secret) {
+    status(projectId: string): readonly NativeProviderStatus[] { return (['OPENAI', 'ANTHROPIC', 'GEMINI'] as const).map((provider): NativeProviderStatus => { const value = this.config(projectId, provider); return { provider, model: value.model, revision: value.revision, credentialConfigured: this.secure().available() && existsSync(this.keyPath(projectId, provider)), secureStorageAvailable: this.secure().available(), qualification: value.qualification, text: true, attachments: 'TEXT_ONLY', streaming: false, tools: false, cost: 'UNKNOWN', requestsDispatched: value.requests }; }).concat(this.dependencies.chatgpt ? [this.dependencies.chatgpt.providerStatus()] : []); }
+    configure(input: unknown) { const value = nativeConfigSchema.parse(input); if(value.provider === 'CHATGPT') { if(!this.dependencies.chatgpt) throw Error('ChatGPT account connection unavailable'); this.dependencies.chatgpt.configure(value.model); return this.status(value.projectId) } const previous = this.config(value.projectId, value.provider); if (value.secret) {
         if (!this.secure().available())
             throw Error('API protected key storage is unavailable; no plaintext fallback.');
         if (/\s/u.test(value.secret))
@@ -52,6 +54,7 @@ export class ConversationApiTransport implements ConversationApiPort {
         throw Error('API key unavailable; configure the provider again');
     } }
     async respond(input: Parameters<ConversationApiPort['respond']>[0]): Promise<Awaited<ReturnType<ConversationApiPort['respond']>>> {
+        if(input.provider === 'CHATGPT') { if(!this.dependencies.chatgpt) throw Error('ChatGPT account connection unavailable'); return this.dependencies.chatgpt.respond(input) }
         const pinned = this.config(input.projectId, input.provider);
         if (pinned.model !== input.model || pinned.revision !== input.configRevision)
             throw Error('API configuration changed before dispatch; start a new conversation');

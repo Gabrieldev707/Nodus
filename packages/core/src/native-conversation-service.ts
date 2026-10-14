@@ -73,8 +73,11 @@ export class NativeConversationService {
         throw Error('This conversation is already waiting for a response'); const controller = new AbortController(); const task = this.sendOwned(value, thread, controller); this.pending.set(thread.id, { controller, task }); void task.finally(() => this.pending.delete(thread.id)).catch(() => undefined); return task; }
     private async sendOwned(value: ReturnType<typeof nativeSendSchema.parse>, thread: NativeConversation, controller: AbortController) {
         const config = this.dependencies.api?.status(thread.projectId).find(p => p.provider === thread.provider);
+        if (thread.provider === 'CHATGPT' && thread.model === null && config?.model && config.credentialConfigured && this.dependencies.store.messages(thread.id, undefined, 1).total === 0) {
+            thread = { ...thread, model: config.model, configRevision: config.revision }; this.dependencies.store.save(thread);
+        }
         if (thread.provider !== 'LOCAL' && (!config?.model || !config.credentialConfigured || !config.secureStorageAvailable))
-            throw Error('Configure this API provider and protected key first. Web subscriptions do not authenticate API chat.');
+            throw Error(thread.provider === 'CHATGPT' ? 'Connect your ChatGPT account and authorize plan usage first.' : 'Configure this API provider and protected key first. Web subscriptions do not authenticate API chat.');
         if (thread.provider !== 'LOCAL' && (thread.model !== config!.model || thread.configRevision !== config!.revision))
             throw Error('Provider configuration changed. Start a new conversation; history will not be copied automatically.');
         const compiled = await this.dependencies.sources.compile(thread.projectId, value.sourceIds);

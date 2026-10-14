@@ -1,3 +1,4 @@
+import { ChatGPTAccount } from './chatgpt-account.js'
 import {ConversationApiTransport} from './conversation-api-transport.js'
 import {registerNativeConversationIpc} from './native-conversation-ipc.js'
 import { registerArchiveIpc } from './archive-ipc.js'
@@ -86,6 +87,7 @@ let disposeArchiveIpc: (() => void) | null = null
 let disposeLibraryIpc: (() => void) | null = null
 let disposeBuilderRemoteIpc: (() => void) | null = null
 let disposeGitHubIpc: (() => void) | null = null
+let chatgptAccount: ChatGPTAccount | null = null
 let disposeNativeConversationIpc: (() => void) | null = null
 let disposeConversationIpc: (() => void) | null = null
 let disposeExecutionIpc: (() => void) | null = null
@@ -257,7 +259,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
     observe: (projectId, nodeId, sessionId) => { const { application } = terminalScope(projectId, nodeId, sessionId); return application.terminals.outputStream(sessionId) },
   }, event => { const incoming = event as IpcMainInvokeEvent; return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame })
   disposeNativeConversationIpc?.()
-  disposeNativeConversationIpc=registerNativeConversationIpc(ipcMain,requireCore().nativeConversations,event=>{const incoming=event as IpcMainInvokeEvent;return incoming.sender===window.webContents&&incoming.senderFrame===window.webContents.mainFrame})
+  disposeNativeConversationIpc=registerNativeConversationIpc(ipcMain,requireCore().nativeConversations,event=>{const incoming=event as IpcMainInvokeEvent;return incoming.sender===window.webContents&&incoming.senderFrame===window.webContents.mainFrame},chatgptAccount ?? undefined)
   disposeConversationIpc?.()
   disposeArchiveIpc?.()
   disposeArchiveIpc = registerArchiveIpc(ipcMain, requireCore().archive, event => (event as IpcMainInvokeEvent).sender === window.webContents && (event as IpcMainInvokeEvent).senderFrame === window.webContents.mainFrame)
@@ -332,6 +334,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeProviderFocusIpc?.()
       disposeProviderFocusIpc = null
       disposeArchiveIpc = null
+      chatgptAccount?.cancel()
       disposeNativeConversationIpc?.()
       disposeNativeConversationIpc=null
       disposeConversationIpc?.()
@@ -410,9 +413,10 @@ if (ownsProfile) app.whenReady().then(async () => {
       mainWindow.webContents.send('nodus:notifications:deep-link', { notificationId, deepLink })
     },
   })
+  chatgptAccount ??= new ChatGPTAccount({root:app.getPath('userData'),fetch:(input,init)=>fetch(input,init),openBrowser:url=>shell.openExternal(url),reveal:()=>{if(mainWindow&&!mainWindow.isDestroyed()){if(mainWindow.isMinimized())mainWindow.restore();mainWindow.show();mainWindow.focus()}}})
   core = createCoreApplication({
     databasePath,
-    conversationApi:new ConversationApiTransport({root:app.getPath('userData'),fetch:(input,init)=>fetch(input,init)}),
+    conversationApi:new ConversationApiTransport({root:app.getPath('userData'),fetch:(input,init)=>fetch(input,init),chatgpt:chatgptAccount}),
     browser: new ElectronBrowserRuntime(),
     notificationCapabilities: {
       nativeSupported: syntheticEv12 ? false : Notification.isSupported(), soundSupported: syntheticEv12 ? false : Notification.isSupported(),
@@ -471,6 +475,7 @@ app.on('before-quit', (event) => {
       disposeTerminalIpc = null
       disposeArchiveIpc?.()
       disposeArchiveIpc = null
+      chatgptAccount?.cancel()
       disposeNativeConversationIpc?.()
       disposeNativeConversationIpc=null
       disposeConversationIpc?.()
