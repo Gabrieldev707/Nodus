@@ -66,7 +66,7 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false,
     <div className="inspector-meta"><span>{t("ui.isolated_chromium_fa6e82")}</span><strong>{session ? enumLabel(session.status).toLowerCase() : t('uc.notOpened')}</strong></div>
     <p className="inspector-hint">{t("ui.dedicated_temporary_session_no_personal_browser_profile_or_a_d47912")}</p>
     {error ? <p role="alert" className="inspector-error">{error}</p> : null}
-    <label className="field-label">{t("ui.url_e7a241")}<input aria-label={t("ui.browser_url_36116a")} value={url} onChange={(event) => { urlEdited.current = true; setUrl(event.target.value) }} spellCheck="false" /></label>
+    <label className="field-label">{t("ui.url_e7a241")}<input placeholder={t('placeholder.BrowserInspector_69_0')} aria-label={t("ui.browser_url_36116a")} value={url} onChange={(event) => { urlEdited.current = true; setUrl(event.target.value) }} spellCheck="false" /></label>
     {!active ? <>
       <label className="browser-origin-grant"><input aria-label={t("ui.allow_exact_origin_300653")} type="checkbox" checked={origin !== null && grantedOrigin === origin} disabled={!origin || pending} onChange={(event) => setGrantedOrigin(event.target.checked ? origin : null)} /><span>{t("ui.allow_only_43c63e")}{' '}<code>{origin ?? t('uc.validOrigin')}</code></span></label>
       <Button variant="primary" className="inspector-primary" disabled={pending || !origin || grantedOrigin !== origin} onClick={open} type="button"><ExternalLink size={14} />{t("ui.open_isolated_browser_81c464")}</Button>

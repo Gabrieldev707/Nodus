@@ -1,3 +1,4 @@
+import { IdentityGlyph } from '../appearance/IdentityLabel.js'
 import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale, productLabel } from '../i18n/i18n.js'
@@ -106,7 +107,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
       }}
       onPointerUp={event => { finishResize(); if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }} onPointerCancel={finishResize}
       onKeyDown={event => { if (presentation.reservesCanvas && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) { event.preventDefault(); resize(presentation.width + (event.key === 'ArrowLeft' ? 20 : -20)) } }} />
-    <header className="canvas-inspector__header"><div><small>{multi ? t("ui.selection_ca4067") : edge ? t("ui.connection_639a40") : nodeType?.toLowerCase() ?? 'Frame'}</small><strong>{title}</strong></div><Button variant="ghost" type="button" className="inspector-icon-button" aria-label={pinned ? t("ui.unpin_inspector_660c46") : t("ui.pin_inspector_32a51a")} aria-pressed={pinned} onClick={() => editor.store.setState({ inspectorPinned: !pinned })}><Pin size={16} /></Button><Button variant="icon" type="button" className="inspector-icon-button" aria-label={t("ui.close_inspector_5ac712")} onClick={onClose}><X size={16} /></Button></header>
+    <header className="canvas-inspector__header"><div><small>{multi ? t("ui.selection_ca4067") : edge ? t("ui.connection_639a40") : nodeType?.toLowerCase() ?? 'Frame'}</small><strong className="field-identity">{node?.type==='nodus'&&node.data.configuration['canvasAgentKind']?<IdentityGlyph identity={node.data.configuration['canvasAgentKind']==='API'?String(node.data.configuration['apiProvider']??'api'):String(node.data.configuration['executorId']??'codex')}/>:null}{title}</strong></div><Button variant="ghost" type="button" className="inspector-icon-button" aria-label={pinned ? t("ui.unpin_inspector_660c46") : t("ui.pin_inspector_32a51a")} aria-pressed={pinned} onClick={() => editor.store.setState({ inspectorPinned: !pinned })}><Pin size={16} /></Button><Button variant="icon" type="button" className="inspector-icon-button" aria-label={t("ui.close_inspector_5ac712")} onClick={onClose}><X size={16} /></Button></header>
     <div className="canvas-inspector__body" key={`${projectId}:${id}:${multi ? "selection" : nodeType ?? "connection"}`} data-inspector-node-id={id}>
       {multi ? <>
         <p className="inspector-hint">{editable ? t("ui.arrange_the_selected_visual_items_1e8afe") : t("ui.switch_to_edit_mode_to_arrange_this_selection_8f61c3")}</p>

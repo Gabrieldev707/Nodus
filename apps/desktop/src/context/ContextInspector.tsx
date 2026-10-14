@@ -1,3 +1,4 @@
+import { IdentityGlyph, IdentityLabel } from '../appearance/IdentityLabel.js'
 import { TechnicalError } from '../appearance/TechnicalError.js'
 import { Button } from '../appearance/Button.js'
 import { enumLabel } from '../i18n/i18n.js'
@@ -174,8 +175,8 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
   return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} node={node} projectId={projectId} onClose={onClose}>
     {focus ? <section className="files-focus" aria-label={t("ui.files_workspace_3679f6")}>
       <header><strong>{t("ui.workspace_files_bb2e2d")}</strong><span>{selected} {t("ui.selected_as_source_3a58b3")}</span></header>
-      <label className="field-label">{t("ui.workspace_folder_blank_for_root_5f1d3f")}<input aria-label={t("ui.browse_workspace_folder_02d43d")} value={folderPath} onChange={event => setFolderPath(event.target.value)} /></label><Button variant="primary" type="button" onClick={() => { if (folderPath.trim() === currentFolder) void load(); else { activate(''); setCurrentFolder(folderPath.trim()) } }}>{t("ui.browse_folder_a06957")}</Button><p>{t("ui.tree_limited_to_2_000_entries_and_12_levels_browse_a_narrowe_c53695")}</p>
-      <label className="field-label">{t("ui.workspace_relative_path_c277b4")}<input aria-label={t("ui.open_workspace_file_path_b4396f")} value={openPath} onChange={event => setOpenPath(event.target.value)} /></label><Button variant="secondary" type="button" disabled={previewPending || !openPath.trim()} onClick={() => void loadPreview(openPath)}>{t("ui.open_file_4190c0")}</Button><Button variant="ghost" actionIcon="refresh" type="button" onClick={() => void load()}>{t("ui.refresh_files_e2b488")}</Button>
+      <label className="field-label">{t("ui.workspace_folder_blank_for_root_5f1d3f")}<input placeholder={t('placeholder.ContextInspector_177_0')} aria-label={t("ui.browse_workspace_folder_02d43d")} value={folderPath} onChange={event => setFolderPath(event.target.value)} /></label><Button variant="primary" type="button" onClick={() => { if (folderPath.trim() === currentFolder) void load(); else { activate(''); setCurrentFolder(folderPath.trim()) } }}>{t("ui.browse_folder_a06957")}</Button><p>{t("ui.tree_limited_to_2_000_entries_and_12_levels_browse_a_narrowe_c53695")}</p>
+      <label className="field-label">{t("ui.workspace_relative_path_c277b4")}<input placeholder={t('placeholder.ContextInspector_178_0')} aria-label={t("ui.open_workspace_file_path_b4396f")} value={openPath} onChange={event => setOpenPath(event.target.value)} /></label><Button variant="secondary" type="button" disabled={previewPending || !openPath.trim()} onClick={() => void loadPreview(openPath)}>{t("ui.open_file_4190c0")}</Button><Button variant="ghost" actionIcon="refresh" type="button" onClick={() => void load()}>{t("ui.refresh_files_e2b488")}</Button>
       {error ? <p className="inspector-error" role="status">{error}</p> : null}
       <div className="files-focus__workspace">
         <nav aria-label={t("ui.workspace_files_bb2e2d")} className="files-focus__tree">{loading ? <p role="status">{t("uc.loadingFiles")}</p> : entries.length ? <FocusFileTree entries={entries} depth={0} activePath={activeFile?.path ?? null} pending={pending} onActivate={activate} onToggle={(entry) => void toggle(entry)} /> : <p className="inspector-empty">{t("ui.no_files_available_in_this_workspace_865b8b")}</p>}</nav>
@@ -227,8 +228,8 @@ export function ProfileEditor({ projectId, profile, catalog, onSaved, onDeleted,
   }
   const custom = () => setDraft({ projectId, id: null, name: 'Custom', kind: 'CUSTOM', executorId: 'shell', model: null, reasoningMode: null, sandboxMode: null, permissionMode: null, isDefault: false, expectedVersion: null })
   return <details className="profile-editor"><summary>{t("ui.edit_profile_15c4aa")}</summary>
-    <label className="field-label">{t("ui.name_dcd1d5")}<input aria-label={t("ui.profile_name_d36632")} maxLength={80} onChange={event => setDraft({ ...draft, name: event.target.value })} value={draft.name} /></label>
-    <label className="field-label">{t("ui.executor_bb1867")}<select aria-label={t("ui.profile_executor_514f25")} onChange={event => changeExecutor(event.target.value as SaveExecutionProfileInput['executorId'])} value={draft.executorId}>{catalog.map(entry => <option key={entry.capabilities.adapterId} value={entry.capabilities.adapterId}>{entry.capabilities.label}</option>)}</select></label>
+    <label className="field-label">{t("ui.name_dcd1d5")}<input placeholder={t('placeholder.ContextInspector_230_0')} aria-label={t("ui.profile_name_d36632")} maxLength={80} onChange={event => setDraft({ ...draft, name: event.target.value })} value={draft.name} /></label>
+    <label className="field-label"><span className="field-identity"><IdentityGlyph identity={draft.executorId}/>{t("ui.executor_bb1867")}</span><select aria-label={t("ui.profile_executor_514f25")} onChange={event => changeExecutor(event.target.value as SaveExecutionProfileInput['executorId'])} value={draft.executorId}>{catalog.map(entry => <option key={entry.capabilities.adapterId} value={entry.capabilities.adapterId}>{entry.capabilities.label}</option>)}</select></label>
     {capabilities?.supportsModelSelection ? <label className="field-label">{t("ui.model_5e2c61")}<input aria-label={t("ui.profile_model_8fb674")} onChange={event => setDraft({ ...draft, model: event.target.value || null })} placeholder={t("ui.provider_model_id_c89c13")} value={draft.model ?? ''} /></label> : null}
     {capabilities?.reasoningOptions.length ? <label className="field-label">{t("ui.reasoning_d8211e")}<select aria-label={t("ui.profile_reasoning_9b4548")} onChange={event => setDraft({ ...draft, reasoningMode: event.target.value || null })} value={draft.reasoningMode ?? ''}><option value="">{t("ui.provider_default_352a25")}</option>{capabilities.reasoningOptions.map(value => <option key={value} value={value}>{enumLabel(value)}</option>)}</select></label> : null}
     {capabilities?.sandboxModes.length ? <label className="field-label">{t("ui.sandbox_67fc62")}<select aria-label={t("ui.profile_sandbox_a89b79")} onChange={event => setDraft({ ...draft, sandboxMode: event.target.value || null })} value={draft.sandboxMode ?? ''}><option value="">{t("ui.provider_default_352a25")}</option>{capabilities.sandboxModes.map(value => <option key={value} value={value}>{enumLabel(value)}</option>)}</select></label> : null}
@@ -304,7 +305,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
     <label className="field-label">{t("ui.profile_d696a3")}<select aria-label={t("ui.execution_profile_a3d43f")} onChange={event => { setProfileId(event.target.value); setPreview(null) }} value={profileId}>{profiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}</select></label>
     <label className="field-label">{t("ui.advance_775988")}<select aria-label={t("ui.checklist_advance_policy_79a69e")} onChange={event => { setAdvance(event.target.value as 'MANUAL' | 'ON_SUCCESS'); setPreview(null) }} value={advance}><option value="MANUAL">{t("ui.manual_b0b9fe")}</option><option value="ON_SUCCESS">{t("ui.on_success_61d6a7")}</option></select></label>
     {selected ? <div className="execution-summary">
-      <span>{t("ui.executor_bb1867")}<strong>{adapter?.capabilities.label ?? selected.executorId}</strong></span>
+      <span>{t("ui.executor_bb1867")}<strong><IdentityLabel identity={selected.executorId} label={adapter?.capabilities.label??selected.executorId}/></strong></span>
       {selected.model ? <span>{t("ui.model_5e2c61")}<strong>{selected.model}</strong></span> : null}
       {selected.reasoningMode ? <span>{t("ui.reasoning_d8211e")}<strong>{selected.reasoningMode}</strong></span> : null}
       {selected.sandboxMode ? <span>{t("ui.sandbox_67fc62")}<strong>{selected.sandboxMode}</strong></span> : null}
@@ -323,7 +324,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
         <div><dt>{t("ui.context_items_b0d63b")}</dt><dd>{preview.snapshot.metrics.itemCount}</dd></div>
         <div><dt>{t("ui.bytes_4d8000")}</dt><dd>{preview.snapshot.metrics.bytes.toLocaleString()}</dd></div>
         <div><dt>{t("ui.estimated_tokens_4db775")}</dt><dd>{preview.snapshot.metrics.estimatedTokens.toLocaleString()}</dd></div>
-        <div><dt>{t("ui.executor_bb1867")}</dt><dd>{preview.executionConfig.executorId}</dd></div>
+        <div><dt>{t("ui.executor_bb1867")}</dt><dd><IdentityLabel identity={preview.executionConfig.executorId}/></dd></div>
         <div><dt>{t("ui.model_5e2c61")}</dt><dd>{preview.executionConfig.executorId === 'shell' ? t('uc.notApplicable') : preview.executionConfig.model ?? t('uc.cliUnreported')}</dd></div>
         <div><dt>{t("ui.reasoning_d8211e")}</dt><dd>{preview.executionConfig.executorId === 'shell' ? t('uc.notApplicable') : preview.executionConfig.reasoningMode ? enumLabel(preview.executionConfig.reasoningMode) : t('uc.effortUnreported')}</dd></div>
         <div><dt>{t("ui.advance_775988")}</dt><dd>{preview.advancePolicy === 'ON_SUCCESS' ? t("ui.on_success_same_frozen_sources_902738") : t("ui.manual_b0b9fe")}</dd></div>
@@ -358,6 +359,7 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
       .catch((cause: unknown) => setError(cause instanceof Error ? cause.message : t("ui.note_could_not_be_loaded_5aa5fa")))
       .finally(() => setLoading(false))
   }, [node.id, projectId, initialDraft])
+  useEffect(()=>{const refresh=(event:Event)=>{const value=(event as CustomEvent<{projectId:string;nodeId:string}>).detail;if(value?.projectId!==projectId||value.nodeId!==node.id||markdown!==(note?.markdown??''))return;void window.nodus!.context.getNote(projectId,node.id).then(value=>{setNote(value);setMarkdown(value?.markdown??'');setBaseVersion(value?.version??null)},()=>undefined)};window.addEventListener('nodus:note-saved',refresh);return()=>window.removeEventListener('nodus:note-saved',refresh)},[projectId,node.id,markdown,note?.markdown])
   const draft = (text: string, version: number | null = baseVersion) => {
     const visual = continuity?.getVisual()
     if (visual) continuity?.change({ noteDrafts: { ...visual.noteDrafts, [node.id]: { markdown: text, baseVersion: version } } })
@@ -368,6 +370,7 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
     setSaving(true)
     try {
       const saved = await window.nodus.context.saveNote({ projectId, nodeId: node.id, markdown, expectedVersion: baseVersion })
+      window.dispatchEvent(new CustomEvent('nodus:note-saved',{detail:{projectId,nodeId:node.id}}))
       const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? markdown
       draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version)
       setBaseVersion(saved.version); setNote(saved); setMarkdown((current) => reconcileSavedDraft(markdown, current, saved.markdown)); setError(null)
@@ -398,7 +401,7 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
       window.dispatchEvent(new CustomEvent('nodus:sources-changed', { detail: { projectId } })); setError(null)
     } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.note_source_unavailable_2b1fb0")) }
   }
-  const editor = <textarea aria-label={t("ui.note_markdown_db6918")} className="note-editor" disabled={loading} onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }} placeholder="# Note" spellCheck="false" value={markdown} />
+  const editor = <textarea aria-label={t("ui.note_markdown_db6918")} className="note-editor" disabled={loading} onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }} placeholder={t('placeholder.note')} spellCheck="false" value={markdown} />
   const saveButton = <Button variant="primary" className="inspector-primary" disabled={saving || loading} onClick={() => void save()} type="button"><Save size={14} />{saving ? t("ui.saving_096b73") : t("ui.save_note_6501e1")}</Button>
   const execution = <>{note && markdown === note.markdown ? <ExecutionPanel note={note} projectId={projectId} /> : null}
     {executionEntry ? <Button variant="secondary" type="button" onClick={() => void selectSavedNote()}>{t("ui.select_saved_note_as_source_02e6dd")}</Button> : null}
@@ -484,13 +487,13 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
     <div className="inspector-meta"><span>{t("ui.structured_diagram_6d2c99")}</span><strong>{t("ui.vvalue_a6d755", { value0: diagram?.version ?? 0 })}</strong></div>
     {error ? <p className="inspector-error" role="status">{error}</p> : null}
     <Button variant="primary" className="inspector-primary" onClick={() => focus?.open(node.id, 'Diagram')} type="button">{t("ui.open_diagram_whiteboard_eafdf2")}</Button>
-    <label className="field-label">{t("ui.title_7e8cd2")}<input onChange={(event) => setTitle(event.target.value)} value={title} /></label>
+    <label className="field-label">{t("ui.title_7e8cd2")}<input placeholder={t('placeholder.ContextInspector_487_0')} onChange={(event) => setTitle(event.target.value)} value={title} /></label>
     <section className="diagram-section"><header><h3>{t("ui.elements_e1ff7a")}</h3><Button variant="secondary" onClick={addElement} type="button"><Plus size={14} />{t("ui.add_9fd728")}</Button></header>
       {elements.map((element, index) => <div className="diagram-row" key={element.id}>
         <select aria-label={t("ui.value_kind_77d403", { value0: element.id })} onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, kind: event.target.value as DiagramElement['kind'] } : item))} value={element.kind}>
           {diagramKindOptions.map(option => <option key={option.value} value={option.value}>{enumLabel(option.value)}</option>)}
         </select>
-        <input aria-label={t("ui.value_label_82fe43", { value0: element.id })} onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item))} value={element.label} />
+        <input placeholder={t('placeholder.ContextInspector_493_0')} aria-label={t("ui.value_label_82fe43", { value0: element.id })} onChange={(event) => setElements((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item))} value={element.label} />
         <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: element.id })} onClick={() => { setElements((items) => items.filter((item) => item.id !== element.id)); setEdges((items) => items.filter((edge) => edge.sourceId !== element.id && edge.targetId !== element.id)) }} type="button"><Trash2 size={13} /></Button>
       </div>)}
     </section>

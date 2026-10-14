@@ -109,7 +109,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
       <label className="field-label">{t("ui.destination_293d40")}<select value={destination} onChange={(event) => setDestination(event.target.value)}>
         {destinations.map((node) => <option key={node.id} value={node.id}>{node.type.toLowerCase()} · {node.id.slice(0, 8)}</option>)}
       </select></label>
-      <label className="field-label">{t("ui.instruction_112f3c")}<textarea aria-label={t("ui.handoff_instruction_e53a54")} value={instruction} onChange={(event) => setInstruction(event.target.value)} /></label>
+      <label className="field-label">{t("ui.instruction_112f3c")}<textarea placeholder={t('placeholder.ContextHandoff_112_0')} aria-label={t("ui.handoff_instruction_e53a54")} value={instruction} onChange={(event) => setInstruction(event.target.value)} /></label>
       <Button variant="primary" className="inspector-primary" disabled={pending || !instruction.trim()} onClick={() => void create()} type="button">{pending ? t("ui.preparing_preview_215803") : t("ui.handoff_preview_e5b9ad")}</Button>
     </> : <p className="inspector-hint">{t("ui.connect_this_node_to_a_destination_to_prepare_a_handoff_9bc15c")}</p>}
     {error ? <p className="inspector-error" role="alert">{error}</p> : null}
