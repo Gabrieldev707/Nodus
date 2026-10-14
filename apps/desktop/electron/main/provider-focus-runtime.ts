@@ -1,6 +1,17 @@
 import { Menu, session, WebContentsView, type BrowserWindow } from 'electron'
 import { providerNavigationAllowed, providerPartition, providerSurfaces, type ProviderId } from '../shared/provider-surface-policy.js'
-import { gatewaySnapshot, transitionAuth, type ProviderGatewaySnapshot } from '../shared/conversation-provider.js'
+import { gatewaySnapshot, transitionAuth, type ProviderGatewaySnapshot, type ProviderLoginDiagnostic } from '../shared/conversation-provider.js'
+
+/** Discard paths, queries, identities and error descriptions before retaining diagnostics. */
+function signInStage(provider: ProviderId, value: string): ProviderLoginDiagnostic['stage'] {
+  try {
+    const origin = new URL(value).origin
+    if (['https://accounts.google.com', 'https://login.microsoftonline.com', 'https://login.live.com', 'https://appleid.apple.com'].includes(origin)) return 'IDENTITY_PROVIDER'
+    if (origin === 'https://auth.openai.com') return 'AUTHENTICATION'
+    if (origin === new URL(providerSurfaces[provider].url).origin) return 'PROVIDER'
+  } catch { /* no raw values are retained */ }
+  return 'OTHER'
+}
 
 /** Untrusted provider content: no preload, extraction, credential handling or privileged IPC. */
 export class ProviderFocusRuntime {
@@ -12,7 +23,7 @@ export class ProviderFocusRuntime {
   connect(provider: ProviderId): ProviderGatewaySnapshot {
     this.release()
     const prior = this.snapshot(provider)
-    this.states.set(provider, { ...prior, state: prior.state === 'AUTH_REQUIRED' ? 'AUTH_REQUIRED' : transitionAuth(prior.state === 'AUTH_IN_PROGRESS' ? 'DISCONNECTED' : prior.state, 'CONNECT'), page: 'CLOSED' })
+    this.states.set(provider, { ...prior, state: prior.state === 'AUTH_REQUIRED' ? 'AUTH_REQUIRED' : transitionAuth(prior.state === 'AUTH_IN_PROGRESS' ? 'DISCONNECTED' : prior.state, 'CONNECT'), page: 'CLOSED', diagnostic: null })
     return this.snapshot(provider)
   }
   async open(provider: ProviderId, owner: string, window: BrowserWindow, bounds: { x: number; y: number; width: number; height: number }): Promise<ProviderGatewaySnapshot> {
@@ -31,15 +42,15 @@ export class ProviderFocusRuntime {
     const update = (patch: Partial<ProviderGatewaySnapshot>) => { if (generation === this.generation) this.states.set(provider, { ...this.snapshot(provider), ...patch }) }
     let navigationTimeout: ReturnType<typeof setTimeout> | undefined
     const stopTimeout = () => { clearTimeout(navigationTimeout); navigationTimeout = undefined }
-    const failLoad = (restriction: string) => {
+    const failLoad = (restriction: string, diagnostic: ProviderLoginDiagnostic) => {
       if (generation !== this.generation) return
-      stopTimeout(); update({ state: 'ERROR', page: 'FAILED', authentication: 'UNKNOWN', restriction }); view.setVisible(false)
+      stopTimeout(); update({ state: 'ERROR', page: 'FAILED', authentication: 'UNKNOWN', restriction, diagnostic }); view.setVisible(false)
     }
     const startTimeout = () => {
       stopTimeout(); update({ page: 'LOADING' })
       navigationTimeout = setTimeout(() => {
         if (generation !== this.generation) return
-        wc.stop(); failLoad('Provider sign-in did not finish loading. Continue in your browser or retry; your local drafts are preserved.')
+        wc.stop(); failLoad('The sign-in page did not finish loading. Retry inside Nodus; your local drafts are preserved.', { kind: 'NAVIGATION_TIMEOUT', stage: 'AUTHENTICATION', code: null })
       }, 30_000)
     }
     wc.on('did-start-navigation', event => { if (event.isMainFrame && !event.isSameDocument && !['EXTERNAL_AUTH_REQUIRED', 'EMBED_UNSUPPORTED'].includes(this.snapshot(provider).state)) startTimeout() })
@@ -47,8 +58,8 @@ export class ProviderFocusRuntime {
       stopTimeout()
       if (generation === this.generation && !['ERROR', 'EXTERNAL_AUTH_REQUIRED', 'EMBED_UNSUPPORTED'].includes(this.snapshot(provider).state)) update({ page: 'OPEN', state: this.snapshot(provider).state === 'CONNECTING' ? 'AUTH_IN_PROGRESS' : this.snapshot(provider).state })
     })
-    wc.on('did-fail-load', (_event, code, _description, _url, mainFrame) => {
-      if (mainFrame && code !== -3) failLoad('Provider sign-in could not load inside Nodus. Continue in your browser or retry; your local drafts are preserved.')
+    wc.on('did-fail-load', (_event, code, _description, url, mainFrame) => {
+      if (mainFrame && code !== -3) failLoad('The sign-in connection failed inside Nodus. Your local drafts are preserved.', { kind: code <= -200 && code > -300 ? 'CERTIFICATE_FAILURE' : 'NETWORK_FAILURE', stage: signInStage(provider, url), code: Number.isInteger(code) ? code : null })
     })
     wc.on('destroyed', stopTimeout)
     const navigation = (event: { preventDefault(): void; url: string; isMainFrame?: boolean }) => {
@@ -59,19 +70,19 @@ export class ProviderFocusRuntime {
       event.preventDefault()
       if (event.isMainFrame !== false) {
         stopTimeout()
-        update({ state: 'EXTERNAL_AUTH_REQUIRED', restriction: 'This navigation is unsupported here. Open your browser explicitly. Browser sign-in cannot authenticate this embedded session.' }); view.setVisible(false)
+        update({ state: 'EXTERNAL_AUTH_REQUIRED', diagnostic: { kind: 'ORIGIN_BLOCKED', stage: signInStage(provider, event.url), code: null }, restriction: 'Nodus blocked this sign-in route because it is outside the supported provider origins. Integrated sign-in did not complete.' }); view.setVisible(false)
       }
     }
     wc.on('will-navigate', navigation); wc.on('will-redirect', navigation); wc.on('will-frame-navigate', navigation)
-    wc.setWindowOpenHandler(() => { stopTimeout(); update({ state: 'EXTERNAL_AUTH_REQUIRED', restriction: 'This sign-in opens a separate provider window. Continue in your browser; its session remains separate from Nodus.' }); view.setVisible(false); return { action: 'deny' } })
-    wc.on('render-process-gone', () => { if (generation !== this.generation) return; this.release(owner); this.states.set(provider, { ...gatewaySnapshot(provider), state: 'ERROR', page: 'FAILED', restriction: 'Provider surface stopped. Local drafts are preserved.' }) })
+    wc.setWindowOpenHandler(() => { stopTimeout(); update({ state: 'EXTERNAL_AUTH_REQUIRED', diagnostic: { kind: 'POPUP_BLOCKED', stage: 'AUTHENTICATION', code: null }, restriction: 'Nodus blocked the separate sign-in window. Integrated sign-in did not complete.' }); view.setVisible(false); return { action: 'deny' } })
+    wc.on('render-process-gone', () => { if (generation !== this.generation) return; this.release(owner); this.states.set(provider, { ...gatewaySnapshot(provider), state: 'ERROR', page: 'FAILED', diagnostic: { kind: 'RENDER_PROCESS_GONE', stage: 'PROVIDER', code: null }, restriction: 'Provider surface stopped. Local drafts are preserved.' }) })
     wc.on('context-menu', (_event, params) => { if (params.selectionText) Menu.buildFromTemplate([{ role: 'copy' }]).popup({ window }) })
     this.active = { provider, owner, view, window }; window.contentView.addChildView(view)
     try { this.bounds(owner, bounds) } catch (cause) { this.release(owner); throw cause }
     update({ state: transitionAuth(prior.state, 'CONTINUE'), page: 'LOADING' })
     startTimeout()
     try { await wc.loadURL(providerSurfaces[provider].url); if (generation === this.generation && this.snapshot(provider).state === 'CONNECTING') update({ state: 'AUTH_IN_PROGRESS', page: 'OPEN' }) }
-    catch { if (!['EXTERNAL_AUTH_REQUIRED', 'EMBED_UNSUPPORTED'].includes(this.snapshot(provider).state)) failLoad('Provider could not load. Local drafts are preserved. Continue in your browser or retry.') }
+    catch { if (!['EXTERNAL_AUTH_REQUIRED', 'EMBED_UNSUPPORTED'].includes(this.snapshot(provider).state)) failLoad('The official page could not load inside Nodus. Your local drafts are preserved.', this.snapshot(provider).diagnostic ?? { kind: 'NETWORK_FAILURE', stage: 'PROVIDER', code: null }) }
     finally { stopTimeout() }
     return this.snapshot(provider)
   }
@@ -97,7 +108,7 @@ export class ProviderFocusRuntime {
   confirmAuth(provider: ProviderId, owner: string, event: 'USER_SIGNED_IN' | 'USER_SIGNED_OUT' | 'EXPIRE' | 'UNSUPPORTED'): ProviderGatewaySnapshot {
     if (!this.active || this.active.provider !== provider || this.active.owner !== owner) throw new Error('Provider confirmation requires the owned active surface')
     const prior = this.snapshot(provider), state = transitionAuth(prior.state, event)
-    const result: ProviderGatewaySnapshot = { ...prior, state, authentication: event === 'USER_SIGNED_IN' ? 'USER_CONFIRMED' : 'UNKNOWN', restriction: event === 'USER_SIGNED_IN' ? 'Sign-in reported by you; Nodus does not inspect credentials, remote identity or conversation content.' : event === 'UNSUPPORTED' ? 'You reported this embedded sign-in is unsupported. Open in browser explicitly; browser login cannot establish this embedded session.' : 'Sign-out or expiry reported by you. Reconnect directly with the provider; local History is preserved.' }
+    const result: ProviderGatewaySnapshot = { ...prior, state, authentication: event === 'USER_SIGNED_IN' ? 'USER_CONFIRMED' : 'UNKNOWN', restriction: event === 'USER_SIGNED_IN' ? 'Sign-in reported by you; Nodus does not inspect credentials, remote identity or conversation content.' : event === 'UNSUPPORTED' ? 'You reported that sign-in did not complete inside Nodus. Your local drafts are preserved.' : 'Sign-out or expiry reported by you. Reconnect directly with the provider; local History is preserved.' }
     this.states.set(provider, result)
     if (event === 'UNSUPPORTED') this.active.view.setVisible(false)
     return result

@@ -14,12 +14,17 @@ export const conversationProviderAdapters: readonly ConversationProviderAdapter[
   supportsProviderNavigation: true, supportsReconnect: true, authenticationQualified: false,
   captureMethod: 'EXPLICIT_USER_PASTE',
 }))
+export interface ProviderLoginDiagnostic {
+  kind: 'NETWORK_FAILURE' | 'CERTIFICATE_FAILURE' | 'NAVIGATION_TIMEOUT' | 'ORIGIN_BLOCKED' | 'POPUP_BLOCKED' | 'RENDER_PROCESS_GONE'
+  stage: 'PROVIDER' | 'AUTHENTICATION' | 'IDENTITY_PROVIDER' | 'OTHER'
+  code: number | null
+}
 export interface ProviderGatewaySnapshot {
   provider: ProviderId; state: AuthGatewayState; page: 'CLOSED' | 'LOADING' | 'OPEN' | 'FAILED'
-  authentication: 'UNKNOWN' | 'USER_CONFIRMED'; remoteSessionId: null; restriction: string | null
+  authentication: 'UNKNOWN' | 'USER_CONFIRMED'; remoteSessionId: null; restriction: string | null; diagnostic?: ProviderLoginDiagnostic | null
 }
 export function gatewaySnapshot(provider: ProviderId): ProviderGatewaySnapshot {
-  return { provider, state: 'DISCONNECTED', page: 'CLOSED', authentication: 'UNKNOWN', remoteSessionId: null, restriction: 'Authentication and provider replies are not qualified. Google sign-in requires your browser; its session cannot be transferred here.' }
+  return { provider, state: 'DISCONNECTED', page: 'CLOSED', authentication: 'UNKNOWN', remoteSessionId: null, diagnostic: null, restriction: 'Integrated sign-in is not qualified. Complete sign-in on the official page inside Nodus.' }
 }
 /** Public page load and external browser launch never establish authentication. */
 export function transitionAuth(state: AuthGatewayState, event: 'CONNECT' | 'CONTINUE' | 'PAGE_LOADED' | 'EXTERNAL_REQUIRED' | 'FAIL' | 'EXPIRE' | 'DISCONNECT' | 'USER_SIGNED_IN' | 'USER_SIGNED_OUT' | 'UNSUPPORTED'): AuthGatewayState {

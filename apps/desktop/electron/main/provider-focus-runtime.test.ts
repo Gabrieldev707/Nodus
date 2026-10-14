@@ -33,6 +33,15 @@ const bounds = { x: 10, y: 10, width: 600, height: 300 }
 afterEach(() => { fixture.views.length = 0; fixture.nextLoad = undefined; vi.useRealTimers() })
 
 describe('Provider sign-in load failures', () => {
+  it('retains only category and code for private navigation failures and clears diagnostics on retry', async () => {
+    const runtime = new ProviderFocusRuntime()
+    runtime.connect('chatgpt'); await runtime.open('chatgpt', 'owner', window, bounds)
+    fixture.views[0]!.webContents.emit('did-fail-load', {}, -202, 'private-description', 'https://auth.openai.com/private-path?private_code=do-not-retain', true)
+    expect(runtime.snapshot('chatgpt').diagnostic).toEqual({ kind: 'CERTIFICATE_FAILURE', stage: 'AUTHENTICATION', code: -202 })
+    expect(JSON.stringify(runtime.snapshot('chatgpt'))).not.toMatch(/private-description|private-path|private_code|do-not-retain/)
+    expect(runtime.connect('chatgpt').diagnostic).toBeNull()
+    runtime.shutdown()
+  })
   it('drops human-confirmed auth when its surface is released, expired or restarted', async () => {
     const runtime = new ProviderFocusRuntime()
     runtime.connect('chatgpt'); await runtime.open('chatgpt', 'owner', window, bounds)
@@ -54,7 +63,7 @@ describe('Provider sign-in load failures', () => {
     expect(runtime.snapshot('chatgpt')).toMatchObject({ state: 'ERROR', page: 'FAILED', authentication: 'UNKNOWN' })
     runtime.bounds('owner', bounds)
     expect(view.visible).toBe(false)
-    expect(runtime.snapshot('chatgpt').restriction).toContain('browser')
+    expect(runtime.snapshot('chatgpt')).toMatchObject({ diagnostic: { kind: 'NETWORK_FAILURE', stage: 'AUTHENTICATION', code: -105 } })
     runtime.shutdown()
   })
   it('preserves the external-auth explanation when a denied OAuth redirect aborts loading', async () => {
@@ -67,7 +76,7 @@ describe('Provider sign-in load failures', () => {
     runtime.connect('chatgpt'); await runtime.open('chatgpt', 'owner', window, bounds)
     expect(prevented).toHaveBeenCalledOnce()
     expect(runtime.snapshot('chatgpt').state).toBe('EXTERNAL_AUTH_REQUIRED')
-    expect(runtime.snapshot('chatgpt').restriction).toContain('cannot authenticate')
+    expect(runtime.snapshot('chatgpt')).toMatchObject({ diagnostic: { kind: 'ORIGIN_BLOCKED', stage: 'IDENTITY_PROVIDER', code: null } })
     expect(fixture.views[0]!.visible).toBe(false)
     runtime.shutdown()
   })
