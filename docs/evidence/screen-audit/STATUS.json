@@ -1,0 +1,197 @@
+{
+  "date": "2026-10-14",
+  "status": "AUDIT_COMPLETE_WITH_OPEN_FINDINGS",
+  "scope": "Desktop UI, placeholders, provider/executor branding and navigational truthfulness",
+  "inventory": {
+    "tsxFiles": 77,
+    "controls": 579,
+    "placeholderSlots": 56,
+    "missingEditableTextHints": 0,
+    "missingTranslations": 0
+  },
+  "native": {
+    "qualification": "PASS_SYNTHETIC_SCOPE_WITH_CONFIRMED_PRODUCT_FINDING",
+    "areas": 25,
+    "captures": 78,
+    "consoleErrors": 0,
+    "mainFetchCalls": 0,
+    "externalBrowserLaunches": 0,
+    "modelRequests": 0,
+    "cliTaskRuns": 0,
+    "themes": [
+      "light",
+      "graphite",
+      "true-black"
+    ],
+    "widths": [
+      1320,
+      980,
+      720
+    ],
+    "coldRestart": "PASS",
+    "suiteDetails": [
+      {
+        "folder": "ui-v4",
+        "status": "PARTIAL",
+        "captures": 65
+      },
+      {
+        "folder": "ui-followup-v2",
+        "status": "PASS",
+        "captures": 6
+      },
+      {
+        "folder": "ui-review",
+        "status": "PASS",
+        "captures": 2
+      },
+      {
+        "folder": "ui-context",
+        "status": "PASS_FINDING_CONFIRMED",
+        "captures": 2
+      },
+      {
+        "folder": "ui-legacy",
+        "status": "PASS",
+        "captures": 3
+      }
+    ],
+    "harnessCorrection": "Main suite had one ambiguous Add to Handoff selector. Scoping to .history-entry qualified the pending subcase in ui-followup-v2. Early launch/temp-path and selector issues are harness/environment evidence, not product failures. CLI official-capture fixture was rejected as intended; only explicit supported imports were used."
+  },
+  "tests": {
+    "uniqueRelated": 48,
+    "failed": 0,
+    "finalLocalizationRerun": 13
+  },
+  "rendererTypecheck": "PASS",
+  "productionRendererBuild": "PASS_WITH_EXISTING_SIZE_ADVISORY",
+  "lint": "PASS",
+  "diffCheck": "PASS",
+  "freeze": {
+    "files": 498,
+    "mismatches": []
+  },
+  "dependenciesAdded": 0,
+  "git": {
+    "head": "c880c5db2f35113346f51e92da2279ee21c25472",
+    "upstreamAhead": 0,
+    "upstreamBehind": 0,
+    "newCommit": false,
+    "newPush": false,
+    "preexistingWorkPreserved": true
+  },
+  "pending": [
+    {
+      "id": "A01",
+      "priority": "P1",
+      "file": "apps/desktop/src/App.tsx",
+      "line": 115,
+      "title": "Usar na conversa não anexa a Source ao rascunho nativo",
+      "detail": "startConversation seleciona a Source no projeto e abre o bloco, mas não atualiza NativeConversation.draftSourceIds. O compositor envia somente outgoing.sourceIds (HybridConversation.tsx:177). Confirmado no pacote: fonte disponível/marcada e zero fontes no rascunho. Corrigir a ligação explícita preservando texto, anexos e versão do rascunho; não enviar mensagem automaticamente."
+    },
+    {
+      "id": "A02",
+      "priority": "P1",
+      "file": "apps/desktop/src/usage/OperationalUsage.tsx",
+      "line": 6,
+      "title": "Uso ainda não agrega tokens e mensagens nativas",
+      "detail": "Tokens são exibidos como desconhecidos fixamente. A coleta de conversas conta nós do Canvas (packages/core/src/application.ts:179), enquanto respostas nativas podem armazenar usage (native-conversation-service.ts:112). Agregar quando informado, distinguir desconhecido de zero e evitar duplicar contagens."
+    },
+    {
+      "id": "A03",
+      "priority": "P1",
+      "file": "apps/desktop/src/account/AccountAccessDialog.tsx",
+      "line": 18,
+      "title": "Conta Nodus online ainda depende de serviço de identidade",
+      "detail": "Sem serviço configurado, Google e envio por e-mail/código não funcionam; os botões continuam indisponíveis. O proprietário adiou essa configuração. Preparar o serviço antes de habilitar ações; Firebase foi a direção discutida, não uma integração já implementada."
+    },
+    {
+      "id": "A04",
+      "priority": "P1",
+      "file": "apps/desktop/src/conversation/ChatGPTAccountControls.tsx",
+      "line": 48,
+      "title": "Explicitar os limites compartilhados do ChatGPT · Conta",
+      "detail": "O login oficial não entrega o chat comum do site com um saldo independente. O uso de plano em aplicativos conta no uso ChatGPT Work/Codex, conforme documentação oficial consultada em 2026-10-14. A interface deve explicar isso antes do envio e a tela Uso precisa distinguir conta, API e CLI. Nenhuma economia de crédito foi prometida ou implementada nesta auditoria."
+    },
+    {
+      "id": "A05",
+      "priority": "P1 antes de habilitar contas online",
+      "file": "packages/persistence/src/database.ts",
+      "line": 5,
+      "title": "Completar o modelo de proteção de dados locais e contas",
+      "detail": "SQLite possui WAL, synchronous FULL e chaves estrangeiras; não foi encontrada criptografia da base pelo aplicativo. Credenciais ChatGPT usam safeStorage em arquivo separado. Isso não caracteriza falha de integridade do SQLite. Definir proteção em repouso, isolamento entre identidades, backups e ciclo de sessão antes de habilitar contas online. Esta auditoria de UX não certifica a segurança do produto."
+    },
+    {
+      "id": "A06",
+      "priority": "P2",
+      "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+      "line": 50,
+      "title": "Qualificar Claude e Gemini WEB com sessões humanas reais",
+      "detail": "Os controles existem; compatibilidade de autenticação, sessão durável e resposta real não foram verificadas aqui. A API depende de configuração separada. Browser externo continua reservado à autenticação oficial do fluxo que a suporta, sem conversa externa e cópia obrigatória."
+    },
+    {
+      "id": "A07",
+      "priority": "P2",
+      "file": "apps/desktop/src/execution/TerminalWorkspace.tsx",
+      "line": 149,
+      "title": "Continuação Claude Code não é suportada pelo adaptador atual",
+      "detail": "A interface bloqueia o follow-up e solicita nova sessão. Além disso, Claude Code foi apresentado como indisponível no ambiente sintético. Instalação/autenticação e continuação real precisam de qualificação própria; logo não indica disponibilidade."
+    },
+    {
+      "id": "A08",
+      "priority": "P2",
+      "file": "apps/desktop/src/canvas/CanvasAgentPicker.tsx",
+      "line": 33,
+      "title": "Bloco API ainda é conversa nativa, não agente com ferramentas",
+      "detail": "A própria interface declara a limitação. Não existe aqui um runtime autônomo com ferramentas de CLI para o bloco API. Decidir esse comportamento antes de apresentá-lo como equivalente a Codex/Claude Code."
+    },
+    {
+      "id": "A09",
+      "priority": "P2",
+      "file": "apps/desktop/src/library/ConnectionsView.tsx",
+      "line": 16,
+      "title": "Integrações externas ainda indisponíveis",
+      "detail": "Drive, Calendar, Gmail e pesquisa web exibem não implementado. Login de conta não ativa esses conectores. GitHub tem fluxo próprio e não foi autenticado nesta passagem."
+    },
+    {
+      "id": "A10",
+      "priority": "P2",
+      "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+      "line": 124,
+      "title": "Inspector não oferece atribuições de executor/perfil neste snapshot",
+      "detail": "O painel informa a restrição; configurar o agente e revisar a tarefa continuam em seus controles próprios. Consolidar o acesso de forma clara sem sugerir que abrir o Inspector executa algo."
+    },
+    {
+      "id": "A11",
+      "priority": "P2",
+      "file": "apps/desktop/src/conversation/HybridConversation.tsx",
+      "line": 241,
+      "title": "Menu aberto dos selects ainda segue o controle nativo do sistema",
+      "detail": "Há logos SVG junto aos campos e identidades selecionadas, com texto acessível. As opções de select nativo continuam em texto. Para ícones em cada opção e estética macOS também no popup, criar um seletor acessível compartilhado e validar teclado/foco/Escape; isso não foi refeito nesta auditoria."
+    },
+    {
+      "id": "A12",
+      "priority": "P2",
+      "file": "apps/desktop/src/conversation/HybridConversation.tsx",
+      "line": 232,
+      "title": "Blocos antigos pequenos continuam na apresentação compacta",
+      "detail": "Tamanhos novos e criação via Histórico estão corrigidos. Nós já salvos não foram redimensionados nem reposicionados. Oferecer prévia de tamanhos recomendados; não migrar o Canvas do proprietário silenciosamente."
+    },
+    {
+      "id": "A13",
+      "priority": "P3",
+      "file": "apps/desktop/src/App.tsx",
+      "line": 1,
+      "title": "Separar o bundle inicial do renderer",
+      "detail": "Vite reporta chunk principal de aproximadamente 1,33 MB minificado / 397 KB gzip; build passou com aviso de tamanho. Identificar rotas pesadas e carregar por demanda em uma passagem de performance."
+    },
+    {
+      "id": "A14",
+      "priority": "P2",
+      "file": "apps/desktop/src/execution/AgentSessionsPanel.tsx",
+      "line": 8,
+      "title": "CTA de agentes fica excessivamente grande em Ambiente",
+      "detail": "Na captura 25-environment, o botão de entrada ocupa uma célula inteira da grade, aproximadamente 314×244 px. Ajustar a disposição/alinhamento desse atalho e a grade de fatos; a navegação funciona, mas a hierarquia visual fica desequilibrada."
+    }
+  ]
+}
