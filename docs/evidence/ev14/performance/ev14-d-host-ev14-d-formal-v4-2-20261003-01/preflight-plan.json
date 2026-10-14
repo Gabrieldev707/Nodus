@@ -1,0 +1,31 @@
+{
+    "campaignId":  "ev14-d-host-ev14-d-formal-v4-2-20261003-01",
+    "EVIDENCE_PURPOSE":  "FORMAL",
+    "CLASSIFICATION":  "FORMAL_HOST_GATE",
+    "protocol":  "EV14-PERFORMANCE-V1; EV13-E BENCHMARK_PROTOCOL stability gate",
+    "expectedSamples":  2,
+    "minimumSampleSeparationSeconds":  20,
+    "processCpuIntervalSeconds":  3,
+    "processClassifierPattern":  "^(chrome|msedge|firefox|brave|opera|code|code - insiders|cursor|codex|chatgpt|node|electron|dllhost|pwsh|powershell)$",
+    "collectorPidExcludedFromUnrelatedCpu":  12332,
+    "processExitOrStartPolicy":  "BLOCKED_BY_METHOD; no incomplete process CPU aggregate promoted",
+    "gpuUnavailablePolicy":  "UNAVAILABLE; no fabricated zero",
+    "limits":  {
+                   "totalCpuMaxPercent":  20,
+                   "freePhysicalMemoryMinMiB":  2048,
+                   "singleUnrelatedCpuMaxPercent":  5,
+                   "combinedUnrelatedCpuMaxPercent":  15,
+                   "gpuEngineMaxPercentWhenAvailable":  10
+               },
+    "sourceHead":  "267f0595dc793136702bd5bc40308144cf107d56",
+    "collectorSha256":  "760ac465ced64f2a9e841c55f9689f1e51f8211e52a4f2c54fd079a04922c15f",
+    "policySha256":  "27506141cd393830b5dd22646df9b642575dcaf19b9bafca10ca70541ff49d8b",
+    "createdAt":  "2026-10-03T19:58:52.8143277-03:00",
+    "FORMAL_SERIES_ID":  "ev14-d-formal-v4-2-20261003-01",
+    "HOST_ID":  "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+    "HOST_METADATA_DIGEST":  "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+    "TOOLING_MANIFEST_HASH":  "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+    "HEAD_COMMIT":  "267f0595dc793136702bd5bc40308144cf107d56",
+    "BOUND_AT":  "2026-10-03T22:58:46.863Z",
+    "BINDING_VERSION":  "EV14-HOST-BINDING-1"
+}

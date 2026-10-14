@@ -1,0 +1,574 @@
+{
+  "FORMAL_SERIES_ID": "ev14-d-formal-v4-3-20261003-01",
+  "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+  "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+  "TOOLING_MANIFEST_HASH": "c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1",
+  "HEAD_COMMIT": "fe7c06668f38a0e4cbef67e85a98333e88803aaa",
+  "BOUND_AT": "2026-10-04T02:43:11.097Z",
+  "BINDING_VERSION": "EV14-HOST-BINDING-1",
+  "RECORD_CLASS": "CURRENT_FORMAL_RECORD",
+  "EVIDENCE_PURPOSE": "FORMAL_ACCEPTANCE",
+  "CLASSIFICATION": "FORMAL_ACCEPTANCE",
+  "SERIES_ID": "ev14-d-formal-v4-3-20261003-01",
+  "TEST_ID": "HOST_GATE",
+  "CONTRACT_ID": "EV13-E-HOST",
+  "CELL_OR_SEGMENT_ID": "series",
+  "WORKLOAD": "N/A",
+  "INTERACTION": "HOST_GATE",
+  "EVIDENCE_LANE": "HOST",
+  "HOST_GATE": "FAIL",
+  "VALIDITY": "VALID",
+  "MEASUREMENT": {
+    "FORMAL_SERIES_ID": "ev14-d-formal-v4-3-20261003-01",
+    "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+    "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+    "TOOLING_MANIFEST_HASH": "c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1",
+    "HEAD_COMMIT": "fe7c06668f38a0e4cbef67e85a98333e88803aaa",
+    "BOUND_AT": "2026-10-04T02:43:11.097Z",
+    "BINDING_VERSION": "EV14-HOST-BINDING-1",
+    "status": "FAIL",
+    "exitCode": 0,
+    "output": "C:\\Users\\dluxa\\Documents\\Codex\\Nodus\\docs\\evidence\\ev14\\performance\\ev14-d-host-ev14-d-formal-v4-3-20261003-01",
+    "summary": {
+      "campaignId": "ev14-d-host-ev14-d-formal-v4-3-20261003-01",
+      "EVIDENCE_PURPOSE": "FORMAL",
+      "CLASSIFICATION": "FORMAL_HOST_GATE",
+      "status": "FORMAL_HOST_GATE_FAIL",
+      "collectorWorks": false,
+      "hostEnvironmentCurrentlyEligible": false,
+      "samplesCollected": 1,
+      "sampleIds": [
+        1
+      ],
+      "formalPerformanceAttempts": 0,
+      "FORMAL_SERIES_ID": "ev14-d-formal-v4-3-20261003-01",
+      "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+      "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+      "TOOLING_MANIFEST_HASH": "c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1",
+      "HEAD_COMMIT": "fe7c06668f38a0e4cbef67e85a98333e88803aaa",
+      "BOUND_AT": "2026-10-04T02:43:11.097Z",
+      "BINDING_VERSION": "EV14-HOST-BINDING-1"
+    },
+    "samples": [
+      {
+        "campaignId": "ev14-d-host-ev14-d-formal-v4-3-20261003-01",
+        "sampleId": 1,
+        "EVIDENCE_PURPOSE": "FORMAL",
+        "CLASSIFICATION": "FORMAL_HOST_GATE",
+        "capturedAt": "2026-10-03T23:43:24.0895763-03:00",
+        "totalCpu": 58,
+        "freeMiB": 861.617188,
+        "gpuMax": 1.2421598858145844,
+        "gpuStatus": "AVAILABLE",
+        "largestUnrelatedProcessCpu": 0.908633,
+        "combinedUnrelatedProcessCpu": 2.46629,
+        "classifiedProcessCount": 34,
+        "processIssues": [],
+        "churnProvenance": [],
+        "processClassification": [
+          {
+            "id": 1700,
+            "name": "msedge",
+            "startTicks": 639266661429451800,
+            "status": "STABLE"
+          },
+          {
+            "id": 1852,
+            "name": "node",
+            "startTicks": 639266649005945600,
+            "status": "STABLE"
+          },
+          {
+            "id": 3328,
+            "name": "dllhost",
+            "startTicks": 639266570443446400,
+            "status": "STABLE"
+          },
+          {
+            "id": 4632,
+            "name": "msedge",
+            "startTicks": 639266659800359800,
+            "status": "STABLE"
+          },
+          {
+            "id": 7700,
+            "name": "ChatGPT",
+            "startTicks": 639266639069734500,
+            "status": "STABLE"
+          },
+          {
+            "id": 7752,
+            "name": "dllhost",
+            "startTicks": 639266570466507300,
+            "status": "STABLE"
+          },
+          {
+            "id": 8052,
+            "name": "msedge",
+            "startTicks": 639266565071758800,
+            "status": "STABLE"
+          },
+          {
+            "id": 8148,
+            "name": "msedge",
+            "startTicks": 639266661429539200,
+            "status": "STABLE"
+          },
+          {
+            "id": 9352,
+            "name": "node",
+            "startTicks": 639266677766277000,
+            "status": "STABLE"
+          },
+          {
+            "id": 10256,
+            "name": "msedge",
+            "startTicks": 639266576802666500,
+            "status": "STABLE"
+          },
+          {
+            "id": 11164,
+            "name": "ChatGPT",
+            "startTicks": 639266639072364900,
+            "status": "STABLE"
+          },
+          {
+            "id": 11592,
+            "name": "ChatGPT",
+            "startTicks": 639266648684538400,
+            "status": "STABLE"
+          },
+          {
+            "id": 12560,
+            "name": "ChatGPT",
+            "startTicks": 639266639093639700,
+            "status": "STABLE"
+          },
+          {
+            "id": 12920,
+            "name": "node",
+            "startTicks": 639266576125746400,
+            "status": "STABLE"
+          },
+          {
+            "id": 13468,
+            "name": "ChatGPT",
+            "startTicks": 639266639073241200,
+            "status": "STABLE"
+          },
+          {
+            "id": 13560,
+            "name": "codex",
+            "startTicks": 639266639519355600,
+            "status": "STABLE"
+          },
+          {
+            "id": 13732,
+            "name": "msedge",
+            "startTicks": 639266564468251400,
+            "status": "STABLE"
+          },
+          {
+            "id": 13768,
+            "name": "msedge",
+            "startTicks": 639266564469248300,
+            "status": "STABLE"
+          },
+          {
+            "id": 13784,
+            "name": "codex",
+            "startTicks": 639266648702410200,
+            "status": "STABLE"
+          },
+          {
+            "id": 13944,
+            "name": "msedge",
+            "startTicks": 639266564470299500,
+            "status": "STABLE"
+          },
+          {
+            "id": 13952,
+            "name": "msedge",
+            "startTicks": 639266564470344600,
+            "status": "STABLE"
+          },
+          {
+            "id": 14020,
+            "name": "msedge",
+            "startTicks": 639266564471365500,
+            "status": "STABLE"
+          },
+          {
+            "id": 14152,
+            "name": "msedge",
+            "startTicks": 639266564472351100,
+            "status": "STABLE"
+          },
+          {
+            "id": 15976,
+            "name": "pwsh",
+            "startTicks": 639266677736272100,
+            "status": "STABLE"
+          },
+          {
+            "id": 16452,
+            "name": "ChatGPT",
+            "startTicks": 639266648802874800,
+            "status": "STABLE"
+          },
+          {
+            "id": 16480,
+            "name": "node",
+            "startTicks": 639266649007428700,
+            "status": "STABLE"
+          },
+          {
+            "id": 16632,
+            "name": "ChatGPT",
+            "startTicks": 639266639516010600,
+            "status": "STABLE"
+          },
+          {
+            "id": 17176,
+            "name": "ChatGPT",
+            "startTicks": 639266639091034000,
+            "status": "STABLE"
+          },
+          {
+            "id": 17548,
+            "name": "msedge",
+            "startTicks": 639266579722576300,
+            "status": "STABLE"
+          },
+          {
+            "id": 17780,
+            "name": "ChatGPT",
+            "startTicks": 639266639092990300,
+            "status": "STABLE"
+          },
+          {
+            "id": 18032,
+            "name": "node",
+            "startTicks": 639266649007482400,
+            "status": "STABLE"
+          },
+          {
+            "id": 18456,
+            "name": "node",
+            "startTicks": 639266635871723500,
+            "status": "STABLE"
+          },
+          {
+            "id": 18568,
+            "name": "msedge",
+            "startTicks": 639266639040243600,
+            "status": "STABLE"
+          },
+          {
+            "id": 19588,
+            "name": "ChatGPT",
+            "startTicks": 639266648718246900,
+            "status": "STABLE"
+          }
+        ],
+        "concurrentBuildTestProfiler": "NONE",
+        "concurrentProcessIdsAndNames": [],
+        "result": "FAIL",
+        "SAMPLE_VALIDITY": "VALID",
+        "reasons": [
+          "TOTAL_CPU_ABOVE_20",
+          "FREE_MEMORY_BELOW_2048_MIB"
+        ],
+        "FORMAL_SERIES_ID": "ev14-d-formal-v4-3-20261003-01",
+        "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+        "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+        "TOOLING_MANIFEST_HASH": "c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1",
+        "HEAD_COMMIT": "fe7c06668f38a0e4cbef67e85a98333e88803aaa",
+        "BOUND_AT": "2026-10-04T02:43:11.097Z",
+        "BINDING_VERSION": "EV14-HOST-BINDING-1"
+      }
+    ],
+    "collectorStdout": "{\"campaignId\":\"ev14-d-host-ev14-d-formal-v4-3-20261003-01\",\"EVIDENCE_PURPOSE\":\"FORMAL\",\"CLASSIFICATION\":\"FORMAL_HOST_GATE\",\"status\":\"FORMAL_HOST_GATE_FAIL\",\"collectorWorks\":false,\"hostEnvironmentCurrentlyEligible\":false,\"samplesCollected\":1,\"sampleIds\":[1],\"formalPerformanceAttempts\":0,\"FORMAL_SERIES_ID\":\"ev14-d-formal-v4-3-20261003-01\",\"HOST_ID\":\"ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e\",\"HOST_METADATA_DIGEST\":\"2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5\",\"TOOLING_MANIFEST_HASH\":\"c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1\",\"HEAD_COMMIT\":\"fe7c06668f38a0e4cbef67e85a98333e88803aaa\",\"BOUND_AT\":\"2026-10-04T02:43:11.097Z\",\"BINDING_VERSION\":\"EV14-HOST-BINDING-1\"}"
+  },
+  "THRESHOLD": "N/A",
+  "RESULT": "FAIL",
+  "STATE_ASSERTION": "N/A",
+  "CLEANUP_STATUS": "NOT_STARTED",
+  "TIMESTAMP": "2026-10-04T02:43:24.207Z",
+  "OUTPUT_LOCATION": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json",
+  "EVENT": {
+    "kind": "HOST_GATE",
+    "gate": {
+      "FORMAL_SERIES_ID": "ev14-d-formal-v4-3-20261003-01",
+      "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+      "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+      "TOOLING_MANIFEST_HASH": "c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1",
+      "HEAD_COMMIT": "fe7c06668f38a0e4cbef67e85a98333e88803aaa",
+      "BOUND_AT": "2026-10-04T02:43:11.097Z",
+      "BINDING_VERSION": "EV14-HOST-BINDING-1",
+      "status": "FAIL",
+      "exitCode": 0,
+      "output": "C:\\Users\\dluxa\\Documents\\Codex\\Nodus\\docs\\evidence\\ev14\\performance\\ev14-d-host-ev14-d-formal-v4-3-20261003-01",
+      "summary": {
+        "campaignId": "ev14-d-host-ev14-d-formal-v4-3-20261003-01",
+        "EVIDENCE_PURPOSE": "FORMAL",
+        "CLASSIFICATION": "FORMAL_HOST_GATE",
+        "status": "FORMAL_HOST_GATE_FAIL",
+        "collectorWorks": false,
+        "hostEnvironmentCurrentlyEligible": false,
+        "samplesCollected": 1,
+        "sampleIds": [
+          1
+        ],
+        "formalPerformanceAttempts": 0,
+        "FORMAL_SERIES_ID": "ev14-d-formal-v4-3-20261003-01",
+        "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+        "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+        "TOOLING_MANIFEST_HASH": "c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1",
+        "HEAD_COMMIT": "fe7c06668f38a0e4cbef67e85a98333e88803aaa",
+        "BOUND_AT": "2026-10-04T02:43:11.097Z",
+        "BINDING_VERSION": "EV14-HOST-BINDING-1"
+      },
+      "samples": [
+        {
+          "campaignId": "ev14-d-host-ev14-d-formal-v4-3-20261003-01",
+          "sampleId": 1,
+          "EVIDENCE_PURPOSE": "FORMAL",
+          "CLASSIFICATION": "FORMAL_HOST_GATE",
+          "capturedAt": "2026-10-03T23:43:24.0895763-03:00",
+          "totalCpu": 58,
+          "freeMiB": 861.617188,
+          "gpuMax": 1.2421598858145844,
+          "gpuStatus": "AVAILABLE",
+          "largestUnrelatedProcessCpu": 0.908633,
+          "combinedUnrelatedProcessCpu": 2.46629,
+          "classifiedProcessCount": 34,
+          "processIssues": [],
+          "churnProvenance": [],
+          "processClassification": [
+            {
+              "id": 1700,
+              "name": "msedge",
+              "startTicks": 639266661429451800,
+              "status": "STABLE"
+            },
+            {
+              "id": 1852,
+              "name": "node",
+              "startTicks": 639266649005945600,
+              "status": "STABLE"
+            },
+            {
+              "id": 3328,
+              "name": "dllhost",
+              "startTicks": 639266570443446400,
+              "status": "STABLE"
+            },
+            {
+              "id": 4632,
+              "name": "msedge",
+              "startTicks": 639266659800359800,
+              "status": "STABLE"
+            },
+            {
+              "id": 7700,
+              "name": "ChatGPT",
+              "startTicks": 639266639069734500,
+              "status": "STABLE"
+            },
+            {
+              "id": 7752,
+              "name": "dllhost",
+              "startTicks": 639266570466507300,
+              "status": "STABLE"
+            },
+            {
+              "id": 8052,
+              "name": "msedge",
+              "startTicks": 639266565071758800,
+              "status": "STABLE"
+            },
+            {
+              "id": 8148,
+              "name": "msedge",
+              "startTicks": 639266661429539200,
+              "status": "STABLE"
+            },
+            {
+              "id": 9352,
+              "name": "node",
+              "startTicks": 639266677766277000,
+              "status": "STABLE"
+            },
+            {
+              "id": 10256,
+              "name": "msedge",
+              "startTicks": 639266576802666500,
+              "status": "STABLE"
+            },
+            {
+              "id": 11164,
+              "name": "ChatGPT",
+              "startTicks": 639266639072364900,
+              "status": "STABLE"
+            },
+            {
+              "id": 11592,
+              "name": "ChatGPT",
+              "startTicks": 639266648684538400,
+              "status": "STABLE"
+            },
+            {
+              "id": 12560,
+              "name": "ChatGPT",
+              "startTicks": 639266639093639700,
+              "status": "STABLE"
+            },
+            {
+              "id": 12920,
+              "name": "node",
+              "startTicks": 639266576125746400,
+              "status": "STABLE"
+            },
+            {
+              "id": 13468,
+              "name": "ChatGPT",
+              "startTicks": 639266639073241200,
+              "status": "STABLE"
+            },
+            {
+              "id": 13560,
+              "name": "codex",
+              "startTicks": 639266639519355600,
+              "status": "STABLE"
+            },
+            {
+              "id": 13732,
+              "name": "msedge",
+              "startTicks": 639266564468251400,
+              "status": "STABLE"
+            },
+            {
+              "id": 13768,
+              "name": "msedge",
+              "startTicks": 639266564469248300,
+              "status": "STABLE"
+            },
+            {
+              "id": 13784,
+              "name": "codex",
+              "startTicks": 639266648702410200,
+              "status": "STABLE"
+            },
+            {
+              "id": 13944,
+              "name": "msedge",
+              "startTicks": 639266564470299500,
+              "status": "STABLE"
+            },
+            {
+              "id": 13952,
+              "name": "msedge",
+              "startTicks": 639266564470344600,
+              "status": "STABLE"
+            },
+            {
+              "id": 14020,
+              "name": "msedge",
+              "startTicks": 639266564471365500,
+              "status": "STABLE"
+            },
+            {
+              "id": 14152,
+              "name": "msedge",
+              "startTicks": 639266564472351100,
+              "status": "STABLE"
+            },
+            {
+              "id": 15976,
+              "name": "pwsh",
+              "startTicks": 639266677736272100,
+              "status": "STABLE"
+            },
+            {
+              "id": 16452,
+              "name": "ChatGPT",
+              "startTicks": 639266648802874800,
+              "status": "STABLE"
+            },
+            {
+              "id": 16480,
+              "name": "node",
+              "startTicks": 639266649007428700,
+              "status": "STABLE"
+            },
+            {
+              "id": 16632,
+              "name": "ChatGPT",
+              "startTicks": 639266639516010600,
+              "status": "STABLE"
+            },
+            {
+              "id": 17176,
+              "name": "ChatGPT",
+              "startTicks": 639266639091034000,
+              "status": "STABLE"
+            },
+            {
+              "id": 17548,
+              "name": "msedge",
+              "startTicks": 639266579722576300,
+              "status": "STABLE"
+            },
+            {
+              "id": 17780,
+              "name": "ChatGPT",
+              "startTicks": 639266639092990300,
+              "status": "STABLE"
+            },
+            {
+              "id": 18032,
+              "name": "node",
+              "startTicks": 639266649007482400,
+              "status": "STABLE"
+            },
+            {
+              "id": 18456,
+              "name": "node",
+              "startTicks": 639266635871723500,
+              "status": "STABLE"
+            },
+            {
+              "id": 18568,
+              "name": "msedge",
+              "startTicks": 639266639040243600,
+              "status": "STABLE"
+            },
+            {
+              "id": 19588,
+              "name": "ChatGPT",
+              "startTicks": 639266648718246900,
+              "status": "STABLE"
+            }
+          ],
+          "concurrentBuildTestProfiler": "NONE",
+          "concurrentProcessIdsAndNames": [],
+          "result": "FAIL",
+          "SAMPLE_VALIDITY": "VALID",
+          "reasons": [
+            "TOTAL_CPU_ABOVE_20",
+            "FREE_MEMORY_BELOW_2048_MIB"
+          ],
+          "FORMAL_SERIES_ID": "ev14-d-formal-v4-3-20261003-01",
+          "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+          "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+          "TOOLING_MANIFEST_HASH": "c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1",
+          "HEAD_COMMIT": "fe7c06668f38a0e4cbef67e85a98333e88803aaa",
+          "BOUND_AT": "2026-10-04T02:43:11.097Z",
+          "BINDING_VERSION": "EV14-HOST-BINDING-1"
+        }
+      ],
+      "collectorStdout": "{\"campaignId\":\"ev14-d-host-ev14-d-formal-v4-3-20261003-01\",\"EVIDENCE_PURPOSE\":\"FORMAL\",\"CLASSIFICATION\":\"FORMAL_HOST_GATE\",\"status\":\"FORMAL_HOST_GATE_FAIL\",\"collectorWorks\":false,\"hostEnvironmentCurrentlyEligible\":false,\"samplesCollected\":1,\"sampleIds\":[1],\"formalPerformanceAttempts\":0,\"FORMAL_SERIES_ID\":\"ev14-d-formal-v4-3-20261003-01\",\"HOST_ID\":\"ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e\",\"HOST_METADATA_DIGEST\":\"2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5\",\"TOOLING_MANIFEST_HASH\":\"c674b638ea9275bb88675e91b2bfa34df15f74974a3d5a4e0f4b5c42d9bdf9e1\",\"HEAD_COMMIT\":\"fe7c06668f38a0e4cbef67e85a98333e88803aaa\",\"BOUND_AT\":\"2026-10-04T02:43:11.097Z\",\"BINDING_VERSION\":\"EV14-HOST-BINDING-1\"}"
+    }
+  }
+}
