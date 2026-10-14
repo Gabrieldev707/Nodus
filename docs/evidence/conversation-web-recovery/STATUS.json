@@ -1,0 +1,62 @@
+{
+  "status": "REAL_LOGIN_CONFIRMED_PRESENTATION_POLISH_VALIDATED",
+  "visual": "AWAITING_HUMAN_REVIEW",
+  "request": "Browser only for official authentication; native conversation inside Nodus; no external chat/paste workflow",
+  "authentication": "OFFICIAL_SIGN_IN_WITH_CHATGPT_OAUTH_PKCE_OIDC_LOOPBACK",
+  "realLogin": "CONFIRMED_BY_OWNER_AND_SUCCESS_SCREENSHOT",
+  "realInference": "NOT_QUALIFIED",
+  "qualificationScope": "New ChatGPT account native provider, distinct from the former embedded WEB route",
+  "tests": {
+    "passed": 829,
+    "failed": 0,
+    "files": 178
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "ui": {
+    "method": "REAL_PACKAGED_UI_WITH_SYNTHETIC_OAUTH_AND_RESPONSE_FIXTURES",
+    "authentication": "NOT_REAL_ACCOUNT_QUALIFICATION",
+    "actions": [
+      "Browser authorization starts only on explicit Continue, cancellation restores gate, zero inference",
+      "Validated synthetic callback returns to native composer; explicit permission-gated send renders a synthetic reply",
+      "Canonical assistant Source still captured explicitly",
+      "Encrypted account, model, local history and unsent draft survive restart",
+      "Polished select keyboard focus, compact account bar and static callback light/dark/mobile presentation checked"
+    ],
+    "status": "PASS_POLISH_FIXTURE_UI"
+  },
+  "placeholders": {
+    "editableWithPlaceholder": 53,
+    "readOnlyTranscriptExcluded": 1
+  },
+  "freeze": {
+    "checked": 498,
+    "mismatches": 0
+  },
+  "EV16": "NOT_STARTED",
+  "newCommit": null,
+  "pushed": false,
+  "realLoginEvidence": "Owner statement and supplied success/connected-account screenshots, 2026-10-14; private images not copied",
+  "polish": {
+    "focusedTestsPassed": 12,
+    "focusedTestsFailed": 0,
+    "build": "PASS",
+    "lint": "PASS",
+    "controls": "SHARED_MACOS_INSPIRED_CHROME_AND_KEYBOARD_FOCUS",
+    "placeholders": "53_EDITABLE_FIELDS_REVIEWED",
+    "logo": "EXISTING_NODUS_ARTWORK_IN_OWN_CONNECTION_AND_CALLBACK_SCREENS",
+    "hostedOpenAILogo": "NO_DOCUMENTED_DYNAMIC_REGISTRATION_LOGO_PARAMETER",
+    "compactFixtureWidth": 720,
+    "callbackFixtureWidth": 360,
+    "normalProfileRestart": {
+      "method": "NATIVE_WINDOW_ACCESSIBILITY_BOOLEAN_CHECK_NO_PRIVATE_OUTPUT",
+      "focusOpened": true,
+      "accountControlsVisible": true,
+      "modelControlVisible": true,
+      "signInRequired": false,
+      "newInferenceTriggered": false
+    }
+  }
+}
