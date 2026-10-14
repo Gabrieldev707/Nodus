@@ -23,3 +23,4 @@ export * from './builder-intelligence.js'
 export * from './execution-workspace.js'
 
 export * from './native-conversation.js'
+export * from './canvas-agent.js'

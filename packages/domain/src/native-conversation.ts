@@ -1,5 +1,5 @@
 import { z } from 'zod';
-export const nativeProviderSchema = z.enum(['LOCAL', 'OPENAI', 'ANTHROPIC', 'GEMINI']);
+export const nativeProviderSchema = z.enum(['LOCAL', 'OPENAI', 'ANTHROPIC', 'GEMINI', 'CHATGPT']);
 export type NativeProvider = z.infer<typeof nativeProviderSchema>;
 const uuid = z.uuid(), timestamp = z.iso.datetime(), digest = z.string().regex(/^[a-f0-9]{64}$/u);
 export const conversationAttachmentSchema = z.object({ name: z.string().min(1).max(160), text: z.string().max(65536) }).strict();
@@ -30,7 +30,7 @@ export const nativeScopeSchema = z.object({ projectId: uuid, nodeId: uuid }).str
 export const nativeCreateSchema = nativeScopeSchema.extend({ provider: nativeProviderSchema, title: z.string().max(100).optional() }).strict();
 export const nativeThreadScopeSchema = nativeScopeSchema.extend({ conversationId: uuid }).strict();
 export const nativeSendSchema = nativeThreadScopeSchema.extend({ requestId: uuid, text: z.string().trim().min(1).max(32768), sourceIds: z.array(uuid).max(50).refine(ids => new Set(ids).size === ids.length), includeHistory: z.boolean(), attachments: z.array(conversationAttachmentSchema).max(4) }).strict();
-export const nativeConfigSchema = nativeScopeSchema.extend({ provider: z.enum(['OPENAI', 'ANTHROPIC', 'GEMINI']), model: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/u), secret: z.string().min(1).max(8192).optional() }).strict();
+export const nativeConfigSchema = nativeScopeSchema.extend({ provider: z.enum(['OPENAI', 'ANTHROPIC', 'GEMINI', 'CHATGPT']), model: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/u), secret: z.string().min(1).max(8192).optional() }).strict().refine(value => value.provider !== 'CHATGPT' || value.secret === undefined, 'ChatGPT account sign-in does not accept an API key');
 export const nativeDraftSchema = nativeThreadScopeSchema.extend({ draft: z.string().max(32768), attachments: z.array(conversationAttachmentSchema).max(4).default([]), sourceIds: z.array(uuid).max(50).default([]), expectedVersion: z.number().int().nonnegative() }).strict();
 export const nativeMessagesSchema = nativeThreadScopeSchema.extend({ before: z.number().int().nonnegative().optional(), limit: z.number().int().min(1).max(50).default(50) }).strict();
 export const nativeSourceSchema = nativeThreadScopeSchema.extend({ messageId: uuid, start: z.number().int().nonnegative(), end: z.number().int().positive() }).strict();
