@@ -1,3 +1,8 @@
+import { IdentityGlyph } from '../appearance/IdentityLabel.js'
+import { NodeTypeIcon } from '../icons.js'
+import { CanvasAgentSetup } from './CanvasAgentSetup.js'
+import { CanvasAgentSurface } from './CanvasAgentSurface.js'
+import { CanvasNoteSurface } from './CanvasNoteSurface.js'
 import {HybridConversation} from '../conversation/HybridConversation.js'
 import { useContext } from 'react'
 import { CanvasVisibility } from './CanvasVisibility.js'
@@ -10,13 +15,13 @@ import { enumLabel, productLabel } from '../i18n/i18n.js'
 import { ConversationArchiveCapture } from '../history/CaptureControls.js'
 import type { Terminal as XtermTerminalInstance } from '@xterm/xterm'
 import '@xterm/xterm/css/xterm.css'
-import type { BrowserObservation, BrowserSession, Diagram, Handoff, Note, TerminalSession, WorkspaceEntry } from '@nodus/domain'
+import type { BrowserObservation, BrowserSession, Diagram, Handoff, TerminalSession, WorkspaceEntry } from '@nodus/domain'
 import { File, Folder, Globe2, MessageSquareText, Network, NotebookPen, Plus, SlidersHorizontal, SquareTerminal } from 'lucide-react'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { tabKeyIndex } from '../accessibility/keyboard.js'
 
 import type { NodusNodeData, OperationalStatus } from './canvas-model.js'
-import { configurationText, nodeTabs, previewDiagram, previewFiles, previewNote, terminalDimensions } from './node-visual-model.js'
+import { configurationText, nodeTabs, previewDiagram, previewFiles, terminalDimensions } from './node-visual-model.js'
 import { ProviderSurfaceControls } from './ProviderSurfaceControls.js'
 import { ProviderFocusControls } from './ProviderFocusControls.js'
 import { useDiagramFocus } from '../diagram/DiagramFocusContext.js'
@@ -31,7 +36,7 @@ import { ConversationRunMessage } from './ConversationRunMessage.js'
 import { SendToAgent } from './SendToAgent.js'
 
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
-interface Props { readonly id: string; readonly data: NodusNodeData; readonly destinations: readonly NodeDestination[]; readonly selected: boolean; readonly status: OperationalStatus; readonly nodeSize?: {width:number;height:number}; readonly variant?: 'node' | 'focus' }
+interface Props { readonly id: string; readonly data: NodusNodeData; readonly destinations: readonly NodeDestination[]; readonly selected: boolean; readonly status: OperationalStatus; readonly nodeSize?: {width:number;height:number}; readonly variant?: 'node' | 'focus'; readonly conversationNavigation?: ReactNode; readonly conversationControls?: ReactNode }
 
 function Tabs({ type, active, onChange, prefix }: { type: NodusNodeData['nodeType']; active: string; onChange: (value: string) => void; prefix: string }) {
   useLocale()
@@ -40,7 +45,7 @@ function Tabs({ type, active, onChange, prefix }: { type: NodusNodeData['nodeTyp
     {values.map((value, index) => <Button variant="ghost" id={`${prefix}-tab-${index}`} aria-controls={`${prefix}-panel`} aria-selected={value === active} className="nodrag nopan" key={value} onClick={(event) => { event.stopPropagation(); onChange(value) }} onKeyDown={event => {
       const next = tabKeyIndex(event.key, index, values.length)
       if (next === null) return; event.preventDefault(); event.stopPropagation(); onChange(values[next]!); (event.currentTarget.parentElement?.children[next] as HTMLElement | undefined)?.focus()
-    }} role="tab" tabIndex={value === active ? 0 : -1} type="button">{productLabel(value)}</Button>)}
+    }} role="tab" tabIndex={value === active ? 0 : -1} type="button"><NodeTypeIcon type={type}/><span>{productLabel(value)}</span></Button>)}
   </div>
 }
 
@@ -86,8 +91,10 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
     let disposeTerminal: (() => void) | undefined
     void import('@xterm/xterm').then(({ Terminal }) => {
       if (disposed || !host.current || !window.nodus?.terminal) return
-      const instance = new Terminal({ disableStdin: !live, convertEol: true, cursorBlink: true, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim() || '"JetBrains Mono Variable", Consolas, monospace', fontSize: focus ? 13 : 12, scrollback: 10_000, theme: { background: '#00000000', foreground: '#c7c9cf', cursor: '#60a5fa', selectionBackground: '#60a5fa44' } })
+      const appearance=()=>{const style=getComputedStyle(host.current!);return {background:'#00000000',foreground:style.getPropertyValue('--text').trim(),cursor:style.getPropertyValue('--text').trim(),selectionBackground:style.getPropertyValue('--selected').trim()}}
+      const instance = new Terminal({ disableStdin: !live, convertEol: true, cursorBlink: true, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim() || '"JetBrains Mono Variable", Consolas, monospace', fontSize: focus ? 13 : 12, scrollback: 10_000, theme: appearance() })
       terminal.current = instance; instance.open(host.current); instance.write(snapshot.scrollback)
+      const themeObserver=new MutationObserver(()=>{if(host.current){instance.options.theme=appearance();instance.options.fontFamily=getComputedStyle(host.current).getPropertyValue('--font-mono').trim()}});themeObserver.observe(document.documentElement,{attributes:true,attributeFilter:['style','data-theme','data-mono-font']})
       const input = instance.onData(data => { if (!live) return; void window.nodus!.terminal.write({ ...scope, data }).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_input_failed_894ae1"))) })
       const detachOutput = live ? window.nodus.terminal.onOutput(event => { if (event.sessionId === scope.sessionId) instance.write(event.data) }) : () => undefined
       const resize = () => {
@@ -99,7 +106,7 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
       const observer = new ResizeObserver(resize); observer.observe(host.current); resize()
       if (live) void window.nodus.terminal.attach(scope).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_output_unavailable_42fcdc")))
       disposeTerminal = () => {
-        observer.disconnect(); input.dispose(); detachOutput(); instance.dispose(); terminal.current = null
+        themeObserver.disconnect(); observer.disconnect(); input.dispose(); detachOutput(); instance.dispose(); terminal.current = null
         if (live) void window.nodus?.terminal.detach(scope).catch(() => undefined)
       }
     }, cause => setError(cause instanceof Error ? cause.message : t("ui.terminal_renderer_unavailable_acf2b8")))
@@ -234,7 +241,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     const events = conversationEvents(timeline.sources,timeline.runs,localResults)
     return <section className="conversation-focus nodrag nopan nowheel" onClick={event => event.stopPropagation()}>
       <header className="conversation-focus__provider">
-        <label className="conversation-provider-choice"><MessageSquareText size={18} /><span className="sr-only">{t('ct.provider')}</span><select aria-label={t('ui.provider_association_298061')} value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">{t('ct.local')}</option>{conversationProviderAdapters.map(adapter => <option key={adapter.providerId} value={adapter.providerId}>{adapter.displayName}</option>)}{configuredProvider && !['manual','chatgpt','claude','gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider}</option> : null}</select></label>
+        <label className="conversation-provider-choice"><IdentityGlyph identity={provider}/><span className="sr-only">{t('ct.provider')}</span><select aria-label={t('ui.provider_association_298061')} value={provider} onChange={event => setProvider(event.target.value)}><option value="manual">{t('ct.local')}</option>{conversationProviderAdapters.map(adapter => <option key={adapter.providerId} value={adapter.providerId}>{adapter.displayName}</option>)}{configuredProvider && !['manual','chatgpt','claude','gemini'].includes(configuredProvider) ? <option value={configuredProvider}>{configuredProvider}</option> : null}</select></label>
         <small>{provider === 'manual' ? t('loop.localStatus') : t('ct.managed')}</small>
         <Button variant="ghost" type="button" aria-expanded={contextOpen} aria-controls={`conversation-context-${id}`} title={t('ct.detailsHint')} onClick={() => setContextOpen(value => !value)}><SlidersHorizontal size={15} />{t('ct.details')}</Button>
       </header>
@@ -250,7 +257,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       </div>
       <aside hidden={!contextOpen} className="conversation-focus__context" id={`conversation-context-${id}`} aria-label={t('ct.context')} onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setContextOpen(false); document.querySelector<HTMLButtonElement>('.conversation-focus__provider button')?.focus() } }}>
         <header><strong>{t('ct.context')}</strong><Button variant="ghost" type="button" onClick={() => setContextOpen(false)}>{t('ui.cancel_19766e')}</Button></header>
-        <label><span>{t('ui.instruction_112f3c')}</span><input aria-label={t('ui.conversation_capture_instruction_2331d6')} onChange={event => setInstruction(event.target.value)} value={instruction} /></label>
+        <label><span>{t('ui.instruction_112f3c')}</span><input placeholder={t('placeholder.NodeVisualSurface_253_0')} aria-label={t('ui.conversation_capture_instruction_2331d6')} onChange={event => setInstruction(event.target.value)} value={instruction} /></label>
         <label><span>{t('ct.destination')}</span><select aria-label={t('ui.conversation_capture_destination_22a417')} onChange={event => setDestinationId(event.target.value)} value={destinationId}><option value="">{t('ui.no_eligible_destination_4c14df')}</option>{destinations.map(destination => <option key={destination.id} value={destination.id}>{destination.title}</option>)}</select></label>
         <div className="conversation-focus__actions">{destinationId ? <Button variant="secondary" disabled={pending || !selection.trim() || !instruction.trim()} onClick={() => void capture()} type="button">{t("ui.add_to_handoff_aab613")}</Button> : null}<Button variant="ghost" actionIcon="copy" type="button" disabled={pending || !selection.trim()} onClick={() => { void navigator.clipboard.writeText(selection).catch(() => setError(t('ui.copy_failed_your_excerpt_remains_local_select_it_to_copy_man_27f754'))) }}>{t('ui.copy_excerpt_b05f07')}</Button><Button variant="secondary" type="button" disabled={pending || !selection.trim()} onClick={() => void addSource()}>{t('ui.use_as_source_e05a55')}</Button></div>
         <ProviderSurfaceControls provider={provider} compact />
@@ -260,7 +267,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       <footer className="conversation-focus__composer">
         {scrollTail ? <Button variant="ghost" type="button" onClick={()=>{followsBottom.current=true;if(history.current)history.current.scrollTop=history.current.scrollHeight;setScrollTail(false)}}>{t('loop.latest')}</Button> : null}
         <small className="conversation-project-scope">{t('loop.project', {name:spatial?.projectName ?? data.projectId.slice(0,8)})}</small>
-        <textarea ref={composer} maxLength={100000} onKeyDown={event=>{if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();void sendMessage()}}} aria-label={t('ui.explicit_conversation_selection_4a0a16')} onChange={event => setSelection(event.target.value)} placeholder={t('ct.composer')} rows={3} value={selection} />
+        <textarea ref={composer} maxLength={100000} onKeyDown={event=>{if(event.key==='Enter'&&(event.ctrlKey||event.metaKey)){event.preventDefault();void sendMessage()}}} aria-label={t('ui.explicit_conversation_selection_4a0a16')} onChange={event => setSelection(event.target.value)} placeholder={t('placeholder.conversationExcerpt')} rows={3} value={selection} />
         <div className="conversation-focus__composer-actions"><Button variant="ghost" type="button" className="conversation-focus__context-button" aria-expanded={contextOpen} onClick={() => setContextOpen(value => !value)}><Plus size={16} /><span>{t('ui.context_a6e600')}</span></Button><small>{t('ct.contextCount', { value0: availableSourceCount })} · {t('loop.localStatus')}</small>{contextIds.length ? <Button variant="ghost" type="button" onClick={()=>setContextIds([])}>{t('loop.selectedResult',{count:contextIds.length})} ×</Button> : null}<Button variant="secondary" type="button" disabled={pending || !selection.trim() || Boolean(review)} onClick={() => {setInstruction(selection);setSendAgent(true)}}>{t('ct.prepare')}</Button><Button variant="primary" actionIcon="send" type="button" disabled={pending || !selection.trim()} onClick={()=>void sendMessage()}>{pending ? t('loop.sending') : t('loop.send')}</Button></div>
       </footer>
       {error ? <small className="node-visual-error conversation-focus__error" role="alert">{error}</small> : null}
@@ -274,14 +281,6 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   </div>
 }
 
-function NoteSurface({ id, projectId }: { id: string; projectId: string }) {
-  useLocale()
-
-  const [note, setNote] = useState<Note | null>(null); const [error, setError] = useState(false)
-  useEffect(() => { let disposed = false; void window.nodus?.context.getNote(projectId, id).then(value => { if (!disposed) setNote(value) }, () => { if (!disposed) setError(true) }); return () => { disposed = true } }, [id, projectId])
-  const lines = previewNote(note?.markdown ?? '')
-  return <div className="node-note"><div className="node-paper-rule" />{lines.length ? lines.map((line, index) => <p key={`${index}-${line}`}>{line}</p>) : <p className="node-muted">{error ? t("ui.note_unavailable_3d7ead") : t("ui.empty_markdown_note_fa7ddd")}</p>}<small>{t("ui.vvalue_a6d755", { value0: note?.version ?? 0 })}</small></div>
-}
 
 function FilesSurface({ id, projectId, active }: { id: string; projectId: string; active: string }) {
   useLocale()
@@ -317,7 +316,7 @@ function BrowserSurface({ id, projectId, active }: { id: string; projectId: stri
   return <div className="node-browser"><div className="node-browser__chrome"><span /><span /><span /><Globe2 size={12} /><code>{state?.session?.currentUrl ?? t('uc.noIsolatedPage')}</code></div><div className="node-browser__page">{observation ? <><strong>{observation.title || t('uc.untitledPage')}</strong><p>{observation.text.slice(0, 260)}</p><small>{t("ui.untrusted_page_observation_eacab0")}</small></> : <p className="node-muted">{error ? t("ui.browser_state_unavailable_2283d1") : t("ui.open_and_read_a_page_from_the_inspector_92ce95")}</p>}</div></div>
 }
 
-export function NodeVisualSurface({ id, data, destinations, selected, status, nodeSize, variant = 'node' }: Props) {
+export function NodeVisualSurface({ id, data, destinations, selected, status, nodeSize, variant = 'node', conversationNavigation, conversationControls }: Props) {
   useLocale()
 
   const tabId = useId()
@@ -329,14 +328,16 @@ export function NodeVisualSurface({ id, data, destinations, selected, status, no
         : data.nodeType === 'FILES' ? <><Folder size={18} /><span>{t("ui.workspace_explorer_6941e1")}</span></>
           : data.nodeType === 'DIAGRAM' ? <><Network size={18} /><span>{t("ui.structured_canvas_d69909")}</span></>
             : <><Globe2 size={18} /><span>{t("ui.isolated_browser_dea33c")}</span></>
-  if (!selected && data.nodeType !== 'CONVERSATION') return <div className={`node-silhouette node-silhouette--${data.nodeType.toLowerCase()}`}>{silhouette}<small>{enumLabel(status).toLowerCase()}</small></div>
+  if(data.nodeType==='TERMINAL'&&data.configuration['canvasAgentSetup']===true&&!data.configuration['agentSessionId'])return <section className="node-visual node-visual--agent"><CanvasAgentSetup projectId={data.projectId} nodeId={id}/></section>
+  if (data.nodeType==='TERMINAL' && data.configuration['canvasAgentKind']==='CLI' && typeof data.configuration['agentSessionId']==='string') return <section className="node-visual node-visual--agent"><CanvasAgentSurface projectId={data.projectId} sessionId={data.configuration['agentSessionId']} executor={data.configuration['executorId']==='claude'?'claude':'codex'} focus={variant==='focus'}/></section>
+  if (!selected && data.nodeType !== 'CONVERSATION' && data.nodeType !== 'NOTE' && data.nodeType !== 'TERMINAL') return <div className={`node-silhouette node-silhouette--${data.nodeType.toLowerCase()}`}>{silhouette}<small>{enumLabel(status).toLowerCase()}</small></div>
   return <section className={`node-visual node-visual--${data.nodeType.toLowerCase()}${variant === 'focus' ? ' node-visual--focus' : ''}`} data-node-visual={data.nodeType}>
-    <Tabs type={data.nodeType} active={active} onChange={setActive} prefix={tabId} />
-    <div className="node-visual__content" id={`${tabId}-panel`} role="tabpanel" aria-labelledby={`${tabId}-tab-${nodeTabs(data.nodeType).indexOf(active)}`}>
+    {data.nodeType !== 'CONVERSATION' ? <Tabs type={data.nodeType} active={active} onChange={setActive} prefix={tabId} /> : active !== 'Conversation' ? <div className="conversation-secondary-header">{conversationControls}<Tabs type={data.nodeType} active={active} onChange={setActive} prefix={tabId} /></div> : null}
+    <div className="node-visual__content" id={`${tabId}-panel`} role={data.nodeType === 'CONVERSATION' && active === 'Conversation' ? 'region' : 'tabpanel'} aria-label={data.nodeType === 'CONVERSATION' && active === 'Conversation' ? productLabel('Conversation') : undefined} aria-labelledby={data.nodeType === 'CONVERSATION' && active === 'Conversation' ? undefined : `${tabId}-tab-${nodeTabs(data.nodeType).indexOf(active)}`} >
       {data.nodeType === 'TERMINAL' ? <TerminalSurface active={active} focus={variant === 'focus'} id={id} projectId={data.projectId} /> : null}
-      {data.nodeType === 'CONVERSATION' ? active === 'Conversation' ? <HybridConversation projectId={data.projectId} nodeId={id} focus={variant === 'focus'} full={variant === 'focus' || Boolean(nodeSize && nodeSize.width >= 720 && nodeSize.height >= 560)} legacy={<ConversationSurface active={active} data={data} destinations={destinations} focus id={id} />} /> : <ConversationSurface active={active} data={data} destinations={destinations} focus={variant === 'focus'} id={id} /> : null}
+      {data.nodeType === 'CONVERSATION' ? active === 'Conversation' ? <HybridConversation navigation={conversationNavigation} focusControls={conversationControls} tools={<><Button variant="ghost" onClick={() => setActive('Sources')}>{productLabel('Sources')}</Button><Button variant="ghost" onClick={() => setActive('Handoffs')}>{productLabel('Handoffs')}</Button></>} projectId={data.projectId} nodeId={id} focus={variant === 'focus'} full={variant === 'focus' || Boolean(nodeSize && nodeSize.width >= 720 && nodeSize.height >= 560)} legacy={<ConversationSurface active={active} data={data} destinations={destinations} focus id={id} />} /> : <ConversationSurface active={active} data={data} destinations={destinations} focus={variant === 'focus'} id={id} /> : null}
       {data.nodeType === 'CONVERSATION' && variant === 'focus' ? <div className="conversation-focus__secondary conversation-focus__handoffs" hidden={active !== 'Handoffs'}><ContextHandoff availableDestinations={destinations} projectId={data.projectId} nodeId={id} /></div> : null}
-      {data.nodeType === 'NOTE' ? <NoteSurface id={id} projectId={data.projectId} /> : null}
+      {data.nodeType === 'NOTE' ? <CanvasNoteSurface nodeId={id} projectId={data.projectId} /> : null}
       {data.nodeType === 'FILES' ? <FilesSurface active={active} id={id} projectId={data.projectId} /> : null}
       {data.nodeType === 'DIAGRAM' ? <DiagramSurface active={active} id={id} projectId={data.projectId} title={data.title} /> : null}
       {data.nodeType === 'BROWSER' ? <BrowserSurface active={active} id={id} projectId={data.projectId} /> : null}

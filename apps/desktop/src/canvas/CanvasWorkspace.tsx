@@ -18,7 +18,6 @@ import { SpatialNavigationProvider, useSpatialNavigation } from '../spatial/Spat
 import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import { reconcileConnectionTransition } from './connection-actions.js'
 import './canvas.css'
-import { BuilderTrigger } from '../library/LibraryView.js'
 import { PathControls } from '../library/PathControls.js'
 
 function SaveStatus({ flush }: { flush: () => Promise<void> }) {
@@ -130,7 +129,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
           <CanvasSurface projectId={project.id} initialViewport={initialVisual?.viewport ?? null} onViewport={onViewport} onInspect={onInspect} flush={flush} />
           <CanvasTools onToggleInspector={toggleInspector} projectId={project.id} onCommands={setToolCommands} flush={flush} />
           <SaveStatus flush={flush} />
-          {visible ? <><BuilderTrigger onClick={() => window.dispatchEvent(new CustomEvent('nodus:start-builder'))} /><PathControls projectId={project.id} flush={flush} /></> : null}
+          {visible ? <><PathControls projectId={project.id} flush={flush} /></> : null}
           <CanvasInspector visible={visible} projectId={project.id} onClose={closeInspector} flush={flush} onExecute={onExecute} />
         </UnifiedDiagramFocus>
       </SpatialNavigationProvider>
