@@ -2,7 +2,7 @@ import { mkdtempSync, mkdirSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { builtInBlueprints, builtInRecipes } from '@nodus/domain'
+import { builtInBlueprints, builtInRecipes, recipeNodeSize } from '@nodus/domain'
 import { createCoreApplication } from './application.js'
 
 describe('ten additive flows with real SQLite persistence', () => {
@@ -24,6 +24,7 @@ describe('ten additive flows with real SQLite persistence', () => {
         expect(nodes).toHaveLength(flow.nodes.length); expect(edges).toHaveLength(flow.connections.length)
         expect(new Set(nodes.map(node => node.id)).size).toBe(nodes.length)
         for (let index = 0; index < nodes.length; index++) expect(nodes.find(node => node.configuration['blueprintNodeKey'] === flow.nodes[index]!.key)?.type).toBe(builtInRecipes.find(recipe => recipe.id === flow.nodes[index]!.recipeId)!.primitive)
+        for(const node of nodes){const recipe=builtInRecipes.find(r=>r.id===node.configuration['recipeId'])!;expect(node.size).toEqual(recipeNodeSize(recipe));if(recipe.id==='execution'){expect(node.configuration['canvasAgentSetup']).toBe(true);expect(node.configuration['agentSessionId']).toBeUndefined()}}
         expect(first.repositories.runs.listByProject(project.id)).toHaveLength(0)
         expected.push({ projectId: project.id, pathId: applied.path.id, nodes: nodes.length, edges: edges.length })
       }

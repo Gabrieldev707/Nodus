@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { blueprintSchema, builderAnswersSchema, builtInBlueprints, builtInRecipes, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
+import { blueprintSchema, builderAnswersSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
 import type { CanvasStructureService } from '@nodus/orchestration'
 import type { CanvasStructureRepository, ConnectionRepository, LibraryRepository, NodeRepository, NoteRepository, ProjectRepository } from '@nodus/persistence'
 import { resolveBuilderProposal, validateResearchReferences, type BuilderProposal, type Note, type Source } from '@nodus/domain'
@@ -94,8 +94,8 @@ export class LibraryService {
       const placed = draft.blueprint.nodes.map(node => {
         const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId && recipe.version === node.recipeVersion)!
         const position = layout.get(node.key)!, id = ids.get(node.key)!
-        const size = recipe.primitive === 'CONVERSATION' ? { width: 480, height: 380 } : { width: 420, height: 340 }
-        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
+        const size = recipeNodeSize(recipe)
+        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance, ...(recipe.id==='execution'?{canvasAgentSetup:true}:{}) }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
         if (recipe.primitive === 'NOTE') this.d.notes.insert({ id: randomUUID(), projectId, nodeId: id, markdown: `# ${node.title}\n\n${recipe.guidance}\n\nGoal: ${draft.answers.idea}\nRegion: ${draft.answers.region || 'Unspecified'}\n`, version: 1, createdAt: now, updatedAt: now })
         return { id, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, frameId: null }
       })
@@ -128,7 +128,7 @@ export class LibraryService {
     const keys = new Map(visible.map((node, index) => [node.id, `step_${index}`]))
     const nodes = visible.map(node => {
       const metadata = this.d.nodes.get(node.id)!
-      const recipe = builtInRecipes.find(recipe => recipe.id === metadata.configuration['recipeId']) ?? builtInRecipes.find(recipe => recipe.primitive === node.type)!
+      const recipe = builtInRecipes.find(recipe => recipe.id === (metadata.configuration['canvasAgentKind']==='CLI'||metadata.configuration['canvasAgentSetup']===true?'execution':metadata.configuration['recipeId'])) ?? builtInRecipes.find(recipe => recipe.primitive === node.type)!
       return { key: keys.get(node.id)!, recipeId: recipe.id, recipeVersion: recipe.version, title: String(metadata.configuration['title'] ?? recipe.name).slice(0, 200), section: path.sections.find(section => section.nodeIds.includes(node.id))?.name ?? 'Work' }
     })
     const connections = this.d.connections.listByProject(projectId).filter(edge => keys.has(edge.sourceNodeId) && keys.has(edge.targetNodeId)).map(edge => ({ source: keys.get(edge.sourceNodeId)!, target: keys.get(edge.targetNodeId)!, semantic: edge.contextPolicy['semantic'] ?? 'CONTEXT' }))

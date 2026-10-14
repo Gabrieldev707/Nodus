@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { blueprintSchema, builtInBlueprints, builtInRecipes, layoutBlueprint, suggestBlueprint, validateComposition } from './library.js'
+import { blueprintSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, layoutBlueprint, suggestBlueprint, validateComposition } from './library.js'
 import { nodeTypeSchema } from './schemas.js'
 
 describe('Library composition contracts', () => {
@@ -7,7 +7,7 @@ describe('Library composition contracts', () => {
     const validated = validateComposition(blueprint, builtInRecipes, ['MANUAL_SOURCES'], [])
     expect(validated.missing).toEqual([])
     expect([...validated.layout]).toEqual([...layoutBlueprint(blueprint)])
-    const rectangles = blueprint.nodes.map(node => { const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId)!; return { ...validated.layout.get(node.key)!, width: recipe.primitive === 'CONVERSATION' ? 480 : 420, height: recipe.primitive === 'CONVERSATION' ? 380 : 340 } })
+    const rectangles = blueprint.nodes.map(node => { const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId)!; return { ...validated.layout.get(node.key)!, ...recipeNodeSize(recipe) } })
     rectangles.forEach((a, i) => rectangles.slice(i + 1).forEach(b => expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true)))
   })
   it('preserves six primitives and all fifteen existing built-ins while adding ten flows', () => { expect(nodeTypeSchema.options).toHaveLength(6); expect(builtInBlueprints).toHaveLength(25); expect(builtInBlueprints.slice(0, 15).map(item => item.id)).toEqual(['product_discovery', 'web_app', 'feature', 'bug', 'research', 'market', 'competitors', 'ux', 'architecture', 'security', 'onboarding', 'refactor', 'api', 'release', 'existing_system']); expect(new Set(builtInBlueprints.map(item => item.id)).size).toBe(25) })

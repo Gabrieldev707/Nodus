@@ -59,7 +59,7 @@ const recipeDefinitions: Array<[string, Recipe['primitive'], string, Recipe['inp
   ['research', 'BROWSER', 'Gather references', ['INTENT'], ['EVIDENCE'], 'Gather public references explicitly. Save Sources with URL, retrieval time and selected evidence; distinguish observations from recommendations.'],
   ['architecture', 'DIAGRAM', 'Map architecture', ['CONTEXT', 'DECISION'], ['CONTEXT'], 'Map components, data, ownership and trust boundaries. Identify dependencies and failure paths before implementation.'],
   ['files', 'FILES', 'Inspect existing files', ['INTENT', 'CONTEXT'], ['CONTEXT', 'EVIDENCE'], 'Choose relevant files from the current project. Include only explicit selections and inspect Git state.'],
-  ['execution', 'TERMINAL', 'Implement explicitly', ['INTENT', 'CONTEXT'], ['RESULT'], 'Choose a configured executor, compile selected context, review the Handoff, and press Run. Connections do not trigger execution.'],
+  ['execution', 'TERMINAL', 'Implement explicitly', ['INTENT', 'CONTEXT'], ['RESULT'], 'Choose Codex or Claude Code and an execution profile inside this Canvas block. Select context, review the task and permissions, then start deliberately. Connections never trigger execution.'],
   ['validation', 'NOTE', 'Validate outcomes', ['RESULT', 'INTENT', 'DECISION', 'CONTEXT'], ['EVIDENCE', 'DECISION'], 'Record actual checks, observed results, diff, known limitations and provenance. Never infer success from agent prose.'],
   ['review', 'CONVERSATION', 'Review evidence', ['RESULT', 'EVIDENCE', 'CONTEXT'], ['DECISION'], 'Review explicit findings or an executor Result with its original provenance. Decide the next action before creating another Handoff.'],
 ]
@@ -98,6 +98,14 @@ export const builtInBlueprints: readonly Blueprint[] = [...originalBlueprints, .
   requiredCapabilities: [], optionalCapabilities: flow.steps.some(step => step.recipeId === 'research') ? ['WEB_RESEARCH'] : [],
 }))]
 
+/** Shared geometry keeps preview layout and persisted flow nodes aligned. */
+export function recipeNodeSize(recipe: Recipe): {width:number;height:number} {
+ if(recipe.id==='execution')return {width:720,height:560}
+ if(recipe.primitive==='CONVERSATION')return {width:720,height:560}
+ if(recipe.primitive==='NOTE')return {width:400,height:300}
+ return {width:420,height:340}
+}
+
 /** Directed layered layout: deterministic topological ranks and per-layer geometry. Cycles are refused. */
 export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[] = builtInRecipes): Map<string, { x: number; y: number }> {
   const value = blueprintSchema.parse(blueprint)
@@ -121,7 +129,7 @@ export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[]
     const sizes = ordered.map(node => {
       const recipe = recipes.find(recipe => recipe.id === node.recipeId && recipe.version === node.recipeVersion)
       if (!recipe) throw new Error(`Unknown Recipe ${node.recipeId}@${node.recipeVersion}`)
-      return recipe.primitive === 'CONVERSATION' ? { width: 480, height: 380 } : { width: 420, height: 340 }
+      return recipeNodeSize(recipe)
     })
     const columnWidth = Math.max(...sizes.map(size => size.width)) + 140
     const rowHeight = Math.max(...sizes.map(size => size.height)) + 180
@@ -140,7 +148,7 @@ export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[]
     for (const node of value.nodes.filter(node => ranks.get(node.key) === layer).sort((a, b) => a.key.localeCompare(b.key))) {
       const recipe = recipes.find(recipe => recipe.id === node.recipeId && recipe.version === node.recipeVersion)
       if (!recipe) throw new Error(`Unknown Recipe ${node.recipeId}@${node.recipeVersion}`)
-      const size = recipe.primitive === 'CONVERSATION' ? { width: 480, height: 380 } : { width: 420, height: 340 }
+      const size = recipeNodeSize(recipe)
       result.set(node.key, { x, y }); y += size.height + 80; width = Math.max(width, size.width)
     }
     x += width + 140

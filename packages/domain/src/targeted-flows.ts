@@ -83,6 +83,10 @@ export const targetedFlowDefinitions: readonly { id: string; name: string; categ
         "title": "Implementation plan"
       },
       {
+        "recipeId": "execution",
+        "title": "Implement with a Canvas agent"
+      },
+      {
         "recipeId": "validation",
         "title": "Validate acceptance criteria"
       },
