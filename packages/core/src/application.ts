@@ -1,4 +1,5 @@
 import {NativeConversationService,type ConversationApiPort} from './native-conversation-service.js'
+import { CanvasAgentBindingService } from './canvas-agent-binding-service.js'
 import { conversationOrigin } from './conversation-continuity.js'
 import { ArchiveService } from './archive-service.js'
 import { LibraryService } from './library-service.js'
@@ -443,6 +444,14 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     handoff: id => repositories.handoffs.get(id), snapshot: id => handoffService.snapshot(id),
     origin: (projectId, handoffId) => conversationOrigin(projectId, handoffId, id => repositories.handoffs.get(id)), run: id => repositories.runs.get(id), clock, createId,
   })
+  const canvasAgentBindings = new CanvasAgentBindingService({
+    node: id => repositories.nodes.get(id),
+    liveShell: (projectId, nodeId) => repositories.terminals.listByProject(projectId).some(item => item.nodeId === nodeId && ['CREATED','STARTING','ACTIVE','IDLE','SUSPENDED','STOPPING'].includes(item.status)),
+    createSession: async (projectId, profileId) => { const session = await agentSessions.create(projectId, profileId); repositories.agents.saveWorkspacePreferences(projectId, session.id, profileId); return session },
+    apiStatus: (projectId, nodeId) => nativeConversations.snapshot(projectId, nodeId).providers,
+    createConversation: (projectId, nodeId, provider) => { nativeConversations.create({ projectId, nodeId, provider }) },
+    configure: (node, patch) => repositories.nodes.updateConfiguration(node.id, node.projectId, { ...node.configuration, ...patch }, clock()),
+  })
   const structuredRuns = new StructuredRunService({
     agentSessions,
     getResponse: runId => repositories.agents.response(runId),
@@ -578,6 +587,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     listProfiles: (projectId: string) => executionProfiles.list(projectId),
     saveProfile: (input: Parameters<ExecutionProfileService['save']>[0]) => executionProfiles.save(input),
     deleteProfile: (projectId: string, profileId: string) => executionProfiles.delete(projectId, profileId),
+    canvasApiProviders: (projectId: string) => { if (!repositories.projects.get(projectId)) throw new Error('Project not found'); return options.conversationApi?.status(projectId).filter(item => ['OPENAI','ANTHROPIC','GEMINI'].includes(item.provider)) ?? [] },
+    bindCanvasAgent: (input: unknown) => canvasAgentBindings.bind(input),
     createAgentSession: async (projectId: string, profileId: string) => {
       const session = await agentSessions.create(projectId,profileId)
       repositories.agents.saveWorkspacePreferences(projectId,session.id,profileId)
