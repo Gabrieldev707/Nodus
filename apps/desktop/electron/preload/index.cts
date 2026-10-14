@@ -146,7 +146,11 @@ const browser = Object.freeze({
   observe: (input: unknown) => ipcRenderer.invoke('nodus:browser:observe', input),
   close: (projectId: string, sessionId: string) => ipcRenderer.invoke('nodus:browser:close', { projectId, sessionId }),
 })
-const nativeConversation=Object.freeze({snapshot:(projectId:string,nodeId:string)=>ipcRenderer.invoke('nodus:native-conversation:snapshot',{projectId,nodeId}),create:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:create',input),configure:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:configure',input),select:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:select',input),draft:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:draft',input),messages:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:messages',input),send:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:send',input),cancel:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:cancel',input),source:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:source',input)})
+const nativeConversation=Object.freeze({
+  chatgptStatus: (input: unknown) => ipcRenderer.invoke('nodus:chatgpt-account:status', input),
+  chatgptSignIn: (input: unknown) => ipcRenderer.invoke('nodus:chatgpt-account:sign-in', input),
+  chatgptCancel: (input: unknown) => ipcRenderer.invoke('nodus:chatgpt-account:cancel', input),
+  chatgptSelect: (input: unknown) => ipcRenderer.invoke('nodus:chatgpt-account:select', input),snapshot:(projectId:string,nodeId:string)=>ipcRenderer.invoke('nodus:native-conversation:snapshot',{projectId,nodeId}),create:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:create',input),configure:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:configure',input),select:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:select',input),draft:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:draft',input),messages:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:messages',input),send:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:send',input),cancel:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:cancel',input),source:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:source',input)})
 const usage = Object.freeze({ snapshot: () => ipcRenderer.invoke('nodus:usage:snapshot') })
 const environment = Object.freeze({
   snapshot: (projectId: string) => ipcRenderer.invoke('nodus:environment:snapshot', { projectId }),
@@ -191,6 +195,8 @@ const execution = Object.freeze({
   createShellSession: (projectId: string) => ipcRenderer.invoke('nodus:execution:create-shell-session', { projectId }),
   workspaceShell: (projectId: string, id: string) => ipcRenderer.invoke('nodus:execution:workspace-shell', { projectId, id }),
   prepareAgentTask: (input: unknown) => ipcRenderer.invoke('nodus:execution:prepare-agent-task', input),
+  canvasApiProviders: (projectId: string) => ipcRenderer.invoke('nodus:execution:canvas-api-providers', { projectId }),
+  bindCanvasAgent: (input: unknown) => ipcRenderer.invoke('nodus:execution:bind-canvas-agent', input),
   createAgentSession: (projectId: string, profileId: string) => ipcRenderer.invoke('nodus:execution:create-agent-session', { projectId, profileId }),
   listAgentSessions: (projectId: string) => ipcRenderer.invoke('nodus:execution:list-agent-sessions', { projectId }),
   agentSessionDetail: (projectId: string, sessionId: string) => ipcRenderer.invoke('nodus:execution:agent-session-detail', { projectId, sessionId }),

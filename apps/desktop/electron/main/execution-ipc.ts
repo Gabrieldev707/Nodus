@@ -1,4 +1,4 @@
-import { configureExecutableNoteInputSchema, entityIdSchema, saveExecutionProfileInputSchema, transitionExecutableItemInputSchema } from '@nodus/domain'
+import { canvasAgentBindingSchema, configureExecutableNoteInputSchema, entityIdSchema, saveExecutionProfileInputSchema, transitionExecutableItemInputSchema } from '@nodus/domain'
 import type { ExecutionProfileService } from '@nodus/orchestration'
 import { z } from 'zod'
 
@@ -10,6 +10,8 @@ export const executionIpcChannels = Object.freeze({
   previewRun: 'nodus:execution:preview-run', startRun: 'nodus:execution:start-run', runDetail: 'nodus:execution:run-detail',
   runDiff: 'nodus:execution:run-diff', formatRunResult: 'nodus:execution:format-run-result',
   addResult: 'nodus:execution:add-result',
+  canvasApiProviders: 'nodus:execution:canvas-api-providers',
+  bindCanvasAgent: 'nodus:execution:bind-canvas-agent',
   createAgentSession: 'nodus:execution:create-agent-session', listAgentSessions: 'nodus:execution:list-agent-sessions', agentSessionDetail: 'nodus:execution:agent-session-detail',
 })
 const project = z.object({ projectId: entityIdSchema }).strict()
@@ -30,6 +32,8 @@ const run = z.object({ projectId: entityIdSchema, runId: entityIdSchema }).stric
 
 export interface ExecutionIpcMain { handle(channel: string, handler: (event: unknown, input?: unknown) => unknown): void; removeHandler(channel: string): void }
 export interface ExecutionIpcService {
+  canvasApiProviders?(projectId: string): unknown
+  bindCanvasAgent?(input: unknown): unknown
   createAgentSession?(projectId: string, profileId: string): unknown
   listAgentSessions?(projectId: string): unknown
   agentSessionDetail?(projectId: string, sessionId: string): unknown
@@ -75,6 +79,9 @@ export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIp
     [executionIpcChannels.runDiff, (event, input) => { authorize(event); const value = parse(run, input); return service.runDiff(value.projectId, value.runId) }],
     [executionIpcChannels.formatRunResult, (event, input) => { authorize(event); const value = parse(run, input); return service.formatRunResult(value.projectId, value.runId) }],
   ]
+  const canvasHandlers: [string, (event: unknown, input?: unknown) => unknown][] = []
+  if (service.bindCanvasAgent) canvasHandlers.push([executionIpcChannels.bindCanvasAgent, (event, input) => { authorize(event); return service.bindCanvasAgent!(parse(canvasAgentBindingSchema, input)) }])
+  if (service.canvasApiProviders) canvasHandlers.push([executionIpcChannels.canvasApiProviders, (event, input) => { authorize(event); return service.canvasApiProviders!(parse(project, input).projectId) }])
   const sessionHandlers: typeof handlers = service.createAgentSession && service.listAgentSessions && service.agentSessionDetail ? [
     [executionIpcChannels.createAgentSession, (event, input) => { authorize(event); const value = parse(profile, input); return service.createAgentSession!(value.projectId, value.profileId) }],
     [executionIpcChannels.listAgentSessions, (event, input) => { authorize(event); return service.listAgentSessions!(parse(project, input).projectId) }],
@@ -88,7 +95,7 @@ export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIp
     [executionIpcChannels.workspaceShell, (event,input) => { authorize(event); const value = parse(project.extend({ id: entityIdSchema }).strict(),input); return service.workspaceShell!(value.projectId,value.id) }],
     [executionIpcChannels.prepareAgentTask, (event,input) => { authorize(event); return service.prepareAgentTask!(parse(project.extend({ sessionId: entityIdSchema, instruction: z.string().trim().min(1).max(32768), sourceIds: z.array(entityIdSchema).max(100), includePreviousResult: z.boolean() }).strict(),input)) }],
   ] : []
-  for (const [channel, handler] of [...handlers, ...sessionHandlers, ...workspaceHandlers]) ipc.handle(channel, handler)
+  for (const [channel, handler] of [...handlers, ...canvasHandlers, ...sessionHandlers, ...workspaceHandlers]) ipc.handle(channel, handler)
   if (service.addResultToConversation) ipc.handle(executionIpcChannels.addResult, (event, input) => { authorize(event); const value = parse(run.extend({ nodeId: entityIdSchema }).strict(), input); return service.addResultToConversation!(value.projectId, value.runId, value.nodeId) })
-  return () => { for (const [channel] of [...handlers, ...sessionHandlers, ...workspaceHandlers]) ipc.removeHandler(channel); if (service.addResultToConversation) ipc.removeHandler(executionIpcChannels.addResult) }
+  return () => { for (const [channel] of [...handlers, ...canvasHandlers, ...sessionHandlers, ...workspaceHandlers]) ipc.removeHandler(channel); if (service.addResultToConversation) ipc.removeHandler(executionIpcChannels.addResult) }
 }

@@ -1,3 +1,5 @@
+import type { ChatGPTAccountStatus } from '../electron/shared/chatgpt-account.js'
+import type { CanvasAgentBindingInput } from '@nodus/domain'
 import type {NativeConversation,NativeConversationSnapshot,NativeMessage,NativeProviderStatus} from '@nodus/domain'
 /// <reference types="vite/client" />
 import type { SetupTool, SourceRelation, HistoryRecord } from '../electron/shared/frontend-closure.js'
@@ -133,7 +135,12 @@ declare global {
         handoff(input: ArchiveSelectionInput): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }>
         continuation(input: ArchiveSelectionInput): Promise<ContextSnapshot>
       }
-      readonly nativeConversation: {snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;create(input:unknown):Promise<NativeConversation>;configure(input:unknown):Promise<readonly NativeProviderStatus[]>;select(input:unknown):Promise<void>;draft(input:unknown):Promise<NativeConversation>;messages(input:unknown):Promise<{messages:NativeMessage[];total:number;hasEarlier:boolean}>;send(input:unknown):Promise<NativeMessage>;cancel(input:unknown):Promise<void>;source(input:unknown):Promise<Source>}
+      readonly nativeConversation: {
+      chatgptStatus(input: {projectId:string;nodeId:string}):Promise<ChatGPTAccountStatus>
+      chatgptSignIn(input: {projectId:string;nodeId:string;accountId?:string}):Promise<ChatGPTAccountStatus>
+      chatgptCancel(input: {projectId:string;nodeId:string}):Promise<ChatGPTAccountStatus>
+      chatgptSelect(input: {projectId:string;nodeId:string;accountId:string}):Promise<ChatGPTAccountStatus>
+snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;create(input:unknown):Promise<NativeConversation>;configure(input:unknown):Promise<readonly NativeProviderStatus[]>;select(input:unknown):Promise<void>;draft(input:unknown):Promise<NativeConversation>;messages(input:unknown):Promise<{messages:NativeMessage[];total:number;hasEarlier:boolean}>;send(input:unknown):Promise<NativeMessage>;cancel(input:unknown):Promise<void>;source(input:unknown):Promise<Source>}
       readonly conversation: {
         timeline(projectId: string, nodeId: string): Promise<{ availableSourceCount: number; objectives: Record<string,string>; sources: Source[]; runs: StructuredRunDetail[] }>
         propose(input: { projectId: string; nodeId: string; providerId: string; instruction: string; selectedText: string; sourceIds: string[] }): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }>
@@ -227,6 +234,8 @@ declare global {
         createShellSession(projectId: string): Promise<TerminalSession>
         workspaceShell(projectId: string, id: string): Promise<{ session: TerminalSession; live: boolean; scrollback: string; sequence: number }>
         prepareAgentTask(input: { projectId: string; sessionId: string; instruction: string; sourceIds: readonly string[]; includePreviousResult: boolean }): Promise<StructuredRunPreview>
+        canvasApiProviders(projectId: string): Promise<readonly NativeProviderStatus[]>
+        bindCanvasAgent(input: CanvasAgentBindingInput): Promise<Node>
         createAgentSession(projectId: string, profileId: string): Promise<AgentSession>
         listAgentSessions(projectId: string): Promise<readonly AgentSession[]>
         agentSessionDetail(projectId: string, sessionId: string): Promise<{ session: AgentSession; canStop: boolean; presentation: ExecutionPresentation | null; runs: readonly (StructuredRunDetail | null)[] }>
