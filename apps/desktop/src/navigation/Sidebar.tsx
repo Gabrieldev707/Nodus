@@ -2,14 +2,14 @@ import { NodusMark } from '../appearance/NodusMark.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { NavigationSnapshot } from '@nodus/domain'
-import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, Pin, Plug, Plus, Search, Settings } from 'lucide-react'
+import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, LogIn, Pin, Plug, Plus, Search, Settings } from 'lucide-react'
 import { profileInitials } from './command-registry.js'
 
 export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId, onCommand, onCollapse }: {
   snapshot: NavigationSnapshot | null; collapsed: boolean; narrow: boolean; selected: string; activeSessionId: string | null;
   onCommand: (id: string) => void; onCollapse: () => void;
 }) {
-  useLocale()
+  const locale=useLocale()
 
   const row = (id: string, title: string, icon: React.ReactNode) => <Button variant="ghost" type="button" className="navigation-row" data-selected={selected === id || activeSessionId === id.replace('session.', '')} aria-current={selected === id ? 'page' : undefined} aria-label={title} title={title} onClick={() => onCommand(id)}>{icon}<span className="navigation-label">{title}</span></Button>
   const profile = snapshot?.preferences.profile ?? { name: 'Nodus User', avatar: null }
@@ -26,6 +26,7 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
     </nav>
     <footer>
       {row('commands.open', t("ui.commands_b269dc"), <Search />)}
+      {row('settings.account',locale==='pt-BR'?'Conta Nodus':'Nodus account',<LogIn/>)}
       <div className="navigation-footer-row">{row('settings.search', t("ui.settings_74a883"), <Settings />)}
         <Button variant="ghost" type="button" className="profile-button" aria-label={t("ui.user_profile_8675f9")} title={profile.name} onClick={() => onCommand('settings.profile')}>
           {profile.avatar ? <img src={profile.avatar} alt="" onLoad={event => { event.currentTarget.hidden = false }} onError={event => { event.currentTarget.hidden = true }} /> : null}<span className="avatar-initials" aria-hidden="true">{profileInitials(profile.name)}</span><span className="navigation-label profile-name">{profile.name}</span>

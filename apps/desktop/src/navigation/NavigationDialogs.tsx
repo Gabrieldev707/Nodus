@@ -1,5 +1,6 @@
+import { IdentityGlyph } from '../appearance/IdentityLabel.js'
 import { Button } from '../appearance/Button.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, getLocale, useLocale } from '../i18n/i18n.js'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, Bell, BookOpen, Command, FolderOutput, History, LayoutPanelLeft, Link2, Network, Play, Settings, ShieldCheck, Sparkles, UserRound, X } from 'lucide-react'
 import type { NavigationPreferences, SessionRestore } from '@nodus/domain'
@@ -43,12 +44,12 @@ export function CommandDialog({ registry, settingsOnly, onClose, onRun }: { regi
       if (event.key === 'Enter' && rows[active]) { event.preventDefault(); if (rows[active]!.enabled?.() !== false) onRun(rows[active]!.id) }
     }} />
     <div id="command-results" role="listbox" aria-label={t("ui.results_219c4a")} className="command-results">{rows.map((command, index) => <Button variant="ghost" role="option" aria-selected={index === active} aria-disabled={command.enabled?.() === false} tabIndex={-1} id={`command-${index}`} key={command.id} type="button" disabled={command.enabled?.() === false} onClick={() => onRun(command.id)}>
-      <span className="command-label"><Command aria-hidden="true" strokeWidth={1.7} /><span><span>{command.title}</span><small>{command.description}</small></span></span><small>{command.scope}{command.shortcut ? t("ui.value_940234", { value0: command.shortcut }) : ''}</small>
+      <span className="command-label">{command.id==='agents.open'?<span className="agent-provider-links"><IdentityGlyph identity="codex"/><IdentityGlyph identity="claude"/></span>:<Command aria-hidden="true" strokeWidth={1.7}/>}<span><span>{command.title}</span><small>{command.description}</small></span></span><small>{command.scope}{command.shortcut ? t("ui.value_940234", { value0: command.shortcut }) : ''}</small>
     </Button>)}</div>{rows.length === 0 ? <p>{t("ui.no_matching_commands_or_settings_8e847f")}</p> : null}
   </NavigationDialog>
 }
 
-export function ProfileDialog({ profile, onSave, onClose, onBack }: { profile: NavigationPreferences['profile']; onSave: (profile: NavigationPreferences['profile']) => Promise<void>; onClose: () => void; onBack?: (() => void) | undefined }) {
+export function ProfileDialog({ profile, onSave, onClose, onBack, onAccount }: { onAccount?:()=>void; profile: NavigationPreferences['profile']; onSave: (profile: NavigationPreferences['profile']) => Promise<void>; onClose: () => void; onBack?: (() => void) | undefined }) {
   useLocale()
 
   const [role, setRole] = useState(profile.role ?? ''); const [bio, setBio] = useState(profile.bio ?? ''); const [saving, setSaving] = useState(false)
@@ -62,10 +63,11 @@ export function ProfileDialog({ profile, onSave, onClose, onBack }: { profile: N
   }
   return <NavigationDialog size="M" family="profile" title={t("ui.user_profile_8675f9")} onClose={() => { if (!saving) onClose() }} onBack={saving ? undefined : onBack}>
     <p>{t("ui.local_nodus_profile_no_external_account_is_connected_958115")}</p>
+    {onAccount?<Button variant="secondary" type="button" onClick={onAccount}><UserRound size={16}/>{t('ui.nodus_e9fdd3')} · {getLocale()==='pt-BR'?'Entrar ou criar conta':'Sign in or create account'}</Button>:null}
     <div className="profile-preview">{avatar ? <img src={avatar} alt={t("ui.profile_preview_937879")} onError={() => { setAvatar(null); setError(t("ui.image_unavailable_using_initials_40455c")) }} /> : <span>{profileInitials(name)}</span>}</div>
-    <label>{t("ui.display_name_2b7f6a")}<input aria-label={t("ui.display_name_2b7f6a")} maxLength={100} value={name} onChange={event => setName(event.target.value)} /></label>
-    <label>{t("hp.profileRole")}<input aria-label={t("hp.profileRole")} maxLength={80} value={role} onChange={event => setRole(event.target.value)} /></label>
-    <label>{t("hp.profileBio")}<textarea aria-label={t("hp.profileBio")} maxLength={280} rows={2} value={bio} onChange={event => setBio(event.target.value)} /></label>
+    <label>{t("ui.display_name_2b7f6a")}<input placeholder={t('placeholder.NavigationDialogs_66_0')} aria-label={t("ui.display_name_2b7f6a")} maxLength={100} value={name} onChange={event => setName(event.target.value)} /></label>
+    <label>{t("hp.profileRole")}<input placeholder={t('placeholder.NavigationDialogs_67_0')} aria-label={t("hp.profileRole")} maxLength={80} value={role} onChange={event => setRole(event.target.value)} /></label>
+    <label>{t("hp.profileBio")}<textarea placeholder={t('placeholder.NavigationDialogs_68_0')} aria-label={t("hp.profileBio")} maxLength={280} rows={2} value={bio} onChange={event => setBio(event.target.value)} /></label>
     <label>{t("ui.avatar_ca8e82")}<input aria-label={t("ui.avatar_file_1a35e2")} type="file" disabled={saving} accept="image/png,image/jpeg,image/webp" onChange={event => { const file = event.target.files?.[0]; event.target.value = ''; load(file) }} /></label>
     {loading ? <p role="status">{t('target.avatarLoading')}</p> : null}
     <Button variant="ghost" type="button" disabled={saving} onClick={() => { imageRequest.current++; setLoading(false); setAvatar(null) }}>{t("ui.use_initials_14c2e7")}</Button>
@@ -81,7 +83,7 @@ export function SessionDialog({ current, onRename, onClose }: { current: Session
 
   const [title, setTitle] = useState(current.session.title)
   return <NavigationDialog size="M" family="settings" title={t("ui.work_session_21aa04")} onClose={onClose}>
-    <label>{t("ui.session_title_859694")}<input aria-label={t("ui.session_title_859694")} value={title} maxLength={200} onChange={event => setTitle(event.target.value)} /></label>
+    <label>{t("ui.session_title_859694")}<input placeholder={t('placeholder.NavigationDialogs_84_0')} aria-label={t("ui.session_title_859694")} value={title} maxLength={200} onChange={event => setTitle(event.target.value)} /></label>
     <Button variant="primary" actionIcon="save" type="button" onClick={() => { void onRename(title) }}>{t("ui.save_title_c4ecfe")}</Button>
     <p>{t("ui.historical_work_context_restoring_never_starts_a_process_568232")}</p>
     <details className="technical-details"><summary>{t("ui.details_45989d")}</summary>
