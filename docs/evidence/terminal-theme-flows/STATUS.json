@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-14",
+  "status": "IMPLEMENTED_LOCAL_VALIDATED",
+  "humanReview": "AWAITING_HUMAN_REVIEW",
+  "scope": "Theme-aware agent/Shell terminals, notebook notes, agent-aware flows",
+  "tests": {
+    "passing": 68,
+    "failed": 0
+  },
+  "build": "ISOLATED_DOMAIN_CORE_ELECTRON_RENDERER_PASS",
+  "ui": {
+    "status": "PASS",
+    "checks": [
+      "Flow Apply creates an unconfigured Agent step; setup binds Codex to the same node while preserving title, path and connections, without dispatch",
+      "Saved/duplicated flow retains the Agent role but never copies a session identifier",
+      "Notebook rules align across read and edit surfaces; note text persists unchanged",
+      "Agent and Shell backgrounds match white/graphite/black palettes; real Shell viewport rendered; task draft survives theme reloads",
+      "Configured original flow and unconfigured copy survive normal close and cold restart"
+    ]
+  },
+  "finalVisual": {
+    "status": "PASS",
+    "checks": [
+      "Final Focus fills available height without Shell actions in all three themes; existing unsent agent draft preserved"
+    ]
+  },
+  "checks": {
+    "lintExit": 0,
+    "lintErrors": "",
+    "freeze": {
+      "files": 498,
+      "mismatches": []
+    },
+    "diffCheck": 0
+  },
+  "nodeTypes": 6,
+  "newDependencies": 0,
+  "liveInference": "NOT_RUN",
+  "legacyPaths": "NOT_AUTOMATICALLY_REWRITTEN",
+  "commit": "NO_NEW_COMMIT",
+  "push": "NOT_PERFORMED"
+}
