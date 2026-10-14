@@ -141,7 +141,7 @@ button.files-focus__file.ui-button { justify-content: flex-start; border: 0; bac
 .navigation-dialog > header h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .appearance-header > div { flex: 1; min-width: 0; }
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea { padding: var(--space-2) var(--space-3); min-width: 0; }
-input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1; }
+input::placeholder, textarea::placeholder { color: var(--text-secondary); opacity: 1; font: inherit; }
 .focus-mode__header { grid-template-columns: auto auto minmax(0, 1fr) auto; gap: var(--space-3); }
 .focus-mode__identity { min-width: 0; justify-self: center; }
 .focus-mode__identity strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -256,3 +256,8 @@ input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 1
 
 /* Optional Run inspector owns its chrome above Conversation Focus. */
 .navigation-shell--focus ~ .run-workspace { z-index:125; }
+
+/* Shared text fields: preserve local sizing and editor behavior while unifying chrome. */
+:root :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]), textarea, select){border-color:var(--border);border-radius:8px;box-shadow:inset 0 1px 2px color-mix(in srgb,var(--text) 3%,transparent)}
+:root body :is(input,textarea,select):focus-visible:not(:disabled){outline:2px solid var(--text-secondary);outline-offset:2px}
+:root :where(input,textarea)::placeholder{color:var(--text-secondary);opacity:1;font:inherit;letter-spacing:normal}

@@ -62,8 +62,12 @@ export function formatMessage(key: MessageKey, parameters: Parameters = {}, loca
 }
 export const t = formatMessage
 const keysByEnglish = new Map(Object.entries(en).map(([key, value]) => [value, key as MessageKey]))
+const canvasFlowLabels:Readonly<Record<string,string>>={"Implement with a Canvas agent":"Implementar com um agente no Canvas","Choose Codex or Claude Code and an execution profile inside this Canvas block. Select context, review the task and permissions, then start deliberately. Connections never trigger execution.":"Escolha Codex ou Claude Code e um perfil neste bloco do Canvas. Selecione o contexto, revise a tarefa e as permissões e inicie quando estiver pronto. As conexões não iniciam execução."}
+
 /** For known product labels only; never apply to user content or identifiers. */
 export function productLabel(english: string | null): string {
+  if(english&&getLocale()==='pt-BR'&&canvasFlowLabels[english])return canvasFlowLabels[english]!
+
   if (english === null) return ''
   const key = keysByEnglish.get(english)
   return key ? t(key) : english
