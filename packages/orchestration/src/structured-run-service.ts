@@ -50,6 +50,7 @@ export interface PreviewStructuredRunInput {
 }
 
 export interface StartStructuredRunInput {
+  readonly beforeDispatch?: ((run: Run) => void | Promise<void>) | undefined
   readonly projectId: string
   readonly previewId: string
 }
@@ -190,7 +191,7 @@ export class StructuredRunService {
   async start(input: StartStructuredRunInput): Promise<StructuredRunHandle> {
     const record = this.previews.get(input.previewId)
     const continuation = record?.value.projectId === input.projectId ? record.value.continuation : null
-    if (continuation && this.pendingContinuations.has(continuation.vendorSessionId)) throw new Error('This official Codex session already has an active continuation')
+    if (continuation && this.pendingContinuations.has(continuation.vendorSessionId)) throw new Error('This official CLI session already has an active continuation')
     if (continuation) this.pendingContinuations.add(continuation.vendorSessionId)
     try { return await this.startOwned(input) }
     catch (error) { if (continuation) this.pendingContinuations.delete(continuation.vendorSessionId); throw error }
@@ -242,7 +243,8 @@ export class StructuredRunService {
       instruction: record.value.instruction,
       contextSerialization: created.snapshot.serialization,
       executionConfig: record.value.executionConfig,
-      ...(prepared ? { executionContract: prepared, agentSessionId: prepared.contract.agent.sessionId, beforeDispatch: (run: Run) => foundation!.assertDispatch(prepared, reservationId!, run.id) } : {}),
+      ...(prepared ? { executionContract: prepared, agentSessionId: prepared.contract.agent.sessionId } : {}),
+      beforeDispatch: async (run: Run) => { if(prepared) await foundation!.assertDispatch(prepared,reservationId!,run.id); await input.beforeDispatch?.(run) },
       ...(record.value.continuation ? { continuation: record.value.continuation } : {}),
       onCreated: run => {
         if (prepared && reservationId) foundation!.attach(prepared.contract.agent.sessionId, reservationId, run)
@@ -298,15 +300,15 @@ export class StructuredRunService {
 
   private resolveContinuation(projectId: string, previousRunId: string, config: RunExecutionConfigSnapshot, cwd: string): NonNullable<ExecuteRunInput['continuation']> {
     const run = this.dependencies.getRun(previousRunId)
-    if (!run || run.projectId !== projectId || run.adapterId !== 'codex' || config.executorId !== 'codex') throw new Error('Official resume requires a previous Codex Run from this project')
-    if (!['COMPLETED', 'FAILED', 'INTERRUPTED'].includes(run.status)) throw new Error('Previous Codex Run is still active')
+    if (!run || run.projectId !== projectId || !['codex','claude'].includes(config.executorId) || run.adapterId !== config.executorId) throw new Error('Official resume requires a previous compatible CLI Run from this project')
+    if (!['COMPLETED', 'FAILED', 'INTERRUPTED'].includes(run.status)) throw new Error('Previous CLI Run is still active')
     const vendor = run.metadata['vendorSession'] as { vendor?: unknown; id?: unknown; origin?: unknown; cwd?: unknown } | undefined
-    if (!vendor || vendor.vendor !== 'codex' || vendor.origin !== 'CLI_THREAD_STARTED' || typeof vendor.id !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(vendor.id)) throw new Error('No verified official Codex session. Start a NEW SESSION FROM COMPILED CONTEXT instead.')
+    if (!vendor || vendor.vendor !== config.executorId || vendor.origin !== (config.executorId==='claude'?'CLI_SYSTEM_INIT':'CLI_THREAD_STARTED') || typeof vendor.id !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(vendor.id)) throw new Error('No verified official CLI session. Start a NEW SESSION FROM COMPILED CONTEXT instead.')
     if (vendor.cwd !== cwd || run.metadata['cwd'] !== cwd) throw new Error('Project workspace changed; official resume is unavailable')
     const prior = run.executionConfig
     if (!prior || ['profileId', 'profileVersion', 'executorId', 'model', 'reasoningMode', 'sandboxMode', 'permissionMode'].some(key => prior[key as keyof RunExecutionConfigSnapshot] !== config[key as keyof RunExecutionConfigSnapshot])) throw new Error('Official resume requires the unchanged original Execution Profile')
-    if (this.dependencies.listRuns?.(projectId).some(candidate => ['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(candidate.status) && (candidate.metadata['continuation'] as ExecuteRunInput['continuation'])?.vendorSessionId === vendor.id)) throw new Error('This official Codex session already has an active continuation')
-    return { vendor: 'codex', vendorSessionId: vendor.id, previousRunId }
+    if (this.dependencies.listRuns?.(projectId).some(candidate => ['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(candidate.status) && (candidate.metadata['continuation'] as ExecuteRunInput['continuation'])?.vendorSessionId === vendor.id)) throw new Error('This official CLI session already has an active continuation')
+    return { vendor: config.executorId as 'codex'|'claude', vendorSessionId: vendor.id, previousRunId }
   }
 
   private async requireAvailableAdapter(executorId: string): Promise<AdapterDescriptor> {

@@ -299,3 +299,10 @@ button:focus-visible { outline: var(--focus-width) solid var(--text); outline-of
 .github-object > button { justify-self:start; }
 .github-context > label { display:grid; gap:8px; max-width:560px; }
 .github-context select { max-width:100%; }
+
+/* Keep the Agents entry out of the environment facts grid. */
+.environment-overview>.environment-agent-shortcut{grid-column:1/-1;justify-self:start;align-self:start;min-height:36px;max-width:100%;height:auto}
+.environment-overview .agent-provider-links{flex-wrap:wrap;justify-content:flex-start}
+.environment-overview>section{border-right:0;border:1px solid var(--border);border-radius:12px}
+@media(max-width:1050px){.environment-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.environment-overview>section:last-child{grid-column:1/-1}}
+@media(max-width:720px){.environment-overview{grid-template-columns:minmax(0,1fr)}}

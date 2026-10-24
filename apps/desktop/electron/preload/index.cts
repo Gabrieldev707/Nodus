@@ -192,6 +192,9 @@ const execution = Object.freeze({
   workspace: (projectId: string) => ipcRenderer.invoke('nodus:execution:workspace', { projectId }),
   updatePresentation: (input: unknown) => ipcRenderer.invoke('nodus:execution:update-presentation', input),
   selectSession: (projectId: string, id: string | null) => ipcRenderer.invoke('nodus:execution:select-session', { projectId, id }),
+  agentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:agent-terminal',{projectId,agentId}),
+  startAgentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:start-agent-terminal',{projectId,agentId}),
+  cancelAgentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:cancel-agent-terminal',{projectId,agentId}),
   createShellSession: (projectId: string) => ipcRenderer.invoke('nodus:execution:create-shell-session', { projectId }),
   workspaceShell: (projectId: string, id: string) => ipcRenderer.invoke('nodus:execution:workspace-shell', { projectId, id }),
   prepareAgentTask: (input: unknown) => ipcRenderer.invoke('nodus:execution:prepare-agent-task', input),
@@ -228,4 +231,13 @@ const github = Object.freeze({
   activity: (input: unknown) => ipcRenderer.invoke('nodus:github:activity', input), cancelActivity: () => ipcRenderer.invoke('nodus:github:cancelActivity'),
 })
 const frontend = Object.freeze({ history: (projectId:string) => ipcRenderer.invoke('nodus:frontend:history',{projectId}), tools: () => ipcRenderer.invoke('nodus:frontend:tools'), relations: (projectId:string,sourceId:string) => ipcRenderer.invoke('nodus:frontend:relations',{projectId,sourceId}), sourceHandoff: (projectId:string,sourceId:string,instruction:string) => ipcRenderer.invoke('nodus:frontend:source-handoff',{projectId,sourceId,instruction}) })
-contextBridge.exposeInMainWorld('nodus', Object.freeze({ frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))
+const mcp = Object.freeze({
+ snapshot:()=>ipcRenderer.invoke('nodus:mcp:snapshot'),enable:(enabled:boolean)=>ipcRenderer.invoke('nodus:mcp:enable',enabled),save:(input:unknown)=>ipcRenderer.invoke('nodus:mcp:save',input),
+ transition:(id:string,state:string)=>ipcRenderer.invoke('nodus:mcp:transition',{id,state}),configuration:(id:string)=>ipcRenderer.invoke('nodus:mcp:configuration',id),reviewTask:(id:string,approve:boolean)=>ipcRenderer.invoke('nodus:mcp:review-task',{id,approve}),
+ onMutation:(prepare:(id:string)=>Promise<void>,release:(projectId:string|null)=>void)=>{
+  const pending=new Set<string>(),begin=(_event:unknown,id:unknown)=>{if(typeof id!=='string')return;pending.add(id);void Promise.resolve().then(()=>prepare(id)).then(()=>{if(pending.has(id))ipcRenderer.send('nodus:mcp:mutation-ack',id,true);else release(null)},()=>{ipcRenderer.send('nodus:mcp:mutation-ack',id,false);release(null)})},end=(_event:unknown,id:unknown)=>{if(typeof id==='string')pending.delete(id);release(null)},changed=(_event:unknown,projectId:unknown)=>{if(typeof projectId==='string')release(projectId)}
+  ipcRenderer.on('nodus:mcp:mutation-prepare',begin);ipcRenderer.on('nodus:mcp:mutation-finish',end);ipcRenderer.on('nodus:mcp:project-changed',changed)
+  return()=>{pending.clear();ipcRenderer.removeListener('nodus:mcp:mutation-prepare',begin);ipcRenderer.removeListener('nodus:mcp:mutation-finish',end);ipcRenderer.removeListener('nodus:mcp:project-changed',changed);release(null)}
+ }
+})
+contextBridge.exposeInMainWorld('nodus', Object.freeze({ mcp, frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))

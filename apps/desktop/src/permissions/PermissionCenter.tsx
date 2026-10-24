@@ -13,22 +13,25 @@ function contextRows(request: PermissionRequest) {
   return [['Project', request.projectId], ['Session', request.workSessionId], ['Node', request.nodeId], ['Run', request.runId]] as const
 }
 
-export function PermissionRequests({ projectId, compact = false, highlightId = null, onChanged }: { projectId: string | null; compact?: boolean; highlightId?: string | null | undefined; onChanged?: () => void }) {
+export function PermissionRequests({ projectId, compact = false, highlightId = null, onChanged, quiet = false, resource, nodeId, terminalSessionId }: { projectId: string | null; compact?: boolean; highlightId?: string | null | undefined; onChanged?: () => void; quiet?:boolean; resource?:string; nodeId?:string; terminalSessionId?:string }) {
   useLocale()
 
+  const pt=useLocale()==='pt-BR'
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null); const [error, setError] = useState<string | null>(null); const [busy, setBusy] = useState<string | null>(null)
   const refresh = useCallback(async () => { if (!window.nodus) return; try { setSnapshot(await window.nodus.permissions.snapshot(projectId)); setError(null) } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.permissions_unavailable_bf8f12")) } }, [projectId])
   useEffect(() => window.nodus ? subscribePermissionRefresh(() => { void refresh() }, window.nodus.notifications.onChanged) : undefined, [refresh])
   const resolve = async (request: PermissionRequest, decision: 'ALLOW' | 'DENY', scope: PermissionScope | null) => {
     setBusy(request.id); try { await window.nodus?.permissions.resolve({ requestId: request.id, decision, persistScope: scope }); await refresh(); onChanged?.() } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.decision_failed_fdcbbb")) } finally { setBusy(null) }
   }
+  const requests=snapshot?.pending.filter(request=>(resource===undefined||request.resource===resource)&&(nodeId===undefined||request.nodeId===nodeId)&&(terminalSessionId===undefined||request.sessionId===terminalSessionId))??[]
+  if(quiet&&!requests.length&&!error)return null
   return <section className={'permission-requests' + (compact ? ' permission-requests--compact' : '')} aria-label={t("ui.pending_permission_requests_433074")}>
     {error ? <p role="alert" className="permission-error">{error}</p> : null}
-    {!snapshot?.pending.length ? <p className="permission-empty">{t("ui.no_pending_requests_4c963f")}</p> : null}
-    {snapshot?.pending.map(request => <article key={request.id} className="permission-card" data-highlighted={request.id === highlightId}>
-      <header><ShieldCheck /><span><small>{productLabel(permissionCapabilityLabels[request.capability])}</small><strong>{request.action}</strong></span><em>{t("ui.ask_6d6125")}</em></header>
-      <code>{request.resource}</code><p>{request.reason}</p>
-      <details className="permission-context"><summary>{t("ui.request_context_b9c115")}</summary><code>{request.capability}</code><dl>{contextRows(request).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{productLabel(label)}</dt><dd><code>{value}</code></dd></div>)}</dl></details>
+    {!requests.length ? <p className="permission-empty">{t("ui.no_pending_requests_4c963f")}</p> : null}
+    {requests.map(request => <article key={request.id} className="permission-card" data-highlighted={request.id === highlightId}>
+      <header><ShieldCheck /><span><small>{productLabel(permissionCapabilityLabels[request.capability])}</small><strong>{request.resource.startsWith('agent-terminal:')?(pt?'Abrir terminal do agente':'Open agent terminal'):request.action}</strong></span><em>{pt?'Aguardando você':'Awaiting you'}</em></header>
+      {request.resource.startsWith('agent-terminal:')?<p>{pt?'Permitir que a CLI do agente seja iniciada na pasta deste projeto. As ações seguintes usam as permissões da própria CLI.':'Allow the agent CLI to start in this project folder. Subsequent actions use the CLI’s own permissions.'}</p>:<><code>{request.resource}</code><p>{request.reason}</p></>}
+      <details className="permission-context"><summary>{t("ui.request_context_b9c115")}</summary><code>{request.capability}</code><code>{request.resource}</code><dl>{contextRows(request).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{productLabel(label)}</dt><dd><code>{value}</code></dd></div>)}</dl></details>
       <p className="permission-duration">{t("hp.permissionOnce")}</p><div className="permission-primary-actions"><Button variant="secondary" disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'DENY', null)}>{t("ui.deny_once_45b82e")}</Button><Button variant="primary" actionIcon="check" className="permission-allow" disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'ALLOW', null)}>{t("ui.allow_once_168511")}</Button></div>
       <details><summary>{t("ui.remember_decision_0cc4ee")}</summary><div className="permission-scope-actions">
         {([['RUN', request.runId], ['NODE', request.nodeId], ['SESSION', request.workSessionId], ['PROJECT', request.projectId]] as const).filter(([, id]) => id).map(([scope]) => <div key={scope}><span>{enumLabel(scope).toLowerCase()}</span><Button variant="secondary" disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'DENY', scope)}>{t("ui.deny_05a2d7")}</Button><Button variant="secondary" disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'ALLOW', scope)}>{t("ui.allow_e213c1")}</Button></div>)}

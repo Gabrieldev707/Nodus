@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { entityIdSchema, nodeTypeSchema } from './schemas.js'
 import { targetedFlowDefinitions } from './targeted-flows.js'
+import { mediaBlueprintDefinitions, mediaRecipeDefinitions } from './media-flows.js'
 
 export const integrationCapabilitySchema = z.enum(['WEB_RESEARCH', 'MANUAL_SOURCES', 'DRIVE_READ', 'DRIVE_SEARCH', 'CALENDAR_READ', 'MAIL_READ', 'MAIL_SEARCH', 'GITHUB_READ'])
 export type IntegrationCapability = z.infer<typeof integrationCapabilitySchema>
@@ -63,7 +64,7 @@ const recipeDefinitions: Array<[string, Recipe['primitive'], string, Recipe['inp
   ['validation', 'NOTE', 'Validate outcomes', ['RESULT', 'INTENT', 'DECISION', 'CONTEXT'], ['EVIDENCE', 'DECISION'], 'Record actual checks, observed results, diff, known limitations and provenance. Never infer success from agent prose.'],
   ['review', 'CONVERSATION', 'Review evidence', ['RESULT', 'EVIDENCE', 'CONTEXT'], ['DECISION'], 'Review explicit findings or an executor Result with its original provenance. Decide the next action before creating another Handoff.'],
 ]
-export const builtInRecipes: readonly Recipe[] = recipeDefinitions.map(([id, primitive, name, inputs, outputs, guidance]) => recipeSchema.parse({ id, version: 1, name, primitive, inputs, outputs, guidance, description: guidance, category: 'Core', requiredCapabilities: [], optionalCapabilities: id === 'research' ? ['WEB_RESEARCH'] : [] }))
+export const builtInRecipes: readonly Recipe[] = [...recipeDefinitions.map(([id, primitive, name, inputs, outputs, guidance]) => recipeSchema.parse({ id, version: 1, name, primitive, inputs, outputs, guidance, description: guidance, category: 'Core', requiredCapabilities: [], optionalCapabilities: id === 'research' ? ['WEB_RESEARCH'] : [] })), ...mediaRecipeDefinitions.map(recipe => recipeSchema.parse(recipe))]
 
 const definitions: Array<[string, string, string, string, Blueprint['color'], string[]]> = [
   ['product_discovery', 'Product Discovery', 'Product', 'Define users, pains, evidence, scope and measurable acceptance criteria before building.', 'BLUE', ['research', 'discussion', 'requirements', 'review']],
@@ -96,7 +97,7 @@ export const builtInBlueprints: readonly Blueprint[] = [...originalBlueprints, .
   nodes: flow.steps.map((step, index) => ({ key: 'step_' + index, recipeId: step.recipeId, recipeVersion: 1, title: step.title, section: index < 2 ? 'Understand' : step.recipeId === 'execution' ? 'Implement' : 'Decide and validate' })),
   connections: flow.steps.slice(1).map((step, index) => ({ source: 'step_' + index, target: 'step_' + (index + 1), semantic: step.recipeId === 'validation' ? 'VALIDATION' : flow.steps[index]!.recipeId === 'research' ? 'EVIDENCE' : 'PROGRESSION' })),
   requiredCapabilities: [], optionalCapabilities: flow.steps.some(step => step.recipeId === 'research') ? ['WEB_RESEARCH'] : [],
-}))]
+})), ...mediaBlueprintDefinitions.map(flow => blueprintSchema.parse(flow))]
 
 /** Shared geometry keeps preview layout and persisted flow nodes aligned. */
 export function recipeNodeSize(recipe: Recipe): {width:number;height:number} {
@@ -158,7 +159,7 @@ export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[]
 
 export function suggestBlueprint(idea: string, blueprints: readonly Blueprint[] = builtInBlueprints): Blueprint {
   const text = idea.toLocaleLowerCase()
-  const matches: Array<[RegExp, string]> = [[/bug|erro|defeito|crash/u, 'bug'], [/security|seguran/u, 'security'], [/refactor|refator/u, 'refactor'], [/competitor|concorr/u, 'competitors'], [/market|mercado/u, 'market'], [/release|lançamento/u, 'release'], [/existing|existente|codebase|investig/u, 'existing_system'], [/\bapi\b/u, 'api'], [/architecture|arquitet/u, 'architecture'], [/research|pesquisa/u, 'research'], [/feature|funcionalidade/u, 'feature'], [/app|site|store|loja|ecommerce/u, 'web_app']]
+  const matches: Array<[RegExp, string]> = [[/bug|erro|defeito|crash/u, 'bug'], [/security|seguran/u, 'security'], [/refactor|refator/u, 'refactor'], [/campaign|campanha/u, 'media_campaign'], [/video|vídeo/u, 'media_create_video'], [/(edit|retoc|retouch|editar).*(photo|foto)|(photo|foto).*(edit|retoc|retouch)/u, 'media_edit_photo'], [/(edit|editar).*(image|imagem)|(image|imagem).*(edit|editar)/u, 'media_edit_image'], [/\b(image|imagem|foto|photo)\b/u, 'media_create_image'], [/competitor|concorr/u, 'competitors'], [/market|mercado/u, 'market'], [/release|lançamento/u, 'release'], [/existing|existente|codebase|investig/u, 'existing_system'], [/\bapi\b/u, 'api'], [/architecture|arquitet/u, 'architecture'], [/research|pesquisa/u, 'research'], [/feature|funcionalidade/u, 'feature'], [/app|site|store|loja|ecommerce/u, 'web_app']]
   return blueprints.find(blueprint => blueprint.id === matches.find(([pattern]) => pattern.test(text))?.[1]) ?? blueprints[0]!
 }
 

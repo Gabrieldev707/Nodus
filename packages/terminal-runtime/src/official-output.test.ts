@@ -18,4 +18,10 @@ describe('official narrative extraction', () => {
     const values = reader.read(JSON.stringify({ type: 'assistant', message: { id: 'm1', content: [{ type: 'text', text: 'Narrative' }, { type: 'thinking', thinking: 'private reasoning' }, { type: 'tool_use', name: 'shell' }] } }) + '\n' + JSON.stringify({ type: 'result', result: 'Do not infer a second response' }) + '\n', 's', 'now')
     expect(values).toHaveLength(1); expect(values[0]).toMatchObject({ text: 'Narrative', vendor: 'claude' })
   })
+
+  it('accepts Claude session identity only from a valid official system init record', () => {
+    const reader = new OfficialOutputReader('claude'), id = '10000000-0000-4000-8000-000000000021'
+    const records = [{type:'system',subtype:'init',session_id:id},{type:'assistant',session_id:id},{type:'system',subtype:'status',session_id:id},{type:'system',subtype:'init',session_id:'not-a-uuid'}]
+    expect(reader.read(records.map(record=>JSON.stringify(record)).join('\n')+'\n','s','now')).toEqual([{type:'VENDOR_SESSION',sessionId:'s',vendor:'claude',vendorSessionId:id,occurredAt:'now'}])
+  })
 })

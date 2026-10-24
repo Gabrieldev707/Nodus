@@ -1,4 +1,5 @@
-import { IdentityGlyph, IdentityLabel } from '../appearance/IdentityLabel.js'
+import { IdentitySelect } from '../appearance/IdentitySelect.js'
+import { IdentityLabel } from '../appearance/IdentityLabel.js'
 import { ChatGPTAccountControls } from './ChatGPTAccountControls.js'
 import type { ChatGPTAccountStatus } from '../../electron/shared/chatgpt-account.js'
 import {SendToAgent} from '../canvas/SendToAgent.js'
@@ -137,6 +138,16 @@ export function HybridConversation({ projectId, nodeId, full, focus, legacy, nav
     } }; void poll(); const timer = setInterval(() => void poll(), 750); return () => { active = false; clearInterval(timer); }; }, [ownsView, full, thread?.id, busy, recoveredPending]);
     useEffect(()=>{if(focus&&spatial?.conversationRunTarget)setLegacyOpen(true)},[focus,spatial?.conversationRunTarget?.request])
     useEffect(()=>{if(!full||!ownsView||switching)return;window.dispatchEvent(new CustomEvent('nodus:conversation-presentation',{detail:{projectId,nodeId,provider:mode,title:web?choices.find(item=>item[0]===mode)?.[1]??mode:thread?.title??label('New conversation','Nova conversa'),draft:Boolean(draft||attachments.length)}}))},[projectId,nodeId,mode,thread?.title,draft,attachments.length,ownsView,full,switching])
+    useEffect(() => {
+      if (!full || !ownsView) return
+      const reload = (event: Event) => {
+        const target = (event as CustomEvent<{projectId:string;nodeId:string;conversationId:string}>).detail
+        if (target?.projectId !== projectId || target.nodeId !== nodeId) return
+        void perform(async () => { await flush(); const value=await refresh(); const item=value.conversations.find(c=>c.id===target.conversationId); if(item) { await open(item); rememberMode(item.provider); setContextOpen(true) } }).catch(fail)
+      }
+      window.addEventListener('nodus:native-draft-changed',reload)
+      return () => window.removeEventListener('nodus:native-draft-changed',reload)
+    }, [projectId,nodeId,full,ownsView,switching,recoveredPending])
     const change = (value: typeof edit.current) => { edit.current = value; dirty.current = true; setDraft(value.draft); setAttachments(value.attachments); setSourceIds(value.sourceIds); };
     const perform = async (work: () => Promise<void>) => { if (switching || sending.current || recoveredPending)
         return; setSwitching(true); try {
@@ -238,7 +249,7 @@ export function HybridConversation({ projectId, nodeId, full, focus, legacy, nav
       <header className="hybrid-header">
         <Button variant="icon" aria-label={label('Conversation history', 'Histórico de conversas')} aria-expanded={historyOpen} onClick={() => { setHistoryOpen(!historyOpen); void refresh().catch(fail); }}><PanelLeft size={17} aria-hidden="true" /></Button>
         <strong title={web ? label('Web conversation', 'Conversa WEB') : threadTitle(thread)}>{web ? label('Web conversation', 'Conversa WEB') : threadTitle(thread)}</strong>
-        <span className="hybrid-mode-selector"><IdentityGlyph identity={mode}/><select aria-label={label('Conversation provider and mode', 'Provedor e modo da conversa')} value={mode} disabled={requestActive || switching} onChange={event => void perform(() => choose(event.target.value))}>{choices.map(([value]) => <option key={value} value={value}>{providerTitle(value)}</option>)}</select></span>
+        <span className="hybrid-mode-selector"><IdentitySelect label={label('Conversation provider and mode','Provedor e modo da conversa')} value={mode} disabled={requestActive||switching} onChange={value=>void perform(()=>choose(value))} options={choices.map(([value])=>({value,label:providerTitle(value),identity:value}))}/></span>
         <div className="hybrid-header-controls">{focusControls}<Button variant="icon" aria-label={label('Conversation options', 'Opções da conversa')} aria-expanded={optionsOpen} onClick={() => setOptionsOpen(!optionsOpen)}><Ellipsis size={18} aria-hidden="true" /></Button></div>
       </header>
       {optionsOpen ? <div className="hybrid-options" role="dialog" aria-modal="true" aria-label={label('Conversation options', 'Opções da conversa')}>

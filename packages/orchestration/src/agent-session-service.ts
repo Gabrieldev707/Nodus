@@ -127,7 +127,8 @@ export class AgentSessionService {
     if (!session || session.reservationId !== reservationId) return
     const run = session.activeRunId ? this.deps.run(session.activeRunId) : null
     const vendor = run?.metadata['vendorSession'] as { vendor?: unknown; id?: unknown; origin?: unknown; cwd?: unknown } | undefined
-    const verified = run?.adapterId === 'codex' && vendor?.vendor === 'codex' && vendor.origin === 'CLI_THREAD_STARTED' && vendor.cwd === session.cwd && typeof vendor.id === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(vendor.id) ? vendor.id : null
+    const executor=session.configuration.executorId
+    const verified = run?.adapterId === executor && vendor?.vendor === executor && vendor.origin === (executor==='claude'?'CLI_SYSTEM_INIT':'CLI_THREAD_STARTED') && vendor.cwd === session.cwd && typeof vendor.id === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(vendor.id) ? vendor.id : null
     if (verified && session.vendorSessionId && session.vendorSessionId !== verified) throw new Error('Official AgentSession identity changed')
     const status = run && ['COMPLETED', 'INTERRUPTED', 'FAILED'].includes(run.status) ? run.status as 'COMPLETED' | 'INTERRUPTED' | 'FAILED' : failed ? 'FAILED' : 'INTERRUPTED'
     this.update(session, { status, activeRunId: null, reservationId: null, vendorSessionId: verified ?? session.vendorSessionId })

@@ -1,3 +1,4 @@
+import { InspectorSession } from './InspectorSession.js'
 import { IdentityGlyph } from '../appearance/IdentityLabel.js'
 import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
 import { Button } from '../appearance/Button.js'
@@ -21,7 +22,7 @@ import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 import { StatusLabel } from '../appearance/StatusLabel.js'
 
 export function CanvasInspector({ projectId, onClose, flush, onExecute, visible = true }: { visible?: boolean; projectId: string; onClose: () => void; flush: () => Promise<void>; onExecute: (request: ExecuteWithSource) => void }) {
-  useLocale()
+  const pt=useLocale()==='pt-BR',label=(en:string,br:string)=>pt?br:en
 
   const editor = useEditor()
   const id = useEditorSlice(state => state.inspectorId)
@@ -47,6 +48,9 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
   const title = multi ? `${ids.length} selected` : edge ? 'Connection' : (node ? nodeDisplayTitle(node.data) : 'Inspector')
   const nodeType = node?.type === 'nodus' ? node.data.nodeType : null
   const editable = mode === 'EDIT'
+  const recommended=nodeType==='CONVERSATION'||(node?.type==='nodus'&&node.data.configuration['canvasAgentKind'])?{width:720,height:560}:nodeType==='TERMINAL'?{width:680,height:460}:nodeType==='NOTE'?{width:400,height:300}:null
+  const [sizePreview,setSizePreview]=useState(false)
+  useEffect(()=>setSizePreview(false),[id])
   const presentation = inspectorPresentation(workspaceWidth, width)
   const spatial = useSpatialNavigation()
   useModalFocus(panel, Boolean(visible && id && (node || edge) && !presentation.reservesCanvas && !spatial?.overlayActive))
@@ -121,9 +125,10 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
         {node.type === 'nodus' ? <>
           <p className="inspector-hint">{productLabel(node.data.detail)}</p>
           {nodeType === 'BROWSER' ? <BrowserInspector key={`context:${node.id}`} embedded projectId={projectId} nodeId={node.id} onClose={onClose} /> : ['FILES', 'NOTE', 'DIAGRAM'].includes(nodeType ?? '') ? (!(nodeType === 'DIAGRAM' && spatial?.overlayActive) && <ContextInspector key={`context:${node.id}`} embedded handoffDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} node={{ id: node.id, type: node.data.nodeType }} onClose={onClose} />) : <>
-            <section className="inspector-section"><h3>{t("ui.execution_permissions_19b553")}</h3><p className="inspector-hint">{nodeType === 'TERMINAL' ? t("ui.local_execution_session_opening_this_inspector_does_not_star_1364c1") : t("ui.discussion_context_opening_this_inspector_does_not_dispatch__772247")}</p><p className="inspector-hint">{t("ui.executor_and_profile_assignments_are_not_available_in_this_c_809370")}</p></section>
+            <section className="inspector-section"><h3>{t("ui.execution_permissions_19b553")}</h3><p className="inspector-hint">{nodeType === 'TERMINAL' ? t("ui.local_execution_session_opening_this_inspector_does_not_star_1364c1") : t("ui.discussion_context_opening_this_inspector_does_not_dispatch__772247")}</p><InspectorSession projectId={projectId} sessionId={typeof node.data.configuration['agentSessionId']==='string'?node.data.configuration['agentSessionId']:null} executor={typeof node.data.configuration['executorId']==='string'?node.data.configuration['executorId']:typeof node.data.configuration['apiProvider']==='string'?node.data.configuration['apiProvider']:nodeType==='TERMINAL'?'shell':null}/><Button variant="secondary" onClick={()=>{onClose();spatial?.enterFocus(node.id)}}>{label('Open session controls','Abrir controles da sessão')}</Button></section>
             <ContextHandoff key={node.id} availableDestinations={destinations} onConnectionChanged={updateConnection} onExecute={execute} projectId={projectId} nodeId={node.id} />
           </>}
+          {recommended&&(Number(node.width)<recommended.width||Number(node.height)<recommended.height)?<section className="inspector-section"><h3>{label('Comfortable size','Tamanho confortável')}</h3><p className="inspector-hint">{label('Recommended','Recomendado')}: {recommended.width} × {recommended.height}. {label('The position and content stay intact.','A posição e o conteúdo são preservados.')}</p>{sizePreview?<><div className="inspector-size-preview" aria-label={label('Recommended size preview','Prévia do tamanho recomendado')} style={{aspectRatio:recommended.width/recommended.height}}><span>{recommended.width} × {recommended.height}</span></div><Button variant="secondary" disabled={!editable} onClick={()=>{editor.perform(structure=>({...structure,nodes:structure.nodes.map(item=>item.id===node.id?{...item,size:{width:Math.max(item.size.width,recommended.width),height:Math.max(item.size.height,recommended.height)}}:item)}));setSizePreview(false)}}>{label('Apply recommended size','Aplicar tamanho recomendado')}</Button><Button variant="ghost" onClick={()=>setSizePreview(false)}>{label('Cancel','Cancelar')}</Button>{!editable?<p className="inspector-hint">{label('Switch to Edit mode to apply.','Entre no modo Editar para aplicar.')}</p>:null}</>:<Button variant="secondary" onClick={()=>setSizePreview(true)}>{label('Preview size','Prévia do tamanho')}</Button>}</section>:null}
           <NodeConnections key={`connections:${node.id}`} projectId={projectId} nodeId={node.id} flush={flush} />
         </> : <p className="inspector-hint">{t("ui.frame_groups_visual_items_move_and_resize_it_in_edit_mode_97351e")}</p>}
         <details className="inspector-section"><summary>{t("ui.metadata_9eddf5")}</summary><dl className="inspector-properties"><dt>{t("ui.node_id_692e6b")}</dt><dd>{node.id}</dd><dt>{t("ui.project_985959")}</dt><dd>{projectId}</dd></dl></details>

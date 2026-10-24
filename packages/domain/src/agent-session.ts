@@ -25,7 +25,7 @@ export const executionContractSchema = z.object({
   version: z.literal(1), id, project: z.object({ id, cwd: z.string().min(1).max(4096) }).strict(),
   task: z.object({ instruction: z.string().trim().min(1).max(32768) }).strict(),
   agent: z.object({ sessionId: id, type: agentTypeSchema, configuration: agentConfigurationSchema,
-    continuation: z.object({ vendor: z.literal('codex'), vendorSessionId: z.uuid(), previousRunId: id }).strict().nullable(),
+    continuation: z.object({ vendor: z.enum(['codex','claude']), vendorSessionId: z.uuid(), previousRunId: id }).strict().nullable(),
   }).strict(),
   context: z.object({ serializationSha256: digest, byteSize: z.number().int().nonnegative(), references: z.array(z.object({
     sourceId: id, type: id, sha256: digest, trust: z.enum(['TRUSTED_LOCAL', 'UNTRUSTED_DATA']), byteSize: z.number().int().nonnegative(),
@@ -40,7 +40,7 @@ export const executionContractSchema = z.object({
   const executor = value.agent.configuration.executorId
   if (value.agent.type !== (executor === 'codex' ? 'CODEX' : 'CLAUDE_CODE') || value.permissions.resource !== `executor:${executor}`) ctx.addIssue({ code: 'custom', message: 'Agent and permissions mismatch' })
   if (value.permissions.approvalPolicy !== (value.agent.configuration.permissionMode ?? 'CLI_DEFAULT') || (executor === 'claude' && value.permissions.effectiveSandbox !== 'CLI_MANAGED') || (executor === 'codex' && (value.permissions.effectiveSandbox === 'CLI_MANAGED' || value.agent.configuration.sandboxMode && value.permissions.effectiveSandbox !== value.agent.configuration.sandboxMode))) ctx.addIssue({ code: 'custom', message: 'Effective permissions differ from reviewed configuration' })
-  if (value.agent.continuation && executor !== 'codex') ctx.addIssue({ code: 'custom', message: 'Unsupported continuation' })
+  if (value.agent.continuation && executor !== value.agent.continuation.vendor) ctx.addIssue({ code: 'custom', message: 'Unsupported continuation' })
 })
 export type ExecutionContract = z.infer<typeof executionContractSchema>
 export interface PreparedExecutionContract { readonly contract: ExecutionContract; readonly sha256: string }

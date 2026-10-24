@@ -60,7 +60,7 @@ export class CanvasEditor {
     if (this.store.getState().dirty || this.store.getState().saving) throw new Error('Save current Canvas changes before receiving a Path')
     for (const node of nodes) this.metadata.set(node.id, node.data)
     const next = { structure: document.structure, edges: this.normalizeEdges(edges) }
-    if (document.version === this.version) this.history.replaceCurrent(next)
+    if (document.version === this.version && JSON.stringify(next.edges) === JSON.stringify(this.history.current.edges)) this.history.replaceCurrent(next)
     else this.history.commit(next)
     this.version = document.version
     this.project(this.history.current)

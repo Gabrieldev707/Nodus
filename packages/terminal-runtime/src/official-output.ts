@@ -17,6 +17,7 @@ export class OfficialOutputReader {
       try { raw = JSON.parse(line) } catch { continue }
       if (!raw || typeof raw !== 'object') continue
       const value = raw as Record<string, unknown>
+      if(this.vendor==='claude'&&value['type']==='system'&&value['subtype']==='init'&&typeof value['session_id']==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(value['session_id']))events.push({type:'VENDOR_SESSION',sessionId,vendor:'claude',vendorSessionId:value['session_id'],occurredAt})
       let messageId: unknown, text: unknown
       if (this.vendor === 'codex' && value['type'] === 'item.completed') {
         const item = value['item'] as Record<string, unknown> | undefined

@@ -4,6 +4,7 @@ import { z } from 'zod'
 
 export const executionIpcChannels = Object.freeze({
   workspace: 'nodus:execution:workspace', updatePresentation: 'nodus:execution:update-presentation', selectSession: 'nodus:execution:select-session', createShellSession: 'nodus:execution:create-shell-session', workspaceShell: 'nodus:execution:workspace-shell', prepareAgentTask: 'nodus:execution:prepare-agent-task',
+  agentTerminal: 'nodus:execution:agent-terminal', startAgentTerminal: 'nodus:execution:start-agent-terminal', cancelAgentTerminal: 'nodus:execution:cancel-agent-terminal',
   catalog: 'nodus:execution:catalog', profiles: 'nodus:execution:profiles', saveProfile: 'nodus:execution:save-profile',
   deleteProfile: 'nodus:execution:delete-profile', note: 'nodus:execution:note', configureNote: 'nodus:execution:configure-note',
   transitionItem: 'nodus:execution:transition-item', previewItem: 'nodus:execution:preview-item', executeItem: 'nodus:execution:execute-item',
@@ -32,6 +33,9 @@ const run = z.object({ projectId: entityIdSchema, runId: entityIdSchema }).stric
 
 export interface ExecutionIpcMain { handle(channel: string, handler: (event: unknown, input?: unknown) => unknown): void; removeHandler(channel: string): void }
 export interface ExecutionIpcService {
+  agentTerminal?(projectId:string,agentId:string):unknown
+  startAgentTerminal?(projectId:string,agentId:string):unknown
+  cancelAgentTerminal?(projectId:string,agentId:string):unknown
   canvasApiProviders?(projectId: string): unknown
   bindCanvasAgent?(input: unknown): unknown
   createAgentSession?(projectId: string, profileId: string): unknown
@@ -81,6 +85,7 @@ export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIp
   ]
   const canvasHandlers: [string, (event: unknown, input?: unknown) => unknown][] = []
   if (service.bindCanvasAgent) canvasHandlers.push([executionIpcChannels.bindCanvasAgent, (event, input) => { authorize(event); return service.bindCanvasAgent!(parse(canvasAgentBindingSchema, input)) }])
+  for (const method of ['agentTerminal','startAgentTerminal','cancelAgentTerminal'] as const) if(service[method]) canvasHandlers.push([executionIpcChannels[method],(event,input)=>{authorize(event);const value=parse(project.extend({agentId:entityIdSchema}).strict(),input);return service[method]!(value.projectId,value.agentId)}])
   if (service.canvasApiProviders) canvasHandlers.push([executionIpcChannels.canvasApiProviders, (event, input) => { authorize(event); return service.canvasApiProviders!(parse(project, input).projectId) }])
   const sessionHandlers: typeof handlers = service.createAgentSession && service.listAgentSessions && service.agentSessionDetail ? [
     [executionIpcChannels.createAgentSession, (event, input) => { authorize(event); const value = parse(profile, input); return service.createAgentSession!(value.projectId, value.profileId) }],

@@ -30,7 +30,7 @@ function OpenAIMark() {
 
 export function ProviderGlyph({ provider }: { readonly provider: 'chatgpt' | 'claude' | 'gemini' }) {
   const asset = provider === 'chatgpt' ? 'openai-monoblossom.svg' : provider === 'claude' ? 'claude-mark.svg' : 'gemini-sparkle.png'
-  return <span aria-hidden="true" className={`provider-glyph provider-glyph--${provider}`}>{provider === 'chatgpt' ? <OpenAIMark /> : provider==='gemini'?<><img width={20} height={20} className="brand-mark-dark" alt="" draggable={false} src="./brand/gemini-mark.svg"/><img width={20} height={20} className="brand-mark-light" alt="" draggable={false} src="./brand/gemini-mark-light.svg"/></>:<img width={20} height={20} alt="" draggable={false} src={`./brand/${asset}`} />}</span>
+  return <span aria-hidden="true" className={`provider-glyph provider-glyph--${provider}`}>{provider === 'chatgpt' ? <OpenAIMark /> : provider==='gemini'?<img width={20} height={20} alt="" draggable={false} src="./brand/gemini-color.svg"/>:<img width={20} height={20} alt="" draggable={false} src={`./brand/${asset}`} />}</span>
 }
 
 export { Activity, ChevronsLeft, ChevronsRight, CircleGauge, FolderGit2, GitBranch, Moon, Settings, Sun }

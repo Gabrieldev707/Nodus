@@ -18,7 +18,7 @@ const startSchema = scopeSchema.extend({ columns: z.number().int().min(20).max(2
 const writeSchema = sessionScopeSchema.extend({ data: z.string().min(1).max(1_000_000) })
 const resizeSchema = sessionScopeSchema.extend({ columns: z.number().int().min(20).max(240), rows: z.number().int().min(4).max(80) })
 
-export interface TerminalNodeSnapshot { readonly session: TerminalSession | null; readonly scrollback: string }
+export interface TerminalNodeSnapshot { readonly session: TerminalSession | null; readonly scrollback: string; readonly sequence?:number }
 export interface TerminalNodeService {
   validate?(projectId: string, nodeId: string | null, sessionId: string): void
   snapshot(projectId: string, nodeId: string): TerminalNodeSnapshot | Promise<TerminalNodeSnapshot>

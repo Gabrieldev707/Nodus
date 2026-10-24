@@ -10,7 +10,7 @@ describe('Library composition contracts', () => {
     const rectangles = blueprint.nodes.map(node => { const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId)!; return { ...validated.layout.get(node.key)!, ...recipeNodeSize(recipe) } })
     rectangles.forEach((a, i) => rectangles.slice(i + 1).forEach(b => expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true)))
   })
-  it('preserves six primitives and all fifteen existing built-ins while adding ten flows', () => { expect(nodeTypeSchema.options).toHaveLength(6); expect(builtInBlueprints).toHaveLength(25); expect(builtInBlueprints.slice(0, 15).map(item => item.id)).toEqual(['product_discovery', 'web_app', 'feature', 'bug', 'research', 'market', 'competitors', 'ux', 'architecture', 'security', 'onboarding', 'refactor', 'api', 'release', 'existing_system']); expect(new Set(builtInBlueprints.map(item => item.id)).size).toBe(25) })
+  it('preserves six primitives and all fifteen existing built-ins while retaining ten flows and adding five media flows', () => { expect(nodeTypeSchema.options).toHaveLength(6); expect(builtInBlueprints).toHaveLength(30); expect(builtInBlueprints.slice(0, 15).map(item => item.id)).toEqual(['product_discovery', 'web_app', 'feature', 'bug', 'research', 'market', 'competitors', 'ux', 'architecture', 'security', 'onboarding', 'refactor', 'api', 'release', 'existing_system']); expect(new Set(builtInBlueprints.map(item => item.id)).size).toBe(30) })
   it('wraps only the new flows and retains layout when duplicated as private content', () => {
     expect(builtInBlueprints.slice(0, 15).every(blueprint => blueprint.layout === undefined)).toBe(true)
     for (const flow of builtInBlueprints.slice(15)) {

@@ -29,6 +29,16 @@ async function fixture() {
     return { core, root, scope, owned, thread, calls, send, allow, mode: (value: typeof behavior) => { behavior = value; } };
 }
 describe('Native Conversation through the production core', () => {
+    it('reports durable request metadata and usage without counting user and assistant tokens twice', async () => {
+      const f=await fixture();f.allow();await f.send();
+      const activity=(await f.core.usageService.snapshot()).activity!.filter(row=>row.kind==='MESSAGE');
+      expect(activity).toHaveLength(1);expect(activity[0]).toMatchObject({channel:'API',provider:'OPENAI',messageCount:2,inputTokens:13,outputTokens:9,tokens:22,cost:{kind:'UNKNOWN_COST'}});
+      const local=f.core.nativeConversations.create({...f.scope,provider:'LOCAL'});
+      await f.core.nativeConversations.send({...f.owned,conversationId:local.id,requestId:randomUUID(),text:'Local',sourceIds:[],attachments:[],includeHistory:false});
+      expect(f.core.repositories.nativeConversations.usage(f.scope.projectId)).toHaveLength(2);
+      expect(f.core.repositories.nativeConversations.usage(randomUUID())).toEqual([]);
+      expect(f.calls).toHaveLength(1);
+    });
     it('creates metadata and reads snapshots without dispatching or starting an executor', async () => { const f = await fixture(); f.core.nativeConversations.snapshot(f.scope.projectId, f.scope.nodeId); f.core.nativeConversations.select(f.owned); expect(f.calls).toHaveLength(0); expect(f.core.repositories.runs.listByProject(f.scope.projectId)).toHaveLength(0); expect(f.core.repositories.agents.sessions(f.scope.projectId)).toHaveLength(0); });
     it('stores actual assistant output and observed usage, never infers cost', async () => { const f = await fixture(); f.allow(); const answer = await f.send(); expect(answer).toMatchObject({ role: 'ASSISTANT', status: 'COMPLETED', reportedModel: 'observed-fixture-model', usage: { inputTokens: 13, outputTokens: 9 } }); expect(f.core.nativeConversations.messages(f.owned).messages.map(m => m.role)).toEqual(['USER', 'ASSISTANT']); expect(f.core.nativeConversations.snapshot(f.scope.projectId, f.scope.nodeId).providers[0]?.cost).toBe('UNKNOWN'); });
     it('keeps local notes local and does not create an assistant', async () => { const f = await fixture(), local = f.core.nativeConversations.create({ ...f.scope, provider: 'LOCAL' }); const message = await f.core.nativeConversations.send({ ...f.owned, conversationId: local.id, requestId: randomUUID(), text: 'Local only', sourceIds: [], attachments: [], includeHistory: false }); expect(message.role).toBe('USER'); expect(f.calls).toHaveLength(0); });

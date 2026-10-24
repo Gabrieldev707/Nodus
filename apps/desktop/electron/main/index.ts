@@ -1,3 +1,6 @@
+import { NodusMcpService } from './mcp-service.js'
+import { registerMcpIpc } from './mcp-ipc.js'
+import { randomUUID } from 'node:crypto'
 import { ChatGPTAccount } from './chatgpt-account.js'
 import {ConversationApiTransport} from './conversation-api-transport.js'
 import {registerNativeConversationIpc} from './native-conversation-ipc.js'
@@ -56,6 +59,17 @@ const brandIconPath = join(currentDirectory, '..', '..', 'dist', 'brand', 'nodus
 const rendererPath = join(currentDirectory, '..', '..', 'dist', 'index.html')
 const developmentUrl = app.isPackaged ? undefined : process.env['VITE_DEV_SERVER_URL']
 const applicationOrigin = developmentUrl ? new URL(developmentUrl).origin : pathToFileURL(rendererPath).href
+let mcp:NodusMcpService|null=null
+let disposeMcpIpc:(()=>void)|null=null
+let mcpBarrier:{id:string;resolve:(ok:boolean)=>void;timer:ReturnType<typeof setTimeout>}|null=null
+async function prepareMcpMutation():Promise<()=>void> {
+  if(!mainWindow||mainWindow.isDestroyed()||mcpBarrier||shutdownStarted)throw Error('MCP_EDITOR_UNAVAILABLE')
+  const owner=mainWindow.webContents,id=randomUUID()
+  const ok=await new Promise<boolean>(resolve=>{const timer=setTimeout(()=>{if(mcpBarrier?.id===id){mcpBarrier=null;owner.send('nodus:mcp:mutation-finish',id);resolve(false)}},10000);mcpBarrier={id,resolve,timer};owner.send('nodus:mcp:mutation-prepare',id)})
+  if(!ok)throw Error('MCP_EDITOR_FLUSH_FAILED')
+  return()=>{if(!owner.isDestroyed())owner.send('nodus:mcp:mutation-finish',id)}
+}
+ipcMain.on('nodus:mcp:mutation-ack',(event,id:unknown,ok:unknown)=>{if(event.sender!==mainWindow?.webContents||event.senderFrame!==mainWindow?.webContents.mainFrame||mcpBarrier?.id!==id||typeof ok!=='boolean')return;const barrier=mcpBarrier;if(!barrier)return;mcpBarrier=null;clearTimeout(barrier.timer);barrier.resolve(ok)})
 let core: CoreApplication | null = null
 let mainWindow: BrowserWindow | null = null
 let shutdownComplete = false
@@ -153,6 +167,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
     event.preventDefault()
     void requestClose().then(ok => { if (ok && !window.isDestroyed()) { allowClose = true; window.close() } })
   })
+  disposeMcpIpc?.()
+  if(mcp)disposeMcpIpc=registerMcpIpc(ipcMain,mcp,event=>{const e=event as IpcMainInvokeEvent;return e.sender===window.webContents&&e.senderFrame===window.webContents.mainFrame})
   disposeNavigationIpc?.()
   disposeCanvasStructureIpc?.()
   disposeCanvasStructureIpc = registerCanvasStructureIpc(ipcMain, async (query, variables) => {
@@ -245,7 +261,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
       let scrollback = ''
       if (session && application.terminals.listLive().some(candidate => candidate.id === session.id)) scrollback = application.terminals.getScrollback(session.id)
       else if (session) scrollback = await readStoppedTerminalOutput(join(dirname(process.env['NODUS_DATA_PATH'] ?? join(app.getPath('userData'), 'nodus.sqlite')), 'terminal-logs'), session)
-      return { session, scrollback }
+      return { session, scrollback, sequence: session && application.terminals.listLive().some(candidate=>candidate.id===session.id) ? application.terminals.getOutputSequence(session.id) : 0 }
     },
     start: async (projectId, nodeId, columns, rows) => {
       const { application, project } = terminalScope(projectId, nodeId)
@@ -429,6 +445,8 @@ if (ownsProfile) app.whenReady().then(async () => {
     },
   })
   core.start()
+  mcp=new NodusMcpService({core,home:join(app.getPath('userData'),'mcp'),nodeExecutable:join(currentDirectory,'..','..','mcp','node.exe'),helperScript:join(currentDirectory,'..','..','mcp','server.mjs'),changed:()=>{if(mainWindow&&!mainWindow.isDestroyed())mainWindow.webContents.send('nodus:mcp:changed')},beforeMutation:prepareMcpMutation,afterMutation:projectId=>{if(mainWindow&&!mainWindow.isDestroyed())mainWindow.webContents.send('nodus:mcp:project-changed',projectId)}})
+  await mcp.initialize()
   if (!app.isPackaged && process.env['NODUS_CANVAS_FIXTURE'] === '1') {
     await ensureCanvasFixture(core, process.cwd())
     if (process.env['NODUS_EV3_PTY_NODE']) startEv3RuntimeFixture(core, app.isPackaged, process.cwd(), tmpdir(), process.env['NODUS_EV3_PTY_NODE'])
@@ -462,6 +480,8 @@ app.on('before-quit', (event) => {
     shutdownStarted = true
     void (async () => {
       if (mainWindow && !mainWindow.isDestroyed() && flushBeforeClose && !await flushBeforeClose()) { shutdownStarted = false; return }
+      await mcp?.close()
+      disposeMcpIpc?.();disposeMcpIpc=null
       await core!.stop()
       disposeProviderSurfaceIpc?.()
       disposeProviderSurfaceIpc = null

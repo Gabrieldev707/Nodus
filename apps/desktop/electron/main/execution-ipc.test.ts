@@ -11,7 +11,7 @@ describe('EV8 execution IPC', () => {
   it('validates scope, rejects untrusted senders and exposes the complete bounded surface', async () => {
     const handlers = new Map<string, (event: unknown, input?: unknown) => unknown>()
     const ipc: ExecutionIpcMain = { handle: (channel, handler) => handlers.set(channel, handler), removeHandler: channel => { handlers.delete(channel) } }
-    const service = { bindCanvasAgent:vi.fn(()=>({id:noteId})),canvasApiProviders:vi.fn(()=>[]), workspace:vi.fn(),updatePresentation:vi.fn(),selectSession:vi.fn(),createShellSession:vi.fn(),workspaceShell:vi.fn(),prepareAgentTask:vi.fn(), createAgentSession: vi.fn(() => ({ id: previewId })), listAgentSessions: vi.fn(() => []), agentSessionDetail: vi.fn(() => ({ session: { id: previewId }, runs: [] })), catalog: vi.fn(() => []), listProfiles: vi.fn(() => Promise.resolve([])), saveProfile: vi.fn(), deleteProfile: vi.fn(),
+    const service = { agentTerminal:vi.fn(),startAgentTerminal:vi.fn(),cancelAgentTerminal:vi.fn(), bindCanvasAgent:vi.fn(()=>({id:noteId})),canvasApiProviders:vi.fn(()=>[]), workspace:vi.fn(),updatePresentation:vi.fn(),selectSession:vi.fn(),createShellSession:vi.fn(),workspaceShell:vi.fn(),prepareAgentTask:vi.fn(), createAgentSession: vi.fn(() => ({ id: previewId })), listAgentSessions: vi.fn(() => []), agentSessionDetail: vi.fn(() => ({ session: { id: previewId }, runs: [] })), catalog: vi.fn(() => []), listProfiles: vi.fn(() => Promise.resolve([])), saveProfile: vi.fn(), deleteProfile: vi.fn(),
       note: vi.fn(() => ({ config: null, items: [] })), configureNote: vi.fn(), transitionItem: vi.fn(), previewItem: vi.fn(() => ({ previewId })), executeItem: vi.fn(),
       previewRun: vi.fn(() => ({ previewId })), startRun: vi.fn(() => ({ runId })), runDetail: vi.fn(() => ({ run: { id: runId } })),
       runDiff: vi.fn(() => 'diff --git a/file b/file'), formatRunResult: vi.fn(() => 'Completed Run'),
@@ -23,6 +23,12 @@ describe('EV8 execution IPC', () => {
     expect(handlers.get(executionIpcChannels.bindCanvasAgent)!('trusted',{projectId,nodeId:noteId,kind:'CLI',profileId})).toEqual({id:noteId})
     expect(()=>handlers.get(executionIpcChannels.canvasApiProviders)!('untrusted',{projectId})).toThrow('Untrusted')
     expect(()=>handlers.get(executionIpcChannels.canvasApiProviders)!('trusted',{projectId,endpoint:'https://example.invalid'})).toThrow('Invalid')
+    for(const method of ['agentTerminal','startAgentTerminal','cancelAgentTerminal'] as const) {
+      expect(()=>handlers.get(executionIpcChannels[method])!('untrusted',{projectId,agentId:previewId})).toThrow('Untrusted')
+      expect(()=>handlers.get(executionIpcChannels[method])!('trusted',{projectId,agentId:previewId,command:'arbitrary'})).toThrow('Invalid')
+      handlers.get(executionIpcChannels[method])!('trusted',{projectId,agentId:previewId})
+      expect(service[method]).toHaveBeenCalledWith(projectId,previewId)
+    }
     expect([...handlers.keys()].sort()).toEqual(Object.values(executionIpcChannels).sort())
     await expect(Promise.resolve(handlers.get(executionIpcChannels.note)!('trusted', { projectId, noteId }))).resolves.toEqual({ config: null, items: [] })
     expect(() => handlers.get(executionIpcChannels.executeItem)!('trusted', { projectId, noteId, itemId: '../escape' })).toThrow('Invalid execution input')

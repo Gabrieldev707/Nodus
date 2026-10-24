@@ -1,3 +1,4 @@
+import type {McpBridge} from '../electron/shared/mcp.js'
 import type { ChatGPTAccountStatus } from '../electron/shared/chatgpt-account.js'
 import type { CanvasAgentBindingInput } from '@nodus/domain'
 import type {NativeConversation,NativeConversationSnapshot,NativeMessage,NativeProviderStatus} from '@nodus/domain'
@@ -114,7 +115,7 @@ declare global {
       }
       readonly canvasStructure: { snapshot(projectId: string): Promise<CanvasDocument>; commit(input: CanvasCommitInput): Promise<CanvasDocument>; runtime(projectId: string): Promise<CanvasRuntimeItem[]>; stopNode(input: { projectId: string; nodeId: string }): Promise<void> }
       readonly terminal: {
-        snapshot(projectId: string, nodeId: string): Promise<{ readonly session: TerminalSession | null; readonly scrollback: string }>
+        snapshot(projectId: string, nodeId: string): Promise<{ readonly session: TerminalSession | null; readonly scrollback: string; readonly sequence?:number }>
         start(input: { projectId: string; nodeId: string; columns: number; rows: number }): Promise<TerminalSession>
         write(input: { projectId: string; nodeId: string | null; sessionId: string; data: string }): Promise<void>
         resize(input: { projectId: string; nodeId: string | null; sessionId: string; columns: number; rows: number }): Promise<void>
@@ -135,6 +136,7 @@ declare global {
         handoff(input: ArchiveSelectionInput): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }>
         continuation(input: ArchiveSelectionInput): Promise<ContextSnapshot>
       }
+      readonly mcp:McpBridge
       readonly nativeConversation: {
       chatgptStatus(input: {projectId:string;nodeId:string}):Promise<ChatGPTAccountStatus>
       chatgptSignIn(input: {projectId:string;nodeId:string;accountId?:string}):Promise<ChatGPTAccountStatus>
@@ -228,6 +230,9 @@ snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;cre
         handoffSnapshot(projectId: string, handoffId: string): Promise<ContextSnapshot>
       }
       readonly execution: {
+        agentTerminal(projectId:string,agentId:string):Promise<{sessionId:string|null;starting:boolean}>
+        startAgentTerminal(projectId:string,agentId:string):Promise<string>
+        cancelAgentTerminal(projectId:string,agentId:string):Promise<void>
         workspace(projectId: string): Promise<ExecutionWorkspaceSnapshot>
         updatePresentation(input: { projectId: string; id: string; title?: string | null; draft?: string; hidden?: boolean }): Promise<ExecutionPresentation>
         selectSession(projectId: string, id: string | null): Promise<void>

@@ -21,6 +21,22 @@ export class NativeConversationRepository {
     insert(value: NativeMessage) { const item = nativeMessageSchema.parse(value); this.database.sqlite.prepare('INSERT INTO native_conversation_messages(id,conversation_id,project_id,node_id,ordinal,request_id,role,record) VALUES(?,?,?,?,?,?,?,?)').run(item.id, item.conversationId, item.projectId, item.nodeId, item.ordinal, item.requestId, item.role, JSON.stringify(item)); }
     status(id: string, status: NativeMessage['status'], error: string | null) { const current = this.message(id); if (!current)
         throw Error('Conversation message unavailable'); this.database.sqlite.prepare('UPDATE native_conversation_messages SET record=? WHERE id=?').run(JSON.stringify({ ...current, status, error }), id); }
+    /** Aggregate only durable metadata; never load message bodies into Usage. One row per request. */
+    usage(projectId: string) {
+        return this.database.sqlite.prepare(`
+          SELECT u.id, u.conversation_id, json_extract(u.record,'$.provider') AS provider,
+            json_extract(u.record,'$.createdAt') AS created_at, json_extract(u.record,'$.status') AS status,
+            json_extract(a.record,'$.usage.inputTokens') AS input_tokens,
+            json_extract(a.record,'$.usage.outputTokens') AS output_tokens,
+            CASE WHEN a.id IS NULL THEN 1 ELSE 2 END AS messages
+          FROM native_conversation_messages u
+          JOIN native_conversations c ON c.id=u.conversation_id AND c.project_id=u.project_id AND c.node_id=u.node_id
+          JOIN nodes n ON n.id=u.node_id AND n.project_id=u.project_id
+          LEFT JOIN native_conversation_messages a ON a.conversation_id=u.conversation_id AND a.request_id=u.request_id AND a.role='ASSISTANT'
+          WHERE u.project_id=? AND u.role='USER'
+          ORDER BY created_at DESC,u.id
+        `).all(projectId).map(row=>({id:String(row['id']),conversationId:String(row['conversation_id']),provider:String(row['provider']),createdAt:String(row['created_at']),status:String(row['status']),inputTokens:row['input_tokens']===null?null:Number(row['input_tokens']),outputTokens:row['output_tokens']===null?null:Number(row['output_tokens']),messageCount:Number(row['messages'])}));
+    }
     reconcile() { for (const row of this.database.sqlite.prepare("SELECT id FROM native_conversation_messages WHERE json_extract(record,'$.status')='PENDING'").all())
         this.status(String(row['id']), 'CANCELLED', 'The app closed before a response was saved. Retry explicitly.'); }
 }

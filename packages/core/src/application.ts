@@ -1,3 +1,5 @@
+import type { Run } from '@nodus/domain'
+import { InteractiveAgentTerminals } from './interactive-agent-terminals.js'
 import {NativeConversationService,type ConversationApiPort} from './native-conversation-service.js'
 import { CanvasAgentBindingService } from './canvas-agent-binding-service.js'
 import { conversationOrigin } from './conversation-continuity.js'
@@ -88,6 +90,8 @@ import {
   ProjectBundleRepository,
 } from '@nodus/persistence'
 import {
+  resolveCodexLaunch,
+  resolveProviderLaunch,
   ClaudeAdapter,
   CodexAdapter,
   GeminiAdapter,
@@ -95,6 +99,7 @@ import {
   WindowsProcessMetrics,
   ShellAdapter,
   type CodexAdapterOptions,
+  type ProviderCliAdapterOptions,
   type ProcessManagerOptions,
 } from '@nodus/terminal-runtime'
 
@@ -116,6 +121,7 @@ export interface CoreApplicationOptions {
   readonly notificationPresentation?: NotificationPresentationPort
   readonly notificationCapabilities?: NotificationCapabilities
   readonly codex?: CodexAdapterOptions
+  readonly claude?: ProviderCliAdapterOptions
   readonly browser?: BrowserRuntimePort
   readonly processMetrics?: ProcessMetricsPort
 }
@@ -177,6 +183,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     listRuns: (projectId) => repositories.runs.listByProject(projectId),
     runMetadata: projectId => repositories.runs.listByProject(projectId),
     listConversations: projectId => repositories.nodes.listByProject(projectId).filter(node=>node.type==='CONVERSATION').map(node=>({id:node.id,provider:typeof node.configuration['providerId']==='string'?node.configuration['providerId']:null,createdAt:node.createdAt})),
+    listConversationRequests: projectId => repositories.nativeConversations.usage(projectId),
     sampler: options.processMetrics ?? new WindowsProcessMetrics(), logicalCpuCount: availableParallelism(),
   })
   const terminalLogRoot = options.terminal?.logRoot ?? join(dirname(options.databasePath), 'terminal-logs')
@@ -214,7 +221,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
   const shell = new ShellAdapter(terminals, clock)
   const codex = new CodexAdapter({ ...options.codex, clock })
-  const claude = new ClaudeAdapter({ clock })
+  const claude = new ClaudeAdapter({ ...options.claude, clock })
   const gemini = new GeminiAdapter({ clock })
   const executionAdapters = [shell, codex, claude, gemini] as const
   const executionAdaptersById = new Map(executionAdapters.map(adapter => [adapter.id, adapter]))
@@ -531,7 +538,30 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     if (shell?.projectId === projectId && shell.nodeId === null && presentation?.kind === 'SHELL' && presentation.projectId === projectId) return { kind: 'SHELL' as const, createdAt: shell.createdAt, presentation }
     throw new Error('Execution session not found in project')
   }
+  const interactiveAgentTerminals = new InteractiveAgentTerminals({
+    requireAgent: (projectId,agentId) => {
+      const agent = repositories.agents.session(agentId), project = repositories.projects.get(projectId)
+      if (!project || !agent || agent.projectId !== projectId || agent.cwd !== project.workspacePath) throw new Error('AgentSession not found in project workspace')
+      return agent
+    },
+    authorize: async (projectId,agentId) => { await permissionService.authorize({projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'PROCESS_START',resource:'agent-terminal:'+agentId,action:'Start interactive CLI process',reason:'Start a project-owned coding agent process'}); await permissionService.authorize({ projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'EXTERNAL_INTEGRATION_ACTION',resource:'agent-terminal:'+agentId,action:'Open interactive agent CLI',reason:'Start the official coding CLI in this project. Prompts, model choices and action approvals are handled inside this terminal; saved Nodus tasks remain separate.' }) },
+    cancelPermission: async (projectId,agentId) => { for (const request of permissionService.snapshot(projectId).pending) if(request.resource==='agent-terminal:'+agentId) await permissionService.resolve({requestId:request.id,decision:'DENY',persistScope:null}) },
+    launch: async agent => {
+      const codex = agent.configuration.executorId === 'codex'
+      const launch = codex ? await (options.codex?.resolveLaunch ?? resolveCodexLaunch)() : await (options.claude?.resolveLaunch ?? (()=>resolveProviderLaunch('claude')))()
+      const args = [...launch.argsPrefix]
+      if(codex) { args.push('--sandbox',agent.configuration.sandboxMode??'workspace-write','--ask-for-approval',agent.configuration.permissionMode==='deny'?'never':'on-request','--no-alt-screen','--no-daemon'); if(agent.configuration.reasoningMode)args.push('-c','model_reasoning_effort='+JSON.stringify(agent.configuration.reasoningMode)) }
+      else args.push('--permission-mode','default')
+      if(agent.configuration.model)args.push('--model',agent.configuration.model)
+      return {file:launch.file,args}
+    },
+    terminals,
+    persist: (session,agent) => repositories.agents.savePresentation({id:session.id,projectId:agent.projectId,kind:'SHELL',title:(agent.agentType==='CODEX'?'Codex':'Claude Code')+' · CLI',draft:'',hidden:false,createdAt:session.createdAt,updatedAt:clock()}),
+  })
   const execution = {
+    agentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.snapshot(projectId,agentId),
+    startAgentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.start(projectId,agentId),
+    cancelAgentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.cancel(projectId,agentId),
     workspace: (projectId: string): ExecutionWorkspaceSnapshot => {
       if (!repositories.projects.get(projectId)) throw new Error('Project not found')
       const presentations = new Map(repositories.agents.presentations(projectId).map(item => [item.id,item]))
@@ -567,7 +597,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     prepareAgentTask: async (input: { projectId: string; sessionId: string; instruction: string; sourceIds: readonly string[]; includePreviousResult: boolean }) => {
       const session = repositories.agents.session(input.sessionId)
       if (!session || session.projectId !== input.projectId) throw new Error('AgentSession not found in project')
-      if(session.activeRunId || session.reservationId) throw new Error('This agent is already working; wait or stop the active task')
+      if(session.activeRunId || session.reservationId || interactiveAgentTerminals.isLive(session.id)) throw new Error('This agent is already working; stop its active task or interactive CLI first')
       const ids = [...input.sourceIds]
       if (input.includePreviousResult) {
         const runId = session.lastRunId, result = runId ? repositories.results.getByRun(runId) : null
@@ -628,7 +658,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       const excluded = repositories.sources.listByProject(input.projectId).filter(source => !includedSources.has(source.id)).map(source => ({ label: `${source.type}: ${source.locator.path ?? source.locator.url ?? source.id}`, reason: 'Not part of this compiled snapshot' }))
       return structuredRuns.preview({ ...input, instruction, snapshot, workspacePath: project.workspacePath, excluded })
     },
-    startRun: (projectId: string, previewId: string) => structuredRuns.start({ projectId, previewId }),
+    startRun: (projectId: string, previewId: string, beforeDispatch?: (run: Run) => void | Promise<void>) => structuredRuns.start({ projectId, previewId, beforeDispatch }),
     runDetail: (projectId: string, runId: string) => structuredRuns.detail(projectId, runId),
     runDiff: async (projectId: string, runId: string) => {
       const run = repositories.runs.get(runId)

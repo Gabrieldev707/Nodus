@@ -37,7 +37,7 @@ export interface GitObserver { observe(cwd: string): Promise<GitObservation> }
 export interface ExecuteRunInput {
   readonly agentSessionId?: string
   readonly executionContract?: PreparedExecutionContract
-  readonly continuation?: Readonly<{ readonly vendor: 'codex'; readonly vendorSessionId: string; readonly previousRunId: string }>
+  readonly continuation?: Readonly<{ readonly vendor: 'codex' | 'claude'; readonly vendorSessionId: string; readonly previousRunId: string }>
   readonly projectId: string
   readonly terminalSessionId: string
   readonly handoffId: string | null
@@ -192,6 +192,7 @@ export class RunService {
       ...(input.executionConfig ? { config: input.executionConfig } : {}),
     })[Symbol.asyncIterator]()
     const messages = new Map<string, string>()
+    let observedSessionId: string | null = null
     let responseVendor: 'codex' | 'claude' | null = null
     let narrativeTruncated = false
     let narrativeRedactions = 0
@@ -211,8 +212,11 @@ export class RunService {
           await input.onDispatched?.(next.value)
         } else if (next.value.type === 'VENDOR_SESSION') {
           if (this.dependencies.adapter.id !== next.value.vendor) throw new Error('Vendor session event does not match executor')
+          if (observedSessionId && observedSessionId !== next.value.vendorSessionId) throw new Error('Official CLI session identity changed during Run')
+          if (input.continuation && input.continuation.vendorSessionId !== next.value.vendorSessionId) throw new Error('Official CLI session identity differs from reviewed continuation')
+          observedSessionId = next.value.vendorSessionId
           if (!this.dependencies.runs.updateMetadata) throw new Error('Official vendor session persistence unavailable')
-          this.dependencies.runs.updateMetadata(runId, { vendorSession: { vendor: next.value.vendor, id: next.value.vendorSessionId, origin: 'CLI_THREAD_STARTED', cwd: input.cwd } }, next.value.occurredAt)
+          this.dependencies.runs.updateMetadata(runId, { vendorSession: { vendor: next.value.vendor, id: next.value.vendorSessionId, origin: next.value.vendor==='claude'?'CLI_SYSTEM_INIT':'CLI_THREAD_STARTED', cwd: input.cwd } }, next.value.occurredAt)
         } else if (next.value.type === 'AGENT_MESSAGE') {
           if (next.value.vendor !== this.dependencies.adapter.id) throw new Error('Narrative vendor mismatch')
           responseVendor = next.value.vendor

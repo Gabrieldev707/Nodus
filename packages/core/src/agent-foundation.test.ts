@@ -245,3 +245,15 @@ describe('AgentSession foundation through production core', () => {
     expect(redactMetadataValue(metadata.value).value).toEqual(metadata.value)
   })
 })
+
+it('rechecks an external actor guard before dispatch and never spawns when that guard rejects',async()=>{
+ const f=await fixture();f.allow();const prepared=await f.prepare();let checked=0;
+ const handle=await f.core.execution.startRun(f.project.id,prepared.preview.previewId,()=>{checked++;throw Error('MCP access revoked')}).catch(()=>null);
+ if(handle)await f.done(handle.runId);
+ expect(checked).toBe(1);expect(f.counts().spawns).toBe(0);
+})
+it('attributes a reviewed external task to its actor without replacing the existing execution contract checks',async()=>{
+ const f=await fixture();f.allow();const prepared=await f.prepare(),actor='mcp:10000000-0000-4000-8000-000000000099';
+ const handle=await f.core.execution.startRun(f.project.id,prepared.preview.previewId,run=>{f.core.repositories.runs.updateMetadata(run.id,{mcpActorId:actor},new Date().toISOString())});
+ const result=await f.done(handle.runId);expect(result.run.metadata['mcpActorId']).toBe(actor);expect(result.run.status).toBe('COMPLETED');expect(f.counts().spawns).toBe(1);
+})

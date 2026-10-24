@@ -20,11 +20,12 @@ async function resolveClaudeLaunch() {
 
 export class ClaudeAdapter extends ProviderCliAdapter {
   constructor(options: ProviderCliAdapterOptions = {}) { super('claude', { ...options, resolveLaunch: options.resolveLaunch ?? resolveClaudeLaunch }) }
-  getCapabilities(): AdapterCapabilities { return { adapterId: this.id, label: 'Claude Code', adapterVersion: '1', models: [], reasoningOptions: ['low', 'medium', 'high', 'xhigh', 'max'], sandboxModes: [], permissionModes: [], supportsResume: false, supportsInteractiveInput: false, supportsModelSelection: true } }
+  getCapabilities(): AdapterCapabilities { return { adapterId: this.id, label: 'Claude Code', adapterVersion: '1', models: [], reasoningOptions: ['low', 'medium', 'high', 'xhigh', 'max'], sandboxModes: [], permissionModes: [], supportsResume: true, supportsInteractiveInput: false, supportsModelSelection: true } }
   protected args(input: RunExecutionInput, prompt: string) {
+    if(input.resumeSessionId&&!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/iu.test(input.resumeSessionId))throw Error('Official Claude resume requires an observed UUID')
     const config = input.config
     if (config?.sandboxMode || config?.permissionMode) throw new Error('Claude adapter does not expose sandbox or permission selection in this contract')
     if (config?.reasoningMode && !this.getCapabilities().reasoningOptions.includes(config.reasoningMode)) throw new Error(`Unsupported Claude reasoning mode: ${config.reasoningMode}`)
-    return ['--print', '--output-format', 'stream-json', '--verbose', ...(config?.model ? ['--model', config.model] : []), ...(config?.reasoningMode ? ['--effort', config.reasoningMode] : []), prompt]
+    return ['--print', '--output-format', 'stream-json', '--verbose', ...(input.resumeSessionId?['--resume',input.resumeSessionId]:[]), ...(config?.model ? ['--model', config.model] : []), ...(config?.reasoningMode ? ['--effort', config.reasoningMode] : []), prompt]
   }
 }
