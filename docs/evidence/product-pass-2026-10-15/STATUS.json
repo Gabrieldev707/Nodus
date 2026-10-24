@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-15",
+  "scope": "CONFIRMED_DESIGN_SKILLS_AND_IN_FLIGHT_CONNECTIONS_CLAUDE_WORK",
+  "status": "PASS_LOCAL_SCOPE",
+  "catalog": "https://github.com/VoltAgent/awesome-agent-skills",
+  "skills": [
+    "macos-design-guidelines",
+    "hig-components-controls",
+    "hig-components-layout"
+  ],
+  "build": "PASS_PACKAGES_ELECTRON_RENDERER_ISOLATED",
+  "lint": {
+    "files": 47,
+    "errors": 0,
+    "warnings": 0
+  },
+  "claudeTests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "fullSuiteInitial": {
+    "passed": 858,
+    "failed": 2,
+    "pending": 3,
+    "total": 863
+  },
+  "initialFailureResolution": {
+    "cases": [
+      {
+        "file": "apps/desktop/src/library/ConnectionsView.test.tsx",
+        "name": "truthful external connector availability distinguishes absent connectors from usable local Sources in en"
+      },
+      {
+        "file": "apps/desktop/src/library/ConnectionsView.test.tsx",
+        "name": "truthful external connector availability distinguishes absent connectors from usable local Sources in pt-BR"
+      }
+    ],
+    "corrected": true,
+    "targetedRerunPassed": 2,
+    "entireSuiteRerun": false
+  },
+  "ui": {
+    "status": "PASS",
+    "checks": [
+      "Provider icons have bounded dimensions; frozen integrations appear only in Deferred, with no MCP activation controls.",
+      "ChatGPT, Claude API and Gemini API actions select the corresponding native provider without sending a message.",
+      "Switching providers through Connections preserves the unsent draft.",
+      "Provider list and detail fit 1320, 980, 720 and 400px without horizontal overflow.",
+      "Light, graphite and true-black use existing theme tokens.",
+      "Portuguese labels and status render in the packaged app."
+    ],
+    "providerRequests": 0,
+    "profile": "OWNED_DISPOSABLE_ONLY"
+  },
+  "integrity": [
+    {
+      "name": "EV14",
+      "total": 498,
+      "changed": [],
+      "status": "PASS"
+    },
+    {
+      "name": "USER_FROZEN_FEATURES",
+      "total": 14,
+      "changed": [],
+      "status": "PASS"
+    },
+    {
+      "name": "macos-design-guidelines",
+      "status": "PASS"
+    },
+    {
+      "name": "hig-components-controls",
+      "status": "PASS"
+    },
+    {
+      "name": "hig-components-layout",
+      "status": "PASS"
+    }
+  ],
+  "notQualified": [
+    "Live Claude or Gemini consumer sign-in",
+    "Real Claude CLI continuation with human account",
+    "Nodus online identity service",
+    "Bounded API agent tool runtime",
+    "Full remaining product audit backlog"
+  ],
+  "normalUserApplication": "UNCHANGED",
+  "git": "SOURCE_CHANGES_REMAIN_UNCOMMITTED"
+}
