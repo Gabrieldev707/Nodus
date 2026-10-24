@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-15",
+  "status": "PARTIAL_LOCAL_QUALIFIED_REQUESTED_EXPERIENCE_PENDING",
+  "scope": "Local stdio foundation, scoped queries and Canvas organization, agent preparation and locally reviewed execution. Future per-agent Git diff is excluded.",
+  "tests": {
+    "total": 859,
+    "passed": 856,
+    "failed": 0,
+    "pending": 3,
+    "pendingTests": [
+      {
+        "name": "Gate 4 live Codex roundtrip turns an explicit Handoff into a deterministic persisted RunResult through the official CLI",
+        "status": "skipped"
+      },
+      {
+        "name": "Gate 5 live explicit conversation bridge transfers an explicit selection through real Codex and renders observable result text",
+        "status": "skipped"
+      },
+      {
+        "name": "live Codex CLI adapter preserves official auth and maps a persisted read-only invocation to deterministic events",
+        "status": "skipped"
+      }
+    ]
+  },
+  "build": "PASS_ISOLATED_TYPESCRIPT_ELECTRON_RENDERER",
+  "lint": {
+    "files": 38,
+    "errors": 0,
+    "warnings": 0
+  },
+  "freeze": {
+    "status": "PASS",
+    "checked": 498,
+    "mismatches": []
+  },
+  "transport": {
+    "status": "PASS",
+    "sdk": "1.32.1",
+    "node": "v24.19.0",
+    "protocolProfile": "2025-11-25",
+    "claudeCode": "2.1.300 (Claude Code)",
+    "projectConfigurationAccepted": true,
+    "projectClientApproval": "PENDING_AS_EXPECTED",
+    "isolatedLocalHealth": "CONNECTED_NO_TOOL_FETCH_FAILURE",
+    "modelRequests": 0
+  },
+  "ui": {
+    "status": "PASS",
+    "checks": [
+      "The packaged UI enables MCP, creates explicit project/access grant and shows Connected only after a real SDK helper handshake.",
+      "An unsaved human note is flushed before MCP writes: stale revision is rejected, human text survives, and a fresh external revision updates the visible editor.",
+      "Connecting Canvas nodes does not send context or a model message, and preserves the existing focused conversation draft.",
+      "A real prepared Codex agent task reaches the local review queue and can be declined; no CLI dispatch or provider request is made.",
+      "Approving an MCP review closes its dialog and opens the existing Core permission gate. Deny once completes without dispatch and does not deadlock the interface.",
+      "Connections and configuration dialogs fit 1320/980/720/400 px and the existing light, graphite and true-black themes.",
+      "Pause, resume and irreversible revocation work; cold restart retains content, conversation draft and revoked access without falsely showing Connected."
+    ],
+    "themes": [
+      "LIGHT",
+      "GRAPHITE",
+      "TRUE_BLACK"
+    ],
+    "widths": [
+      1320,
+      980,
+      720,
+      400
+    ],
+    "errors": [],
+    "modelRequests": 0
+  },
+  "native": {
+    "status": "PASS",
+    "normalProfile": "Restored prior Canvas and existing content after graceful restart; opened Connections; MCP disabled and no connection granted.",
+    "package": "agent-foundation/mcp-package-v1/Nodus.exe"
+  },
+  "artifacts": {
+    "helperSourceSha256": "9c6f9a7ab310e82bcdfc39c00fb4600e68b77467c29ff7efa8b73a0d263c8f56",
+    "helperBundleSha256": "55e5ebe0ebca38c0a99f1316288d61e6781b92520abd9f8c8062cf02a1b536f3",
+    "nodeSha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237"
+  },
+  "limitations": [
+    "Windows only; local stdio, Nodus must remain open. No remote HTTPS or browser-hosted MCP connector.",
+    "Provider task dispatch was tested with a deterministic fake CLI; no live model task or paid invocation was made.",
+    "Other MCP applications are not qualified. Claude Code project configuration requires approval in the client.",
+    "Stopping an already running CLI remains an explicit action in its owned agent session.",
+    "No per-agent Git/worktree isolation or Git diff UI in this pass.",
+    "Production installer/signing pipeline is not claimed; the delivered package is an isolated qualified desktop build."
+  ],
+  "repository": {
+    "baseline": "9fe7eb2ac0098003b41f6dc81149933ab7489df9",
+    "branch": "codex/nodus-brand-integration",
+    "workingChanges": "UNCOMMITTED",
+    "newPush": false
+  },
+  "warnings": [
+    "Existing Vite chunk warning over 500 kB remains.",
+    "ConPTY child processes emitted AttachConsole diagnostics in this environment; all 856 assertions passed, with three existing pending tests."
+  ],
+  "localQualification": "PASS_WINDOWS_LOCAL_MCP",
+  "userReview": {
+    "date": "2026-10-15",
+    "acceptedAsComplete": false,
+    "reason": "The user requested a general MCP connection by URL and visible connection proof; Claude Code was only an example. The previous stdio-only delivery does not fulfill that experience.",
+    "pendingDocument": "docs/evidence/nodus-mcp/PENDING.md"
+  },
+  "missingInfrastructure": {
+    "publicHttpsServer": {
+      "state": "MISSING",
+      "confirmedByUser": true
+    },
+    "googleOAuthProject": {
+      "state": "MISSING",
+      "confirmedByUser": true
+    },
+    "productionSecrets": "Not requested, copied or stored in the report."
+  },
+  "pendingRequestedWork": [
+    "General MCP connection by URL for compatible AI clients, including ChatGPT; real public reachability and authorization required.",
+    "Visible verification of initialization, tool discovery and authorized project query; distinguish service enabled from an external client connected.",
+    "Redesign Connections and MCP setup with Nodus visual identity, provider icons and clear next actions.",
+    "Implement Google Drive, Google Calendar and Gmail connectors with official authorization and observed capability checks.",
+    "Implement Notion MCP connection independently of Google configuration.",
+    "Verify and implement supported official Claude and Gemini sign-in/use within Nodus; do not imply ChatGPT credentials apply to other providers."
+  ]
+}
