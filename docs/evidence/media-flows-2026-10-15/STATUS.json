@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-15",
+  "status": "LOCAL_COMPOSITION_AND_PACKAGED_UI_PASS_MEDIA_GENERATION_UNAVAILABLE",
+  "scope": "Five additive creative preparation flows; all thirty catalog compositions assessed. No generator implementation or live media qualification.",
+  "tests": {
+    "initial": {
+      "passed": 71,
+      "failed": 0
+    },
+    "note": "Final focused run supersedes earlier focused and Core runs; do not sum repeated totals.",
+    "finalFocused": {
+      "passed": 72,
+      "failed": 0,
+      "pending": 0
+    }
+  },
+  "build": "PACKAGES_ELECTRON_RENDERER_PASS",
+  "lint": {
+    "files": 66,
+    "errors": 0,
+    "warnings": 0
+  },
+  "packagedUI": {
+    "status": "PASS",
+    "flows": [
+      {
+        "id": "media_create_image",
+        "steps": 6,
+        "status": "LOCAL_STRUCTURE_APPLIED"
+      },
+      {
+        "id": "media_edit_image",
+        "steps": 6,
+        "status": "LOCAL_STRUCTURE_APPLIED"
+      },
+      {
+        "id": "media_edit_photo",
+        "steps": 6,
+        "status": "LOCAL_STRUCTURE_APPLIED"
+      },
+      {
+        "id": "media_create_video",
+        "steps": 6,
+        "status": "LOCAL_STRUCTURE_APPLIED"
+      },
+      {
+        "id": "media_campaign",
+        "steps": 8,
+        "status": "LOCAL_STRUCTURE_APPLIED"
+      }
+    ],
+    "widths": [
+      1320,
+      980,
+      720,
+      400
+    ],
+    "themes": [
+      "light",
+      "graphite",
+      "true-black"
+    ],
+    "languages": [
+      "en",
+      "pt-BR"
+    ],
+    "rendererErrors": 0,
+    "providerRequests": 0,
+    "finalBuilderSmoke": {
+      "status": "PASS",
+      "providerRequests": 0,
+      "errors": [],
+      "checks": [
+        "Final packaged Builder suggests bug investigation, image creation, photo editing and campaign appropriately without dispatch."
+      ]
+    }
+  },
+  "generation": {
+    "image": "NOT_IMPLEMENTED_NOT_TESTED",
+    "imageEdit": "NOT_IMPLEMENTED_NOT_TESTED",
+    "photoEdit": "NOT_IMPLEMENTED_NOT_TESTED",
+    "video": "NOT_IMPLEMENTED_NOT_TESTED",
+    "campaign": "PREPARATION_ONLY"
+  },
+  "preservation": [
+    {
+      "name": "EV14",
+      "total": 498,
+      "changed": [],
+      "status": "PASS"
+    },
+    {
+      "name": "USER_FROZEN_FEATURES",
+      "total": 14,
+      "changed": [],
+      "status": "PASS"
+    }
+  ],
+  "generalSuite": "NOT_RERUN_FOR_THIS_PASS; preceding terminal pass retained one full-suite Sources timeout, then isolated 6/6 pass. No claim of all-green repository.",
+  "humanProfile": "NOT_OPENED_OR_MODIFIED",
+  "git": "UNCOMMITTED_NO_PUSH",
+  "package": "agent-foundation/media-package-v1/Nodus.exe"
+}

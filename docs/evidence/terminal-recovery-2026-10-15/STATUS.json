@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-15",
+  "status": "LOCAL_TERMINAL_QUALIFIED_GENERAL_SUITE_TIMEOUT",
+  "build": "PASS_ISOLATED_PACKAGES_ELECTRON_RENDERER",
+  "finalRendererTypecheck": "PASS",
+  "lint": {
+    "files": 56,
+    "errors": 0,
+    "warnings": 0
+  },
+  "terminalSubset": {
+    "passed": 36,
+    "failed": 0
+  },
+  "fullSuite": {
+    "passed": 865,
+    "failed": 1,
+    "pending": 3,
+    "total": 869,
+    "failures": [
+      {
+        "file": "packages/core/src/ev7-sources.test.ts",
+        "case": "EV7 first-class Sources and immutable Context Manifest supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries",
+        "reason": "5000ms timeout; SQLite cleanup EBUSY after timeout"
+      }
+    ]
+  },
+  "sourcesIsolatedRecheck": {
+    "passed": 6,
+    "failed": 0
+  },
+  "packagedUI": {
+    "status": "PASS",
+    "checks": [
+      "Switching away from an awaiting CLI cancels its permission request and never launches a hidden process.",
+      "Initial authorization stays in the agent terminal. Deny once creates no PTY and opens no modal.",
+      "Typing, two Backspaces and Enter travel through xterm, trusted IPC and a real Windows PTY with the expected edited text.",
+      "Slash input, the model menu, arrow selection and Enter work end-to-end in the fixture CLI; native vendor model choices are delegated to its own CLI.",
+      "Switching Canvas/Focus reattaches the same PTY and preserves an unfinished command without a second launch.",
+      "Saved task review and its Nodus authorization stay inline. Denial preserves the draft and never dispatches a vendor process.",
+      "Terminal and controls fit 1320/980/720/400px.",
+      "Graphite and true-black terminal palettes render in the packaged app.",
+      "Portuguese terminal and approval labels render correctly."
+    ],
+    "errors": [],
+    "screens": [
+      "01-inline-permission",
+      "02-cli-model-picker",
+      "03-saved-task-inline-review",
+      "terminal-1320",
+      "terminal-980",
+      "terminal-720",
+      "terminal-400",
+      "terminal-graphite",
+      "terminal-true-black",
+      "terminal-pt-BR"
+    ],
+    "providerRequests": 0,
+    "cli": "SYNTHETIC_INTERACTIVE_FIXTURE_ON_REAL_WINDOWS_PTY"
+  },
+  "integrity": [
+    {
+      "name": "EV14",
+      "total": 498,
+      "changed": [],
+      "status": "PASS"
+    },
+    {
+      "name": "USER_FROZEN_FEATURES",
+      "total": 14,
+      "changed": [],
+      "status": "PASS"
+    },
+    {
+      "name": "macos-design-guidelines",
+      "status": "PASS"
+    },
+    {
+      "name": "hig-components-controls",
+      "status": "PASS"
+    },
+    {
+      "name": "hig-components-layout",
+      "status": "PASS"
+    }
+  ],
+  "nativeHumanApp": {
+    "state": "OPEN_ON_AGENT_CLI_TAB",
+    "build": "agent-foundation/terminal-package-v1",
+    "existingProjectAndSessionsObserved": true,
+    "actualVendorRequestSent": false
+  },
+  "limits": [
+    "Real vendor inference and first-use sign-in/trust remain human-owned and unqualified in this pass",
+    "A CLI terminal opens its own vendor conversation; saved immutable task history stays on the Saved tasks tab",
+    "Interactive CLI to agent association lives for the app process; after cold restart old output is available in Shell history and reopening starts a new CLI",
+    "Model response latency is not certified; input transport was tested independently",
+    "One general Sources test still times out in the full run despite its isolated pass"
+  ],
+  "git": "NO_COMMIT_OR_PUSH_IN_THIS_PASS"
+}
