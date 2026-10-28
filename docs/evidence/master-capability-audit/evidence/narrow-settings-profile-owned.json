@@ -1,0 +1,99 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "a4510b2d6c434ce545f9c3281aeaa37cd6995d0ba44fbb38da18b43c4f995f5f",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T02:41:42.651Z",
+      "op": "click",
+      "name": "Fechar inspetor",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:41:42.781Z",
+      "selector": ".canvas-inspector",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:41:42.900Z",
+      "key": "Control+,",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:41:42.954Z",
+      "selector": "dialog.appearance-dialog[open]",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:41:43.054Z",
+      "value": "reduce",
+      "op": "emulateMotion"
+    },
+    {
+      "at": "2026-10-08T02:41:43.215Z",
+      "key": "Tab",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:41:43.313Z",
+      "key": "Shift+Tab",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:41:43.581Z",
+      "name": "37-settings-narrow-reduced-motion",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T02:41:43.617Z",
+      "op": "dimensions"
+    },
+    {
+      "at": "2026-10-08T02:41:43.709Z",
+      "key": "Escape",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:41:43.867Z",
+      "op": "click",
+      "name": "Perfil do usuário",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:41:43.907Z",
+      "op": "wait",
+      "name": "Nome de exibição",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:41:43.960Z",
+      "op": "assertValue",
+      "name": "Nome de exibição",
+      "value": "Nodus Auditoria local",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:41:44.008Z",
+      "op": "assertValue",
+      "name": "Função / título (opcional)",
+      "value": "Qualificação",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:41:44.055Z",
+      "op": "assertValue",
+      "name": "Apresentação curta (opcional)",
+      "value": "Perfil descartável da auditoria; ação, café e foco local.",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:41:44.128Z",
+      "key": "Escape",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:41:44.164Z",
+      "op": "snapshot"
+    }
+  ]
+}

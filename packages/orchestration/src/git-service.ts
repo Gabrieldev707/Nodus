@@ -17,14 +17,14 @@ export class GitService implements GitObserver {
   async contextSource(cwd: string, kind: 'GIT_STATUS' | 'GIT_DIFF' | 'GIT_COMMIT', requestedRevision?: string): Promise<{ content: string; revision: string | null }> {
     if (kind === 'GIT_STATUS') {
       const revision = await this.revision(cwd)
-      const result = await execute('git', ['-C', cwd, 'status', '--porcelain=v1', '--untracked-files=all'], {
+      const result = await execute('git', ['-C', cwd, 'status', '--porcelain=v1', '--untracked-files=all', '--', '.'], {
         encoding: 'utf8', windowsHide: true, maxBuffer: 10 * 1024 * 1024,
       })
       return { revision, content: result.stdout.replaceAll('\r\n', '\n') }
     }
     if (kind === 'GIT_DIFF') {
       const revision = await this.revision(cwd)
-      const result = await execute('git', ['-C', cwd, 'diff', '--binary', 'HEAD'], {
+      const result = await execute('git', ['-C', cwd, 'diff', '--no-ext-diff', '--no-textconv', '--relative', '--binary', 'HEAD', '--', '.'], {
         encoding: 'utf8', windowsHide: true, maxBuffer: 50 * 1024 * 1024,
       })
       return { revision, content: result.stdout.replaceAll('\r\n', '\n') }
@@ -33,7 +33,7 @@ export class GitService implements GitObserver {
     const verified = (await execute('git', ['-C', cwd, 'rev-parse', '--verify', `${requestedRevision}^{commit}`], {
       encoding: 'utf8', windowsHide: true,
     })).stdout.trim()
-    const result = await execute('git', ['-C', cwd, 'show', '--no-ext-diff', '--format=fuller', '--stat', '--patch', '--binary', verified], {
+    const result = await execute('git', ['-C', cwd, 'show', '--no-ext-diff', '--no-textconv', '--relative', '--format=fuller', '--stat', '--patch', '--binary', verified, '--', '.'], {
       encoding: 'utf8', windowsHide: true, maxBuffer: 50 * 1024 * 1024,
     })
     return { revision: verified, content: result.stdout.replaceAll('\r\n', '\n') }
@@ -88,7 +88,7 @@ export class GitService implements GitObserver {
         execute('git', ['-C', cwd, 'rev-parse', '--show-toplevel'], { encoding: 'utf8', windowsHide: true }),
         execute('git', ['-C', cwd, 'branch', '--show-current'], { encoding: 'utf8', windowsHide: true }),
         execute('git', ['-C', cwd, 'rev-parse', 'HEAD'], { encoding: 'utf8', windowsHide: true }),
-        execute('git', ['-C', cwd, 'status', '--porcelain=v1', '-z', '--untracked-files=all'], { encoding: 'utf8', windowsHide: true, maxBuffer: 10 * 1024 * 1024 }),
+        execute('git', ['-C', cwd, 'status', '--porcelain=v1', '-z', '--untracked-files=all', '--', '.'], { encoding: 'utf8', windowsHide: true, maxBuffer: 10 * 1024 * 1024 }),
       ])
       const records = status.stdout.split('\0').filter(Boolean)
       let changedFiles = 0
@@ -110,26 +110,17 @@ export class GitService implements GitObserver {
 
   async observe(cwd: string): Promise<GitObservation> {
     try {
-      const repository = await execute('git', ['-C', cwd, 'rev-parse', '--is-inside-work-tree'], {
-        encoding: 'utf8', windowsHide: true,
-      })
-      if (repository.stdout.trim() !== 'true') return { available: false, changedFiles: [], diff: null }
-      const status = await execute('git', ['-C', cwd, 'status', '--porcelain=v1', '--untracked-files=all'], {
-        encoding: 'utf8', windowsHide: true, maxBuffer: 10 * 1024 * 1024,
-      })
-      const changedFiles = status.stdout.split(/\r?\n/u).filter(Boolean).map((line) => {
-        const path = line.slice(3)
-        const renamed = path.includes(' -> ') ? path.split(' -> ').at(-1)! : path
-        return renamed.replace(/^"|"$/gu, '')
-      }).sort()
+      const statuses = await this.statuses(cwd)
+      if (!statuses) return { available: false, changedFiles: [], diff: null }
+      const changedFiles = [...statuses].filter(([, status]) => status !== 'IGNORED').map(([path]) => path).sort()
       let diff: string | null = null
       try {
-        const result = await execute('git', ['-C', cwd, 'diff', '--binary', 'HEAD'], {
+        const result = await execute('git', ['-C', cwd, 'diff', '--no-ext-diff', '--no-textconv', '--relative', '--binary', 'HEAD', '--', '.'], {
           encoding: 'utf8', windowsHide: true, maxBuffer: 50 * 1024 * 1024,
         })
         diff = result.stdout.length > 0 ? result.stdout : null
       } catch {
-        const result = await execute('git', ['-C', cwd, 'diff', '--binary'], {
+        const result = await execute('git', ['-C', cwd, 'diff', '--no-ext-diff', '--no-textconv', '--relative', '--binary', '--', '.'], {
           encoding: 'utf8', windowsHide: true, maxBuffer: 50 * 1024 * 1024,
         })
         diff = result.stdout.length > 0 ? result.stdout : null

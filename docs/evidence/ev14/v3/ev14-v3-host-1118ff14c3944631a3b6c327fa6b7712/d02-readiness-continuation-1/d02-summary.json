@@ -1,0 +1,158 @@
+{
+  "EVIDENCE_PURPOSE": "TOOLING_QUALIFICATION",
+  "CLASSIFICATION": "NON_ACCEPTANCE",
+  "HOST_ID": "ev14-v3-host-1118ff14c3944631a3b6c327fa6b7712",
+  "RUN_ID": "v3-d02-2026-10-03t21-28-24-134z",
+  "ENVIRONMENT": "RENDERER_CHROME",
+  "AUTHORIZATION": "D02_READINESS_CONTINUATION_1",
+  "formalHostGate": "NOT_EXECUTED",
+  "acceptanceAttempts": 0,
+  "acceptanceThresholdVerdict": null,
+  "status": "QUALIFIED_SANITY",
+  "results": [
+    {
+      "cellId": "palette-100-200",
+      "workload": {
+        "nodes": 100,
+        "edges": 200
+      },
+      "interaction": "command-palette",
+      "status": "QUALIFIED",
+      "runtimeState": {
+        "nodes": 100,
+        "edges": 200,
+        "focus": true,
+        "visible": true,
+        "dpr": 1.0000000149011612,
+        "width": 1440,
+        "height": 900,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "readiness": {
+        "status": "READY",
+        "elapsedMs": 151,
+        "expected": {
+          "nodes": 100,
+          "edges": 200,
+          "frameId": "50000000-0000-4000-8000-000000000001",
+          "frameChildren": [
+            "30000000-0000-4000-8000-000000000001",
+            "30000000-0000-4000-8000-000000000002",
+            "30000000-0000-4000-8000-000000000003",
+            "30000000-0000-4000-8000-000000000004",
+            "30000000-0000-4000-8000-000000000005",
+            "30000000-0000-4000-8000-000000000006"
+          ]
+        },
+        "trace": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-10-03T21:28:26.574Z",
+            "elapsedMs": 147,
+            "nodeCount": 100,
+            "edgeCount": 200,
+            "fixtureNodes": 100,
+            "fixtureEdges": 200,
+            "frameCount": 1,
+            "requiredRelationCount": 6
+          }
+        ]
+      },
+      "browserVersion": "154.0.8037.93",
+      "stages": [
+        "FIXTURE_READINESS_OBSERVATION",
+        "FIXTURE_READY",
+        "PRECONDITION_READY",
+        "INPUT_DISPATCH_BEGAN",
+        "INPUT_DISPATCH_COMPLETED",
+        "INPUT_DELIVERY_OBSERVED",
+        "VISIBLE_SIGNAL_OBSERVED",
+        "MEASUREMENT_CAPTURED",
+        "VALIDATED",
+        "CLEANUP_BEGAN",
+        "CLEANUP_COMPLETE",
+        "CLEANUP_BEGAN",
+        "CLEANUP_COMPLETE"
+      ],
+      "informationalLatencyUpperMs": 42.34719999999834,
+      "latencyUse": "INFORMATIONAL_ONLY",
+      "interactionCleanup": "COMPLETE",
+      "cleanupStatus": "COMPLETE",
+      "pageErrorCount": 0
+    },
+    {
+      "cellId": "node-menu-100-200",
+      "workload": {
+        "nodes": 100,
+        "edges": 200
+      },
+      "interaction": "node-actions-menu",
+      "status": "QUALIFIED",
+      "runtimeState": {
+        "nodes": 100,
+        "edges": 200,
+        "focus": true,
+        "visible": true,
+        "dpr": 1.0000000149011612,
+        "width": 1440,
+        "height": 900,
+        "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009BC4) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "readiness": {
+        "status": "READY",
+        "elapsedMs": 171,
+        "expected": {
+          "nodes": 100,
+          "edges": 200,
+          "frameId": "50000000-0000-4000-8000-000000000001",
+          "frameChildren": [
+            "30000000-0000-4000-8000-000000000001",
+            "30000000-0000-4000-8000-000000000002",
+            "30000000-0000-4000-8000-000000000003",
+            "30000000-0000-4000-8000-000000000004",
+            "30000000-0000-4000-8000-000000000005",
+            "30000000-0000-4000-8000-000000000006"
+          ]
+        },
+        "trace": [
+          {
+            "sequence": 1,
+            "timestamp": "2026-10-03T21:28:36.148Z",
+            "elapsedMs": 168,
+            "nodeCount": 100,
+            "edgeCount": 200,
+            "fixtureNodes": 100,
+            "fixtureEdges": 200,
+            "frameCount": 1,
+            "requiredRelationCount": 6
+          }
+        ]
+      },
+      "browserVersion": "154.0.8037.93",
+      "stages": [
+        "FIXTURE_READINESS_OBSERVATION",
+        "FIXTURE_READY",
+        "PRECONDITION_READY",
+        "INPUT_DISPATCH_BEGAN",
+        "INPUT_DISPATCH_COMPLETED",
+        "INPUT_DELIVERY_OBSERVED",
+        "VISIBLE_SIGNAL_OBSERVED",
+        "MEASUREMENT_CAPTURED",
+        "VALIDATED",
+        "CLEANUP_BEGAN",
+        "CLEANUP_COMPLETE",
+        "CLEANUP_BEGAN",
+        "CLEANUP_COMPLETE"
+      ],
+      "informationalLatencyUpperMs": 57.489500011921336,
+      "latencyUse": "INFORMATIONAL_ONLY",
+      "interactionCleanup": "COMPLETE",
+      "cleanupStatus": "COMPLETE",
+      "pageErrorCount": 0
+    }
+  ],
+  "cleanupStatus": "COMPLETE",
+  "noAutomaticRetry": true,
+  "measurementsUse": "INFORMATIONAL_ONLY",
+  "rawEvidence": "LOCAL_PRIVATE_NOT_VERSIONED"
+}

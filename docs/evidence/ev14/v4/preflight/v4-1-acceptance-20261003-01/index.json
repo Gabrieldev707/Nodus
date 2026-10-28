@@ -1,0 +1,177 @@
+{
+  "EV14_D_STATUS": "OPEN / BLOCKED_BY_METHOD / HOST_ID_UNQUALIFIED; pre-series prerequisite failure",
+  "FORMAL_SERIES_ID": "NOT_CREATED",
+  "HOST_ID": "NOT_BOUND",
+  "CANDIDATE_HOST_ID": "ev14-v3-host-1118ff14c3944631a3b6c327fa6b7712",
+  "HOST_ID_BINDING_STATUS": "BLOCKED; frozen current producer has no HOST_ID input or top-level field; no binding into each formal record or host sample is possible via configuration",
+  "HOST_ID_BINDING_AUDIT": "FAIL; prospective requirement unsupported by current protected tooling, not merely historical inconsistency",
+  "HEAD_COMMIT": "674903a5432861d376a98719bc844d51474e72ee",
+  "V4_1_MANIFEST_HASH": "7dd9ec8ab1686467fe816842c579c5f4f2fb51f385f0c9faa4d8c4e1185601c6",
+  "V4_1_MANIFEST_VERIFICATION": "PASS",
+  "V4_1_PATHS_VERIFIED": 164,
+  "FORMAL_ENVIRONMENT_STATUS": "PASS / QUALIFIED; no series sink or collector started",
+  "FORMAL_HOST_SAMPLE_1": "NOT_COLLECTED",
+  "FORMAL_HOST_SAMPLE_2": "NOT_COLLECTED",
+  "FORMAL_HOST_GATE": "NOT_EXECUTED; blocked by prior identity prerequisite",
+  "HOST_SAMPLE_1_VALIDITY": "NOT_APPLICABLE; no sample",
+  "HOST_SAMPLE_2_VALIDITY": "NOT_APPLICABLE; no sample",
+  "PROCESS_CHURN_SAMPLE_1": "NOT_MEASURED",
+  "PROCESS_CHURN_SAMPLE_2": "NOT_MEASURED",
+  "D02_ATTEMPTS_COMPLETED": 0,
+  "D02_ATTEMPTS_REQUIRED": 20,
+  "PERF_01_OVERALL_RESULT": "UNMEASURED / BLOCKED_BEFORE_START",
+  "EV4_SEQUENCE_STATUS": "NOT_STARTED",
+  "EV4_SEGMENTS_COMPLETED": 0,
+  "EV4_SEGMENTS_REQUIRED": 18,
+  "EV4_INVALID_SEGMENTS": 0,
+  "EV4_24_48": "NOT_EXECUTED",
+  "EV4_100_200": "NOT_EXECUTED",
+  "EV4_320_640": "NOT_EXECUTED",
+  "EV4_FRAME_UNDO": "UNMEASURED",
+  "EV4_STATE_CONTINUITY": "UNMEASURED",
+  "EV4_CURRENT_RESULT": "UNMEASURED / BLOCKED_BEFORE_START",
+  "EV4_HISTORICAL_RECONCILIATION": "HISTORY_PRESERVED; no complete current formal result for reconciliation",
+  "EV4_PERF_001_DISPOSITION": "OPEN",
+  "EV4_SEQUENCE_WAIVER_DISPOSITION": "REMAINS_ACTIVE",
+  "V4_1_MANIFEST_AUDIT": "PASS 164/164; hash exact; no protected byte changes",
+  "FORMAL_ENVIRONMENT_AUDIT": "PASS; required identity/discovery, PATH/module inheritance, child branch/HEAD/cwd verified without host metrics",
+  "HOST_GATE_AUDIT": "NOT_EXECUTED; prerequisite STOP respected",
+  "HOST_ENVELOPE_INVARIANT_AUDIT": "NOT_APPLICABLE; no host sample/envelope emitted",
+  "PERF_01_PROTOCOL_AUDIT": "PASS for no attempt, retry or sixth run; acceptance UNMEASURED",
+  "EV4_CONTRACT_AUDIT": "PASS for no segment, retry or workload substitution; acceptance UNMEASURED",
+  "PERFORMANCE_METHODOLOGY_AUDIT": "BLOCKED; required current per-unit host identity binding unsupported",
+  "EVIDENCE_INTEGRITY_AUDIT": "PASS for prerequisite checkpoint hashes and no overwrite; no formal measurement evidence created",
+  "ENGINEERING_AUDIT": "PASS for pre-series STOP and unchanged protected tooling; current schema deficiency explicitly retained",
+  "FINDINGS": [
+    {
+      "id": "EV14-D-V4-1-HOST-BINDING-001",
+      "severity": "Important",
+      "status": "OPEN",
+      "scope": "Current prospective formal producer",
+      "detail": "createFormalEvidence accepts only repo, seriesId and manifestHash; emitted formal envelopes and seal omit HOST_ID. Runner passes no host identity; collector sample producer also lacks HOST_ID. HEAD is not explicitly bound in each formal unit envelope. Current authorization requires immutable HOST_ID in every record/sample/cell/segment before sample1. A summary index cannot satisfy this.",
+      "requiredDisposition": "Prospective separately authorized tooling/schema change and new qualification/version; no repair made during this acceptance continuation"
+    }
+  ],
+  "SECRET_CHECK": "PENDING exact candidate scan",
+  "COMMIT": "RECORDED_BY_CONTAINING_CHECKPOINT_COMMIT",
+  "PUSH_RESULT": "Recorded after normal push in delivered report",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "AHEAD_BEHIND": "0/0 before checkpoint",
+  "WORKTREE_STATUS": "TRACKED_CLEAN before checkpoint; original local evidence retained",
+  "STOP": true,
+  "checkpoint": {
+    "classification": "PRE_SERIES_METHOD_PREREQUISITE_BLOCK",
+    "id": "v4-1-acceptance-20261003-01",
+    "createdAt": "2026-10-03T22:21:50.235Z",
+    "formalRunnerInvocations": 0,
+    "formalSeriesCreated": 0,
+    "hostCollectorInvocations": 0,
+    "hostSamples": 0,
+    "d02Warmups": 0,
+    "d02Attempts": 0,
+    "ev4Segments": 0,
+    "retries": 0,
+    "protectedMutations": 0,
+    "preflight": {
+      "status": "QUALIFIED",
+      "branch": "codex/ev14-full-regression-product-audit",
+      "head": "674903a5432861d376a98719bc844d51474e72ee",
+      "cwdMatchesRepo": true,
+      "pathMatches": true,
+      "qualifiedPathHash": "12e705aee3d49968c9b8f3ed83f20fd3b7f7ac7d535edc75731ed09ab22e7132",
+      "modulePathHash": "082796172b0c74979d40c0d399764a649932845c10fbe418ec63be9e1d387f9a",
+      "executables": {
+        "git": {
+          "version": "git version 2.56.0.windows.1",
+          "sha256": "7cd588850959546663c81077af076835558c6a6af33506a64a65784743df92a1",
+          "available": true
+        },
+        "node": {
+          "version": "v24.19.0",
+          "sha256": "3602f2bb1a10f2cbab4c36886218a33c1ab3db87290e73b033c46c77147d0237",
+          "available": true
+        },
+        "powershell": {
+          "version": "10.0.26100.8875",
+          "sha256": "8bb6fa8c283b4d92120b1ef249a9b311b0f804d4cabbe9981159976c8be76a5e",
+          "available": true
+        },
+        "chrome": {
+          "version": "154.0.8037.93",
+          "sha256": "1e9412868bbc9faff92d129babd17331e7ceab0702cc07db02a34f3438ae04f2",
+          "available": true
+        },
+        "electron": {
+          "version": "44.2.0",
+          "sha256": "07b043bf9b0a0ac14a82fac0b612b7b7ed13cde727d706d74e41a45278ab51f1",
+          "available": true
+        },
+        "powercfg": {
+          "version": "10.0.26100.8875",
+          "sha256": "acee73b1e18aaea2aee6551fea993640ea2af678d8cd41c3fe9b8149fa0000ff",
+          "available": true
+        }
+      },
+      "hostSampleStarted": false,
+      "formalSeriesCreated": false
+    },
+    "sourceProof": [
+      {
+        "path": "apps/desktop/scripts/ev14-d-formal-runner.mjs",
+        "sha256": "45a0914824c7ecd1076e9d83599f5c4ebc94ce7cd88660ff65aed3063bbed169",
+        "verified": true
+      },
+      {
+        "path": "apps/desktop/scripts/ev14-d-evidence.mjs",
+        "sha256": "1901d9c9947b18e8bcdce24bf6a4c4a15674395fb6bf2d80475eed02099ae1a9",
+        "verified": true
+      },
+      {
+        "path": "apps/desktop/scripts/ev14-d-host-gate.ps1",
+        "sha256": "ed232f8c5c0fbf705acbf228769cb35d18dd3ecac9b009977e34c439fc27c9e0",
+        "verified": true
+      }
+    ],
+    "hostIdentityEnvelope": "NOT_CREATED; mandatory binding cannot be supported by frozen producer; no unsupported physical-host identity claim"
+  },
+  "historicalDisposition": "Historical HOST_ID inconsistency and all sealed predecessors unchanged; current deficiency verified directly against exact frozen source.",
+  "D02_CELL_1_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_1_MAX": "UNMEASURED",
+  "D02_CELL_1_RESULT": "BLOCKED_BEFORE_START",
+  "D02_CELL_2_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_2_MAX": "UNMEASURED",
+  "D02_CELL_2_RESULT": "BLOCKED_BEFORE_START",
+  "D02_CELL_3_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_3_MAX": "UNMEASURED",
+  "D02_CELL_3_RESULT": "BLOCKED_BEFORE_START",
+  "D02_CELL_4_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_4_MAX": "UNMEASURED",
+  "D02_CELL_4_RESULT": "BLOCKED_BEFORE_START",
+  "OPEN_FINDINGS": [
+    {
+      "id": "EV14-D-V4-1-HOST-BINDING-001",
+      "severity": "Important",
+      "status": "OPEN",
+      "scope": "Current prospective formal producer",
+      "detail": "createFormalEvidence accepts only repo, seriesId and manifestHash; emitted formal envelopes and seal omit HOST_ID. Runner passes no host identity; collector sample producer also lacks HOST_ID. HEAD is not explicitly bound in each formal unit envelope. Current authorization requires immutable HOST_ID in every record/sample/cell/segment before sample1. A summary index cannot satisfy this.",
+      "requiredDisposition": "Prospective separately authorized tooling/schema change and new qualification/version; no repair made during this acceptance continuation"
+    }
+  ]
+}

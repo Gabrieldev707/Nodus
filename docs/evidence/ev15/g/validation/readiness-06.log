@@ -1,0 +1,27 @@
+PASS Packaged first run migrates fresh local DB and ignores Vite/canvas/EV12 fixture flags
+PASS Version 0.0.1 is coherent in package/runtime/Settings
+PASS Second launch exits and reuses the owning profile window
+PASS Native locale change leaves durable navigation/content unchanged
+PASS Explicit pt-BR preference survives clean packaged restart
+PASS en native core surfaces, modal focus, two widths and three themes
+PASS en native policy decisions store canonical DENY/ALLOW and revoke without translated values
+PASS pt-BR native core surfaces, modal focus, two widths and three themes
+PASS pt-BR native policy decisions store canonical DENY/ALLOW and revoke without translated values
+PASS PT-BR Library search and category preserve canonical option identities
+PASS All 15 built-in Blueprints pass real scenario Preview/Apply with no execution or permission escalation
+PASS en provider actions remain gated, no account read or auth assertion
+PASS en Builder Blank/Describe/Cancel/error states preserve existing Paths
+PASS pt-BR provider actions remain gated, no account read or auth assertion
+PASS pt-BR Builder Blank/Describe/Cancel/error states preserve existing Paths
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'en' !== 'pt-BR'
+
+    at file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/g/harness/native-readiness.mjs:67:347 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'en',
+  expected: 'pt-BR',
+  operator: 'strictEqual',
+  diff: 'simple'
+}

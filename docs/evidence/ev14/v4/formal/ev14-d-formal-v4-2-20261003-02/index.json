@@ -1,0 +1,219 @@
+{
+  "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-02",
+  "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+  "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+  "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+  "HEAD_COMMIT": "95690a313bbbaa2202f819ddc901f1675fe98c79",
+  "BOUND_AT": "2026-10-03T23:15:27.318Z",
+  "BINDING_VERSION": "EV14-HOST-BINDING-1",
+  "EV14_D_STATUS": "OPEN / BLOCKED_BY_METHOD / INVALID_HOST_SAMPLE",
+  "HOST_ID_BINDING_STATUS": "PASS",
+  "HOST_ID_PROPAGATION_STATUS": "PASS_FOR_ALL_EMITTED_UNITS; D02/EV4_NOT_EXECUTED",
+  "V4_2_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+  "V4_2_MANIFEST_VERIFICATION": "PASS",
+  "V4_2_PATHS_VERIFIED": "169/169",
+  "FORMAL_ENVIRONMENT_STATUS": "QUALIFIED_BEFORE_BINDING_AND_CREATION; CHILD_REQUALIFIED_BEFORE_SAMPLE",
+  "FORMAL_HOST_SAMPLE_1": "INVALID / BLOCKED_BY_METHOD",
+  "FORMAL_HOST_SAMPLE_2": "NOT_EXECUTED_AFTER_SAMPLE_1_INVALID",
+  "FORMAL_HOST_GATE": "BLOCKED_BY_METHOD",
+  "HOST_SAMPLE_1_VALIDITY": "INVALID",
+  "HOST_SAMPLE_2_VALIDITY": "NOT_EXECUTED",
+  "PROCESS_CHURN_SAMPLE_1": "CHURN: 2_EXITED / 1_STARTED; CPU_AGGREGATE_REJECTED",
+  "PROCESS_CHURN_SAMPLE_2": "NOT_EXECUTED",
+  "HOST_METRICS": {
+    "totalCpuPercent": 68,
+    "freeMiB": 1534.96875,
+    "gpuPercent": 4.211967772538413,
+    "gpuStatus": "AVAILABLE",
+    "largestUnrelatedCpuPercent": null,
+    "combinedUnrelatedCpuPercent": null,
+    "reasons": [
+      "PROCESS_EXITED_COUNT_2",
+      "PROCESS_STARTED_COUNT_1"
+    ]
+  },
+  "D02_ATTEMPTS_COMPLETED": 0,
+  "D02_ATTEMPTS_REQUIRED": 20,
+  "D02_WARMUPS_COMPLETED": 0,
+  "PERF_01_OVERALL_RESULT": "UNMEASURED / BLOCKED_BY_METHOD",
+  "EV4_SEQUENCE_STATUS": "NOT_EXECUTED_HOST_GATE_INVALID",
+  "EV4_SEGMENTS_COMPLETED": 0,
+  "EV4_SEGMENTS_REQUIRED": 18,
+  "EV4_INVALID_SEGMENTS": [],
+  "EV4_24_48": "NOT_EXECUTED / UNMEASURED",
+  "EV4_100_200": "NOT_EXECUTED / UNMEASURED",
+  "EV4_320_640": "NOT_EXECUTED / UNMEASURED",
+  "EV4_FRAME_UNDO": "UNMEASURED",
+  "EV4_STATE_CONTINUITY": "UNMEASURED",
+  "RENDER_ISOLATION": "UNMEASURED",
+  "EV4_CURRENT_RESULT": "UNMEASURED / BLOCKED_BY_METHOD",
+  "EV4_HISTORICAL_RECONCILIATION": "PRESERVED; NO_CURRENT_NATIVE_PROMOTION",
+  "EV4_PERF_001_DISPOSITION": "OPEN",
+  "EV4_SEQUENCE_WAIVER_DISPOSITION": "REMAINS_ACTIVE",
+  "V4_2_MANIFEST_AUDIT": "PASS 169/169 BEFORE_AND_AFTER",
+  "HOST_ID_AUTHORITY_AUDIT": "PASS CANONICAL_DERIVATION_AND_PERSISTED_BINDING",
+  "HOST_ID_PROPAGATION_AUDIT": "PASS EMITTED_RECORDS; DOWNSTREAM_NOT_EXECUTED",
+  "FORMAL_ENVIRONMENT_AUDIT": "PASS FROZEN_PREFLIGHT_ORDER; NO_NEW_SANITY",
+  "HOST_GATE_AUDIT": "PASS REQUIRED_INVALID_SAMPLE_STOP; ELIGIBILITY_UNPROVEN",
+  "HOST_ENVELOPE_INVARIANT_AUDIT": "PASS INVALID_SAMPLE_NOT_PROMOTED_OR_REPLACED",
+  "PERF_01_PROTOCOL_AUDIT": "PASS STOP_COMPLIANCE; ACCEPTANCE_UNMEASURED",
+  "EV4_CONTRACT_AUDIT": "PASS STOP_COMPLIANCE; ACCEPTANCE_UNMEASURED",
+  "PERFORMANCE_METHODOLOGY_AUDIT": "PASS FOR EXECUTED_GATE_AND_STOP; COMPLETE_ACCEPTANCE_UNPROVEN",
+  "EVIDENCE_INTEGRITY_AUDIT": "PASS 4/4_SEAL_ENTRIES_AND_9/9_RECORD_BINDINGS",
+  "ENGINEERING_AUDIT": "PASS SCOPE_AND_IMMUTABILITY; NO_PRODUCT_VERDICT",
+  "FINDINGS": {
+    "Critical": 0,
+    "Important": 0,
+    "environmentBlock": [
+      "PROCESS_EXITED_COUNT_2",
+      "PROCESS_STARTED_COUNT_1"
+    ]
+  },
+  "OPEN_FINDINGS": [
+    "HOST_SAMPLE_INVALID_PROCESS_CHURN",
+    "D02_ACCEPTANCE_UNMEASURED",
+    "EV4_ACCEPTANCE_UNMEASURED",
+    "RENDER_ISOLATION_UNMEASURED",
+    "EV4-PERF-001_OPEN",
+    "EV4-SEQUENCE-WAIVER-001_ACTIVE"
+  ],
+  "SECRET_CHECK": "PASS EXACT_6_CANDIDATES; RAW_LOCAL_ARTIFACTS_EXCLUDED",
+  "COMMIT": "CONTAINING_CHECKPOINT_COMMIT; EXECUTION_HEAD_IS_HEAD_COMMIT",
+  "PUSH_RESULT": "POST_COMMIT_CONFIRMATION_IN_USER_DELIVERABLE",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "HEAD": "95690a313bbbaa2202f819ddc901f1675fe98c79",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "AHEAD_BEHIND": "0/0 AT_START",
+  "WORKTREE_STATUS": "ONLY_6_SAFE_PUBLICATION_CANDIDATES; RAW_LOCAL_EVIDENCE_PRESERVED",
+  "STOP": true,
+  "FORMAL_SERIES_COUNT": 1,
+  "FORMAL_HISTORY": [
+    "CREATED",
+    "PREFLIGHT",
+    "HOST_GATE",
+    "BLOCKED"
+  ],
+  "BINDING_PROOF": {
+    "path": "docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json",
+    "sha256": "ecaf75bd4c302c0e229eaf40109d4cbb7da302952c8ee018d09758951b10ae66",
+    "publication": "LOCAL_ONLY"
+  },
+  "LOCAL_ARTIFACTS": [
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json",
+      "sha256": "a4f13d5f0ecf832fd0366415a9e9fb5ab43c31989f9803b8a93d41dda1e3bb1d",
+      "bytes": 1320,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json",
+      "sha256": "6d924647afdccc8f3e6baf87653393d8199b28bc00c3c6922819fff234674ce8",
+      "bytes": 1322,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json",
+      "sha256": "c3ab6eb1f3f723ff7b3452cf9e048089be94a9043a71b9ba1e6faf88a59be52d",
+      "bytes": 38864,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json",
+      "sha256": "68d6d5654101044749362779dece4615b4f39c4870d9b1b89b57839bc1645027",
+      "bytes": 1401,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json",
+      "sha256": "d5b9cd30c0cb62f94969bde432eb3b38fbc254a808ebdf2d0614ffec2d52203b",
+      "bytes": 1266,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json",
+      "sha256": "e46e7eac7b409aab2ec30cb43e22abe5727ce4128a46d718e6c149a0c70c9b22",
+      "bytes": 70234,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json",
+      "sha256": "696e4e64000d3ec9e50656625ee1da0996542560eeb1b5209a561e7b60ab063c",
+      "bytes": 30621,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json",
+      "sha256": "3f2373b771fcd43b4423cfe5e548514ac64d0b63c19e91474ab3ef66f0898832",
+      "bytes": 1845,
+      "publication": "LOCAL_ONLY"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json",
+      "sha256": "7ee0fc8bf08efd4eb188e10896a626cf1477e89587219655c2608720d5470c26",
+      "bytes": 913,
+      "publication": "LOCAL_ONLY"
+    }
+  ],
+  "HISTORICAL_MANIFESTS": [
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST.json",
+      "sha256": "16ee3c851f9afe3433f47e99efef6dfc1967f11151cf4b229e0bf4cc71533f8b",
+      "status": "UNCHANGED"
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V2.json",
+      "sha256": "f58803723edfbf94a43c4eec19695ac057093c82b5b231aaad5f79b0b2618ece",
+      "status": "UNCHANGED"
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V3.json",
+      "sha256": "6eb504c9a23467c85d889f1fc5c3d6c4a0b8193d1fdaecb3f8d886bd5e8bbd6b",
+      "status": "UNCHANGED"
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V4.json",
+      "sha256": "cde882211877af8355cbbf17abd831e2637f36e337c485d2947be8043f7a0040",
+      "status": "UNCHANGED"
+    },
+    {
+      "path": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V4_1.json",
+      "sha256": "7dd9ec8ab1686467fe816842c579c5f4f2fb51f385f0c9faa4d8c4e1185601c6",
+      "status": "UNCHANGED"
+    }
+  ],
+  "NOTES": [
+    "The aggregate is incomplete because of process churn. It is INVALID / BLOCKED_BY_METHOD; no missing CPU value was fabricated as zero.",
+    "Binding preceded series records. Every emitted formal/collector record carries the same seven binding fields.",
+    "No app launch, warmup, D02 dispatch, EV4 segment, retry, second series, build, install, tooling repair or later phase occurred.",
+    "Raw process rosters, local telemetry and the host-gate event embedding them remain local. Only aggregate metrics and hashes are published.",
+    "Historical EV13 115.7 ms and under-100 runs retain their original UNDERSPECIFIED decision rule. No retroactive MAX reclassification."
+  ],
+  "D02_CELL_1_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_1_MAX": "UNMEASURED",
+  "D02_CELL_1_RESULT": "BLOCKED_BY_METHOD",
+  "D02_CELL_2_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_2_MAX": "UNMEASURED",
+  "D02_CELL_2_RESULT": "BLOCKED_BY_METHOD",
+  "D02_CELL_3_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_3_MAX": "UNMEASURED",
+  "D02_CELL_3_RESULT": "BLOCKED_BY_METHOD",
+  "D02_CELL_4_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_4_MAX": "UNMEASURED",
+  "D02_CELL_4_RESULT": "BLOCKED_BY_METHOD"
+}

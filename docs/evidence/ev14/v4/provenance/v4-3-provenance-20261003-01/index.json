@@ -1,0 +1,175 @@
+{
+  "EV14_D_STATUS": "OPEN / BLOCKED_BY_METHOD; PROVENANCE_IMPLEMENTED_AND_SCOPE_VALIDATED; GLOBAL_QUALIFICATION_BLOCKED",
+  "PROCESS_PROVENANCE_ROOT_CAUSE": "Historical snapshots lacked supplemental provenance; prospective snapshot-bound metadata now exists with exact identity guards and explicit availability.",
+  "HISTORICAL_PROVENANCE_STATUS": "UNKNOWN_UNCHANGED_FOR_NODE_20252_POWERSHELL_8552_20676",
+  "PROVENANCE_FIELDS": [
+    "PID",
+    "START_TIME_TICKS",
+    "NAME",
+    "PARENT_PID",
+    "PARENT_NAME",
+    "PARENT_START_TIME",
+    "EXECUTABLE_PATH_SAFE",
+    "EXECUTABLE_BASENAME",
+    "CREATION_TIME",
+    "ARCHITECTURE",
+    "CLASSIFICATION_SOURCE",
+    "PROCESS_CLASSIFICATION",
+    "CLASSIFICATION_CONFIDENCE",
+    "PROVENANCE_STATUS",
+    "REASON",
+    "SOURCE_SNAPSHOT",
+    "METADATA_QUERIED_AT"
+  ],
+  "EXITED_PROCESS_PROVENANCE_RETENTION": "PASS OFFLINE; A_COPY_RETAINED; LIVE_ZERO_CHURN",
+  "STARTED_PROCESS_PROVENANCE_CAPTURE": "PASS OFFLINE; B_COPY_RETAINED; LIVE_ZERO_CHURN",
+  "PARENT_RESOLUTION_STATUS": "PASS_SCHEMA_AND_OFFLINE_AVAILABLE_UNAVAILABLE_CASES; LIVE_AVAILABLE_FOR_12/90_IDENTITY_RECORDS",
+  "EXECUTABLE_PATH_STATUS": "SAFE_ROOT_PLACEHOLDERS_OR_DIRECTORY_SHA256; 12/90_KNOWN; 78/90_UNAVAILABLE_IDENTITY_ASSOCIATION",
+  "PRIVACY_REDACTION_STATUS": "PASS; NO_COMMAND_LINE_ENV_OR_ORIGINAL_CUSTOM_DIRECTORY_PERSISTED",
+  "CPU_ACCOUNTING_CHANGED": false,
+  "VALIDITY_RULE_CHANGED": false,
+  "NON_ACCEPTANCE_PROVENANCE_SANITY": {
+    "EVIDENCE_PURPOSE": "PROCESS_PROVENANCE_QUALIFICATION",
+    "CLASSIFICATION": "NON_ACCEPTANCE",
+    "QualificationId": "v4-3-provenance-20261003-01",
+    "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+    "HEAD_COMMIT": "035b4f2a5fe539f115e91fbedd94f67b6658d58a",
+    "TOOLING_MANIFEST_HASH": "775ed5fb7b790b17e9d65c3234355770018a7234e411a7cfcd5aa12a9fb63f1c",
+    "status": "QUALIFIED",
+    "snapshotACount": 45,
+    "snapshotBCount": 45,
+    "churnCount": 0,
+    "normalWaitSeconds": 3,
+    "formalSeriesCreated": false,
+    "formalHostPassFailComputed": false,
+    "CPUComputed": false,
+    "thresholdsCompared": false,
+    "D02Started": false,
+    "EV4Started": false,
+    "retry": false,
+    "provenanceStatuses": [
+      {
+        "Name": "KNOWN",
+        "Count": 12
+      },
+      {
+        "Name": "UNAVAILABLE",
+        "Count": 78
+      }
+    ],
+    "classificationCounts": [
+      {
+        "Name": "UNKNOWN",
+        "Count": 90
+      }
+    ],
+    "schemaValidated": true,
+    "timestamp": "2026-10-03T23:07:30.0112592-03:00",
+    "executionCount": 1,
+    "preflightAttemptsBeforeCollection": 1,
+    "preflightFailure": "FORMAL_ORACLE_AMBIGUOUS_GIT_APPLICATIONS; NO_NAMESPACE_OR_SNAPSHOT_CREATED",
+    "launch": "AUTONOMOUS_HASH_VERIFIED_PROVENANCE_ONLY_COMMAND; NOT_A_FORMAL_ORACLE_QUALIFICATION",
+    "artifacts": [
+      {
+        "path": "docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json",
+        "sha256": "40879efcad9ab3cc3079670feeb1d656a754becea523c2c9b4b5ac672fdef170",
+        "bytes": 70457,
+        "publication": "LOCAL_ONLY"
+      },
+      {
+        "path": "docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json",
+        "sha256": "28305b970bb515150149c4235fa6f94695213aa4aa1f773e2700debef3ba2802",
+        "bytes": 70456,
+        "publication": "LOCAL_ONLY"
+      },
+      {
+        "path": "docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "bytes": 1,
+        "publication": "LOCAL_ONLY"
+      },
+      {
+        "path": "docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json",
+        "sha256": "7102a28f6bb63365f2ad65ba2d1807a82c777c5dce8c85eff54197f8fe827e62",
+        "bytes": 1522,
+        "publication": "LOCAL_ONLY"
+      }
+    ]
+  },
+  "V4_2_IMPACT": {
+    "historicalManifestUnchanged": true,
+    "protectedInheritedChanged": [
+      ".gitattributes",
+      "apps/desktop/scripts/ev14-d-formal-core.mjs",
+      "apps/desktop/scripts/ev14-d-formal-runner.mjs",
+      "apps/desktop/scripts/ev14-d-host-gate.ps1"
+    ],
+    "unchangedInherited": 165,
+    "oldFormalArtifactsVerified": "18/18",
+    "validityPolicyUnchanged": true,
+    "productFixturesThresholdsRuntimeArtifactsUnchanged": true
+  },
+  "NEW_MANIFEST_REQUIRED": true,
+  "NEW_MANIFEST_VERSION": "4.3",
+  "NEW_MANIFEST_STATUS": "FROZEN_PROSPECTIVE_CANDIDATE; GLOBAL_QUALIFICATION_BLOCKED_BY_ONE_IMPORTANT_ENVIRONMENT_FINDING",
+  "NEW_MANIFEST_HASH": "775ed5fb7b790b17e9d65c3234355770018a7234e411a7cfcd5aa12a9fb63f1c",
+  "NEW_MANIFEST_PATH_COUNT": 174,
+  "NEW_MANIFEST_PATH": "docs/evidence/ev14/EV14_D_TOOLING_MANIFEST_V4_3.json",
+  "PROCESS_PROVENANCE_AUDIT": "PASS FOR SAFE_SNAPSHOT_ATTACHMENT_AND_EXPLICIT_UNAVAILABLE; COVERAGE_LIMITED",
+  "PROCESS_IDENTITY_AUDIT": "PASS PID_START_TIME_NAME_UNCHANGED; NO_PID_ONLY_OR_RETROSPECTIVE_JOIN",
+  "PRIVACY_REDACTION_AUDIT": "PASS SAFE_ALLOWLIST_AND_PATH_SANITIZATION",
+  "HOST_COLLECTOR_AUDIT": "PASS OBSERVABILITY_INTEGRATION; ORIGINAL_CPU_ENDPOINT_ORDER_AND_POLICY_UNCHANGED",
+  "VALIDITY_SEMANTICS_AUDIT": "PASS 23_POLICY_CHECKS_PLUS_METADATA_INDEPENDENCE",
+  "TOOLING_IMMUTABILITY_AUDIT": "PASS V4_2_HISTORY_PRESERVED; V4_3_174/174",
+  "EVIDENCE_INTEGRITY_AUDIT": "PASS 18/18_HISTORICAL_FORMAL_ARTIFACTS_PLUS_4_SANITY_ARTIFACTS_HASHED",
+  "ENGINEERING_AUDIT": "PASS PROVENANCE_SCOPE; PARTIAL_FOR_OVERALL_FORMAL_READINESS_DUE_TO_EXTERNAL_ENVIRONMENT_FINDING",
+  "FINDINGS": {
+    "Critical": 0,
+    "ImportantProvenanceScope": 0,
+    "ImportantOutsideProvenanceScope": 1,
+    "overallProspectiveImportant": 1
+  },
+  "TESTS": {
+    "provenanceChecks": "14/14 A-J + schema + stable CPU + path denial",
+    "hostPolicyChecks": "23/23",
+    "nodeIdentityEnvironmentTests": "18/18 OFFLINE_SYNTHETIC"
+  },
+  "TYPECHECK": "PASS ELECTRON_AND_RENDERER_WITH_OWNER_DEPENDENCY_ACCESS; INITIAL_SANDBOX_RENDERER_CHECK_COULD_NOT_RESOLVE_SOME_TYPES",
+  "LINT": "PASS SCOPED_JS_ESLINT",
+  "SYNTAX": "PASS POWERSHELL_4_FILES_AND_NODE_CHECKS",
+  "DIFF_CHECK": "PASS",
+  "SECRET_CHECK": "PASS EXACT_10_CANDIDATES; SYNTHETIC_PRIVACY_FIXTURE_ONLY; RAW_SNAPSHOTS_EXCLUDED",
+  "COMMIT": "NOT_CREATED: REQUIRED_ZERO_IMPORTANT_QUALIFICATION_GATE_NOT_MET",
+  "PUSH_RESULT": "NOT_RUN: COMMIT_CONDITION_NOT_MET",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "HEAD": "035b4f2a5fe539f115e91fbedd94f67b6658d58a",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "AHEAD_BEHIND": "0/0 BEFORE_COMMIT",
+  "WORKTREE_STATUS": "TRACKED_MODIFIED_WITH_4_AUTHORIZED_FILES; 6_SAFE_NEW_CANDIDATES_UNSTAGED; RAW_LOCAL_PRESERVED",
+  "OPEN_FINDINGS": [
+    {
+      "id": "FORMAL-ENV-GIT-AMBIGUITY",
+      "severity": "Important",
+      "scope": "EXISTING_FORMAL_ENVIRONMENT_ORACLE_ON_CURRENT_APP_PATH; OUTSIDE_PROVENANCE_CHANGE",
+      "description": "Get-Command git.exe returns both installed Git and the bundled Codex native Git. Existing frozen oracle compares all returned Source paths to one identity and blocks. No environment/oracle repair was authorized or performed.",
+      "nextAction": "Review and separately authorize deterministic single executable resolution if formal acceptance is desired."
+    },
+    {
+      "id": "PROVENANCE-COVERAGE-LIMITATION",
+      "severity": "Information",
+      "description": "78/90 records had no proven metadata identity association. They remain UNAVAILABLE with reason; their owners are UNKNOWN. No cause such as access denial or time precision is invented."
+    },
+    {
+      "id": "HISTORICAL-PROVENANCE-GAP",
+      "severity": "Historical Important",
+      "status": "PRESERVED; PROSPECTIVE_SCHEMA_GAP_RESOLVED; HISTORICAL_ATTRIBUTION_STILL_UNKNOWN"
+    },
+    "EV14-D_OPEN",
+    "EV4-PERF-001_OPEN",
+    "EV4-SEQUENCE-WAIVER-001_REMAINS_ACTIVE"
+  ],
+  "STOP": true,
+  "FORMAL_ACCEPTANCE_STARTED": false,
+  "NEXT_PHASE_STARTED": false,
+  "GLOBAL_QUALIFICATION": "BLOCKED: document section17 requires 0 Critical /0 Important before qualification; section19 allows commit/push only if qualification succeeds"
+}

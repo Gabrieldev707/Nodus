@@ -1,0 +1,59 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "f8247759a16504a8f8c71c53605c4ecc14d43fc69608d052074cb3913b41395b",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T02:37:06.382Z",
+      "selector": ".react-flow__node[data-id=\"51e600e7-91c8-4e7a-8212-6c6112b17b5e\"]",
+      "op": "focus"
+    },
+    {
+      "at": "2026-10-08T02:37:06.596Z",
+      "key": "Enter",
+      "op": "key"
+    },
+    {
+      "at": "2026-10-08T02:37:06.691Z",
+      "selector": ".canvas-inspector__header strong:text-is(\"Conversation\")",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:37:06.987Z",
+      "op": "click",
+      "name": "Focar",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:37:07.050Z",
+      "selector": ".conversation-focus__message--result",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:37:07.224Z",
+      "selector": ".conversation-focus__history",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:37:07.267Z",
+      "selector": ".conversation-focus__history > article time",
+      "op": "assertChronology",
+      "min": 2
+    },
+    {
+      "at": "2026-10-08T02:37:07.311Z",
+      "selector": ".conversation-focus__composer textarea",
+      "op": "assertValue",
+      "value": "Rascunho de auditoria — café 🚲"
+    },
+    {
+      "at": "2026-10-08T02:37:07.558Z",
+      "name": "35-conversation-result-order-after-restart",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T02:37:07.590Z",
+      "op": "snapshot"
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { Button } from '../appearance/Button.js'
+import { t, useLocale } from '../i18n/i18n.js'
 import { Background, BackgroundVariant, Controls, ReactFlow, SelectionMode, useStore, useViewport, type ReactFlowInstance, type Viewport } from '@xyflow/react'
 import { memo, useCallback, useImperativeHandle, useRef, useState, type PointerEvent, type Ref } from 'react'
 import type { NodeType } from '@nodus/domain'
@@ -9,7 +11,7 @@ import { SemanticEdge } from './SemanticEdge.js'
 import { useEditor, useEditorSlice } from './EditorContext.js'
 import type { EditorNode } from './editor-store.js'
 import type { NodusFlowEdge } from './canvas-model.js'
-import { backgroundGridGap } from './background-grid.js'
+import { backgroundGridGap, backgroundDotSize } from './background-grid.js'
 import { CanvasMinimap } from './CanvasMinimap.js'
 import { NODUS_SOURCE_DRAG_TYPE, parseSourceDrag } from '../context/source-model.js'
 import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
@@ -20,7 +22,6 @@ const nodeTypes = { nodus: NodusNode, frame: CanvasFrame }
 const edgeTypes = { semantic: SemanticEdge }
 const proOptions = { hideAttribution: true }
 const fitOptions = { padding: .22 }
-const panButtons = [1, 2]
 const multiSelectKeys = ['Shift', 'Control', 'Meta']
 const defaultViewport = { x: 0, y: 0, zoom: 1 }
 type NodeActionsMenuHandle = { open: (nodeId: string) => void }
@@ -30,11 +31,14 @@ function Guides() {
 }
 const BackgroundLayer = memo(function BackgroundLayer() {
   const preferences = useEditorSlice(state => state.preferences)
-  const gap = useStore(state => backgroundGridGap(state.transform[2]))
-  return <>{preferences.background !== 'PLAIN' ? <Background variant={preferences.background === 'GRID' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={gap} size={1} style={{ opacity: preferences.intensity }} /> : null}{preferences.minimap ? <CanvasMinimap /> : null}<Guides /></>
+  const zoom = useStore(state => state.transform[2])
+  const gap = backgroundGridGap(zoom)
+  return <>{preferences.background !== 'PLAIN' ? <Background variant={preferences.background === 'GRID' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={gap} size={backgroundDotSize(zoom)} style={{ opacity: preferences.intensity }} /> : null}{preferences.minimap ? <CanvasMinimap /> : null}<Guides /></>
 })
 /** Only this application component subscribes to whole geometry arrays. */
 export const CanvasSurface = memo(function CanvasSurface({ projectId, initialViewport, onViewport, onInspect, flush }: { projectId: string; initialViewport: Viewport | null; onViewport: (viewport: Viewport) => void; onInspect: (id: string | null) => void; flush: () => Promise<void> }) {
+  useLocale()
+
   const editor = useEditor(); const nodes = useEditorSlice(state => state.nodes); const edges = useEditorSlice(state => state.edges); const editing = useEditorSlice(state => state.mode === 'EDIT')
   const spatial = useSpatialNavigation()
   const surface = useRef<HTMLDivElement>(null)
@@ -63,7 +67,7 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     if (!window.nodus || editor.store.getState().mode !== 'EDIT') return
     try {
       await saveConnection(editor, projectId, connection.source, connection.target, flush)
-    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? cause.message : 'Connection could not be saved' }); editor.clearConnection() }
+    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? cause.message : t("ui.connection_could_not_be_saved_9c569c") }); editor.clearConnection() }
   }, [editor, projectId, flush])
   const onNodeClick = useCallback((_event: unknown, node: EditorNode) => {
     const state = editor.store.getState()
@@ -113,8 +117,8 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     if (!parsed || !window.nodus) return
     event.preventDefault(); event.stopPropagation()
     void window.nodus.context.setSourceSelected(projectId, parsed.sourceId, true)
-      .then(() => setSourceDropStatus(`Source ${parsed.sourceId} selected for project context`))
-      .catch(() => setSourceDropStatus('Source drop rejected'))
+      .then(() => setSourceDropStatus(t("ui.source_value_selected_for_project_context_5cc34f", { value0: parsed.sourceId })))
+      .catch(() => setSourceDropStatus(t("ui.source_drop_rejected_80d64c")))
   }} onKeyDown={event => {
     const state = editor.store.getState()
     if (event.key === 'Escape' && (state.connectMode || state.connectDragging)) { cancelConnection(); event.preventDefault(); event.stopPropagation() }
@@ -123,7 +127,7 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       if (id) { event.preventDefault(); event.stopPropagation(); editor.store.setState({ selectedIds: [id] }); editor.onSelection([id]); callbacks.current.onInspect(id) }
     }
   }} onPointerCancel={() => { if (!editor.store.getState().connectMode) cancelConnection() }} onPointerMove={connectDragging && connectSource ? onConnectionPointerMove : undefined}>
-    {!nodes.length ? <div className="canvas-empty"><strong>Your workspace is empty.</strong><span>Switch to Edit and add a node.</span></div> : null}
+    {!nodes.length ? <div className="canvas-empty"><strong>{t("ui.your_workspace_is_empty_ec6437")}</strong><span>{t("ui.switch_to_edit_and_add_a_node_14ae9a")}</span></div> : null}
     <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onInit={onInit}
       onNodesChange={editor.changes} onNodeDragStart={editor.beginGesture} onNodeDrag={onDrag} onNodeDragStop={editor.finishGesture}
       onConnect={connect} isValidConnection={valid} connectionRadius={30} onNodeClick={onNodeClick} onPaneClick={onPaneClick}
@@ -131,8 +135,8 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       onEdgeClick={(_event, edge) => callbacks.current.onInspect(edge.id)}
       onSelectionEnd={() => { const id = editor.store.getState().selectedIds[0]; if (id) callbacks.current.onInspect(id) }}
       onNodeContextMenu={(event, node) => { event.preventDefault(); if (node.type === 'nodus') menu.current?.open(node.id) }}
-      onConnectStart={(_event, parameters) => { if (parameters.nodeId && parameters.handleType === 'source') editor.beginConnection(parameters.nodeId, false) }}
-      onConnectEnd={(_event, state) => {
+      onConnectStart={(_event: unknown, parameters: { nodeId: string | null; handleType: string | null }) => { if (parameters.nodeId && parameters.handleType === 'source') editor.beginConnection(parameters.nodeId, false) }}
+      onConnectEnd={(_event: unknown, state: { isValid: boolean | null }) => {
         const current = editor.store.getState(); const source = current.connectSource; const target = current.connectTarget
         if (!state.isValid && source && target) void connect({ source, target })
         else editor.clearConnection()
@@ -140,26 +144,30 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       }}
       defaultViewport={initialViewport ?? defaultViewport} onMoveStart={onMoveStart} onMove={onMove} onMoveEnd={onMoveEnd} fitView={!initialViewport} fitViewOptions={fitOptions}
       minZoom={.05} maxZoom={2.2} deleteKeyCode={null} proOptions={proOptions} nodesDraggable={editing} nodesConnectable={editing}
-      selectionOnDrag={editing} selectionMode={SelectionMode.Partial} multiSelectionKeyCode={multiSelectKeys} selectionKeyCode="Shift"
-      panOnDrag={editing ? panButtons : true} panOnScroll zoomOnScroll={false} zoomOnPinch panActivationKeyCode="Space" preventScrolling
+      selectionOnDrag={false} selectionMode={SelectionMode.Partial} multiSelectionKeyCode={multiSelectKeys} selectionKeyCode="Shift"
+      panOnDrag panOnScroll zoomOnScroll={false} zoomOnPinch panActivationKeyCode="Space" preventScrolling
       onlyRenderVisibleElements>
       <BackgroundLayer />
       <Controls position="bottom-left" showInteractive={false} />
     </ReactFlow>
     {connectDragging ? <svg className="canvas-connect-line" data-acquired={connectTarget ? 'true' : 'false'} aria-hidden="true"><defs><mask id="connection-preview-mask" maskUnits="userSpaceOnUse"><rect width="100%" height="100%" fill="white" />{previewOcclusions.map((rect, index) => <rect fill="black" key={index} {...rect} />)}</mask></defs><path mask="url(#connection-preview-mask)" ref={pointerLine} /><circle className="canvas-connect-line__terminal canvas-connect-line__terminal--source" r="4" ref={sourceTerminal} /><circle className="canvas-connect-line__terminal canvas-connect-line__terminal--target" r="4" ref={targetTerminal} /></svg> : null}
-    {connectMode ? <p className="canvas-connect-hint" role="status">{connectSource ? 'Choose a highlighted destination, or click empty Canvas to create one. Esc cancels.' : 'Choose a source node. Esc cancels.'}</p> : connectDragging ? <p className="canvas-connect-hint" role="status">{connectTarget ? 'Release to connect.' : 'Move near a compatible node. Esc cancels.'}</p> : null}
+    {connectMode ? <p className="canvas-connect-hint" role="status">{connectSource ? t("ui.choose_a_highlighted_destination_or_click_empty_canvas_to_cr_c95d84") : t("ui.choose_a_source_node_esc_cancels_d27eb6")}</p> : connectDragging ? <p className="canvas-connect-hint" role="status">{connectTarget ? t("ui.release_to_connect_1281b7") : t("ui.move_near_a_compatible_node_esc_cancels_ab74b7")}</p> : null}
     <NodeActionsMenu menuRef={menu} editor={editor} editing={editing} spatial={spatial} onInspect={id => callbacks.current.onInspect(id)} />
     {destination ? <DestinationDialog source={destination.source} projectId={projectId} position={destination.position} flush={flush} onClose={cancelConnection} /> : null}
   </div>
 })
 
 function NodeActionsMenu({ menuRef, editor, editing, spatial, onInspect }: { menuRef: Ref<NodeActionsMenuHandle>; editor: ReturnType<typeof useEditor>; editing: boolean; spatial: ReturnType<typeof useSpatialNavigation>; onInspect: (id: string) => void }) {
+  useLocale()
+
   const [menuNode, setMenuNode] = useState<string | null>(null)
   useImperativeHandle(menuRef, () => ({ open: setMenuNode }), [])
-  return menuNode ? <NavigationDialog title="Node actions" onClose={() => setMenuNode(null)}><button type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>Enter Focus Mode</button><button type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>Quick Look</button><button type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? 'Remove from Favorites' : 'Add to Favorites'}</button><button type="button" onClick={() => { onInspect(menuNode); setMenuNode(null) }}>Inspect node</button><button type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>Connect from this node</button></NavigationDialog> : null
+  return menuNode ? <NavigationDialog size="S" family="canvas" title={t("ui.node_actions_b2830b")} onClose={() => setMenuNode(null)}><Button variant="secondary" type="button" onClick={() => { spatial?.enterFocus(menuNode); setMenuNode(null) }}>{t("ui.enter_focus_mode_196daf")}</Button><Button variant="secondary" type="button" onClick={() => { spatial?.openQuickLook(menuNode); setMenuNode(null) }}>{t("ui.quick_look_371e34")}</Button><Button variant="ghost" type="button" onClick={() => { spatial?.toggleFavorite(menuNode); setMenuNode(null) }}>{spatial?.isFavorite(menuNode) ? t("ui.remove_from_favorites_33fb0d") : t("ui.add_to_favorites_2461cf")}</Button><Button variant="secondary" type="button" onClick={() => { onInspect(menuNode); setMenuNode(null) }}>{t("ui.inspect_node_f1414b")}</Button><Button variant="secondary" actionIcon="connect" type="button" disabled={!editing} onClick={() => { editor.beginConnection(menuNode, true); setMenuNode(null) }}>{t("ui.connect_from_this_node_77e40b")}</Button></NavigationDialog> : null
 }
 
 function DestinationDialog({ source, projectId, position, flush, onClose }: { source: string; projectId: string; position: { x: number; y: number }; flush: () => Promise<void>; onClose: () => void }) {
+  useLocale()
+
   const editor = useEditor(); const [target, setTarget] = useState(''); const [type, setType] = useState<NodeType>('NOTE'); const [pending, setPending] = useState(false); const [error, setError] = useState('')
   const available = editor.store.getState().nodes.filter(node => node.type === 'nodus' && canConnect(editor, source, node.id))
   const create = async (newNode: boolean) => {
@@ -169,8 +177,8 @@ function DestinationDialog({ source, projectId, position, flush, onClose }: { so
       let id = target
       if (newNode) { id = crypto.randomUUID(); editor.perform(structure => ({ ...structure, nodes: [...structure.nodes, { id, type, position, size: { width: 320, height: 220 }, frameId: null }] })) }
       await saveConnection(editor, projectId, source, id, flush); onClose()
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Connection failed. Any new node remains available on Canvas.') }
+    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.connection_failed_any_new_node_remains_available_on_canvas_15843c")) }
     finally { setPending(false) }
   }
-  return <NavigationDialog title="Choose connection destination" onClose={() => { if (!pending) onClose() }}><p>Connect to an existing node or create a destination here.</p><label>Existing destination<select aria-label="Existing destination" value={target} disabled={pending} onChange={event => setTarget(event.target.value)}><option value="">Choose a node</option>{available.map(node => <option value={node.id} key={node.id}>{node.data.title} · {node.id.slice(0, 8)}</option>)}</select></label><button type="button" disabled={!target || pending} onClick={() => void create(false)}>Connect existing node</button><label>New destination type<select aria-label="New destination type" value={type} disabled={pending} onChange={event => setType(event.target.value as NodeType)}>{(['NOTE', 'CONVERSATION', 'TERMINAL', 'FILES', 'DIAGRAM', 'BROWSER'] as const).map(value => <option key={value} value={value}>{value.toLowerCase()}</option>)}</select></label><button type="button" disabled={pending} onClick={() => void create(true)}>Create and connect</button>{error ? <p role="alert">{error}</p> : null}</NavigationDialog>
+  return <NavigationDialog size="M" family="settings" title={t("ui.choose_connection_destination_600df2")} onClose={() => { if (!pending) onClose() }}><p>{t("ui.connect_to_an_existing_node_or_create_a_destination_here_98ea30")}</p><label>{t("ui.existing_destination_2bb761")}<select aria-label={t("ui.existing_destination_2bb761")} value={target} disabled={pending} onChange={event => setTarget(event.target.value)}><option value="">{t("ui.choose_a_node_8e9aff")}</option>{available.map(node => <option value={node.id} key={node.id}>{node.data.title} · {node.id.slice(0, 8)}</option>)}</select></label><Button variant="primary" actionIcon="connect" type="button" disabled={!target || pending} onClick={() => void create(false)}>{t("ui.connect_existing_node_4e5c0d")}</Button><label>{t("ui.new_destination_type_af84eb")}<select aria-label={t("ui.new_destination_type_af84eb")} value={type} disabled={pending} onChange={event => setType(event.target.value as NodeType)}>{(['NOTE', 'CONVERSATION', 'TERMINAL', 'FILES', 'DIAGRAM', 'BROWSER'] as const).map(value => <option key={value} value={value}>{value.toLowerCase()}</option>)}</select></label><Button variant="primary" type="button" disabled={pending} onClick={() => void create(true)}>{t("ui.create_and_connect_2d267b")}</Button>{error ? <p role="alert">{error}</p> : null}</NavigationDialog>
 }

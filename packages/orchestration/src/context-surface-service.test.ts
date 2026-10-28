@@ -80,6 +80,29 @@ function setup() {
 }
 
 describe('ContextSurfaceService', () => {
+  it('views unselected text and real tracked diff without changing selection or executing files', async () => {
+    const { project, nodes, service } = setup()
+    expect(await service.viewFile(project.id, nodes.files, 'src/tracked.ts')).toMatchObject({ status: 'TEXT', text: 'export const after = 2\n' })
+    expect((await service.fileDiff(project.id, nodes.files, 'src/tracked.ts')).text).toContain('+export const after = 2')
+    expect((await service.fileDiff(project.id, nodes.files, 'new.txt')).reason).toContain('Untracked')
+    expect(flatten(await service.filesSnapshot(project.id, nodes.files)).every(entry => !entry.selected)).toBe(true)
+    expect(flatten(await service.filesSnapshot(project.id, nodes.files, 'src')).map(entry => entry.path)).toEqual(['src/tracked.ts'])
+    await expect(service.filesSnapshot(project.id, nodes.files, '../outside')).rejects.toThrow('outside')
+    await expect(service.viewFile(project.id, nodes.files, '../outside.txt')).rejects.toThrow('outside')
+    await expect(service.viewFile(project.id, nodes.note, 'new.txt')).rejects.toThrow('FILES')
+  })
+
+  it('reports missing, binary, large and redacted files explicitly with no partial full-file payload', async () => {
+    const { workspace, project, nodes, service } = setup()
+    writeFileSync(join(workspace, 'binary.bin'), Buffer.from([0xff, 0, 0xfe]))
+    writeFileSync(join(workspace, 'large.txt'), 'x'.repeat(2_000_001))
+    const syntheticKey = ['sk', 'or', 'v1'].join('-') + '-' + 'test'.repeat(16)
+    writeFileSync(join(workspace, 'credential.txt'), `Example: ${syntheticKey}`)
+    expect(await service.viewFile(project.id, nodes.files, 'binary.bin')).toMatchObject({ status: 'BINARY', text: null })
+    expect(await service.viewFile(project.id, nodes.files, 'large.txt')).toMatchObject({ status: 'TOO_LARGE', text: null })
+    expect(await service.viewFile(project.id, nodes.files, 'gone.txt')).toMatchObject({ status: 'UNAVAILABLE', text: null })
+    expect(await service.viewFile(project.id, nodes.files, 'credential.txt')).toMatchObject({ status: 'TEXT', text: 'Example: [REDACTED]', redactions: 1 })
+  })
   it('projects a real bounded file tree with Git status and exports only explicit selections', async () => {
     const { project, nodes, service } = setup()
     await service.setFileSelection({ projectId: project.id, nodeId: nodes.files, path: 'new.txt', selected: true })
@@ -152,6 +175,8 @@ describe('ContextSurfaceService', () => {
     temporaryDirectories.push(outside)
     writeFileSync(join(outside, 'secret.txt'), 'private')
     symlinkSync(outside, join(workspace, 'escape'), 'junction')
+    await expect(service.filesSnapshot(project.id, nodes.files, 'escape')).rejects.toThrow('inside the project workspace')
+    expect(await service.viewFile(project.id, nodes.files, 'escape/secret.txt')).toMatchObject({ status: 'UNAVAILABLE', text: null, reason: expect.stringContaining('outside') })
 
     await expect(service.setFileSelection({ projectId: project.id, nodeId: nodes.files, path: '../secret.txt', selected: true }))
       .rejects.toThrow('outside the project workspace')

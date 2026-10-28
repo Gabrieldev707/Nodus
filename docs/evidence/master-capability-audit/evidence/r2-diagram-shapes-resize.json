@@ -1,0 +1,558 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "739a591799d8888659a0c4cecf6805d936fa19c8deaa163dde4c70c5aac75fe1",
+  "status": "FAIL_OBSERVATION",
+  "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Salvar diagrama', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" data-variant=\"primary\" class=\"ui-button inspector-primary\">…</button> aka getByRole('complementary', { name: 'Inspetor contextual' }).getByRole('button', { name: 'Salvar diagrama' })\n    2) <button type=\"button\" class=\"ui-button\" data-variant=\"primary\">…</button> aka getByRole('dialog', { name: 'Editor de diagrama Diagram' }).getByRole('button', { name: 'Salvar diagrama' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Salvar diagrama', exact: true })\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T05:40:07.990Z",
+      "op": "click",
+      "role": "button",
+      "name": "Retângulo",
+      "exact": true,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Retângulo"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:08.346Z",
+      "op": "focus",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "svg",
+        "focusLabel": "Quadro de desenho do diagrama"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:08.484Z",
+      "op": "key",
+      "key": "Enter",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: Rectangle"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:08.612Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-element-count",
+      "value": "2",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: Rectangle"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:08.825Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Texto do elemento selecionado",
+      "value": "AUDIT_RECTANGLE_R2 — ação",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "INPUT",
+        "focusLabel": "Texto do elemento selecionado"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:09.025Z",
+      "op": "focus",
+      "selector": ".diagram-element--rectangle",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:09.165Z",
+      "op": "key",
+      "key": "ArrowRight",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:09.314Z",
+      "op": "captureAttribute",
+      "selector": ".diagram-element--rectangle rect.diagram-selection",
+      "attribute": "width",
+      "capture": "rect-width",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:09.912Z",
+      "op": "drag",
+      "selector": ".diagram-element--rectangle rect.diagram-handle",
+      "dx": 48,
+      "dy": 24,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:09.997Z",
+      "op": "assertCaptured",
+      "selector": ".diagram-element--rectangle rect.diagram-selection",
+      "attribute": "width",
+      "capture": "rect-width",
+      "changed": true,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:10.207Z",
+      "op": "click",
+      "role": "button",
+      "name": "Desfazer no diagrama",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Desfazer no diagrama"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:10.319Z",
+      "op": "assertCaptured",
+      "selector": ".diagram-element--rectangle rect.diagram-selection",
+      "attribute": "width",
+      "capture": "rect-width",
+      "changed": false,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Desfazer no diagrama"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:10.506Z",
+      "op": "click",
+      "role": "button",
+      "name": "Refazer no diagrama",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BODY",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:10.619Z",
+      "op": "assertCaptured",
+      "selector": ".diagram-element--rectangle rect.diagram-selection",
+      "attribute": "width",
+      "capture": "rect-width",
+      "changed": true,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BODY",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.007Z",
+      "op": "drag",
+      "selector": ".diagram-element--rectangle",
+      "dx": -200,
+      "dy": -120,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.242Z",
+      "op": "click",
+      "role": "button",
+      "name": "Elipse",
+      "exact": true,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Elipse"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.345Z",
+      "op": "focus",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "svg",
+        "focusLabel": "Quadro de desenho do diagrama"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.464Z",
+      "op": "key",
+      "key": "Enter",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Elipse: Ellipse"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.552Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-element-count",
+      "value": "3",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Elipse: Ellipse"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.642Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Texto do elemento selecionado",
+      "value": "AUDIT_ELLIPSE_R2 — café",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "INPUT",
+        "focusLabel": "Texto do elemento selecionado"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.780Z",
+      "op": "click",
+      "role": "button",
+      "name": "Relação de seta",
+      "exact": true,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Relação de seta"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.880Z",
+      "op": "focus",
+      "selector": ".diagram-element--rectangle",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:11.963Z",
+      "op": "key",
+      "key": "Enter",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.029Z",
+      "op": "focus",
+      "selector": ".diagram-element--ellipse",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Elipse: AUDIT_ELLIPSE_R2 — café"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.132Z",
+      "op": "key",
+      "key": "Enter",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Elipse: AUDIT_ELLIPSE_R2 — café"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.223Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-relationship-count",
+      "value": "1",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Elipse: AUDIT_ELLIPSE_R2 — café"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.305Z",
+      "op": "focus",
+      "selector": ".diagram-relationships g[role=\"button\"]",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Relação Seta: AUDIT_RECTANGLE_R2 — ação para AUDIT_ELLIPSE_R2 — café"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.396Z",
+      "op": "key",
+      "key": "Enter",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Relação Seta: AUDIT_RECTANGLE_R2 — ação para AUDIT_ELLIPSE_R2 — café"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.513Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Rótulo da relação",
+      "value": "Relação documentada R2",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "INPUT",
+        "focusLabel": "Rótulo da relação"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.677Z",
+      "op": "click",
+      "role": "button",
+      "name": "Desfazer no diagrama",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Desfazer no diagrama"
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.897Z",
+      "op": "click",
+      "role": "button",
+      "name": "Refazer no diagrama",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BODY",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:40:12.999Z",
+      "op": "assertContains",
+      "selector": ".diagram-relationships",
+      "text": "Relação documentada R2",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BODY",
+        "focusLabel": null
+      }
+    }
+  ]
+}

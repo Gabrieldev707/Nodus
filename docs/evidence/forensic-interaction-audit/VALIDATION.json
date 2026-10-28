@@ -1,0 +1,121 @@
+{
+  "tests": {
+    "status": "PASS",
+    "passed": 93,
+    "failed": 0,
+    "pending": 0,
+    "method": "EXISTING_FOCUSED_OFFLINE_TESTS"
+  },
+  "typecheck": "PASS_SEVEN_PACKAGES_ELECTRON_RENDERER",
+  "build": "PASS_ISOLATED",
+  "lint": {
+    "status": "FAIL",
+    "files": 388,
+    "diagnostics": [
+      {
+        "path": "packages\\terminal-runtime\\src\\codex-byte-stream.test.ts",
+        "line": 4,
+        "rule": "@typescript-eslint/consistent-type-imports",
+        "message": "`import()` type annotations are forbidden."
+      }
+    ]
+  },
+  "freeze": {
+    "status": "PASS",
+    "files": 498,
+    "mismatches": [],
+    "formalEV14": false
+  },
+  "nativeUI": "BLOCKED_BY_ENVIRONMENT",
+  "realCodex": {
+    "status": "COMPLETED",
+    "exitCode": 0,
+    "durationMs": 36291,
+    "responseInRawLog": true,
+    "responseInResultSource": false,
+    "officialThreadPersisted": true,
+    "stdoutEventTypes": [
+      "thread.started",
+      "turn.started",
+      "item.started",
+      "item.completed",
+      "item.completed",
+      "turn.completed"
+    ],
+    "reportedUsage": {
+      "input_tokens": 38715,
+      "cached_input_tokens": 32512,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 203,
+      "reasoning_output_tokens": 62
+    },
+    "requestedModel": null,
+    "requestedEffort": null,
+    "effectiveModel": null,
+    "effectiveEffort": null,
+    "changedFiles": [],
+    "authBillingRoute": "UNKNOWN_NOT_INSPECTED"
+  },
+  "shellCycles": [
+    {
+      "cycle": 1,
+      "executor": "shell",
+      "status": "COMPLETED",
+      "exitCode": 0,
+      "observedMarker": true,
+      "durationMs": 399,
+      "wallMs": 1575,
+      "contextItems": 1,
+      "estimatedTokens": 7,
+      "resultContainsCommandOutput": false,
+      "resultSelected": false
+    },
+    {
+      "cycle": 2,
+      "executor": "shell",
+      "status": "COMPLETED",
+      "exitCode": 0,
+      "observedMarker": true,
+      "durationMs": 101,
+      "wallMs": 994,
+      "contextItems": 2,
+      "estimatedTokens": 110,
+      "resultContainsCommandOutput": false,
+      "resultSelected": false
+    },
+    {
+      "cycle": 3,
+      "executor": "shell",
+      "status": "COMPLETED",
+      "exitCode": 0,
+      "observedMarker": true,
+      "durationMs": 99,
+      "wallMs": 1070,
+      "contextItems": 2,
+      "estimatedTokens": 110,
+      "resultContainsCommandOutput": false,
+      "resultSelected": false
+    }
+  ],
+  "coreRestart": {
+    "before": {
+      "sources": 5,
+      "runs": 4,
+      "results": 4
+    },
+    "after": {
+      "sources": 5,
+      "runs": 4,
+      "results": 4
+    },
+    "livePtys": 0,
+    "status": "CORE_CLEAN_RESTART_NOT_ELECTRON_UI"
+  },
+  "idleSampling": {
+    "status": "OBSERVED_15_MINUTES",
+    "samples": 31,
+    "lastElapsedSeconds": 916.7
+  },
+  "formalEV14": false,
+  "EV16": "NOT_STARTED"
+}

@@ -53,8 +53,8 @@ class SourceResolutionError extends Error {
 const MAX_ITEM_BYTES = 2_000_000
 const MAX_TOTAL_BYTES = 10_000_000
 const PAYLOAD_ARTIFACT_THRESHOLD = 256 * 1024
-const untrustedTypes = new Set<SourceType>(['WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
-const capturedTypes = new Set<SourceType>(['GIT_COMMIT', 'RUN_RESULT', 'CONVERSATION_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
+const untrustedTypes = new Set<SourceType>(['RUN_RESULT', 'CAPTURED_TRANSCRIPT_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
+const capturedTypes = new Set<SourceType>(['CAPTURED_TRANSCRIPT_SELECTION', 'GIT_COMMIT', 'RUN_RESULT', 'CONVERSATION_SELECTION', 'WEB_SOURCE', 'DOCUMENTATION_URL', 'EXTERNAL_INTEGRATION'])
 
 function stableValue(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(stableValue)
@@ -73,6 +73,13 @@ export function redactContextContent(value: string): { readonly content: string;
     return next
   })
   let content = value
+  content = replace(/(\b(?:[A-Z][A-Z0-9]*_)*(?:API_KEY|ACCESS_TOKEN|REFRESH_TOKEN|CLIENT_SECRET|PASSWORD|SECRET)\b\s*[:=]\s*)(["']?)[^\s"',;&]+\2/gu, (_match, prefix, quote) => `${prefix}${quote}[REDACTED]${quote}`, content)
+  content = replace(/(\b(?:api[_-]?key|access[_-]?token|refresh[_-]?token|oauth[_-]?(?:code|token)|client[_-]?secret|session[_-]?cookie|cookie|password|secret|token)\b["']?\s*[:=]\s*)(["']?)[^\s"',;&]+\2/giu, (_match, prefix, quote) => `${prefix}${quote}[REDACTED]${quote}`, content)
+  content = replace(/([?&](?:code|access_token|refresh_token|oauth_code)=)[^&\s"'<>]+/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
+  content = replace(/\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/gu, '[REDACTED]', content)
+  content = replace(/((?:set-)?cookie\s*:\s*)[^\r\n]+/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
+  content = replace(/(\b(?:access[_-]?token|refresh[_-]?token|oauth[_-]?(?:code|token)|client[_-]?secret|session[_-]?cookie)\b\s*[:=]\s*)(["']?)[^\s"',;&]+\2/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
+  content = replace(/\b(?:sk-(?:or-v1-|ant-api\d+-|proj-)?[A-Za-z0-9_-]{20,}|nvapi-[A-Za-z0-9_-]{20,})\b/gu, '[REDACTED]', content)
   content = replace(/(authorization\s*:\s*)(?:bearer\s+)?[^\s,;]+/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
   content = replace(/(\b(?:api[_-]?key|token|password|secret|github[_-]?token)\b\s*[:=]\s*)(["']?)[^\s"',;]+\2/giu, (_match, prefix) => `${prefix}[REDACTED]`, content)
   content = replace(/\b(?:gh[opusr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})\b/gu, '[REDACTED]', content)
@@ -80,9 +87,9 @@ export function redactContextContent(value: string): { readonly content: string;
   return { content, redactions }
 }
 
-const sensitiveMetadataKey = /^(?:authorization|api[_-]?key|access[_-]?token|refresh[_-]?token|token|password|secret|github[_-]?token)$/iu
+const sensitiveMetadataKey = /(?:^|[_-])(?:authorization|api[_-]?key|access[_-]?token|refresh[_-]?token|token|password|secret|github[_-]?token|(?:set[_-]?)?cookie|session[_-]?cookie|oauth[_-]?(?:code|token)|client[_-]?secret)$/iu
 
-function redactMetadataValue(value: unknown, key?: string): { readonly value: unknown; readonly redactions: number } {
+export function redactMetadataValue(value: unknown, key?: string): { readonly value: unknown; readonly redactions: number } {
   if (key && sensitiveMetadataKey.test(key) && value !== '[REDACTED]') return { value: '[REDACTED]', redactions: 1 }
   if (typeof value === 'string') {
     const redacted = redactContextContent(value)
@@ -124,6 +131,8 @@ export class SourceService {
     readonly handoffs: HandoffService
     readonly events: EventBus
     readonly artifactsRoot: string
+    readonly verifyNativeSource?: (projectId: string, metadata: Readonly<Record<string,unknown>>, content?: string) => void
+    readonly verifyArchiveSource?: (projectId: string, metadata: Readonly<Record<string, unknown>>, content?: string) => void
     readonly createId?: () => string
     readonly clock?: () => string
   }) {
@@ -134,6 +143,8 @@ export class SourceService {
   async create(input: CreateSourceInput): Promise<Source> {
     const value = createSourceInputSchema.parse(input)
     this.project(value.projectId)
+    if(value.metadata['nativeMessageId']) { if(value.metadata['role']==='USER' ? value.type!=='CONVERSATION_SELECTION'||value.origin!=='conversation'||value.metadata['captureMethod']!=='LOCAL_USER_MESSAGE' : value.type!=='EXTERNAL_INTEGRATION'||value.origin!=='external'||value.locator.integrationKind!=='native-conversation')throw new Error('Native Conversation provenance requires an untrusted external Source');if(!this.dependencies.verifyNativeSource)throw new Error('Native Conversation provenance cannot be verified');this.dependencies.verifyNativeSource(value.projectId,value.metadata,value.content) }
+    if (value.type === 'CAPTURED_TRANSCRIPT_SELECTION') this.verifyArchive(value.projectId, value.metadata, value.content)
     if (value.locator.path) this.assertRelativePath(value.locator.path)
     const locator = Object.fromEntries(Object.entries(value.locator).filter(([, item]) => item !== undefined)) as SourceLocator
     const identityKey = sha256(`${value.type}\n${value.origin}\n${stableJson(locator)}`)
@@ -161,7 +172,7 @@ export class SourceService {
         ...(captured?.redactions ? { redactionsAppliedAtCapture: captured.redactions } : {}),
         ...(sanitizedMetadata.redactions ? { metadataRedactionsApplied: sanitizedMetadata.redactions } : {}),
       },
-      trust: untrustedTypes.has(value.type) ? 'UNTRUSTED_DATA' : 'TRUSTED_LOCAL',
+      trust: untrustedTypes.has(value.type) || value.type === 'CONVERSATION_SELECTION' && value.metadata['captureMethod'] !== 'LOCAL_USER_MESSAGE' ? 'UNTRUSTED_DATA' : 'TRUSTED_LOCAL',
       referenceMode: capturedTypes.has(value.type) ? 'CAPTURED_REFERENCE' : 'LIVE_REFERENCE',
       selected: value.selected, payload, payloadArtifact, payloadSha256, payloadBytes,
       baselineSha256: null, baselineBytes: null, createdAt, updatedAt: createdAt,
@@ -192,7 +203,7 @@ export class SourceService {
 
   list(projectId: string): Source[] {
     this.project(projectId)
-    return this.dependencies.sources.listByProject(projectId)
+    return this.dependencies.sources.listByProject(projectId).map(source=>source.type==='CONVERSATION_SELECTION'&&source.metadata['captureMethod']!=='LOCAL_USER_MESSAGE'?{...source,trust:'UNTRUSTED_DATA' as const}:source)
   }
 
   async setSelected(projectId: string, sourceId: string, selected: boolean): Promise<Source> {
@@ -241,15 +252,16 @@ export class SourceService {
         const content = redacted.content
         const bytes = Buffer.byteLength(content, 'utf8')
         if (bytes > MAX_ITEM_BYTES && source.type === 'FILE') throw new SourceResolutionError('SOURCE_TOO_LARGE', `Source exceeds the 2 MB item limit: ${source.locator.path}`)
+        if (totalBytes + bytes > MAX_TOTAL_BYTES) throw new SourceResolutionError('SOURCE_TOO_LARGE', 'Compiled Sources exceed the 10 MB context limit')
         totalBytes += bytes
-        if (totalBytes > MAX_TOTAL_BYTES) throw new SourceResolutionError('SOURCE_TOO_LARGE', 'Compiled Sources exceed the 10 MB context limit')
         selections.push({
           id: source.id, type: this.contextType(source.type), ordinal: selections.length, included: true, content,
           contentSha256: sha256(content),
           source: {
+            ...(source.type === 'CAPTURED_TRANSCRIPT_SELECTION' ? source.metadata : {}),
             sourceId: source.id, sourceType: source.type, origin: source.origin,
-            pathOrUrl: resolved.pathOrUrl, capturedAt: this.clock(), selectedRange: source.locator.range ?? null,
-            gitRevision: resolved.revision, inclusionReason: 'USER_SELECTED', trust: source.trust,
+            pathOrUrl: resolved.pathOrUrl, capturedAt: source.type === 'CAPTURED_TRANSCRIPT_SELECTION' ? source.metadata['capturedAt'] : this.clock(), selectedRange: source.locator.range ?? null,
+            gitRevision: resolved.revision, inclusionReason: 'USER_SELECTED', trust: source.type === 'CONVERSATION_SELECTION' && source.metadata['captureMethod'] !== 'LOCAL_USER_MESSAGE' ? 'UNTRUSTED_DATA' : source.trust,
             executable: false, referenceMode: source.referenceMode,
             changedSinceCapture: source.baselineSha256 !== null && source.baselineSha256 !== currentSha256,
             metadata: source.metadata,
@@ -280,7 +292,16 @@ export class SourceService {
     return type
   }
 
+  private verifyArchive(projectId: string, metadata: Readonly<Record<string, unknown>>, content?: string): void {
+    try {
+      if (!this.dependencies.verifyArchiveSource) throw new Error('Archive integration unavailable')
+      this.dependencies.verifyArchiveSource(projectId, metadata, content)
+    } catch { throw new SourceResolutionError('SOURCE_CORRUPT', 'Referenced archive is missing or corrupt; Source cannot compile') }
+  }
+
   private async resolve(source: Source): Promise<Resolution> {
+    if(source.metadata['nativeMessageId']) { if(!this.dependencies.verifyNativeSource)throw new SourceResolutionError('SOURCE_CORRUPT','Native Conversation provenance cannot be verified');try{this.dependencies.verifyNativeSource(source.projectId,{...source.metadata,_nativePayloadSha:source.payloadSha256},source.payload??undefined)}catch{throw new SourceResolutionError('SOURCE_CORRUPT','Native Conversation Source is missing, foreign or corrupt')} }
+    if (source.type === 'CAPTURED_TRANSCRIPT_SELECTION') this.verifyArchive(source.projectId, source.metadata)
     if (source.payload !== null || source.payloadArtifact) {
       const content = source.payloadArtifact ? await readFile(this.resolveArtifact(source.payloadArtifact, 'source-payloads'), 'utf8') : source.payload!
       if (source.payloadSha256 && sha256(content) !== source.payloadSha256) throw new SourceResolutionError('SOURCE_CORRUPT', `Source payload hash mismatch: ${source.id}`)

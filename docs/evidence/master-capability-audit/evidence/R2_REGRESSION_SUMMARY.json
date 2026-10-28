@@ -1,0 +1,24 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "384342bdafd0e1c60aa047c3bda2a089b4fc9a5087f229c51fc217c8c49611cd",
+  "status": "PARTIAL",
+  "broad": {
+    "total": 627,
+    "passed": 623,
+    "failed": 1,
+    "skipped": 3,
+    "files": 156
+  },
+  "unchangedIsolatedRetake": {
+    "passed": 2,
+    "failed": 0,
+    "success": true,
+    "durationMs": 26480.2923
+  },
+  "limitation": "Broad R2 had one original 30s EV8/EV9 timeout and follow-on EBUSY cleanup. Unchanged isolated two tests passed; AttachConsole helper warnings retained. Do not collapse these runs into a wholly green broad run. No frozen EV14 protocol/test timeout changed.",
+  "skippedTests": [
+    "Gate 4 live Codex roundtrip turns an explicit Handoff into a deterministic persisted RunResult through the official CLI",
+    "Gate 5 live explicit conversation bridge transfers an explicit selection through real Codex and renders observable result text",
+    "live Codex CLI adapter preserves official auth and maps a persisted read-only invocation to deterministic events"
+  ]
+}

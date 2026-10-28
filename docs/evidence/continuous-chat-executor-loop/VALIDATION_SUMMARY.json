@@ -1,0 +1,36 @@
+{
+  "TESTS": {
+    "total": 129,
+    "passed": 129,
+    "failed": 0,
+    "skipped": 0,
+    "success": true
+  },
+  "PRODUCT_REGRESSION": {
+    "total": 598,
+    "passed": 595,
+    "failed": 0,
+    "skipped": 3,
+    "success": true
+  },
+  "FINAL_RENDERER_TESTS": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "success": true
+  },
+  "LINT": {
+    "files": 132,
+    "errors": 0,
+    "warnings": 0
+  },
+  "TYPECHECK": "PASS: all packages, Electron main/preload, renderer; final renderer repeated after exact notification target",
+  "BUILD": "PASS: package compilation + final renderer/Vite + native production package v3",
+  "INDEPENDENT_MINI_PROJECT_TESTS": {
+    "passed": 5,
+    "failed": 0,
+    "source": "node --test checklist.test.mjs independently observed after official executor; not inserted into RunResult.testResults"
+  },
+  "overlap": "Suites overlap; do not sum these counts into a unique-test count."
+}

@@ -1,0 +1,71 @@
+{
+  "status": "PASS",
+  "baseline": "f16d8c7ac294ffd05f02087b2cfc7ac606005efc",
+  "EV14": {
+    "checked": 498,
+    "mismatches": []
+  },
+  "EV15_C_D_E_EVIDENCE": {
+    "changed": []
+  },
+  "EV15_D_CANONICAL_BASELINE": {
+    "checked": 142,
+    "mismatches": [],
+    "evidenceFiles": 109,
+    "productionEvolution": [
+      "apps/desktop/src/context/ContextInspector.tsx",
+      "apps/desktop/src/diagram/DiagramEditor.tsx",
+      "packages/core/src/application.ts"
+    ]
+  },
+  "EV15_E_CANONICAL_BASELINE": {
+    "checked": 174,
+    "mismatches": []
+  },
+  "PRODUCT_LINT": {
+    "status": "PASS",
+    "checked": 19,
+    "messages": []
+  },
+  "GLOBAL_LINT": {
+    "status": "PASS_WITH_HISTORICAL_DEBT",
+    "baselineErrors": 186,
+    "currentErrors": 186,
+    "introduced": [],
+    "comparison": "file/rule/message occurrence counts; line movement does not create a new violation"
+  },
+  "SECRET_SCAN": {
+    "checked": 26,
+    "findings": []
+  },
+  "changed": [
+    "apps/desktop/src/App.tsx",
+    "apps/desktop/src/accessibility/useModalFocus.ts",
+    "apps/desktop/src/canvas/editor-store.test.ts",
+    "apps/desktop/src/canvas/editor-store.ts",
+    "apps/desktop/src/context/ContextInspector.tsx",
+    "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "apps/desktop/src/diagram/diagram-model.test.ts",
+    "apps/desktop/src/diagram/diagram-model.ts",
+    "apps/desktop/src/diagram/diagram.css",
+    "packages/core/src/application.ts"
+  ],
+  "fresh": [
+    "docs/evidence/ev15/f/ATTEMPTS.md",
+    "docs/evidence/ev15/f/AUDITS.md",
+    "docs/evidence/ev15/f/INITIAL_AUDIT.md",
+    "docs/evidence/ev15/f/REPORT.md",
+    "docs/evidence/ev15/f/REPRODUCTION.md",
+    "docs/evidence/ev15/f/VISUAL_DEBT.md",
+    "docs/evidence/ev15/f/harness/native-boundaries.mjs",
+    "docs/evidence/ev15/f/harness/native-codex.mjs",
+    "docs/evidence/ev15/f/harness/native-interaction.mjs",
+    "docs/evidence/ev15/f/harness/native-mixed.mjs",
+    "docs/evidence/ev15/f/harness/native-theme-surfaces.mjs",
+    "docs/evidence/ev15/f/harness/native-workflows.mjs",
+    "docs/evidence/ev15/f/harness/publish-evidence.mjs",
+    "docs/evidence/ev15/f/harness/validation-tests.mjs",
+    "docs/evidence/ev15/f/harness/verify-boundaries.mjs",
+    "packages/core/src/ev15f-permission-session.test.ts"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "cdc89173f54616653fa8210cf64cfe3abf679616cc307831c50d8427b5bf3665",
+  "status": "FAIL_OBSERVATION",
+  "error": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.focus-mode button:text-is(\"Parar\")') to be visible\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T06:06:50.015Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BODY",
+        "focusLabel": null
+      }
+    }
+  ]
+}

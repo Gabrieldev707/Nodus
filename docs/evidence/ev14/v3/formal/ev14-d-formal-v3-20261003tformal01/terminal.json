@@ -1,0 +1,158 @@
+{
+  "EV14_D_STATUS": "OPEN / BLOCKED_BY_METHOD",
+  "FORMAL_SERIES_ID": "ev14-d-formal-v3-20261003tformal01",
+  "HOST_ID": "ev14-v3-host-1118ff14c3944631a3b6c327fa6b7712",
+  "HEAD_COMMIT": "e49245112f5dd37d83032aeb6d388071a47e48cf",
+  "V3_MANIFEST_HASH": "6eb504c9a23467c85d889f1fc5c3d6c4a0b8193d1fdaecb3f8d886bd5e8bbd6b",
+  "V3_MANIFEST_VERIFICATION": "PASS before creation and after terminal; runtime Node/Electron/Chrome identity checks PASS",
+  "V3_PATHS_VERIFIED": 160,
+  "FORMAL_RENDERER_IDENTITY": "NOT_OBSERVED; no renderer launched. Qualified Intel UHD identity is historical NON_ACCEPTANCE only.",
+  "FORMAL_HOST_SAMPLE_1": "NOT_COLLECTED; collector bootstrap failed before sampling",
+  "FORMAL_HOST_SAMPLE_2": "NOT_COLLECTED",
+  "FORMAL_HOST_GATE": "INVALID / BLOCKED_BY_METHOD",
+  "HOST_SAMPLE_1_VALIDITY": "NOT_CLASSIFIED; no sample exists",
+  "HOST_SAMPLE_2_VALIDITY": "NOT_CLASSIFIED; no sample exists",
+  "PROCESS_CHURN_SAMPLE_1": "NOT_MEASURED",
+  "PROCESS_CHURN_SAMPLE_2": "NOT_MEASURED",
+  "D02_ATTEMPTS_COMPLETED": 0,
+  "D02_ATTEMPTS_REQUIRED": 20,
+  "PERF_01_OVERALL_RESULT": "UNMEASURED / BLOCKED_BEFORE_START",
+  "EV4_SEQUENCE_STATUS": "NOT_STARTED",
+  "EV4_SEGMENTS_COMPLETED": 0,
+  "EV4_SEGMENTS_REQUIRED": 18,
+  "EV4_INVALID_SEGMENTS": 0,
+  "EV4_24_48": "NOT_EXECUTED",
+  "EV4_100_200": "NOT_EXECUTED",
+  "EV4_320_640": "NOT_EXECUTED",
+  "EV4_FRAME_UNDO": "UNMEASURED",
+  "EV4_STATE_CONTINUITY": "UNMEASURED",
+  "EV4_CURRENT_RESULT": "UNMEASURED / BLOCKED_BEFORE_START",
+  "EV4_HISTORICAL_RECONCILIATION": "PENDING_COMPLETE_VALID_CURRENT_SERIES; V1/V2 and V3 qualifications preserved",
+  "EV4_PERF_001_DISPOSITION": "OPEN",
+  "EV4_SEQUENCE_WAIVER_DISPOSITION": "REMAINS_ACTIVE",
+  "V3_MANIFEST_AUDIT": "PASS; 160/160; identical hash before and after execution",
+  "HOST_GATE_AUDIT": "PASS for first-unqualified STOP; BLOCKED for eligibility; 0 samples",
+  "HOST_ENVELOPE_INVARIANT_AUDIT": "PASS; INVALID + BLOCKED_BY_METHOD",
+  "PERF_01_PROTOCOL_AUDIT": "PASS for no unauthorized downstream launch, attempts or retries; acceptance UNMEASURED",
+  "EV4_CONTRACT_AUDIT": "PASS for no unauthorized downstream launch, substitution or retries; acceptance UNMEASURED",
+  "PERFORMANCE_METHODOLOGY_AUDIT": "BLOCKED; collector bootstrap unavailable",
+  "EVIDENCE_INTEGRITY_AUDIT": "PARTIAL; 4/4 local sealed record hashes PASS; frozen per-record HOST_ID absent; safe index explicitly binds host and manifest without rewriting sealed records",
+  "ENGINEERING_AUDIT": "PARTIAL; frozen tooling unchanged and terminal STOP correct; invocation PATH prerequisite omitted",
+  "FINDINGS": [
+    {
+      "id": "EV14-D-V3-FORMAL-PATH-001",
+      "severity": "Important",
+      "status": "OPEN",
+      "detail": "Formal invocation omitted the Git directory from inherited PATH. Frozen collector failed at sourceHead lookup before durable host plan or sample. No method/product repair or retry performed."
+    },
+    {
+      "id": "EV14-D-V3-FORMAL-HOST-BINDING-001",
+      "severity": "Important",
+      "status": "OPEN",
+      "detail": "Frozen evidence envelopes omit explicit HOST_ID. Terminal safe index binds host, series and manifest, but does not retroactively satisfy the per-unit explicit host field requirement. No measurement unit began."
+    }
+  ],
+  "SECRET_CHECK": "PASS; exact 6 candidate files scanned; no credential values, cookies, profiles, keys, process rosters or window titles",
+  "COMMIT": "RECORDED_BY_CONTAINING_COMMIT",
+  "PUSH_RESULT": "Recorded after normal push in delivered status JSON",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "AHEAD_BEHIND": "0/0 before execution",
+  "WORKTREE_STATUS": "Only authorized documentation and safe index changed; protected tooling unchanged",
+  "STOP": true,
+  "execution": {
+    "createdAt": "2026-10-03T21:48:40.374Z",
+    "sealedAt": "2026-10-03T21:48:42.564Z",
+    "runnerState": "BLOCKED",
+    "stopReason": "HOST_GATE_UNQUALIFIED",
+    "collectorReason": "HOST_SUMMARY_UNAVAILABLE",
+    "collectorExitCode": 1,
+    "bootstrapError": "git command not found in inherited PATH",
+    "history": [
+      "CREATED",
+      "PREFLIGHT",
+      "HOST_GATE",
+      "BLOCKED"
+    ],
+    "formalSeriesInvocations": 1,
+    "hostSamplesCollected": 0,
+    "d02Warmups": 0,
+    "retries": 0,
+    "builds": 0,
+    "installs": 0,
+    "toolingChanges": 0
+  },
+  "evidence": {
+    "localRoot": "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01",
+    "records": [
+      {
+        "file": "0001-state.json",
+        "sha256": "565205c479afc48014be4958ba3edf8b9791817d88cbc65d9b200eb60eb36055",
+        "location": "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json",
+        "verified": true
+      },
+      {
+        "file": "0002-state.json",
+        "sha256": "ca7b19522934d1ac23a9c126e2d91d409c94efaa8cdb32ceb4ad7bd8ae4fd381",
+        "location": "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json",
+        "verified": true
+      },
+      {
+        "file": "0003-host-gate.json",
+        "sha256": "2651781c66d36b06dd6e5b5d4f80eb99e4a57e134c7fde96260ebe1b713062ea",
+        "location": "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json",
+        "verified": true
+      },
+      {
+        "file": "0004-state.json",
+        "sha256": "22afc0098bf4d3dba806499aaed03503144c97407a5a2b9bdaa03f6ba1e932b7",
+        "location": "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json",
+        "verified": true
+      }
+    ],
+    "sealSha256": "a6141453889fcb7b3d5ef6cfe48c6e74b90abfff1e45675bb703504a7748df6f",
+    "publication": "Safe index only. Original sealed records remain local, immutable and unstaged."
+  },
+  "D02_CELL_1_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_1_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_1_MAX": "UNMEASURED",
+  "D02_CELL_1_RESULT": "BLOCKED_BEFORE_START",
+  "D02_CELL_2_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_2_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_2_MAX": "UNMEASURED",
+  "D02_CELL_2_RESULT": "BLOCKED_BEFORE_START",
+  "D02_CELL_3_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_3_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_3_MAX": "UNMEASURED",
+  "D02_CELL_3_RESULT": "BLOCKED_BEFORE_START",
+  "D02_CELL_4_RUN_1": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_2": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_3": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_4": "NOT_EXECUTED",
+  "D02_CELL_4_RUN_5": "NOT_EXECUTED",
+  "D02_CELL_4_MAX": "UNMEASURED",
+  "D02_CELL_4_RESULT": "BLOCKED_BEFORE_START",
+  "OPEN_FINDINGS": [
+    {
+      "id": "EV14-D-V3-FORMAL-PATH-001",
+      "severity": "Important",
+      "status": "OPEN",
+      "detail": "Formal invocation omitted the Git directory from inherited PATH. Frozen collector failed at sourceHead lookup before durable host plan or sample. No method/product repair or retry performed."
+    },
+    {
+      "id": "EV14-D-V3-FORMAL-HOST-BINDING-001",
+      "severity": "Important",
+      "status": "OPEN",
+      "detail": "Frozen evidence envelopes omit explicit HOST_ID. Terminal safe index binds host, series and manifest, but does not retroactively satisfy the per-unit explicit host field requirement. No measurement unit began."
+    }
+  ]
+}

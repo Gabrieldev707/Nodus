@@ -1,0 +1,36 @@
+{
+  "evidenceKind": "DETERMINISTIC_OFFLINE_CHROMIUM_RENDERER_NOT_NATIVE_OR_PROVIDER_CERTIFICATION",
+  "evidenceLane": "RENDERER",
+  "evidencePurpose": "EV14_C_RENDERER_REGRESSION",
+  "collection": "FOCUSED_PROVENANCE_RECHECK",
+  "runId": "ev14-c-20261002-inspector-resize-01",
+  "sourceCommit": "901d5f0f4794bb26efe651639d0845dcd870b6d1",
+  "capturedAt": "2026-10-02T17:03:14.039Z",
+  "browser": "154.0.8037.59",
+  "buildIndexSha256": "db148c81766455f20a712cda67a95b44800c6db57c5701633de43036418e9701",
+  "fixtureSourceSha256LF": [
+    "05d40cdbbf09320957fbe31ab700ee834a035e2b4230cfe9f20e9c04d1f0b268",
+    "7cb35050638b33f47e52a4c11b811e41290f0fdcaf89f199741ccb394bd5f0b2",
+    "35586e7dcb80f2d35c8bd242135c5791f89abd5b0ad79e436f1d60e67ceaa48a",
+    "4f4d3b7b702dc4e667c707a1d9c99904d9a3724214d9ff25598478e3861c3154"
+  ],
+  "scriptSha256": "49a0b607e9fdef1e446c2eb3e2836a30b3b5b5d89c292da7154be933834f8a6c",
+  "checks": [
+    {
+      "name": "C03 Inspector resize, context and viewport continuity",
+      "status": "PASS"
+    }
+  ],
+  "observations": [
+    {
+      "contractId": "C03",
+      "widthBefore": 340,
+      "widthAfter": 360,
+      "viewportBefore": null,
+      "contextChanged": true
+    }
+  ],
+  "screenshots": [],
+  "screenshotHashes": {},
+  "pageErrors": []
+}

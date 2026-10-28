@@ -1,0 +1,127 @@
+[
+  {
+    "area": "Inicialização / onboarding",
+    "evidence": "01-onboarding, 02-start",
+    "limits": "Estados locais e integrações ausentes visíveis; nenhum login realizado."
+  },
+  {
+    "area": "Canvas e dock",
+    "evidence": "03-canvas-empty, 39-responsive-*",
+    "limits": "Criação e navegação dos seis tipos; ícones do cabeçalho e dock; geometria existente preservada."
+  },
+  {
+    "area": "Notas",
+    "evidence": "04-note-inline, 05-note-focus, 41-cold-restart",
+    "limits": "Texto visível, pauta de caderno, edição e recuperação após fechamento."
+  },
+  {
+    "area": "Conversa local e histórico nativo",
+    "evidence": "06-conversation-local, 09-conversation-history",
+    "limits": "Mensagem local salva sem modelo; identidades na lista de conversas."
+  },
+  {
+    "area": "Conversa ChatGPT · Conta",
+    "evidence": "07-chatgpt-unconnected",
+    "limits": "Tela de entrada, logo e estados sem conta. Login real e resposta do provedor não repetidos nesta auditoria."
+  },
+  {
+    "area": "Conversa por API",
+    "evidence": "08-api-openai, 08-api-anthropic, 08-api-gemini",
+    "limits": "Logos no provedor selecionado e configuração; chave mascarada e sem spellcheck; nenhum envio."
+  },
+  {
+    "area": "Claude / Gemini WEB",
+    "evidence": "09-web-claude, 09-web-gemini",
+    "limits": "Controles e estado inicial; página externa e autenticação não qualificados."
+  },
+  {
+    "area": "Trechos e resultados",
+    "evidence": "50-legacy-excerpt-claude, 51-legacy-excerpt-gemini",
+    "limits": "Placeholder de trecho e associação com logos; não representa conversa remota."
+  },
+  {
+    "area": "Agente no Canvas",
+    "evidence": "10-agent-picker, 11-agent-focus",
+    "limits": "Codex preparado; Claude indisponível indicado corretamente; API descrita como conversa."
+  },
+  {
+    "area": "Sources e intervalos de arquivo",
+    "evidence": "11b-source-file-lines, 11c-source-file-added",
+    "limits": "Campos numéricos 1/30, arquivo sintético real capturado, nenhum despacho."
+  },
+  {
+    "area": "Terminal Shell",
+    "evidence": "12-terminal-focus, 14-terminal-workspace",
+    "limits": "Estados sem execução e identidade de Shell; nenhum comando digitado."
+  },
+  {
+    "area": "Área de agentes / perfis",
+    "evidence": "15-agents-workspace, 15b-agent-launcher, 15c-profile-editor",
+    "limits": "Logos, disponibilidade e editor de perfil; rascunho preservado."
+  },
+  {
+    "area": "Revisão de tarefa",
+    "evidence": "46-agent-task-review",
+    "limits": "Diretório, contexto e permissões exibidos; botão Executar não pressionado; zero runs."
+  },
+  {
+    "area": "Diagrama, Arquivos e Navegador",
+    "evidence": "12-diagram-focus, 12-files-focus, 12-browser-focus",
+    "limits": "Superfícies locais abertas; rede externa bloqueada no teste; edição avançada coberta por inspeção do código."
+  },
+  {
+    "area": "Biblioteca e receitas",
+    "evidence": "16-library, 17-blueprint-preview, 18-recipes",
+    "limits": "Catálogo, busca, ícones e prévia; nenhum fluxo remoto ou execução automática."
+  },
+  {
+    "area": "Builder",
+    "evidence": "19-builder-configure, 20-builder-preview, 40-builder-responsive-*",
+    "limits": "Configuração e prévia; acessível em 1320/980/720 px após fechar o Inspector modal em janela estreita."
+  },
+  {
+    "area": "Histórico e Handoff",
+    "evidence": "20b-history-import, 20c-history-transcript, 42-history-handoff, 43-history-*",
+    "limits": "Importação explícita, conteúdo imutável, Handoff local e logos; captura automática/oficial de CLI permanece não suportada."
+  },
+  {
+    "area": "Proveniência e retorno à conversa",
+    "evidence": "44-source-provenance, 48-source-conversation-context",
+    "limits": "Falha de anexação ao rascunho confirmada e registrada como A01."
+  },
+  {
+    "area": "Uso",
+    "evidence": "22-usage",
+    "limits": "Filtros, identidades e estados desconhecidos; soma de tokens continua ausente."
+  },
+  {
+    "area": "Conexões e assistência opcional",
+    "evidence": "23-connections, 23b-connections-route, 45-connections-priority, 52-builder-api-identity",
+    "limits": "Contas de IA no topo; ações levam ao Nodus; API opcional sem chave ou chamada externa."
+  },
+  {
+    "area": "GitHub",
+    "evidence": "24-github",
+    "limits": "Estado sem conexão e repositório local; autenticação e leitura remota não efetuadas."
+  },
+  {
+    "area": "Ambiente / permissões",
+    "evidence": "25-environment*, 26-permissions",
+    "limits": "Visão geral, processos, atividade e políticas visíveis; nenhuma permissão alterada."
+  },
+  {
+    "area": "Notificações",
+    "evidence": "27-notifications, 28-notification-settings",
+    "limits": "Centro e preferências; nenhum alerta enviado ao sistema pelo teste."
+  },
+  {
+    "area": "Conta, perfil e aparência",
+    "evidence": "29-appearance, 30-profile, 35-account, 36-account-signup, 37-theme-*",
+    "limits": "Três temas; perfil local; Google e envio de código honestamente indisponíveis."
+  },
+  {
+    "area": "Navegação, sessão, captura e transferência",
+    "evidence": "31-sidebar-settings, 32-history-capture, 33-work-session, 34-transfer, 47-agent-command-identities, 49-final-command-icons",
+    "limits": "Diálogos e hints; cópia/importação de projeto e ações destrutivas não executadas."
+  }
+]

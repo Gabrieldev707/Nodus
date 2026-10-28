@@ -149,7 +149,7 @@ export class NotificationService {
     const run = entity.runId ? this.d.runs.get(entity.runId) : null
     const result = entity.runId ? this.d.results.getByRun(entity.runId) : null
     const adapter = run?.adapterId ? run.adapterId.charAt(0).toUpperCase() + run.adapterId.slice(1) : 'Run'
-    const resultBody = result ? `${project.name} · ${result.changedFiles.length} file${result.changedFiles.length === 1 ? '' : 's'} changed · ${duration(result.durationMs)}` : project.name
+    const resultBody = result ? `${project.name} · ${result.changedFiles.length > 0 || run?.metadata['gitObservationAvailable'] === true ? `${result.changedFiles.length} file${result.changedFiles.length === 1 ? '' : 's'} changed` : 'changes not observed'} · ${duration(result.durationMs)}` : project.name
     switch (event.type) {
       case 'RUN_STARTED': return { severity: 'informational', title: `${adapter} started`, body: project.name, groupKey: `run:${event.payload.runId}`, category: null, presentable: false, deepLink }
       case 'RUN_WAITING': return { severity: 'action-required', title: `${adapter} is waiting`, body: `${project.name} · input required`, groupKey: `run:${event.payload.runId}`, category: 'waitingActionRequired', presentable: true, deepLink }
@@ -162,7 +162,7 @@ export class NotificationService {
       case 'CHECKLIST_ITEM_COMPLETED': return { severity: 'success', title: 'Checklist item completed', body: `${project.name} · ${shortText(this.d.checklist.get(event.payload.itemId)?.text ?? 'Executable item')}`, groupKey: `run:${event.payload.runId}`, category: 'runCompleted', presentable: true, deepLink }
       case 'CHECKLIST_ITEM_BLOCKED': return { severity: 'action-required', title: 'Checklist item blocked', body: `${project.name} · ${shortText(event.payload.reason)}`, groupKey: `checklist:${event.payload.itemId}`, category: 'checklistBlocked', presentable: true, deepLink }
       case 'PERMISSION_REQUESTED': return { severity: 'action-required', title: 'Permission required', body: `${project.name} · open request`, groupKey: `permission:${event.payload.permissionRequestId}`, category: 'permissionRequests', presentable: true, deepLink }
-      case 'WORKSPACE_RECOVERED': return { severity: 'warning', title: 'Workspace recovered', body: `${project.name} · ${event.payload.summary.runs} task(s) marked interrupted`, groupKey: `recovery:${event.occurredAt}`, category: 'waitingActionRequired', presentable: true, deepLink }
+      case 'WORKSPACE_RECOVERED': return { severity: 'warning', title: 'Workspace recovered', body: `${project.name} · ${event.payload.summary.runs} task(s) reconciled`, groupKey: `recovery:${event.occurredAt}`, category: 'waitingActionRequired', presentable: true, deepLink }
       case 'HANDOFF_FAILED': return { severity: 'error', title: 'Handoff failed', body: `${project.name} · ${shortText(event.payload.reason)}`, groupKey: `handoff:${event.payload.handoffId}`, category: 'runFailed', presentable: true, deepLink }
       case 'SESSION_FAILED': return { severity: 'error', title: 'Session failed', body: `${project.name} · ${shortText(event.payload.reason)}`, groupKey: `session:${event.payload.sessionId}`, category: 'runFailed', presentable: true, deepLink }
       case 'SESSION_ORPHANED': return { severity: 'warning', title: 'Session interrupted by restart', body: project.name, groupKey: `session:${event.payload.sessionId}`, category: 'waitingActionRequired', presentable: true, deepLink }
@@ -192,7 +192,16 @@ export class NotificationService {
   private link(event: NodusEvent, entity: ReturnType<NotificationService['entity']>): NotificationDeepLink {
     const terminal = entity.terminalSessionId ? this.d.terminals.get(entity.terminalSessionId) : null
     const note = entity.noteId ? this.d.notes.get(entity.noteId) : null
-    const candidateNodeId = terminal?.nodeId ?? note?.nodeId ?? null
+    let conversationId: string | null = null, handoffId = entity.handoffId
+    const visited = new Set<string>()
+    while (handoffId && visited.size < 100 && !visited.has(handoffId)) {
+      visited.add(handoffId)
+      const handoff = this.d.handoffs.get(handoffId)
+      if (!handoff || handoff.projectId !== event.payload.projectId) break
+      if (handoff.source.kind === 'CONVERSATION') { conversationId = handoff.source.id; break }
+      handoffId = handoff.source.kind === 'HANDOFF' ? handoff.source.id : null
+    }
+    const candidateNodeId = conversationId ?? terminal?.nodeId ?? note?.nodeId ?? null
     const node = candidateNodeId ? this.d.nodes.get(candidateNodeId) : null
     const workSessionId = this.d.workSessions.forEntity(event.payload.projectId, { runId: entity.runId, handoffId: entity.handoffId })
     return {

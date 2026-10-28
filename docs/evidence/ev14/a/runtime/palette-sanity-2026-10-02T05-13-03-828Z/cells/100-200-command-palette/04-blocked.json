@@ -1,0 +1,194 @@
+{
+  "evidence": {
+    "origin": "NATIVE_RUNTIME",
+    "evidenceClass": "NATIVE",
+    "purpose": "NON_ACCEPTANCE",
+    "verdict": "HARNESS_SANITY_ONLY",
+    "claims": []
+  },
+  "NATIVE_OBSERVATION_BEGAN": true,
+  "EXECUTION_STATUS": "BLOCKED",
+  "TEST_ID": "EV14-A-PALETTE-4",
+  "CONTRACT_ID": "PERF-01",
+  "EVIDENCE_LANE": "NATIVE",
+  "EVIDENCE_PURPOSE": "NON_ACCEPTANCE",
+  "CLASSIFICATION": "HARNESS_SANITY_ONLY",
+  "acceptanceEligible": false,
+  "VALIDITY": {
+    "status": "BLOCKED",
+    "reasons": [
+      "CAPTURED_FAILED"
+    ]
+  },
+  "HOST_GATE": {
+    "provenance": "SYNTHETIC",
+    "samples": [
+      {
+        "at": 0,
+        "totalCpu": 21,
+        "freeMiB": 2048,
+        "singleCpu": 5,
+        "combinedCpu": 15,
+        "gpuMax": null
+      }
+    ],
+    "result": {
+      "verdict": "BLOCKED",
+      "failedSample": 1,
+      "dimensions": [
+        "totalCpu"
+      ]
+    }
+  },
+  "WORKLOAD": {
+    "nodes": 100,
+    "edges": 200
+  },
+  "INTERACTION": "blocked",
+  "MEASUREMENT": {
+    "fixture": {
+      "fixtureSha256": "716d86ba22ef4d226131e23323e08b45026d9f06dce0d5ac707269a566321fe7",
+      "persistedNodes": 100,
+      "persistedEdges": 200
+    },
+    "target": {
+      "cdpEndpoint": "ws://127.0.0.1:62034/devtools/browser/09a1fcc0-e211-4748-870f-2da0da40f16c",
+      "processId": 27660,
+      "pageUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+      "pageCount": 1,
+      "pre": {
+        "url": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+        "hasFocus": true,
+        "visibility": "visible",
+        "openDialogs": [],
+        "rootInert": false,
+        "canvasMounted": true,
+        "nodusPreload": true,
+        "activeTag": "BODY"
+      }
+    },
+    "clockCalibration": [
+      {
+        "before": 4580.4993,
+        "renderer": 753.6000000014901,
+        "after": 4583.5332
+      },
+      {
+        "before": 4583.5386,
+        "renderer": 755.6000000014901,
+        "after": 4585.5637
+      },
+      {
+        "before": 4585.565,
+        "renderer": 757.5,
+        "after": 4587.1529
+      }
+    ],
+    "clockMapping": {
+      "lower": 3828.0649999999996,
+      "upper": 3829.6529
+    },
+    "preState": {
+      "url": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+      "hasFocus": true,
+      "visibility": "visible",
+      "openDialogs": [],
+      "rootInert": false,
+      "canvasMounted": true,
+      "nodusPreload": true,
+      "activeTag": "BODY"
+    },
+    "inputDispatchMonotonic": 4595.258,
+    "delivery": {
+      "INPUT_PREPARED": true,
+      "INPUT_DISPATCHED": true,
+      "INPUT_DELIVERED_TO_TARGET": true,
+      "PRODUCT_INTERACTION_OBSERVED": true,
+      "PALETTE_VISIBLE": true
+    },
+    "receipt": {
+      "delivered": true,
+      "trustedKey": {
+        "key": "k",
+        "ctrlKey": true,
+        "metaKey": false,
+        "targetTag": "BODY",
+        "at": 827.8999999985099
+      },
+      "openAt": null,
+      "visibleAt": null
+    },
+    "observed": {
+      "inputDelivered": true,
+      "trustedKey": {
+        "key": "k",
+        "ctrlKey": true,
+        "metaKey": false,
+        "targetTag": "BODY",
+        "at": 827.8999999985099
+      },
+      "openAt": 1196.300000000745,
+      "visibleAt": 1196.300000000745,
+      "visibleState": {
+        "dialogFound": true,
+        "opened": true,
+        "visible": true,
+        "focused": false,
+        "optionCount": 66,
+        "dialogLabel": "Commands"
+      },
+      "lastState": {
+        "dialogFound": true,
+        "opened": true,
+        "visible": true,
+        "focused": false,
+        "optionCount": 66,
+        "dialogLabel": "Commands"
+      }
+    },
+    "observedOnFailure": {
+      "inputDelivered": true,
+      "trustedKey": {
+        "key": "k",
+        "ctrlKey": true,
+        "metaKey": false,
+        "targetTag": "BODY",
+        "at": 827.8999999985099
+      },
+      "openAt": 1196.300000000745,
+      "visibleAt": 1196.300000000745,
+      "visibleState": {
+        "dialogFound": true,
+        "opened": true,
+        "visible": true,
+        "focused": false,
+        "optionCount": 66,
+        "dialogLabel": "Commands"
+      },
+      "lastState": {
+        "dialogFound": true,
+        "opened": true,
+        "visible": true,
+        "focused": false,
+        "optionCount": 66,
+        "dialogLabel": "Commands"
+      }
+    },
+    "failure": {
+      "stage": "CAPTURED",
+      "type": "Error",
+      "message": "page.evaluate: ReferenceError: observePaletteDocument is not defined\n    at eval (eval at evaluate (:311:30), <anonymous>:1:7)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)",
+      "CELL_STATUS": "BLOCKED",
+      "inputDelivered": true,
+      "NATIVE_OBSERVATION_BEGAN": true
+    }
+  },
+  "RUN_ID": "palette-sanity-2026-10-02T05-13-03-828Z",
+  "CELL_ID": "100-200-command-palette",
+  "FIXTURE_ID": "palette-sanity-2026-10-02T05-13-03-828Z-100-200-command-palette",
+  "CLEANUP_STATUS": "NOT_STARTED",
+  "TIMESTAMP": "2026-10-02T05:13:07.079Z",
+  "OUTPUT_LOCATION": "docs/evidence/ev14/a/runtime/palette-sanity-2026-10-02T05-13-03-828Z/cells/100-200-command-palette/04-blocked.json",
+  "APP_SHUTDOWN_STATUS": "NOT_STARTED",
+  "FIXTURE_CLEANUP_STATUS": "RETAINED_FOR_EVIDENCE"
+}

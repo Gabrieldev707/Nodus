@@ -1,0 +1,30 @@
+{
+  "nativePackage": "rc-usability-validation-c",
+  "headed": true,
+  "project": "mini-checklist",
+  "normalRestart": {
+    "workspaceAndPathRecovered": true,
+    "previousTerminalStopped": true
+  },
+  "permissionFocus": true,
+  "executorLoading": "Observed checking availability then actual choices; no premature UNAVAILABLE",
+  "controlledRun": {
+    "id": "a9027792-2d7d-4279-92c7-e9171c49a0c2",
+    "command": "cmd /d /c \"echo RC_FAILURE_RECOVERY_7 & exit /b 7\"",
+    "exitCode": 7,
+    "status": "FAILED",
+    "directLog": true,
+    "logBytes": 1121,
+    "resultLocalConversation": true,
+    "externalModelCalls": 0
+  },
+  "limitations": [
+    "Historical native TIMEOUT not yet revalidated",
+    "Shell model display should be not applicable",
+    "Launcher observer retained closed splash page; recovered read-only public DOM connection"
+  ],
+  "tests": 33,
+  "lintFiles": 116,
+  "typecheck": "PASS",
+  "build": "PASS"
+}

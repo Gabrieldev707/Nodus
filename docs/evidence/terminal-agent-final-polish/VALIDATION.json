@@ -1,0 +1,173 @@
+{
+  "status": "PASS",
+  "tests": {
+    "passed": 696,
+    "total": 696
+  },
+  "lint": {
+    "files": 406,
+    "diagnostics": 0
+  },
+  "freeze": {
+    "files": 498,
+    "mismatches": 0
+  },
+  "headed": [
+    {
+      "name": "Distinct visible project paths for Shell and Codex",
+      "status": "PASS"
+    },
+    {
+      "name": "Black-box Shell prompt cwd command and Ctrl+C without agent language",
+      "status": "PASS"
+    },
+    {
+      "name": "Agent creation is metadata only with zero xterms",
+      "status": "PASS"
+    },
+    {
+      "name": "Real Codex completion stays in its Agent surface with formatted response and visible follow-up",
+      "status": "PASS"
+    },
+    {
+      "name": "Real official continuation completes behind Shell without focus/navigation steal; restrained return indicator",
+      "status": "PASS"
+    },
+    {
+      "name": "One-action session switching preserves follow-up draft",
+      "status": "PASS"
+    },
+    {
+      "name": "Real Codex completion stays in its Agent surface with formatted response and visible follow-up",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual owned Codex Stop remains interrupted and resumable",
+      "status": "PASS"
+    },
+    {
+      "name": "Real response/draft/identity restart without process resurrection",
+      "status": "PASS"
+    },
+    {
+      "name": "Twenty synthetic historical turns plus real qualification runs render without duplication",
+      "status": "PASS"
+    },
+    {
+      "name": "Fifty synthetic turns: full Markdown/code/list history, escaped raw HTML, zero agent xterms",
+      "status": "PASS"
+    },
+    {
+      "name": "Switch-away/back restores intentional reading position",
+      "status": "PASS"
+    },
+    {
+      "name": "Ten explicitly synthetic completion transitions across five surfaces never navigate, steal focus or yank an upward reader",
+      "status": "PASS"
+    },
+    {
+      "name": "Near-bottom readers follow truthful state updates",
+      "status": "PASS"
+    },
+    {
+      "name": "Multiline Shift+Enter, simulated composition guard, Enter review and Escape",
+      "status": "PASS"
+    },
+    {
+      "name": "Observed PID plus creation-time identities are absent after clean close",
+      "status": "PASS"
+    }
+  ],
+  "visual": [
+    "Native clipboard copy preserves code text",
+    "Links copy explicit safe address without navigation",
+    "Three themes preserve rich response hierarchy with no xterm"
+  ],
+  "negativeFailure": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "Missing isolated workspace causes an honest failed Run without vendor identity",
+        "status": "PASS"
+      },
+      {
+        "name": "Retry is an explicit new review in the same logical session and performs no automatic invocation",
+        "status": "PASS"
+      }
+    ],
+    "executorStartAttempts": 1,
+    "modelInvocations": 0,
+    "scope": "OWN_EMPTY_FIXTURE_DIRECTORY_ONLY",
+    "retryStage": "REVIEWED_NOT_DISPATCHED"
+  },
+  "shell": {
+    "status": "PASS",
+    "projectToPromptActions": 2,
+    "readyUpperBoundIncludingEchoMs": 1569,
+    "modelCalls": 0,
+    "shellChoiceRemoved": true,
+    "agentLauncherHasNoShell": true
+  },
+  "resources": [
+    {
+      "label": "project-idle",
+      "workingSetMiB": 550,
+      "xterms": 0,
+      "activeAgents": 0
+    },
+    {
+      "label": "one-shell",
+      "workingSetMiB": 607.2,
+      "xterms": 1,
+      "activeAgents": 0
+    },
+    {
+      "label": "one-idle-agent-with-shell",
+      "workingSetMiB": 607.7,
+      "xterms": 0,
+      "activeAgents": 0
+    },
+    {
+      "label": "active-codex",
+      "workingSetMiB": 631,
+      "xterms": 0,
+      "activeAgents": 1
+    },
+    {
+      "label": "post-completion-no-live-shell",
+      "workingSetMiB": 601.5,
+      "xterms": 1,
+      "activeAgents": 0
+    },
+    {
+      "label": "history-50",
+      "workingSetMiB": 584.6,
+      "xterms": 0,
+      "activeAgents": 0
+    },
+    {
+      "label": "idle-long-history",
+      "workingSetMiB": 784.6,
+      "xterms": 0,
+      "activeAgents": 0
+    },
+    {
+      "label": "idle-settled",
+      "workingSetMiB": 753.6,
+      "xterms": 0,
+      "activeAgents": 0
+    }
+  ],
+  "realInvocations": {
+    "completed": 2,
+    "qualifiedStop": 1,
+    "earlierImmediateStopFailure": 1,
+    "total": 4
+  },
+  "physicalIme": "NOT_QUALIFIED",
+  "humanDiscoveryTiming": "NOT_QUALIFIED",
+  "originalNavigationCause": "NOT_REPRODUCED",
+  "EV14Benchmark": false,
+  "EV16": "NOT_STARTED",
+  "CONVERSATION_BOUNDED_LINK_STATUS": "PASS_CLICK_EXISTING_RESULT_BUTTON_OPENS_OWNED_AGENT_ZERO_MODEL_CALLS"
+}

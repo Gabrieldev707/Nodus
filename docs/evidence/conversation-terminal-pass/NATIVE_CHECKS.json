@@ -1,0 +1,346 @@
+[
+  {
+    "name": "NATIVE_STARTUP",
+    "status": "PASS",
+    "evidence": "Own packaged release window visible, existing isolated profile",
+    "time": "2026-10-06T19:43:22.272Z"
+  },
+  {
+    "name": "CONVERSATION_SWITCH_DRAFT",
+    "status": "PASS",
+    "evidence": "Draft remains local across conversation switching",
+    "time": "2026-10-06T19:44:06.121Z"
+  },
+  {
+    "name": "PROVIDER_MANAGED_TRUTH",
+    "status": "PASS",
+    "evidence": "ChatGPT effective model/effort explicitly unknown",
+    "time": "2026-10-06T19:44:06.126Z"
+  },
+  {
+    "name": "HANDOFF_SOURCES_EXPLICIT",
+    "status": "PASS",
+    "evidence": "No project Source silently included in review",
+    "time": "2026-10-06T19:44:21.103Z"
+  },
+  {
+    "name": "ONE_TERMINAL_SHELL_OUTPUT",
+    "status": "PASS",
+    "evidence": "Microsoft Windows [versão 10.0.26200.9457]\n(c) Microsoft Corporation. Todos os direitos reservados.\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist>echo CT_SESSION_1_SHELL\nCT_SESSION_1_SHELL\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist> ",
+    "time": "2026-10-06T19:46:11.924Z"
+  },
+  {
+    "name": "TWO_TERMINALS_DEV_SERVER",
+    "status": "PASS",
+    "evidence": "Microsoft Windows [versão 10.0.26200.9457]\n(c) Microsoft Corporation. Todos os direitos reservados.\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist>\"C:\\Users\\dluxa\\OneDrive\\Desktop\\Lens\\.cache\\tools\\node-v24.21.0-win-x64\\node.exe\" --input-type=modul\ne -e \"import {createChecklistServer} from './server.mjs'; const s=createChecklistServer(); s.listen(0,'127.0.0.1',()=>console.log('CT_DEV_READY '+s.address().port));\"\nCT_DEV_READY 49203\n ",
+    "time": "2026-10-06T19:47:48.588Z"
+  },
+  {
+    "name": "TERMINAL_TEST_COMMAND",
+    "status": "PASS",
+    "evidence": "Microsoft Windows [versão 10.0.26200.9457]\n(c) Microsoft Corporation. Todos os direitos reservados.\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist>\"C:\\Users\\dluxa\\OneDrive\\Desktop\\Lens\\.cache\\tools\\node-v24.21.0-win-x64\\node.exe\" --test checklist.t\nest.mjs\n✔ inicia vazio e alterna cada etapa sem alterar o estado anterior (4.5075ms)\n✔ limpar zera todos os itens e o resultado pode ser persistido (2.4049ms)\n✔ restaura um estado persistido válido (0.8911ms)\n✔ estado persistido ausente ou inválido volta ao estado inicial (1.9961ms)\nℹ tests 4\nℹ suites 0\nℹ pass 4\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 4579.6767\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist> ",
+    "time": "2026-10-06T19:48:43.626Z"
+  },
+  {
+    "name": "FIVE_TERMINALS_ACTIVE",
+    "status": "PASS",
+    "evidence": "Implement explicitly · 1\nAtivo\nTerminal 2\nParado\nTerminal 3\nParado\nTerminal 4\nParado\nTerminal 5\nParado\nTerminal 6\nParado\nImplement explicitly · 2\nNenhum shell em execução\nImplement explicitly · 3\nNenhum shell em execução\nTerminal 9\nAtivo\nTerminal 10\nAtivo\nTerminal 11\nAtivo\nTerminal 12\nAtivo",
+    "time": "2026-10-06T19:50:39.786Z"
+  },
+  {
+    "name": "SESSION_OUTPUT_SEPARATION_1",
+    "status": "PASS",
+    "evidence": "Microsoft Windows [versão 10.0.26200.9457]\n(c) Microsoft Corporation. Todos os direitos reservados.\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist>echo CT_SESSION_1_SHELL\nCT_SESSION_1_SHELL\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist> ",
+    "time": "2026-10-06T19:50:40.644Z"
+  },
+  {
+    "name": "SESSION_OUTPUT_SEPARATION_DEV",
+    "status": "PASS",
+    "evidence": "Microsoft Windows [versão 10.0.26200.9457]\n(c) Microsoft Corporation. Todos os direitos reservados.\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist>\"C:\\Users\\dluxa\\OneDrive\\Desktop\\Lens\\.cache\\tools\\node-v24.21.0-win-x64\\node.exe\" --input-type=modul\ne -e \"import {createChecklistServer} from './server.mjs'; const s=createChecklistServer(); s.listen(0,'127.0.0.1',()=>console.log('CT_DEV_READY '+s.address().port));\"\nCT_DEV_READY 49203\n ",
+    "time": "2026-10-06T19:50:41.361Z"
+  },
+  {
+    "name": "DEV_PROCESS_STILL_ALIVE_AFTER_SWITCH",
+    "status": "PASS",
+    "evidence": "Local checklist dev server remained available while other shells ran",
+    "time": "2026-10-06T19:50:41.378Z"
+  },
+  {
+    "name": "DEV_INTERRUPT",
+    "status": "PASS",
+    "evidence": "Interromper stops owned foreground dev server; shell remains available",
+    "time": "2026-10-06T19:51:28.045Z"
+  },
+  {
+    "name": "CLOSE_SESSION_TRUTH",
+    "status": "PASS",
+    "evidence": "Stopped session keeps its node and hides inactive PID",
+    "time": "2026-10-06T19:51:52.900Z"
+  },
+  {
+    "name": "CLOSE_REOPEN_OUTPUT",
+    "status": "PASS",
+    "evidence": "Microsoft Windows [versão 10.0.26200.9457]\n(c) Microsoft Corporation. Todos os direitos reservados.\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist>echo CT_REOPEN_OK\nCT_REOPEN_OK\nC:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\rc-usability-consolidation\\mini-checklist> ",
+    "time": "2026-10-06T19:53:09.200Z"
+  },
+  {
+    "name": "SHELL_EXIT_TRUTH",
+    "status": "PASS",
+    "evidence": "mini-checklist\nParado\ncmd.exe",
+    "time": "2026-10-06T19:53:40.205Z"
+  },
+  {
+    "name": "OWNED_TERMINALS_CLEANUP",
+    "status": "INVALID_OBSERVATION",
+    "evidence": "All five QA shells stopped through visible UI",
+    "time": "2026-10-06T19:53:47.908Z",
+    "reason": "Session tabs poll every 1500ms; early assertion preceded authoritative refresh. Header showed stopped."
+  },
+  {
+    "name": "OWNED_TERMINALS_CLEANUP_AFTER_REFRESH",
+    "status": "PASS",
+    "evidence": "Implement explicitly · 1\nParado\nTerminal 2\nParado\nTerminal 3\nParado\nTerminal 4\nParado\nTerminal 5\nParado\nTerminal 6\nParado\nImplement explicitly · 2\nNenhum shell em execução\nImplement explicitly · 3\nNenhum shell em execução\nTerminal 9\nParado\nTerminal 10\nParado\nTerminal 11\nParado\nTerminal 12\nParado",
+    "time": "2026-10-06T19:54:16.431Z"
+  },
+  {
+    "name": "FAVORITE_CONSUMED_BY_COMMANDS",
+    "status": "PASS",
+    "evidence": "Persistent favorite opens an existing surface via command registry",
+    "time": "2026-10-06T19:54:30.999Z"
+  },
+  {
+    "name": "FAVORITE_REOPENS_SURFACE",
+    "status": "PASS",
+    "evidence": "Command shortcut opened existing terminal, no process started",
+    "time": "2026-10-06T19:54:40.799Z"
+  },
+  {
+    "name": "CONVERSATION_RESTART_PERSISTENCE",
+    "status": "PASS",
+    "evidence": "Same isolated profile restart retained local provider and draft",
+    "time": "2026-10-06T19:56:51.737Z"
+  },
+  {
+    "name": "RESULT_HUMAN_SUMMARY",
+    "status": "PASS",
+    "evidence": "Primary message reuses qualified Run presentation; full artifact in closed Provenance",
+    "time": "2026-10-06T19:57:27.106Z"
+  },
+  {
+    "name": "CONTEXT_ESCAPE_OWNERSHIP",
+    "status": "PASS",
+    "evidence": "Escape closes context tray and leaves Conversation Focus",
+    "time": "2026-10-06T19:57:27.760Z"
+  },
+  {
+    "name": "ACTIVE_TERMINAL_TAB_VISIBLE",
+    "status": "FAIL",
+    "evidence": {
+      "active": "Terminal 12\nParado",
+      "left": 1585.6875,
+      "right": 1698.9250030517578,
+      "parentLeft": 24,
+      "parentRight": 1273.6375732421875,
+      "visible": false
+    },
+    "time": "2026-10-06T20:05:30.810Z",
+    "resolution": "CT-08 fixed: re-evaluate nearest-tab scrolling when asynchronous status labels or locale change. Final native assertion passes."
+  },
+  {
+    "name": "ACTIVE_TERMINAL_TAB_VISIBLE_FINAL",
+    "status": "PASS",
+    "evidence": {
+      "active": "Terminal 12\nParado",
+      "left": 1160.0875244140625,
+      "right": 1273.3250274658203,
+      "parentLeft": 24,
+      "parentRight": 1273.6375732421875,
+      "visible": true
+    },
+    "time": "2026-10-06T20:10:55.629Z"
+  },
+  {
+    "name": "NEW_CONVERSATION_USER_CREATION",
+    "status": "PASS",
+    "evidence": {
+      "creation": "Nova conversa",
+      "startsExecution": false
+    },
+    "time": "2026-10-06T20:12:07.440Z"
+  },
+  {
+    "name": "NEW_CONVERSATION_DRAFT_SURVIVES_SWITCH",
+    "status": "PASS",
+    "evidence": {
+      "locale": "pt-BR",
+      "noAutomaticSend": true
+    },
+    "time": "2026-10-06T20:12:24.074Z"
+  },
+  {
+    "name": "NARROW_CONVERSATION_EN",
+    "status": "PASS",
+    "evidence": {
+      "width": 962,
+      "height": 700,
+      "root": 962,
+      "controls": [
+        {
+          "text": "Explicit conversation selection",
+          "left": 207.8000030517578,
+          "right": 928.8000030517578,
+          "bottom": 635.2000122070312
+        },
+        {
+          "text": "Context",
+          "left": 207.8000030517578,
+          "right": 299.3375015258789,
+          "bottom": 677.2000122070312
+        },
+        {
+          "text": "Prepare Handoff",
+          "left": 783.7125244140625,
+          "right": 928.8000335693359,
+          "bottom": 677.2000122070312
+        },
+        {
+          "text": "Handoff instruction",
+          "left": 0,
+          "right": 0,
+          "bottom": 0
+        }
+      ]
+    },
+    "time": "2026-10-06T20:17:13.147Z"
+  },
+  {
+    "name": "COMPOSER_KEYBOARD_TAB",
+    "status": "PASS",
+    "evidence": {
+      "focused": "Context",
+      "outline": "rgb(23, 23, 23) solid 2.4px",
+      "tag": "BUTTON"
+    },
+    "time": "2026-10-06T20:17:34.430Z"
+  },
+  {
+    "name": "FOCUS_ESCAPE_RETURNS_CANVAS",
+    "status": "PASS",
+    "evidence": {
+      "native": true
+    },
+    "time": "2026-10-06T20:17:34.630Z"
+  },
+  {
+    "name": "NARROW_TERMINAL_AND_REDUCED_MOTION",
+    "status": "PASS",
+    "evidence": {
+      "width": 962,
+      "height": 700,
+      "rootWidth": 962,
+      "reduced": true,
+      "font": "\"Geist Variable\", system-ui, \"Segoe UI\", sans-serif",
+      "tabMotion": "auto"
+    },
+    "time": "2026-10-06T20:18:02.904Z"
+  },
+  {
+    "name": "RESULT_TO_CONVERSATION_EXPLICIT",
+    "status": "PASS",
+    "evidence": {
+      "existingRun": "2b8930bd",
+      "explicitUIAction": true
+    },
+    "time": "2026-10-06T20:20:07.600Z"
+  },
+  {
+    "name": "RESULT_PAYLOAD_PRESERVED",
+    "status": "PASS",
+    "evidence": {
+      "length": 409,
+      "sha256": "e603f3de932e53d945982700bb700c48272a8bdeba03ba224f08661377cd5dc1",
+      "selection": "explicit button only"
+    },
+    "time": "2026-10-06T20:20:19.874Z"
+  },
+  {
+    "name": "QA_CLEANUP_LOCAL_DRAFT_RESTORED",
+    "status": "PASS",
+    "evidence": {
+      "provider": "manual",
+      "originalDraftRestored": true,
+      "ownedQAProcessesStopped": true
+    },
+    "time": "2026-10-06T20:22:02.508Z"
+  },
+  {
+    "name": "THEME_LANGUAGE_VISUAL_MATRIX",
+    "status": "PASS",
+    "evidence": {
+      "themes": [
+        "Pure Light",
+        "Graphite",
+        "True Black"
+      ],
+      "surfaces": [
+        "Conversation",
+        "Terminal",
+        "Canvas",
+        "floating toolbar",
+        "modal",
+        "composer/input"
+      ],
+      "languages": [
+        "en",
+        "pt-BR"
+      ],
+      "nativeWindowNarrow": "962 × 700 effective DIP; requested 960 × 700; OS rounding",
+      "review": "Actual screenshots inspected; no page zoom",
+      "screenshots": 55
+    },
+    "time": "2026-10-06T20:23:10.472Z"
+  },
+  {
+    "name": "GLOBAL_REPRESENTATIVE_VISUAL_AUDIT",
+    "status": "PASS",
+    "evidence": {
+      "surfaces": [
+        "Canvas",
+        "Conversation",
+        "Terminal",
+        "Files",
+        "Notes",
+        "Diagram",
+        "Library",
+        "Builder",
+        "History",
+        "Connections",
+        "GitHub",
+        "Settings",
+        "Permissions",
+        "Notifications",
+        "Profile",
+        "Handoff",
+        "Run",
+        "Result",
+        "Browser",
+        "Usage"
+      ],
+      "review": "Packaged Electron screenshots inspected for alignment, placeholders, buttons, ownership, clipping, contrast and navigation. No new global defect requiring a source change."
+    },
+    "time": "2026-10-06T20:24:51.773Z"
+  },
+  {
+    "name": "FONT_LOCALE_TIMESTAMP_VALIDATION",
+    "status": "PASS",
+    "evidence": {
+      "locale": "pt-BR and en",
+      "timeZone": "America/Fortaleza",
+      "uiFont": "Geist Variable with system fallback",
+      "terminalFont": "JetBrains Mono Variable with symbol/emoji fallback",
+      "text": "Ação explícita — Café, São Paulo, ç, ã",
+      "semantic": "Session fallback title uses createdAt UTC. updatedAt and lastOpenedAt are distinct schema fields. Result timestamps format by UI locale and local time zone. No timestamp changes."
+    },
+    "time": "2026-10-06T20:24:51.774Z"
+  }
+]

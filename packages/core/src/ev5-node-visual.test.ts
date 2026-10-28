@@ -14,8 +14,8 @@ describe('EV5 Core-owned Conversation capture policy', () => {
       expect(() => core.conversationNodes.capture(input)).toThrow('eligible explicit Connection')
       await core.canvasService.createConnection({ projectId: project.id, sourceNodeId: conversation.id, targetNodeId: terminal.id })
       const handoff = await core.conversationNodes.capture(input)
-      expect(handoff).toMatchObject({ projectId: project.id, status: 'READY', source: { kind: 'CONVERSATION', id: null }, destination: { kind: 'TERMINAL', id: terminal.id } })
-      expect(core.repositories.handoffs.listContext(handoff.id)).toEqual([expect.objectContaining({ type: 'CONVERSATION_SELECTION', content: 'Explicit text only', source: { providerId: 'manual', transfer: 'EXPLICIT_SELECTION' } })])
+      expect(handoff).toMatchObject({ projectId: project.id, status: 'READY', source: { kind: 'CONVERSATION', id: conversation.id }, destination: { kind: 'TERMINAL', id: terminal.id } })
+      expect(core.repositories.handoffs.listContext(handoff.id)).toEqual([expect.objectContaining({ type: 'CONVERSATION_SELECTION', content: 'Explicit text only', source: { providerId: 'manual', transfer: 'EXPLICIT_SELECTION', trust: 'UNTRUSTED_DATA' } })])
       expect(core.repositories.connections.listByProject(project.id)).toEqual([expect.objectContaining({ lastHandoffId: handoff.id, state: 'HANDOFF' })])
     } finally { await core.stop() }
   })

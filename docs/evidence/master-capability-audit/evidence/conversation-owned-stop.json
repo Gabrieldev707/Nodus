@@ -1,0 +1,81 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "ab314adb30cc28562993432806f29a46776f87bc139afb1f57a6453e2123e2a0",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T03:05:13.951Z",
+      "op": "fill",
+      "name": "Seleção explícita da conversa",
+      "value": "ping -n 60 127.0.0.1 > nul",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T03:05:14.235Z",
+      "selector": ".conversation-focus__composer button:text-is(\"Preparar Handoff\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:05:14.512Z",
+      "selector": "dialog[open] button:text-is(\"Preparar Handoff\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:05:14.703Z",
+      "selector": ".conversation-execution-review .executor-card:has-text(\"Shell\")[data-state=\"AVAILABLE\"]",
+      "op": "wait",
+      "timeout": 90000
+    },
+    {
+      "at": "2026-10-08T03:05:14.811Z",
+      "selector": ".conversation-execution-review .executor-card:has-text(\"Shell\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:05:14.991Z",
+      "selector": ".conversation-execution-review button:text-is(\"Ver prévia do Handoff\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:05:15.067Z",
+      "selector": ".conversation-execution-review .execution-preview",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:05:15.434Z",
+      "selector": ".conversation-execution-review button:text-is(\"Executar com Shell\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:05:15.606Z",
+      "selector": ".conversation-run-card[data-state=\"RUNNING\"]",
+      "op": "wait",
+      "timeout": 90000
+    },
+    {
+      "at": "2026-10-08T03:05:15.962Z",
+      "name": "47-conversation-running-before-stop",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T03:05:16.357Z",
+      "selector": ".conversation-run-card[data-state=\"RUNNING\"] button:text-is(\"Parar\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:05:17.839Z",
+      "selector": ".conversation-run-card[data-state=\"INTERRUPTED\"]",
+      "op": "wait",
+      "timeout": 45000
+    },
+    {
+      "at": "2026-10-08T03:05:18.091Z",
+      "name": "51-conversation-owned-stop-interrupted",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T03:05:18.151Z",
+      "op": "snapshot"
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import type { DiagramDocumentState } from './diagram-model.js'
 import {
   alignDiagramSelection, commitDiagram, createDiagramElement, distributeDiagramSelection,
   duplicateDiagramSelection, groupDiagramSelection, initialDiagramHistory, moveDiagramElements,
-  redoDiagram, removeDiagramElements, resizeDiagramElement, rotateDiagramElement, undoDiagram,
+  redoDiagram, reconcileDiagramSave, removeDiagramElements, resizeDiagramElement, rotateDiagramElement, undoDiagram,
 } from './diagram-model.js'
 
 const document = (): DiagramDocumentState => ({
@@ -17,6 +17,20 @@ const document = (): DiagramDocumentState => ({
 })
 
 describe('Diagram structured operations', () => {
+  it('adopts the normalized saved document without dropping the undo history', () => {
+    const original = document(), submitted = { ...original, title: 'Saved architecture' }
+    const history = commitDiagram(initialDiagramHistory(original), submitted)
+    const normalized = { ...submitted, elements: submitted.elements.map(element => ({ ...element, asset: null })) }
+    const reconciled = reconcileDiagramSave(history, submitted, normalized)
+    expect(reconciled.present).toBe(normalized)
+    expect(undoDiagram(reconciled).present).toEqual(original)
+  })
+  it('preserves edits made while a Diagram save is in flight', () => {
+    const submitted = document(), latest = { ...submitted, title: 'New unsaved decision' }
+    const history = commitDiagram(initialDiagramHistory(submitted), latest)
+    expect(reconcileDiagramSave(history, submitted, { ...submitted, title: 'Saved title' })).toBe(history)
+    expect(history.present.title).toBe('New unsaved decision')
+  })
   it('moves, resizes and rotates explicit geometry without changing stable ids', () => {
     const moved = moveDiagramElements(document(), new Set(['a', 'b']), 15, -5)
     expect(moved.elements.map(item => item.id)).toEqual(['a', 'b', 'c'])

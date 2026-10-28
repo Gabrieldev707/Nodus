@@ -1,0 +1,43 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "819ce42a70f00e91a7a48d5e5e3e2f04e4fd4d01ec06fec12ec62401113e044f",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T03:06:52.213Z",
+      "op": "click",
+      "name": "Voltar ao Canvas",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:06:52.756Z",
+      "selector": ".notification-trigger",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:06:52.888Z",
+      "selector": ".notification-list",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:06:53.160Z",
+      "op": "click",
+      "name": "Marcar todas como lidas",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:06:53.318Z",
+      "selector": ".notification-center-toolbar",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T03:06:53.784Z",
+      "name": "52-notifications-read-all",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T03:06:53.870Z",
+      "op": "snapshot"
+    }
+  ]
+}

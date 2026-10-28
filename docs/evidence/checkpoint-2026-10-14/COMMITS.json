@@ -1,0 +1,421 @@
+{
+  "baseline": "c880c5db2f35113346f51e92da2279ee21c25472",
+  "branch": "codex/nodus-brand-integration",
+  "commits": [
+    {
+      "hash": "519be9dcc8690433a211d9ac6ee0bf3d1c8712e8",
+      "message": "chore(auth): vendor licensed JWT and JWKS verification subset",
+      "files": [
+        "apps/desktop/electron/vendor/JOSE_LICENSE.txt",
+        "apps/desktop/electron/vendor/JOSE_PROVENANCE.md",
+        "apps/desktop/electron/vendor/jose.ts",
+        "apps/desktop/electron/vendor/jose/jwks/local.ts",
+        "apps/desktop/electron/vendor/jose/jwks/remote.ts",
+        "apps/desktop/electron/vendor/jose/jwt/sign.ts",
+        "apps/desktop/electron/vendor/jose/jwt/verify.ts",
+        "apps/desktop/electron/vendor/jose/lib/buffer_utils.ts",
+        "apps/desktop/electron/vendor/jose/lib/jws_algorithms.ts",
+        "apps/desktop/electron/vendor/jose/lib/jws_sign.ts",
+        "apps/desktop/electron/vendor/jose/lib/jws_verify.ts",
+        "apps/desktop/electron/vendor/jose/lib/jwt_claims_set.ts",
+        "apps/desktop/electron/vendor/jose/lib/key.ts",
+        "apps/desktop/electron/vendor/jose/lib/key_descriptor.ts",
+        "apps/desktop/electron/vendor/jose/lib/validate.ts",
+        "apps/desktop/electron/vendor/jose/util/base64url.ts",
+        "apps/desktop/electron/vendor/jose/util/errors.ts"
+      ]
+    },
+    {
+      "hash": "cd63dea5cff495cc0a82496aaa6ce4102903f612",
+      "message": "feat(design): centralize provider identity icons and official brand assets",
+      "files": [
+        "apps/desktop/public/brand/GEMINI_SVG_PROVENANCE.json",
+        "apps/desktop/public/brand/GOOGLE_SIGN_IN_PROVENANCE.json",
+        "apps/desktop/public/brand/gemini-mark-light.svg",
+        "apps/desktop/public/brand/gemini-mark.svg",
+        "apps/desktop/public/brand/google-sign-in-g.png",
+        "apps/desktop/src/icons.tsx",
+        "apps/desktop/src/appearance/IdentityLabel.tsx",
+        "apps/desktop/src/appearance/identity-label.css"
+      ]
+    },
+    {
+      "hash": "bcb7338116db0ca78183cc4e44e84fc895816fde",
+      "message": "fix(i18n): standardize Portuguese and English field hints",
+      "files": [
+        "apps/desktop/src/i18n/en.json",
+        "apps/desktop/src/i18n/i18n.ts",
+        "apps/desktop/src/i18n/pt-BR.json",
+        "apps/desktop/src/appearance/polish.css"
+      ]
+    },
+    {
+      "hash": "60474730742925f124ca140a39bcd6f2119d40cd",
+      "message": "feat(domain): define Canvas agent binding and ChatGPT account contracts",
+      "files": [
+        "packages/domain/src/canvas-agent.ts",
+        "packages/domain/src/index.ts",
+        "packages/domain/src/native-conversation.ts"
+      ]
+    },
+    {
+      "hash": "9605dfb42f49fe2ebcb2667366e3ea1beed98483",
+      "message": "feat(core): bind Canvas primitives to managed agent sessions",
+      "files": [
+        "packages/core/src/canvas-agent-binding-service.ts",
+        "packages/core/src/canvas-agent-binding-service.test.ts",
+        "packages/core/src/application.ts"
+      ]
+    },
+    {
+      "hash": "c212b5b2885bb55869dfdc3f863b03930b0e2efe",
+      "message": "feat(flows): add agent steps and shared composition geometry",
+      "files": [
+        "packages/domain/src/library.ts",
+        "packages/domain/src/library.test.ts",
+        "packages/domain/src/targeted-flows.ts",
+        "packages/core/src/library-service.ts",
+        "packages/core/src/targeted-flows.test.ts"
+      ]
+    },
+    {
+      "hash": "cdb0d07bb6186a8b84f44a820655a45a8c5744bf",
+      "message": "feat(auth): return official ChatGPT sign-in to native conversation",
+      "files": [
+        "apps/desktop/electron/main/chatgpt-account.ts",
+        "apps/desktop/electron/main/chatgpt-account.test.ts",
+        "apps/desktop/electron/main/chatgpt-login-page.ts",
+        "apps/desktop/electron/shared/chatgpt-account.ts",
+        "apps/desktop/electron/main/conversation-api-transport.ts",
+        "apps/desktop/electron/main/native-conversation-ipc.ts",
+        "apps/desktop/electron/main/index.ts",
+        "packages/core/src/native-conversation-service.ts"
+      ]
+    },
+    {
+      "hash": "4a4bbc2b3abf894f3d72a60e05151d0a0ac3f6ec",
+      "message": "feat(ipc): expose scoped account and Canvas agent operations",
+      "files": [
+        "apps/desktop/electron/main/execution-ipc.ts",
+        "apps/desktop/electron/main/execution-ipc.test.ts",
+        "apps/desktop/electron/preload/index.cts",
+        "apps/desktop/src/env.d.ts"
+      ]
+    },
+    {
+      "hash": "b0ad181b865dbf02ff8c2597c04ba0398e4febe9",
+      "message": "fix(web): improve embedded provider recovery and explicit session controls",
+      "files": [
+        "apps/desktop/electron/main/provider-focus-runtime.ts",
+        "apps/desktop/electron/main/provider-focus-runtime.test.ts",
+        "apps/desktop/electron/shared/conversation-provider.ts",
+        "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+        "apps/desktop/src/canvas/ProviderSurfaceControls.tsx"
+      ]
+    },
+    {
+      "hash": "9e0770170af8fa8d7436faba7b1b2d2c9808d60a",
+      "message": "feat(conversation): integrate account chat and refine saved conversation UX",
+      "files": [
+        "apps/desktop/src/conversation/HybridConversation.tsx",
+        "apps/desktop/src/conversation/hybrid-conversation.css",
+        "apps/desktop/src/conversation/ChatGPTAccountControls.tsx"
+      ]
+    },
+    {
+      "hash": "238cac43325ad1cb228c5897c245701fc7d0b969",
+      "message": "feat(canvas): add agent blocks editable notebook notes and responsive Builder",
+      "files": [
+        "apps/desktop/src/canvas/CanvasAgentPicker.tsx",
+        "apps/desktop/src/canvas/CanvasAgentSetup.tsx",
+        "apps/desktop/src/canvas/CanvasAgentSurface.tsx",
+        "apps/desktop/src/canvas/CanvasNoteSurface.tsx",
+        "apps/desktop/src/canvas/canvas-content.css",
+        "apps/desktop/src/canvas/create-canvas-block.ts",
+        "apps/desktop/src/canvas/CanvasTools.tsx",
+        "apps/desktop/src/canvas/CanvasFrame.tsx",
+        "apps/desktop/src/canvas/CanvasWorkspace.tsx",
+        "apps/desktop/src/canvas/NodusNode.tsx",
+        "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+        "apps/desktop/src/spatial/FocusMode.tsx",
+        "apps/desktop/src/execution/TerminalWorkspace.tsx",
+        "apps/desktop/src/execution/AgentSessionsPanel.tsx",
+        "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+        "apps/desktop/src/environment/EnvironmentPanel.tsx",
+        "apps/desktop/src/library/LibraryView.tsx"
+      ]
+    },
+    {
+      "hash": "83a8dc2008e08265095f6c286e13e158bc4e1044",
+      "message": "feat(account): add Nodus sign-in and account creation presentation",
+      "files": [
+        "apps/desktop/src/account/AccountAccessDialog.tsx",
+        "apps/desktop/src/account/account-access.css"
+      ]
+    },
+    {
+      "hash": "daf518d28f2a0ae9678be27afe73f5e4b7b0b216",
+      "message": "fix(navigation): preserve drafts and wire account and agent entry points",
+      "files": [
+        "apps/desktop/src/App.tsx",
+        "apps/desktop/src/navigation/Sidebar.tsx",
+        "apps/desktop/src/navigation/NavigationDialogs.tsx",
+        "apps/desktop/src/navigation/session-flushers.ts",
+        "apps/desktop/src/navigation/session-flushers.test.ts"
+      ]
+    },
+    {
+      "hash": "f77bba10e1548a5d7d6ac1f77796428010d003a4",
+      "message": "fix(context): complete field hints and executor identity labels",
+      "files": [
+        "apps/desktop/src/canvas/CanvasInspector.tsx",
+        "apps/desktop/src/canvas/SendToAgent.tsx",
+        "apps/desktop/src/context/BrowserInspector.tsx",
+        "apps/desktop/src/context/ContextHandoff.tsx",
+        "apps/desktop/src/context/ContextInspector.tsx",
+        "apps/desktop/src/context/ResearchFindings.tsx",
+        "apps/desktop/src/context/SourcePanel.tsx",
+        "apps/desktop/src/diagram/DiagramEditor.tsx",
+        "apps/desktop/src/library/PathControls.tsx",
+        "apps/desktop/src/spatial/LayoutsDialog.tsx"
+      ]
+    },
+    {
+      "hash": "1bd3b5cb524728a1c35a6737e8293b07509465b0",
+      "message": "fix(workspace): route connections internally and label usage and history",
+      "files": [
+        "apps/desktop/src/history/HistoryRecords.tsx",
+        "apps/desktop/src/history/HistorySources.tsx",
+        "apps/desktop/src/history/HistoryView.tsx",
+        "apps/desktop/src/usage/OperationalUsage.tsx",
+        "apps/desktop/src/library/ConnectionsView.tsx",
+        "apps/desktop/src/library/BuilderRemoteControls.tsx"
+      ]
+    },
+    {
+      "hash": "ed7b499ad23e09935c53a0a209166333bab6ecd2",
+      "message": "docs(web): preserve provider qualification and public diagnostics",
+      "files": [
+        "docs/evidence/conversation-web-live/PUBLIC_UI_VALIDATION.json",
+        "docs/evidence/conversation-web-live/WEB_CHATGPT_QUALIFICATION.md",
+        "docs/evidence/conversation-web-live/WEB_CLAUDE_QUALIFICATION.md",
+        "docs/evidence/conversation-web-live/WEB_GEMINI_QUALIFICATION.md",
+        "docs/evidence/conversation-web-live/WEB_PROVIDER_ISSUES.md",
+        "docs/evidence/conversation-web-live/WEB_PROVIDER_PREFLIGHT.md",
+        "docs/evidence/conversation-web-live/WEB_PROVIDER_SECURITY.md",
+        "docs/evidence/conversation-web-live/WEB_QUALIFICATION_FINAL_REPORT.md",
+        "docs/evidence/conversation-web-live/WEB_SESSION_PERSISTENCE.md",
+        "docs/evidence/conversation-web-live/harness/headed-public-polish.mjs"
+      ]
+    },
+    {
+      "hash": "cc0c5a9fc5751f710d842fc2f874cb41349e26cb",
+      "message": "docs(conversation): record rebuild validation and synthetic UI gallery",
+      "files": [
+        "docs/evidence/conversation-rebuild/BASELINE_AUDIT.md",
+        "docs/evidence/conversation-rebuild/FRONTEND_SKILLS.json",
+        "docs/evidence/conversation-rebuild/REBUILD_REPORT.md",
+        "docs/evidence/conversation-rebuild/REVIEW_GALLERY.md",
+        "docs/evidence/conversation-rebuild/VALIDATION.json",
+        "docs/evidence/conversation-rebuild/WEB_DIAGNOSIS.md",
+        "docs/evidence/conversation-rebuild/screenshots/after-api-messages.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-canvas-compact.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-canvas-full.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-claude-web.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-compact.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-empty.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-focus-graphite-empty.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-gemini-web.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-history-200.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-history.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-matrix-1320-Graphite.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-matrix-1320-Pure-Light.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-matrix-1320-True-Black.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-matrix-980-Graphite.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-matrix-980-Pure-Light.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-matrix-980-True-Black.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-prepared-handoff.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-restart-restored.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-scale-1.25.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-scale-1.5.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-scale-1.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-secondary-settings.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-web-authentication.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-web-blocked.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-web-disconnected.png",
+        "docs/evidence/conversation-rebuild/screenshots/after-web-session-options.png",
+        "docs/evidence/conversation-rebuild/screenshots/before-empty.png",
+        "docs/evidence/conversation-rebuild/screenshots/before-web-authentication.png",
+        "docs/evidence/conversation-rebuild/screenshots/before-web-blocked.png",
+        "docs/evidence/conversation-rebuild/screenshots/before-web-disconnected.png",
+        "docs/evidence/conversation-rebuild/screenshots/size-710x560.png",
+        "docs/evidence/conversation-rebuild/screenshots/size-720x550.png"
+      ]
+    },
+    {
+      "hash": "d7c2234cef185e1a11e0a5640c53e93badb8ad86",
+      "message": "docs(auth): record ChatGPT browser recovery and callback polish",
+      "files": [
+        "docs/evidence/conversation-web-recovery/POLISH.md",
+        "docs/evidence/conversation-web-recovery/RECOVERY.md",
+        "docs/evidence/conversation-web-recovery/STATUS.json",
+        "docs/evidence/conversation-web-recovery/screenshots/account-browser-wait.png",
+        "docs/evidence/conversation-web-recovery/screenshots/account-native-fixture-chat.png",
+        "docs/evidence/conversation-web-recovery/screenshots/account-restart.png",
+        "docs/evidence/conversation-web-recovery/screenshots/account-signed-out.png",
+        "docs/evidence/conversation-web-recovery/screenshots/polish-compact.png",
+        "docs/evidence/conversation-web-recovery/screenshots/polish-connection.png",
+        "docs/evidence/conversation-web-recovery/screenshots/polish-controls.png",
+        "docs/evidence/conversation-web-recovery/screenshots/polish-login-dark.png",
+        "docs/evidence/conversation-web-recovery/screenshots/polish-login-light.png"
+      ]
+    },
+    {
+      "hash": "47672ab1dd466dab576340728dad46a8fd3037a3",
+      "message": "docs(canvas): record agent note and responsive dock qualification",
+      "files": [
+        "docs/evidence/canvas-agent-notes/REPORT.md",
+        "docs/evidence/canvas-agent-notes/STATUS.json",
+        "docs/evidence/canvas-agent-notes/canvas-agent-inline.png",
+        "docs/evidence/canvas-agent-notes/canvas-dock-720.png",
+        "docs/evidence/canvas-agent-notes/canvas-dock-980.png",
+        "docs/evidence/canvas-agent-notes/canvas-inspector-1320.png",
+        "docs/evidence/canvas-agent-notes/canvas-overview.png",
+        "docs/evidence/canvas-agent-notes/canvas-restart.png",
+        "docs/evidence/canvas-agent-notes/canvas-theme-graphite.png",
+        "docs/evidence/canvas-agent-notes/canvas-theme-true-black.png"
+      ]
+    },
+    {
+      "hash": "94bc7a9403aaf5cf26f97b0504cfe61974960c5c",
+      "message": "docs(flows): record terminal palettes and agent flow qualification",
+      "files": [
+        "docs/evidence/terminal-theme-flows/REPORT.md",
+        "docs/evidence/terminal-theme-flows/STATUS.json",
+        "docs/evidence/terminal-theme-flows/agent-graphite.png",
+        "docs/evidence/terminal-theme-flows/agent-light.png",
+        "docs/evidence/terminal-theme-flows/agent-true-black.png",
+        "docs/evidence/terminal-theme-flows/notebook-light.png",
+        "docs/evidence/terminal-theme-flows/shell-graphite.png",
+        "docs/evidence/terminal-theme-flows/shell-light.png",
+        "docs/evidence/terminal-theme-flows/shell-true-black.png"
+      ]
+    },
+    {
+      "hash": "0f270aee92da1037d1d00921a39c7f736df85b96",
+      "message": "docs(account): record local login UI and identity service prerequisites",
+      "files": [
+        "docs/evidence/account-login/AUTH_SETUP.md",
+        "docs/evidence/account-login/REPORT.md",
+        "docs/evidence/account-login/STATUS.json",
+        "docs/evidence/account-login/account-create-email.png",
+        "docs/evidence/account-login/account-graphite.png",
+        "docs/evidence/account-login/account-light.png",
+        "docs/evidence/account-login/account-narrow.png",
+        "docs/evidence/account-login/account-true-black.png"
+      ]
+    },
+    {
+      "hash": "edba940131a6ffec0bebeecd75b84464fd61f0c3",
+      "message": "docs(audit): record screen review placeholders and prioritized gaps",
+      "files": [
+        "docs/evidence/screen-audit/IMAGES.json",
+        "docs/evidence/screen-audit/PLACEHOLDERS.json",
+        "docs/evidence/screen-audit/REPORT.md",
+        "docs/evidence/screen-audit/SCREEN_MATRIX.json",
+        "docs/evidence/screen-audit/STATUS.json",
+        "docs/evidence/screen-audit/agent-light.png",
+        "docs/evidence/screen-audit/builder-720.png",
+        "docs/evidence/screen-audit/connections.png",
+        "docs/evidence/screen-audit/source-draft-finding.png",
+        "docs/evidence/screen-audit/source-lines.png"
+      ]
+    },
+    {
+      "hash": "bfa7ead196eca9461daa855180dda0910804a20a",
+      "message": "docs(ev14): archive existing redacted host and provenance evidence",
+      "files": [
+        "docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json",
+        "docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json",
+        "docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json",
+        "docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json",
+        "docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json",
+        "docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json",
+        "docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json",
+        "docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json",
+        "docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json",
+        "docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json",
+        "docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json",
+        "docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json",
+        "docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json"
+      ]
+    },
+    {
+      "hash": "d9067b72743a7a059cf05b3644edcac9f4259170",
+      "message": "docs(ev14): archive existing host performance run captures",
+      "files": [
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json",
+        "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json"
+      ]
+    },
+    {
+      "hash": "7deaf0d4d1ae2a73a6749a6b420685838ccefb90",
+      "message": "fix(evidence): preserve byte-exact archived EV14 JSON captures",
+      "files": [
+        "docs/evidence/ev14/.gitattributes",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json",
+        "docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json",
+        "docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+PASS Command palette arrows/Enter and native modal trap
+PASS Nested command navigation returns keyboard focus
+PASS Pure Light keyboard focus visibility
+locator.click: Timeout 20000ms exceeded.
+Call log:
+  - waiting for getByRole('dialog', { name: 'Appearance', exact: true }).getByRole('button', { name: 'Graphite Dark', exact: true })
+
+    at C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\f\harness\native-interaction.mjs:34:151 {
+  log: [
+    "  - waiting for getByRole('dialog', { name: 'Appearance', exact: true }).getByRole('button', { name: 'Graphite Dark', exact: true })"
+  ],
+  name: 'TimeoutError'
+}

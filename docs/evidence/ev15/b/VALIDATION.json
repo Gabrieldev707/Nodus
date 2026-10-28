@@ -1,0 +1,53 @@
+{
+  "unitIntegration": {
+    "status": "PASS_WITH_EXPLICIT_SKIP",
+    "files": 5,
+    "testsPass": 11,
+    "testsFail": 0,
+    "testsSkip": 1,
+    "skip": "packages/core/src/live-conversation-bridge-roundtrip.test.ts requires NODUS_LIVE_CODEX=1; official CLI flow is outside EV15-B and not enabled.",
+    "scope": [
+      "provider-surface-ipc.test.ts",
+      "conversation-ipc.test.ts",
+      "conversation-bridge-service.test.ts",
+      "node-visual-model.test.ts",
+      "live-conversation-bridge-roundtrip.test.ts"
+    ],
+    "runner": "Direct installed Vitest; exclude .tmp/**; maxWorkers=2"
+  },
+  "typecheck": {
+    "status": "PASS",
+    "scope": [
+      "apps/desktop/tsconfig.electron.json",
+      "apps/desktop/tsconfig.renderer.json"
+    ],
+    "incrementalOutput": "Separate validation workspace"
+  },
+  "lint": {
+    "status": "PASS",
+    "scope": "Nine changed TS/CTS/TSX files only",
+    "warnings": 0
+  },
+  "build": {
+    "status": "PASS",
+    "scope": "Electron tsc output + renderer Vite separate validation output",
+    "rendererModules": 2181,
+    "advisory": "Existing Vite chunk >500kB warning retained; no performance acceptance claim"
+  },
+  "native": {
+    "status": "PARTIAL_AUTH_BLOCKED",
+    "checksPass": 12,
+    "checksFail": 0,
+    "aggregateHarnessExit": 1,
+    "rendererPageErrors": 0,
+    "publicProvidersLoaded": 3
+  },
+  "secretCheck": {
+    "status": "PASS_BOUNDED",
+    "textFilesScanned": 28,
+    "screenshotsReviewed": 7,
+    "secretPatternMatches": 0,
+    "prohibitedStorageFiles": 0,
+    "scope": "Exact B source/evidence only; high-confidence secret patterns and reviewed anonymous/synthetic screenshots. This is not a universal secret detection guarantee."
+  }
+}

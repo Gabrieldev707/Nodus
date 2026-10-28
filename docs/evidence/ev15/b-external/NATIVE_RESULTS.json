@@ -1,0 +1,323 @@
+{
+  "status": "PASS_SCOPED",
+  "individualChecks": 40,
+  "lanes": [
+    {
+      "name": "continuation-result.json",
+      "status": "PASS_BOUNDED_NATIVE",
+      "checks": [
+        {
+          "name": "Native external architecture build launch",
+          "status": "PASS",
+          "actual": "Separate output; frozen assets unchanged"
+        },
+        {
+          "name": "Focus does not launch a provider",
+          "status": "PASS",
+          "actual": "One local native window"
+        },
+        {
+          "name": "Exact local Markdown/code and clipboard fidelity",
+          "status": "PASS",
+          "actual": {
+            "characters": 138,
+            "clipboardLineEndings": "Windows CRLF normalized to LF for content comparison"
+          }
+        },
+        {
+          "name": "Explicit Source provenance",
+          "status": "PASS",
+          "actual": {
+            "project": true,
+            "node": true,
+            "capturedAt": true,
+            "hash": "8ce7d983ebaeac52d0c33ff8d19b340c327e8ac91f27e58f3f7fa4369c7edacd",
+            "range": null
+          }
+        },
+        {
+          "name": "Explicit immutable Handoff and no execution",
+          "status": "PASS",
+          "actual": {
+            "project": true,
+            "createdAt": true,
+            "nodeBoundByConnection": true,
+            "contentManifestPresent": true,
+            "serializationHash": true
+          }
+        },
+        {
+          "name": "Capture retains reviewed local content",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Keyboard and Quick Look ownership",
+          "status": "PASS",
+          "actual": "Tab/Shift+Tab in Focus; Escape; Quick Look creates no remote window"
+        },
+        {
+          "name": "Narrow supported window geometry",
+          "status": "PASS",
+          "actual": {
+            "innerWidth": 962,
+            "minProductWidth": 960
+          }
+        },
+        {
+          "name": "Long local excerpt navigation",
+          "status": "PASS",
+          "actual": {
+            "height": 5971,
+            "client": 329,
+            "top": 5642.39990234375
+          }
+        },
+        {
+          "name": "Actual system browser launch chatgpt",
+          "status": "PASS",
+          "actual": {
+            "state": {
+              "provider": "chatgpt",
+              "status": "PROVIDER_EXTERNAL",
+              "authentication": "UNKNOWN",
+              "remoteSessionId": null
+            },
+            "electronProviderWindows": 0
+          }
+        },
+        {
+          "name": "Actual system browser launch claude",
+          "status": "PASS",
+          "actual": {
+            "state": {
+              "provider": "claude",
+              "status": "PROVIDER_EXTERNAL",
+              "authentication": "UNKNOWN",
+              "remoteSessionId": null
+            },
+            "electronProviderWindows": 0
+          }
+        },
+        {
+          "name": "Actual system browser launch gemini",
+          "status": "PASS",
+          "actual": {
+            "state": {
+              "provider": "gemini",
+              "status": "PROVIDER_EXTERNAL",
+              "authentication": "UNKNOWN",
+              "remoteSessionId": null
+            },
+            "electronProviderWindows": 0
+          }
+        },
+        {
+          "name": "Controlled native OS-launch failure preserves draft",
+          "status": "PASS",
+          "actual": "Injected OS failure; does not claim provider network availability"
+        },
+        {
+          "name": "Native theme settings and local Focus",
+          "status": "PASS",
+          "actual": "Graphite and True Black"
+        },
+        {
+          "name": "Native restart restores only Nodus-owned local state",
+          "status": "PASS",
+          "actual": "Provider/draft/instruction persisted; external auth/remote resume not inferred"
+        },
+        {
+          "name": "Generic Browser manual localhost documentation read",
+          "status": "PASS",
+          "actual": {
+            "actor": "LOCAL_USER",
+            "partitionEphemeral": true
+          }
+        },
+        {
+          "name": "Untrusted Browser page has no Nodus authority",
+          "status": "PASS",
+          "actual": "undefined"
+        },
+        {
+          "name": "Generic Browser off-origin refusal",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Explicit Browser observation to Source",
+          "status": "PASS",
+          "actual": "Owned localhost only; no provider page read"
+        },
+        {
+          "name": "Generic Browser close/reopen isolation",
+          "status": "PASS",
+          "actual": "Fresh ephemeral partition, no external browser profile"
+        }
+      ],
+      "pageErrors": [],
+      "noProviderLoginOrMessage": true,
+      "auth": "EXTERNAL_BROWSER_OWNED_UNKNOWN",
+      "remoteSessionId": null
+    },
+    {
+      "name": "negative-result.json",
+      "status": "PASS_BOUNDED_NATIVE",
+      "checks": [
+        {
+          "name": "Durable Canvas local capture indicators",
+          "status": "PASS",
+          "actual": "Source1/Handoff link1 restored; no remote activity inferred"
+        },
+        {
+          "name": "Keyboard focus returns to Canvas",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Actual generic Browser popup refusal",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Actual generic Browser notification permission refusal",
+          "status": "PASS",
+          "actual": "denied"
+        },
+        {
+          "name": "Actual generic Browser sandbox boundary",
+          "status": "PASS",
+          "actual": {
+            "sandbox": true,
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "preload": null
+          }
+        },
+        {
+          "name": "Actual generic Browser download refusal",
+          "status": "PASS",
+          "actual": "will-download prevented; own fixture directory empty"
+        },
+        {
+          "name": "Actual Browser off-origin redirect refusal",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Actual generic Browser owned fixture network failure",
+          "status": "PASS",
+          "actual": "Own server socket closed; no machine network change"
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "browser-ui-final-result.json",
+      "status": "PASS_BOUNDED_NATIVE",
+      "checks": [
+        {
+          "name": "Browser Focus shows local recorded data without implicit process",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Agent capability discovery only",
+          "status": "PASS",
+          "actual": "No Agent execution capability surfaced; no automatic action; no fabricated provider automation"
+        },
+        {
+          "name": "Actual Browser manual granted-origin documentation UI",
+          "status": "PASS",
+          "actual": "Owned localhost documentation; not provider scraping"
+        },
+        {
+          "name": "Actual Browser Read page / Add as Source UI",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Browser Focus content dominance",
+          "status": "PASS",
+          "actual": "Local observation dominates; user-owned manual controls; separate from authenticated provider"
+        },
+        {
+          "name": "Provider association change preserves captured provenance",
+          "status": "PASS",
+          "actual": "Selected Claude; original Source remains ChatGPT; remote account/session never inferred"
+        }
+      ],
+      "pageErrors": [],
+      "composition": "First5 checks from retained browser-ui-02; final provider-change check executed here"
+    },
+    {
+      "name": "canvas-final-03-result.json",
+      "status": "PASS_BOUNDED_NATIVE",
+      "checks": [
+        {
+          "name": "Unselected Canvas keeps truthful provider and capture summary",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Final compact Canvas exposes local capture indicators without scroll",
+          "status": "PASS",
+          "actual": {
+            "scrollHeight": 62,
+            "clientHeight": 61,
+            "lastCaptureVisible": true
+          }
+        },
+        {
+          "name": "Final build Focus retains external action and local state",
+          "status": "PASS",
+          "actual": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "sync-final-result.json",
+      "status": "PASS_BOUNDED_NATIVE",
+      "checks": [
+        {
+          "name": "Canvas summary synchronizes provider and capture on return from Focus",
+          "status": "PASS",
+          "actual": "Gemini and Source2, Handoff link1; no local/remote state inference"
+        },
+        {
+          "name": "Unselected final Canvas retains current local summary",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Final Focus after synchronization preserves exact local state and external action",
+          "status": "PASS",
+          "actual": true
+        }
+      ],
+      "pageErrors": [],
+      "composition": "Two sync-result checks preserved; only final Focus/restart verification executed here"
+    }
+  ],
+  "scope": "Real native Nodus with explicit actual OS browser launches and sanitized local data. Generic Browser tests only on owned localhost. No provider DOM or authenticated history capture.",
+  "externalBrowser": {
+    "observed": "Chrome inventory shows the three public target URLs after native shell.openExternal calls",
+    "safeUrls": [
+      "https://chatgpt.com/",
+      "https://claude.ai/login",
+      "https://gemini.google.com/app"
+    ],
+    "auth": "UNKNOWN",
+    "remoteSessionId": null,
+    "rawInventoryCommitted": false
+  },
+  "optionalNotRun": [
+    "provider login/logout/expiration/send/reply (external provider-owned, not Nodus acceptance)",
+    "screen reader and full WCAG certification",
+    "machine restart",
+    "width below960 unsupported by current native minimum",
+    "external browser network availability monitoring"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "f82f34a8db85a72583f488a3f02348e4a78038f8537ba9a7d3ed1a2088af9a90",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T00:01:31.477Z",
+      "op": "click",
+      "selector": "dialog[open] button:text-is(\"Editar contexto\")"
+    },
+    {
+      "at": "2026-10-08T00:01:31.772Z",
+      "op": "fill",
+      "selector": "textarea[aria-label=\"Instrução do Handoff\"]",
+      "value": "echo AUDIT_SAFE_RUN"
+    },
+    {
+      "at": "2026-10-08T00:01:32.002Z",
+      "op": "click",
+      "role": "button",
+      "name": "Prévia do Handoff"
+    },
+    {
+      "at": "2026-10-08T00:01:32.401Z",
+      "op": "click",
+      "role": "button",
+      "name": "Criar Handoff local"
+    },
+    {
+      "at": "2026-10-08T00:01:32.541Z",
+      "op": "wait",
+      "selector": ".handoff-receipt"
+    },
+    {
+      "at": "2026-10-08T00:01:32.966Z",
+      "op": "click",
+      "selector": ".handoff-receipt button:text-is(\"Executar com...\")"
+    },
+    {
+      "at": "2026-10-08T00:01:33.090Z",
+      "op": "wait",
+      "selector": "dialog[open] .executor-card-grid"
+    },
+    {
+      "at": "2026-10-08T00:01:33.222Z",
+      "op": "snapshot"
+    }
+  ]
+}

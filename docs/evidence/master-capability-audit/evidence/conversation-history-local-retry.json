@@ -1,0 +1,157 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "212027eebb56d04c121ea3f69f8882e0cec24b1f508595be308694757b3fbc14",
+  "status": "FAIL_OBSERVATION",
+  "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Auditoria explícita — café' }) resolved to 2 elements:\n    1) <button type=\"button\" class=\"ui-button\" aria-pressed=\"true\" data-variant=\"ghost\" aria-label=\"Abrir Auditoria explícita — café\">…</button> aka getByRole('button', { name: 'Abrir Auditoria explícita —' })\n    2) <button type=\"button\" class=\"ui-button\" aria-pressed=\"false\" data-variant=\"ghost\" aria-label=\"Fixar Auditoria explícita — café\">Fixar</button> aka getByRole('button', { name: 'Fixar Auditoria explícita —' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Auditoria explícita — café' })\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T01:01:01.634Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"51e600e7-91c8-4e7a-8212-6c6112b17b5e\"]"
+    },
+    {
+      "at": "2026-10-08T01:01:01.924Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-08T01:01:02.058Z",
+      "selector": ".canvas-inspector__header strong:text-is(\"Conversation\")",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T01:01:02.594Z",
+      "op": "click",
+      "role": "button",
+      "name": "Focar"
+    },
+    {
+      "at": "2026-10-08T01:01:02.935Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Seleção explícita da conversa",
+      "value": "Mensagem local — ação, café, São Paulo, Ελληνικά, 中文, 🚲. Não executar nesta mensagem."
+    },
+    {
+      "at": "2026-10-08T01:01:03.190Z",
+      "op": "click",
+      "role": "button",
+      "name": "Enviar mensagem"
+    },
+    {
+      "at": "2026-10-08T01:01:03.387Z",
+      "op": "assertText"
+    },
+    {
+      "at": "2026-10-08T01:01:03.511Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Seleção explícita da conversa",
+      "value": "Rascunho de auditoria — café 🚲"
+    },
+    {
+      "at": "2026-10-08T01:01:03.916Z",
+      "op": "click",
+      "role": "button",
+      "name": "Voltar ao Canvas"
+    },
+    {
+      "at": "2026-10-08T01:01:04.122Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]"
+    },
+    {
+      "at": "2026-10-08T01:01:04.308Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-08T01:01:04.697Z",
+      "selector": ".canvas-inspector__header strong:text-is(\"Note\")",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T01:01:05.468Z",
+      "op": "click",
+      "role": "button",
+      "name": "Focar"
+    },
+    {
+      "at": "2026-10-08T01:01:06.243Z",
+      "op": "click",
+      "role": "button",
+      "name": "Voltar ao Canvas"
+    },
+    {
+      "at": "2026-10-08T01:01:06.655Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"51e600e7-91c8-4e7a-8212-6c6112b17b5e\"]"
+    },
+    {
+      "at": "2026-10-08T01:01:07.180Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-08T01:01:07.402Z",
+      "selector": ".canvas-inspector__header strong:text-is(\"Conversation\")",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T01:01:07.953Z",
+      "op": "click",
+      "role": "button",
+      "name": "Focar"
+    },
+    {
+      "at": "2026-10-08T01:01:08.157Z",
+      "op": "assertValue",
+      "role": "textbox",
+      "name": "Seleção explícita da conversa",
+      "value": "Rascunho de auditoria — café 🚲"
+    },
+    {
+      "at": "2026-10-08T01:01:08.578Z",
+      "op": "screenshot",
+      "name": "31-conversation-local-unicode-result"
+    },
+    {
+      "at": "2026-10-08T01:01:08.991Z",
+      "op": "click",
+      "role": "button",
+      "name": "Voltar ao Canvas"
+    },
+    {
+      "at": "2026-10-08T01:01:09.358Z",
+      "op": "click",
+      "role": "button",
+      "name": "Histórico"
+    },
+    {
+      "at": "2026-10-08T01:01:09.618Z",
+      "op": "click",
+      "role": "button",
+      "name": "Importar transcrição"
+    },
+    {
+      "at": "2026-10-08T01:01:09.771Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Título da importação",
+      "value": "Auditoria explícita — café"
+    },
+    {
+      "at": "2026-10-08T01:01:09.926Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Conteúdo da transcrição importada",
+      "value": "User: Contexto local auditável — ação, café, 🚲.\nAssistant: Evidência importada manualmente; sem conexão remota ou execução."
+    },
+    {
+      "at": "2026-10-08T01:01:10.129Z",
+      "op": "click",
+      "role": "button",
+      "name": "Salvar transcrição importada"
+    }
+  ]
+}

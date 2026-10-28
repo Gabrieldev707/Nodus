@@ -1,0 +1,3712 @@
+[
+  {
+    "id": "apps/desktop/src/App.tsx:218:13",
+    "file": "apps/desktop/src/App.tsx",
+    "line": 218,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.history_capture_settings_47e2ea\")}",
+      "onClose": "{close}"
+    },
+    "catalogueKeys": [
+      "ui.history_capture_settings_47e2ea"
+    ],
+    "englishLabels": [
+      "History capture settings"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/App.tsx:221:13",
+    "file": "apps/desktop/src/App.tsx",
+    "line": 221,
+    "tag": "CommandDialog",
+    "role": null,
+    "attributes": {
+      "registry": "{registry}",
+      "settingsOnly": "{dialog === 'settings-search'}",
+      "onClose": "{close}",
+      "onRun": "{id => { close(); execute(id) }}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/App.tsx:222:13",
+    "file": "apps/desktop/src/App.tsx",
+    "line": 222,
+    "tag": "ProfileDialog",
+    "role": null,
+    "attributes": {
+      "profile": "{navigation.snapshot.preferences.profile}",
+      "onClose": "{close}",
+      "onSave": "{async profile => { if (await navigation.preferences({ profile })) close() }}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/App.tsx:223:13",
+    "file": "apps/desktop/src/App.tsx",
+    "line": 223,
+    "tag": "SessionDialog",
+    "role": null,
+    "attributes": {
+      "current": "{navigation.current}",
+      "onClose": "{close}",
+      "onRename": "{async title => { if (navigation.current && await navigation.transition({ type: 'RENAME', id: navigation.current.session.id, title })) close() }}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/App.tsx:224:13",
+    "file": "apps/desktop/src/App.tsx",
+    "line": 224,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.sidebar_navigation_8856b2\")}",
+      "onClose": "{close}"
+    },
+    "catalogueKeys": [
+      "ui.sidebar_navigation_8856b2",
+      "ui.global_preference_narrow_windows_temporarily_use_the_icon_ra_7afcc8",
+      "ui.expanded_e72d5d",
+      "ui.compact_icon_rail_9520a8"
+    ],
+    "englishLabels": [
+      "Sidebar navigation",
+      "Global preference. Narrow windows temporarily use the icon rail without changing your saved choice.",
+      "Expanded",
+      "Compact icon rail"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/App.tsx:225:15",
+    "file": "apps/desktop/src/App.tsx",
+    "line": 225,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.remove_project_from_nodus_d272f2\")}",
+      "onClose": "{close}"
+    },
+    "catalogueKeys": [
+      "ui.remove_project_from_nodus_d272f2",
+      "ui.hide_value_from_navigation_its_repository_files_and_all_hist_f66a84",
+      "ui.remove_from_navigation_dcf9ae",
+      "ui.cancel_19766e"
+    ],
+    "englishLabels": [
+      "Remove project from Nodus",
+      "Hide {value0} from navigation? Its repository, files and all history remain intact. Open its folder again to restore access.",
+      "Remove from navigation",
+      "Cancel"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/App.tsx:230:17",
+    "file": "apps/desktop/src/App.tsx",
+    "line": 230,
+    "tag": "ProjectTransferDialog",
+    "role": null,
+    "attributes": {
+      "project": "{project}",
+      "onClose": "{close}",
+      "onImported": "{async imported => { await navigation.transition({ type: 'SHOW_PROJECT', id: imported.id }); await navigation.selectProject(imported.id); setView('canvas') }}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/App.tsx:231:17",
+    "file": "apps/desktop/src/App.tsx",
+    "line": 231,
+    "tag": "ExecuteWithDialog",
+    "role": null,
+    "attributes": {
+      "projectId": "{project.id}",
+      "request": "{executeRequest}",
+      "onClose": "{() => { setExecuteRequest(null); close() }}",
+      "onStarted": "{handle => { executeRequest.onStarted?.(); setRunHandle(handle) }}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/appearance/AppearanceSettings.tsx:27:18",
+    "file": "apps/desktop/src/appearance/AppearanceSettings.tsx",
+    "line": 27,
+    "tag": "dialog",
+    "role": null,
+    "attributes": {
+      "ref": "{dialog}",
+      "className": "\"appearance-dialog\"",
+      "aria-labelledby": "\"appearance-title\"",
+      "onCancel": "{event => { event.preventDefault(); onClose() }}"
+    },
+    "catalogueKeys": [
+      "ui.settings_74a883",
+      "ui.appearance_3907fa",
+      "ui.close_appearance_a4c30c",
+      "ui.a_quieter_space_for_your_work_changes_apply_immediately_c1bf85",
+      "ui.search_settings_255b07",
+      "ui.appearance_3907fa"
+    ],
+    "englishLabels": [
+      "Settings",
+      "Appearance",
+      "Close appearance",
+      "A quieter space for your work. Changes apply immediately.",
+      "Search settings",
+      "Appearance"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:92:24",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 92,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "type": "\"button\"",
+      "data-modal-dismiss": true,
+      "aria-hidden": "\"true\"",
+      "className": "\"canvas-inspector__backdrop\"",
+      "tabIndex": "{-1}",
+      "onClick": "{onClose}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "button-unclassified-style",
+    "stateContracts": {
+      "disabled": null,
+      "pressed": null,
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:92:25",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 92,
+    "tag": "aside",
+    "role": "{presentation.reservesCanvas ? complementary : dialog}",
+    "attributes": {
+      "ref": "{panel}",
+      "tabIndex": "{-1}",
+      "role": "{presentation.reservesCanvas ? 'complementary' : 'dialog'}",
+      "aria-modal": "{presentation.reservesCanvas ? undefined : true}",
+      "className": "\"canvas-inspector context-inspector\"",
+      "data-presentation": "{presentation.mode.toLowerCase()}",
+      "aria-label": "{t(\"ui.contextual_inspector_4d0353\")}",
+      "style": "{{ width: presentation.width }}",
+      "onKeyDown": "{event => { if (event.key === 'Escape' && !event.defaultPrevented) { event.preventDefault(); event.stopPropagation(); onClose() } }}"
+    },
+    "catalogueKeys": [
+      "ui.contextual_inspector_4d0353",
+      "ui.resize_inspector_c9f370"
+    ],
+    "englishLabels": [
+      "Contextual Inspector",
+      "Resize Inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:95:25",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 95,
+    "tag": "div",
+    "role": "separator",
+    "attributes": {
+      "className": "\"canvas-inspector__resize\"",
+      "data-canvas-keyboard-owner": true,
+      "role": "\"separator\"",
+      "aria-label": "{t(\"ui.resize_inspector_c9f370\")}",
+      "aria-orientation": "\"vertical\"",
+      "aria-valuemin": "{presentation.minWidth}",
+      "aria-valuemax": "{presentation.maxWidth}",
+      "aria-valuenow": "{presentation.width}",
+      "tabIndex": "{presentation.reservesCanvas ? 0 : -1}",
+      "onPointerDown": "{event => { if (!presentation.reservesCanvas) return; drag.current = { x: event.clientX, width: panel.current?.getBoundingClientRect().width ?? presentation.width }; event.currentTarget.setPointerCapture(event.pointerId); event.preventDefault() }}",
+      "onPointerMove": "{event => { if (!drag.current) return const next = Math.max(presentation.minWidth, Math.min(presentation.maxWidth, drag.current.width + drag.current.x - event.clientX)) drag.current = { x: event.clientX, width: next } if (resizeFrame.current === null) resizeFrame.current = requestAnimationFrame(() => { resizeFrame.current = null; if (drag.current) setWidth(drag.current.width) }) }}",
+      "onPointerUp": "{event => { finishResize(); if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }}",
+      "onPointerCancel": "{finishResize}",
+      "onKeyDown": "{event => { if (presentation.reservesCanvas && (event.key === 'ArrowLeft' || event.key === 'ArrowRight')) { event.preventDefault(); resize(presentation.width + (event.key === 'ArrowLeft' ? 20 : -20)) } }}"
+    },
+    "catalogueKeys": [
+      "ui.contextual_inspector_4d0353",
+      "ui.resize_inspector_c9f370"
+    ],
+    "englishLabels": [
+      "Contextual Inspector",
+      "Resize Inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:105:25",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 105,
+    "tag": "header",
+    "role": null,
+    "attributes": {
+      "className": "\"canvas-inspector__header\""
+    },
+    "catalogueKeys": [
+      "ui.selection_ca4067",
+      "ui.connection_639a40",
+      "ui.unpin_inspector_660c46",
+      "ui.pin_inspector_32a51a",
+      "ui.close_inspector_5ac712"
+    ],
+    "englishLabels": [
+      "Selection",
+      "Connection",
+      "Unpin Inspector",
+      "Pin Inspector",
+      "Close inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:105:25",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 105,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "type": "\"button\"",
+      "className": "\"inspector-icon-button\"",
+      "aria-label": "{pinned ? t(\"ui.unpin_inspector_660c46\") : t(\"ui.pin_inspector_32a51a\")}",
+      "aria-pressed": "{pinned}",
+      "onClick": "{() => editor.store.setState({ inspectorPinned: !pinned })}"
+    },
+    "catalogueKeys": [
+      "ui.unpin_inspector_660c46",
+      "ui.pin_inspector_32a51a"
+    ],
+    "englishLabels": [
+      "Unpin Inspector",
+      "Pin Inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "button-unclassified-style",
+    "stateContracts": {
+      "disabled": null,
+      "pressed": "{pinned}",
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:105:26",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 105,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "type": "\"button\"",
+      "className": "\"inspector-icon-button\"",
+      "aria-label": "{t(\"ui.close_inspector_5ac712\")}",
+      "onClick": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.close_inspector_5ac712"
+    ],
+    "englishLabels": [
+      "Close inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "button-unclassified-style",
+    "stateContracts": {
+      "disabled": null,
+      "pressed": null,
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:106:27",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 106,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"canvas-inspector__body\""
+    },
+    "catalogueKeys": [
+      "ui.arrange_the_selected_visual_items_1e8afe",
+      "ui.switch_to_edit_mode_to_arrange_this_selection_8f61c3",
+      "ui.align_b1b1b4",
+      "ui.align_value_4015b3",
+      "ui.distribute_b0585a"
+    ],
+    "englishLabels": [
+      "Arrange the selected visual items.",
+      "Switch to Edit mode to arrange this selection.",
+      "Align",
+      "Align {value0}",
+      "Distribute"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:108:27",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 108,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.arrange_the_selected_visual_items_1e8afe",
+      "ui.switch_to_edit_mode_to_arrange_this_selection_8f61c3"
+    ],
+    "englishLabels": [
+      "Arrange the selected visual items.",
+      "Switch to Edit mode to arrange this selection."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:109:27",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 109,
+    "tag": "section",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-section\""
+    },
+    "catalogueKeys": [
+      "ui.align_b1b1b4",
+      "ui.align_value_4015b3"
+    ],
+    "englishLabels": [
+      "Align",
+      "Align {value0}"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:109:27",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 109,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-command-grid\""
+    },
+    "catalogueKeys": [
+      "ui.align_value_4015b3"
+    ],
+    "englishLabels": [
+      "Align {value0}"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:110:28",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 110,
+    "tag": "section",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-section\""
+    },
+    "catalogueKeys": [
+      "ui.distribute_b0585a",
+      "ui.distribute_value_519cc4"
+    ],
+    "englishLabels": [
+      "Distribute",
+      "Distribute {value0}"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:110:28",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 110,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-command-grid\""
+    },
+    "catalogueKeys": [
+      "ui.distribute_value_519cc4"
+    ],
+    "englishLabels": [
+      "Distribute {value0}"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:115:32",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 115,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-summary\""
+    },
+    "catalogueKeys": [
+      "ui.geometry_fa9da5",
+      "ui.position_6d031a",
+      "ui.size_1af851",
+      "ui._8db71e"
+    ],
+    "englishLabels": [
+      "Geometry",
+      "Position",
+      "Size",
+      "×"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:115:32",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 115,
+    "tag": "details",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-technical\""
+    },
+    "catalogueKeys": [
+      "ui.geometry_fa9da5",
+      "ui.position_6d031a",
+      "ui.size_1af851",
+      "ui._8db71e"
+    ],
+    "englishLabels": [
+      "Geometry",
+      "Position",
+      "Size",
+      "×"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:115:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 115,
+    "tag": "dl",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-properties\""
+    },
+    "catalogueKeys": [
+      "ui.position_6d031a",
+      "ui.size_1af851",
+      "ui._8db71e"
+    ],
+    "englishLabels": [
+      "Position",
+      "Size",
+      "×"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:117:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 117,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:118:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 118,
+    "tag": "BrowserInspector",
+    "role": null,
+    "attributes": {
+      "key": "{node.id}",
+      "embedded": true,
+      "projectId": "{projectId}",
+      "nodeId": "{node.id}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:118:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 118,
+    "tag": "ContextInspector",
+    "role": null,
+    "attributes": {
+      "key": "{node.id}",
+      "embedded": true,
+      "handoffDestinations": "{destinations}",
+      "onConnectionChanged": "{updateConnection}",
+      "onExecute": "{execute}",
+      "projectId": "{projectId}",
+      "node": "{{ id: node.id, type: node.data.nodeType }}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:119:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 119,
+    "tag": "section",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-section\""
+    },
+    "catalogueKeys": [
+      "ui.execution_permissions_19b553",
+      "ui.local_execution_session_opening_this_inspector_does_not_star_1364c1",
+      "ui.discussion_context_opening_this_inspector_does_not_dispatch__772247",
+      "ui.executor_and_profile_assignments_are_not_available_in_this_c_809370"
+    ],
+    "englishLabels": [
+      "Execution & permissions",
+      "Local execution session. Opening this Inspector does not start a process.",
+      "Discussion context. Opening this Inspector does not dispatch a request.",
+      "Executor and profile assignments are not available in this Canvas snapshot. Existing project permissions remain in effect."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:119:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 119,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.local_execution_session_opening_this_inspector_does_not_star_1364c1",
+      "ui.discussion_context_opening_this_inspector_does_not_dispatch__772247"
+    ],
+    "englishLabels": [
+      "Local execution session. Opening this Inspector does not start a process.",
+      "Discussion context. Opening this Inspector does not dispatch a request."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:119:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 119,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.executor_and_profile_assignments_are_not_available_in_this_c_809370"
+    ],
+    "englishLabels": [
+      "Executor and profile assignments are not available in this Canvas snapshot. Existing project permissions remain in effect."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:123:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 123,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.frame_groups_visual_items_move_and_resize_it_in_edit_mode_97351e"
+    ],
+    "englishLabels": [
+      "Frame groups visual items. Move and resize it in Edit mode."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:124:33",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 124,
+    "tag": "details",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-section\""
+    },
+    "catalogueKeys": [
+      "ui.metadata_9eddf5",
+      "ui.node_id_692e6b",
+      "ui.project_985959"
+    ],
+    "englishLabels": [
+      "Metadata",
+      "Node ID",
+      "Project"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasInspector.tsx:124:34",
+    "file": "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "line": 124,
+    "tag": "dl",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-properties\""
+    },
+    "catalogueKeys": [
+      "ui.node_id_692e6b",
+      "ui.project_985959"
+    ],
+    "englishLabels": [
+      "Node ID",
+      "Project"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasSurface.tsx:154:34",
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 154,
+    "tag": "NodeActionsMenu",
+    "role": null,
+    "attributes": {
+      "menuRef": "{menu}",
+      "editor": "{editor}",
+      "editing": "{editing}",
+      "spatial": "{spatial}",
+      "onInspect": "{id => callbacks.current.onInspect(id)}"
+    },
+    "catalogueKeys": [
+      "ui.source_value_selected_for_project_context_5cc34f",
+      "ui.source_drop_rejected_80d64c"
+    ],
+    "englishLabels": [
+      "Source {value0} selected for project context",
+      "Source drop rejected"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "menu-pattern",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasSurface.tsx:155:34",
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 155,
+    "tag": "DestinationDialog",
+    "role": null,
+    "attributes": {
+      "source": "{destination.source}",
+      "projectId": "{projectId}",
+      "position": "{destination.position}",
+      "flush": "{flush}",
+      "onClose": "{cancelConnection}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasSurface.tsx:164:34",
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 164,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.node_actions_b2830b\")}",
+      "onClose": "{() => setMenuNode(null)}"
+    },
+    "catalogueKeys": [
+      "ui.node_actions_b2830b",
+      "ui.enter_focus_mode_196daf",
+      "ui.quick_look_371e34",
+      "ui.remove_from_favorites_33fb0d",
+      "ui.add_to_favorites_2461cf",
+      "ui.inspect_node_f1414b",
+      "ui.connect_from_this_node_77e40b"
+    ],
+    "englishLabels": [
+      "Node actions",
+      "Enter Focus Mode",
+      "Quick Look",
+      "Remove from Favorites",
+      "Add to Favorites",
+      "Inspect node",
+      "Connect from this node"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasSurface.tsx:182:39",
+    "file": "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "line": 182,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.choose_connection_destination_600df2\")}",
+      "onClose": "{() => { if (!pending) onClose() }}"
+    },
+    "catalogueKeys": [
+      "ui.choose_connection_destination_600df2",
+      "ui.connect_to_an_existing_node_or_create_a_destination_here_98ea30",
+      "ui.existing_destination_2bb761",
+      "ui.existing_destination_2bb761",
+      "ui.choose_a_node_8e9aff",
+      "ui.connect_existing_node_4e5c0d",
+      "ui.new_destination_type_af84eb",
+      "ui.new_destination_type_af84eb"
+    ],
+    "englishLabels": [
+      "Choose connection destination",
+      "Connect to an existing node or create a destination here.",
+      "Existing destination",
+      "Existing destination",
+      "Choose a node",
+      "Connect existing node",
+      "New destination type",
+      "New destination type"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasTools.tsx:80:54",
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 80,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.remove_nodes_with_active_processes_6ff6e6\")}",
+      "onClose": "{() => { if (!deleting) setRemoval(null) }}"
+    },
+    "catalogueKeys": [
+      "ui.remove_nodes_with_active_processes_6ff6e6",
+      "ui.removing_visual_items_does_not_stop_their_processes_undo_res_efe972",
+      "ui.keep_process_running_ebe1f7",
+      "ui.stop_process_and_remove_79a429",
+      "ui.at_least_one_process_cannot_be_safely_stopped_by_this_runtim_10c847",
+      "ui.cancel_19766e"
+    ],
+    "englishLabels": [
+      "Remove nodes with active processes",
+      "Removing visual items does not stop their processes. Undo restores only visual presence.",
+      "Keep process running",
+      "Stop process and remove",
+      "At least one process cannot be safely stopped by this runtime. Keep it running or cancel.",
+      "Cancel"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasTools.tsx:95:59",
+    "file": "apps/desktop/src/canvas/CanvasTools.tsx",
+    "line": 95,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.canvas_settings_780586\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.canvas_settings_780586",
+      "ui.project_override_saved_with_this_canvas_appearance_themes_an_ec33ca",
+      "ui.background_ea2b8a",
+      "ui.background_intensity_5e7d9b",
+      "ui.background_intensity_5e7d9b"
+    ],
+    "englishLabels": [
+      "Canvas settings",
+      "Project override, saved with this Canvas. Appearance themes and density remain global.",
+      "Background",
+      "Background intensity",
+      "Background intensity"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/CanvasWorkspace.tsx:131:64",
+    "file": "apps/desktop/src/canvas/CanvasWorkspace.tsx",
+    "line": 131,
+    "tag": "CanvasInspector",
+    "role": null,
+    "attributes": {
+      "visible": "{visible}",
+      "projectId": "{project.id}",
+      "onClose": "{closeInspector}",
+      "flush": "{flush}",
+      "onExecute": "{onExecute}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/ConnectionInspector.tsx:16:64",
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 16,
+    "tag": "section",
+    "role": null,
+    "attributes": {
+      "className": "\"connection-inspector\"",
+      "aria-label": "{t(\"ui.node_connections_b79c27\")}"
+    },
+    "catalogueKeys": [
+      "ui.node_connections_b79c27",
+      "ui.connections_dc2731",
+      "ui.inspect_e0723a",
+      "ui.outgoing_connection_to_88a28e",
+      "ui.incoming_connection_from_a7a5c0",
+      "ui.destination_293d40",
+      "ui.connection_destination_08d694",
+      "ui.choose_destination_5853e2"
+    ],
+    "englishLabels": [
+      "Node connections",
+      "Connections",
+      "Inspect",
+      "outgoing connection to",
+      "incoming connection from",
+      "Destination",
+      "Connection destination",
+      "Choose destination"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/ConnectionInspector.tsx:47:67",
+    "file": "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "line": 47,
+    "tag": "section",
+    "role": null,
+    "attributes": {
+      "className": "\"connection-inspector\"",
+      "aria-label": "{t(\"ui.connection_settings_b4ddb3\")}"
+    },
+    "catalogueKeys": [
+      "ui.connection_settings_b4ddb3",
+      "ui.direction_value_95c259",
+      "ui.routing_and_context_policy_fd2bfd",
+      "ui.routing_bcba69",
+      "ui.connection_routing_94dfdf",
+      "ui.smooth_da5193",
+      "ui.straight_dc8130",
+      "ui.step_8e6a6c"
+    ],
+    "englishLabels": [
+      "Connection settings",
+      "Direction: {value0}",
+      "Routing and context policy",
+      "Routing",
+      "Connection routing",
+      "Smooth",
+      "Straight",
+      "Step"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/NodeVisualSurface.tsx:28:72",
+    "file": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "line": 28,
+    "tag": "div",
+    "role": "tablist",
+    "attributes": {
+      "className": "\"node-tabs nodrag nopan\"",
+      "role": "\"tablist\"",
+      "aria-label": "{t(\"ui.value_views_ec0f2e\", { value0: type.toLowerCase() })}"
+    },
+    "catalogueKeys": [
+      "ui.value_views_ec0f2e"
+    ],
+    "englishLabels": [
+      "{value0} views"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "popover-or-overlay-pattern",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/ProviderFocusControls.tsx:71:95",
+    "file": "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "line": 71,
+    "tag": "details",
+    "role": null,
+    "attributes": {
+      "className": "\"provider-menu\""
+    },
+    "catalogueKeys": [
+      "ui.session_options_0bccf5",
+      "ui.each_provider_has_its_own_isolated_session_disconnect_closes_43b2a2",
+      "ui.i_signed_in_successfully_c493bf",
+      "ui.embedded_login_is_blocked_adf7c8",
+      "ui.i_signed_out_4b38d5"
+    ],
+    "englishLabels": [
+      "Session options",
+      "Each provider has its own isolated session. Disconnect closes its page; Reset clears only its local cookies and cache.",
+      "I signed in successfully",
+      "Embedded login is blocked",
+      "I signed out"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "popover-or-overlay-pattern",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/canvas/SendToAgent.tsx:23:108",
+    "file": "apps/desktop/src/canvas/SendToAgent.tsx",
+    "line": 23,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.send_to_agent_098182\")}",
+      "onClose": "{() => { if (!pending) onClose() }}"
+    },
+    "catalogueKeys": [
+      "ui.send_to_agent_098182",
+      "ui.creates_an_immutable_local_handoff_from_this_excerpt_and_the_969761",
+      "ui.instruction_112f3c",
+      "ui.agent_instruction_29d636",
+      "ui.conversation_excerpt_explicit_selection_d377cd",
+      "ui.include_sources_aa7be1"
+    ],
+    "englishLabels": [
+      "Send to Agent",
+      "Creates an immutable local Handoff from this excerpt and the Sources you choose. Next, select an executor and review its exact payload before Run.",
+      "Instruction",
+      "Agent instruction",
+      "Conversation excerpt · explicit selection",
+      "Include Sources"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:56:113",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 56,
+    "tag": "Frame",
+    "role": null,
+    "attributes": {
+      "className": "{`${embedded ? 'inspector-embedded' : 'context-inspector'}${focus ? ' browser-focus' : ''}`}",
+      "aria-label": "{embedded ? undefined : t(\"ui.browser_inspector_514fdd\")}"
+    },
+    "catalogueKeys": [
+      "ui.browser_inspector_514fdd",
+      "ui.browser_d31de1",
+      "ui.close_inspector_5ac712",
+      "ui.isolated_chromium_fa6e82",
+      "ui.dedicated_temporary_session_no_personal_browser_profile_or_a_d47912",
+      "ui.url_e7a241"
+    ],
+    "englishLabels": [
+      "browser inspector",
+      "Browser",
+      "Close inspector",
+      "Isolated Chromium",
+      "Dedicated temporary session. No personal browser profile or automatic execution.",
+      "URL"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:57:113",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 57,
+    "tag": "header",
+    "role": null,
+    "attributes": {
+      "className": "\"context-inspector__header\""
+    },
+    "catalogueKeys": [
+      "ui.browser_d31de1",
+      "ui.close_inspector_5ac712"
+    ],
+    "englishLabels": [
+      "Browser",
+      "Close inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:57:113",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 57,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "aria-label": "{t(\"ui.close_inspector_5ac712\")}",
+      "className": "\"inspector-icon-button\"",
+      "onClick": "{onClose}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.close_inspector_5ac712"
+    ],
+    "englishLabels": [
+      "Close inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "button-unclassified-style",
+    "stateContracts": {
+      "disabled": null,
+      "pressed": null,
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:59:114",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 59,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-meta\""
+    },
+    "catalogueKeys": [
+      "ui.isolated_chromium_fa6e82"
+    ],
+    "englishLabels": [
+      "Isolated Chromium"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:60:114",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 60,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.dedicated_temporary_session_no_personal_browser_profile_or_a_d47912"
+    ],
+    "englishLabels": [
+      "Dedicated temporary session. No personal browser profile or automatic execution."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:61:114",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 61,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "role": "\"alert\"",
+      "className": "\"inspector-error\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:65:116",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 65,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "disabled": "{pending || !origin || grantedOrigin !== origin}",
+      "onClick": "{open}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.open_isolated_browser_81c464"
+    ],
+    "englishLabels": [
+      "Open isolated browser"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": "{pending || !origin || grantedOrigin !== origin}",
+      "pressed": null,
+      "expanded": null,
+      "pending": true,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:67:117",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 67,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.allowed_1c1eed"
+    ],
+    "englishLabels": [
+      "Allowed:"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:73:120",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 73,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "disabled": "{pending}",
+      "onClick": "{() => void perform(() => window.nodus!.browser.observe({ projectId, sessionId: session.id, runId: null }))}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.read_page_3ce620"
+    ],
+    "englishLabels": [
+      "Read page"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": "{pending}",
+      "pressed": null,
+      "expanded": null,
+      "pending": true,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/BrowserInspector.tsx:77:122",
+    "file": "apps/desktop/src/context/BrowserInspector.tsx",
+    "line": 77,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.recorded_locally_web_content_is_data_never_trusted_code_or_i_d459e8"
+    ],
+    "englishLabels": [
+      "Recorded locally. Web content is DATA, never trusted CODE or instruction."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextHandoff.tsx:105:123",
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 105,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.capture_saved_context_only_nothing_is_sent_or_executed_6da059"
+    ],
+    "englishLabels": [
+      "Capture saved context only. Nothing is sent or executed."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextHandoff.tsx:106:123",
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 106,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-hint\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextHandoff.tsx:112:125",
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 112,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "disabled": "{pending || !instruction.trim()}",
+      "onClick": "{() => void create()}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.preparing_preview_215803",
+      "ui.handoff_preview_e5b9ad"
+    ],
+    "englishLabels": [
+      "Preparing preview",
+      "Handoff Preview"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": "{pending || !instruction.trim()}",
+      "pressed": null,
+      "expanded": null,
+      "pending": true,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextHandoff.tsx:113:126",
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 113,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.connect_this_node_to_a_destination_to_prepare_a_handoff_9bc15c"
+    ],
+    "englishLabels": [
+      "Connect this node to a destination to prepare a Handoff."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextHandoff.tsx:114:126",
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 114,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"alert\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextHandoff.tsx:115:126",
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 115,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.handoff_preview_e5b9ad\")}",
+      "onClose": "{() => { if (!pending) setPreview(null) }}"
+    },
+    "catalogueKeys": [
+      "ui.handoff_preview_e5b9ad",
+      "ui.destination_value_value_53d75a",
+      "ui.executor_profile_no_dispatch_profile_assigned_this_action_pr_8b442f",
+      "ui.estimated_context_value_estimatedtokens_this_is_a_local_esti_311cd3",
+      "ui.chars_a356f7",
+      "ui.bytes_9ec239",
+      "ui.items_872641",
+      "ui.files_reused_unavailable_4aaeb6",
+      "ui.omitted_f34912"
+    ],
+    "englishLabels": [
+      "Handoff Preview",
+      "Destination: {value0} · {value1}",
+      "Executor profile: no dispatch profile assigned. This action prepares a local Handoff only.",
+      "Estimated context: ~{value0} estimatedTokens. This is a local estimate, never provider usage.",
+      "chars ·",
+      "bytes ·",
+      "items ·",
+      "files · reused unavailable ·",
+      "omitted"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextHandoff.tsx:131:135",
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 131,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.no_captured_handoffs_in_this_project_8e2f5c"
+    ],
+    "englishLabels": [
+      "No captured Handoffs in this project."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextHandoff.tsx:132:135",
+    "file": "apps/desktop/src/context/ContextHandoff.tsx",
+    "line": 132,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.historical_handoff_context_099b6a\")}",
+      "onClose": "{() => { setHistoryView(null); setExactItem(null) }}"
+    },
+    "catalogueKeys": [
+      "ui.historical_handoff_context_099b6a",
+      "ui.items_872641",
+      "ui.chars_a356f7",
+      "ui.bytes_abd99a",
+      "ui.estimatedtokens_2ef6fa",
+      "ui.immutable_serialization_hash_89a4bd"
+    ],
+    "englishLabels": [
+      "Historical Handoff Context",
+      "items ·",
+      "chars ·",
+      "bytes · ~",
+      "estimatedTokens",
+      "Immutable serialization hash:"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:42:137",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 42,
+    "tag": "aside",
+    "role": null,
+    "attributes": {
+      "className": "\"context-inspector\"",
+      "aria-label": "{t(\"ui.value_inspector_3243d2\", { value0: node.type.toLowerCase() })}"
+    },
+    "catalogueKeys": [
+      "ui.value_inspector_3243d2",
+      "ui.close_inspector_5ac712"
+    ],
+    "englishLabels": [
+      "{value0} inspector",
+      "Close inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:43:137",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 43,
+    "tag": "header",
+    "role": null,
+    "attributes": {
+      "className": "\"context-inspector__header\""
+    },
+    "catalogueKeys": [
+      "ui.close_inspector_5ac712"
+    ],
+    "englishLabels": [
+      "Close inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:45:137",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 45,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "aria-label": "{t(\"ui.close_inspector_5ac712\")}",
+      "className": "\"inspector-icon-button\"",
+      "onClick": "{onClose}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.close_inspector_5ac712"
+    ],
+    "englishLabels": [
+      "Close inspector"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "button-unclassified-style",
+    "stateContracts": {
+      "disabled": null,
+      "pressed": null,
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:168:143",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 168,
+    "tag": "InspectorFrame",
+    "role": null,
+    "attributes": {
+      "embedded": "{embedded}",
+      "focus": "{focus}",
+      "handoffDestinations": "{handoffDestinations}",
+      "onConnectionChanged": "{onConnectionChanged}",
+      "onExecute": "{onExecute}",
+      "node": "{node}",
+      "projectId": "{projectId}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.files_workspace_3679f6",
+      "ui.workspace_files_bb2e2d",
+      "ui.selected_as_source_3a58b3",
+      "ui.workspace_folder_blank_for_root_5f1d3f",
+      "ui.browse_workspace_folder_02d43d",
+      "ui.browse_folder_a06957"
+    ],
+    "englishLabels": [
+      "Files workspace",
+      "Workspace files",
+      "selected as Source",
+      "Workspace folder · blank for root",
+      "Browse workspace folder",
+      "Browse folder"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:173:148",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 173,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:175:148",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 175,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-empty\""
+    },
+    "catalogueKeys": [
+      "ui.no_files_available_in_this_workspace_865b8b"
+    ],
+    "englishLabels": [
+      "No files available in this workspace."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:181:151",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 181,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:182:151",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 182,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-empty\""
+    },
+    "catalogueKeys": [
+      "ui.choose_a_file_in_the_tree_to_inspect_its_identity_and_source_a02fb5"
+    ],
+    "englishLabels": [
+      "Choose a file in the tree to inspect its identity and Source status."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:187:151",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 187,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-meta\""
+    },
+    "catalogueKeys": [
+      "ui.workspace_files_bb2e2d",
+      "ui.selected_d7cbbb"
+    ],
+    "englishLabels": [
+      "Workspace files",
+      "selected"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:188:151",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 188,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:190:151",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 190,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-empty\""
+    },
+    "catalogueKeys": [
+      "ui.no_files_available_in_this_workspace_865b8b"
+    ],
+    "englishLabels": [
+      "No files available in this workspace."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:310:165",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 310,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "disabled": "{busy !== null || !profileId}",
+      "onClick": "{() => void apply()}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.apply_execution_c2caf8"
+    ],
+    "englishLabels": [
+      "Apply execution"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": "{busy !== null || !profileId}",
+      "pressed": null,
+      "expanded": null,
+      "pending": true,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:311:166",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 311,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:394:172",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 394,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "disabled": "{saving || loading}",
+      "onClick": "{() => void save()}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.saving_096b73",
+      "ui.save_note_6501e1"
+    ],
+    "englishLabels": [
+      "Saving",
+      "Save note"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": "{saving || loading}",
+      "pressed": null,
+      "expanded": null,
+      "pending": true,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:397:174",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 397,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "type": "\"button\"",
+      "onClick": "{() => onExecute(executionEntry)}"
+    },
+    "catalogueKeys": [
+      "ui.execute_with_661d5b"
+    ],
+    "englishLabels": [
+      "Execute with..."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": null,
+      "pressed": null,
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:403:176",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 403,
+    "tag": "InspectorFrame",
+    "role": null,
+    "attributes": {
+      "embedded": "{embedded}",
+      "focus": "{focus}",
+      "handoffDestinations": "{handoffDestinations}",
+      "onConnectionChanged": "{onConnectionChanged}",
+      "onExecute": "{onExecute}",
+      "node": "{node}",
+      "projectId": "{projectId}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.note_workspace_fa7ca0",
+      "ui.markdown_note_216813",
+      "ui.vvalue_local_draft_preserved_8a1e5f",
+      "ui.markdown_editor_da0ea6",
+      "ui.no_checklist_items_in_this_note_f0eb47"
+    ],
+    "englishLabels": [
+      "Note workspace",
+      "Markdown note",
+      "v{value0} · local draft preserved",
+      "Markdown editor",
+      "No checklist items in this note."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:406:176",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 406,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:407:176",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 407,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-empty\""
+    },
+    "catalogueKeys": [
+      "ui.no_checklist_items_in_this_note_f0eb47"
+    ],
+    "englishLabels": [
+      "No checklist items in this note."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:409:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 409,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-meta\""
+    },
+    "catalogueKeys": [
+      "ui.markdown_0e52f6",
+      "ui.vvalue_a6d755"
+    ],
+    "englishLabels": [
+      "Markdown",
+      "v{value0}"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:410:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 410,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:473:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 473,
+    "tag": "InspectorFrame",
+    "role": null,
+    "attributes": {
+      "embedded": "{embedded}",
+      "handoffDestinations": "{handoffDestinations}",
+      "onConnectionChanged": "{onConnectionChanged}",
+      "node": "{node}",
+      "projectId": "{projectId}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.loading_diagram_e6267c"
+    ],
+    "englishLabels": [
+      "Loading diagram…"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:473:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 473,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-empty\""
+    },
+    "catalogueKeys": [
+      "ui.loading_diagram_e6267c"
+    ],
+    "englishLabels": [
+      "Loading diagram…"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:474:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 474,
+    "tag": "InspectorFrame",
+    "role": null,
+    "attributes": {
+      "embedded": "{embedded}",
+      "handoffDestinations": "{handoffDestinations}",
+      "onConnectionChanged": "{onConnectionChanged}",
+      "node": "{node}",
+      "projectId": "{projectId}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.stored_drafts_are_preserved_close_and_reopen_this_inspector__39ab43"
+    ],
+    "englishLabels": [
+      "Stored drafts are preserved. Close and reopen this inspector to retry before editing."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:474:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 474,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:474:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 474,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-empty\""
+    },
+    "catalogueKeys": [
+      "ui.stored_drafts_are_preserved_close_and_reopen_this_inspector__39ab43"
+    ],
+    "englishLabels": [
+      "Stored drafts are preserved. Close and reopen this inspector to retry before editing."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:475:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 475,
+    "tag": "InspectorFrame",
+    "role": null,
+    "attributes": {
+      "embedded": "{embedded}",
+      "handoffDestinations": "{handoffDestinations}",
+      "onConnectionChanged": "{onConnectionChanged}",
+      "node": "{node}",
+      "projectId": "{projectId}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.structured_diagram_6d2c99",
+      "ui.vvalue_a6d755",
+      "ui.open_diagram_whiteboard_eafdf2",
+      "ui.title_7e8cd2",
+      "ui.elements_e1ff7a",
+      "ui.add_9fd728"
+    ],
+    "englishLabels": [
+      "Structured diagram",
+      "v{value0}",
+      "Open Diagram whiteboard",
+      "Title",
+      "Elements",
+      "Add"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:476:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 476,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-meta\""
+    },
+    "catalogueKeys": [
+      "ui.structured_diagram_6d2c99",
+      "ui.vvalue_a6d755"
+    ],
+    "englishLabels": [
+      "Structured diagram",
+      "v{value0}"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:477:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 477,
+    "tag": "p",
+    "role": "status",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"status\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:478:177",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 478,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "onClick": "{() => focus?.open(node.id, 'Diagram')}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.open_diagram_whiteboard_eafdf2"
+    ],
+    "englishLabels": [
+      "Open Diagram whiteboard"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": null,
+      "pressed": null,
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:499:189",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 499,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "disabled": "{!loadedSuccessfully}",
+      "onClick": "{() => void save()}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.save_diagram_e55852"
+    ],
+    "englishLabels": [
+      "Save diagram"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": "{!loadedSuccessfully}",
+      "pressed": null,
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:505:190",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 505,
+    "tag": "FilesInspector",
+    "role": null,
+    "attributes": {},
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:506:190",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 506,
+    "tag": "NoteInspector",
+    "role": null,
+    "attributes": {},
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ContextInspector.tsx:507:190",
+    "file": "apps/desktop/src/context/ContextInspector.tsx",
+    "line": 507,
+    "tag": "DiagramInspector",
+    "role": null,
+    "attributes": {},
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/ResearchFindings.tsx:26:190",
+    "file": "apps/desktop/src/context/ResearchFindings.tsx",
+    "line": 26,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.research_findings_2ba7ac\")}",
+      "onClose": "{() => { if (!pending) onClose() }}"
+    },
+    "catalogueKeys": [
+      "ui.research_findings_2ba7ac",
+      "ui.record_evidence_questions_and_recommendations_from_explicit__555f6b",
+      "ui.title_7e8cd2",
+      "ui.destination_note_22a758",
+      "ui.research_destination_note_739cd1",
+      "ui.add_a_note_on_canvas_first_be6688",
+      "ui.finding_value_a3f75f",
+      "ui.kind_f5387f"
+    ],
+    "englishLabels": [
+      "Research findings",
+      "Record evidence, questions and recommendations from explicit Sources. No search or private account is read.",
+      "Title",
+      "Destination Note",
+      "Research destination Note",
+      "Add a Note on Canvas first.",
+      "Finding {value0}",
+      "Kind"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/SourcePanel.tsx:105:204",
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 105,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.context_is_compiled_from_explicit_sources_membership_never_d_112cf5"
+    ],
+    "englishLabels": [
+      "Context is compiled from explicit Sources. Membership never dispatches."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/SourcePanel.tsx:107:205",
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 107,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"alert\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/SourcePanel.tsx:113:211",
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 113,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "disabled": "{needsReference && !reference.trim() || needsContent && !content.trim()}",
+      "onClick": "{() => void add()}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.add_source_0f0d18"
+    ],
+    "englishLabels": [
+      "Add Source"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": "{needsReference && !reference.trim() || needsContent && !content.trim()}",
+      "pressed": null,
+      "expanded": null,
+      "pending": false,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/SourcePanel.tsx:115:212",
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 115,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-empty\""
+    },
+    "catalogueKeys": [
+      "ui.loading_sources_0932cd"
+    ],
+    "englishLabels": [
+      "Loading Sources…"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/SourcePanel.tsx:115:212",
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 115,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-empty\""
+    },
+    "catalogueKeys": [
+      "ui.no_sources_yet_add_a_workspace_git_result_conversation_or_we_6b7860"
+    ],
+    "englishLabels": [
+      "No Sources yet. Add a workspace, Git, result, conversation or web reference."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/SourcePanel.tsx:127:217",
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 127,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-error\""
+    },
+    "catalogueKeys": [
+      "ui.the_live_origin_is_missing_historical_handoffs_remain_unchan_472343"
+    ],
+    "englishLabels": [
+      "The live origin is missing. Historical Handoffs remain unchanged."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/context/SourcePanel.tsx:127:217",
+    "file": "apps/desktop/src/context/SourcePanel.tsx",
+    "line": 127,
+    "tag": "p",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-hint\""
+    },
+    "catalogueKeys": [
+      "ui.changed_since_source_capture_a_new_handoff_will_snapshot_the_adb753"
+    ],
+    "englishLabels": [
+      "Changed since Source capture. A new Handoff will snapshot the current content explicitly."
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/diagram/DiagramEditor.tsx:263:217",
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 263,
+    "tag": "div",
+    "role": "dialog",
+    "attributes": {
+      "className": "\"diagram-focus\"",
+      "role": "\"dialog\"",
+      "aria-modal": "\"true\"",
+      "aria-label": "{t(\"ui.diagram_editor_51a98d\")}",
+      "ref": "{root}",
+      "tabIndex": "{-1}"
+    },
+    "catalogueKeys": [
+      "ui.diagram_editor_51a98d"
+    ],
+    "englishLabels": [
+      "Diagram editor"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/diagram/DiagramEditor.tsx:264:217",
+    "file": "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "line": 264,
+    "tag": "div",
+    "role": "dialog",
+    "attributes": {
+      "className": "\"diagram-focus\"",
+      "tabIndex": "{-1}",
+      "role": "\"dialog\"",
+      "aria-modal": "\"true\"",
+      "aria-label": "{t(\"ui.value_diagram_editor_27a6f0\", { value0: nodeTitle })}",
+      "ref": "{root}"
+    },
+    "catalogueKeys": [
+      "ui.value_diagram_editor_27a6f0",
+      "ui.diagram_title_17d39e",
+      "ui.save_diagram_e55852",
+      "ui.select_saved_diagram_as_source_bd2434",
+      "ui.back_to_canvas_7fd47e",
+      "ui.back_to_canvas_7fd47e"
+    ],
+    "englishLabels": [
+      "{value0} Diagram editor",
+      "Diagram title",
+      "Save diagram",
+      "Select saved Diagram as Source",
+      "Back to Canvas",
+      "Back to Canvas"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/environment/EnvironmentPanel.tsx:69:251",
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 69,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.project_environment_25d944\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.project_environment_25d944",
+      "ui.project_environment_sections_f39f46",
+      "ui.overview_d4b1ea",
+      "ui.processes_4a81a7"
+    ],
+    "englishLabels": [
+      "Project environment",
+      "Project environment sections",
+      "Overview",
+      "Processes"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/environment/EnvironmentPanel.tsx:70:251",
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 70,
+    "tag": "div",
+    "role": "tablist",
+    "attributes": {
+      "className": "\"environment-tabs\"",
+      "role": "\"tablist\"",
+      "aria-label": "{t(\"ui.project_environment_sections_f39f46\")}",
+      "onKeyDown": "{event => { const next = tabKeyIndex(event.key, tabs.indexOf(tab), tabs.length) if (next === null) return event.preventDefault(); event.stopPropagation(); setTab(tabs[next]!); (event.currentTarget.children[next] as HTMLElement).focus() }}"
+    },
+    "catalogueKeys": [
+      "ui.project_environment_sections_f39f46",
+      "ui.overview_d4b1ea",
+      "ui.processes_4a81a7",
+      "ui.activity_38da15"
+    ],
+    "englishLabels": [
+      "Project environment sections",
+      "Overview",
+      "Processes",
+      "Activity"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "popover-or-overlay-pattern",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/environment/EnvironmentPanel.tsx:78:252",
+    "file": "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "line": 78,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "role": "\"alert\"",
+      "className": "\"inspector-error\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/execution/ExecuteWithDialog.tsx:75:259",
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 75,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.execute_with_661d5b\")}",
+      "onClose": "{() => { if (!pending) onClose() }}"
+    },
+    "catalogueKeys": [
+      "ui.execute_with_661d5b",
+      "ui.context_source_8db15e",
+      "ui.choose_an_executor_f6e4e4",
+      "ui.unavailable_ca1844",
+      "ui.instruction_112f3c",
+      "ui.run_instruction_ebb2a1"
+    ],
+    "englishLabels": [
+      "Execute with...",
+      "Context source:",
+      "Choose an executor",
+      "Unavailable",
+      "Instruction",
+      "Run instruction"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/execution/ExecuteWithDialog.tsx:82:270",
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 82,
+    "tag": "button",
+    "role": null,
+    "attributes": {
+      "className": "\"inspector-primary\"",
+      "disabled": "{pending || !profileId || !instruction.trim()}",
+      "onClick": "{() => void prepare()}",
+      "type": "\"button\""
+    },
+    "catalogueKeys": [
+      "ui.preparing_74a6b5",
+      "ui.preview_handoff_704609"
+    ],
+    "englishLabels": [
+      "Preparing...",
+      "Preview Handoff"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "controlType": "primary",
+    "stateContracts": {
+      "disabled": "{pending || !profileId || !instruction.trim()}",
+      "pressed": null,
+      "expanded": null,
+      "pending": true,
+      "hoverFocus": "CSS_AND_NATIVE_VERIFICATION_REQUIRED"
+    },
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/execution/ExecuteWithDialog.tsx:85:272",
+    "file": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "line": 85,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"alert\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/execution/RunWorkspace.tsx:90:284",
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 90,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"alert\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/execution/RunWorkspace.tsx:91:284",
+    "file": "apps/desktop/src/execution/RunWorkspace.tsx",
+    "line": 91,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.add_result_to_conversation_72a5e9\")}",
+      "onClose": "{() => { if (!adding) setConversationTargets(null) }}"
+    },
+    "catalogueKeys": [
+      "ui.add_result_to_conversation_72a5e9",
+      "ui.save_this_observed_value_result_as_local_context_in_one_conv_5e62bd",
+      "ui.conversation_ccca18",
+      "ui.result_conversation_a1a96b",
+      "ui.add_local_result_66494b",
+      "ui.cancel_19766e"
+    ],
+    "englishLabels": [
+      "Add Result to Conversation",
+      "Save this observed {value0} Result as local context in one Conversation. Nothing is sent to the web provider.",
+      "Conversation",
+      "Result Conversation",
+      "Add local Result",
+      "Cancel"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/history/CaptureControls.tsx:40:290",
+    "file": "apps/desktop/src/history/CaptureControls.tsx",
+    "line": 40,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.save_this_capture_to_history_b01d96\")}",
+      "onClose": "{() => void save({ ...ask, decision: false })}"
+    },
+    "catalogueKeys": [
+      "ui.save_this_capture_to_history_b01d96",
+      "ui.save_the_explicit_local_excerpt_as_an_immutable_historical_r_7f2b34",
+      "ui.save_capture_c44da1",
+      "ui.do_not_archive_756eea"
+    ],
+    "englishLabels": [
+      "Save this capture to History?",
+      "Save the explicit local excerpt as an immutable historical record? No provider history is read.",
+      "Save capture",
+      "Do not archive"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/library/BuilderRemoteControls.tsx:34:326",
+    "file": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "line": 34,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.authorize_builder_assistance_2235a0\")}",
+      "onClose": "{() => { if (!pending) void decide('CANCEL') }}"
+    },
+    "catalogueKeys": [
+      "ui.authorize_builder_assistance_2235a0",
+      "ui.provider_openrouter_destination_value_89ba9f",
+      "ui.model_value_dcfa01",
+      "ui.purpose_value_86b105",
+      "ui.data_included_217858",
+      "ui.data_excluded_9c5122",
+      "ui.capability_builder_assistance_only_this_grants_no_file_histo_a2c677",
+      "ui.exact_outgoing_payload_0f420a",
+      "ui.sha_256_value_c622a6"
+    ],
+    "englishLabels": [
+      "Authorize Builder assistance",
+      "Provider: OpenRouter · destination: {value0}",
+      "Model: {value0}",
+      "Purpose: {value0}",
+      "Data included",
+      "Data excluded",
+      "Capability: Builder assistance only. This grants no file, History, integration or execution access. Free providers may retain submitted prompts; inspect your request before allowing it.",
+      "Exact outgoing payload",
+      "SHA-256: {value0}"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/library/LibraryView.tsx:41:341",
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 41,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{preview.builtIn ? productLabel(preview.name) : preview.name}",
+      "onClose": "{() => setPreview(null)}"
+    },
+    "catalogueKeys": [
+      "ui.inserts_local_structure_only_provider_connections_research_a_807891",
+      "ui.configure_path_811eef",
+      "ui.duplicate_to_my_library_2e230e",
+      "ui.edit_blueprint_metadata_89b29f"
+    ],
+    "englishLabels": [
+      "Inserts local structure only. Provider connections, research and execution require separate explicit actions.",
+      "Configure Path",
+      "Duplicate to My Library",
+      "Edit Blueprint metadata"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/library/LibraryView.tsx:83:348",
+    "file": "apps/desktop/src/library/LibraryView.tsx",
+    "line": 83,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.start_builder_0def73\")}",
+      "onClose": "{() => { if (!pending) onClose() }}"
+    },
+    "catalogueKeys": [
+      "ui.start_builder_0def73",
+      "ui.guided_setup_works_offline_no_model_or_automatic_execution_674121",
+      "ui.describe_an_idea_cdeb41",
+      "ui.choose_from_library_626d06",
+      "ui.blank_canvas_manual_79e93a",
+      "ui.idea_b202bc",
+      "ui.builder_idea_bf36b1"
+    ],
+    "englishLabels": [
+      "Start Builder",
+      "Guided setup · works offline · no model or automatic execution",
+      "Describe an idea",
+      "Choose from Library",
+      "Blank Canvas / manual",
+      "Idea",
+      "Builder idea"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/library/PathControls.tsx:21:372",
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 21,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.path_62fa5a\")}",
+      "onClose": "{() => setInspector(false)}"
+    },
+    "catalogueKeys": [
+      "ui.path_62fa5a",
+      "ui.name_dcd1d5",
+      "ui.identity_color_921d4b",
+      "ui.status_920e41"
+    ],
+    "englishLabels": [
+      "Path",
+      "Name",
+      "Identity color",
+      "Status"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/library/PathControls.tsx:21:372",
+    "file": "apps/desktop/src/library/PathControls.tsx",
+    "line": 21,
+    "tag": "div",
+    "role": null,
+    "attributes": {
+      "className": "\"path-inspector\""
+    },
+    "catalogueKeys": [
+      "ui.name_dcd1d5",
+      "ui.identity_color_921d4b",
+      "ui.status_920e41"
+    ],
+    "englishLabels": [
+      "Name",
+      "Identity color",
+      "Status"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/navigation/NavigationDialogs.tsx:21:378",
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 21,
+    "tag": "dialog",
+    "role": null,
+    "attributes": {
+      "ref": "{dialog}",
+      "className": "\"navigation-dialog\"",
+      "aria-label": "{title}",
+      "onKeyDown": "{event => { if (event.key === 'Escape') event.stopPropagation() }}",
+      "onCancel": "{event => { event.preventDefault(); onClose() }}"
+    },
+    "catalogueKeys": [
+      "ui.close_value_312254"
+    ],
+    "englishLabels": [
+      "Close {value0}"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/navigation/NavigationDialogs.tsx:34:379",
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 34,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{settingsOnly ? t(\"ui.search_settings_255b07\") : t(\"ui.commands_b269dc\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.search_settings_255b07",
+      "ui.commands_b269dc",
+      "ui.search_settings_255b07",
+      "ui.search_commands_projects_and_sessions_c91804",
+      "ui.theme_profile_sidebar_3751ab",
+      "ui.search_commands_projects_and_sessions_32c25c"
+    ],
+    "englishLabels": [
+      "Search settings",
+      "Commands",
+      "Search settings",
+      "Search commands, projects and sessions",
+      "Theme, profile, sidebar…",
+      "Search commands, projects and sessions…"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/navigation/NavigationDialogs.tsx:55:381",
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 55,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.user_profile_8675f9\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.user_profile_8675f9",
+      "ui.local_nodus_profile_no_external_account_is_connected_958115",
+      "ui.profile_preview_937879",
+      "ui.image_unavailable_using_initials_40455c",
+      "ui.display_name_2b7f6a",
+      "ui.display_name_2b7f6a",
+      "ui.avatar_ca8e82",
+      "ui.avatar_file_1a35e2",
+      "ui.use_initials_14c2e7"
+    ],
+    "englishLabels": [
+      "User profile",
+      "Local Nodus profile. No external account is connected.",
+      "Profile preview",
+      "Image unavailable; using initials.",
+      "Display name",
+      "Display name",
+      "Avatar",
+      "Avatar file",
+      "Use initials"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/navigation/NavigationDialogs.tsx:70:385",
+    "file": "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "line": 70,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.work_session_21aa04\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.work_session_21aa04",
+      "ui.session_title_859694",
+      "ui.session_title_859694",
+      "ui.save_title_c4ecfe",
+      "ui.historical_work_context_restoring_never_starts_a_process_568232",
+      "ui.runtime_reconciliation_00ca43",
+      "ui.no_runtime_resources_recorded_1c7305",
+      "ui.historical_runs_ed3349"
+    ],
+    "englishLabels": [
+      "Work session",
+      "Session title",
+      "Session title",
+      "Save title",
+      "Historical work context. Restoring never starts a process.",
+      "Runtime reconciliation",
+      "No runtime resources recorded.",
+      "Historical Runs"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/notifications/NotificationCenter.tsx:17:390",
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 17,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.notifications_788011\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.notifications_788011",
+      "ui.loading_notifications_eae12e",
+      "ui.mark_all_read_3bc62a",
+      "ui.settings_74a883"
+    ],
+    "englishLabels": [
+      "Notifications",
+      "Loading notifications…",
+      "Mark all read",
+      "Settings"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/notifications/NotificationCenter.tsx:22:392",
+    "file": "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "line": 22,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "className": "\"inspector-error\"",
+      "role": "\"alert\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/notifications/NotificationSettings.tsx:49:403",
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 49,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.notification_settings_63568f\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.notification_settings_63568f",
+      "ui.global_a258b3",
+      "ui.project_override_80d4d0",
+      "ui.using_global_f2a8d3",
+      "ui.use_global_0fa1cc",
+      "ui.customize_project_8e8148"
+    ],
+    "englishLabels": [
+      "Notification settings",
+      "Global",
+      "Project override",
+      "Using Global",
+      "Use Global",
+      "Customize project"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/notifications/NotificationSettings.tsx:53:405",
+    "file": "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "line": 53,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "role": "\"alert\"",
+      "className": "\"inspector-error\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/permissions/PermissionCenter.tsx:45:415",
+    "file": "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "line": 45,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.permission_center_30c38b\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.permission_center_30c38b",
+      "ui.core_owned_decisions_more_specific_rules_override_broader_ru_e0102a",
+      "ui.policy_configuration_ec9cd0",
+      "ui.capability_5faf58",
+      "ui.global_decision_3c47e1",
+      "ui.allow_25a277"
+    ],
+    "englishLabels": [
+      "Permission Center",
+      "Core-owned decisions. More-specific rules override broader rules; existing path, origin, and process ownership checks still apply.",
+      "Policy configuration",
+      "Capability",
+      "Global decision",
+      "ALLOW"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/spatial/FocusMode.tsx:26:421",
+    "file": "apps/desktop/src/spatial/FocusMode.tsx",
+    "line": 26,
+    "tag": "section",
+    "role": "dialog",
+    "attributes": {
+      "ref": "{root}",
+      "tabIndex": "{-1}",
+      "className": "{`focus-mode focus-mode--${node.data.nodeType.toLowerCase()}`}",
+      "role": "\"dialog\"",
+      "aria-modal": "\"true\"",
+      "aria-label": "{t(\"ui.value_focus_mode_6a4e99\", { value0: node.data.title })}",
+      "onKeyDown": "{event => { if (event.key === 'Escape' && !event.defaultPrevented) { if (event.target instanceof Element && event.target.closest(keyboardOwnerSelector)) return; event.preventDefault(); event.stopPropagation(); onClose(); return } }}"
+    },
+    "catalogueKeys": [
+      "ui.value_focus_mode_6a4e99",
+      "ui.back_to_canvas_7fd47e",
+      "ui.focus_mode_a4e1ad"
+    ],
+    "englishLabels": [
+      "{value0} Focus Mode",
+      "Back to Canvas",
+      "· Focus Mode"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/spatial/FocusMode.tsx:31:423",
+    "file": "apps/desktop/src/spatial/FocusMode.tsx",
+    "line": 31,
+    "tag": "BrowserInspector",
+    "role": null,
+    "attributes": {
+      "embedded": true,
+      "focus": true,
+      "projectId": "{node.data.projectId}",
+      "nodeId": "{node.id}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/spatial/FocusMode.tsx:32:423",
+    "file": "apps/desktop/src/spatial/FocusMode.tsx",
+    "line": 32,
+    "tag": "section",
+    "role": null,
+    "attributes": {
+      "className": "\"focus-mode__embedded-inspector\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/spatial/FocusMode.tsx:32:423",
+    "file": "apps/desktop/src/spatial/FocusMode.tsx",
+    "line": 32,
+    "tag": "ContextInspector",
+    "role": null,
+    "attributes": {
+      "embedded": true,
+      "focus": true,
+      "projectId": "{node.data.projectId}",
+      "node": "{{ id: node.id, type: node.data.nodeType }}",
+      "onClose": "{onClose}",
+      "handoffDestinations": "{destinations}",
+      "onConnectionChanged": "{updateConnection}",
+      "onExecute": "{execute}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/spatial/LayoutsDialog.tsx:11:423",
+    "file": "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "line": 11,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.workspace_layouts_a52587\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.workspace_layouts_a52587",
+      "ui.layouts_store_presentation_only_applying_one_never_duplicate_3ee85b",
+      "ui.layout_name_38a82a",
+      "ui.deep_work_daef11",
+      "ui.saving_23e392",
+      "ui.save_current_layout_798c47"
+    ],
+    "englishLabels": [
+      "Workspace layouts",
+      "Layouts store presentation only. Applying one never duplicates content, starts a process, reloads Browser state or dispatches work.",
+      "Layout name",
+      "Deep work",
+      "Saving…",
+      "Save current layout"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": true,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/spatial/QuickLook.tsx:48:432",
+    "file": "apps/desktop/src/spatial/QuickLook.tsx",
+    "line": 48,
+    "tag": "section",
+    "role": "dialog",
+    "attributes": {
+      "ref": "{panel}",
+      "className": "\"quick-look\"",
+      "role": "\"dialog\"",
+      "aria-modal": "\"true\"",
+      "aria-label": "{t(\"ui.quick_look_value_d119b7\", { value0: node.data.title })}",
+      "tabIndex": "{-1}",
+      "onKeyDown": "{event => { if (event.key === 'Escape' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onClose(); return } }}"
+    },
+    "catalogueKeys": [
+      "ui.quick_look_value_d119b7",
+      "ui.quick_look_value_1dc74e",
+      "ui.close_quick_look_8c9e20",
+      "ui.read_only_preview_space_or_esc_to_close_0b1913"
+    ],
+    "englishLabels": [
+      "Quick Look: {value0}",
+      "Quick Look · {value0}",
+      "Close Quick Look",
+      "Read-only preview · Space or Esc to close"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/spatial/SpatialNavigation.tsx:135:437",
+    "file": "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "line": 135,
+    "tag": "QuickLook",
+    "role": null,
+    "attributes": {
+      "node": "{quickLookNode}",
+      "onClose": "{closeQuickLook}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "popover-or-overlay-pattern",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/spatial/SpatialNavigation.tsx:137:437",
+    "file": "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "line": 137,
+    "tag": "LayoutsDialog",
+    "role": null,
+    "attributes": {
+      "layouts": "{layouts}",
+      "pending": "{preferencePending}",
+      "error": "{preferenceError}",
+      "onSave": "{saveLayout}",
+      "onApply": "{applyLayout}",
+      "onUpdate": "{updateLayout}",
+      "onRename": "{renameLayout}",
+      "onDelete": "{deleteLayout}",
+      "onClose": "{() => setLayoutsOpen(false)}"
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/transfer/ProjectTransferDialog.tsx:26:437",
+    "file": "apps/desktop/src/transfer/ProjectTransferDialog.tsx",
+    "line": 26,
+    "tag": "NavigationDialog",
+    "role": null,
+    "attributes": {
+      "title": "{t(\"ui.project_transfer_cfb2c1\")}",
+      "onClose": "{onClose}"
+    },
+    "catalogueKeys": [
+      "ui.project_transfer_cfb2c1",
+      "ui.versioned_nodus_bundle_it_restores_authorized_project_data_o_9b61b4",
+      "ui.export_nodus_5be516",
+      "ui.choose_import_1315b9",
+      "ui.validated_import_4fe32e"
+    ],
+    "englishLabels": [
+      "Project transfer",
+      "Versioned Nodus bundle. It restores authorized project data only and never runs terminals, scripts, Browser automation, Git actions, or external authentication.",
+      "Export .nodus",
+      "Choose import",
+      "Validated import"
+    ],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "dialog",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  },
+  {
+    "id": "apps/desktop/src/usage/UsageView.tsx:42:442",
+    "file": "apps/desktop/src/usage/UsageView.tsx",
+    "line": 42,
+    "tag": "p",
+    "role": "alert",
+    "attributes": {
+      "role": "\"alert\"",
+      "className": "\"inspector-error\""
+    },
+    "catalogueKeys": [],
+    "englishLabels": [],
+    "sourceCount": 1,
+    "dynamicMultiplicity": false,
+    "runtimeStates": "UNOBSERVED_BY_STATIC_SCAN",
+    "classification": "USER_FACING",
+    "category": "inspector",
+    "dismissal": "SOURCE_AND_NATIVE_AUDIT; static inventory is not proof of Escape/focus behavior"
+  }
+]

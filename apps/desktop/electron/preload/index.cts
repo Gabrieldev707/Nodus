@@ -36,6 +36,7 @@ const canvasStructure = Object.freeze({
   runtime: (projectId: string) => ipcRenderer.invoke('nodus:canvas-structure:runtime', projectId),
   stopNode: (input: unknown) => ipcRenderer.invoke('nodus:canvas-structure:stop', input),
 })
+const terminalAttachments = new Map<string, number>()
 const terminal = Object.freeze({
   snapshot: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:terminal:snapshot', { projectId, nodeId }),
   start: (input: unknown) => ipcRenderer.invoke('nodus:terminal:start', input),
@@ -43,21 +44,81 @@ const terminal = Object.freeze({
   resize: (input: unknown) => ipcRenderer.invoke('nodus:terminal:resize', input),
   interrupt: (input: unknown) => ipcRenderer.invoke('nodus:terminal:interrupt', input),
   stop: (input: unknown) => ipcRenderer.invoke('nodus:terminal:stop', input),
-  attach: (input: unknown) => ipcRenderer.invoke('nodus:terminal:attach', input),
-  detach: (input: unknown) => ipcRenderer.invoke('nodus:terminal:detach', input),
+  attach: (input: unknown) => {
+    const key = JSON.stringify(input); const count = terminalAttachments.get(key) ?? 0
+    terminalAttachments.set(key, count + 1)
+    if (count) return Promise.resolve(true)
+    return ipcRenderer.invoke('nodus:terminal:attach', input).catch((cause: unknown) => { terminalAttachments.delete(key); throw cause })
+  },
+  detach: (input: unknown) => {
+    const key = JSON.stringify(input); const count = terminalAttachments.get(key) ?? 0
+    if (count > 1) { terminalAttachments.set(key, count - 1); return Promise.resolve(true) }
+    terminalAttachments.delete(key)
+    return ipcRenderer.invoke('nodus:terminal:detach', input)
+  },
   onOutput: (listener: (event: unknown) => void) => {
     const handler = (_event: unknown, value: unknown) => listener(value)
     ipcRenderer.on('nodus:terminal:output', handler)
     return () => ipcRenderer.removeListener('nodus:terminal:output', handler)
   },
 })
-const conversation = Object.freeze({ capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input) })
+const archive = Object.freeze({
+  policy: () => ipcRenderer.invoke('nodus:archive:policy'),
+  setPolicy: (input: unknown) => ipcRenderer.invoke('nodus:archive:set-policy', input),
+  capture: (input: unknown) => ipcRenderer.invoke('nodus:archive:capture', input),
+  list: (input: unknown) => ipcRenderer.invoke('nodus:archive:list', input),
+  read: (input: unknown) => ipcRenderer.invoke('nodus:archive:read', input),
+  pin: (input: unknown) => ipcRenderer.invoke('nodus:archive:pin', input),
+  source: (input: unknown) => ipcRenderer.invoke('nodus:archive:source', input),
+  handoff: (input: unknown) => ipcRenderer.invoke('nodus:archive:handoff', input),
+  continuation: (input: unknown) => ipcRenderer.invoke('nodus:archive:continuation', input),
+})
+const library = Object.freeze({
+  catalog: () => ipcRenderer.invoke('nodus:library:catalog'),
+  favorite: (id: string, enabled: boolean) => ipcRenderer.invoke('nodus:library:favorite', { id, enabled }),
+  saveDefinition: (input: unknown) => ipcRenderer.invoke('nodus:library:saveDefinition', input),
+  duplicateDefinition: (id: string, version: number) => ipcRenderer.invoke('nodus:library:duplicateDefinition', { id, version }),
+  deleteDefinition: (id: string) => ipcRenderer.invoke('nodus:library:deleteDefinition', { id }),
+  paths: (projectId: string) => ipcRenderer.invoke('nodus:library:paths', { projectId }),
+  drafts: (projectId: string) => ipcRenderer.invoke('nodus:library:drafts', { projectId }),
+  propose: (input: unknown) => ipcRenderer.invoke('nodus:library:propose', input),
+  apply: (projectId: string, draftId: string) => ipcRenderer.invoke('nodus:library:apply', { projectId, draftId }),
+  editPath: (input: unknown) => ipcRenderer.invoke('nodus:library:editPath', input),
+  savePath: (projectId: string, pathId: string, name: string) => ipcRenderer.invoke('nodus:library:savePath', { projectId, pathId, name }),
+  discardDraft: (projectId: string, draftId: string) => ipcRenderer.invoke('nodus:library:discardDraft', { projectId, draftId }),
+  recordResearch: (input: unknown) => ipcRenderer.invoke('nodus:library:recordResearch', input),
+})
+const conversation = Object.freeze({ timeline: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:conversation:timeline', { projectId, nodeId }), capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
+  propose: (input: unknown) => ipcRenderer.invoke('nodus:conversation:propose', input),
+  providerSnapshot: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:snapshot', provider),
+  openProvider: (provider: string) => ipcRenderer.invoke('nodus:provider-surface:open', provider),
+})
+const providerFocus = Object.freeze({
+  confirmAuth: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:confirmAuth', input),
+  snapshot: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:snapshot', input),
+  connect: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:connect', input),
+  open: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:open', input),
+  bounds: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:bounds', input),
+  release: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:release', input),
+  disconnect: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:disconnect', input),
+  reset: (input: unknown) => ipcRenderer.invoke('nodus:provider-focus:reset', input),
+})
+const builderRemote = Object.freeze({
+  status: () => ipcRenderer.invoke('nodus:builder-remote:status'),
+  configure: (input: unknown) => ipcRenderer.invoke('nodus:builder-remote:configure', input),
+  credential: (input: unknown) => ipcRenderer.invoke('nodus:builder-remote:credential', input),
+  disconnect: () => ipcRenderer.invoke('nodus:builder-remote:disconnect'),
+  prepare: (input: unknown) => ipcRenderer.invoke('nodus:builder-remote:prepare', input),
+  decide: (input: unknown) => ipcRenderer.invoke('nodus:builder-remote:decide', input),
+})
 
 const context = Object.freeze({
+  viewFile: (projectId: string, nodeId: string, path: string) => ipcRenderer.invoke('nodus:context:view-file', { projectId, nodeId, path }),
+  fileDiff: (projectId: string, nodeId: string, path: string) => ipcRenderer.invoke('nodus:context:file-diff', { projectId, nodeId, path }),
   createHandoff: (input: unknown) => ipcRenderer.invoke('nodus:context:create-handoff', input),
   previewHandoff: (input: unknown) => ipcRenderer.invoke('nodus:context:preview-handoff', input),
   confirmHandoff: (input: unknown) => ipcRenderer.invoke('nodus:context:confirm-handoff', input),
-  filesSnapshot: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:files-snapshot', { projectId, nodeId }),
+  filesSnapshot: (projectId: string, nodeId: string, directoryPath?: string) => ipcRenderer.invoke('nodus:context:files-snapshot', { projectId, nodeId, ...(directoryPath ? { directoryPath } : {}) }),
   setFileSelection: (input: unknown) => ipcRenderer.invoke('nodus:context:set-file-selection', input),
   getNote: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:get-note', { projectId, nodeId }),
   saveNote: (input: unknown) => ipcRenderer.invoke('nodus:context:save-note', input),
@@ -85,6 +146,11 @@ const browser = Object.freeze({
   observe: (input: unknown) => ipcRenderer.invoke('nodus:browser:observe', input),
   close: (projectId: string, sessionId: string) => ipcRenderer.invoke('nodus:browser:close', { projectId, sessionId }),
 })
+const nativeConversation=Object.freeze({
+  chatgptStatus: (input: unknown) => ipcRenderer.invoke('nodus:chatgpt-account:status', input),
+  chatgptSignIn: (input: unknown) => ipcRenderer.invoke('nodus:chatgpt-account:sign-in', input),
+  chatgptCancel: (input: unknown) => ipcRenderer.invoke('nodus:chatgpt-account:cancel', input),
+  chatgptSelect: (input: unknown) => ipcRenderer.invoke('nodus:chatgpt-account:select', input),snapshot:(projectId:string,nodeId:string)=>ipcRenderer.invoke('nodus:native-conversation:snapshot',{projectId,nodeId}),create:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:create',input),configure:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:configure',input),select:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:select',input),draft:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:draft',input),messages:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:messages',input),send:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:send',input),cancel:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:cancel',input),source:(input:unknown)=>ipcRenderer.invoke('nodus:native-conversation:source',input)})
 const usage = Object.freeze({ snapshot: () => ipcRenderer.invoke('nodus:usage:snapshot') })
 const environment = Object.freeze({
   snapshot: (projectId: string) => ipcRenderer.invoke('nodus:environment:snapshot', { projectId }),
@@ -123,13 +189,28 @@ const execution = Object.freeze({
   transitionItem: (input: unknown) => ipcRenderer.invoke('nodus:execution:transition-item', input),
   previewItem: (projectId: string, noteId: string, itemId: string) => ipcRenderer.invoke('nodus:execution:preview-item', { projectId, noteId, itemId }),
   executeItem: (projectId: string, noteId: string, itemId: string, previewId: string) => ipcRenderer.invoke('nodus:execution:execute-item', { projectId, noteId, itemId, previewId }),
+  workspace: (projectId: string) => ipcRenderer.invoke('nodus:execution:workspace', { projectId }),
+  updatePresentation: (input: unknown) => ipcRenderer.invoke('nodus:execution:update-presentation', input),
+  selectSession: (projectId: string, id: string | null) => ipcRenderer.invoke('nodus:execution:select-session', { projectId, id }),
+  agentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:agent-terminal',{projectId,agentId}),
+  startAgentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:start-agent-terminal',{projectId,agentId}),
+  cancelAgentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:cancel-agent-terminal',{projectId,agentId}),
+  createShellSession: (projectId: string) => ipcRenderer.invoke('nodus:execution:create-shell-session', { projectId }),
+  workspaceShell: (projectId: string, id: string) => ipcRenderer.invoke('nodus:execution:workspace-shell', { projectId, id }),
+  prepareAgentTask: (input: unknown) => ipcRenderer.invoke('nodus:execution:prepare-agent-task', input),
+  canvasApiProviders: (projectId: string) => ipcRenderer.invoke('nodus:execution:canvas-api-providers', { projectId }),
+  bindCanvasAgent: (input: unknown) => ipcRenderer.invoke('nodus:execution:bind-canvas-agent', input),
+  createAgentSession: (projectId: string, profileId: string) => ipcRenderer.invoke('nodus:execution:create-agent-session', { projectId, profileId }),
+  listAgentSessions: (projectId: string) => ipcRenderer.invoke('nodus:execution:list-agent-sessions', { projectId }),
+  agentSessionDetail: (projectId: string, sessionId: string) => ipcRenderer.invoke('nodus:execution:agent-session-detail', { projectId, sessionId }),
   previewRun: (input: unknown) => ipcRenderer.invoke('nodus:execution:preview-run', input),
   startRun: (projectId: string, previewId: string) => ipcRenderer.invoke('nodus:execution:start-run', { projectId, previewId }),
   runDetail: (projectId: string, runId: string) => ipcRenderer.invoke('nodus:execution:run-detail', { projectId, runId }),
   runDiff: (projectId: string, runId: string) => ipcRenderer.invoke('nodus:execution:run-diff', { projectId, runId }),
   formatRunResult: (projectId: string, runId: string) => ipcRenderer.invoke('nodus:execution:format-run-result', { projectId, runId }),
+  addResultToConversation: (projectId: string, runId: string, nodeId: string) => ipcRenderer.invoke('nodus:execution:add-result', { projectId, runId, nodeId }),
 })
-const appearance = Object.freeze({ apply: (theme: unknown) => ipcRenderer.invoke('nodus:appearance:apply', theme) })
+const appearance = Object.freeze({ apply: (theme: unknown) => ipcRenderer.invoke('nodus:appearance:apply', theme), localePreference: () => ipcRenderer.invoke('nodus:locale:read'), saveLocalePreference: (value: unknown) => ipcRenderer.invoke('nodus:locale:save', value) })
 const permissions = Object.freeze({
   snapshot: (projectId: string | null = null) => ipcRenderer.invoke('nodus:permissions:snapshot', { projectId }),
   resolve: (input: unknown) => ipcRenderer.invoke('nodus:permissions:resolve', input),
@@ -143,4 +224,20 @@ const bundle = Object.freeze({
   previewImport: (authorityProjectId: string) => ipcRenderer.invoke('nodus:bundle:preview-import', { projectId: authorityProjectId }),
   importProject: (authorityProjectId: string, sourcePath: string) => ipcRenderer.invoke('nodus:bundle:import', { authorityProjectId, sourcePath }),
 })
-contextBridge.exposeInMainWorld('nodus', Object.freeze({ runtime, canvas, canvasStructure, terminal, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))
+const github = Object.freeze({
+  open: (input: unknown) => ipcRenderer.invoke('nodus:github:open', input),
+  status: () => ipcRenderer.invoke('nodus:github:status'), connect: () => ipcRenderer.invoke('nodus:github:connect'), cancel: () => ipcRenderer.invoke('nodus:github:cancel'), disconnect: () => ipcRenderer.invoke('nodus:github:disconnect'), refresh: () => ipcRenderer.invoke('nodus:github:refresh'),
+  repositories: (input: unknown) => ipcRenderer.invoke('nodus:github:repositories', input), repository: (input: unknown) => ipcRenderer.invoke('nodus:github:repository', input), project: (input: unknown) => ipcRenderer.invoke('nodus:github:project', input), source: (input: unknown) => ipcRenderer.invoke('nodus:github:source', input),
+  activity: (input: unknown) => ipcRenderer.invoke('nodus:github:activity', input), cancelActivity: () => ipcRenderer.invoke('nodus:github:cancelActivity'),
+})
+const frontend = Object.freeze({ history: (projectId:string) => ipcRenderer.invoke('nodus:frontend:history',{projectId}), tools: () => ipcRenderer.invoke('nodus:frontend:tools'), relations: (projectId:string,sourceId:string) => ipcRenderer.invoke('nodus:frontend:relations',{projectId,sourceId}), sourceHandoff: (projectId:string,sourceId:string,instruction:string) => ipcRenderer.invoke('nodus:frontend:source-handoff',{projectId,sourceId,instruction}) })
+const mcp = Object.freeze({
+ snapshot:()=>ipcRenderer.invoke('nodus:mcp:snapshot'),enable:(enabled:boolean)=>ipcRenderer.invoke('nodus:mcp:enable',enabled),save:(input:unknown)=>ipcRenderer.invoke('nodus:mcp:save',input),
+ transition:(id:string,state:string)=>ipcRenderer.invoke('nodus:mcp:transition',{id,state}),configuration:(id:string)=>ipcRenderer.invoke('nodus:mcp:configuration',id),reviewTask:(id:string,approve:boolean)=>ipcRenderer.invoke('nodus:mcp:review-task',{id,approve}),
+ onMutation:(prepare:(id:string)=>Promise<void>,release:(projectId:string|null)=>void)=>{
+  const pending=new Set<string>(),begin=(_event:unknown,id:unknown)=>{if(typeof id!=='string')return;pending.add(id);void Promise.resolve().then(()=>prepare(id)).then(()=>{if(pending.has(id))ipcRenderer.send('nodus:mcp:mutation-ack',id,true);else release(null)},()=>{ipcRenderer.send('nodus:mcp:mutation-ack',id,false);release(null)})},end=(_event:unknown,id:unknown)=>{if(typeof id==='string')pending.delete(id);release(null)},changed=(_event:unknown,projectId:unknown)=>{if(typeof projectId==='string')release(projectId)}
+  ipcRenderer.on('nodus:mcp:mutation-prepare',begin);ipcRenderer.on('nodus:mcp:mutation-finish',end);ipcRenderer.on('nodus:mcp:project-changed',changed)
+  return()=>{pending.clear();ipcRenderer.removeListener('nodus:mcp:mutation-prepare',begin);ipcRenderer.removeListener('nodus:mcp:mutation-finish',end);ipcRenderer.removeListener('nodus:mcp:project-changed',changed);release(null)}
+ }
+})
+contextBridge.exposeInMainWorld('nodus', Object.freeze({ mcp, frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))

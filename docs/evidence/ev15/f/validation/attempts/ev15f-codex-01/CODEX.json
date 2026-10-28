@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "dogfood-a: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-a: real Codex Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-a: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Official Codex UUID is persisted separately from local process/Run handles",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "official-resume: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "official-resume: real Codex Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "official-resume: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Real official Codex resume after Nodus restart reuses the vendor UUID",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "projectId": "1f5e3e98-48ee-4eb8-a2d7-8f9fc08ab72b",
+      "runId": "2d4e4cc1-cbce-47bb-be54-ff4260f6c937",
+      "vendorSessionId": "01a108ec-18cc-7070-a40f-db144ad5caa5"
+    }
+  },
+  "rendererErrors": []
+}

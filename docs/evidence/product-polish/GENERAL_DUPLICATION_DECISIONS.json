@@ -1,0 +1,71 @@
+{
+  "topRightPosition": "Existing App.tsx navigation-actions owner retained; no control moved or removed.",
+  "verifiedAgainst": [
+    "App command registry",
+    "Sidebar command dispatch",
+    "RunWorkspace log routing",
+    "Connections permission routing",
+    "History CapturePolicyControl",
+    "Appearance settings search"
+  ],
+  "decisions": [
+    {
+      "action": "Notifications",
+      "shortcut": "App header + Sidebar",
+      "owner": "NotificationCenter",
+      "decision": "KEEP_BOTH",
+      "why": "Header is an immediate unread shortcut. The same center owns the list; Settings owns delivery preferences."
+    },
+    {
+      "action": "Permission Center",
+      "shortcut": "App header + Sidebar + Connections",
+      "owner": "PermissionCenter",
+      "decision": "KEEP_BOTH",
+      "why": "Contextual shortcut to the same security owner; no second policy editor created."
+    },
+    {
+      "action": "Project environment",
+      "shortcut": "App header + Usage / Run log",
+      "owner": "EnvironmentPanel",
+      "decision": "KEEP_BOTH",
+      "why": "Immediate workspace/process shortcut versus metrics and observed run troubleshooting."
+    },
+    {
+      "action": "Search settings",
+      "shortcut": "App header + Commands + Appearance",
+      "owner": "CommandDialog settingsOnly",
+      "decision": "KEEP_BOTH",
+      "why": "Global fast search versus actual appearance settings owner."
+    },
+    {
+      "action": "Connections",
+      "shortcut": "Sidebar + Conversation provider controls",
+      "owner": "ConnectionsView / ProviderFocusControls",
+      "decision": "KEEP_BOTH",
+      "why": "Provider launchers/optional builder credentials differ from the scoped isolated Conversation session."
+    },
+    {
+      "action": "History capture",
+      "shortcut": "History + Settings",
+      "owner": "CapturePolicyControl",
+      "decision": "KEEP_BOTH",
+      "why": "History owns archive browsing and import, settings owns capture policy; both render the existing policy control."
+    },
+    {
+      "action": "Usage",
+      "shortcut": "Sidebar + project filter + Environment Activity",
+      "owner": "UsageView / EnvironmentPanel",
+      "decision": "KEEP_BOTH",
+      "why": "Aggregate measured usage differs from durable activity and real process controls."
+    },
+    {
+      "action": "Builder",
+      "shortcut": "Canvas + Library Configure Path",
+      "owner": "StartBuilder",
+      "decision": "KEEP_BOTH",
+      "why": "Blank/idea entry and chosen Blueprint entry reach the same guarded proposal/preview/apply owner."
+    }
+  ],
+  "removedDuplicates": [],
+  "qualification": "No pair in the implemented surfaces was proven to be an exact redundant body owner. Similar labels alone did not authorize removal."
+}

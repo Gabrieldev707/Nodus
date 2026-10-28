@@ -1,0 +1,135 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "ed0711bf7c8be39512292d8d4dc652c7a2a6641b352f697cef26622f4c48aab3",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T02:32:39.144Z",
+      "selector": ".files-focus__file:has-text(\"settings.yaml\")",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:32:39.392Z",
+      "op": "fill",
+      "name": "Abrir caminho de arquivo da área de trabalho",
+      "value": "settings.yaml",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:32:39.586Z",
+      "op": "click",
+      "name": "Abrir arquivo",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:32:39.757Z",
+      "selector": ".files-focus__preview",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:32:39.895Z",
+      "op": "fill",
+      "name": "Abrir caminho de arquivo da área de trabalho",
+      "value": "settings.toml",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:32:40.168Z",
+      "op": "click",
+      "name": "Abrir arquivo",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:32:40.282Z",
+      "selector": ".files-focus__preview",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:32:40.375Z",
+      "op": "fill",
+      "name": "Abrir caminho de arquivo da área de trabalho",
+      "value": "audit.test.mjs",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:32:40.648Z",
+      "op": "click",
+      "name": "Abrir arquivo",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:32:40.710Z",
+      "selector": ".files-focus__preview",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:32:40.786Z",
+      "op": "fill",
+      "name": "Abrir caminho de arquivo da área de trabalho",
+      "value": "empty.txt",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:32:40.948Z",
+      "op": "click",
+      "name": "Abrir arquivo",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:32:41.004Z",
+      "selector": ".files-focus__preview",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:32:41.081Z",
+      "op": "fill",
+      "name": "Abrir caminho de arquivo da área de trabalho",
+      "value": "nested-folder-with-long-descriptive-name/arquivo-com-nome-longo-acao-evidencia-cafe.md",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:32:41.216Z",
+      "op": "click",
+      "name": "Abrir arquivo",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:32:41.278Z",
+      "selector": ".files-focus__preview",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:32:41.392Z",
+      "op": "fill",
+      "name": "Abrir caminho de arquivo da área de trabalho",
+      "value": "README.md",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:32:41.528Z",
+      "op": "click",
+      "name": "Abrir arquivo",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:32:41.665Z",
+      "op": "click",
+      "name": "Ver diff do Git",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:32:41.745Z",
+      "selector": ".files-focus__preview",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:32:42.084Z",
+      "name": "33-files-native-diff",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T02:32:42.156Z",
+      "op": "snapshot"
+    }
+  ]
+}

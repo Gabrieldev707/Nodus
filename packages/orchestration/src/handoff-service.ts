@@ -6,7 +6,8 @@ import { resolve, sep } from 'node:path'
 import type { Handoff, HandoffContextItem } from '@nodus/domain'
 import type { EventBus } from '@nodus/events'
 
-import { ContextService, type ContextSelection, type ContextSnapshot } from './context-service.js'
+import { ContextService, sanitizeContextSelections, type ContextSelection, type ContextSnapshot } from './context-service.js'
+import { redactContextContent } from './source-service.js'
 
 export interface HandoffStore {
   insertWithContext(handoff: Handoff, items: readonly HandoffContextItem[], connection?: HandoffConnectionLink): void
@@ -56,7 +57,8 @@ export class HandoffService {
   async create(input: CreateHandoffInput): Promise<{ handoff: Handoff; snapshot: ContextSnapshot }> {
     const id = this.createId()
     const createdAt = this.clock()
-    const initial = this.context.compile(input.context)
+    const initial = this.context.compile(sanitizeContextSelections(input.context))
+    const instruction = redactContextContent(input.instruction).content
     const persistedSelections: ContextSelection[] = []
     for (const item of initial.items) {
       const contentSha256 = createHash('sha256').update(item.content).digest('hex')
@@ -78,15 +80,15 @@ export class HandoffService {
       projectId: input.projectId,
       source: input.source,
       destination: input.destination,
-      instruction: input.instruction,
+      instruction,
       status: 'DRAFT',
       createdAt,
       sentAt: null,
       metadata: {
         contextMetrics: snapshot.metrics,
         serializationSha256: createHash('sha256').update(snapshot.serialization).digest('hex'),
-        instructionSha256: createHash('sha256').update(input.instruction).digest('hex'),
-        instructionBytes: Buffer.byteLength(input.instruction, 'utf8'),
+        instructionSha256: createHash('sha256').update(instruction).digest('hex'),
+        instructionBytes: Buffer.byteLength(instruction, 'utf8'),
         contextManifest: snapshot.manifest,
       },
     }

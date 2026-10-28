@@ -1,0 +1,617 @@
+{"desktopVitestFiles":12,"nodeTestFiles":34}
+
+ RUN  v5.0.0 C:/Users/dluxa/Documents/Codex/Nodus
+
+C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.19.0
+C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.19.0
+C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.19.0
+ ❯ apps/desktop/src/appearance/StatusLabel.test.tsx (6 tests | 4 failed) 47ms
+   ❯ StatusLabel (6)
+     × retains the Canvas operational tone for ACTIVE 30ms
+     × retains the Canvas operational tone for STARTING 4ms
+     × retains the Canvas operational tone for STOPPING 3ms
+     × retains the Canvas operational tone for CREATED 3ms
+ ❯ apps/desktop/src/navigation/command-registry.test.ts (7 tests | 1 failed) 33ms
+   ❯ single command foundation (7)
+     × finds the structured AI CLI Run without presenting Terminal as an executor 20ms
+ ❯ apps/desktop/src/execution/run-presentation.test.ts (11 tests | 7 failed) 58ms
+   ❯ structured Run presentation (11)
+     × keeps canonical state and exposes only deterministic available actions 23ms
+     × derives primary hierarchy for RUNNING without fabricating a reason 4ms
+     × derives primary hierarchy for COMPLETED without fabricating a reason 3ms
+     × derives primary hierarchy for FAILED without fabricating a reason 3ms
+     × derives primary hierarchy for FAILED without fabricating a reason 2ms
+     × derives primary hierarchy for FAILED without fabricating a reason 3ms
+     × derives primary hierarchy for INTERRUPTED without fabricating a reason 3ms
+ ❯ apps/desktop/src/notifications/notification-model.test.ts (4 tests | 1 failed) 37ms
+   ❯ EV10 notification UI model (4)
+     × routes deleted or old entities to truthful project history and rejects an unavailable project 24ms
+ ❯ apps/desktop/src/execution/execution-entry.test.ts (2 tests | 2 failed) 31ms
+   ❯ structured execution entry points (2)
+     × offers a saved Note and refuses unsaved editor bytes 23ms
+     × reuses the exact confirmed Handoff identity and instruction 4ms
+ ❯ apps/desktop/src/navigation/header-model.test.ts (5 tests | 5 failed) 38ms
+   ❯ post-EV11 primary chrome hierarchy (5)
+     × keeps a raw workspace path out of the primary header while retaining semantic context 25ms
+     × labels the usage primary surface 3ms
+     × labels the github primary surface 2ms
+     × labels the integrations primary surface 2ms
+     × labels the library primary surface 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/desktop/src/appearance/StatusLabel.test.tsx > StatusLabel > retains the Canvas operational tone for ACTIVE
+AssertionError: expected '<span class="ui-status" data-tone="ru…' to contain 'active'
+
+Expected: "active"
+Received: "<span class="ui-status" data-tone="running"><span class="ui-status__mark" aria-hidden="true"></span>ativo</span>"
+
+ ❯ apps/desktop/src/appearance/StatusLabel.test.tsx:16:20
+     14|     const markup = renderToStaticMarkup(<StatusLabel value={value} />)
+     15|     expect(markup).toContain(`data-tone="${tone}"`)
+     16|     expect(markup).toContain(value.toLowerCase())
+       |                    ^
+     17|     expect(markup).toContain('ui-status__mark')
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  apps/desktop/src/appearance/StatusLabel.test.tsx > StatusLabel > retains the Canvas operational tone for STARTING
+AssertionError: expected '<span class="ui-status" data-tone="wa…' to contain 'starting'
+
+Expected: "starting"
+Received: "<span class="ui-status" data-tone="waiting"><span class="ui-status__mark" aria-hidden="true"></span>iniciando</span>"
+
+ ❯ apps/desktop/src/appearance/StatusLabel.test.tsx:16:20
+     14|     const markup = renderToStaticMarkup(<StatusLabel value={value} />)
+     15|     expect(markup).toContain(`data-tone="${tone}"`)
+     16|     expect(markup).toContain(value.toLowerCase())
+       |                    ^
+     17|     expect(markup).toContain('ui-status__mark')
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  apps/desktop/src/appearance/StatusLabel.test.tsx > StatusLabel > retains the Canvas operational tone for STOPPING
+AssertionError: expected '<span class="ui-status" data-tone="wa…' to contain 'stopping'
+
+Expected: "stopping"
+Received: "<span class="ui-status" data-tone="waiting"><span class="ui-status__mark" aria-hidden="true"></span>parando</span>"
+
+ ❯ apps/desktop/src/appearance/StatusLabel.test.tsx:16:20
+     14|     const markup = renderToStaticMarkup(<StatusLabel value={value} />)
+     15|     expect(markup).toContain(`data-tone="${tone}"`)
+     16|     expect(markup).toContain(value.toLowerCase())
+       |                    ^
+     17|     expect(markup).toContain('ui-status__mark')
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  apps/desktop/src/appearance/StatusLabel.test.tsx > StatusLabel > retains the Canvas operational tone for CREATED
+AssertionError: expected '<span class="ui-status" data-tone="wa…' to contain 'created'
+
+Expected: "created"
+Received: "<span class="ui-status" data-tone="waiting"><span class="ui-status__mark" aria-hidden="true"></span>criado</span>"
+
+ ❯ apps/desktop/src/appearance/StatusLabel.test.tsx:16:20
+     14|     const markup = renderToStaticMarkup(<StatusLabel value={value} />)
+     15|     expect(markup).toContain(`data-tone="${tone}"`)
+     16|     expect(markup).toContain(value.toLowerCase())
+       |                    ^
+     17|     expect(markup).toContain('ui-status__mark')
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  apps/desktop/src/execution/execution-entry.test.ts > structured execution entry points > offers a saved Note and refuses unsaved editor bytes
+AssertionError: expected { Object (source, instruction, ...) } to deeply equal { Object (source, instruction, ...) }
+
+- Expected
++ Received
+
+  {
+    "instruction": "Execute the saved Note context.",
+-   "label": "Saved Note",
++   "label": "Nota salva",
+    "source": {
+      "id": "note-1",
+      "kind": "NOTE",
+    },
+  }
+
+ ❯ apps/desktop/src/execution/execution-entry.test.ts:11:53
+      9| describe('structured execution entry points', () => {
+     10|   it('offers a saved Note and refuses unsaved editor bytes', () => {
+     11|     expect(noteExecutionEntry(note, note.markdown)).toEqual({ source: …
+       |                                                     ^
+     12|     expect(noteExecutionEntry(note, `${note.markdown}\nunsaved`)).toBe…
+     13|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  apps/desktop/src/execution/execution-entry.test.ts > structured execution entry points > reuses the exact confirmed Handoff identity and instruction
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+    "instruction": "Review exact captured context",
+-   "label": "Confirmed Handoff",
++   "label": "Handoff confirmado",
+    "source": {
+      "id": "handoff-1",
+      "kind": "HANDOFF",
+    },
+  }
+
+ ❯ apps/desktop/src/execution/execution-entry.test.ts:16:44
+     14|
+     15|   it('reuses the exact confirmed Handoff identity and instruction', ()…
+     16|     expect(handoffExecutionEntry(handoff)).toEqual({ source: { kind: '…
+       |                                            ^
+     17|     expect(handoffExecutionEntry({ ...handoff, status: 'DRAFT' })).toB…
+     18|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  apps/desktop/src/execution/run-presentation.test.ts > structured Run presentation > keeps canonical state and exposes only deterministic available actions
+AssertionError: expected { status: 'COMPLETED', …(11) } to deeply equal ObjectContaining{…}
+
+- Expected
++ Received
+
+- ObjectContaining {
++ {
+    "actions": [
+      "VIEW_DIFF",
+      "OPEN_FILES",
+      "VIEW_LOG",
+    ],
+    "active": false,
+    "duration": "1.3 s",
+    "executor": "Claude Code",
++   "failureKind": null,
++   "headline": "Claude Code concluiu",
++   "metric": "1.3 s · 1 arquivo alterado",
+    "model": "sonnet",
+    "profile": "Deep Work",
++   "reason": null,
+    "status": "COMPLETED",
+-   "statusLabel": "Completed",
++   "statusLabel": "Concluído",
+  }
+
+ ❯ apps/desktop/src/execution/run-presentation.test.ts:67:63
+     65|     } satisfies StructuredRunDetail
+     66|
+     67|     expect(runPresentation(detail, Date.parse(now) + 10_000)).toEqual(…
+       |                                                               ^
+     68|       status: 'COMPLETED', statusLabel: 'Completed', active: false, ex…
+     69|       actions: ['VIEW_DIFF', 'OPEN_FILES', 'VIEW_LOG'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  apps/desktop/src/execution/run-presentation.test.ts > structured Run presentation > derives primary hierarchy for RUNNING without fabricating a reason
+AssertionError: expected { status: 'RUNNING', …(11) } to deeply equal ObjectContaining{…}
+
+- Expected
++ Received
+
+- ObjectContaining {
++ {
++   "actions": [
++     "OPEN_TERMINAL",
++     "VIEW_LOG",
++     "STOP",
++   ],
++   "active": true,
++   "duration": "10.0 s",
++   "executor": "Codex",
+    "failureKind": null,
+-   "headline": "Codex running",
+-   "metric": "Running · 10.0 s",
++   "headline": "Codex em execução",
++   "metric": "Em execução · 10.0 s",
++   "model": "Padrão do provedor",
++   "profile": "Default",
+    "reason": null,
++   "status": "RUNNING",
++   "statusLabel": "Em execução",
+  }
+
+ ❯ apps/desktop/src/execution/run-presentation.test.ts:99:61
+     97|     } satisfies StructuredRunDetail
+     98|
+     99|     expect(runPresentation(base, Date.parse(now) + 10_000)).toEqual(ex…
+       |                                                             ^
+    100|       headline: fixture.headline, reason: fixture.reason, metric: fixt…
+    101|     }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  apps/desktop/src/execution/run-presentation.test.ts > structured Run presentation > derives primary hierarchy for COMPLETED without fabricating a reason
+AssertionError: expected { status: 'COMPLETED', …(11) } to deeply equal ObjectContaining{…}
+
+- Expected
++ Received
+
+- ObjectContaining {
++ {
++   "actions": [
++     "OPEN_TERMINAL",
++     "VIEW_LOG",
++   ],
++   "active": false,
++   "duration": "1.3 s",
++   "executor": "Codex",
+    "failureKind": null,
+-   "headline": "Codex finished",
+-   "metric": "1.3 s · 1 file changed",
++   "headline": "Codex concluiu",
++   "metric": "1.3 s · 1 arquivo alterado",
++   "model": "Padrão do provedor",
++   "profile": "Default",
+    "reason": null,
++   "status": "COMPLETED",
++   "statusLabel": "Concluído",
+  }
+
+ ❯ apps/desktop/src/execution/run-presentation.test.ts:99:61
+     97|     } satisfies StructuredRunDetail
+     98|
+     99|     expect(runPresentation(base, Date.parse(now) + 10_000)).toEqual(ex…
+       |                                                             ^
+    100|       headline: fixture.headline, reason: fixture.reason, metric: fixt…
+    101|     }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  apps/desktop/src/execution/run-presentation.test.ts > structured Run presentation > derives primary hierarchy for FAILED without fabricating a reason
+AssertionError: expected { status: 'FAILED', …(11) } to deeply equal ObjectContaining{…}
+
+- Expected
++ Received
+
+- ObjectContaining {
++ {
++   "actions": [
++     "OPEN_TERMINAL",
++     "VIEW_LOG",
++   ],
++   "active": false,
++   "duration": "2.5 s",
++   "executor": "Codex",
+    "failureKind": "EXIT_CODE",
+-   "headline": "Codex failed",
+-   "metric": "2.5 s · 0 files changed",
+-   "reason": "Process exited with code 7",
++   "headline": "Codex falhou",
++   "metric": "2.5 s · 0 arquivo alterado",
++   "model": "Padrão do provedor",
++   "profile": "Default",
++   "reason": "O processo terminou com código 7",
++   "status": "FAILED",
++   "statusLabel": "Falhou",
+  }
+
+ ❯ apps/desktop/src/execution/run-presentation.test.ts:99:61
+     97|     } satisfies StructuredRunDetail
+     98|
+     99|     expect(runPresentation(base, Date.parse(now) + 10_000)).toEqual(ex…
+       |                                                             ^
+    100|       headline: fixture.headline, reason: fixture.reason, metric: fixt…
+    101|     }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  apps/desktop/src/execution/run-presentation.test.ts > structured Run presentation > derives primary hierarchy for FAILED without fabricating a reason
+AssertionError: expected { status: 'FAILED', …(11) } to deeply equal ObjectContaining{…}
+
+- Expected
++ Received
+
+- ObjectContaining {
++ {
++   "actions": [
++     "OPEN_TERMINAL",
++     "VIEW_LOG",
++   ],
++   "active": false,
++   "duration": "2.5 s",
++   "executor": "Codex",
+    "failureKind": "UNKNOWN",
+-   "headline": "Codex failed",
+-   "metric": "2.5 s · 0 files changed",
+-   "reason": "Execution failed",
++   "headline": "Codex falhou",
++   "metric": "2.5 s · 0 arquivo alterado",
++   "model": "Padrão do provedor",
++   "profile": "Default",
++   "reason": "A execução falhou",
++   "status": "FAILED",
++   "statusLabel": "Falhou",
+  }
+
+ ❯ apps/desktop/src/execution/run-presentation.test.ts:99:61
+     97|     } satisfies StructuredRunDetail
+     98|
+     99|     expect(runPresentation(base, Date.parse(now) + 10_000)).toEqual(ex…
+       |                                                             ^
+    100|       headline: fixture.headline, reason: fixture.reason, metric: fixt…
+    101|     }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  apps/desktop/src/execution/run-presentation.test.ts > structured Run presentation > derives primary hierarchy for FAILED without fabricating a reason
+AssertionError: expected { status: 'FAILED', …(11) } to deeply equal ObjectContaining{…}
+
+- Expected
++ Received
+
+- ObjectContaining {
++ {
++   "actions": [
++     "OPEN_TERMINAL",
++     "VIEW_LOG",
++   ],
++   "active": false,
++   "duration": "2.5 s",
++   "executor": "Codex",
+    "failureKind": "DETERMINISTIC",
+-   "headline": "Codex failed",
+-   "metric": "2.5 s · 0 files changed",
++   "headline": "Codex falhou",
++   "metric": "2.5 s · 0 arquivo alterado",
++   "model": "Padrão do provedor",
++   "profile": "Default",
+    "reason": "Adapter timed out after 60 seconds",
++   "status": "FAILED",
++   "statusLabel": "Falhou",
+  }
+
+ ❯ apps/desktop/src/execution/run-presentation.test.ts:99:61
+     97|     } satisfies StructuredRunDetail
+     98|
+     99|     expect(runPresentation(base, Date.parse(now) + 10_000)).toEqual(ex…
+       |                                                             ^
+    100|       headline: fixture.headline, reason: fixture.reason, metric: fixt…
+    101|     }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  apps/desktop/src/execution/run-presentation.test.ts > structured Run presentation > derives primary hierarchy for INTERRUPTED without fabricating a reason
+AssertionError: expected { status: 'INTERRUPTED', …(11) } to deeply equal ObjectContaining{…}
+
+- Expected
++ Received
+
+- ObjectContaining {
++ {
++   "actions": [
++     "OPEN_TERMINAL",
++     "VIEW_LOG",
++   ],
++   "active": false,
++   "duration": "0.5 s",
++   "executor": "Codex",
+    "failureKind": "INTERRUPTED",
+-   "headline": "Codex interrupted",
+-   "metric": "0.5 s · 0 files changed",
+-   "reason": "Execution interrupted",
++   "headline": "Codex foi interrompido",
++   "metric": "0.5 s · 0 arquivo alterado",
++   "model": "Padrão do provedor",
++   "profile": "Default",
++   "reason": "Execução interrompida",
++   "status": "INTERRUPTED",
++   "statusLabel": "Interrompido",
+  }
+
+ ❯ apps/desktop/src/execution/run-presentation.test.ts:99:61
+     97|     } satisfies StructuredRunDetail
+     98|
+     99|     expect(runPresentation(base, Date.parse(now) + 10_000)).toEqual(ex…
+       |                                                             ^
+    100|       headline: fixture.headline, reason: fixture.reason, metric: fixt…
+    101|     }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  apps/desktop/src/navigation/command-registry.test.ts > single command foundation > finds the structured AI CLI Run without presenting Terminal as an executor
+AssertionError: expected undefined to be 'execution.run' // Object.is equality
+
+- Expected:
+"execution.run"
+
++ Received:
+undefined
+
+ ❯ apps/desktop/src/navigation/command-registry.test.ts:9:52
+      7|     let opened = false
+      8|     const registry = new CommandRegistry([structuredRunCommand(() => t…
+      9|     expect(registry.search('execute with')[0]?.id).toBe('execution.run…
+       |                                                    ^
+     10|     expect(registry.search('claude')[0]?.id).toBe('execution.run')
+     11|     await registry.execute('execution.run')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  apps/desktop/src/navigation/header-model.test.ts > post-EV11 primary chrome hierarchy > keeps a raw workspace path out of the primary header while retaining semantic context
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "eyebrow": "Local project · Review session",
++   "eyebrow": "Projeto local · Review session",
+    "title": "Nodus",
+  }
+
+ ❯ apps/desktop/src/navigation/header-model.test.ts:7:133
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  apps/desktop/src/navigation/header-model.test.ts > post-EV11 primary chrome hierarchy > labels the usage primary surface
+AssertionError: expected { eyebrow: 'Geral', title: 'Uso' } to deeply equal { eyebrow: 'General', title: 'Usage' }
+
+- Expected
++ Received
+
+  {
+-   "eyebrow": "General",
+-   "title": "Usage",
++   "eyebrow": "Geral",
++   "title": "Uso",
+  }
+
+ ❯ apps/desktop/src/navigation/header-model.test.ts:16:45
+     14|     ['library', 'Library'],
+     15|   ] as const)('labels the %s primary surface', (view, title) => {
+     16|     expect(primaryHeader(view, null, null)).toEqual({ eyebrow: 'Genera…
+       |                                             ^
+     17|   })
+     18| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  apps/desktop/src/navigation/header-model.test.ts > post-EV11 primary chrome hierarchy > labels the github primary surface
+AssertionError: expected { eyebrow: 'Geral', title: 'GitHub' } to deeply equal { eyebrow: 'General', title: 'GitHub' }
+
+- Expected
++ Received
+
+  {
+-   "eyebrow": "General",
++   "eyebrow": "Geral",
+    "title": "GitHub",
+  }
+
+ ❯ apps/desktop/src/navigation/header-model.test.ts:16:45
+     14|     ['library', 'Library'],
+     15|   ] as const)('labels the %s primary surface', (view, title) => {
+     16|     expect(primaryHeader(view, null, null)).toEqual({ eyebrow: 'Genera…
+       |                                             ^
+     17|   })
+     18| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  apps/desktop/src/navigation/header-model.test.ts > post-EV11 primary chrome hierarchy > labels the integrations primary surface
+AssertionError: expected { eyebrow: 'Geral', title: 'Conexões' } to deeply equal { eyebrow: 'General', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "eyebrow": "General",
+-   "title": "Connections",
++   "eyebrow": "Geral",
++   "title": "Conexões",
+  }
+
+ ❯ apps/desktop/src/navigation/header-model.test.ts:16:45
+     14|     ['library', 'Library'],
+     15|   ] as const)('labels the %s primary surface', (view, title) => {
+     16|     expect(primaryHeader(view, null, null)).toEqual({ eyebrow: 'Genera…
+       |                                             ^
+     17|   })
+     18| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  apps/desktop/src/navigation/header-model.test.ts > post-EV11 primary chrome hierarchy > labels the library primary surface
+AssertionError: expected { eyebrow: 'Geral', …(1) } to deeply equal { Object (eyebrow, title) }
+
+- Expected
++ Received
+
+  {
+-   "eyebrow": "General",
+-   "title": "Library",
++   "eyebrow": "Geral",
++   "title": "Biblioteca",
+  }
+
+ ❯ apps/desktop/src/navigation/header-model.test.ts:16:45
+     14|     ['library', 'Library'],
+     15|   ] as const)('labels the %s primary surface', (view, title) => {
+     16|     expect(primaryHeader(view, null, null)).toEqual({ eyebrow: 'Genera…
+       |                                             ^
+     17|   })
+     18| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+ FAIL  apps/desktop/src/notifications/notification-model.test.ts > EV10 notification UI model > routes deleted or old entities to truthful project history and rejects an unavailable project
+AssertionError: expected { kind: 'UNAVAILABLE', …(1) } to deeply equal { kind: 'UNAVAILABLE', …(1) }
+
+- Expected
++ Received
+
+  {
+    "kind": "UNAVAILABLE",
+-   "reason": "Project is not available in navigation.",
++   "reason": "O projeto não está disponível na navegação.",
+  }
+
+ ❯ apps/desktop/src/notifications/notification-model.test.ts:28:202
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯
+
+
+ Test Files  6 failed | 125 passed | 3 skipped (134)
+      Tests  20 failed | 512 passed | 3 skipped (535)
+   Start at  20:51:12
+   Duration  77.89s (import 67%, tests 28%, transform 4%, worker 1%)
+
+     Import  280 modules were evaluated 627 times · 77.67s total, 67% of tracked time
+             ~18.21s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

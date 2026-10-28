@@ -1,0 +1,275 @@
+{
+  "status": "PASS",
+  "checks": 39,
+  "pass": 39,
+  "fail": 0,
+  "lanes": [
+    {
+      "name": "human-and-policies",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "Fresh database defaults Off and creating Conversation does not archive",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native History empty state and navigation",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Human workflow external ChatGPT launch preserves external auth ownership",
+          "status": "PASS",
+          "actual": "Actual OS dispatch; no provider DOM read"
+        },
+        {
+          "name": "Human-provided response explicitly captured locally with exact canonical hash",
+          "status": "PASS",
+          "actual": {
+            "contentLength": 2063,
+            "contentHash": "521ddd685c1357d627b53963c40f1485a3da9e8547bc86ed78f5b86c9f4bbd0a",
+            "contentCommitted": false
+          }
+        },
+        {
+          "name": "Human workflow restart and History find exact immutable captured response",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Human workflow subset Source and local Handoff Preview preserve archive unchanged",
+          "status": "PASS",
+          "actual": {
+            "selectionRange": {
+              "start": 466,
+              "end": 1273
+            },
+            "sourceKind": "CHATGPT_WEB",
+            "remoteSessionId": null
+          }
+        },
+        {
+          "name": "Human workflow truthful new context continuation without official resume",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Explicit manual paste import preserves Markdown/code/Unicode/Windows canonical lines",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native deterministic content search and pin",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native source/provider filters; project selector exercised in final-smoke",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Second local workflow selection and deterministic new continuation context",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native Off eligible Source event does not archive",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native Ask prompt decline leaves no archive",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native Ask explicit accept finalizes one transcript",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native Always captures eligible local action only",
+          "status": "PASS",
+          "actual": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "quality",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "Native policy UI revokes Always globally",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Second actual local Conversation archive survives restart",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native chooser-owned bounded Markdown file import provenance",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "100-entry synthetic setup via bounded local IPC and paginated summaries",
+          "status": "PASS",
+          "actual": {
+            "seedMilliseconds": 225,
+            "count": 100
+          }
+        },
+        {
+          "name": "Native dense browse renders bounded 30 rows and chronological pagination",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native large transcript on-demand full content and local search",
+          "status": "PASS",
+          "actual": {
+            "length": 564027,
+            "scrollHeight": 234075,
+            "clientHeight": 440,
+            "searchMilliseconds": 48,
+            "openMilliseconds": 464,
+            "notFormalBenchmark": true
+          }
+        },
+        {
+          "name": "Native bounded large subset Source/Handoff and unchanged archive",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native keyboard search/order and entry opening",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native History GRAPHITE theme",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native History TRUE_BLACK theme",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native narrow/125 percent zoom/reduced motion pointer opening and hidden Inspector suspended",
+          "status": "PASS",
+          "actual": {
+            "width": 769,
+            "height": 624,
+            "reducedMotion": true,
+            "historyInert": false
+          }
+        },
+        {
+          "name": "Native unzoomed supported minimum-width pointer entry opening",
+          "status": "PASS",
+          "actual": {
+            "width": 962,
+            "height": 780
+          }
+        },
+        {
+          "name": "Capture policy persisted across navigation and revoked eligible capture",
+          "status": "PASS",
+          "actual": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "recovery",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "Native abrupt exit after durable capture/WAL recovery preserves exactly one finalized record",
+          "status": "PASS",
+          "actual": {
+            "hash": "bd782559547e4e8a12e1fee32f6f293d9e168be903e821f20a2aaa089e66fbf8",
+            "noDuplicateOnRetry": true
+          }
+        },
+        {
+          "name": "Native abrupt close with staged import leaves no phantom archived entry",
+          "status": "PASS",
+          "actual": "Editor staged; Save not confirmed. Separate SQLite pending-write kill tested below."
+        },
+        {
+          "name": "Killed isolated SQLite writer before COMMIT rolls back WAL without phantom record",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native duplicate Source derivation fails visibly without changing archive",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native invalid import visible refusal leaves durable archive unchanged",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native corrupt archive blocks Source/continuation while existing Handoff snapshot remains immutable",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native missing referenced archive never silently compiles and historical Handoff survives",
+          "status": "PASS",
+          "actual": true
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "name": "final-smoke",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "Command discovery, global Ask setting and Escape close",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Ask keyboard Tab, reverse Tab, Escape decline and focus return",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native project filter and truthful portability disclosure",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Latest compiled archive Source and continuation retain exact range and capture provenance",
+          "status": "PASS",
+          "actual": {
+            "archiveHash": "f08a3219574ddbe9bddfff2b2ab901cb3a1f30a6c4444d274a5894b49ac0798b",
+            "type": "CAPTURED_TRANSCRIPT_SELECTION",
+            "range": {
+              "end": 12,
+              "endExclusive": true,
+              "start": 1,
+              "unit": "UTF16_CODE_UNITS"
+            },
+            "remoteSessionId": null
+          }
+        }
+      ],
+      "pageErrors": []
+    }
+  ],
+  "privacy": "Human transcript text and local archive databases excluded. Only human hash/length recorded.",
+  "fixture": "Isolated validation build, user-data profiles and fixture workspaces. Seed data via trusted IPC is setup, not 100 manual actions."
+}

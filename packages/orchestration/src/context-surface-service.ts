@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto'
+import { execFile } from 'node:child_process'
 import { lstat, mkdir, open, readFile, readdir, realpath, stat, writeFile } from 'node:fs/promises'
 import { extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
+import { promisify } from 'node:util'
 
 import type {
   Diagram,
@@ -20,6 +22,23 @@ import type {
 import type { EventBus } from '@nodus/events'
 
 import type { ContextSelection } from './context-service.js'
+import { redactContextContent } from './source-service.js'
+
+export interface WorkspaceFileView {
+  readonly path: string
+  readonly status: 'TEXT' | 'BINARY' | 'TOO_LARGE' | 'UNAVAILABLE'
+  readonly byteSize: number | null
+  readonly text: string | null
+  readonly reason: string | null
+  readonly redactions: number
+}
+export interface WorkspaceFileDiff {
+  readonly path: string
+  readonly status: 'AVAILABLE' | 'UNAVAILABLE'
+  readonly text: string | null
+  readonly reason: string | null
+}
+const executeFile = promisify(execFile)
 
 interface ProjectStore { get(id: string): Project | null }
 interface NodeStore { get(id: string): Node | null }
@@ -41,7 +60,7 @@ interface DiagramStore {
 }
 interface WorkspaceGitObserver { statuses(cwd: string): Promise<ReadonlyMap<string, WorkspaceGitStatus> | null> }
 
-const excludedDirectories = new Set(['.git', '.data', 'coverage', 'dist', 'dist-electron', 'node_modules'])
+const excludedDirectories = new Set(['.git', '.data', '.tmp', 'coverage', 'dist', 'dist-electron', 'node_modules'])
 const compareIds = (left: { readonly id: string }, right: { readonly id: string }) => left.id < right.id ? -1 : left.id > right.id ? 1 : 0
 const diagramMimeTypes = new Map<string, DiagramAssetReference['mimeType']>([
   ['.png', 'image/png'], ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'], ['.webp', 'image/webp'], ['.gif', 'image/gif'],
@@ -104,10 +123,17 @@ export class ContextSurfaceService {
     this.clock = dependencies.clock ?? (() => new Date().toISOString())
   }
 
-  async filesSnapshot(projectId: string, nodeId: string): Promise<readonly WorkspaceEntry[]> {
+  async filesSnapshot(projectId: string, nodeId: string, directoryPath?: string): Promise<readonly WorkspaceEntry[]> {
     const { project } = this.requireNode(projectId, nodeId, 'FILES')
     const root = await realpath(project.workspacePath)
-    const selected = new Set(this.dependencies.selections.list(projectId, nodeId).map((item) => item.path))
+    let directoryRoot = root
+    if (directoryPath) {
+      this.assertRelativePath(directoryPath)
+      directoryRoot = await realpath(resolve(root, ...directoryPath.split('/')))
+      const normalize = (value: string) => process.platform === 'win32' ? value.toLowerCase() : value
+      if (!normalize(directoryRoot).startsWith(`${normalize(root)}${sep}`) || !(await stat(directoryRoot)).isDirectory()) throw new Error('Browse folder must be inside the project workspace')
+    }
+    const selected = new Set(this.dependencies.selections.list(projectId, nodeId).map((item) => item.path).filter(path => !directoryPath || path.startsWith(`${directoryPath}/`)))
     const statuses = await this.dependencies.git.statuses(root)
     const visibleFiles = new Set<string>()
     let count = 0
@@ -139,7 +165,7 @@ export class ContextSurfaceService {
       }
       return entries
     }
-    const entries = await walk(root, 0)
+    const entries = await walk(directoryRoot, 0)
     // Never strand a persisted selection after its source was removed, renamed, or excluded.
     for (const path of selected) {
       if (!visibleFiles.has(path)) entries.push({
@@ -170,6 +196,43 @@ export class ContextSurfaceService {
       payload: { projectId: input.projectId, nodeId: input.nodeId, path: input.path, selected: input.selected },
     })
     return this.dependencies.selections.list(input.projectId, input.nodeId)
+  }
+
+  /** Read-only and independent of Source inclusion. A bounded read also handles growth after stat. */
+  async viewFile(projectId: string, nodeId: string, path: string): Promise<WorkspaceFileView> {
+    this.requireNode(projectId, nodeId, 'FILES')
+    this.assertRelativePath(path)
+    const unavailable = (reason: string): WorkspaceFileView => ({ path, status: 'UNAVAILABLE', byteSize: null, text: null, reason, redactions: 0 })
+    try {
+      const target = await this.safeFile(projectId, path)
+      const file = await open(target, 'r')
+      try {
+        const info = await file.stat()
+        if (info.size > 2_000_000) return { path, status: 'TOO_LARGE', byteSize: info.size, text: null, reason: 'File exceeds the 2 MB text limit. Provide a smaller explicit excerpt as captured context.', redactions: 0 }
+        const buffer = Buffer.alloc(2_000_001)
+        const { bytesRead } = await file.read(buffer, 0, buffer.length, 0)
+        if (bytesRead > 2_000_000) return { path, status: 'TOO_LARGE', byteSize: bytesRead, text: null, reason: 'File grew beyond the 2 MB viewer limit.', redactions: 0 }
+        let text: string
+        try { text = new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, bytesRead)); if (text.includes('\0')) throw new Error('Binary') }
+        catch { return { path, status: 'BINARY', byteSize: bytesRead, text: null, reason: 'Binary or unsupported encoding. Only UTF-8 text/code is displayed; no automatic conversion or execution.', redactions: 0 } }
+        const redacted = redactContextContent(text)
+        return { path, status: 'TEXT', byteSize: bytesRead, text: redacted.content, reason: null, redactions: redacted.redactions }
+      } finally { await file.close() }
+    } catch (error) { return unavailable(error instanceof Error ? error.message : 'Workspace file unavailable') }
+  }
+
+  async fileDiff(projectId: string, nodeId: string, path: string): Promise<WorkspaceFileDiff> {
+    const { project } = this.requireNode(projectId, nodeId, 'FILES')
+    const view = await this.viewFile(projectId, nodeId, path)
+    if (view.status !== 'TEXT') return { path, status: 'UNAVAILABLE', text: null, reason: view.reason }
+    try {
+      const options = { cwd: project.workspacePath, encoding: 'utf8' as const, timeout: 5_000, maxBuffer: 1_000_000, windowsHide: true }
+      const common = ['--literal-pathspecs', 'diff', '--no-ext-diff', '--no-textconv', '--no-color', '--relative']
+      const staged = await executeFile('git', [...common, '--cached', '--', path], options)
+      const working = await executeFile('git', [...common, '--', path], options)
+      const text = [staged.stdout ? `STAGED\n${staged.stdout}` : '', working.stdout ? `WORKING TREE\n${working.stdout}` : ''].filter(Boolean).join('\n')
+      return { path, status: 'AVAILABLE', text: redactContextContent(text).content, reason: text ? null : 'No tracked staged or working-tree diff. Untracked files have no Git baseline.' }
+    } catch { return { path, status: 'UNAVAILABLE', text: null, reason: 'Git diff unavailable, timed out, or exceeded the 1 MB output limit. No partial diff was included.' } }
   }
 
   async fileContext(projectId: string, nodeId: string, firstOrdinal = 0): Promise<ContextSelection[]> {

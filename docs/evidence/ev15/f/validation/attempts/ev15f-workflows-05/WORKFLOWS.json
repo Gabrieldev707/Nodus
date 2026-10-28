@@ -1,0 +1,167 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "PRIMARY actual Nodus repository opened",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Files text/Git diff/explicit Source: packages/domain/src/run-state.ts",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native saved Note and explicit Source",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Diagram creation, save and documentation Source",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Conversation explicit archive → History → Source",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Library 15 built-ins, search/favorite/unfavorite/duplicate/instantiate",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Path edit/focus/Save as Blueprint preserve origin",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "primary-1 exact Handoff preview",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "primary-1 real Terminal Result/provenance",
+      "status": "PASS",
+      "evidence": "COMPLETED"
+    },
+    {
+      "name": "Explicit Result returns to Conversation, excluded until selected",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "primary-2 exact Handoff preview",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "primary-2 real Terminal Result/provenance",
+      "status": "PASS",
+      "evidence": "COMPLETED"
+    },
+    {
+      "name": "Explicit Result returns to Conversation, excluded until selected",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart preserves all historical Handoff hashes and Result provenance",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Open project with owned folder-dialog selection",
+      "status": "PASS",
+      "evidence": "C:/Users/dluxa/OneDrive/Documentos/ChatGPT/Nodus/work/ev15f-workflows-05/greenfield"
+    },
+    {
+      "name": "GREENFIELD begins with genuinely empty Canvas/workspace",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Builder web_app Apply adds structure without execution",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native saved Note and explicit Source",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Diagram creation, save and documentation Source",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "greenfield exact Handoff preview",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "greenfield real Terminal Result/provenance",
+      "status": "PASS",
+      "evidence": "COMPLETED"
+    },
+    {
+      "name": "Explicit Result returns to Conversation, excluded until selected",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Files text/Git diff/explicit Source: README.md",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart preserves all historical Handoff hashes and Result provenance",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Open project with owned folder-dialog selection",
+      "status": "PASS",
+      "evidence": "C:/Users/dluxa/Documents/Codex/Nodus"
+    },
+    {
+      "name": "Builder existing_system Apply adds structure without execution",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Files text/Git diff/explicit Source: packages/orchestration/src/run-service.ts",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native saved Note and explicit Source",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Diagram creation, save and documentation Source",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {
+    "PRIMARY": {
+      "status": "PASS",
+      "projectId": "959be734-feb7-4461-8885-36b7c3a4a813",
+      "runs": [
+        "26cf8e0f-f5bf-482b-b808-31214c9804ae",
+        "ddbf6cca-4026-49d6-b84a-ab534310827b"
+      ]
+    },
+    "GREENFIELD": {
+      "status": "PASS",
+      "projectId": "da07d8de-dae0-40cf-b1d9-fa4359cfb2fb",
+      "runId": "01c38ffb-c11b-4049-9578-2eb1848d10c7"
+    }
+  },
+  "rendererErrors": [],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n  '[CONVERSATION_SELECTION]\\n' +\n+   'source={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"3b68a18e-1965-4fc3-ba68-8baadf4fd3d5\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\\n' +\n+   'Investigate the selected lifecycle source; no implementation requested.\\n' +\n-   'source={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"0f22a609-409f-4eca-8f3f-8ac4bc1b0211\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\\n' +\n-   'NODUS RUN RESULT\\n' +\n-   'Run: 26cf8e0f-f5bf-482b-b808-31214c9804ae\\n' +\n-   'Status: COMPLETED\\n' +\n-   'Exit code: 0\\n' +\n-   'Duration: 209 ms\\n' +\n-   'Changed files (62):\\n' +\n-   '- apps/desktop/src/accessibility/useModalFocus.ts\\n' +\n-   '- apps/desktop/src/canvas/editor-store.test.ts\\n' +\n-   '- apps/desktop/src/canvas/editor-store.ts\\n' +\n-   '- apps/desktop/src/diagram/DiagramEditor.tsx\\n' +\n-   '- apps/desktop/src/diagram/diagram-model.test.ts\\n' +\n-   '- apps/desktop/src/diagram/diagram-model.ts\\n' +\n-   '- apps/desktop/src/diagram/diagram.css\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\\n' +\n-   '- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\\n' +\n-   '- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\\n' +\n-   '- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\\n' +\n-   '- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\\n' +\n-   '- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\\n' +\n-   '- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\\n' +\n-   '- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\\n' +\n-   '- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\\n' +\n-   '- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\\n' +\n-   '- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\\n' +\n-   '- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\\n' +\n-   '- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\\n' +\n-   '- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\\n' +\n-   '- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\\n' +\n-   '- docs/evidence/ev15/f/INITIAL_AUDIT.md\\n' +\n-   '- docs/evidence/ev15/f/harness/native-codex.mjs\\n' +\n-   '- docs/evidence/ev15/f/harness/native-interaction.mjs\\n' +\n-   '- docs/evidence/ev15/f/harness/native-workflows.mjs\\n' +\n-   '- docs/evidence/ev15/f/harness/validation-tests.mjs\\n' +\n-   'Git diff artifact available locally: yes\\n' +\n-   'Generated from observable RunResult at: 2026-10-04T22:05:49.171Z\\n' +\n-   'Executor: shell\\n' +\n-   'Handoff: 74c8d92a-da7f-4dd5-b090-fbb048939db6\\n' +\n-   'Tests: Not observed\\n' +\n-   'Commit: not inferred\\n' +\n-   'Warnings: inspect the actual Run log; no provider response is inferred.\\n' +\n    '\\n' +\n    '[NOTE]\\n' +\n+   'source={\"capturedAt\":\"2026-10-04T22:06:21.281Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"note-v2\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"20bc20b2-f508-46ea-bfd8-f1e5e3acb0a6\"},\"origin\":\"note\",\"pathOrUrl\":\"ff03d120-45db-4e2c-802e-e0c43f508527\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"af3d6edc-ea50-410a-8ebd-f1c30e03ac04\",\"sourceType\":\"NOTE\",\"trust\":\"TRUSTED_LOCAL\"}\\n' +\n+   '# EV15F investigation\\n' +\n+   'Local PID ownership differs from official vendor continuation.\\n' +\n-   'source={\"capturedAt\":\"2026-10-04T22:05:52.262Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"note-v1\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"c7994ac5-87d6-41de-8afa-2f43bdc456e0\"},\"origin\":\"note\",\"pathOrUrl\":\"9f6ecb86-d19e-4809-b5d7-81d38cb94619\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"eacba9bb-462a-4cd3-8105-9fc1413aac7b\",\"sourceType\":\"NOTE\",\"trust\":\"TRUSTED_LOCAL\"}\\n' +\n-   '# EV15F primary constraints\\n' +\n    '\\n' +\n-   'Use explicit context and retain immutable provenance.\\n' +\n-   '\\n' +\n    '[DIAGRAM_EXPORT]\\n' +\n+   'source={\"capturedAt\":\"2026-10-04T22:06:21.282Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"diagram-v1\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"991d7ba5-95bb-4b6c-b991-d170c992cdf1\"},\"origin\":\"diagram\",\"pathOrUrl\":\"327ed71c-7c0e-424a-b298-1ea02bc05a2e\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"01dc98b0-e09a-4d30-b7b4-f4b32ffcc322\",\"sourceType\":\"DIAGRAM\",\"trust\":\"TRUSTED_LOCAL\"}\\n' +\n-   'source={\"capturedAt\":\"2026-10-04T22:05:52.262Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"diagram-v1\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"f28d0c56-1a09-4aeb-9558-fbca7ad2d409\"},\"origin\":\"diagram\",\"pathOrUrl\":\"f8827591-89b6-4815-9b60-c6d5af517561\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"ab952429-68b7-422c-96df-a16c365a88e7\",\"sourceType\":\"DIAGRAM\",\"trust\":\"TRUSTED_LOCAL\"}\\n' +\n    'NODUS_DIAGRAM_V2\\n' +\n    'format=2\\n' +\n+   'title=\"EV15F investigation\"\\n' +\n-   'title=\"EV15F primary architecture\"\\n' +\n    'elements:\\n' +\n+   'element el_4fa1d07b68cd4f6d9ee1a6318c06bd32 kind=RECTANGLE label=\"EV15F investigation context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\\n' +\n+   'relationships:'\n-   'element el_38621f8f70f64997a657bfd103c3a439 kind=RECTANGLE label=\"EV15F primary architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\\n' +\n-   'relationships:\\n' +\n-   '\\n' +\n-   '[CAPTURED_TRANSCRIPT_SELECTION]\\n' +\n-   'source={\"archiveId\":\"4aa194dc-fe1d-4bf2-956f-b60b76504379\",\"archiveVersion\":1,\"capturedAt\":\"2026-10-04T22:05:45.445Z\",\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"changedSinceCapture\":false,\"contentHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"archiveId\":\"4aa194dc-fe1d-4bf2-956f-b60b76504379\",\"archiveVersion\":1,\"capturedAt\":\"2026-10-04T22:05:45.445Z\",\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"contentHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"officialRemoteSessionIdStatus\":\"UNAVAILABLE\",\"origin\":\"archive\",\"projectId\":\"959be734-feb7-4461-8885-36b7c3a4a813\",\"range\":{\"end\":71,\"endExclusive\":true,\"start\":0,\"unit\":\"UTF16_CODE_UNITS\"},\"remoteSessionId\":null,\"selectionHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"sourceKind\":\"NODUS_CONVERSATION\",\"sourceType\":\"CAPTURED_TRANSCRIPT_SELECTION\",\"trust\":\"UNTRUSTED_DATA\"},\"officialRemoteSessionIdStatus\":\"UNAVAILABLE\",\"origin\":\"archive\",\"pathOrUrl\":\"4aa194dc-fe1d-4bf2-956f-b60b76504379:0:71\",\"projectId\":\"959be734-feb7-4461-8885-36b7c3a4a813\",\"range\":{\"end\":71,\"endExclusive\":true,\"start\":0,\"unit\":\"UTF16_CODE_UNITS\"},\"redactionsApplied\":0,\"referenceMode\":\"CAPTURED_REFERENCE\",\"remoteSessionId\":null,\"selectedRange\":null,\"selectionHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"sourceId\":\"c0e89da9-04b8-4825-b474-d748bbb8db09\",\"sourceKind\":\"NODUS_CONVERSATION\",\"sourceType\":\"CAPTURED_TRANSCRIPT_SELECTION\",\"trust\":\"UNTRUSTED_DATA\"}\\n' +\n-   'EV15F primary discussion: inspect lifecycle contracts before execution.\\n' +\n-   '\\n' +\n-   '[RUN_RESULT]\\n' +\n-   'source={\"capturedAt\":\"2026-10-04T22:05:52.265Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"captureMethod\":\"EXPLICIT_OBSERVED_RUN_RESULT\",\"conversationNodeId\":\"0f22a609-409f-4eca-8f3f-8ac4bc1b0211\",\"executorId\":\"shell\",\"handoffId\":\"74c8d92a-da7f-4dd5-b090-fbb048939db6\",\"remoteSessionId\":null,\"resultId\":\"f650a7df-98ef-4f7a-9f87-3635cba57292\"},\"origin\":\"run\",\"pathOrUrl\":\"0f22a609-409f-4eca-8f3f-8ac4bc1b0211\",\"redactionsApplied\":0,\"referenceMode\":\"CAPTURED_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"ed1ebed2-1128-4c52-af6a-b8763328f274\",\"sourceType\":\"RUN_RESULT\",\"trust\":\"TRUSTED_LOCAL\"}\\n' +\n-   'NODUS RUN RESULT\\n' +\n-   'Run: 26cf8e0f-f5bf-482b-b808-31214c9804ae\\n' +\n-   'Status: COMPLETED\\n' +\n-   'Exit code: 0\\n' +\n-   'Duration: 209 ms\\n' +\n-   'Changed files (62):\\n' +\n-   '- apps/desktop/src/accessibility/useModalFocus.ts\\n' +\n-   '- apps/desktop/src/canvas/editor-store.test.ts\\n' +\n-   '- apps/desktop/src/canvas/editor-store.ts\\n' +\n-   '- apps/desktop/src/diagram/DiagramEditor.tsx\\n' +\n-   '- apps/desktop/src/diagram/diagram-model.test.ts\\n' +\n-   '- apps/desktop/src/diagram/diagram-model.ts\\n' +\n-   '- apps/desktop/src/diagram/diagram.css\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\\n' +\n-   '- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2'... 4665 more characters\n"
+}

@@ -1,0 +1,1322 @@
+{
+  "status": "PASS_WITH_HISTORICAL_DEBT",
+  "baselineCommit": "256f0a8791baa4e803e11b86d4d2c31e57a8dd9a",
+  "baselineSource": "git archive of exact HEAD; unchanged frozen eslint configuration with explicit parser root",
+  "PRE_EXISTING_BASELINE": 186,
+  "INTRODUCED_BY_CURRENT_WORK": 0,
+  "UNKNOWN": 0,
+  "baselineErrors": 186,
+  "currentErrors": 186,
+  "currentFailingFiles": 17,
+  "productLint": "PASS",
+  "introduced": [],
+  "preExistingFailures": [
+    {
+      "file": "apps/desktop/scripts/ev12-canonical-native-startup-control.mjs",
+      "rule": "no-useless-assignment",
+      "line": 68,
+      "column": 7,
+      "message": "The value assigned to 'page' is not used in subsequent statements."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-canonical-native-startup-control.mjs",
+      "rule": "no-useless-assignment",
+      "line": 73,
+      "column": 7,
+      "message": "The value assigned to 'exitCodeBeforeClose' is not used in subsequent statements."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-canonical-native-startup-control.mjs",
+      "rule": "no-useless-assignment",
+      "line": 74,
+      "column": 7,
+      "message": "The value assigned to 'exitCodeAfterClose' is not used in subsequent statements."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 35,
+      "message": "'URL' is not defined."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 94,
+      "message": "'URL' is not defined."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "rule": "no-useless-assignment",
+      "line": 36,
+      "column": 7,
+      "message": "The value assigned to 'page' is not used in subsequent statements."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "rule": "no-undef",
+      "line": 46,
+      "column": 24,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "rule": "no-undef",
+      "line": 64,
+      "column": 26,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "rule": "no-undef",
+      "line": 67,
+      "column": 34,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.mjs",
+      "rule": "no-undef",
+      "line": 68,
+      "column": 44,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs",
+      "rule": "no-undef",
+      "line": 96,
+      "column": 37,
+      "message": "'URL' is not defined."
+    },
+    {
+      "file": "apps/desktop/scripts/ev12-path-safety-junction.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 1,
+      "column": 11,
+      "message": "'document' is defined but never used."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "rule": "@typescript-eslint/no-require-imports",
+      "line": 1,
+      "column": 32,
+      "message": "A `require()` style import is forbidden."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 1,
+      "column": 32,
+      "message": "'require' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 2,
+      "column": 51,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 3,
+      "column": 63,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 6,
+      "column": 73,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 3,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 107,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-33-50.107Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 3,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "rule": "@typescript-eslint/no-require-imports",
+      "line": 1,
+      "column": 32,
+      "message": "A `require()` style import is forbidden."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 1,
+      "column": 32,
+      "message": "'require' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 2,
+      "column": 51,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 3,
+      "column": 63,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 6,
+      "column": 73,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 3,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 107,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-35-06.303Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 3,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "rule": "@typescript-eslint/no-require-imports",
+      "line": 1,
+      "column": 32,
+      "message": "A `require()` style import is forbidden."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 1,
+      "column": 32,
+      "message": "'require' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 2,
+      "column": 51,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 3,
+      "column": 63,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 6,
+      "column": 73,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 3,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 107,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-37-44.165Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 3,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "rule": "@typescript-eslint/no-require-imports",
+      "line": 1,
+      "column": 32,
+      "message": "A `require()` style import is forbidden."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 1,
+      "column": 32,
+      "message": "'require' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 2,
+      "column": 51,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 3,
+      "column": 63,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 6,
+      "column": 73,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 3,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 107,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev12/gpu-intermittency/run-2026-09-14T11-40-33.634Z/fixture/minimal-electron/main.cjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 3,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 4,
+      "column": 15,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 4,
+      "column": 165,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 114,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 8,
+      "column": 508,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 797,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 928,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 1090,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 1144,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 1189,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 1258,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 1308,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 1396,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 1585,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 10,
+      "column": 122,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 59,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 252,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 11,
+      "column": 308,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 13,
+      "column": 138,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-final-smoke.mjs",
+      "rule": "no-undef",
+      "line": 13,
+      "column": 155,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 15,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 165,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 7,
+      "column": 20,
+      "message": "'projectId' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 7,
+      "column": 192,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 8,
+      "column": 7,
+      "message": "'sha' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 485,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 513,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 614,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 12,
+      "column": 7,
+      "message": "'human' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 20,
+      "column": 315,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 20,
+      "column": 595,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 21,
+      "column": 26,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 21,
+      "column": 490,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 22,
+      "column": 488,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 23,
+      "column": 26,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 23,
+      "column": 353,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 127,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-policies-continuation.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 152,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 15,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 165,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 7,
+      "column": 130,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 485,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 513,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 614,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 15,
+      "column": 54,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 15,
+      "column": 130,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 18,
+      "column": 267,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 20,
+      "column": 239,
+      "message": "'Event' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 20,
+      "column": 778,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 20,
+      "column": 991,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 26,
+      "column": 315,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 26,
+      "column": 595,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 27,
+      "column": 26,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 27,
+      "column": 490,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 28,
+      "column": 488,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 29,
+      "column": 26,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 29,
+      "column": 294,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 29,
+      "column": 388,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 31,
+      "column": 127,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-primary.mjs",
+      "rule": "no-undef",
+      "line": 31,
+      "column": 152,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 15,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 165,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 7,
+      "column": 20,
+      "message": "'projectId' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 7,
+      "column": 248,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 8,
+      "column": 7,
+      "message": "'sha' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 518,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 546,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 647,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 12,
+      "column": 7,
+      "message": "'human' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 374,
+      "message": "'matchMedia' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 593,
+      "message": "'innerWidth' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 942,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 1049,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 1327,
+      "message": "'innerWidth' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 1345,
+      "message": "'innerHeight' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 1371,
+      "message": "'matchMedia' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 1439,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 1792,
+      "message": "'innerWidth' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 2078,
+      "message": "'innerWidth' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 2096,
+      "message": "'innerHeight' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 20,
+      "column": 134,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality-final.mjs",
+      "rule": "no-undef",
+      "line": 20,
+      "column": 159,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 15,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 165,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 7,
+      "column": 130,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 8,
+      "column": 7,
+      "message": "'sha' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 485,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 513,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 614,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 12,
+      "column": 7,
+      "message": "'human' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 19,
+      "column": 129,
+      "message": "'performance' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 19,
+      "column": 941,
+      "message": "'performance' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 21,
+      "column": 20,
+      "message": "'performance' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 21,
+      "column": 238,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 21,
+      "column": 337,
+      "message": "'performance' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 21,
+      "column": 384,
+      "message": "'performance' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 21,
+      "column": 696,
+      "message": "'performance' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 23,
+      "column": 133,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 23,
+      "column": 280,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 24,
+      "column": 526,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 374,
+      "message": "'matchMedia' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 593,
+      "message": "'innerWidth' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 1067,
+      "message": "'innerWidth' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 1085,
+      "message": "'innerHeight' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 1111,
+      "message": "'matchMedia' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 1179,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 28,
+      "column": 134,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-quality.mjs",
+      "rule": "no-undef",
+      "line": 28,
+      "column": 159,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 15,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 5,
+      "column": 165,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 7,
+      "column": 130,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 8,
+      "column": 7,
+      "message": "'sha' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 518,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 546,
+      "message": "'document' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 647,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "@typescript-eslint/no-unused-vars",
+      "line": 10,
+      "column": 7,
+      "message": "'openFocus' is assigned a value but never used."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 54,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 316,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 487,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 562,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 837,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 997,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 18,
+      "column": 428,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 19,
+      "column": 666,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 19,
+      "column": 1118,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 20,
+      "column": 339,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 21,
+      "column": 441,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 22,
+      "column": 703,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 22,
+      "column": 882,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 23,
+      "column": 204,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 23,
+      "column": 351,
+      "message": "'window' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 135,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/native-recovery.mjs",
+      "rule": "no-undef",
+      "line": 25,
+      "column": 160,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/pending-worker.mjs",
+      "rule": "no-undef",
+      "line": 1,
+      "column": 68,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/pending-worker.mjs",
+      "rule": "no-undef",
+      "line": 1,
+      "column": 335,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/pending-worker.mjs",
+      "rule": "no-undef",
+      "line": 1,
+      "column": 441,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/pending-worker.mjs",
+      "rule": "no-undef",
+      "line": 1,
+      "column": 476,
+      "message": "'setInterval' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/validation-build.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 38,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/validation-build.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 90,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/validation-build.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 136,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/validation-build.mjs",
+      "rule": "no-undef",
+      "line": 9,
+      "column": 179,
+      "message": "'process' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/validation-build.mjs",
+      "rule": "no-undef",
+      "line": 17,
+      "column": 1,
+      "message": "'console' is not defined."
+    },
+    {
+      "file": "docs/evidence/ev15/c/harness/validation-dependency-links.mjs",
+      "rule": "no-undef",
+      "line": 2,
+      "column": 405,
+      "message": "'console' is not defined."
+    }
+  ],
+  "rawRootConfigDebt": {
+    "count": 1441,
+    "classification": "PRE_EXISTING_BASELINE_LOCAL_CONFIG_DEBT",
+    "reason": "Untracked .tmp/v3-eol-GQr4bR fixture copies predate this work and contain multiple parser roots. Preserved in place; never deleted to force a green lint."
+  }
+}

@@ -1,0 +1,10 @@
+import { it,expect } from 'vitest'
+import type { Source } from '@nodus/domain'
+import { filterHistorySources,sourceTitle } from './source-history-model.js'
+const source=(overrides:Partial<Source>={}):Source=>({id:'s',projectId:'p',type:'WEB_SOURCE',origin:'browser',identityKey:'k',locator:{url:'https://example.com'},metadata:{title:'Ação'},trust:'UNTRUSTED_DATA',referenceMode:'CAPTURED_REFERENCE',selected:false,payload:null,payloadArtifact:null,payloadSha256:null,payloadBytes:null,baselineSha256:null,baselineBytes:null,createdAt:'2026-10-08T00:00:00Z',updatedAt:'2026-10-08T00:00:00Z',...overrides})
+it('filters title, type, origin and dates while preserving external trust and selection',()=>{const a=source(),b=source({id:'b',type:'FILE',origin:'workspace',createdAt:'2026-08-01T00:00:00Z'}),now=Date.parse('2026-10-08T12:00:00Z');expect(filterHistorySources([a,b],{query:'AÇÃO',type:'WEB_SOURCE',origin:'browser',days:7},now)).toEqual([a]);expect(a.selected).toBe(false);expect(a.trust).toBe('UNTRUSTED_DATA');expect(filterHistorySources([a],{query:'missing',type:'',origin:'',days:0})).toEqual([])})
+it('falls back to real locator or origin without invented title',()=>{expect(sourceTitle(source({metadata:{}}))).toBe('https://example.com');expect(sourceTitle(source({metadata:{},locator:{}}))).toBe('Web source')})
+
+it('identifies captured GitHub service metadata while retaining browser provenance',()=>{const github=source({metadata:{title:'Commit captured',service:'github'},origin:'browser'});expect(filterHistorySources([github],{query:'',type:'',origin:'github',days:0})).toEqual([github]);expect(github.origin).toBe('browser');expect(github.trust).toBe('UNTRUSTED_DATA');expect(github.selected).toBe(false)})
+
+it('keeps older GitHub commit titles compact using actual object identity while preserving full provenance',()=>{const s=source({metadata:{service:'github',objectType:'COMMIT',objectId:'a1b2c3d4567890'},locator:{url:'https://github.com/example/project/commit/a1b2c3d4567890'}});expect(sourceTitle(s)).toBe('GitHub · a1b2c3d');expect(s.locator.url).toContain('/commit/a1b2c3d4567890')})

@@ -1,0 +1,30 @@
+
+ RUN  v5.0.0 C:/Users/dluxa/Documents/Codex/Nodus
+
+ ❯ packages/core/src/ev15e-lifecycle.test.ts (11 tests | 1 failed) 1554ms
+   ❯ EV15-E runtime boundaries (11)
+     × retains a historical draft for a missing node without blocking unrelated session checkpoints 168ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > retains a historical draft for a missing node without blocking unrelated session checkpoints
+Error: Visual reference does not belong to the Session project/type
+ ❯ check packages/orchestration/src/work-session-service.ts:49:88
+     47|     const check = (id: string, type?: string) => {
+     48|       const node = this.d.nodes.get(id)
+     49|       if (!node || node.projectId !== projectId || (type && node.type …
+       |                                                                                        ^
+     50|     }
+     51|     if (visual.selectedNodeId) check(visual.selectedNodeId)
+ ❯ WorkSessionService.validateVisual packages/orchestration/src/work-session-service.ts:55:54
+ ❯ WorkSessionService.save packages/orchestration/src/work-session-service.ts:40:10
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:32:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  17:19:25
+   Duration  5.47s (import 40%, tests 31%, transform 29%)
+

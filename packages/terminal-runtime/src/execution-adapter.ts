@@ -59,16 +59,23 @@ export interface ExecutionAdapter {
 }
 
 export interface RunExecutionInput {
+  /** Official vendor UUID captured from a prior CLI event; never a local session handle. */
+  readonly resumeSessionId?: string
   readonly projectId: string
   readonly cwd: string
   readonly runId: string
   readonly instruction: string
   readonly contextPath: string
+  readonly contractPath?: string
+  readonly effectiveSandbox?: 'read-only' | 'workspace-write'
   readonly terminalSessionId?: string
   readonly config?: RunExecutionSelection
 }
 
 export type RunExecutionEvent =
+  | Readonly<{ type: 'AGENT_MESSAGE'; sessionId: string; vendor: 'codex' | 'claude'; messageId: string; text: string; occurredAt: string }>
+  | Readonly<{ type: 'CLI_USAGE'; sessionId: string; vendor: 'codex' | 'claude'; source: string; tokens: Readonly<Record<string, number>>; occurredAt: string }>
+  | { readonly type: 'VENDOR_SESSION'; readonly sessionId: string; readonly vendorSessionId: string; readonly vendor: 'codex' | 'claude'; readonly occurredAt: string }
   | Readonly<{ type: 'DISPATCHED'; sessionId: string; processId?: number; occurredAt: string }>
   | Readonly<{ type: 'OUTPUT'; sessionId: string; data: string; occurredAt: string }>
   | Readonly<{ type: 'COMPLETED'; sessionId: string; exitCode: number | null; occurredAt: string }>

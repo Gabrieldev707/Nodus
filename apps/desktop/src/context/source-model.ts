@@ -8,7 +8,7 @@ export const contextPreviewText = (content: string): string => content.length > 
 const labels: Readonly<Record<Source['type'], string>> = {
   FILE: 'File', FOLDER: 'Folder', NOTE: 'Note', DIAGRAM: 'Diagram', GIT_STATUS: 'Git status',
   GIT_DIFF: 'Git diff', GIT_COMMIT: 'Git commit', RUN_RESULT: 'Run result',
-  CONVERSATION_SELECTION: 'Conversation selection', WEB_SOURCE: 'Web source',
+  CAPTURED_TRANSCRIPT_SELECTION: 'Captured transcript selection', CONVERSATION_SELECTION: 'Conversation selection', WEB_SOURCE: 'Web source',
   DOCUMENTATION_URL: 'Documentation URL', REPOSITORY_REFERENCE: 'Repository reference',
   EXTERNAL_INTEGRATION: 'External integration',
 }

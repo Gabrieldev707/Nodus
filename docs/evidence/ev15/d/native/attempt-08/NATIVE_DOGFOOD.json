@@ -1,0 +1,78 @@
+{
+  "status": "FAILED",
+  "checks": [
+    {
+      "name": "dogfood-b: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Mixed context preserves History provenance and Terminal observes the exact compiled hash/stdout/stderr",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Files text, binary and oversized states are explicit",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart preserves mixed Sources, Note, Diagram, immutable Handoff and structured Result",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Saving Note does not select context; explicit native Source action does",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Diagram export is explicitly selected and relationships do not dispatch execution",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "terminal-nonzero: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "terminal-nonzero: real Terminal Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native nonzero exit 7 persists FAILED Result",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {
+    "B": {
+      "projectId": "030d94a0-0304-408e-9603-bfd5c90a9c55",
+      "runId": "beb3f156-299f-4066-821e-9478bae46432",
+      "observed": {
+        "sha256": "136bcf9e7bf1090a5c28b8833748f4bc899c017758590361caf789decc27549a",
+        "markers": [
+          "EV15D_CONVERSATION_B",
+          "EV15D_HISTORY_B",
+          "EV15D_FILE_B",
+          "EV15D_NOTE_B",
+          "EV15D_DIAGRAM_B"
+        ]
+      }
+    }
+  },
+  "rendererErrors": [],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      canInterrupt: false,\n      canOpenTerminal: false,\n      canStop: false,\n...\n      ],\n+     runtimeMs: 1660,\n-     runtimeMs: null,\n      sessionId: 'eca6907b-b504-4a43-9924-271096f3548a',\n      state: 'STOPPED',\n      updatedAt: '2026-10-04T19:01:56.229Z'\n    },\n    {\n"
+}

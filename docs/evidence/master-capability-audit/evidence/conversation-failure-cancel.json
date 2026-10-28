@@ -1,0 +1,87 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "69f62a8248f2ab614f0432cc83baa5553f5f5d32c72088ee5862fd116148a8c6",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T03:03:33.140Z",
+      "op": "fill",
+      "name": "Seleção explícita da conversa",
+      "value": "cmd /c exit 7",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T03:03:33.654Z",
+      "selector": ".conversation-focus__composer button:text-is(\"Preparar Handoff\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:03:33.925Z",
+      "selector": "dialog[open] button:text-is(\"Cancelar\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:03:34.180Z",
+      "op": "assertValue",
+      "name": "Seleção explícita da conversa",
+      "value": "cmd /c exit 7",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T03:03:34.338Z",
+      "selector": ".conversation-focus__composer button:text-is(\"Preparar Handoff\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:03:34.613Z",
+      "selector": "dialog[open] button:text-is(\"Preparar Handoff\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:03:34.798Z",
+      "selector": ".conversation-execution-review .executor-card:has-text(\"Shell\")[data-state=\"AVAILABLE\"]",
+      "op": "wait",
+      "timeout": 90000
+    },
+    {
+      "at": "2026-10-08T03:03:34.906Z",
+      "selector": ".conversation-execution-review .executor-card:has-text(\"Shell\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:03:35.149Z",
+      "selector": ".conversation-execution-review button:text-is(\"Ver prévia do Handoff\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:03:35.235Z",
+      "selector": ".conversation-execution-review .execution-preview",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:03:35.652Z",
+      "selector": ".conversation-execution-review button:text-is(\"Executar com Shell\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:03:37.192Z",
+      "selector": ".conversation-run-card[data-state=\"FAILED\"]",
+      "op": "wait",
+      "timeout": 90000
+    },
+    {
+      "at": "2026-10-08T03:03:37.291Z",
+      "selector": ".conversation-run-card[data-state=\"FAILED\"]",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T03:03:37.615Z",
+      "name": "46-conversation-failed-run-exit-seven",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T03:03:37.678Z",
+      "op": "snapshot"
+    }
+  ]
+}

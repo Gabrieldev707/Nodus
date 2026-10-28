@@ -27,7 +27,7 @@ describe('ConversationBridgeService', () => {
       projectId: 'project-1', source: { kind: 'CONVERSATION', id: null }, destination: { kind: 'CODEX', id: null },
       instruction: 'Implement the selected requirement', context: [{
         id: 'selection-1', type: 'CONVERSATION_SELECTION', ordinal: 0, included: true,
-        source: { providerId: 'chatgpt', transfer: 'EXPLICIT_SELECTION' },
+        source: { providerId: 'chatgpt', transfer: 'EXPLICIT_SELECTION', trust: 'UNTRUSTED_DATA' },
         content: 'Keep authentication inside the provider session.',
       }],
     }])
@@ -54,5 +54,10 @@ describe('ConversationBridgeService', () => {
       'Generated from observable RunResult at: 2026-09-04T18:00:01.000Z',
     ].join('\n'))
   })
+  it('never turns unobserved Git changes into an assertion that no files changed', () => {
+    const service = new ConversationBridgeService({ handoffs: { create: async () => { throw new Error('unused') } } })
+    const result: RunResult = { id: 'result', runId: 'run', status: 'INTERRUPTED', changedFiles: [], diffArtifact: null, testResults: null, durationMs: 1, exitCode: null, sourcesConsulted: [], artifacts: [], createdAt: '2026-10-06T05:00:00.000Z' }
+    for (const observed of [false, null]) { const text = service.formatResult(result, 'Execution stopped by user', observed); expect(text).toContain('Changed files: not observed'); expect(text).not.toContain('- none'); expect(text).toContain('Execution stopped by user') }
+    expect(service.formatResult(result, null, true)).toContain('Changed files (0):\n- none')
+  })
 })
-

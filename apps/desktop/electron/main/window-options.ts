@@ -32,8 +32,9 @@ export function isAllowedNavigation(target: string, applicationOrigin: string): 
   try {
     const targetUrl = new URL(target)
 
-    if (applicationOrigin === 'file://') {
-      return targetUrl.protocol === 'file:'
+    if (applicationOrigin.startsWith('file:')) {
+      const entry = new URL(applicationOrigin)
+      return targetUrl.protocol === 'file:' && !targetUrl.host && !entry.host && targetUrl.pathname === entry.pathname
     }
 
     return targetUrl.origin === new URL(applicationOrigin).origin

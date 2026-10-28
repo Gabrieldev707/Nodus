@@ -1,0 +1,64 @@
+[CONVERSATION_SELECTION]
+source={"captureMethod":"EXPLICIT_USER_PASTE","conversationNodeId":"99a48b46-0288-4c0a-bb68-87020e84b68d","inclusionReason":"EXPLICIT_SEND_TO_AGENT","providerId":"manual","remoteSessionId":null,"trust":"UNTRUSTED_DATA"}
+Validate the reviewed local context only.
+
+[FILE]
+source={"capturedAt":"2026-10-05T02:05:13.813Z","changedSinceCapture":false,"executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"nodeId":"adc9e146-7bad-43ba-9e5b-edd9026a9ae9"},"origin":"workspace","pathOrUrl":"packages/domain/src/run-state.ts","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"952a6a84-7ae0-4b3f-bd0c-1e232c04936d","sourceType":"FILE","trust":"TRUSTED_LOCAL"}
+export const RUN_STATES = [
+  'CREATED',
+  'STARTING',
+  'RUNNING',
+  'WAITING_FOR_INPUT',
+  'COMPLETED',
+  'FAILED',
+  'INTERRUPTED',
+] as const
+
+export type RunStatus = (typeof RUN_STATES)[number]
+
+const transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {
+  CREATED: ['STARTING', 'INTERRUPTED'],
+  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],
+  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],
+  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],
+  COMPLETED: [],
+  FAILED: [],
+  INTERRUPTED: [],
+}
+
+export class InvalidRunTransitionError extends Error {
+  constructor(
+    readonly from: RunStatus,
+    readonly to: RunStatus,
+  ) {
+    super(`Invalid Run transition: ${from} -> ${to}`)
+    this.name = 'InvalidRunTransitionError'
+  }
+}
+
+export function transitionRun(current: RunStatus, next: RunStatus): RunStatus {
+  if (!transitions[current].includes(next)) {
+    throw new InvalidRunTransitionError(current, next)
+  }
+
+  return next
+}
+
+
+[NOTE]
+source={"capturedAt":"2026-10-05T02:05:13.814Z","changedSinceCapture":false,"executable":false,"gitRevision":"note-v2","inclusionReason":"USER_SELECTED","metadata":{"nodeId":"02744b8d-3748-40d2-b977-149fea08a9ed"},"origin":"note","pathOrUrl":"97e107a5-b22d-4a4d-99b3-62c1b5c72fa4","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"0540c080-dfcd-4891-80fa-5e877a400fe9","sourceType":"NOTE","trust":"TRUSTED_LOCAL"}
+# EV15G final local constraints
+Keep immutable context and explicit execution.
+
+[DIAGRAM_EXPORT]
+source={"capturedAt":"2026-10-05T02:05:13.814Z","changedSinceCapture":false,"executable":false,"gitRevision":"diagram-v1","inclusionReason":"USER_SELECTED","metadata":{"nodeId":"dc3d0635-7957-4dd9-b22b-98ccdc43aac8"},"origin":"diagram","pathOrUrl":"7852df76-694c-46c8-b3e2-34821e53c9aa","redactionsApplied":0,"referenceMode":"LIVE_REFERENCE","selectedRange":null,"sourceId":"d67c274d-ee5a-4316-98a6-71c4f6f08384","sourceType":"DIAGRAM","trust":"TRUSTED_LOCAL"}
+NODUS_DIAGRAM_V2
+format=2
+title="EV15G final local architecture"
+elements:
+element el_7c6bc34e6a0c481cb7aaf7e3b4a35e52 kind=RECTANGLE label="EV15G final local architecture context" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill="#f4f5f7" stroke="#626975" strokeWidth=1.5 textColor="#17191d"
+relationships:
+
+[CAPTURED_TRANSCRIPT_SELECTION]
+source={"archiveId":"d4490a65-8493-4ccd-8295-31fca0dcbedf","archiveVersion":1,"capturedAt":"2026-10-05T02:05:11.770Z","captureMethod":"EXPLICIT_USER_PASTE","changedSinceCapture":false,"contentHash":"c7ccadb09e7a8c77935cf3c6aee4f9a56d318d7b3701c3f0267558410974240a","executable":false,"gitRevision":null,"inclusionReason":"USER_SELECTED","metadata":{"archiveId":"d4490a65-8493-4ccd-8295-31fca0dcbedf","archiveVersion":1,"capturedAt":"2026-10-05T02:05:11.770Z","captureMethod":"EXPLICIT_USER_PASTE","contentHash":"c7ccadb09e7a8c77935cf3c6aee4f9a56d318d7b3701c3f0267558410974240a","officialRemoteSessionIdStatus":"UNAVAILABLE","origin":"archive","projectId":"d3b3cda4-7ca0-4acc-b177-d7a41939acfd","range":{"end":72,"endExclusive":true,"start":0,"unit":"UTF16_CODE_UNITS"},"remoteSessionId":null,"selectionHash":"c7ccadb09e7a8c77935cf3c6aee4f9a56d318d7b3701c3f0267558410974240a","sourceKind":"NODUS_CONVERSATION","sourceType":"CAPTURED_TRANSCRIPT_SELECTION","trust":"UNTRUSTED_DATA"},"officialRemoteSessionIdStatus":"UNAVAILABLE","origin":"archive","pathOrUrl":"d4490a65-8493-4ccd-8295-31fca0dcbedf:0:72","projectId":"d3b3cda4-7ca0-4acc-b177-d7a41939acfd","range":{"end":72,"endExclusive":true,"start":0,"unit":"UTF16_CODE_UNITS"},"redactionsApplied":0,"referenceMode":"CAPTURED_REFERENCE","remoteSessionId":null,"selectedRange":null,"selectionHash":"c7ccadb09e7a8c77935cf3c6aee4f9a56d318d7b3701c3f0267558410974240a","sourceId":"2d43a183-fc42-4749-b0f7-e4fd4de25932","sourceKind":"NODUS_CONVERSATION","sourceType":"CAPTURED_TRANSCRIPT_SELECTION","trust":"UNTRUSTED_DATA"}
+EV15G local discussion and source selection. No remote provider history.

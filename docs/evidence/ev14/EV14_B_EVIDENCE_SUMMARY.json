@@ -1,0 +1,96 @@
+{
+    "schema":  "EV14-B-STATIC-REGRESSION-V1",
+    "baselineCommit":  "6c767119f81ae324357cb00ef322d90bd81ac758",
+    "evidenceLane":  "STATIC_OFFLINE",
+    "broadSuiteRuns":  1,
+    "broadSuitesTotal":  251,
+    "broadSuitesFailed":  22,
+    "broadAssertionsPassed":  475,
+    "broadAssertionsFailed":  0,
+    "broadAssertionsSkipped":  3,
+    "knownBaselineFailures":  [
+                                  "apps/desktop/scripts/acceptance-ev12-path-safety.test.mjs",
+                                  "apps/desktop/scripts/ev12-canonical-harness-recovery.test.mjs",
+                                  "apps/desktop/scripts/ev12-canonical-native-startup-control.test.mjs",
+                                  "apps/desktop/scripts/ev12-canonical-native-startup-matrix.test.mjs",
+                                  "apps/desktop/scripts/ev12-cdp-launch.test.mjs",
+                                  "apps/desktop/scripts/ev12-native-gpu-policy.test.mjs",
+                                  "apps/desktop/scripts/ev12-native-launch-config.test.mjs",
+                                  "apps/desktop/scripts/ev12-native-readiness-oracle.test.mjs",
+                                  "apps/desktop/scripts/ev12-native-runtime-stability.test.mjs",
+                                  "apps/desktop/scripts/ev12-native-runtime-stability-policy.test.mjs",
+                                  "apps/desktop/scripts/ev12-native-runtime-static-inspection.test.mjs",
+                                  "apps/desktop/scripts/ev12-path-safety-junction.test.mjs",
+                                  "apps/desktop/scripts/ev12-performance-contract.test.mjs",
+                                  "apps/desktop/scripts/ev12-performance-fixture.test.mjs",
+                                  "apps/desktop/scripts/ev12-performance-native.test.mjs",
+                                  "apps/desktop/scripts/ev12-performance-observability.test.mjs",
+                                  "apps/desktop/scripts/ev12-performance-runner.test.mjs",
+                                  "apps/desktop/scripts/ev12-performance-validity-native.test.mjs",
+                                  "apps/desktop/scripts/ev12-ux-closure-001-evidence.test.mjs",
+                                  "apps/desktop/scripts/ev12-ux-closure-001-oracle.test.mjs",
+                                  "apps/desktop/scripts/sanitize-ev12-procmon.test.mjs",
+                                  "apps/desktop/scripts/validate-ev12-performance-harness.test.mjs"
+                              ],
+    "newFailures":  [
+
+                    ],
+    "resolvedBaselineFailures":  [
+
+                                 ],
+    "historicalIntermittent":  [
+                                   "packages/core/src/ev7-sources.test.ts",
+                                   "packages/core/src/ev8-ev9-reconciliation.test.ts",
+                                   "packages/orchestration/src/context-surface-service.test.ts",
+                                   "packages/orchestration/src/git-service.test.ts"
+                               ],
+    "focusedVitest":  {
+                          "files":  70,
+                          "failed":  0,
+                          "passed":  248
+                      },
+    "supportedNodeTestPartition":  {
+                                       "fixtureCheckoutPolicy":  "text eol=lf",
+                                       "files":  22,
+                                       "failed":  0,
+                                       "passed":  176
+                                   },
+    "canonicalTypecheck":  {
+                               "skipLibCheckOverride":  false,
+                               "exitCode":  0,
+                               "packages":  8,
+                               "canonicalTsconfigSkipLibCheck":  true
+                           },
+    "scopedLint":  {
+                       "exitCode":  0,
+                       "scope":  [
+                                     "apps/desktop/src",
+                                     "apps/desktop/electron",
+                                     "packages",
+                                     "apps/desktop/scripts/ev14-*"
+                                 ]
+                   },
+    "broadAppsPackagesLint":  {
+                                  "historicalEv12ScriptErrors":  12,
+                                  "exitCode":  1
+                              },
+    "build":  {
+                  "chunkAdvisoryRetained":  true,
+                  "exitCode":  0,
+                  "packages":  8
+              },
+    "rawLogSha256":  {
+                         "typecheck.log":  "850e4e3badb14e665859c8ce05a1dbcb9b38c917331b7c25b91efbb9fa1b41f7",
+                         "scoped-lint.log":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                         "lint.log":  "b51dd763576d5fecd8a1083ded9d1e83280643454aaf8fa0ee9993bee356428d",
+                         "broad-vitest.log":  "5a933a1b03d00cce3ae56b4f80ea9210eb7770ceb225cd64a1049c5b962bfe66",
+                         "build.log":  "2aa54d3a54d6aa38237914a629a8906e2c6dd0190be382f470cd7353e248b2cd",
+                         "node-test-partition.log":  "3459d0c9c0e136ad56c2807d90e0461092ac93281eef72050411252009e361d5",
+                         "ev12-fixture-lf-verified.log":  "703f8b81cc71155aa1147d0d01a77211fde53b8484b2c35b8ed5a18b0e501d79",
+                         "focused-vitest.log":  "eb1247a289b86a43716e4f38f093f4ccbfec75142e64467479e174c9e5b92037",
+                         "ev12-fixture-isolated.log":  "18407d15a55322a0c5ef831d4b52a6807a3d8d0b81b38240c9d6b35ebbe405a5",
+                         "node-test-partition-lf-verified.log":  "e130c9eaa93bc934bf0074c60c9fcb459d2e8640d588e10649c8d14d4ee27829"
+                     },
+    "baselineFailureSignature":  "VITEST_NO_TEST_SUITE_FOUND",
+    "frozenFixtureLF_SHA256":  "9bad1b5c01d7b8cabde53fe1864cac24ab509b9fab73ca4e8afb7160b591a960"
+}

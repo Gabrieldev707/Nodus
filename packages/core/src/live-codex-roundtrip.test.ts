@@ -4,7 +4,7 @@ import { readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { createCoreApplication } from './application.js'
 
@@ -48,9 +48,16 @@ describe.runIf(process.env['NODUS_LIVE_CODEX'] === '1')('Gate 4 live Codex round
       } })
       expect(handoff.errors).toBeUndefined()
       const handoffId = (handoff.data?.['createHandoff'] as { id: string }).id
-      const dispatched = await graphql(application, `mutation($handoff: ID!) {
+      const dispatch = graphql(application, `mutation($handoff: ID!) {
         dispatchHandoff(handoffId: $handoff) { runId status changedFiles exitCode artifacts }
       }`, { handoff: handoffId })
+
+      await vi.waitFor(() => expect(application.permissionService.snapshot(projectId).pending).toHaveLength(1))
+      const permission = application.permissionService.snapshot(projectId).pending[0]!
+      expect(permission).toMatchObject({ projectId, capability: 'EXTERNAL_INTEGRATION_ACTION', resource: 'executor:codex', status: 'PENDING' })
+      await application.permissionService.resolve({ requestId: permission.id, decision: 'ALLOW', persistScope: null })
+      expect(application.permissionService.snapshot(projectId).rules).toHaveLength(0)
+      const dispatched = await dispatch
 
       expect(dispatched.errors).toBeUndefined()
       const result = dispatched.data?.['dispatchHandoff'] as {
@@ -61,7 +68,7 @@ describe.runIf(process.env['NODUS_LIVE_CODEX'] === '1')('Gate 4 live Codex round
       expect(run?.adapterId).toBe('codex')
       expect(application.repositories.terminals.get(run!.terminalSessionId)?.status).toBe('STOPPED')
       expect(await readFile(run!.logPath, 'utf8')).toContain('NODUS_GATE4_RUNRESULT_OK')
-      expect(notifications).toEqual(['Codex completed'])
+      expect(notifications).toEqual(['Permission required', 'Codex completed'])
     } finally {
       await application.stop()
     }

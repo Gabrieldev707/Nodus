@@ -1,0 +1,1164 @@
+{
+  "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+  "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+  "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+  "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+  "HEAD_COMMIT": "267f0595dc793136702bd5bc40308144cf107d56",
+  "BOUND_AT": "2026-10-03T22:58:46.863Z",
+  "BINDING_VERSION": "EV14-HOST-BINDING-1",
+  "RECORD_CLASS": "CURRENT_FORMAL_RECORD",
+  "EVIDENCE_PURPOSE": "FORMAL_ACCEPTANCE",
+  "CLASSIFICATION": "FORMAL_ACCEPTANCE",
+  "SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+  "TEST_ID": "HOST_GATE",
+  "CONTRACT_ID": "EV13-E-HOST",
+  "CELL_OR_SEGMENT_ID": "series",
+  "WORKLOAD": "N/A",
+  "INTERACTION": "HOST_GATE",
+  "EVIDENCE_LANE": "HOST",
+  "HOST_GATE": "FAIL",
+  "VALIDITY": "VALID",
+  "MEASUREMENT": {
+    "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+    "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+    "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+    "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+    "HEAD_COMMIT": "267f0595dc793136702bd5bc40308144cf107d56",
+    "BOUND_AT": "2026-10-03T22:58:46.863Z",
+    "BINDING_VERSION": "EV14-HOST-BINDING-1",
+    "status": "FAIL",
+    "exitCode": 0,
+    "output": "C:\\Users\\dluxa\\Documents\\Codex\\Nodus\\docs\\evidence\\ev14\\performance\\ev14-d-host-ev14-d-formal-v4-2-20261003-01",
+    "summary": {
+      "campaignId": "ev14-d-host-ev14-d-formal-v4-2-20261003-01",
+      "EVIDENCE_PURPOSE": "FORMAL",
+      "CLASSIFICATION": "FORMAL_HOST_GATE",
+      "status": "FORMAL_HOST_GATE_FAIL",
+      "collectorWorks": false,
+      "hostEnvironmentCurrentlyEligible": false,
+      "samplesCollected": 1,
+      "sampleIds": [
+        1
+      ],
+      "formalPerformanceAttempts": 0,
+      "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+      "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+      "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+      "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+      "HEAD_COMMIT": "267f0595dc793136702bd5bc40308144cf107d56",
+      "BOUND_AT": "2026-10-03T22:58:46.863Z",
+      "BINDING_VERSION": "EV14-HOST-BINDING-1"
+    },
+    "samples": [
+      {
+        "campaignId": "ev14-d-host-ev14-d-formal-v4-2-20261003-01",
+        "sampleId": 1,
+        "EVIDENCE_PURPOSE": "FORMAL",
+        "CLASSIFICATION": "FORMAL_HOST_GATE",
+        "capturedAt": "2026-10-03T19:59:00.5411948-03:00",
+        "totalCpu": 77,
+        "freeMiB": 913.605469,
+        "gpuMax": 0.2061954715745658,
+        "gpuStatus": "AVAILABLE",
+        "largestUnrelatedProcessCpu": 8.272957,
+        "combinedUnrelatedProcessCpu": 22.362835,
+        "classifiedProcessCount": 83,
+        "processIssues": [],
+        "processClassification": [
+          {
+            "id": 8,
+            "name": "Code",
+            "startTicks": 639266474070292100,
+            "status": "STABLE"
+          },
+          {
+            "id": 516,
+            "name": "Code",
+            "startTicks": 639266513968658200,
+            "status": "STABLE"
+          },
+          {
+            "id": 1416,
+            "name": "chrome",
+            "startTicks": 639266524540404200,
+            "status": "STABLE"
+          },
+          {
+            "id": 1540,
+            "name": "node",
+            "startTicks": 639266522465766400,
+            "status": "STABLE"
+          },
+          {
+            "id": 1628,
+            "name": "msedge",
+            "startTicks": 639266530878633500,
+            "status": "STABLE"
+          },
+          {
+            "id": 1708,
+            "name": "chrome",
+            "startTicks": 639266537164686700,
+            "status": "STABLE"
+          },
+          {
+            "id": 2200,
+            "name": "chrome",
+            "startTicks": 639266537128384000,
+            "status": "STABLE"
+          },
+          {
+            "id": 2980,
+            "name": "Code",
+            "startTicks": 639266526540806700,
+            "status": "STABLE"
+          },
+          {
+            "id": 3556,
+            "name": "pwsh",
+            "startTicks": 639266543091082000,
+            "status": "STABLE"
+          },
+          {
+            "id": 3984,
+            "name": "node",
+            "startTicks": 639266516194313500,
+            "status": "STABLE"
+          },
+          {
+            "id": 4560,
+            "name": "ChatGPT",
+            "startTicks": 639266454982068700,
+            "status": "STABLE"
+          },
+          {
+            "id": 4668,
+            "name": "powershell",
+            "startTicks": 639266522431543400,
+            "status": "STABLE"
+          },
+          {
+            "id": 4696,
+            "name": "msedge",
+            "startTicks": 639266482189527300,
+            "status": "STABLE"
+          },
+          {
+            "id": 5608,
+            "name": "ChatGPT",
+            "startTicks": 639266454669735800,
+            "status": "STABLE"
+          },
+          {
+            "id": 5772,
+            "name": "ChatGPT",
+            "startTicks": 639266495012255700,
+            "status": "STABLE"
+          },
+          {
+            "id": 5824,
+            "name": "Code",
+            "startTicks": 639266474072049000,
+            "status": "STABLE"
+          },
+          {
+            "id": 6400,
+            "name": "node",
+            "startTicks": 639266464140849700,
+            "status": "STABLE"
+          },
+          {
+            "id": 7068,
+            "name": "msedge",
+            "startTicks": 639266539056493300,
+            "status": "STABLE"
+          },
+          {
+            "id": 7356,
+            "name": "dllhost",
+            "startTicks": 639262947958458000,
+            "status": "STABLE"
+          },
+          {
+            "id": 7604,
+            "name": "msedge",
+            "startTicks": 639266542345938800,
+            "status": "STABLE"
+          },
+          {
+            "id": 7676,
+            "name": "ChatGPT",
+            "startTicks": 639266456483547400,
+            "status": "STABLE"
+          },
+          {
+            "id": 7936,
+            "name": "chrome",
+            "startTicks": 639266537971694100,
+            "status": "STABLE"
+          },
+          {
+            "id": 7948,
+            "name": "node",
+            "startTicks": 639266464142030200,
+            "status": "STABLE"
+          },
+          {
+            "id": 8560,
+            "name": "codex",
+            "startTicks": 639266522635574400,
+            "status": "STABLE"
+          },
+          {
+            "id": 8608,
+            "name": "powershell",
+            "startTicks": 639266469060950500,
+            "status": "STABLE"
+          },
+          {
+            "id": 8632,
+            "name": "msedge",
+            "startTicks": 639266537948706300,
+            "status": "STABLE"
+          },
+          {
+            "id": 8892,
+            "name": "codex",
+            "startTicks": 639266515494857200,
+            "status": "STABLE"
+          },
+          {
+            "id": 9732,
+            "name": "chrome",
+            "startTicks": 639266524549145100,
+            "status": "STABLE"
+          },
+          {
+            "id": 9932,
+            "name": "node",
+            "startTicks": 639266543330226400,
+            "status": "STABLE"
+          },
+          {
+            "id": 10484,
+            "name": "Code",
+            "startTicks": 639266515508002700,
+            "status": "STABLE"
+          },
+          {
+            "id": 10856,
+            "name": "codex",
+            "startTicks": 639266487097568400,
+            "status": "STABLE"
+          },
+          {
+            "id": 11216,
+            "name": "chrome",
+            "startTicks": 639266524538987500,
+            "status": "STABLE"
+          },
+          {
+            "id": 11508,
+            "name": "chrome",
+            "startTicks": 639266537946969100,
+            "status": "STABLE"
+          },
+          {
+            "id": 11924,
+            "name": "codex",
+            "startTicks": 639266495016018300,
+            "status": "STABLE"
+          },
+          {
+            "id": 12024,
+            "name": "codex",
+            "startTicks": 639266522898267800,
+            "status": "STABLE"
+          },
+          {
+            "id": 12088,
+            "name": "msedge",
+            "startTicks": 639266530965117200,
+            "status": "STABLE"
+          },
+          {
+            "id": 12124,
+            "name": "codex",
+            "startTicks": 639266454984558200,
+            "status": "STABLE"
+          },
+          {
+            "id": 12328,
+            "name": "Code",
+            "startTicks": 639266474070218100,
+            "status": "STABLE"
+          },
+          {
+            "id": 12484,
+            "name": "node",
+            "startTicks": 639266464142035800,
+            "status": "STABLE"
+          },
+          {
+            "id": 12792,
+            "name": "codex",
+            "startTicks": 639266522612928100,
+            "status": "STABLE"
+          },
+          {
+            "id": 12852,
+            "name": "chrome",
+            "startTicks": 639266531471649400,
+            "status": "STABLE"
+          },
+          {
+            "id": 13108,
+            "name": "powershell",
+            "startTicks": 639266467402196200,
+            "status": "STABLE"
+          },
+          {
+            "id": 13420,
+            "name": "ChatGPT",
+            "startTicks": 639266454670353300,
+            "status": "STABLE"
+          },
+          {
+            "id": 13512,
+            "name": "node",
+            "startTicks": 639266522911120900,
+            "status": "STABLE"
+          },
+          {
+            "id": 14116,
+            "name": "Code",
+            "startTicks": 639266513966104600,
+            "status": "STABLE"
+          },
+          {
+            "id": 14248,
+            "name": "chrome",
+            "startTicks": 639266524546606200,
+            "status": "STABLE"
+          },
+          {
+            "id": 14560,
+            "name": "chrome",
+            "startTicks": 639266537156826000,
+            "status": "STABLE"
+          },
+          {
+            "id": 15456,
+            "name": "node",
+            "startTicks": 639266543119644500,
+            "status": "STABLE"
+          },
+          {
+            "id": 15460,
+            "name": "msedge",
+            "startTicks": 639266542345884900,
+            "status": "STABLE"
+          },
+          {
+            "id": 15528,
+            "name": "msedge",
+            "startTicks": 639266482186201200,
+            "status": "STABLE"
+          },
+          {
+            "id": 15712,
+            "name": "msedge",
+            "startTicks": 639266482790773600,
+            "status": "STABLE"
+          },
+          {
+            "id": 15724,
+            "name": "ChatGPT",
+            "startTicks": 639266495118672600,
+            "status": "STABLE"
+          },
+          {
+            "id": 16368,
+            "name": "Code",
+            "startTicks": 639266515339373200,
+            "status": "STABLE"
+          },
+          {
+            "id": 16404,
+            "name": "Code",
+            "startTicks": 639266474069445500,
+            "status": "STABLE"
+          },
+          {
+            "id": 16516,
+            "name": "codex",
+            "startTicks": 639266487102834400,
+            "status": "STABLE"
+          },
+          {
+            "id": 16576,
+            "name": "msedge",
+            "startTicks": 639266482190455200,
+            "status": "STABLE"
+          },
+          {
+            "id": 17084,
+            "name": "codex",
+            "startTicks": 639266522898509800,
+            "status": "STABLE"
+          },
+          {
+            "id": 17244,
+            "name": "Code",
+            "startTicks": 639266536174406100,
+            "status": "STABLE"
+          },
+          {
+            "id": 17372,
+            "name": "node",
+            "startTicks": 639266522626490200,
+            "status": "STABLE"
+          },
+          {
+            "id": 17648,
+            "name": "Code",
+            "startTicks": 639266474066625300,
+            "status": "STABLE"
+          },
+          {
+            "id": 18068,
+            "name": "dllhost",
+            "startTicks": 639262935015035600,
+            "status": "STABLE"
+          },
+          {
+            "id": 18416,
+            "name": "node",
+            "startTicks": 639266522626635400,
+            "status": "STABLE"
+          },
+          {
+            "id": 18536,
+            "name": "ChatGPT",
+            "startTicks": 639266454683637600,
+            "status": "STABLE"
+          },
+          {
+            "id": 18744,
+            "name": "chrome",
+            "startTicks": 639266531561001900,
+            "status": "STABLE"
+          },
+          {
+            "id": 18816,
+            "name": "ChatGPT",
+            "startTicks": 639266455080857600,
+            "status": "STABLE"
+          },
+          {
+            "id": 19188,
+            "name": "msedge",
+            "startTicks": 639266482189585900,
+            "status": "STABLE"
+          },
+          {
+            "id": 19264,
+            "name": "node",
+            "startTicks": 639266522911345200,
+            "status": "STABLE"
+          },
+          {
+            "id": 19376,
+            "name": "chrome",
+            "startTicks": 639266524547633800,
+            "status": "STABLE"
+          },
+          {
+            "id": 19408,
+            "name": "codex",
+            "startTicks": 639266522612723200,
+            "status": "STABLE"
+          },
+          {
+            "id": 19756,
+            "name": "node",
+            "startTicks": 639266541046997900,
+            "status": "STABLE"
+          },
+          {
+            "id": 19768,
+            "name": "msedge",
+            "startTicks": 639266539036356500,
+            "status": "STABLE"
+          },
+          {
+            "id": 19984,
+            "name": "Code",
+            "startTicks": 639266474087593600,
+            "status": "STABLE"
+          },
+          {
+            "id": 20200,
+            "name": "node",
+            "startTicks": 639266522446487900,
+            "status": "STABLE"
+          },
+          {
+            "id": 20276,
+            "name": "ChatGPT",
+            "startTicks": 639266454683112300,
+            "status": "STABLE"
+          },
+          {
+            "id": 20280,
+            "name": "msedge",
+            "startTicks": 639266482188420400,
+            "status": "STABLE"
+          },
+          {
+            "id": 20440,
+            "name": "ChatGPT",
+            "startTicks": 639266454683179600,
+            "status": "STABLE"
+          },
+          {
+            "id": 21028,
+            "name": "ChatGPT",
+            "startTicks": 639266454667988100,
+            "status": "STABLE"
+          },
+          {
+            "id": 21032,
+            "name": "ChatGPT",
+            "startTicks": 639266495006143400,
+            "status": "STABLE"
+          },
+          {
+            "id": 21204,
+            "name": "Code",
+            "startTicks": 639266474082060000,
+            "status": "STABLE"
+          },
+          {
+            "id": 21916,
+            "name": "chrome",
+            "startTicks": 639266532129741800,
+            "status": "STABLE"
+          },
+          {
+            "id": 22004,
+            "name": "ChatGPT",
+            "startTicks": 639266477180019800,
+            "status": "STABLE"
+          },
+          {
+            "id": 22176,
+            "name": "chrome",
+            "startTicks": 639266524546756200,
+            "status": "STABLE"
+          },
+          {
+            "id": 22504,
+            "name": "chrome",
+            "startTicks": 639266541418055800,
+            "status": "STABLE"
+          }
+        ],
+        "concurrentBuildTestProfiler": "NONE",
+        "concurrentProcessIdsAndNames": [],
+        "result": "FAIL",
+        "SAMPLE_VALIDITY": "VALID",
+        "reasons": [
+          "TOTAL_CPU_ABOVE_20",
+          "FREE_MEMORY_BELOW_2048_MIB",
+          "SINGLE_UNRELATED_PROCESS_ABOVE_5",
+          "COMBINED_UNRELATED_CPU_ABOVE_15"
+        ],
+        "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+        "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+        "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+        "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+        "HEAD_COMMIT": "267f0595dc793136702bd5bc40308144cf107d56",
+        "BOUND_AT": "2026-10-03T22:58:46.863Z",
+        "BINDING_VERSION": "EV14-HOST-BINDING-1"
+      }
+    ],
+    "collectorStdout": "{\"campaignId\":\"ev14-d-host-ev14-d-formal-v4-2-20261003-01\",\"EVIDENCE_PURPOSE\":\"FORMAL\",\"CLASSIFICATION\":\"FORMAL_HOST_GATE\",\"status\":\"FORMAL_HOST_GATE_FAIL\",\"collectorWorks\":false,\"hostEnvironmentCurrentlyEligible\":false,\"samplesCollected\":1,\"sampleIds\":[1],\"formalPerformanceAttempts\":0,\"FORMAL_SERIES_ID\":\"ev14-d-formal-v4-2-20261003-01\",\"HOST_ID\":\"ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e\",\"HOST_METADATA_DIGEST\":\"2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5\",\"TOOLING_MANIFEST_HASH\":\"90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee\",\"HEAD_COMMIT\":\"267f0595dc793136702bd5bc40308144cf107d56\",\"BOUND_AT\":\"2026-10-03T22:58:46.863Z\",\"BINDING_VERSION\":\"EV14-HOST-BINDING-1\"}"
+  },
+  "THRESHOLD": "N/A",
+  "RESULT": "FAIL",
+  "STATE_ASSERTION": "N/A",
+  "CLEANUP_STATUS": "NOT_STARTED",
+  "TIMESTAMP": "2026-10-03T22:59:00.801Z",
+  "OUTPUT_LOCATION": "docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json",
+  "EVENT": {
+    "kind": "HOST_GATE",
+    "gate": {
+      "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+      "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+      "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+      "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+      "HEAD_COMMIT": "267f0595dc793136702bd5bc40308144cf107d56",
+      "BOUND_AT": "2026-10-03T22:58:46.863Z",
+      "BINDING_VERSION": "EV14-HOST-BINDING-1",
+      "status": "FAIL",
+      "exitCode": 0,
+      "output": "C:\\Users\\dluxa\\Documents\\Codex\\Nodus\\docs\\evidence\\ev14\\performance\\ev14-d-host-ev14-d-formal-v4-2-20261003-01",
+      "summary": {
+        "campaignId": "ev14-d-host-ev14-d-formal-v4-2-20261003-01",
+        "EVIDENCE_PURPOSE": "FORMAL",
+        "CLASSIFICATION": "FORMAL_HOST_GATE",
+        "status": "FORMAL_HOST_GATE_FAIL",
+        "collectorWorks": false,
+        "hostEnvironmentCurrentlyEligible": false,
+        "samplesCollected": 1,
+        "sampleIds": [
+          1
+        ],
+        "formalPerformanceAttempts": 0,
+        "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+        "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+        "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+        "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+        "HEAD_COMMIT": "267f0595dc793136702bd5bc40308144cf107d56",
+        "BOUND_AT": "2026-10-03T22:58:46.863Z",
+        "BINDING_VERSION": "EV14-HOST-BINDING-1"
+      },
+      "samples": [
+        {
+          "campaignId": "ev14-d-host-ev14-d-formal-v4-2-20261003-01",
+          "sampleId": 1,
+          "EVIDENCE_PURPOSE": "FORMAL",
+          "CLASSIFICATION": "FORMAL_HOST_GATE",
+          "capturedAt": "2026-10-03T19:59:00.5411948-03:00",
+          "totalCpu": 77,
+          "freeMiB": 913.605469,
+          "gpuMax": 0.2061954715745658,
+          "gpuStatus": "AVAILABLE",
+          "largestUnrelatedProcessCpu": 8.272957,
+          "combinedUnrelatedProcessCpu": 22.362835,
+          "classifiedProcessCount": 83,
+          "processIssues": [],
+          "processClassification": [
+            {
+              "id": 8,
+              "name": "Code",
+              "startTicks": 639266474070292100,
+              "status": "STABLE"
+            },
+            {
+              "id": 516,
+              "name": "Code",
+              "startTicks": 639266513968658200,
+              "status": "STABLE"
+            },
+            {
+              "id": 1416,
+              "name": "chrome",
+              "startTicks": 639266524540404200,
+              "status": "STABLE"
+            },
+            {
+              "id": 1540,
+              "name": "node",
+              "startTicks": 639266522465766400,
+              "status": "STABLE"
+            },
+            {
+              "id": 1628,
+              "name": "msedge",
+              "startTicks": 639266530878633500,
+              "status": "STABLE"
+            },
+            {
+              "id": 1708,
+              "name": "chrome",
+              "startTicks": 639266537164686700,
+              "status": "STABLE"
+            },
+            {
+              "id": 2200,
+              "name": "chrome",
+              "startTicks": 639266537128384000,
+              "status": "STABLE"
+            },
+            {
+              "id": 2980,
+              "name": "Code",
+              "startTicks": 639266526540806700,
+              "status": "STABLE"
+            },
+            {
+              "id": 3556,
+              "name": "pwsh",
+              "startTicks": 639266543091082000,
+              "status": "STABLE"
+            },
+            {
+              "id": 3984,
+              "name": "node",
+              "startTicks": 639266516194313500,
+              "status": "STABLE"
+            },
+            {
+              "id": 4560,
+              "name": "ChatGPT",
+              "startTicks": 639266454982068700,
+              "status": "STABLE"
+            },
+            {
+              "id": 4668,
+              "name": "powershell",
+              "startTicks": 639266522431543400,
+              "status": "STABLE"
+            },
+            {
+              "id": 4696,
+              "name": "msedge",
+              "startTicks": 639266482189527300,
+              "status": "STABLE"
+            },
+            {
+              "id": 5608,
+              "name": "ChatGPT",
+              "startTicks": 639266454669735800,
+              "status": "STABLE"
+            },
+            {
+              "id": 5772,
+              "name": "ChatGPT",
+              "startTicks": 639266495012255700,
+              "status": "STABLE"
+            },
+            {
+              "id": 5824,
+              "name": "Code",
+              "startTicks": 639266474072049000,
+              "status": "STABLE"
+            },
+            {
+              "id": 6400,
+              "name": "node",
+              "startTicks": 639266464140849700,
+              "status": "STABLE"
+            },
+            {
+              "id": 7068,
+              "name": "msedge",
+              "startTicks": 639266539056493300,
+              "status": "STABLE"
+            },
+            {
+              "id": 7356,
+              "name": "dllhost",
+              "startTicks": 639262947958458000,
+              "status": "STABLE"
+            },
+            {
+              "id": 7604,
+              "name": "msedge",
+              "startTicks": 639266542345938800,
+              "status": "STABLE"
+            },
+            {
+              "id": 7676,
+              "name": "ChatGPT",
+              "startTicks": 639266456483547400,
+              "status": "STABLE"
+            },
+            {
+              "id": 7936,
+              "name": "chrome",
+              "startTicks": 639266537971694100,
+              "status": "STABLE"
+            },
+            {
+              "id": 7948,
+              "name": "node",
+              "startTicks": 639266464142030200,
+              "status": "STABLE"
+            },
+            {
+              "id": 8560,
+              "name": "codex",
+              "startTicks": 639266522635574400,
+              "status": "STABLE"
+            },
+            {
+              "id": 8608,
+              "name": "powershell",
+              "startTicks": 639266469060950500,
+              "status": "STABLE"
+            },
+            {
+              "id": 8632,
+              "name": "msedge",
+              "startTicks": 639266537948706300,
+              "status": "STABLE"
+            },
+            {
+              "id": 8892,
+              "name": "codex",
+              "startTicks": 639266515494857200,
+              "status": "STABLE"
+            },
+            {
+              "id": 9732,
+              "name": "chrome",
+              "startTicks": 639266524549145100,
+              "status": "STABLE"
+            },
+            {
+              "id": 9932,
+              "name": "node",
+              "startTicks": 639266543330226400,
+              "status": "STABLE"
+            },
+            {
+              "id": 10484,
+              "name": "Code",
+              "startTicks": 639266515508002700,
+              "status": "STABLE"
+            },
+            {
+              "id": 10856,
+              "name": "codex",
+              "startTicks": 639266487097568400,
+              "status": "STABLE"
+            },
+            {
+              "id": 11216,
+              "name": "chrome",
+              "startTicks": 639266524538987500,
+              "status": "STABLE"
+            },
+            {
+              "id": 11508,
+              "name": "chrome",
+              "startTicks": 639266537946969100,
+              "status": "STABLE"
+            },
+            {
+              "id": 11924,
+              "name": "codex",
+              "startTicks": 639266495016018300,
+              "status": "STABLE"
+            },
+            {
+              "id": 12024,
+              "name": "codex",
+              "startTicks": 639266522898267800,
+              "status": "STABLE"
+            },
+            {
+              "id": 12088,
+              "name": "msedge",
+              "startTicks": 639266530965117200,
+              "status": "STABLE"
+            },
+            {
+              "id": 12124,
+              "name": "codex",
+              "startTicks": 639266454984558200,
+              "status": "STABLE"
+            },
+            {
+              "id": 12328,
+              "name": "Code",
+              "startTicks": 639266474070218100,
+              "status": "STABLE"
+            },
+            {
+              "id": 12484,
+              "name": "node",
+              "startTicks": 639266464142035800,
+              "status": "STABLE"
+            },
+            {
+              "id": 12792,
+              "name": "codex",
+              "startTicks": 639266522612928100,
+              "status": "STABLE"
+            },
+            {
+              "id": 12852,
+              "name": "chrome",
+              "startTicks": 639266531471649400,
+              "status": "STABLE"
+            },
+            {
+              "id": 13108,
+              "name": "powershell",
+              "startTicks": 639266467402196200,
+              "status": "STABLE"
+            },
+            {
+              "id": 13420,
+              "name": "ChatGPT",
+              "startTicks": 639266454670353300,
+              "status": "STABLE"
+            },
+            {
+              "id": 13512,
+              "name": "node",
+              "startTicks": 639266522911120900,
+              "status": "STABLE"
+            },
+            {
+              "id": 14116,
+              "name": "Code",
+              "startTicks": 639266513966104600,
+              "status": "STABLE"
+            },
+            {
+              "id": 14248,
+              "name": "chrome",
+              "startTicks": 639266524546606200,
+              "status": "STABLE"
+            },
+            {
+              "id": 14560,
+              "name": "chrome",
+              "startTicks": 639266537156826000,
+              "status": "STABLE"
+            },
+            {
+              "id": 15456,
+              "name": "node",
+              "startTicks": 639266543119644500,
+              "status": "STABLE"
+            },
+            {
+              "id": 15460,
+              "name": "msedge",
+              "startTicks": 639266542345884900,
+              "status": "STABLE"
+            },
+            {
+              "id": 15528,
+              "name": "msedge",
+              "startTicks": 639266482186201200,
+              "status": "STABLE"
+            },
+            {
+              "id": 15712,
+              "name": "msedge",
+              "startTicks": 639266482790773600,
+              "status": "STABLE"
+            },
+            {
+              "id": 15724,
+              "name": "ChatGPT",
+              "startTicks": 639266495118672600,
+              "status": "STABLE"
+            },
+            {
+              "id": 16368,
+              "name": "Code",
+              "startTicks": 639266515339373200,
+              "status": "STABLE"
+            },
+            {
+              "id": 16404,
+              "name": "Code",
+              "startTicks": 639266474069445500,
+              "status": "STABLE"
+            },
+            {
+              "id": 16516,
+              "name": "codex",
+              "startTicks": 639266487102834400,
+              "status": "STABLE"
+            },
+            {
+              "id": 16576,
+              "name": "msedge",
+              "startTicks": 639266482190455200,
+              "status": "STABLE"
+            },
+            {
+              "id": 17084,
+              "name": "codex",
+              "startTicks": 639266522898509800,
+              "status": "STABLE"
+            },
+            {
+              "id": 17244,
+              "name": "Code",
+              "startTicks": 639266536174406100,
+              "status": "STABLE"
+            },
+            {
+              "id": 17372,
+              "name": "node",
+              "startTicks": 639266522626490200,
+              "status": "STABLE"
+            },
+            {
+              "id": 17648,
+              "name": "Code",
+              "startTicks": 639266474066625300,
+              "status": "STABLE"
+            },
+            {
+              "id": 18068,
+              "name": "dllhost",
+              "startTicks": 639262935015035600,
+              "status": "STABLE"
+            },
+            {
+              "id": 18416,
+              "name": "node",
+              "startTicks": 639266522626635400,
+              "status": "STABLE"
+            },
+            {
+              "id": 18536,
+              "name": "ChatGPT",
+              "startTicks": 639266454683637600,
+              "status": "STABLE"
+            },
+            {
+              "id": 18744,
+              "name": "chrome",
+              "startTicks": 639266531561001900,
+              "status": "STABLE"
+            },
+            {
+              "id": 18816,
+              "name": "ChatGPT",
+              "startTicks": 639266455080857600,
+              "status": "STABLE"
+            },
+            {
+              "id": 19188,
+              "name": "msedge",
+              "startTicks": 639266482189585900,
+              "status": "STABLE"
+            },
+            {
+              "id": 19264,
+              "name": "node",
+              "startTicks": 639266522911345200,
+              "status": "STABLE"
+            },
+            {
+              "id": 19376,
+              "name": "chrome",
+              "startTicks": 639266524547633800,
+              "status": "STABLE"
+            },
+            {
+              "id": 19408,
+              "name": "codex",
+              "startTicks": 639266522612723200,
+              "status": "STABLE"
+            },
+            {
+              "id": 19756,
+              "name": "node",
+              "startTicks": 639266541046997900,
+              "status": "STABLE"
+            },
+            {
+              "id": 19768,
+              "name": "msedge",
+              "startTicks": 639266539036356500,
+              "status": "STABLE"
+            },
+            {
+              "id": 19984,
+              "name": "Code",
+              "startTicks": 639266474087593600,
+              "status": "STABLE"
+            },
+            {
+              "id": 20200,
+              "name": "node",
+              "startTicks": 639266522446487900,
+              "status": "STABLE"
+            },
+            {
+              "id": 20276,
+              "name": "ChatGPT",
+              "startTicks": 639266454683112300,
+              "status": "STABLE"
+            },
+            {
+              "id": 20280,
+              "name": "msedge",
+              "startTicks": 639266482188420400,
+              "status": "STABLE"
+            },
+            {
+              "id": 20440,
+              "name": "ChatGPT",
+              "startTicks": 639266454683179600,
+              "status": "STABLE"
+            },
+            {
+              "id": 21028,
+              "name": "ChatGPT",
+              "startTicks": 639266454667988100,
+              "status": "STABLE"
+            },
+            {
+              "id": 21032,
+              "name": "ChatGPT",
+              "startTicks": 639266495006143400,
+              "status": "STABLE"
+            },
+            {
+              "id": 21204,
+              "name": "Code",
+              "startTicks": 639266474082060000,
+              "status": "STABLE"
+            },
+            {
+              "id": 21916,
+              "name": "chrome",
+              "startTicks": 639266532129741800,
+              "status": "STABLE"
+            },
+            {
+              "id": 22004,
+              "name": "ChatGPT",
+              "startTicks": 639266477180019800,
+              "status": "STABLE"
+            },
+            {
+              "id": 22176,
+              "name": "chrome",
+              "startTicks": 639266524546756200,
+              "status": "STABLE"
+            },
+            {
+              "id": 22504,
+              "name": "chrome",
+              "startTicks": 639266541418055800,
+              "status": "STABLE"
+            }
+          ],
+          "concurrentBuildTestProfiler": "NONE",
+          "concurrentProcessIdsAndNames": [],
+          "result": "FAIL",
+          "SAMPLE_VALIDITY": "VALID",
+          "reasons": [
+            "TOTAL_CPU_ABOVE_20",
+            "FREE_MEMORY_BELOW_2048_MIB",
+            "SINGLE_UNRELATED_PROCESS_ABOVE_5",
+            "COMBINED_UNRELATED_CPU_ABOVE_15"
+          ],
+          "FORMAL_SERIES_ID": "ev14-d-formal-v4-2-20261003-01",
+          "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+          "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+          "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+          "HEAD_COMMIT": "267f0595dc793136702bd5bc40308144cf107d56",
+          "BOUND_AT": "2026-10-03T22:58:46.863Z",
+          "BINDING_VERSION": "EV14-HOST-BINDING-1"
+        }
+      ],
+      "collectorStdout": "{\"campaignId\":\"ev14-d-host-ev14-d-formal-v4-2-20261003-01\",\"EVIDENCE_PURPOSE\":\"FORMAL\",\"CLASSIFICATION\":\"FORMAL_HOST_GATE\",\"status\":\"FORMAL_HOST_GATE_FAIL\",\"collectorWorks\":false,\"hostEnvironmentCurrentlyEligible\":false,\"samplesCollected\":1,\"sampleIds\":[1],\"formalPerformanceAttempts\":0,\"FORMAL_SERIES_ID\":\"ev14-d-formal-v4-2-20261003-01\",\"HOST_ID\":\"ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e\",\"HOST_METADATA_DIGEST\":\"2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5\",\"TOOLING_MANIFEST_HASH\":\"90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee\",\"HEAD_COMMIT\":\"267f0595dc793136702bd5bc40308144cf107d56\",\"BOUND_AT\":\"2026-10-03T22:58:46.863Z\",\"BINDING_VERSION\":\"EV14-HOST-BINDING-1\"}"
+    }
+  }
+}

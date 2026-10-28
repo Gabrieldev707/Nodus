@@ -1,0 +1,258 @@
+[
+  {
+    "name": "Native startup uses final isolated package",
+    "status": "PASS",
+    "evidence": "file:///C:/Users/dluxa/OneDrive/Documentos/ChatGPT/Nodus/work/human-product-review-v2/package/resources/app/dist/index.html"
+  },
+  {
+    "name": "Light theme survives normal restart",
+    "status": "PASS",
+    "evidence": "Chosen through Appearance on v1, observed on v2"
+  },
+  {
+    "name": "Profile role and bio survive restart",
+    "status": "PASS",
+    "evidence": "25-profile-restart.png; displayed Unicode values match UI save"
+  },
+  {
+    "name": "Grid renderer no longer covers dots",
+    "status": "PASS",
+    "evidence": "24-grid-light-final.png; SVG r=0.5 fill rgb122,132,147 at overview"
+  },
+  {
+    "name": "Library text search narrows results",
+    "status": "PASS",
+    "evidence": "Search bug returns one Blueprint"
+  },
+  {
+    "name": "Library preview keeps execution explicit",
+    "status": "PASS",
+    "evidence": "26-library-preview-light.png"
+  },
+  {
+    "name": "Optional intelligence remains disabled without credential",
+    "status": "PASS",
+    "evidence": "No credential configured; guided mode available"
+  },
+  {
+    "name": "Reviewed Blueprint creates a local Path",
+    "status": "INVALID_OBSERVER_ASSUMPTION",
+    "evidence": "DOM node count is viewport-virtualized; it cannot establish total project node count. Replaced by public Path detail + Focus Path qualification."
+  },
+  {
+    "name": "Library Apply creates expected Path provenance",
+    "status": "PASS",
+    "evidence": "Actual newly created Path selected via UI; Blueprint version and 5-node metadata match reviewed proposal"
+  },
+  {
+    "name": "Files actions are content sized",
+    "status": "PASS",
+    "evidence": "30-after-files-light.png; widths 111,97,151 vs baseline1369"
+  },
+  {
+    "name": "Focus header keeps four controls on one line",
+    "status": "PASS",
+    "evidence": "30-after-files-light.png"
+  },
+  {
+    "name": "Opening Markdown does not select it",
+    "status": "PASS",
+    "evidence": "Preview and source selection remain separate"
+  },
+  {
+    "name": "Markdown becomes context only after explicit inclusion",
+    "status": "PASS",
+    "evidence": "Explicit Add to Handoff created visible README.md File · Live reference in Sources"
+  },
+  {
+    "name": "Terminal favorite describes a local navigation shortcut",
+    "status": "PASS",
+    "evidence": "Existing favorite.open commands consume it; no running-process promise"
+  },
+  {
+    "name": "Terminal renders accented text and Greek glyph",
+    "status": "PASS",
+    "evidence": "33-terminal-unicode-live.png, direct PTY echo, no replacement glyphs"
+  },
+  {
+    "name": "Requested model and effort visible before Handoff preview",
+    "status": "INVALID_OBSERVER_ASSUMPTION",
+    "evidence": "Observer expected a different Portuguese label; actual visible label is Configuração solicitada para execução."
+  },
+  {
+    "name": "Execution distinguishes requested configuration from unknown runtime",
+    "status": "PASS",
+    "evidence": "35-requested-model-handoff.png; summary appears before preview; no defaults invented"
+  },
+  {
+    "name": "Compiled Handoff requires separate confirmation",
+    "status": "PASS",
+    "evidence": "36-compiled-handoff-review.png; reviewed payload local, dispatch button untouched"
+  },
+  {
+    "name": "All three themes work in both locales",
+    "status": "PASS",
+    "evidence": "12 matrix screenshots; light#ffffff, graphite#181818, black#000000; fonts loaded"
+  },
+  {
+    "name": "Settings section provides a return control",
+    "status": "INVALID_OBSERVER_ASSUMPTION",
+    "evidence": "Observer used lowercase settings; actual accessible name is Back to Settings."
+  },
+  {
+    "name": "Settings section has accessible Back",
+    "status": "PASS",
+    "evidence": "Root search Appearance -> Enter -> visible Back to Settings"
+  },
+  {
+    "name": "Settings Back returns to root",
+    "status": "PASS",
+    "evidence": "Native modal root observed"
+  },
+  {
+    "name": "Escape restores prior work",
+    "status": "PASS",
+    "evidence": "Previous Canvas visible"
+  },
+  {
+    "name": "Narrow Settings fits native supported window",
+    "status": "PASS",
+    "evidence": "960x760 requested; actual client962x760, keyboard focus remains in dialog"
+  },
+  {
+    "name": "Edit mode still pans empty Canvas",
+    "status": "PASS",
+    "evidence": {
+      "before": "transform: translate(405.296px, 362.781px) scale(0.0896985);",
+      "after": "transform: translate(485.296px, 382.781px) scale(0.0896985);"
+    }
+  },
+  {
+    "name": "Reduced motion removes control transitions",
+    "status": "PASS",
+    "evidence": "Visible app renderer media emulation, OS preferences unchanged"
+  },
+  {
+    "name": "Narrow Connections has no page overflow",
+    "status": "PASS",
+    "evidence": "Actual client962px; 41-connections-narrow-pt-BR.png"
+  },
+  {
+    "name": "Final native package retains PT-BR and black",
+    "status": "PASS",
+    "evidence": "Normal restart into final source package"
+  },
+  {
+    "name": "Settings root has no self-opening search option",
+    "status": "PASS",
+    "evidence": "42-final-settings-root.png; search remains an input"
+  },
+  {
+    "name": "Local avatar input persists without face alteration",
+    "status": "PASS",
+    "evidence": "Synthetic approved Nodus PNG used as local QA avatar; object-fit:cover, no personal image"
+  },
+  {
+    "name": "Notes preserves local draft and explicit Save",
+    "status": "PASS",
+    "evidence": "44-notes-final.png and 45-diagram-final.png; existing drafts restored, no autosend"
+  },
+  {
+    "name": "History explicit UTF-8 import",
+    "status": "PASS",
+    "evidence": {
+      "policy": "OFF",
+      "manual": true,
+      "readOnly": ""
+    }
+  },
+  {
+    "name": "History continuation preview is local",
+    "status": "PASS",
+    "evidence": {
+      "sent": false,
+      "newRun": false
+    }
+  },
+  {
+    "name": "Notification individual read",
+    "status": "PASS",
+    "evidence": {
+      "unreadHeader": "Notificações\n19 notificações não lidas\nMarcar todas como lidas\nConfigurações\nShell conclui"
+    }
+  },
+  {
+    "name": "Notification read survives reopen",
+    "status": "PASS",
+    "evidence": {}
+  },
+  {
+    "name": "Notification opens historical Run without dispatch",
+    "status": "PASS",
+    "evidence": {
+      "model": "Not applicable, local shell",
+      "result": "Completed, changes unobserved"
+    }
+  },
+  {
+    "name": "Browser remains stopped with untrusted cached observation",
+    "status": "PASS",
+    "evidence": {
+      "session": "stopped",
+      "networkStarted": false
+    }
+  },
+  {
+    "name": "Release package starts and preserves read count",
+    "status": "PASS",
+    "evidence": {
+      "package": "human-product-review-release"
+    }
+  },
+  {
+    "name": "History import survives normal release restart",
+    "status": "PASS",
+    "evidence": {}
+  },
+  {
+    "name": "Capture options translated with unchanged OFF policy",
+    "status": "PASS",
+    "evidence": {}
+  },
+  {
+    "name": "History default instruction is localized",
+    "status": "PASS",
+    "evidence": {}
+  },
+  {
+    "name": "Focus keeps semantic CSS class and localized type",
+    "status": "PASS",
+    "evidence": {}
+  },
+  {
+    "name": "Notification destination matches saved Run or Activity fallback",
+    "status": "PASS",
+    "evidence": {}
+  },
+  {
+    "name": "New Path lays out five steps without overlap",
+    "status": "PASS",
+    "evidence": {
+      "gaps": [
+        36,
+        36,
+        36,
+        36
+      ]
+    }
+  },
+  {
+    "name": "Diagram diamond and long label undo to unchanged document",
+    "status": "PASS",
+    "evidence": {
+      "saved": false,
+      "createdShape": "DIAMOND",
+      "untrustedExecutionEdges": false
+    }
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "5cf8f99f92fce451260602261dffb51b833b5de0e82c055c6f23d25d1fbce0e9",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T03:08:27.103Z",
+      "selector": ".notification-list li:first-child .notification-row-actions button:text-is(\"Focar\")",
+      "op": "click"
+    },
+    {
+      "at": "2026-10-08T03:08:27.848Z",
+      "selector": ".focus-mode--conversation",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:08:27.917Z",
+      "selector": ".conversation-run-card[data-state=\"INTERRUPTED\"]",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:08:28.256Z",
+      "name": "53-notification-to-owned-conversation-run",
+      "op": "screenshot"
+    },
+    {
+      "at": "2026-10-08T03:08:28.602Z",
+      "op": "click",
+      "name": "Voltar ao Canvas",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:08:28.939Z",
+      "op": "click",
+      "name": "Configurações de notificações",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:08:29.018Z",
+      "selector": ".notification-settings-fields",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:08:29.123Z",
+      "op": "snapshot"
+    }
+  ]
+}

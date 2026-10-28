@@ -1,0 +1,12 @@
+locator.focus: Error: strict mode violation: getByRole('button', { name: 'Commands', exact: true }) resolved to 2 elements:
+    1) <button type="button" title="Commands" data-selected="false" aria-label="Commands" class="navigation-row">…</button> aka getByRole('button', { name: 'Commands', description: 'Commands' })
+    2) <button type="button" class="icon-button" aria-label="Commands">…</button> aka locator('header').filter({ hasText: 'Local project · Nodus — 2026-' }).getByLabel('Commands')
+
+Call log:
+  - waiting for getByRole('button', { name: 'Commands', exact: true })
+
+    at C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\f\harness\native-interaction.mjs:32:82 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Commands', exact: true })"
+  ]
+}

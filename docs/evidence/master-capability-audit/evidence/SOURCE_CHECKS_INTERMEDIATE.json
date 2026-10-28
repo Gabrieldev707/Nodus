@@ -1,0 +1,142 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "855b48f90b515d900ff2a3a8204b0a2e2b918b71854bef7b58a28c4cf5d3bc62",
+  "at": "2026-10-08T03:09:54.256Z",
+  "baseline": "4278375ed1bad0c89629153693f44830d8d36cf0",
+  "changedSourceFiles": 29,
+  "secretScan": {
+    "status": "PASS",
+    "matches": [],
+    "scope": "Changed production sources and new regression tests only; publication evidence must be scanned again before commit"
+  },
+  "utf8": {
+    "status": "PASS",
+    "invalidUTF8": [],
+    "replacement": []
+  },
+  "freeze": {
+    "status": "PRESERVED",
+    "files": 498,
+    "failures": []
+  },
+  "preexistingUntrackedEV14": 50,
+  "diffCheck": "PASS",
+  "hashes": [
+    {
+      "path": "apps/desktop/electron/main/index.ts",
+      "sha256": "d96ee5ce7fc999b886f52e2bda221cec63b6859731a989a92e598e28d0ecf641"
+    },
+    {
+      "path": "apps/desktop/src/canvas/CanvasInspector.tsx",
+      "sha256": "54a825b5c41340d03a423eaab5291747f5a79459db7639cba20d3255edf2d361"
+    },
+    {
+      "path": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+      "sha256": "709be0a06da07ba9b2642c642edd2e59a647ea5425b1c805d83da64aa638d223"
+    },
+    {
+      "path": "apps/desktop/src/canvas/NodusNode.tsx",
+      "sha256": "a3c2c603809ca07afac028b9fdf9f7633c0f8139e6416754169089c48e7addbd"
+    },
+    {
+      "path": "apps/desktop/src/context/ContextHandoff.tsx",
+      "sha256": "464b0b486e4c002bfb3a0a7bcb77362aeb19144383ea0e1848e2bfae57ad211f"
+    },
+    {
+      "path": "apps/desktop/src/context/ContextInspector.tsx",
+      "sha256": "4e8618a053d81496be3cc763b0fa25f61d9edb8f7a491609b28ba6ebbf7d1f4e"
+    },
+    {
+      "path": "apps/desktop/src/diagram/DiagramEditor.tsx",
+      "sha256": "978d6879b101ee8922f4185e520be8da073f1ecb4f9ff8a14c98bae393109b43"
+    },
+    {
+      "path": "apps/desktop/src/diagram/diagram.css",
+      "sha256": "7bd5bb737e464220dfcd73b49a498414445e30fdee2464379ac7e4f0b44ca5cc"
+    },
+    {
+      "path": "apps/desktop/src/i18n/en.json",
+      "sha256": "42f0df062c26b17ebb1c7adee8e3703bdb6b608fa7ca1c27e1d4ec8fb70c49aa"
+    },
+    {
+      "path": "apps/desktop/src/i18n/i18n.test.ts",
+      "sha256": "dfdc7bb71639ee9f1bc5c6ee570d48a05753dcf53c756c1d26c603ef36d52856"
+    },
+    {
+      "path": "apps/desktop/src/i18n/pt-BR.json",
+      "sha256": "406a8c586ef1bed1db43ca99ebc4853c26b995cc6355409047c12397ec47687f"
+    },
+    {
+      "path": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+      "sha256": "3a176c5c5b8387c7c2f381e3f54ccc58d6963ed44e4299f2de1462eb36d67663"
+    },
+    {
+      "path": "apps/desktop/src/library/ConnectionsView.tsx",
+      "sha256": "70a8e1061c7455ae0f160669f622cbfba169b42f180dcca573c019717abcf6fd"
+    },
+    {
+      "path": "apps/desktop/src/library/PathControls.tsx",
+      "sha256": "6f53bbc73ef0d35cd9ea20f610f2369182fc31bd1907fc943f25133d7a4c841c"
+    },
+    {
+      "path": "apps/desktop/src/spatial/FocusMode.tsx",
+      "sha256": "57866ef0d512111f502700367aff66fd1aebbf4355bd3cf72966ea4796fbdd1c"
+    },
+    {
+      "path": "apps/desktop/src/spatial/FocusSurfaceNavigator.tsx",
+      "sha256": "d4fb309f886eb4578635cfdafd0d64a286b82a4d620329454b621eb874ef2f80"
+    },
+    {
+      "path": "apps/desktop/src/spatial/QuickLook.tsx",
+      "sha256": "75ca43a7f50be885a6f678e04cc002feab0f28381c0b9ac043271bf6b305484a"
+    },
+    {
+      "path": "packages/domain/src/builder-intelligence.ts",
+      "sha256": "ae4bb6db4fa7e7cc70da50691f2534874d73256cf2d6a9a01677ad12e8756ec0"
+    },
+    {
+      "path": "packages/terminal-runtime/src/process-manager.test.ts",
+      "sha256": "ce02e95d6114f4e590f7d593781d6310c0503080e21e4837cf64e0dcbd71de1b"
+    },
+    {
+      "path": "packages/terminal-runtime/src/process-manager.ts",
+      "sha256": "a754c819a9e91dfad8ede0aebce0324223e9edc0ea726bbc446b6fa1c511cecb"
+    },
+    {
+      "path": "apps/desktop/electron/main/terminal-output-recovery.test.ts",
+      "sha256": "f76a8f917fcfce8b738e7fb9688e6644e6500304709789f9f0cd00d17badb9e6"
+    },
+    {
+      "path": "apps/desktop/electron/main/terminal-output-recovery.ts",
+      "sha256": "e151e1d02500c223df980988c11a5f3e0f72f76f91c3dfddb3f99f77185f0cc0"
+    },
+    {
+      "path": "apps/desktop/src/canvas/conversation-events.test.ts",
+      "sha256": "d6f31c48132bae2ab727a5f87aae384737a011b7550510fbf7f73f1643c3eab7"
+    },
+    {
+      "path": "apps/desktop/src/canvas/conversation-events.ts",
+      "sha256": "009bf3463d043353924210a5c619b27e29840ed4df44c58b0aa4d00b4c041961"
+    },
+    {
+      "path": "apps/desktop/src/diagram/label-layout.test.ts",
+      "sha256": "c35a12449e90d0fec89579ad1bebd91b89cedd23a8deb1f946d0ac77c5c22abe"
+    },
+    {
+      "path": "apps/desktop/src/diagram/label-layout.ts",
+      "sha256": "168c3924d6ff08f3e3ec1e953fae162b9d6f1803bfbc1f528da5fba59f7e53f6"
+    },
+    {
+      "path": "apps/desktop/src/i18n/built-in-titles.test.ts",
+      "sha256": "2b291a5f5484e9b5629231aa095e70fec4f593d3d2425b2b32dad648dcc21b29"
+    },
+    {
+      "path": "apps/desktop/src/i18n/built-in-titles.ts",
+      "sha256": "0d19b8c77dc4f6867f7bc433c872e5d457e25ec24bca7ef62456e78bde2e91dd"
+    },
+    {
+      "path": "apps/desktop/src/library/ConnectionsView.test.tsx",
+      "sha256": "22d7e6a91f548d152094ac4c6e9b1a611d34673261079bccca9ffc5008cb4db1"
+    }
+  ]
+}

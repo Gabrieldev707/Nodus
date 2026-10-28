@@ -1,0 +1,144 @@
+{
+  "status": "LIVE_SYNTHETIC_EVALUATION",
+  "consent": "User explicitly authorized OpenRouter key and free-model evaluation; each synthetic request used one exact scoped ALLOW_ONCE preview.",
+  "results": [
+    {
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "expected": "web_app",
+      "actual": "web_app",
+      "valid": true,
+      "matching": true,
+      "elapsedMs": 6383,
+      "payloadSha256": "6729f891055437a2ce7ee3c84e97d9298273dca37de8b99f001c1bbd046255f0",
+      "requests": [
+        {
+          "destination": "https://openrouter.ai/api/v1/models",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 454
+        },
+        {
+          "destination": "https://openrouter.ai/api/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "elapsedMs": 952
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "expected": "bug",
+      "actual": "bug",
+      "valid": true,
+      "matching": true,
+      "elapsedMs": 2983,
+      "payloadSha256": "da481551e72ec858f9243e534d05554947bde09b56a94928e316150e14f2dc0d",
+      "requests": [
+        {
+          "destination": "https://openrouter.ai/api/v1/models",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 143
+        },
+        {
+          "destination": "https://openrouter.ai/api/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "elapsedMs": 394
+        }
+      ]
+    },
+    {
+      "model": "nvidia/nemotron-3-super-120b-a12b:free",
+      "expected": "competitors",
+      "actual": "competitors",
+      "valid": true,
+      "matching": true,
+      "elapsedMs": 5073,
+      "payloadSha256": "edc46911887fd7beed37a6007dcf7f10d9e661f29be1b845234b645ec6e4d5a2",
+      "requests": [
+        {
+          "destination": "https://openrouter.ai/api/v1/models",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 105
+        },
+        {
+          "destination": "https://openrouter.ai/api/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "elapsedMs": 492
+        }
+      ]
+    },
+    {
+      "model": "qwen/qwen3.8-27b:free",
+      "expected": "web_app",
+      "actual": "web_app",
+      "valid": true,
+      "matching": true,
+      "elapsedMs": 13789,
+      "payloadSha256": "d1392900835a1c0cdfe79952a3e01d64e398685abe4ed3853de5a5fcda817940",
+      "requests": [
+        {
+          "destination": "https://openrouter.ai/api/v1/models",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 99
+        },
+        {
+          "destination": "https://openrouter.ai/api/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "elapsedMs": 820
+        }
+      ]
+    },
+    {
+      "model": "qwen/qwen3.8-27b:free",
+      "expected": "bug",
+      "actual": "bug",
+      "valid": true,
+      "matching": true,
+      "elapsedMs": 8521,
+      "payloadSha256": "d4a0ea1dc5b19d196d47a781df92a612b4f5cc3c693c2ba523624c02686ef2ba",
+      "requests": [
+        {
+          "destination": "https://openrouter.ai/api/v1/models",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 100
+        },
+        {
+          "destination": "https://openrouter.ai/api/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "elapsedMs": 313
+        }
+      ]
+    },
+    {
+      "model": "qwen/qwen3.8-27b:free",
+      "expected": "competitors",
+      "actual": "competitors",
+      "valid": true,
+      "matching": true,
+      "elapsedMs": 17355,
+      "payloadSha256": "490358f780ba4efef1909a0c005ec167cea6d5da7267540ba285042ce772b620",
+      "requests": [
+        {
+          "destination": "https://openrouter.ai/api/v1/models",
+          "method": "GET",
+          "status": 200,
+          "elapsedMs": 105
+        },
+        {
+          "destination": "https://openrouter.ai/api/v1/chat/completions",
+          "method": "POST",
+          "status": 200,
+          "elapsedMs": 424
+        }
+      ]
+    }
+  ]
+}

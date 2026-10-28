@@ -1,0 +1,155 @@
+{
+  "schema": "EV15-A-DOCUMENTATION-AUDIT-1",
+  "date": "2026-10-04",
+  "lane": "READ_ONLY_SOURCE_REVIEW_PLUS_DOCUMENTATION_VALIDATION",
+  "auditor": "Single-agent explicit review; no independent auditor or runtime use claimed",
+  "checks": [
+    {
+      "name": "EV14_and_V4_3_byte_preservation",
+      "result": "PASS",
+      "detail": "498 historical/protected files;178 manifest paths"
+    },
+    {
+      "name": "no_existing_tracked_file_edit",
+      "result": "PASS",
+      "detail": "Existing tracked files unchanged"
+    },
+    {
+      "name": "source_references",
+      "result": "PASS",
+      "detail": "All21surface and7finding source references exist"
+    },
+    {
+      "name": "matrix_unique_ids",
+      "result": "PASS",
+      "detail": "217 unique IDs"
+    },
+    {
+      "name": "matrix_truthful_execution_status",
+      "result": "PASS",
+      "detail": "No runtime PASS promoted from inventory"
+    },
+    {
+      "name": "matrix_eight_dimensions",
+      "result": "PASS",
+      "detail": "Each case has eight dimensions, prerequisite/oracle/evidence"
+    },
+    {
+      "name": "surface_workstream_coverage",
+      "result": "PASS",
+      "detail": "21surfaces plus DOG workflow covered"
+    },
+    {
+      "name": "severity_and_disposition",
+      "result": "PASS",
+      "detail": "All five Important require fix/evidence or explicit human waiver"
+    },
+    {
+      "name": "exact_candidate_secret_scan",
+      "result": "PASS",
+      "detail": "10 doc/JSON publication files; common credential patterns; manual content review includes hash-only history proof"
+    }
+  ],
+  "sourceManifest": [
+    {
+      "path": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+      "sha256": "72f514401e437278c40f3779a09c2380c16d66d76587724ef45df3b4e62561c3"
+    },
+    {
+      "path": "apps/desktop/src/canvas/node-visual-model.ts",
+      "sha256": "7ab48faa7c3dba381d85ae50b0fe0793c21eaeae633d65fb5ef83bdee0168248"
+    },
+    {
+      "path": "apps/desktop/src/context/ContextInspector.tsx",
+      "sha256": "354a402de6675e199f269a3cb73ffae1829daba55181673bc542a0faecedd60c"
+    },
+    {
+      "path": "apps/desktop/src/context/ContextHandoff.tsx",
+      "sha256": "108b30e1822ee609c1b34958b1aea7b9711ff227a3a746507ab8ee3201af199f"
+    },
+    {
+      "path": "apps/desktop/src/execution/run-presentation.ts",
+      "sha256": "7cb7500b2e2bd22a6d5e0478a5ceaf8983b44e114f4e4cd916815bd58e1b2dfc"
+    },
+    {
+      "path": "apps/desktop/src/App.tsx",
+      "sha256": "7a0c9a81033e01bdb2569a175577d391f4cf3b958c23ba6fa7ee9e215ef09035"
+    },
+    {
+      "path": "apps/desktop/electron/main/browser-runtime.ts",
+      "sha256": "41bfac9844dabb0b46897132286cb4d6cb711a7f205c04c539d0d27cdf74e00e"
+    },
+    {
+      "path": "apps/desktop/electron/main/conversation-ipc.ts",
+      "sha256": "fb0a1c4ea90bdc18d4a7d3051be90ded2b9b9cd79b52b9e799cc0939a1119253"
+    },
+    {
+      "path": "apps/desktop/electron/main/continuity-close.ts",
+      "sha256": "f51e75f0415a6807a6bc23d9073112e1165d52683949338c8d9eef806e0ed9df"
+    },
+    {
+      "path": "packages/core/src/application.ts",
+      "sha256": "e57d8878f8965ad85edea8289cb2716c38cbe87f7767400c7fbb827522673767"
+    },
+    {
+      "path": "packages/terminal-runtime/src/codex-adapter.ts",
+      "sha256": "512defc1693deaea854c11853eacc26cff901685e2efdbfc6c936aa3435da914"
+    },
+    {
+      "path": "packages/terminal-runtime/src/claude-adapter.ts",
+      "sha256": "76b894fbc975e7f24f704a418b95fc15ded0ccc517e7f7badbd3ae4481a43e23"
+    },
+    {
+      "path": "packages/terminal-runtime/src/shell-adapter.ts",
+      "sha256": "b1e619ee4a98e7a17da53ed613de2015090fa2718bfa7468c3a8cf4cf8b129ce"
+    },
+    {
+      "path": "packages/persistence/src/schema.ts",
+      "sha256": "a563726b8e48750f6990b8297f5fc1a25a5e5d6a955237d3570dcfd51ddb176f"
+    },
+    {
+      "path": "packages/persistence/src/database.ts",
+      "sha256": "6173f75210a9d7bcfd7a6c1bfc6ccc8b6bce9d0dd249ed52205d51db4f7e7678"
+    },
+    {
+      "path": "packages/domain/src/work-session.ts",
+      "sha256": "0af01964fc42155332bf384d52688756408eff0d177488b581c25ac803bf5341"
+    },
+    {
+      "path": "packages/domain/src/schemas.ts",
+      "sha256": "4405765be5195af9bd5445f8fb60a14eefef7c61f1ccddefa01c3a7e60e8b1b4"
+    },
+    {
+      "path": "packages/orchestration/src/conversation-bridge-service.ts",
+      "sha256": "3bf6ae1441633f6029e1a84f4b3f8b7e41292b45bb66f7eeffdf25eea136c941"
+    },
+    {
+      "path": "packages/orchestration/src/context-handoff-service.ts",
+      "sha256": "21190c453f58752abe919a4be09d8b0ce7c99973a79da29e49969633373f298f"
+    },
+    {
+      "path": "packages/orchestration/src/source-service.ts",
+      "sha256": "02f2246e241fddbc42e4ba16200cd7d56e67898a6743ffa0e4f30b9e75fb5201"
+    },
+    {
+      "path": "packages/orchestration/src/permission-service.ts",
+      "sha256": "05d4cc84075a047efe0329569ed6a1a41cdf77bab1715bed62170715437134ec"
+    },
+    {
+      "path": "packages/orchestration/src/notification-service.ts",
+      "sha256": "0debf0c6f464305552f3e229036e454a5c59f333e66fa7764ba6cd61997a8347"
+    }
+  ],
+  "engineering": "PASS_FOR_INVENTORY_ONLY",
+  "governance": "PASS_FOR_PLAN_ONLY",
+  "UX": "PLANNED_NOT_EXECUTED",
+  "productAcceptance": "NOT_EXECUTED",
+  "typecheckLintUnitE2E": "NOT_RUN_DOCUMENTATION_ONLY_NO_PRODUCT_CODE_CHANGE",
+  "secretCheck": "PASS_EXACT_10_DOCUMENT_CANDIDATES_PLUS_MANUAL_CONTENT_REVIEW",
+  "limitations": [
+    "No new screenshots/native sessions/provider authentication/dogfood measurements",
+    "Installed official CLI capabilities are unverified; adapter contract alone inventoried",
+    "Parameterized adaptation variants must be enumerated before later execution",
+    "Historical EV14/EV12 evidence remains history"
+  ]
+}

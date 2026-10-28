@@ -1,0 +1,67 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "7182fcc70fd2c4afe64f6504f6be8deab8786f37aeddce4c10ca953e1654e224",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T00:21:47.830Z",
+      "op": "click",
+      "selector": ".library-grid button:text-is(\"Prévia\")"
+    },
+    {
+      "at": "2026-10-08T00:21:48.175Z",
+      "op": "click",
+      "selector": "dialog[open] details > summary"
+    },
+    {
+      "at": "2026-10-08T00:21:48.272Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Nome",
+      "value": "API — auditoria local"
+    },
+    {
+      "at": "2026-10-08T00:21:48.378Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Descrição",
+      "value": "Cópia descartável para testar versões sem alterar Blueprints aprovados."
+    },
+    {
+      "at": "2026-10-08T00:21:48.497Z",
+      "op": "click",
+      "role": "button",
+      "name": "Salvar nova versão"
+    },
+    {
+      "at": "2026-10-08T00:21:48.650Z",
+      "op": "assertText"
+    },
+    {
+      "at": "2026-10-08T00:21:48.714Z",
+      "op": "key",
+      "key": "Escape"
+    },
+    {
+      "at": "2026-10-08T00:21:49.065Z",
+      "op": "screenshot",
+      "name": "19-my-library-v2"
+    },
+    {
+      "at": "2026-10-08T00:21:49.332Z",
+      "op": "click",
+      "role": "button",
+      "name": "Voltar ao Canvas"
+    },
+    {
+      "at": "2026-10-08T00:21:49.733Z",
+      "op": "click",
+      "role": "button",
+      "name": "Iniciar Builder"
+    },
+    {
+      "at": "2026-10-08T00:21:49.814Z",
+      "op": "snapshot"
+    }
+  ]
+}

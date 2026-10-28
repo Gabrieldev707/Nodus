@@ -1,0 +1,304 @@
+{
+  "PRODUCT_POLISH_STATUS": "PASS_WITH_QUALIFICATIONS",
+  "SOURCE_COMMIT": "fc49cf7891ee674e7f6da36e44231fd6dd32d77a",
+  "FINAL_COMMIT": "Evidence seal commit resolved in GIT_FINALIZATION.json after push; validated renderer code 207f03510960a8cb5612fd9a83ac72305be9d28b",
+  "IDENTITY_PRESERVED": true,
+  "MACOS_DIRECTION_PRESERVED": "PASS visual direction; actual macOS native validation pending",
+  "ASSET_INTAKE": "P0_INTAKE.json; existing official provider assets inspected before code",
+  "NODUS_LOGO_STATUS": "No exported product SVG/icon supplied; existing Workflow mark preserved; reference board not traced or committed",
+  "PROFILE_PHOTO_STATUS": "NOT_PROVIDED; existing initials/optional local image preserved",
+  "PROVIDER_LOGO_STATUS": "PASS official OpenAI/Claude SVG and transparent Gemini RGBA PNG; OpenAI light monochrome fill variant preserves geometry",
+  "EXECUTOR_LOGO_STATUS": "PASS existing real executor glyphs; no fake connected/installed state",
+  "RASTER_BACKGROUND_ASSETS_REMAINING": "0 in supplied provider marks; reference board excluded from product assets",
+  "BUTTON_SYSTEM_STATUS": "PASS 293 paired renderer buttons across 42 owners migrated; existing attributes/handlers/disabled guards preserved",
+  "BUTTON_VARIANTS": [
+    "primary",
+    "secondary",
+    "ghost",
+    "icon",
+    "destructive"
+  ],
+  "ONE_OFF_BUTTONS_REMAINING": "1 intentional aria-hidden, non-tabbed Inspector dismissal backdrop; shared Button implementation renders a native button",
+  "MODAL_SYSTEM_STATUS": "PASS existing showModal/focus trap/Escape/return focus/pending guards retained",
+  "MODAL_FAMILIES": {
+    "S": 440,
+    "M": 560,
+    "L": 880,
+    "nativeCallsites": 27
+  },
+  "MODAL_EXCEPTIONS": [
+    {
+      "owner": "EnvironmentPanel",
+      "width": 1040,
+      "reason": "Existing multi-tab project environment and logs retained"
+    },
+    {
+      "owner": "QuickLook",
+      "reason": "Existing read-only preview focus trap retained"
+    },
+    {
+      "owner": "CanvasInspector",
+      "reason": "Docked or modal responsive inspector owns existing focus behavior"
+    },
+    {
+      "owner": "DiagramEditor",
+      "reason": "Existing full-surface editor, not a settings modal"
+    }
+  ],
+  "MENU_POPOVER_STATUS": "PASS light native Command/menu hierarchy and labeled overflow control; owners retained",
+  "FILTER_STATUS": "PASS consistent wrap/segmented controls; canonical filter values unchanged",
+  "ICON_SYSTEM_STATUS": "PASS existing Lucide/action and official provider/executor system; decorative icons hidden from accessible names",
+  "CANVAS_STATUS": "PASS existing six primitives, geometry, focus/inspector/Quick Look and semantic Path colors retained",
+  "DOTTED_GRID_STATUS": "PASS world 24px adaptive dots; existing saved DOTS/GRID/PLAIN and intensity retained",
+  "EDIT_MODE_PAN_STATUS": "PASS empty primary drag pans; native node drag, Shift marquee, connections, undo/redo and editable text checked",
+  "CANVAS_TOOLBAR_STATUS": "PASS existing action owners and density preserved; grab/grabbing cursor",
+  "GENERAL_STATUS": "PASS hierarchy refined; same owners and top-right shortcuts",
+  "GENERAL_TOP_RIGHT_SHORTCUTS": "PRESERVED App.tsx navigation-actions positions and dispatch",
+  "GENERAL_DUPLICATION_DECISIONS": [
+    {
+      "action": "Notifications",
+      "shortcut": "App header + Sidebar",
+      "owner": "NotificationCenter",
+      "decision": "KEEP_BOTH",
+      "why": "Header is an immediate unread shortcut. The same center owns the list; Settings owns delivery preferences."
+    },
+    {
+      "action": "Permission Center",
+      "shortcut": "App header + Sidebar + Connections",
+      "owner": "PermissionCenter",
+      "decision": "KEEP_BOTH",
+      "why": "Contextual shortcut to the same security owner; no second policy editor created."
+    },
+    {
+      "action": "Project environment",
+      "shortcut": "App header + Usage / Run log",
+      "owner": "EnvironmentPanel",
+      "decision": "KEEP_BOTH",
+      "why": "Immediate workspace/process shortcut versus metrics and observed run troubleshooting."
+    },
+    {
+      "action": "Search settings",
+      "shortcut": "App header + Commands + Appearance",
+      "owner": "CommandDialog settingsOnly",
+      "decision": "KEEP_BOTH",
+      "why": "Global fast search versus actual appearance settings owner."
+    },
+    {
+      "action": "Connections",
+      "shortcut": "Sidebar + Conversation provider controls",
+      "owner": "ConnectionsView / ProviderFocusControls",
+      "decision": "KEEP_BOTH",
+      "why": "Provider launchers/optional builder credentials differ from the scoped isolated Conversation session."
+    },
+    {
+      "action": "History capture",
+      "shortcut": "History + Settings",
+      "owner": "CapturePolicyControl",
+      "decision": "KEEP_BOTH",
+      "why": "History owns archive browsing and import, settings owns capture policy; both render the existing policy control."
+    },
+    {
+      "action": "Usage",
+      "shortcut": "Sidebar + project filter + Environment Activity",
+      "owner": "UsageView / EnvironmentPanel",
+      "decision": "KEEP_BOTH",
+      "why": "Aggregate measured usage differs from durable activity and real process controls."
+    },
+    {
+      "action": "Builder",
+      "shortcut": "Canvas + Library Configure Path",
+      "owner": "StartBuilder",
+      "decision": "KEEP_BOTH",
+      "why": "Blank/idea entry and chosen Blueprint entry reach the same guarded proposal/preview/apply owner."
+    }
+  ],
+  "CONVERSATION_STATUS": "PASS provider/local distinction, primary Handoff and secondary History; translated human provider/state labels; no auth claim",
+  "FILES_STATUS": "PASS existing browse/read/diff/error capabilities; friendly technical error summary with exact details available",
+  "TERMINAL_STATUS": "PASS existing terminal/live/log boundaries retained",
+  "NOTES_STATUS": "PASS subtle token-based notebook margin/lines; saved and unsaved drafts preserved",
+  "DIAGRAM_STATUS": "PASS existing full-surface tools/properties/image ownership retained",
+  "LIBRARY_STATUS": "PASS existing cards/filters/recipe hierarchy and preview routes retained",
+  "START_BUILDER_STATUS": "PASS configure/preview sizes and primary/secondary actions; optional routes secondary",
+  "HISTORY_STATUS": "PASS EV15-C owners and immutable provenance reused; no second History",
+  "SOURCES_STATUS": "PASS human kind/title labels; exact original ID/hash/reference in explicit provenance; seven Source kinds checked",
+  "HANDOFF_STATUS": "PASS exact selected context/payload/working directory accessible before execution and consent",
+  "CODEX_RUN_STATUS": "PASS presentation; actual configured CLI FAILED/1 at account quota. Successful live Codex remains unqualified",
+  "RESULT_STATUS": "PASS explicit local return confirmation and correct Conversation association; existing Inspector route preserved",
+  "NOTIFICATIONS_STATUS": "PASS priority/list/action hierarchy; real events retained",
+  "PERMISSIONS_STATUS": "PASS readable capability plus exact Context; allow/deny/scope/resource/reason visible; no policy change",
+  "CONNECTIONS_STATUS": "PASS official marks and truthful isolated-session/provider states; no auth change",
+  "USAGE_STATUS": "PASS measured/local/unavailable semantics; no fabricated tokens/prices",
+  "ASSETS_STATUS": "PASS existing managed Diagram images; no new general Assets manager",
+  "TECHNICAL_CONTENT_STATUS": "PASS Primary/Details/Debug hierarchy; consent and exact Handoff payload remain inspectable before Run",
+  "DEBUG_LEAK_STATUS": "PASS no new debug panels, credentials or hidden technical-status changes",
+  "PURE_LIGHT_STATUS": "PASS native screenshots and contrast/focus checks",
+  "GRAPHITE_STATUS": "PASS native screenshots and contrast/focus checks",
+  "TRUE_BLACK_STATUS": "PASS native screenshots and contrast/focus checks",
+  "ENGLISH_STATUS": "PASS existing i18n infrastructure; localized new presentation labels",
+  "PT_BR_STATUS": "PASS localized labels, controls and native narrow layout",
+  "NARROW_VIEWPORT_STATUS": "PASS 24 distinct scenes at actual 962x780; existing responsive owner behavior retained",
+  "LOGIN_BRAND_STATUS": "PRESERVED existing provider auth owner; no new managed login",
+  "SPLASH_BRAND_STATUS": "PRESERVED no exported Nodus asset supplied",
+  "AVATAR_STATUS": "PRESERVED existing initials/local avatar; no photo supplied",
+  "ACCESSIBILITY_STATUS": "PASS primary contrast/hover >=4.5, visible keyboard focus, reduced-motion Run spinner, names and native modality checked",
+  "KEYBOARD_STATUS": "PASS native dialog trap/Escape/return focus and editor shortcuts",
+  "REAL_DOGFOOD": "PASS_WITH_LIVE_CODEX_QUOTA_QUALIFICATION; exact context consent, Shell success/exit7/Windows Stop and explicit Result return; five synthetic file hashes unchanged",
+  "TESTS": [
+    {
+      "file": "TESTS.json",
+      "passed": 589,
+      "ignored": 3,
+      "failed": 0,
+      "files": 144
+    },
+    {
+      "file": "TESTS_QA.json",
+      "passed": 110,
+      "ignored": 0,
+      "failed": 0,
+      "files": 16
+    },
+    {
+      "file": "TESTS_FINAL.json",
+      "passed": 37,
+      "ignored": 0,
+      "failed": 0,
+      "files": 9
+    }
+  ],
+  "NATIVE_CHECKS": {
+    "total": 82,
+    "groups": [
+      {
+        "file": "NATIVE_CHECKS.json",
+        "checks": 18,
+        "status": "PASS",
+        "rendererErrors": []
+      },
+      {
+        "file": "DOGFOOD.json",
+        "checks": 12,
+        "status": "PASS_WITH_LIVE_CODEX_QUOTA_QUALIFICATION",
+        "rendererErrors": []
+      },
+      {
+        "file": "FINAL_NATIVE_QA.json",
+        "checks": 46,
+        "status": "PASS",
+        "rendererErrors": []
+      },
+      {
+        "file": "RESTART_CHECKS.json",
+        "checks": 6,
+        "status": "PASS",
+        "rendererErrors": []
+      }
+    ]
+  },
+  "E2E": "PASS 82 actual packaged native assertions, including four real executor probes and actual process close/relaunch; no macOS/auth success qualification",
+  "TYPECHECK": "PASS full root, plus final desktop main/renderer",
+  "PRODUCT_LINT": "PASS zero product diagnostics",
+  "GLOBAL_LINT_DELTA": "PASS fair same-parser comparison 187 before / 187 after / 0 added; inherited root/nested .tmp config debt remains",
+  "BUILD": "PASS full build; final renderer build targets owned package only. Existing >500KB chunk warning; frozen outputs restored exactly after first full build",
+  "SECRET_SCAN": "PASS targeted allowlisted source/evidence/package scan; 309 text files, 0 findings",
+  "EV14_FREEZE_STATUS": "PASS 498/498 hashes exact after documented recovery; benchmark not run",
+  "EV15_FUNCTIONAL_PRESERVATION": "PASS historical C/D/E/F/G evidence, original package 43 hashes and baseline 535 entries exact; no main/IPC/packages change; 0 observed new functional/security regressions",
+  "PROVIDER_AUTH_001_STATUS": "INHERITED_UNQUALIFIED no external auth work",
+  "CLAUDE_CODE_LIVE_STATUS": "INHERITED_UNVERIFIED no live Claude run",
+  "EV14_PERFORMANCE_STATUS": "DEFERRED final benchmark not executed",
+  "BEFORE_AFTER_SCREENSHOT_ROOT": "C:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\product-polish\\review",
+  "BEFORE_AFTER_MANIFEST": "BEFORE_AFTER_MANIFEST.json; per-image code commits and locale/viewport differences explicit",
+  "CONTACT_SHEETS": "22 derived QA sheets; 11 overview sheets manually reviewed. 202 final after PNGs + 12 separately reviewed P1/P2 checkpoints",
+  "OPEN_CRITICAL": 0,
+  "OPEN_IMPORTANT": [
+    {
+      "id": "CODEX_LIVE_QUOTA",
+      "status": "BLOCKED_PROVIDER_QUOTA",
+      "meaning": "Successful real Codex qualification pending account quota; observed FAILED/1 preserved"
+    }
+  ],
+  "OPEN_POLISH": [
+    "No exported Nodus icon/logo or profile photo supplied; existing marks remain",
+    "Existing manual Builder node overlap/multi-Path density and Diagram tool density are not redesigned",
+    "Preexisting navigation remove/reopen banner observation retained; no new regression classification"
+  ],
+  "FILES_CHANGED": [
+    "apps/desktop/public/brand/ATTRIBUTION.md",
+    "apps/desktop/public/brand/openai-monoblossom-light.svg",
+    "apps/desktop/src/App.tsx",
+    "apps/desktop/src/appearance/AppearanceSettings.tsx",
+    "apps/desktop/src/appearance/Button.tsx",
+    "apps/desktop/src/appearance/TechnicalError.tsx",
+    "apps/desktop/src/appearance/polish.css",
+    "apps/desktop/src/canvas/CanvasFrame.tsx",
+    "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "apps/desktop/src/canvas/CanvasSurface.tsx",
+    "apps/desktop/src/canvas/CanvasTools.tsx",
+    "apps/desktop/src/canvas/CanvasWorkspace.tsx",
+    "apps/desktop/src/canvas/ConnectionInspector.tsx",
+    "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "apps/desktop/src/canvas/ProviderFocusControls.tsx",
+    "apps/desktop/src/canvas/ProviderSurfaceControls.tsx",
+    "apps/desktop/src/canvas/SendToAgent.tsx",
+    "apps/desktop/src/context/BrowserInspector.tsx",
+    "apps/desktop/src/context/ContextHandoff.tsx",
+    "apps/desktop/src/context/ContextInspector.tsx",
+    "apps/desktop/src/context/ResearchFindings.tsx",
+    "apps/desktop/src/context/SourcePanel.tsx",
+    "apps/desktop/src/diagram/DiagramEditor.tsx",
+    "apps/desktop/src/environment/EnvironmentPanel.tsx",
+    "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "apps/desktop/src/execution/RunWorkspace.tsx",
+    "apps/desktop/src/history/CaptureControls.tsx",
+    "apps/desktop/src/history/HistoryView.tsx",
+    "apps/desktop/src/i18n/en.json",
+    "apps/desktop/src/i18n/pt-BR.json",
+    "apps/desktop/src/icons.tsx",
+    "apps/desktop/src/library/BuilderRemoteControls.tsx",
+    "apps/desktop/src/library/ConnectionsView.tsx",
+    "apps/desktop/src/library/LibraryView.tsx",
+    "apps/desktop/src/library/PathControls.tsx",
+    "apps/desktop/src/main.tsx",
+    "apps/desktop/src/navigation/NavigationDialogs.tsx",
+    "apps/desktop/src/navigation/Sidebar.tsx",
+    "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "apps/desktop/src/notifications/NotificationSettings.tsx",
+    "apps/desktop/src/notifications/NotificationToasts.tsx",
+    "apps/desktop/src/permissions/PermissionCenter.tsx",
+    "apps/desktop/src/spatial/FocusMode.tsx",
+    "apps/desktop/src/spatial/LayoutsDialog.tsx",
+    "apps/desktop/src/spatial/QuickLook.tsx",
+    "apps/desktop/src/spatial/SpatialNavigation.tsx",
+    "apps/desktop/src/transfer/ProjectTransferDialog.tsx",
+    "apps/desktop/src/usage/UsageView.tsx",
+    "docs/evidence/product-polish/BUTTON_DECISIONS.json",
+    "docs/evidence/product-polish/GENERAL_DUPLICATION_DECISIONS.json",
+    "docs/evidence/product-polish/MODAL_DECISIONS.json",
+    "docs/evidence/product-polish/NATIVE_CHECKS.json",
+    "docs/evidence/product-polish/P0_INTAKE.json",
+    "docs/evidence/product-polish/P1.md",
+    "docs/evidence/product-polish/P2-P4.md",
+    "docs/evidence/product-polish/P5_QA.md",
+    "docs/evidence/product-polish/P6_VERIFICATION.md",
+    "docs/evidence/product-polish/TECHNICAL_LAYERING.json",
+    "eslint.config.mjs"
+  ],
+  "COMMITS": [
+    "207f03510960a8cb5612fd9a83ac72305be9d28b polish: keep source identity in provenance and qualify validation",
+    "a289561762c2c61490bc4cdb6d4b3f94d4bf2203 polish: refine Conversation hierarchy and provider presentation",
+    "41481832bd27210c9dd7145c64292f77c49e6560 polish: refine dialogs Canvas gestures and product hierarchy",
+    "e23bbebe553a2bead18a9cc3a76aa4f252cd7a77 polish: unify buttons and official icon presentation"
+  ],
+  "PUSH_RESULT": "Authorized normal push; final verified result in GIT_FINALIZATION.json",
+  "BRANCH": "codex/product-polish-post-ev15",
+  "UPSTREAM": "Expected origin/codex/product-polish-post-ev15; verified after push in GIT_FINALIZATION.json",
+  "WORKTREE_STATUS": "No managed worktree created; final tracked/index state verified after seal; 50 preexisting EV14 raw untracked files preserved",
+  "AHEAD_BEHIND": "Final verified value in GIT_FINALIZATION.json",
+  "QUALIFICATIONS": [
+    "Native testing was Windows, not macOS",
+    "Windows Stop remains FAILED/-1073741510, not INTERRUPTED",
+    "Codex actual quota failure retained, no retries/fallback/model change",
+    "Installer/signing/updater/release/EV16 remain deferred",
+    "Baseline synthetic data and locale/viewport pairings are not pixel-identical fixtures"
+  ]
+}

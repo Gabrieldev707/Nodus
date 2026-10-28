@@ -136,7 +136,60 @@ CREATE TABLE bundle_references (id TEXT PRIMARY KEY, project_id TEXT NOT NULL RE
 CREATE INDEX bundle_references_project_idx ON bundle_references(project_id, node_id, id);
 `,
 }
-const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration] as const
+const conversationArchiveMigration = {
+  id: '0011_ev15_conversation_archive',
+  sql: `
+CREATE TABLE conversation_archive (id TEXT PRIMARY KEY, request_id TEXT NOT NULL UNIQUE, project_id TEXT NOT NULL REFERENCES projects(id), title TEXT NOT NULL, source_kind TEXT NOT NULL, provider_id TEXT, captured_at TEXT NOT NULL, content TEXT NOT NULL, record TEXT NOT NULL, pinned INTEGER NOT NULL DEFAULT 0, metadata_version INTEGER NOT NULL DEFAULT 1);
+CREATE INDEX conversation_archive_project_time_idx ON conversation_archive(project_id,captured_at DESC,id);
+CREATE INDEX conversation_archive_source_idx ON conversation_archive(source_kind,provider_id);
+CREATE TABLE archive_capture_policy (id INTEGER PRIMARY KEY CHECK(id=1), policy TEXT NOT NULL CHECK(policy IN ('OFF','ASK','ALWAYS')));
+INSERT INTO archive_capture_policy VALUES (1,'OFF');
+CREATE TABLE archive_metadata_audit (archive_id TEXT NOT NULL, metadata_version INTEGER NOT NULL, pinned INTEGER NOT NULL, changed_at TEXT NOT NULL, PRIMARY KEY(archive_id,metadata_version));
+CREATE TRIGGER conversation_archive_immutable BEFORE UPDATE OF id,request_id,project_id,title,source_kind,provider_id,captured_at,content,record ON conversation_archive BEGIN SELECT RAISE(ABORT,'Captured transcript is immutable'); END;
+`,
+}
+const libraryMigration = {
+  id: '0012_post_ev15_c_library',
+  sql: `
+CREATE TABLE library_blueprints (id TEXT NOT NULL, version INTEGER NOT NULL CHECK(version>0), record TEXT NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(id,version));
+CREATE TABLE library_favorites (blueprint_id TEXT PRIMARY KEY);
+CREATE TABLE library_paths (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), created_at TEXT NOT NULL, record TEXT NOT NULL);
+CREATE INDEX library_paths_project_idx ON library_paths(project_id,created_at,id);
+CREATE TABLE library_drafts (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), updated_at TEXT NOT NULL, record TEXT NOT NULL);
+CREATE INDEX library_drafts_project_idx ON library_drafts(project_id,updated_at DESC,id);
+CREATE TRIGGER library_blueprints_immutable BEFORE UPDATE OF id,version,record ON library_blueprints BEGIN SELECT RAISE(ABORT,'Blueprint version is immutable'); END;
+`,
+}
+const agentFoundationMigration = {
+  id: '0013_agent_session_foundation',
+  sql: `
+CREATE TABLE agent_sessions (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), record TEXT NOT NULL);
+CREATE INDEX agent_sessions_project_idx ON agent_sessions(project_id,id);
+CREATE TABLE execution_contracts (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), agent_session_id TEXT NOT NULL REFERENCES agent_sessions(id), handoff_id TEXT NOT NULL REFERENCES handoffs(id), sha256 TEXT NOT NULL, record TEXT NOT NULL);
+CREATE TABLE agent_responses (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), agent_session_id TEXT REFERENCES agent_sessions(id), run_id TEXT NOT NULL UNIQUE REFERENCES runs(id), record TEXT NOT NULL);
+ALTER TABLE runs ADD COLUMN agent_session_id TEXT REFERENCES agent_sessions(id);
+ALTER TABLE runs ADD COLUMN execution_contract_id TEXT REFERENCES execution_contracts(id);
+ALTER TABLE runs ADD COLUMN execution_contract_sha256 TEXT;
+ALTER TABLE run_results ADD COLUMN agent_response_id TEXT REFERENCES agent_responses(id);
+CREATE INDEX runs_agent_session_idx ON runs(agent_session_id,created_at,id);
+CREATE TRIGGER execution_contracts_immutable BEFORE UPDATE ON execution_contracts BEGIN SELECT RAISE(ABORT,'Reviewed ExecutionContract is immutable'); END;
+CREATE TRIGGER agent_responses_immutable BEFORE UPDATE ON agent_responses BEGIN SELECT RAISE(ABORT,'AgentResponse is immutable'); END;
+`,
+}
+const executionWorkspaceMigration = {
+  id: '0014_terminal_agent_productization',
+  sql: `CREATE TABLE execution_presentation (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), record TEXT NOT NULL);
+CREATE INDEX execution_presentation_project_idx ON execution_presentation(project_id,id);
+CREATE TABLE execution_workspace_preferences (project_id TEXT PRIMARY KEY REFERENCES projects(id), selected_id TEXT, preferred_profile_id TEXT);`,
+}
+const nativeConversationMigration = {
+ id:'0015_native_conversation_hybrid',
+ sql:`CREATE TABLE native_conversations(id TEXT PRIMARY KEY,project_id TEXT NOT NULL REFERENCES projects(id),node_id TEXT NOT NULL,updated_at TEXT NOT NULL,record TEXT NOT NULL);
+CREATE INDEX native_conversations_owner ON native_conversations(project_id,node_id,updated_at);
+CREATE TABLE native_conversation_messages(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL REFERENCES native_conversations(id),project_id TEXT NOT NULL REFERENCES projects(id),node_id TEXT NOT NULL,ordinal INTEGER NOT NULL,request_id TEXT NOT NULL,role TEXT NOT NULL,record TEXT NOT NULL,UNIQUE(conversation_id,ordinal),UNIQUE(conversation_id,request_id,role));
+CREATE TABLE native_conversation_selection(node_id TEXT PRIMARY KEY,project_id TEXT NOT NULL REFERENCES projects(id),selected_id TEXT REFERENCES native_conversations(id));`,
+}
+const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration, executionWorkspaceMigration,nativeConversationMigration] as const
 
 export function migrate(database: NodusDatabase): void {
   database.sqlite.exec(

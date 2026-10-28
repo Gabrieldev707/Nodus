@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { ProcessManager, type PtyProcess } from './process-manager.js'
 
@@ -39,12 +39,68 @@ function fixture(maxScrollbackLines = 3) {
 }
 
 describe('ProcessManager', () => {
+  it('waits for a previously requested Stop during shutdown without killing twice', async () => {
+    const {manager,pty,root}=fixture(),kill=vi.spyOn(pty,'kill')
+    const session=manager.spawn({projectId:'project-1',cwd:root})
+    manager.terminate(session.id)
+    const closing=manager.shutdown()
+    pty.exit()
+    await expect(closing).resolves.toBeUndefined()
+    expect(kill).toHaveBeenCalledTimes(1)
+    expect(manager.getStatus(session.id)).toBe('STOPPED')
+    expect(manager.listLive()).toHaveLength(0)
+  })
+  it('does not stop a session that exits while another session is draining', async () => {
+    const root=mkdtempSync(join(tmpdir(),'nodus-shutdown-race-')),ptys:FakePty[]=[];let sequence=0
+    const manager=new ProcessManager({logRoot:join(root,'logs'),createId:()=> 's'+(++sequence),ptyFactory:{spawn:()=>{const pty=new FakePty();ptys.push(pty);return pty}}})
+    manager.spawn({projectId:'p',cwd:root});const second=manager.spawn({projectId:'p',cwd:root})
+    const closing=manager.shutdown()
+    ptys[1]!.exit();ptys[0]!.exit()
+    await expect(closing).resolves.toBeUndefined()
+    expect(ptys[1]!.killed).toBe(false)
+    expect(manager.getStatus(second.id)).toBe('STOPPED')
+  })
+  it('bounds the default at five owned sessions and releases capacity on exit', async () => {
+    const root=mkdtempSync(join(tmpdir(),'nodus-five-pty-'))
+    const ptys:FakePty[]=[];let sequence=0
+    const manager=new ProcessManager({logRoot:join(root,'logs'),createId:()=> 's'+(++sequence),ptyFactory:{spawn:()=>{const pty=new FakePty();ptys.push(pty);return pty}}})
+    const sessions=Array.from({length:5},(_,i)=>manager.spawn({projectId:'p',nodeId:'n'+i,cwd:root}))
+    expect(manager.listLive()).toHaveLength(5)
+    expect(()=>manager.spawn({projectId:'p',cwd:root})).toThrow('Maximum active terminal sessions reached: 5')
+    for(let i=0;i<5;i++)ptys[i]!.output('owner-'+i+' ação →\n')
+    for(let i=0;i<5;i++)expect(manager.getScrollback(sessions[i]!.id)).toBe('owner-'+i+' ação →\n')
+    await Promise.all(sessions.map(s=>manager.flush(s.id)))
+    ptys[2]!.exit();ptys[2]!.output('late output must be ignored')
+    expect(manager.listLive()).toHaveLength(4)
+    manager.spawn({projectId:'p',cwd:root})
+    expect(manager.listLive()).toHaveLength(5)
+    for(const pty of ptys)pty.exit()
+    expect(manager.listLive()).toHaveLength(0)
+  })
+
   it('does not advertise output-flow pause as process suspension', () => {
     const { manager, root } = fixture()
     const session = manager.spawn({ projectId: 'project-1', cwd: root })
     expect(() => manager.suspend(session.id)).toThrow('unavailable')
     expect(manager.getStatus(session.id)).toBe('ACTIVE')
     expect(manager.getCapabilities().processSuspension).toBe(false)
+  })
+  it('finishes output streams on exit while draining the final queued bytes', async () => {
+    const {manager,pty,root}=fixture(), session=manager.spawn({projectId:'p',cwd:root})
+    const stream=manager.outputStream(session.id)[Symbol.asyncIterator]()
+    pty.output('first'); pty.output('last'); pty.exit()
+    expect(await stream.next()).toMatchObject({done:false,value:{data:'first'}})
+    expect(await stream.next()).toMatchObject({done:false,value:{data:'last'}})
+    expect(await stream.next()).toMatchObject({done:true})
+    expect(pty.listenerCount('data')).toBe(0)
+  })
+  it('caps a long single line in memory without splitting Unicode or truncating its saved log', async () => {
+    const {manager,pty,root}=fixture(), session=manager.spawn({projectId:'p',cwd:root})
+    const output='😀'.repeat(524288)+'z'; pty.output(output); await manager.flush(session.id)
+    const tail=manager.getScrollback(session.id)
+    expect(tail.length).toBeLessThanOrEqual(1048576); expect(tail.endsWith('z')).toBe(true)
+    expect(Buffer.from(tail,'utf8').toString('utf8')).toBe(tail)
+    expect(readFileSync(session.logPath!,'utf8')).toBe(output)
   })
   it('owns a session, streams output, writes input, resizes, and logs to disk', async () => {
     const { manager, pty, root } = fixture()

@@ -1,0 +1,59 @@
+{
+  "status": "FAILED",
+  "checks": [
+    {
+      "name": "dogfood-a: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-a: real Codex Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-a: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Official Codex UUID is persisted separately from local process/Run handles",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "official-resume: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "official-resume: real Codex Result and exact execution artifact",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "official-resume: Result returns locally without automatic context inclusion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Real official Codex resume after Nodus restart reuses the vendor UUID",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "dogfood-b: exact preview and no dispatch before explicit Run",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "projectId": "d1c3be01-c800-47b2-9207-06a553871db5",
+      "runId": "d9916003-bbb1-488f-8292-5d1a7fa4df89",
+      "vendorSessionId": "01a10828-96c7-7713-a0e2-b7fb140aeca1"
+    }
+  },
+  "rendererErrors": [],
+  "error": "TimeoutError: locator.click: Timeout 20000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog', { name: 'Execute with...', exact: true }).getByRole('button', { name: 'Run with Terminal', exact: true })\u001b[22m\n"
+}

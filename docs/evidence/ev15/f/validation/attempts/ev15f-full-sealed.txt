@@ -1,0 +1,82 @@
+{"desktopVitestFiles":12,"nodeTestFiles":34}
+
+ RUN  v5.0.0 C:/Users/dluxa/Documents/Codex/Nodus
+
+C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.19.0
+C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.19.0
+ ❯ packages/core/src/ev7-sources.test.ts (6 tests | 1 failed) 8905ms
+   ❯ EV7 first-class Sources and immutable Context Manifest (6)
+     × supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries 5032ms
+C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\Users\dluxa\Documents\Codex\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.19.0
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/ev7-sources.test.ts > EV7 first-class Sources and immutable Context Manifest > supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/core/src/ev7-sources.test.ts:85:3
+     83|   })
+     84|
+     85|   it('supports every approved Source type, deterministic Git revisions…
+       |   ^
+     86|     const { core, project, workspace } = await setup()
+     87|     try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/core/src/ev7-sources.test.ts > EV7 first-class Sources and immutable Context Manifest > supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries
+Error: EBUSY: resource busy or locked, unlink 'C:\Users\dluxa\AppData\Local\Temp\nodus-ev7-UyvIjS\nodus.sqlite-shm'
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 129 passed | 3 skipped (133)
+      Tests  1 failed | 525 passed | 3 skipped (529)
+   Start at  19:45:04
+   Duration  110.02s (import 59%, tests 37%, transform 3%, worker 1%)
+
+     Import  275 modules were evaluated 594 times · 108.13s total, 59% of tracked time
+             ~25.12s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

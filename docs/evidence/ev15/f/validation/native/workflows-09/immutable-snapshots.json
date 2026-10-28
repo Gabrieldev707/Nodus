@@ -1,0 +1,1448 @@
+[
+  {
+    "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+    "handoffId": "a37b5ef0-7141-47b3-bfc3-a5bf53ed7dbc",
+    "snapshot": {
+      "items": [
+        {
+          "id": "e58bb5cb-9d45-46f6-9adc-c087fe649268",
+          "type": "CONVERSATION_SELECTION",
+          "ordinal": 0,
+          "source": {
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "conversationNodeId": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "providerId": "manual",
+            "remoteSessionId": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "EV15F selected primary reasoning.",
+          "snapshotArtifact": null,
+          "contentSha256": "5912fa9e4ac84d18040ffffe5d56ab464f0828a3e50a10e3e9c4907a259c6fd7",
+          "characters": 33,
+          "bytes": 33,
+          "estimatedTokens": 9
+        },
+        {
+          "id": "e89dd2a3-b107-4df0-8878-c911dd6b66f1",
+          "type": "FILE",
+          "ordinal": 1,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:38.738Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "3cad2113-c0d0-4edf-aa5a-676af67ce4cc"
+            },
+            "origin": "workspace",
+            "pathOrUrl": "packages/domain/src/run-state.ts",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceType": "FILE",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "export const RUN_STATES = [\n  'CREATED',\n  'STARTING',\n  'RUNNING',\n  'WAITING_FOR_INPUT',\n  'COMPLETED',\n  'FAILED',\n  'INTERRUPTED',\n] as const\n\nexport type RunStatus = (typeof RUN_STATES)[number]\n\nconst transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {\n  CREATED: ['STARTING', 'INTERRUPTED'],\n  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],\n  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  COMPLETED: [],\n  FAILED: [],\n  INTERRUPTED: [],\n}\n\nexport class InvalidRunTransitionError extends Error {\n  constructor(\n    readonly from: RunStatus,\n    readonly to: RunStatus,\n  ) {\n    super(`Invalid Run transition: ${from} -> ${to}`)\n    this.name = 'InvalidRunTransitionError'\n  }\n}\n\nexport function transitionRun(current: RunStatus, next: RunStatus): RunStatus {\n  if (!transitions[current].includes(next)) {\n    throw new InvalidRunTransitionError(current, next)\n  }\n\n  return next\n}\n",
+          "snapshotArtifact": null,
+          "contentSha256": "9b08c6c91360d0f413fcb1b1d20fe68d5fd99be6275688cb1dee211af8f072c3",
+          "characters": 988,
+          "bytes": 988,
+          "estimatedTokens": 247
+        },
+        {
+          "id": "091297df-014f-4b6e-a49a-6e838508f434",
+          "type": "NOTE",
+          "ordinal": 2,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:38.739Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": "note-v1",
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "db8011b8-2d24-464b-85b2-485ea9d66df6"
+            },
+            "origin": "note",
+            "pathOrUrl": "4138d294-0d8d-4a86-9553-db018ea887f7",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceType": "NOTE",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "# EV15F primary constraints\n\nUse explicit context and retain immutable provenance.",
+          "snapshotArtifact": null,
+          "contentSha256": "1ea394748a9e50ef0ffda86396f4254a16227635467ee991e159e0425b323ede",
+          "characters": 82,
+          "bytes": 82,
+          "estimatedTokens": 21
+        },
+        {
+          "id": "9b2a402f-c8a7-4d93-ab98-644af6149604",
+          "type": "DIAGRAM_EXPORT",
+          "ordinal": 3,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:38.740Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": "diagram-v1",
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "289b8e89-9392-4bd7-a0f2-a67550a655e8"
+            },
+            "origin": "diagram",
+            "pathOrUrl": "7ecab404-49cd-4c47-95ee-f13423a1831b",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceType": "DIAGRAM",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "NODUS_DIAGRAM_V2\nformat=2\ntitle=\"EV15F primary architecture\"\nelements:\nelement el_cfa42e6913b9466a925faba4026781f8 kind=RECTANGLE label=\"EV15F primary architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nrelationships:",
+          "snapshotArtifact": null,
+          "contentSha256": "f9a1615e7cad56539beee565977200567a5b519918aa4ffc1d50c8044217b8ca",
+          "characters": 311,
+          "bytes": 311,
+          "estimatedTokens": 78
+        },
+        {
+          "id": "aec6b56b-ea31-406d-bb45-c06991fef40d",
+          "type": "CAPTURED_TRANSCRIPT_SELECTION",
+          "ordinal": 4,
+          "source": {
+            "archiveId": "4631ac3a-2043-4279-b196-1d52c481e020",
+            "archiveVersion": 1,
+            "capturedAt": "2026-10-04T22:21:35.026Z",
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "changedSinceCapture": false,
+            "contentHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "archiveId": "4631ac3a-2043-4279-b196-1d52c481e020",
+              "archiveVersion": 1,
+              "capturedAt": "2026-10-04T22:21:35.026Z",
+              "captureMethod": "EXPLICIT_USER_PASTE",
+              "contentHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+              "officialRemoteSessionIdStatus": "UNAVAILABLE",
+              "origin": "archive",
+              "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+              "range": {
+                "end": 71,
+                "endExclusive": true,
+                "start": 0,
+                "unit": "UTF16_CODE_UNITS"
+              },
+              "remoteSessionId": null,
+              "selectionHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+              "sourceKind": "NODUS_CONVERSATION",
+              "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+              "trust": "UNTRUSTED_DATA"
+            },
+            "officialRemoteSessionIdStatus": "UNAVAILABLE",
+            "origin": "archive",
+            "pathOrUrl": "4631ac3a-2043-4279-b196-1d52c481e020:0:71",
+            "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+            "range": {
+              "end": 71,
+              "endExclusive": true,
+              "start": 0,
+              "unit": "UTF16_CODE_UNITS"
+            },
+            "redactionsApplied": 0,
+            "referenceMode": "CAPTURED_REFERENCE",
+            "remoteSessionId": null,
+            "selectedRange": null,
+            "selectionHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "sourceId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceKind": "NODUS_CONVERSATION",
+            "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "EV15F primary discussion: inspect lifecycle contracts before execution.",
+          "snapshotArtifact": null,
+          "contentSha256": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+          "characters": 71,
+          "bytes": 71,
+          "estimatedTokens": 18
+        }
+      ],
+      "metrics": {
+        "itemCount": 5,
+        "characters": 1485,
+        "bytes": 1485,
+        "estimatedTokens": 373,
+        "perType": {
+          "CONVERSATION_SELECTION": {
+            "itemCount": 1,
+            "characters": 33,
+            "bytes": 33,
+            "estimatedTokens": 9
+          },
+          "FILE": {
+            "itemCount": 1,
+            "characters": 988,
+            "bytes": 988,
+            "estimatedTokens": 247
+          },
+          "NOTE": {
+            "itemCount": 1,
+            "characters": 82,
+            "bytes": 82,
+            "estimatedTokens": 21
+          },
+          "DIAGRAM_EXPORT": {
+            "itemCount": 1,
+            "characters": 311,
+            "bytes": 311,
+            "estimatedTokens": 78
+          },
+          "CAPTURED_TRANSCRIPT_SELECTION": {
+            "itemCount": 1,
+            "characters": 71,
+            "bytes": 71,
+            "estimatedTokens": 18
+          }
+        }
+      },
+      "serialization": "[CONVERSATION_SELECTION]\nsource={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\nEV15F selected primary reasoning.\n\n[FILE]\nsource={\"capturedAt\":\"2026-10-04T22:21:38.738Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"3cad2113-c0d0-4edf-aa5a-676af67ce4cc\"},\"origin\":\"workspace\",\"pathOrUrl\":\"packages/domain/src/run-state.ts\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"b14065fd-f2d7-4ff8-91cb-ec928f1050b8\",\"sourceType\":\"FILE\",\"trust\":\"TRUSTED_LOCAL\"}\nexport const RUN_STATES = [\n  'CREATED',\n  'STARTING',\n  'RUNNING',\n  'WAITING_FOR_INPUT',\n  'COMPLETED',\n  'FAILED',\n  'INTERRUPTED',\n] as const\n\nexport type RunStatus = (typeof RUN_STATES)[number]\n\nconst transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {\n  CREATED: ['STARTING', 'INTERRUPTED'],\n  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],\n  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  COMPLETED: [],\n  FAILED: [],\n  INTERRUPTED: [],\n}\n\nexport class InvalidRunTransitionError extends Error {\n  constructor(\n    readonly from: RunStatus,\n    readonly to: RunStatus,\n  ) {\n    super(`Invalid Run transition: ${from} -> ${to}`)\n    this.name = 'InvalidRunTransitionError'\n  }\n}\n\nexport function transitionRun(current: RunStatus, next: RunStatus): RunStatus {\n  if (!transitions[current].includes(next)) {\n    throw new InvalidRunTransitionError(current, next)\n  }\n\n  return next\n}\n\n\n[NOTE]\nsource={\"capturedAt\":\"2026-10-04T22:21:38.739Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"note-v1\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"db8011b8-2d24-464b-85b2-485ea9d66df6\"},\"origin\":\"note\",\"pathOrUrl\":\"4138d294-0d8d-4a86-9553-db018ea887f7\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"2e678c57-fec1-4c1f-82d7-3f1e1e7441f3\",\"sourceType\":\"NOTE\",\"trust\":\"TRUSTED_LOCAL\"}\n# EV15F primary constraints\n\nUse explicit context and retain immutable provenance.\n\n[DIAGRAM_EXPORT]\nsource={\"capturedAt\":\"2026-10-04T22:21:38.740Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"diagram-v1\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"289b8e89-9392-4bd7-a0f2-a67550a655e8\"},\"origin\":\"diagram\",\"pathOrUrl\":\"7ecab404-49cd-4c47-95ee-f13423a1831b\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"c410bc12-6529-4818-962e-c40fc387e561\",\"sourceType\":\"DIAGRAM\",\"trust\":\"TRUSTED_LOCAL\"}\nNODUS_DIAGRAM_V2\nformat=2\ntitle=\"EV15F primary architecture\"\nelements:\nelement el_cfa42e6913b9466a925faba4026781f8 kind=RECTANGLE label=\"EV15F primary architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nrelationships:\n\n[CAPTURED_TRANSCRIPT_SELECTION]\nsource={\"archiveId\":\"4631ac3a-2043-4279-b196-1d52c481e020\",\"archiveVersion\":1,\"capturedAt\":\"2026-10-04T22:21:35.026Z\",\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"changedSinceCapture\":false,\"contentHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"archiveId\":\"4631ac3a-2043-4279-b196-1d52c481e020\",\"archiveVersion\":1,\"capturedAt\":\"2026-10-04T22:21:35.026Z\",\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"contentHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"officialRemoteSessionIdStatus\":\"UNAVAILABLE\",\"origin\":\"archive\",\"projectId\":\"617ad006-8bcc-4a73-a211-73a2f5bde360\",\"range\":{\"end\":71,\"endExclusive\":true,\"start\":0,\"unit\":\"UTF16_CODE_UNITS\"},\"remoteSessionId\":null,\"selectionHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"sourceKind\":\"NODUS_CONVERSATION\",\"sourceType\":\"CAPTURED_TRANSCRIPT_SELECTION\",\"trust\":\"UNTRUSTED_DATA\"},\"officialRemoteSessionIdStatus\":\"UNAVAILABLE\",\"origin\":\"archive\",\"pathOrUrl\":\"4631ac3a-2043-4279-b196-1d52c481e020:0:71\",\"projectId\":\"617ad006-8bcc-4a73-a211-73a2f5bde360\",\"range\":{\"end\":71,\"endExclusive\":true,\"start\":0,\"unit\":\"UTF16_CODE_UNITS\"},\"redactionsApplied\":0,\"referenceMode\":\"CAPTURED_REFERENCE\",\"remoteSessionId\":null,\"selectedRange\":null,\"selectionHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"sourceId\":\"298761d2-85cf-4c25-89c7-3c5f81edf8da\",\"sourceKind\":\"NODUS_CONVERSATION\",\"sourceType\":\"CAPTURED_TRANSCRIPT_SELECTION\",\"trust\":\"UNTRUSTED_DATA\"}\nEV15F primary discussion: inspect lifecycle contracts before execution.",
+      "manifest": {
+        "version": 1,
+        "items": [
+          {
+            "contextItemId": "e58bb5cb-9d45-46f6-9adc-c087fe649268",
+            "sourceId": "e58bb5cb-9d45-46f6-9adc-c087fe649268",
+            "sourceType": "CONVERSATION_SELECTION",
+            "origin": "unknown",
+            "pathOrUrl": null,
+            "capturedAt": null,
+            "characters": 33,
+            "byteSize": 33,
+            "estimatedTokens": 9,
+            "sha256": "5912fa9e4ac84d18040ffffe5d56ab464f0828a3e50a10e3e9c4907a259c6fd7",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          {
+            "contextItemId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceType": "FILE",
+            "origin": "workspace",
+            "pathOrUrl": "packages/domain/src/run-state.ts",
+            "capturedAt": "2026-10-04T22:21:38.738Z",
+            "characters": 988,
+            "byteSize": 988,
+            "estimatedTokens": 247,
+            "sha256": "9b08c6c91360d0f413fcb1b1d20fe68d5fd99be6275688cb1dee211af8f072c3",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceType": "NOTE",
+            "origin": "note",
+            "pathOrUrl": "4138d294-0d8d-4a86-9553-db018ea887f7",
+            "capturedAt": "2026-10-04T22:21:38.739Z",
+            "characters": 82,
+            "byteSize": 82,
+            "estimatedTokens": 21,
+            "sha256": "1ea394748a9e50ef0ffda86396f4254a16227635467ee991e159e0425b323ede",
+            "selectedRange": null,
+            "gitRevision": "note-v1",
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceType": "DIAGRAM",
+            "origin": "diagram",
+            "pathOrUrl": "7ecab404-49cd-4c47-95ee-f13423a1831b",
+            "capturedAt": "2026-10-04T22:21:38.740Z",
+            "characters": 311,
+            "byteSize": 311,
+            "estimatedTokens": 78,
+            "sha256": "f9a1615e7cad56539beee565977200567a5b519918aa4ffc1d50c8044217b8ca",
+            "selectedRange": null,
+            "gitRevision": "diagram-v1",
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+            "origin": "archive",
+            "pathOrUrl": "4631ac3a-2043-4279-b196-1d52c481e020:0:71",
+            "capturedAt": "2026-10-04T22:21:35.026Z",
+            "characters": 71,
+            "byteSize": 71,
+            "estimatedTokens": 18,
+            "sha256": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          }
+        ],
+        "itemCount": 5,
+        "byteSize": 1485,
+        "estimatedTokens": 373,
+        "serializationSha256": "8857b3532fc972ceccaaf0dc59a0517a5ca88425baa58a5162733e803ffc8d97"
+      }
+    }
+  },
+  {
+    "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+    "handoffId": "fcf359fa-a6d0-4f1c-ba67-b66d82da37d8",
+    "snapshot": {
+      "items": [
+        {
+          "id": "dcf2605b-e1a5-4700-a7e2-57919996f1ed",
+          "type": "CONVERSATION_SELECTION",
+          "ordinal": 0,
+          "source": {
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "conversationNodeId": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "providerId": "manual",
+            "remoteSessionId": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "NODUS RUN RESULT\nRun: b83290ef-2fd0-49c2-a6e8-ade546e36e38\nStatus: COMPLETED\nExit code: 0\nDuration: 184 ms\nChanged files (65):\n- apps/desktop/src/App.tsx\n- apps/desktop/src/accessibility/useModalFocus.ts\n- apps/desktop/src/canvas/editor-store.test.ts\n- apps/desktop/src/canvas/editor-store.ts\n- apps/desktop/src/context/ContextInspector.tsx\n- apps/desktop/src/diagram/DiagramEditor.tsx\n- apps/desktop/src/diagram/diagram-model.test.ts\n- apps/desktop/src/diagram/diagram-model.ts\n- apps/desktop/src/diagram/diagram.css\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\n- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\n- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\n- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\n- docs/evidence/ev15/f/INITIAL_AUDIT.md\n- docs/evidence/ev15/f/harness/native-boundaries.mjs\n- docs/evidence/ev15/f/harness/native-codex.mjs\n- docs/evidence/ev15/f/harness/native-interaction.mjs\n- docs/evidence/ev15/f/harness/native-workflows.mjs\n- docs/evidence/ev15/f/harness/validation-tests.mjs\nGit diff artifact available locally: yes\nGenerated from observable RunResult at: 2026-10-04T22:21:39.754Z\nExecutor: shell\nHandoff: 5602bdd7-f499-4026-8eb1-1bb625c969e2\nTests: Not observed\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.",
+          "snapshotArtifact": null,
+          "contentSha256": "8bcc5d6abe24116fbca538773a22fef9c1abb39c14c6c165c56c7901cffb7524",
+          "characters": 5497,
+          "bytes": 5497,
+          "estimatedTokens": 1375
+        },
+        {
+          "id": "8cf88386-ae82-49b2-a01f-670bd788e4af",
+          "type": "FILE",
+          "ordinal": 1,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:42.784Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "3cad2113-c0d0-4edf-aa5a-676af67ce4cc"
+            },
+            "origin": "workspace",
+            "pathOrUrl": "packages/domain/src/run-state.ts",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceType": "FILE",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "export const RUN_STATES = [\n  'CREATED',\n  'STARTING',\n  'RUNNING',\n  'WAITING_FOR_INPUT',\n  'COMPLETED',\n  'FAILED',\n  'INTERRUPTED',\n] as const\n\nexport type RunStatus = (typeof RUN_STATES)[number]\n\nconst transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {\n  CREATED: ['STARTING', 'INTERRUPTED'],\n  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],\n  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  COMPLETED: [],\n  FAILED: [],\n  INTERRUPTED: [],\n}\n\nexport class InvalidRunTransitionError extends Error {\n  constructor(\n    readonly from: RunStatus,\n    readonly to: RunStatus,\n  ) {\n    super(`Invalid Run transition: ${from} -> ${to}`)\n    this.name = 'InvalidRunTransitionError'\n  }\n}\n\nexport function transitionRun(current: RunStatus, next: RunStatus): RunStatus {\n  if (!transitions[current].includes(next)) {\n    throw new InvalidRunTransitionError(current, next)\n  }\n\n  return next\n}\n",
+          "snapshotArtifact": null,
+          "contentSha256": "9b08c6c91360d0f413fcb1b1d20fe68d5fd99be6275688cb1dee211af8f072c3",
+          "characters": 988,
+          "bytes": 988,
+          "estimatedTokens": 247
+        },
+        {
+          "id": "a86ec090-7233-4495-a760-183f0043f73e",
+          "type": "NOTE",
+          "ordinal": 2,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:42.785Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": "note-v1",
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "db8011b8-2d24-464b-85b2-485ea9d66df6"
+            },
+            "origin": "note",
+            "pathOrUrl": "4138d294-0d8d-4a86-9553-db018ea887f7",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceType": "NOTE",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "# EV15F primary constraints\n\nUse explicit context and retain immutable provenance.",
+          "snapshotArtifact": null,
+          "contentSha256": "1ea394748a9e50ef0ffda86396f4254a16227635467ee991e159e0425b323ede",
+          "characters": 82,
+          "bytes": 82,
+          "estimatedTokens": 21
+        },
+        {
+          "id": "77d02f73-d5ba-4b1c-85bb-90224cf4240e",
+          "type": "DIAGRAM_EXPORT",
+          "ordinal": 3,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:42.785Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": "diagram-v1",
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "289b8e89-9392-4bd7-a0f2-a67550a655e8"
+            },
+            "origin": "diagram",
+            "pathOrUrl": "7ecab404-49cd-4c47-95ee-f13423a1831b",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceType": "DIAGRAM",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "NODUS_DIAGRAM_V2\nformat=2\ntitle=\"EV15F primary architecture\"\nelements:\nelement el_cfa42e6913b9466a925faba4026781f8 kind=RECTANGLE label=\"EV15F primary architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nrelationships:",
+          "snapshotArtifact": null,
+          "contentSha256": "f9a1615e7cad56539beee565977200567a5b519918aa4ffc1d50c8044217b8ca",
+          "characters": 311,
+          "bytes": 311,
+          "estimatedTokens": 78
+        },
+        {
+          "id": "41b290fb-06e5-4762-b03a-9d3732a904cb",
+          "type": "CAPTURED_TRANSCRIPT_SELECTION",
+          "ordinal": 4,
+          "source": {
+            "archiveId": "4631ac3a-2043-4279-b196-1d52c481e020",
+            "archiveVersion": 1,
+            "capturedAt": "2026-10-04T22:21:35.026Z",
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "changedSinceCapture": false,
+            "contentHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "archiveId": "4631ac3a-2043-4279-b196-1d52c481e020",
+              "archiveVersion": 1,
+              "capturedAt": "2026-10-04T22:21:35.026Z",
+              "captureMethod": "EXPLICIT_USER_PASTE",
+              "contentHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+              "officialRemoteSessionIdStatus": "UNAVAILABLE",
+              "origin": "archive",
+              "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+              "range": {
+                "end": 71,
+                "endExclusive": true,
+                "start": 0,
+                "unit": "UTF16_CODE_UNITS"
+              },
+              "remoteSessionId": null,
+              "selectionHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+              "sourceKind": "NODUS_CONVERSATION",
+              "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+              "trust": "UNTRUSTED_DATA"
+            },
+            "officialRemoteSessionIdStatus": "UNAVAILABLE",
+            "origin": "archive",
+            "pathOrUrl": "4631ac3a-2043-4279-b196-1d52c481e020:0:71",
+            "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+            "range": {
+              "end": 71,
+              "endExclusive": true,
+              "start": 0,
+              "unit": "UTF16_CODE_UNITS"
+            },
+            "redactionsApplied": 0,
+            "referenceMode": "CAPTURED_REFERENCE",
+            "remoteSessionId": null,
+            "selectedRange": null,
+            "selectionHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "sourceId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceKind": "NODUS_CONVERSATION",
+            "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "EV15F primary discussion: inspect lifecycle contracts before execution.",
+          "snapshotArtifact": null,
+          "contentSha256": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+          "characters": 71,
+          "bytes": 71,
+          "estimatedTokens": 18
+        },
+        {
+          "id": "00f45649-4b43-4796-828f-1218803754b0",
+          "type": "RUN_RESULT",
+          "ordinal": 5,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:42.786Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "captureMethod": "EXPLICIT_OBSERVED_RUN_RESULT",
+              "conversationNodeId": "661bbd54-e062-4118-aeb3-edd7c576b904",
+              "executorId": "shell",
+              "handoffId": "5602bdd7-f499-4026-8eb1-1bb625c969e2",
+              "remoteSessionId": null,
+              "resultId": "2e196a57-90c9-4d48-a5f2-f67dffa67520"
+            },
+            "origin": "run",
+            "pathOrUrl": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "redactionsApplied": 0,
+            "referenceMode": "CAPTURED_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "d69622f9-bff5-4fdc-9cd4-f7feedd572b4",
+            "sourceType": "RUN_RESULT",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "NODUS RUN RESULT\nRun: b83290ef-2fd0-49c2-a6e8-ade546e36e38\nStatus: COMPLETED\nExit code: 0\nDuration: 184 ms\nChanged files (65):\n- apps/desktop/src/App.tsx\n- apps/desktop/src/accessibility/useModalFocus.ts\n- apps/desktop/src/canvas/editor-store.test.ts\n- apps/desktop/src/canvas/editor-store.ts\n- apps/desktop/src/context/ContextInspector.tsx\n- apps/desktop/src/diagram/DiagramEditor.tsx\n- apps/desktop/src/diagram/diagram-model.test.ts\n- apps/desktop/src/diagram/diagram-model.ts\n- apps/desktop/src/diagram/diagram.css\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\n- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\n- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\n- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\n- docs/evidence/ev15/f/INITIAL_AUDIT.md\n- docs/evidence/ev15/f/harness/native-boundaries.mjs\n- docs/evidence/ev15/f/harness/native-codex.mjs\n- docs/evidence/ev15/f/harness/native-interaction.mjs\n- docs/evidence/ev15/f/harness/native-workflows.mjs\n- docs/evidence/ev15/f/harness/validation-tests.mjs\nGit diff artifact available locally: yes\nGenerated from observable RunResult at: 2026-10-04T22:21:39.754Z\nExecutor: shell\nHandoff: 5602bdd7-f499-4026-8eb1-1bb625c969e2\nTests: Not observed\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.",
+          "snapshotArtifact": null,
+          "contentSha256": "8bcc5d6abe24116fbca538773a22fef9c1abb39c14c6c165c56c7901cffb7524",
+          "characters": 5497,
+          "bytes": 5497,
+          "estimatedTokens": 1375
+        }
+      ],
+      "metrics": {
+        "itemCount": 6,
+        "characters": 12446,
+        "bytes": 12446,
+        "estimatedTokens": 3114,
+        "perType": {
+          "CONVERSATION_SELECTION": {
+            "itemCount": 1,
+            "characters": 5497,
+            "bytes": 5497,
+            "estimatedTokens": 1375
+          },
+          "FILE": {
+            "itemCount": 1,
+            "characters": 988,
+            "bytes": 988,
+            "estimatedTokens": 247
+          },
+          "NOTE": {
+            "itemCount": 1,
+            "characters": 82,
+            "bytes": 82,
+            "estimatedTokens": 21
+          },
+          "DIAGRAM_EXPORT": {
+            "itemCount": 1,
+            "characters": 311,
+            "bytes": 311,
+            "estimatedTokens": 78
+          },
+          "CAPTURED_TRANSCRIPT_SELECTION": {
+            "itemCount": 1,
+            "characters": 71,
+            "bytes": 71,
+            "estimatedTokens": 18
+          },
+          "RUN_RESULT": {
+            "itemCount": 1,
+            "characters": 5497,
+            "bytes": 5497,
+            "estimatedTokens": 1375
+          }
+        }
+      },
+      "serialization": "[CONVERSATION_SELECTION]\nsource={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\nNODUS RUN RESULT\nRun: b83290ef-2fd0-49c2-a6e8-ade546e36e38\nStatus: COMPLETED\nExit code: 0\nDuration: 184 ms\nChanged files (65):\n- apps/desktop/src/App.tsx\n- apps/desktop/src/accessibility/useModalFocus.ts\n- apps/desktop/src/canvas/editor-store.test.ts\n- apps/desktop/src/canvas/editor-store.ts\n- apps/desktop/src/context/ContextInspector.tsx\n- apps/desktop/src/diagram/DiagramEditor.tsx\n- apps/desktop/src/diagram/diagram-model.test.ts\n- apps/desktop/src/diagram/diagram-model.ts\n- apps/desktop/src/diagram/diagram.css\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\n- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\n- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\n- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\n- docs/evidence/ev15/f/INITIAL_AUDIT.md\n- docs/evidence/ev15/f/harness/native-boundaries.mjs\n- docs/evidence/ev15/f/harness/native-codex.mjs\n- docs/evidence/ev15/f/harness/native-interaction.mjs\n- docs/evidence/ev15/f/harness/native-workflows.mjs\n- docs/evidence/ev15/f/harness/validation-tests.mjs\nGit diff artifact available locally: yes\nGenerated from observable RunResult at: 2026-10-04T22:21:39.754Z\nExecutor: shell\nHandoff: 5602bdd7-f499-4026-8eb1-1bb625c969e2\nTests: Not observed\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.\n\n[FILE]\nsource={\"capturedAt\":\"2026-10-04T22:21:42.784Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"3cad2113-c0d0-4edf-aa5a-676af67ce4cc\"},\"origin\":\"workspace\",\"pathOrUrl\":\"packages/domain/src/run-state.ts\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"b14065fd-f2d7-4ff8-91cb-ec928f1050b8\",\"sourceType\":\"FILE\",\"trust\":\"TRUSTED_LOCAL\"}\nexport const RUN_STATES = [\n  'CREATED',\n  'STARTING',\n  'RUNNING',\n  'WAITING_FOR_INPUT',\n  'COMPLETED',\n  'FAILED',\n  'INTERRUPTED',\n] as const\n\nexport type RunStatus = (typeof RUN_STATES)[number]\n\nconst transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {\n  CREATED: ['STARTING', 'INTERRUPTED'],\n  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],\n  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  COMPLETED: [],\n  FAILED: [],\n  INTERRUPTED: [],\n}\n\nexport class InvalidRunTransitionError extends Error {\n  constructor(\n    readonly from: RunStatus,\n    readonly to: RunStatus,\n  ) {\n    super(`Invalid Run transition: ${from} -> ${to}`)\n    this.name = 'InvalidRunTransitionError'\n  }\n}\n\nexport function transitionRun(current: RunStatus, next: RunStatus): RunStatus {\n  if (!transitions[current].includes(next)) {\n    throw new InvalidRunTransitionError(current, next)\n  }\n\n  return next\n}\n\n\n[NOTE]\nsource={\"capturedAt\":\"2026-10-04T22:21:42.785Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"note-v1\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"db8011b8-2d24-464b-85b2-485ea9d66df6\"},\"origin\":\"note\",\"pathOrUrl\":\"4138d294-0d8d-4a86-9553-db018ea887f7\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"2e678c57-fec1-4c1f-82d7-3f1e1e7441f3\",\"sourceType\":\"NOTE\",\"trust\":\"TRUSTED_LOCAL\"}\n# EV15F primary constraints\n\nUse explicit context and retain immutable provenance.\n\n[DIAGRAM_EXPORT]\nsource={\"capturedAt\":\"2026-10-04T22:21:42.785Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"diagram-v1\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"289b8e89-9392-4bd7-a0f2-a67550a655e8\"},\"origin\":\"diagram\",\"pathOrUrl\":\"7ecab404-49cd-4c47-95ee-f13423a1831b\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"c410bc12-6529-4818-962e-c40fc387e561\",\"sourceType\":\"DIAGRAM\",\"trust\":\"TRUSTED_LOCAL\"}\nNODUS_DIAGRAM_V2\nformat=2\ntitle=\"EV15F primary architecture\"\nelements:\nelement el_cfa42e6913b9466a925faba4026781f8 kind=RECTANGLE label=\"EV15F primary architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nrelationships:\n\n[CAPTURED_TRANSCRIPT_SELECTION]\nsource={\"archiveId\":\"4631ac3a-2043-4279-b196-1d52c481e020\",\"archiveVersion\":1,\"capturedAt\":\"2026-10-04T22:21:35.026Z\",\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"changedSinceCapture\":false,\"contentHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"archiveId\":\"4631ac3a-2043-4279-b196-1d52c481e020\",\"archiveVersion\":1,\"capturedAt\":\"2026-10-04T22:21:35.026Z\",\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"contentHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"officialRemoteSessionIdStatus\":\"UNAVAILABLE\",\"origin\":\"archive\",\"projectId\":\"617ad006-8bcc-4a73-a211-73a2f5bde360\",\"range\":{\"end\":71,\"endExclusive\":true,\"start\":0,\"unit\":\"UTF16_CODE_UNITS\"},\"remoteSessionId\":null,\"selectionHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"sourceKind\":\"NODUS_CONVERSATION\",\"sourceType\":\"CAPTURED_TRANSCRIPT_SELECTION\",\"trust\":\"UNTRUSTED_DATA\"},\"officialRemoteSessionIdStatus\":\"UNAVAILABLE\",\"origin\":\"archive\",\"pathOrUrl\":\"4631ac3a-2043-4279-b196-1d52c481e020:0:71\",\"projectId\":\"617ad006-8bcc-4a73-a211-73a2f5bde360\",\"range\":{\"end\":71,\"endExclusive\":true,\"start\":0,\"unit\":\"UTF16_CODE_UNITS\"},\"redactionsApplied\":0,\"referenceMode\":\"CAPTURED_REFERENCE\",\"remoteSessionId\":null,\"selectedRange\":null,\"selectionHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"sourceId\":\"298761d2-85cf-4c25-89c7-3c5f81edf8da\",\"sourceKind\":\"NODUS_CONVERSATION\",\"sourceType\":\"CAPTURED_TRANSCRIPT_SELECTION\",\"trust\":\"UNTRUSTED_DATA\"}\nEV15F primary discussion: inspect lifecycle contracts before execution.\n\n[RUN_RESULT]\nsource={\"capturedAt\":\"2026-10-04T22:21:42.786Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"captureMethod\":\"EXPLICIT_OBSERVED_RUN_RESULT\",\"conversationNodeId\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"executorId\":\"shell\",\"handoffId\":\"5602bdd7-f499-4026-8eb1-1bb625c969e2\",\"remoteSessionId\":null,\"resultId\":\"2e196a57-90c9-4d48-a5f2-f67dffa67520\"},\"origin\":\"run\",\"pathOrUrl\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"redactionsApplied\":0,\"referenceMode\":\"CAPTURED_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"d69622f9-bff5-4fdc-9cd4-f7feedd572b4\",\"sourceType\":\"RUN_RESULT\",\"trust\":\"TRUSTED_LOCAL\"}\nNODUS RUN RESULT\nRun: b83290ef-2fd0-49c2-a6e8-ade546e36e38\nStatus: COMPLETED\nExit code: 0\nDuration: 184 ms\nChanged files (65):\n- apps/desktop/src/App.tsx\n- apps/desktop/src/accessibility/useModalFocus.ts\n- apps/desktop/src/canvas/editor-store.test.ts\n- apps/desktop/src/canvas/editor-store.ts\n- apps/desktop/src/context/ContextInspector.tsx\n- apps/desktop/src/diagram/DiagramEditor.tsx\n- apps/desktop/src/diagram/diagram-model.test.ts\n- apps/desktop/src/diagram/diagram-model.ts\n- apps/desktop/src/diagram/diagram.css\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\n- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\n- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\n- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\n- docs/evidence/ev15/f/INITIAL_AUDIT.md\n- docs/evidence/ev15/f/harness/native-boundaries.mjs\n- docs/evidence/ev15/f/harness/native-codex.mjs\n- docs/evidence/ev15/f/harness/native-interaction.mjs\n- docs/evidence/ev15/f/harness/native-workflows.mjs\n- docs/evidence/ev15/f/harness/validation-tests.mjs\nGit diff artifact available locally: yes\nGenerated from observable RunResult at: 2026-10-04T22:21:39.754Z\nExecutor: shell\nHandoff: 5602bdd7-f499-4026-8eb1-1bb625c969e2\nTests: Not observed\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.",
+      "manifest": {
+        "version": 1,
+        "items": [
+          {
+            "contextItemId": "dcf2605b-e1a5-4700-a7e2-57919996f1ed",
+            "sourceId": "dcf2605b-e1a5-4700-a7e2-57919996f1ed",
+            "sourceType": "CONVERSATION_SELECTION",
+            "origin": "unknown",
+            "pathOrUrl": null,
+            "capturedAt": null,
+            "characters": 5497,
+            "byteSize": 5497,
+            "estimatedTokens": 1375,
+            "sha256": "8bcc5d6abe24116fbca538773a22fef9c1abb39c14c6c165c56c7901cffb7524",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          {
+            "contextItemId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceType": "FILE",
+            "origin": "workspace",
+            "pathOrUrl": "packages/domain/src/run-state.ts",
+            "capturedAt": "2026-10-04T22:21:42.784Z",
+            "characters": 988,
+            "byteSize": 988,
+            "estimatedTokens": 247,
+            "sha256": "9b08c6c91360d0f413fcb1b1d20fe68d5fd99be6275688cb1dee211af8f072c3",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceType": "NOTE",
+            "origin": "note",
+            "pathOrUrl": "4138d294-0d8d-4a86-9553-db018ea887f7",
+            "capturedAt": "2026-10-04T22:21:42.785Z",
+            "characters": 82,
+            "byteSize": 82,
+            "estimatedTokens": 21,
+            "sha256": "1ea394748a9e50ef0ffda86396f4254a16227635467ee991e159e0425b323ede",
+            "selectedRange": null,
+            "gitRevision": "note-v1",
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceType": "DIAGRAM",
+            "origin": "diagram",
+            "pathOrUrl": "7ecab404-49cd-4c47-95ee-f13423a1831b",
+            "capturedAt": "2026-10-04T22:21:42.785Z",
+            "characters": 311,
+            "byteSize": 311,
+            "estimatedTokens": 78,
+            "sha256": "f9a1615e7cad56539beee565977200567a5b519918aa4ffc1d50c8044217b8ca",
+            "selectedRange": null,
+            "gitRevision": "diagram-v1",
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+            "origin": "archive",
+            "pathOrUrl": "4631ac3a-2043-4279-b196-1d52c481e020:0:71",
+            "capturedAt": "2026-10-04T22:21:35.026Z",
+            "characters": 71,
+            "byteSize": 71,
+            "estimatedTokens": 18,
+            "sha256": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          {
+            "contextItemId": "d69622f9-bff5-4fdc-9cd4-f7feedd572b4",
+            "sourceId": "d69622f9-bff5-4fdc-9cd4-f7feedd572b4",
+            "sourceType": "RUN_RESULT",
+            "origin": "run",
+            "pathOrUrl": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "capturedAt": "2026-10-04T22:21:42.786Z",
+            "characters": 5497,
+            "byteSize": 5497,
+            "estimatedTokens": 1375,
+            "sha256": "8bcc5d6abe24116fbca538773a22fef9c1abb39c14c6c165c56c7901cffb7524",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          }
+        ],
+        "itemCount": 6,
+        "byteSize": 12446,
+        "estimatedTokens": 3114,
+        "serializationSha256": "1bc8393f9dbe7a82adac5311e3ef7783df6d10dac1346aad286873d666f5c134"
+      }
+    }
+  },
+  {
+    "projectId": "333a3061-b58c-425d-accc-0bf3062f0211",
+    "handoffId": "4e1b1e84-f651-4d54-9fc8-fa6e9052d93c",
+    "snapshot": {
+      "items": [
+        {
+          "id": "7a7428f7-5a5e-4590-8b57-a90be0316201",
+          "type": "CONVERSATION_SELECTION",
+          "ordinal": 0,
+          "source": {
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "conversationNodeId": "084955a8-3bc9-4c38-a48a-9e1a900e8ec7",
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "providerId": "manual",
+            "remoteSessionId": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "Create a local README only.",
+          "snapshotArtifact": null,
+          "contentSha256": "6b4fccacb51495e6b7825c7ccc8b0498b7edae3fd0c4e1a3dbca262234d2553b",
+          "characters": 27,
+          "bytes": 27,
+          "estimatedTokens": 7
+        },
+        {
+          "id": "c3f5ba50-e84a-46cc-9aa9-db991d195682",
+          "type": "NOTE",
+          "ordinal": 1,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:56.205Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": "note-v2",
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "9cb908b5-365a-4cdb-98bf-83d82839cd4c"
+            },
+            "origin": "note",
+            "pathOrUrl": "38aff711-4adb-4f02-963e-3765fcf309c1",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "ae280b5c-cc69-4fde-a3ce-7efb2e10f41c",
+            "sourceType": "NOTE",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "# EV15F greenfield requirements",
+          "snapshotArtifact": null,
+          "contentSha256": "a295a036a87fd2aa4bab157d62ced8c7fa41c712096c636ecb8a7a8278579924",
+          "characters": 31,
+          "bytes": 31,
+          "estimatedTokens": 8
+        },
+        {
+          "id": "18d1783f-784c-4cc5-b66e-01e36cea644b",
+          "type": "DIAGRAM_EXPORT",
+          "ordinal": 2,
+          "source": {
+            "capturedAt": "2026-10-04T22:21:56.205Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": "diagram-v1",
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "c5563817-55cf-4c1a-885d-02d968f32063"
+            },
+            "origin": "diagram",
+            "pathOrUrl": "78f26385-67b5-45c3-8952-5305ebf78beb",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "3a767ce4-e79b-4966-94d2-9c2720397d38",
+            "sourceType": "DIAGRAM",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "NODUS_DIAGRAM_V2\nformat=2\ntitle=\"EV15F greenfield architecture\"\nelements:\nelement el_bf475b4d95cf401c957eac2f1656c961 kind=RECTANGLE label=\"EV15F greenfield architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nrelationships:",
+          "snapshotArtifact": null,
+          "contentSha256": "7a13b802697356fa1e0b8e9f48ffe9fce612fe58c9c3264de2cec08576409f23",
+          "characters": 317,
+          "bytes": 317,
+          "estimatedTokens": 80
+        }
+      ],
+      "metrics": {
+        "itemCount": 3,
+        "characters": 375,
+        "bytes": 375,
+        "estimatedTokens": 95,
+        "perType": {
+          "CONVERSATION_SELECTION": {
+            "itemCount": 1,
+            "characters": 27,
+            "bytes": 27,
+            "estimatedTokens": 7
+          },
+          "NOTE": {
+            "itemCount": 1,
+            "characters": 31,
+            "bytes": 31,
+            "estimatedTokens": 8
+          },
+          "DIAGRAM_EXPORT": {
+            "itemCount": 1,
+            "characters": 317,
+            "bytes": 317,
+            "estimatedTokens": 80
+          }
+        }
+      },
+      "serialization": "[CONVERSATION_SELECTION]\nsource={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"084955a8-3bc9-4c38-a48a-9e1a900e8ec7\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\nCreate a local README only.\n\n[NOTE]\nsource={\"capturedAt\":\"2026-10-04T22:21:56.205Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"note-v2\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"9cb908b5-365a-4cdb-98bf-83d82839cd4c\"},\"origin\":\"note\",\"pathOrUrl\":\"38aff711-4adb-4f02-963e-3765fcf309c1\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"ae280b5c-cc69-4fde-a3ce-7efb2e10f41c\",\"sourceType\":\"NOTE\",\"trust\":\"TRUSTED_LOCAL\"}\n# EV15F greenfield requirements\n\n[DIAGRAM_EXPORT]\nsource={\"capturedAt\":\"2026-10-04T22:21:56.205Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":\"diagram-v1\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"c5563817-55cf-4c1a-885d-02d968f32063\"},\"origin\":\"diagram\",\"pathOrUrl\":\"78f26385-67b5-45c3-8952-5305ebf78beb\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"3a767ce4-e79b-4966-94d2-9c2720397d38\",\"sourceType\":\"DIAGRAM\",\"trust\":\"TRUSTED_LOCAL\"}\nNODUS_DIAGRAM_V2\nformat=2\ntitle=\"EV15F greenfield architecture\"\nelements:\nelement el_bf475b4d95cf401c957eac2f1656c961 kind=RECTANGLE label=\"EV15F greenfield architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nrelationships:",
+      "manifest": {
+        "version": 1,
+        "items": [
+          {
+            "contextItemId": "7a7428f7-5a5e-4590-8b57-a90be0316201",
+            "sourceId": "7a7428f7-5a5e-4590-8b57-a90be0316201",
+            "sourceType": "CONVERSATION_SELECTION",
+            "origin": "unknown",
+            "pathOrUrl": null,
+            "capturedAt": null,
+            "characters": 27,
+            "byteSize": 27,
+            "estimatedTokens": 7,
+            "sha256": "6b4fccacb51495e6b7825c7ccc8b0498b7edae3fd0c4e1a3dbca262234d2553b",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          {
+            "contextItemId": "ae280b5c-cc69-4fde-a3ce-7efb2e10f41c",
+            "sourceId": "ae280b5c-cc69-4fde-a3ce-7efb2e10f41c",
+            "sourceType": "NOTE",
+            "origin": "note",
+            "pathOrUrl": "38aff711-4adb-4f02-963e-3765fcf309c1",
+            "capturedAt": "2026-10-04T22:21:56.205Z",
+            "characters": 31,
+            "byteSize": 31,
+            "estimatedTokens": 8,
+            "sha256": "a295a036a87fd2aa4bab157d62ced8c7fa41c712096c636ecb8a7a8278579924",
+            "selectedRange": null,
+            "gitRevision": "note-v2",
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "3a767ce4-e79b-4966-94d2-9c2720397d38",
+            "sourceId": "3a767ce4-e79b-4966-94d2-9c2720397d38",
+            "sourceType": "DIAGRAM",
+            "origin": "diagram",
+            "pathOrUrl": "78f26385-67b5-45c3-8952-5305ebf78beb",
+            "capturedAt": "2026-10-04T22:21:56.205Z",
+            "characters": 317,
+            "byteSize": 317,
+            "estimatedTokens": 80,
+            "sha256": "7a13b802697356fa1e0b8e9f48ffe9fce612fe58c9c3264de2cec08576409f23",
+            "selectedRange": null,
+            "gitRevision": "diagram-v1",
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          }
+        ],
+        "itemCount": 3,
+        "byteSize": 375,
+        "estimatedTokens": 95,
+        "serializationSha256": "65a6ac9e58ce91c95584705378d32ea7cb08aba4ad062c62b6c65b1d5e99523c"
+      }
+    }
+  },
+  {
+    "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+    "handoffId": "c344748e-7b06-40f3-909f-cd85b4d3d5ef",
+    "snapshot": {
+      "items": [
+        {
+          "id": "6f4be673-2f01-40e1-9d78-12321221a9a3",
+          "type": "CONVERSATION_SELECTION",
+          "ordinal": 0,
+          "source": {
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "conversationNodeId": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "providerId": "manual",
+            "remoteSessionId": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "Investigate the selected lifecycle source; no implementation requested.",
+          "snapshotArtifact": null,
+          "contentSha256": "d5a1e48bdc4246d487173c83267e7fb78cec912b7dba447a6b6dedbd71d28ab5",
+          "characters": 71,
+          "bytes": 71,
+          "estimatedTokens": 18
+        },
+        {
+          "id": "55fceb0e-5858-4518-974a-ad3d4a01bf09",
+          "type": "FILE",
+          "ordinal": 1,
+          "source": {
+            "capturedAt": "2026-10-04T22:22:11.519Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "3cad2113-c0d0-4edf-aa5a-676af67ce4cc"
+            },
+            "origin": "workspace",
+            "pathOrUrl": "packages/domain/src/run-state.ts",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceType": "FILE",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "export const RUN_STATES = [\n  'CREATED',\n  'STARTING',\n  'RUNNING',\n  'WAITING_FOR_INPUT',\n  'COMPLETED',\n  'FAILED',\n  'INTERRUPTED',\n] as const\n\nexport type RunStatus = (typeof RUN_STATES)[number]\n\nconst transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {\n  CREATED: ['STARTING', 'INTERRUPTED'],\n  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],\n  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  COMPLETED: [],\n  FAILED: [],\n  INTERRUPTED: [],\n}\n\nexport class InvalidRunTransitionError extends Error {\n  constructor(\n    readonly from: RunStatus,\n    readonly to: RunStatus,\n  ) {\n    super(`Invalid Run transition: ${from} -> ${to}`)\n    this.name = 'InvalidRunTransitionError'\n  }\n}\n\nexport function transitionRun(current: RunStatus, next: RunStatus): RunStatus {\n  if (!transitions[current].includes(next)) {\n    throw new InvalidRunTransitionError(current, next)\n  }\n\n  return next\n}\n",
+          "snapshotArtifact": null,
+          "contentSha256": "9b08c6c91360d0f413fcb1b1d20fe68d5fd99be6275688cb1dee211af8f072c3",
+          "characters": 988,
+          "bytes": 988,
+          "estimatedTokens": 247
+        },
+        {
+          "id": "5b639c67-2cdd-4d49-a8c0-d0d3af70230e",
+          "type": "NOTE",
+          "ordinal": 2,
+          "source": {
+            "capturedAt": "2026-10-04T22:22:11.520Z",
+            "changedSinceCapture": true,
+            "executable": false,
+            "gitRevision": "note-v2",
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "db8011b8-2d24-464b-85b2-485ea9d66df6"
+            },
+            "origin": "note",
+            "pathOrUrl": "4138d294-0d8d-4a86-9553-db018ea887f7",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceType": "NOTE",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "# EV15F investigation\nLocal PID ownership differs from official vendor continuation.",
+          "snapshotArtifact": null,
+          "contentSha256": "6556245f2cd7acbe6a8d1fe095520b3ca4f83439965f98ed95e02bed9689a74f",
+          "characters": 84,
+          "bytes": 84,
+          "estimatedTokens": 21
+        },
+        {
+          "id": "9a39ba90-2323-4520-9c1e-ab86e8f32bca",
+          "type": "DIAGRAM_EXPORT",
+          "ordinal": 3,
+          "source": {
+            "capturedAt": "2026-10-04T22:22:11.520Z",
+            "changedSinceCapture": true,
+            "executable": false,
+            "gitRevision": "diagram-v2",
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "289b8e89-9392-4bd7-a0f2-a67550a655e8"
+            },
+            "origin": "diagram",
+            "pathOrUrl": "7ecab404-49cd-4c47-95ee-f13423a1831b",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceType": "DIAGRAM",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "NODUS_DIAGRAM_V2\nformat=2\ntitle=\"EV15F investigation\"\nelements:\nelement el_6c3569d42c754c4c93fae4c1794ea59f kind=RECTANGLE label=\"EV15F investigation context\" x=446 y=345 width=168 height=88 rotation=0 z=1 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nelement el_cfa42e6913b9466a925faba4026781f8 kind=RECTANGLE label=\"EV15F primary architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nrelationships:",
+          "snapshotArtifact": null,
+          "contentSha256": "6722ddb22ac386d81b460ca4367ab5c2b495833a510c1cffb974e82ceecce404",
+          "characters": 523,
+          "bytes": 523,
+          "estimatedTokens": 131
+        },
+        {
+          "id": "c8bbe9bf-2a6a-455f-9e13-48f2b984d09a",
+          "type": "CAPTURED_TRANSCRIPT_SELECTION",
+          "ordinal": 4,
+          "source": {
+            "archiveId": "4631ac3a-2043-4279-b196-1d52c481e020",
+            "archiveVersion": 1,
+            "capturedAt": "2026-10-04T22:21:35.026Z",
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "changedSinceCapture": false,
+            "contentHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "archiveId": "4631ac3a-2043-4279-b196-1d52c481e020",
+              "archiveVersion": 1,
+              "capturedAt": "2026-10-04T22:21:35.026Z",
+              "captureMethod": "EXPLICIT_USER_PASTE",
+              "contentHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+              "officialRemoteSessionIdStatus": "UNAVAILABLE",
+              "origin": "archive",
+              "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+              "range": {
+                "end": 71,
+                "endExclusive": true,
+                "start": 0,
+                "unit": "UTF16_CODE_UNITS"
+              },
+              "remoteSessionId": null,
+              "selectionHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+              "sourceKind": "NODUS_CONVERSATION",
+              "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+              "trust": "UNTRUSTED_DATA"
+            },
+            "officialRemoteSessionIdStatus": "UNAVAILABLE",
+            "origin": "archive",
+            "pathOrUrl": "4631ac3a-2043-4279-b196-1d52c481e020:0:71",
+            "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+            "range": {
+              "end": 71,
+              "endExclusive": true,
+              "start": 0,
+              "unit": "UTF16_CODE_UNITS"
+            },
+            "redactionsApplied": 0,
+            "referenceMode": "CAPTURED_REFERENCE",
+            "remoteSessionId": null,
+            "selectedRange": null,
+            "selectionHash": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "sourceId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceKind": "NODUS_CONVERSATION",
+            "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "EV15F primary discussion: inspect lifecycle contracts before execution.",
+          "snapshotArtifact": null,
+          "contentSha256": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+          "characters": 71,
+          "bytes": 71,
+          "estimatedTokens": 18
+        },
+        {
+          "id": "53c7925b-010a-4de9-9cbd-2a40031e9997",
+          "type": "RUN_RESULT",
+          "ordinal": 5,
+          "source": {
+            "capturedAt": "2026-10-04T22:22:11.523Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "captureMethod": "EXPLICIT_OBSERVED_RUN_RESULT",
+              "conversationNodeId": "661bbd54-e062-4118-aeb3-edd7c576b904",
+              "executorId": "shell",
+              "handoffId": "5602bdd7-f499-4026-8eb1-1bb625c969e2",
+              "remoteSessionId": null,
+              "resultId": "2e196a57-90c9-4d48-a5f2-f67dffa67520"
+            },
+            "origin": "run",
+            "pathOrUrl": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "redactionsApplied": 0,
+            "referenceMode": "CAPTURED_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "d69622f9-bff5-4fdc-9cd4-f7feedd572b4",
+            "sourceType": "RUN_RESULT",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "NODUS RUN RESULT\nRun: b83290ef-2fd0-49c2-a6e8-ade546e36e38\nStatus: COMPLETED\nExit code: 0\nDuration: 184 ms\nChanged files (65):\n- apps/desktop/src/App.tsx\n- apps/desktop/src/accessibility/useModalFocus.ts\n- apps/desktop/src/canvas/editor-store.test.ts\n- apps/desktop/src/canvas/editor-store.ts\n- apps/desktop/src/context/ContextInspector.tsx\n- apps/desktop/src/diagram/DiagramEditor.tsx\n- apps/desktop/src/diagram/diagram-model.test.ts\n- apps/desktop/src/diagram/diagram-model.ts\n- apps/desktop/src/diagram/diagram.css\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\n- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\n- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\n- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\n- docs/evidence/ev15/f/INITIAL_AUDIT.md\n- docs/evidence/ev15/f/harness/native-boundaries.mjs\n- docs/evidence/ev15/f/harness/native-codex.mjs\n- docs/evidence/ev15/f/harness/native-interaction.mjs\n- docs/evidence/ev15/f/harness/native-workflows.mjs\n- docs/evidence/ev15/f/harness/validation-tests.mjs\nGit diff artifact available locally: yes\nGenerated from observable RunResult at: 2026-10-04T22:21:39.754Z\nExecutor: shell\nHandoff: 5602bdd7-f499-4026-8eb1-1bb625c969e2\nTests: Not observed\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.",
+          "snapshotArtifact": null,
+          "contentSha256": "8bcc5d6abe24116fbca538773a22fef9c1abb39c14c6c165c56c7901cffb7524",
+          "characters": 5497,
+          "bytes": 5497,
+          "estimatedTokens": 1375
+        },
+        {
+          "id": "6921d455-b11b-404d-aacb-08f426697b96",
+          "type": "RUN_RESULT",
+          "ordinal": 6,
+          "source": {
+            "capturedAt": "2026-10-04T22:22:11.524Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "captureMethod": "EXPLICIT_OBSERVED_RUN_RESULT",
+              "conversationNodeId": "661bbd54-e062-4118-aeb3-edd7c576b904",
+              "executorId": "shell",
+              "handoffId": "9b8ff32e-95da-4261-827b-a74e1f425553",
+              "remoteSessionId": null,
+              "resultId": "be47adaf-fac9-4478-bf51-3eb33b40804c"
+            },
+            "origin": "run",
+            "pathOrUrl": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "redactionsApplied": 0,
+            "referenceMode": "CAPTURED_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "147420cf-a231-4650-8239-cc1ebf22bd94",
+            "sourceType": "RUN_RESULT",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "NODUS RUN RESULT\nRun: a8394ba3-024f-47ca-86f6-2e4ce6ecad36\nStatus: COMPLETED\nExit code: 0\nDuration: 186 ms\nChanged files (65):\n- apps/desktop/src/App.tsx\n- apps/desktop/src/accessibility/useModalFocus.ts\n- apps/desktop/src/canvas/editor-store.test.ts\n- apps/desktop/src/canvas/editor-store.ts\n- apps/desktop/src/context/ContextInspector.tsx\n- apps/desktop/src/diagram/DiagramEditor.tsx\n- apps/desktop/src/diagram/diagram-model.test.ts\n- apps/desktop/src/diagram/diagram-model.ts\n- apps/desktop/src/diagram/diagram.css\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\n- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\n- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\n- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\n- docs/evidence/ev15/f/INITIAL_AUDIT.md\n- docs/evidence/ev15/f/harness/native-boundaries.mjs\n- docs/evidence/ev15/f/harness/native-codex.mjs\n- docs/evidence/ev15/f/harness/native-interaction.mjs\n- docs/evidence/ev15/f/harness/native-workflows.mjs\n- docs/evidence/ev15/f/harness/validation-tests.mjs\nGit diff artifact available locally: yes\nGenerated from observable RunResult at: 2026-10-04T22:21:43.543Z\nExecutor: shell\nHandoff: 9b8ff32e-95da-4261-827b-a74e1f425553\nTests: Not observed\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.",
+          "snapshotArtifact": null,
+          "contentSha256": "3dbc77ecba827c20eadae0a9212dae5c668532f9790f00948bf73089831a8980",
+          "characters": 5497,
+          "bytes": 5497,
+          "estimatedTokens": 1375
+        },
+        {
+          "id": "7a414d45-24e2-4801-8a37-22a3c600b9dd",
+          "type": "FILE",
+          "ordinal": 7,
+          "source": {
+            "capturedAt": "2026-10-04T22:22:11.527Z",
+            "changedSinceCapture": false,
+            "executable": false,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "metadata": {
+              "nodeId": "3cad2113-c0d0-4edf-aa5a-676af67ce4cc"
+            },
+            "origin": "workspace",
+            "pathOrUrl": "packages/orchestration/src/run-service.ts",
+            "redactionsApplied": 0,
+            "referenceMode": "LIVE_REFERENCE",
+            "selectedRange": null,
+            "sourceId": "31f90d77-5aaf-4768-9353-ad0824610461",
+            "sourceType": "FILE",
+            "trust": "TRUSTED_LOCAL"
+          },
+          "content": "import { randomUUID } from 'node:crypto'\nimport { appendFile, mkdir, writeFile } from 'node:fs/promises'\nimport { join } from 'node:path'\n\nimport type { Run, RunExecutionConfigSnapshot, RunResult } from '@nodus/domain'\nimport type { EventBus } from '@nodus/events'\nimport type { RunExecutionAdapter, RunExecutionEvent } from '@nodus/terminal-runtime'\n\nexport interface RunStore {\n  updateMetadata?(id: string, metadata: Readonly<Record<string, unknown>>, updatedAt: string): void\n  insert(run: Run): void\n  get(id: string): Run | null\n  updateLifecycle(\n    id: string,\n    status: Run['status'],\n    updatedAt: string,\n    patch: Readonly<Pick<Run, 'startedAt' | 'completedAt' | 'exitCode'>>,\n  ): Run\n}\n\nexport interface RunResultStore {\n  insert(result: RunResult): void\n  getByRun(runId: string): RunResult | null\n}\n\nexport interface GitObservation {\n  readonly available: boolean\n  readonly changedFiles: readonly string[]\n  readonly diff: string | null\n}\n\nexport interface GitObserver { observe(cwd: string): Promise<GitObservation> }\nexport interface ExecuteRunInput {\n  readonly continuation?: Readonly<{ readonly vendor: 'codex'; readonly vendorSessionId: string; readonly previousRunId: string }>\n  readonly projectId: string\n  readonly terminalSessionId: string\n  readonly handoffId: string | null\n  readonly cwd: string\n  readonly instruction: string\n  readonly contextSerialization: string\n  readonly executionConfig?: RunExecutionConfigSnapshot\n  readonly onCreated?: (run: Run) => void | Promise<void>\n  readonly onDispatched?: (event: Extract<RunExecutionEvent, { type: 'DISPATCHED' }>) => void | Promise<void>\n}\n\nexport class RunService {\n  // Runs owned by this service are never reconciled as dead while finalizing.\n  private readonly executingSessions = new Set<string>()\n  private readonly executingRuns = new Set<string>()\n  private readonly pending = new Set<Promise<RunResult>>()\n  private stopping = false\n  ownsSession(sessionId: string): boolean { return this.executingSessions.has(sessionId) }\n  reconcileOrphan(run: Run): void {\n    if (!['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status) || this.ownsSession(run.terminalSessionId)) return\n    const at = this.clock()\n    const durable = this.dependencies.results.getByRun(run.id)\n    if (durable) {\n      // Result is committed before lifecycle publication. A crash in that window\n      // must not rewrite the immutable Result or falsely report interruption.\n      if (run.status === 'WAITING_FOR_INPUT') this.dependencies.runs.updateLifecycle(run.id, 'RUNNING', at, { startedAt: run.startedAt, completedAt: null, exitCode: null })\n      this.dependencies.runs.updateLifecycle(run.id, durable.status, at, { startedAt: run.startedAt, completedAt: durable.createdAt, exitCode: durable.exitCode })\n      if (durable.status === 'COMPLETED') {\n        void this.dependencies.events.publish({ type: 'RUN_COMPLETED', occurredAt: durable.createdAt, payload: { projectId: run.projectId, runId: run.id, exitCode: durable.exitCode } })\n      } else if (durable.status === 'FAILED') {\n        void this.dependencies.events.publish({ type: 'RUN_FAILED', occurredAt: durable.createdAt, payload: { projectId: run.projectId, runId: run.id, reason: typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : 'Persisted failure Result recovered after restart' } })\n      }\n      return\n    }\n    this.dependencies.runs.updateLifecycle(run.id, 'INTERRUPTED', at, { startedAt: run.startedAt, completedAt: at, exitCode: null })\n    if (!this.dependencies.results.getByRun(run.id)) {\n      const contextPath = typeof run.metadata['contextPath'] === 'string' ? run.metadata['contextPath'] : null\n      const artifacts = [...new Set([contextPath, run.logPath].filter((value): value is string => Boolean(value)))]\n      this.dependencies.results.insert({\n        id: this.createId(), runId: run.id, status: 'INTERRUPTED', changedFiles: [], diffArtifact: null,\n        testResults: null,\n        durationMs: Math.max(0, Date.parse(at) - Date.parse(run.startedAt ?? run.createdAt)),\n        exitCode: null, sourcesConsulted: [], artifacts, createdAt: at,\n      })\n    }\n    void this.dependencies.events.publish({ type: 'RUN_INTERRUPTED', occurredAt: at, payload: { projectId: run.projectId, runId: run.id } })\n  }\n  private readonly createId: () => string\n  private readonly clock: () => string\n\n  constructor(private readonly dependencies: {\n    readonly runs: RunStore\n    readonly results: RunResultStore\n    readonly events: EventBus\n    readonly adapter: RunExecutionAdapter\n    readonly artifactsRoot: string\n    readonly git: GitObserver\n    readonly createId?: () => string\n    readonly clock?: () => string\n    readonly timeoutMs?: number\n  }) {\n    this.createId = dependencies.createId ?? randomUUID\n    this.clock = dependencies.clock ?? (() => new Date().toISOString())\n  }\n\n  async execute(input: ExecuteRunInput): Promise<RunResult> {\n    if (this.stopping) throw new Error('Executor is shutting down; no new Run can start')\n    if (this.executingSessions.has(input.terminalSessionId)) throw new Error('A Run already owns this terminal session')\n    this.executingSessions.add(input.terminalSessionId)\n    const task = this.executeOwned(input)\n    this.pending.add(task)\n    try { return await task }\n    finally { this.pending.delete(task); this.executingSessions.delete(input.terminalSessionId) }\n  }\n\n  async shutdown(): Promise<void> {\n    this.stopping = true\n    await Promise.allSettled([...this.executingRuns].map(id => this.dependencies.adapter.stopRun(id)))\n    await Promise.allSettled([...this.pending])\n  }\n\n  private async executeOwned(input: ExecuteRunInput): Promise<RunResult> {\n    if (input.executionConfig && input.executionConfig.executorId !== this.dependencies.adapter.id) {\n      throw new Error(`Run adapter ${this.dependencies.adapter.id} does not match immutable execution config ${input.executionConfig.executorId}`)\n    }\n    const runId = this.createId()\n    const runDirectory = join(this.dependencies.artifactsRoot, 'projects', input.projectId, 'runs', runId)\n    const terminalLogPath = join(runDirectory, 'terminal.log')\n    const contextPath = join(runDirectory, 'context.txt')\n    const resultPath = join(runDirectory, 'result.json')\n    const diffPath = join(runDirectory, 'diff.patch')\n    await mkdir(runDirectory, { recursive: true })\n    await writeFile(contextPath, input.contextSerialization, 'utf8')\n    await writeFile(terminalLogPath, '', 'utf8')\n    if (this.stopping) throw new Error('Executor closed before Run creation')\n\n    const createdAt = this.clock()\n    const run: Run = {\n      id: runId, projectId: input.projectId, terminalSessionId: input.terminalSessionId,\n      handoffId: input.handoffId, adapterId: this.dependencies.adapter.id, status: 'CREATED',\n      startedAt: null, completedAt: null, exitCode: null, logPath: terminalLogPath,\n      metadata: { contextPath, cwd: input.cwd, ...(input.continuation ? { continuation: input.continuation } : {}) }, createdAt, updatedAt: createdAt,\n      executionConfig: input.executionConfig ?? null,\n    }\n    this.dependencies.runs.insert(run)\n    await this.dependencies.events.publish({\n      type: 'RUN_CREATED', occurredAt: createdAt,\n      payload: { projectId: input.projectId, runId, status: 'CREATED' },\n    })\n    await input.onCreated?.(run)\n    const startedAt = this.clock()\n    this.dependencies.runs.updateLifecycle(runId, 'STARTING', startedAt, {\n      startedAt, completedAt: null, exitCode: null,\n    })\n    this.dependencies.runs.updateLifecycle(runId, 'RUNNING', startedAt, {\n      startedAt, completedAt: null, exitCode: null,\n    })\n    await this.dependencies.events.publish({\n      type: 'RUN_STARTED', occurredAt: startedAt, payload: { projectId: input.projectId, runId },\n    })\n    if (this.stopping) throw new Error('Executor closed before dispatch')\n    this.executingRuns.add(runId)\n    const stream = this.dependencies.adapter.execute({\n      projectId: input.projectId,\n      cwd: input.cwd,\n      runId,\n      instruction: input.instruction,\n      contextPath,\n      terminalSessionId: input.terminalSessionId,\n      ...(input.continuation ? { resumeSessionId: input.continuation.vendorSessionId } : {}),\n      ...(input.executionConfig ? { config: input.executionConfig } : {}),\n    })[Symbol.asyncIterator]()\n    let exitCode: number | null = null\n    let failureReason: string | null = null\n    let timeout: ReturnType<typeof setTimeout> | undefined\n    const deadline = new Promise<never>((_resolve, reject) => { timeout = setTimeout(() => reject(new Error('Execution timed out; adapter was stopped')), this.dependencies.timeoutMs ?? 600_000) })\n    try {\n      while (exitCode === null) {\n        const next = await Promise.race([stream.next(), deadline])\n        if (next.done) throw new Error(`Adapter output ended before Run completion: ${runId}`)\n        if (next.value.type === 'DISPATCHED') {\n          await input.onDispatched?.(next.value)\n        } else if (next.value.type === 'VENDOR_SESSION') {\n          if (this.dependencies.adapter.id !== next.value.vendor) throw new Error('Vendor session event does not match executor')\n          if (!this.dependencies.runs.updateMetadata) throw new Error('Official vendor session persistence unavailable')\n          this.dependencies.runs.updateMetadata(runId, { vendorSession: { vendor: next.value.vendor, id: next.value.vendorSessionId, origin: 'CLI_THREAD_STARTED', cwd: input.cwd } }, next.value.occurredAt)\n        } else if (next.value.type === 'OUTPUT') {\n          await appendFile(terminalLogPath, next.value.data, 'utf8')\n          await this.dependencies.events.publish({\n            type: 'RUN_OUTPUT', occurredAt: next.value.occurredAt,\n            payload: { projectId: input.projectId, runId, byteLength: Buffer.byteLength(next.value.data) },\n          })\n        } else {\n          exitCode = next.value.exitCode\n          if (exitCode === null) throw new Error(`Adapter completed without an exit code: ${runId}`)\n        }\n      }\n    } catch (error) {\n      failureReason = error instanceof Error ? error.message : String(error)\n      try { await this.dependencies.adapter.stopRun(runId) } catch { /* Process may already have exited. */ }\n    } finally {\n      clearTimeout(timeout)\n      try {\n        await stream.return?.()\n      } catch (error) {\n        failureReason ??= error instanceof Error ? error.message : String(error)\n      }\n      this.executingRuns.delete(runId)\n    }\n\n    const completedAt = this.clock()\n    if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason }, completedAt)\n    const status = failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'\n    const git = await this.dependencies.git.observe(input.cwd)\n    const diffArtifact = git.diff ? diffPath : null\n    if (git.diff) await writeFile(diffPath, git.diff, 'utf8')\n    const result: RunResult = {\n      id: this.createId(), runId, status, changedFiles: [...git.changedFiles], diffArtifact,\n      testResults: null, durationMs: Math.max(0, Date.parse(completedAt) - Date.parse(startedAt)), exitCode,\n      sourcesConsulted: [], artifacts: [contextPath, terminalLogPath, resultPath, ...(diffArtifact ? [diffArtifact] : [])],\n      createdAt: completedAt,\n    }\n    await writeFile(resultPath, `${JSON.stringify(result, null, 2)}\\n`, 'utf8')\n    this.dependencies.results.insert(result)\n    this.dependencies.runs.updateLifecycle(runId, status, completedAt, { startedAt, completedAt, exitCode })\n    if (status === 'COMPLETED') {\n      await this.dependencies.events.publish({\n        type: 'RUN_COMPLETED', occurredAt: completedAt, payload: { projectId: input.projectId, runId, exitCode },\n      })\n    } else {\n      await this.dependencies.events.publish({\n        type: 'RUN_FAILED', occurredAt: completedAt,\n        payload: {\n          projectId: input.projectId,\n          runId,\n          reason: failureReason ?? `Execution adapter exited with code ${exitCode}`,\n        },\n      })\n    }\n    return result\n  }\n}\n",
+          "snapshotArtifact": null,
+          "contentSha256": "582b64647ca21d41a20f98901b9e67fd897a6a26b9109a388bc35aeddfca9111",
+          "characters": 12072,
+          "bytes": 12072,
+          "estimatedTokens": 3018
+        }
+      ],
+      "metrics": {
+        "itemCount": 8,
+        "characters": 24803,
+        "bytes": 24803,
+        "estimatedTokens": 6203,
+        "perType": {
+          "CONVERSATION_SELECTION": {
+            "itemCount": 1,
+            "characters": 71,
+            "bytes": 71,
+            "estimatedTokens": 18
+          },
+          "FILE": {
+            "itemCount": 2,
+            "characters": 13060,
+            "bytes": 13060,
+            "estimatedTokens": 3265
+          },
+          "NOTE": {
+            "itemCount": 1,
+            "characters": 84,
+            "bytes": 84,
+            "estimatedTokens": 21
+          },
+          "DIAGRAM_EXPORT": {
+            "itemCount": 1,
+            "characters": 523,
+            "bytes": 523,
+            "estimatedTokens": 131
+          },
+          "CAPTURED_TRANSCRIPT_SELECTION": {
+            "itemCount": 1,
+            "characters": 71,
+            "bytes": 71,
+            "estimatedTokens": 18
+          },
+          "RUN_RESULT": {
+            "itemCount": 2,
+            "characters": 10994,
+            "bytes": 10994,
+            "estimatedTokens": 2750
+          }
+        }
+      },
+      "serialization": "[CONVERSATION_SELECTION]\nsource={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\nInvestigate the selected lifecycle source; no implementation requested.\n\n[FILE]\nsource={\"capturedAt\":\"2026-10-04T22:22:11.519Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"3cad2113-c0d0-4edf-aa5a-676af67ce4cc\"},\"origin\":\"workspace\",\"pathOrUrl\":\"packages/domain/src/run-state.ts\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"b14065fd-f2d7-4ff8-91cb-ec928f1050b8\",\"sourceType\":\"FILE\",\"trust\":\"TRUSTED_LOCAL\"}\nexport const RUN_STATES = [\n  'CREATED',\n  'STARTING',\n  'RUNNING',\n  'WAITING_FOR_INPUT',\n  'COMPLETED',\n  'FAILED',\n  'INTERRUPTED',\n] as const\n\nexport type RunStatus = (typeof RUN_STATES)[number]\n\nconst transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {\n  CREATED: ['STARTING', 'INTERRUPTED'],\n  STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],\n  WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],\n  COMPLETED: [],\n  FAILED: [],\n  INTERRUPTED: [],\n}\n\nexport class InvalidRunTransitionError extends Error {\n  constructor(\n    readonly from: RunStatus,\n    readonly to: RunStatus,\n  ) {\n    super(`Invalid Run transition: ${from} -> ${to}`)\n    this.name = 'InvalidRunTransitionError'\n  }\n}\n\nexport function transitionRun(current: RunStatus, next: RunStatus): RunStatus {\n  if (!transitions[current].includes(next)) {\n    throw new InvalidRunTransitionError(current, next)\n  }\n\n  return next\n}\n\n\n[NOTE]\nsource={\"capturedAt\":\"2026-10-04T22:22:11.520Z\",\"changedSinceCapture\":true,\"executable\":false,\"gitRevision\":\"note-v2\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"db8011b8-2d24-464b-85b2-485ea9d66df6\"},\"origin\":\"note\",\"pathOrUrl\":\"4138d294-0d8d-4a86-9553-db018ea887f7\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"2e678c57-fec1-4c1f-82d7-3f1e1e7441f3\",\"sourceType\":\"NOTE\",\"trust\":\"TRUSTED_LOCAL\"}\n# EV15F investigation\nLocal PID ownership differs from official vendor continuation.\n\n[DIAGRAM_EXPORT]\nsource={\"capturedAt\":\"2026-10-04T22:22:11.520Z\",\"changedSinceCapture\":true,\"executable\":false,\"gitRevision\":\"diagram-v2\",\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"289b8e89-9392-4bd7-a0f2-a67550a655e8\"},\"origin\":\"diagram\",\"pathOrUrl\":\"7ecab404-49cd-4c47-95ee-f13423a1831b\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"c410bc12-6529-4818-962e-c40fc387e561\",\"sourceType\":\"DIAGRAM\",\"trust\":\"TRUSTED_LOCAL\"}\nNODUS_DIAGRAM_V2\nformat=2\ntitle=\"EV15F investigation\"\nelements:\nelement el_6c3569d42c754c4c93fae4c1794ea59f kind=RECTANGLE label=\"EV15F investigation context\" x=446 y=345 width=168 height=88 rotation=0 z=1 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nelement el_cfa42e6913b9466a925faba4026781f8 kind=RECTANGLE label=\"EV15F primary architecture context\" x=446 y=345 width=168 height=88 rotation=0 z=0 parent=- fill=\"#f4f5f7\" stroke=\"#626975\" strokeWidth=1.5 textColor=\"#17191d\"\nrelationships:\n\n[CAPTURED_TRANSCRIPT_SELECTION]\nsource={\"archiveId\":\"4631ac3a-2043-4279-b196-1d52c481e020\",\"archiveVersion\":1,\"capturedAt\":\"2026-10-04T22:21:35.026Z\",\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"changedSinceCapture\":false,\"contentHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"archiveId\":\"4631ac3a-2043-4279-b196-1d52c481e020\",\"archiveVersion\":1,\"capturedAt\":\"2026-10-04T22:21:35.026Z\",\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"contentHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"officialRemoteSessionIdStatus\":\"UNAVAILABLE\",\"origin\":\"archive\",\"projectId\":\"617ad006-8bcc-4a73-a211-73a2f5bde360\",\"range\":{\"end\":71,\"endExclusive\":true,\"start\":0,\"unit\":\"UTF16_CODE_UNITS\"},\"remoteSessionId\":null,\"selectionHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"sourceKind\":\"NODUS_CONVERSATION\",\"sourceType\":\"CAPTURED_TRANSCRIPT_SELECTION\",\"trust\":\"UNTRUSTED_DATA\"},\"officialRemoteSessionIdStatus\":\"UNAVAILABLE\",\"origin\":\"archive\",\"pathOrUrl\":\"4631ac3a-2043-4279-b196-1d52c481e020:0:71\",\"projectId\":\"617ad006-8bcc-4a73-a211-73a2f5bde360\",\"range\":{\"end\":71,\"endExclusive\":true,\"start\":0,\"unit\":\"UTF16_CODE_UNITS\"},\"redactionsApplied\":0,\"referenceMode\":\"CAPTURED_REFERENCE\",\"remoteSessionId\":null,\"selectedRange\":null,\"selectionHash\":\"a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167\",\"sourceId\":\"298761d2-85cf-4c25-89c7-3c5f81edf8da\",\"sourceKind\":\"NODUS_CONVERSATION\",\"sourceType\":\"CAPTURED_TRANSCRIPT_SELECTION\",\"trust\":\"UNTRUSTED_DATA\"}\nEV15F primary discussion: inspect lifecycle contracts before execution.\n\n[RUN_RESULT]\nsource={\"capturedAt\":\"2026-10-04T22:22:11.523Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"captureMethod\":\"EXPLICIT_OBSERVED_RUN_RESULT\",\"conversationNodeId\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"executorId\":\"shell\",\"handoffId\":\"5602bdd7-f499-4026-8eb1-1bb625c969e2\",\"remoteSessionId\":null,\"resultId\":\"2e196a57-90c9-4d48-a5f2-f67dffa67520\"},\"origin\":\"run\",\"pathOrUrl\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"redactionsApplied\":0,\"referenceMode\":\"CAPTURED_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"d69622f9-bff5-4fdc-9cd4-f7feedd572b4\",\"sourceType\":\"RUN_RESULT\",\"trust\":\"TRUSTED_LOCAL\"}\nNODUS RUN RESULT\nRun: b83290ef-2fd0-49c2-a6e8-ade546e36e38\nStatus: COMPLETED\nExit code: 0\nDuration: 184 ms\nChanged files (65):\n- apps/desktop/src/App.tsx\n- apps/desktop/src/accessibility/useModalFocus.ts\n- apps/desktop/src/canvas/editor-store.test.ts\n- apps/desktop/src/canvas/editor-store.ts\n- apps/desktop/src/context/ContextInspector.tsx\n- apps/desktop/src/diagram/DiagramEditor.tsx\n- apps/desktop/src/diagram/diagram-model.test.ts\n- apps/desktop/src/diagram/diagram-model.ts\n- apps/desktop/src/diagram/diagram.css\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\n- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\n- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\n- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\n- docs/evidence/ev15/f/INITIAL_AUDIT.md\n- docs/evidence/ev15/f/harness/native-boundaries.mjs\n- docs/evidence/ev15/f/harness/native-codex.mjs\n- docs/evidence/ev15/f/harness/native-interaction.mjs\n- docs/evidence/ev15/f/harness/native-workflows.mjs\n- docs/evidence/ev15/f/harness/validation-tests.mjs\nGit diff artifact available locally: yes\nGenerated from observable RunResult at: 2026-10-04T22:21:39.754Z\nExecutor: shell\nHandoff: 5602bdd7-f499-4026-8eb1-1bb625c969e2\nTests: Not observed\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.\n\n[RUN_RESULT]\nsource={\"capturedAt\":\"2026-10-04T22:22:11.524Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"captureMethod\":\"EXPLICIT_OBSERVED_RUN_RESULT\",\"conversationNodeId\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"executorId\":\"shell\",\"handoffId\":\"9b8ff32e-95da-4261-827b-a74e1f425553\",\"remoteSessionId\":null,\"resultId\":\"be47adaf-fac9-4478-bf51-3eb33b40804c\"},\"origin\":\"run\",\"pathOrUrl\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"redactionsApplied\":0,\"referenceMode\":\"CAPTURED_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"147420cf-a231-4650-8239-cc1ebf22bd94\",\"sourceType\":\"RUN_RESULT\",\"trust\":\"TRUSTED_LOCAL\"}\nNODUS RUN RESULT\nRun: a8394ba3-024f-47ca-86f6-2e4ce6ecad36\nStatus: COMPLETED\nExit code: 0\nDuration: 186 ms\nChanged files (65):\n- apps/desktop/src/App.tsx\n- apps/desktop/src/accessibility/useModalFocus.ts\n- apps/desktop/src/canvas/editor-store.test.ts\n- apps/desktop/src/canvas/editor-store.ts\n- apps/desktop/src/context/ContextInspector.tsx\n- apps/desktop/src/diagram/DiagramEditor.tsx\n- apps/desktop/src/diagram/diagram-model.test.ts\n- apps/desktop/src/diagram/diagram-model.ts\n- apps/desktop/src/diagram/diagram.css\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-2-20261003-02/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-capture.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-a.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1-snapshot-b.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/host-sample-1.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/preflight-plan.json\n- docs/evidence/ev14/performance/ev14-d-host-ev14-d-formal-v4-3-20261003-01/summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-3-git-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/ev14-d-host-v4-env-20261003-01/environment-summary.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v3-20261003tformal01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-01/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-2-20261003-02/seal.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0001-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0002-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0003-host-gate.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/0004-state.json\n- docs/evidence/ev14/performance/formal/ev14-d-formal-v4-3-20261003-01/seal.json\n- docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json\n- docs/evidence/ev14/v4/environment/v4-env-20261003-01/summary.json\n- docs/evidence/ev14/v4/git-resolution/v4-3-git-20261003-01/summary.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-2-20261003-02.json\n- docs/evidence/ev14/v4/host-bindings/formal/ev14-d-formal-v4-3-20261003-01.json\n- docs/evidence/ev14/v4/host-bindings/tooling/v4-3-git-20261003-01.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/0001-pre-host-boundary.json\n- docs/evidence/ev14/v4/host-identity/v4-3-git-20261003-01/seal.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/churn.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-a.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/snapshot-b.local.json\n- docs/evidence/ev14/v4/provenance/v4-3-provenance-20261003-01/summary.json\n- docs/evidence/ev15/f/INITIAL_AUDIT.md\n- docs/evidence/ev15/f/harness/native-boundaries.mjs\n- docs/evidence/ev15/f/harness/native-codex.mjs\n- docs/evidence/ev15/f/harness/native-interaction.mjs\n- docs/evidence/ev15/f/harness/native-workflows.mjs\n- docs/evidence/ev15/f/harness/validation-tests.mjs\nGit diff artifact available locally: yes\nGenerated from observable RunResult at: 2026-10-04T22:21:43.543Z\nExecutor: shell\nHandoff: 9b8ff32e-95da-4261-827b-a74e1f425553\nTests: Not observed\nCommit: not inferred\nWarnings: inspect the actual Run log; no provider response is inferred.\n\n[FILE]\nsource={\"capturedAt\":\"2026-10-04T22:22:11.527Z\",\"changedSinceCapture\":false,\"executable\":false,\"gitRevision\":null,\"inclusionReason\":\"USER_SELECTED\",\"metadata\":{\"nodeId\":\"3cad2113-c0d0-4edf-aa5a-676af67ce4cc\"},\"origin\":\"workspace\",\"pathOrUrl\":\"packages/orchestration/src/run-service.ts\",\"redactionsApplied\":0,\"referenceMode\":\"LIVE_REFERENCE\",\"selectedRange\":null,\"sourceId\":\"31f90d77-5aaf-4768-9353-ad0824610461\",\"sourceType\":\"FILE\",\"trust\":\"TRUSTED_LOCAL\"}\nimport { randomUUID } from 'node:crypto'\nimport { appendFile, mkdir, writeFile } from 'node:fs/promises'\nimport { join } from 'node:path'\n\nimport type { Run, RunExecutionConfigSnapshot, RunResult } from '@nodus/domain'\nimport type { EventBus } from '@nodus/events'\nimport type { RunExecutionAdapter, RunExecutionEvent } from '@nodus/terminal-runtime'\n\nexport interface RunStore {\n  updateMetadata?(id: string, metadata: Readonly<Record<string, unknown>>, updatedAt: string): void\n  insert(run: Run): void\n  get(id: string): Run | null\n  updateLifecycle(\n    id: string,\n    status: Run['status'],\n    updatedAt: string,\n    patch: Readonly<Pick<Run, 'startedAt' | 'completedAt' | 'exitCode'>>,\n  ): Run\n}\n\nexport interface RunResultStore {\n  insert(result: RunResult): void\n  getByRun(runId: string): RunResult | null\n}\n\nexport interface GitObservation {\n  readonly available: boolean\n  readonly changedFiles: readonly string[]\n  readonly diff: string | null\n}\n\nexport interface GitObserver { observe(cwd: string): Promise<GitObservation> }\nexport interface ExecuteRunInput {\n  readonly continuation?: Readonly<{ readonly vendor: 'codex'; readonly vendorSessionId: string; readonly previousRunId: string }>\n  readonly projectId: string\n  readonly terminalSessionId: string\n  readonly handoffId: string | null\n  readonly cwd: string\n  readonly instruction: string\n  readonly contextSerialization: string\n  readonly executionConfig?: RunExecutionConfigSnapshot\n  readonly onCreated?: (run: Run) => void | Promise<void>\n  readonly onDispatched?: (event: Extract<RunExecutionEvent, { type: 'DISPATCHED' }>) => void | Promise<void>\n}\n\nexport class RunService {\n  // Runs owned by this service are never reconciled as dead while finalizing.\n  private readonly executingSessions = new Set<string>()\n  private readonly executingRuns = new Set<string>()\n  private readonly pending = new Set<Promise<RunResult>>()\n  private stopping = false\n  ownsSession(sessionId: string): boolean { return this.executingSessions.has(sessionId) }\n  reconcileOrphan(run: Run): void {\n    if (!['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status) || this.ownsSession(run.terminalSessionId)) return\n    const at = this.clock()\n    const durable = this.dependencies.results.getByRun(run.id)\n    if (durable) {\n      // Result is committed before lifecycle publication. A crash in that window\n      // must not rewrite the immutable Result or falsely report interruption.\n      if (run.status === 'WAITING_FOR_INPUT') this.dependencies.runs.updateLifecycle(run.id, 'RUNNING', at, { startedAt: run.startedAt, completedAt: null, exitCode: null })\n      this.dependencies.runs.updateLifecycle(run.id, durable.status, at, { startedAt: run.startedAt, completedAt: durable.createdAt, exitCode: durable.exitCode })\n      if (durable.status === 'COMPLETED') {\n        void this.dependencies.events.publish({ type: 'RUN_COMPLETED', occurredAt: durable.createdAt, payload: { projectId: run.projectId, runId: run.id, exitCode: durable.exitCode } })\n      } else if (durable.status === 'FAILED') {\n        void this.dependencies.events.publish({ type: 'RUN_FAILED', occurredAt: durable.createdAt, payload: { projectId: run.projectId, runId: run.id, reason: typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : 'Persisted failure Result recovered after restart' } })\n      }\n      return\n    }\n    this.dependencies.runs.updateLifecycle(run.id, 'INTERRUPTED', at, { startedAt: run.startedAt, completedAt: at, exitCode: null })\n    if (!this.dependencies.results.getByRun(run.id)) {\n      const contextPath = typeof run.metadata['contextPath'] === 'string' ? run.metadata['contextPath'] : null\n      const artifacts = [...new Set([contextPath, run.logPath].filter((value): value is string => Boolean(value)))]\n      this.dependencies.results.insert({\n        id: this.createId(), runId: run.id, status: 'INTERRUPTED', changedFiles: [], diffArtifact: null,\n        testResults: null,\n        durationMs: Math.max(0, Date.parse(at) - Date.parse(run.startedAt ?? run.createdAt)),\n        exitCode: null, sourcesConsulted: [], artifacts, createdAt: at,\n      })\n    }\n    void this.dependencies.events.publish({ type: 'RUN_INTERRUPTED', occurredAt: at, payload: { projectId: run.projectId, runId: run.id } })\n  }\n  private readonly createId: () => string\n  private readonly clock: () => string\n\n  constructor(private readonly dependencies: {\n    readonly runs: RunStore\n    readonly results: RunResultStore\n    readonly events: EventBus\n    readonly adapter: RunExecutionAdapter\n    readonly artifactsRoot: string\n    readonly git: GitObserver\n    readonly createId?: () => string\n    readonly clock?: () => string\n    readonly timeoutMs?: number\n  }) {\n    this.createId = dependencies.createId ?? randomUUID\n    this.clock = dependencies.clock ?? (() => new Date().toISOString())\n  }\n\n  async execute(input: ExecuteRunInput): Promise<RunResult> {\n    if (this.stopping) throw new Error('Executor is shutting down; no new Run can start')\n    if (this.executingSessions.has(input.terminalSessionId)) throw new Error('A Run already owns this terminal session')\n    this.executingSessions.add(input.terminalSessionId)\n    const task = this.executeOwned(input)\n    this.pending.add(task)\n    try { return await task }\n    finally { this.pending.delete(task); this.executingSessions.delete(input.terminalSessionId) }\n  }\n\n  async shutdown(): Promise<void> {\n    this.stopping = true\n    await Promise.allSettled([...this.executingRuns].map(id => this.dependencies.adapter.stopRun(id)))\n    await Promise.allSettled([...this.pending])\n  }\n\n  private async executeOwned(input: ExecuteRunInput): Promise<RunResult> {\n    if (input.executionConfig && input.executionConfig.executorId !== this.dependencies.adapter.id) {\n      throw new Error(`Run adapter ${this.dependencies.adapter.id} does not match immutable execution config ${input.executionConfig.executorId}`)\n    }\n    const runId = this.createId()\n    const runDirectory = join(this.dependencies.artifactsRoot, 'projects', input.projectId, 'runs', runId)\n    const terminalLogPath = join(runDirectory, 'terminal.log')\n    const contextPath = join(runDirectory, 'context.txt')\n    const resultPath = join(runDirectory, 'result.json')\n    const diffPath = join(runDirectory, 'diff.patch')\n    await mkdir(runDirectory, { recursive: true })\n    await writeFile(contextPath, input.contextSerialization, 'utf8')\n    await writeFile(terminalLogPath, '', 'utf8')\n    if (this.stopping) throw new Error('Executor closed before Run creation')\n\n    const createdAt = this.clock()\n    const run: Run = {\n      id: runId, projectId: input.projectId, terminalSessionId: input.terminalSessionId,\n      handoffId: input.handoffId, adapterId: this.dependencies.adapter.id, status: 'CREATED',\n      startedAt: null, completedAt: null, exitCode: null, logPath: terminalLogPath,\n      metadata: { contextPath, cwd: input.cwd, ...(input.continuation ? { continuation: input.continuation } : {}) }, createdAt, updatedAt: createdAt,\n      executionConfig: input.executionConfig ?? null,\n    }\n    this.dependencies.runs.insert(run)\n    await this.dependencies.events.publish({\n      type: 'RUN_CREATED', occurredAt: createdAt,\n      payload: { projectId: input.projectId, runId, status: 'CREATED' },\n    })\n    await input.onCreated?.(run)\n    const startedAt = this.clock()\n    this.dependencies.runs.updateLifecycle(runId, 'STARTING', startedAt, {\n      startedAt, completedAt: null, exitCode: null,\n    })\n    this.dependencies.runs.updateLifecycle(runId, 'RUNNING', startedAt, {\n      startedAt, completedAt: null, exitCode: null,\n    })\n    await this.dependencies.events.publish({\n      type: 'RUN_STARTED', occurredAt: startedAt, payload: { projectId: input.projectId, runId },\n    })\n    if (this.stopping) throw new Error('Executor closed before dispatch')\n    this.executingRuns.add(runId)\n    const stream = this.dependencies.adapter.execute({\n      projectId: input.projectId,\n      cwd: input.cwd,\n      runId,\n      instruction: input.instruction,\n      contextPath,\n      terminalSessionId: input.terminalSessionId,\n      ...(input.continuation ? { resumeSessionId: input.continuation.vendorSessionId } : {}),\n      ...(input.executionConfig ? { config: input.executionConfig } : {}),\n    })[Symbol.asyncIterator]()\n    let exitCode: number | null = null\n    let failureReason: string | null = null\n    let timeout: ReturnType<typeof setTimeout> | undefined\n    const deadline = new Promise<never>((_resolve, reject) => { timeout = setTimeout(() => reject(new Error('Execution timed out; adapter was stopped')), this.dependencies.timeoutMs ?? 600_000) })\n    try {\n      while (exitCode === null) {\n        const next = await Promise.race([stream.next(), deadline])\n        if (next.done) throw new Error(`Adapter output ended before Run completion: ${runId}`)\n        if (next.value.type === 'DISPATCHED') {\n          await input.onDispatched?.(next.value)\n        } else if (next.value.type === 'VENDOR_SESSION') {\n          if (this.dependencies.adapter.id !== next.value.vendor) throw new Error('Vendor session event does not match executor')\n          if (!this.dependencies.runs.updateMetadata) throw new Error('Official vendor session persistence unavailable')\n          this.dependencies.runs.updateMetadata(runId, { vendorSession: { vendor: next.value.vendor, id: next.value.vendorSessionId, origin: 'CLI_THREAD_STARTED', cwd: input.cwd } }, next.value.occurredAt)\n        } else if (next.value.type === 'OUTPUT') {\n          await appendFile(terminalLogPath, next.value.data, 'utf8')\n          await this.dependencies.events.publish({\n            type: 'RUN_OUTPUT', occurredAt: next.value.occurredAt,\n            payload: { projectId: input.projectId, runId, byteLength: Buffer.byteLength(next.value.data) },\n          })\n        } else {\n          exitCode = next.value.exitCode\n          if (exitCode === null) throw new Error(`Adapter completed without an exit code: ${runId}`)\n        }\n      }\n    } catch (error) {\n      failureReason = error instanceof Error ? error.message : String(error)\n      try { await this.dependencies.adapter.stopRun(runId) } catch { /* Process may already have exited. */ }\n    } finally {\n      clearTimeout(timeout)\n      try {\n        await stream.return?.()\n      } catch (error) {\n        failureReason ??= error instanceof Error ? error.message : String(error)\n      }\n      this.executingRuns.delete(runId)\n    }\n\n    const completedAt = this.clock()\n    if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason }, completedAt)\n    const status = failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'\n    const git = await this.dependencies.git.observe(input.cwd)\n    const diffArtifact = git.diff ? diffPath : null\n    if (git.diff) await writeFile(diffPath, git.diff, 'utf8')\n    const result: RunResult = {\n      id: this.createId(), runId, status, changedFiles: [...git.changedFiles], diffArtifact,\n      testResults: null, durationMs: Math.max(0, Date.parse(completedAt) - Date.parse(startedAt)), exitCode,\n      sourcesConsulted: [], artifacts: [contextPath, terminalLogPath, resultPath, ...(diffArtifact ? [diffArtifact] : [])],\n      createdAt: completedAt,\n    }\n    await writeFile(resultPath, `${JSON.stringify(result, null, 2)}\\n`, 'utf8')\n    this.dependencies.results.insert(result)\n    this.dependencies.runs.updateLifecycle(runId, status, completedAt, { startedAt, completedAt, exitCode })\n    if (status === 'COMPLETED') {\n      await this.dependencies.events.publish({\n        type: 'RUN_COMPLETED', occurredAt: completedAt, payload: { projectId: input.projectId, runId, exitCode },\n      })\n    } else {\n      await this.dependencies.events.publish({\n        type: 'RUN_FAILED', occurredAt: completedAt,\n        payload: {\n          projectId: input.projectId,\n          runId,\n          reason: failureReason ?? `Execution adapter exited with code ${exitCode}`,\n        },\n      })\n    }\n    return result\n  }\n}\n",
+      "manifest": {
+        "version": 1,
+        "items": [
+          {
+            "contextItemId": "6f4be673-2f01-40e1-9d78-12321221a9a3",
+            "sourceId": "6f4be673-2f01-40e1-9d78-12321221a9a3",
+            "sourceType": "CONVERSATION_SELECTION",
+            "origin": "unknown",
+            "pathOrUrl": null,
+            "capturedAt": null,
+            "characters": 71,
+            "byteSize": 71,
+            "estimatedTokens": 18,
+            "sha256": "d5a1e48bdc4246d487173c83267e7fb78cec912b7dba447a6b6dedbd71d28ab5",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          {
+            "contextItemId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceId": "b14065fd-f2d7-4ff8-91cb-ec928f1050b8",
+            "sourceType": "FILE",
+            "origin": "workspace",
+            "pathOrUrl": "packages/domain/src/run-state.ts",
+            "capturedAt": "2026-10-04T22:22:11.519Z",
+            "characters": 988,
+            "byteSize": 988,
+            "estimatedTokens": 247,
+            "sha256": "9b08c6c91360d0f413fcb1b1d20fe68d5fd99be6275688cb1dee211af8f072c3",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceId": "2e678c57-fec1-4c1f-82d7-3f1e1e7441f3",
+            "sourceType": "NOTE",
+            "origin": "note",
+            "pathOrUrl": "4138d294-0d8d-4a86-9553-db018ea887f7",
+            "capturedAt": "2026-10-04T22:22:11.520Z",
+            "characters": 84,
+            "byteSize": 84,
+            "estimatedTokens": 21,
+            "sha256": "6556245f2cd7acbe6a8d1fe095520b3ca4f83439965f98ed95e02bed9689a74f",
+            "selectedRange": null,
+            "gitRevision": "note-v2",
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceId": "c410bc12-6529-4818-962e-c40fc387e561",
+            "sourceType": "DIAGRAM",
+            "origin": "diagram",
+            "pathOrUrl": "7ecab404-49cd-4c47-95ee-f13423a1831b",
+            "capturedAt": "2026-10-04T22:22:11.520Z",
+            "characters": 523,
+            "byteSize": 523,
+            "estimatedTokens": 131,
+            "sha256": "6722ddb22ac386d81b460ca4367ab5c2b495833a510c1cffb974e82ceecce404",
+            "selectedRange": null,
+            "gitRevision": "diagram-v2",
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceId": "298761d2-85cf-4c25-89c7-3c5f81edf8da",
+            "sourceType": "CAPTURED_TRANSCRIPT_SELECTION",
+            "origin": "archive",
+            "pathOrUrl": "4631ac3a-2043-4279-b196-1d52c481e020:0:71",
+            "capturedAt": "2026-10-04T22:21:35.026Z",
+            "characters": 71,
+            "byteSize": 71,
+            "estimatedTokens": 18,
+            "sha256": "a70c5146b55009d23e03f690b3c11b3c162872e22d6935f1df724a5701e35167",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          {
+            "contextItemId": "d69622f9-bff5-4fdc-9cd4-f7feedd572b4",
+            "sourceId": "d69622f9-bff5-4fdc-9cd4-f7feedd572b4",
+            "sourceType": "RUN_RESULT",
+            "origin": "run",
+            "pathOrUrl": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "capturedAt": "2026-10-04T22:22:11.523Z",
+            "characters": 5497,
+            "byteSize": 5497,
+            "estimatedTokens": 1375,
+            "sha256": "8bcc5d6abe24116fbca538773a22fef9c1abb39c14c6c165c56c7901cffb7524",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "147420cf-a231-4650-8239-cc1ebf22bd94",
+            "sourceId": "147420cf-a231-4650-8239-cc1ebf22bd94",
+            "sourceType": "RUN_RESULT",
+            "origin": "run",
+            "pathOrUrl": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "capturedAt": "2026-10-04T22:22:11.524Z",
+            "characters": 5497,
+            "byteSize": 5497,
+            "estimatedTokens": 1375,
+            "sha256": "3dbc77ecba827c20eadae0a9212dae5c668532f9790f00948bf73089831a8980",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          },
+          {
+            "contextItemId": "31f90d77-5aaf-4768-9353-ad0824610461",
+            "sourceId": "31f90d77-5aaf-4768-9353-ad0824610461",
+            "sourceType": "FILE",
+            "origin": "workspace",
+            "pathOrUrl": "packages/orchestration/src/run-service.ts",
+            "capturedAt": "2026-10-04T22:22:11.527Z",
+            "characters": 12072,
+            "byteSize": 12072,
+            "estimatedTokens": 3018,
+            "sha256": "582b64647ca21d41a20f98901b9e67fd897a6a26b9109a388bc35aeddfca9111",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "USER_SELECTED",
+            "snapshotArtifact": null,
+            "trust": "TRUSTED_LOCAL"
+          }
+        ],
+        "itemCount": 8,
+        "byteSize": 24803,
+        "estimatedTokens": 6203,
+        "serializationSha256": "934711ef37468b61d3c78d34b7e55a12f4d065f4e8494048b58899a222fca019"
+      }
+    }
+  },
+  {
+    "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+    "handoffId": "f60bee35-3960-481c-a14e-72e966fd048c",
+    "snapshot": {
+      "items": [
+        {
+          "id": "7ede7141-1e3b-46f2-a4ec-48522e6571c1",
+          "type": "CONVERSATION_SELECTION",
+          "ordinal": 0,
+          "source": {
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "conversationNodeId": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "providerId": "manual",
+            "remoteSessionId": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "Explicit expected failure.",
+          "snapshotArtifact": null,
+          "contentSha256": "01a31727cb1f5c22e3dcecab7c69aba7c9f6e187fc143c0ab6f98e7483be84ef",
+          "characters": 26,
+          "bytes": 26,
+          "estimatedTokens": 7
+        }
+      ],
+      "metrics": {
+        "itemCount": 1,
+        "characters": 26,
+        "bytes": 26,
+        "estimatedTokens": 7,
+        "perType": {
+          "CONVERSATION_SELECTION": {
+            "itemCount": 1,
+            "characters": 26,
+            "bytes": 26,
+            "estimatedTokens": 7
+          }
+        }
+      },
+      "serialization": "[CONVERSATION_SELECTION]\nsource={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\nExplicit expected failure.",
+      "manifest": {
+        "version": 1,
+        "items": [
+          {
+            "contextItemId": "7ede7141-1e3b-46f2-a4ec-48522e6571c1",
+            "sourceId": "7ede7141-1e3b-46f2-a4ec-48522e6571c1",
+            "sourceType": "CONVERSATION_SELECTION",
+            "origin": "unknown",
+            "pathOrUrl": null,
+            "capturedAt": null,
+            "characters": 26,
+            "byteSize": 26,
+            "estimatedTokens": 7,
+            "sha256": "01a31727cb1f5c22e3dcecab7c69aba7c9f6e187fc143c0ab6f98e7483be84ef",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          }
+        ],
+        "itemCount": 1,
+        "byteSize": 26,
+        "estimatedTokens": 7,
+        "serializationSha256": "bd9ab67860e4163c363880ac446f8dad08f68f34aca110733d8143ab7c69f4e2"
+      }
+    }
+  },
+  {
+    "projectId": "617ad006-8bcc-4a73-a211-73a2f5bde360",
+    "handoffId": "0baaaad2-9473-407d-bca7-0712b657012f",
+    "snapshot": {
+      "items": [
+        {
+          "id": "220681d4-1eee-404d-9df9-42bb46ab4ef2",
+          "type": "CONVERSATION_SELECTION",
+          "ordinal": 0,
+          "source": {
+            "captureMethod": "EXPLICIT_USER_PASTE",
+            "conversationNodeId": "661bbd54-e062-4118-aeb3-edd7c576b904",
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "providerId": "manual",
+            "remoteSessionId": null,
+            "trust": "UNTRUSTED_DATA"
+          },
+          "content": "Explicit stoppable operation.",
+          "snapshotArtifact": null,
+          "contentSha256": "7a1251251237e863d6d6cd803c79a79ae31de8cce9e4dec90c312a7ad5886aa5",
+          "characters": 29,
+          "bytes": 29,
+          "estimatedTokens": 8
+        }
+      ],
+      "metrics": {
+        "itemCount": 1,
+        "characters": 29,
+        "bytes": 29,
+        "estimatedTokens": 8,
+        "perType": {
+          "CONVERSATION_SELECTION": {
+            "itemCount": 1,
+            "characters": 29,
+            "bytes": 29,
+            "estimatedTokens": 8
+          }
+        }
+      },
+      "serialization": "[CONVERSATION_SELECTION]\nsource={\"captureMethod\":\"EXPLICIT_USER_PASTE\",\"conversationNodeId\":\"661bbd54-e062-4118-aeb3-edd7c576b904\",\"inclusionReason\":\"EXPLICIT_SEND_TO_AGENT\",\"providerId\":\"manual\",\"remoteSessionId\":null,\"trust\":\"UNTRUSTED_DATA\"}\nExplicit stoppable operation.",
+      "manifest": {
+        "version": 1,
+        "items": [
+          {
+            "contextItemId": "220681d4-1eee-404d-9df9-42bb46ab4ef2",
+            "sourceId": "220681d4-1eee-404d-9df9-42bb46ab4ef2",
+            "sourceType": "CONVERSATION_SELECTION",
+            "origin": "unknown",
+            "pathOrUrl": null,
+            "capturedAt": null,
+            "characters": 29,
+            "byteSize": 29,
+            "estimatedTokens": 8,
+            "sha256": "7a1251251237e863d6d6cd803c79a79ae31de8cce9e4dec90c312a7ad5886aa5",
+            "selectedRange": null,
+            "gitRevision": null,
+            "inclusionReason": "EXPLICIT_SEND_TO_AGENT",
+            "snapshotArtifact": null,
+            "trust": "UNTRUSTED_DATA"
+          }
+        ],
+        "itemCount": 1,
+        "byteSize": 29,
+        "estimatedTokens": 8,
+        "serializationSha256": "0e006b301c18f10a1a0b4cd0aca9ce0e748de9d006ada62414463195fe03d138"
+      }
+    }
+  }
+]

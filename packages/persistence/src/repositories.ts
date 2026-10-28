@@ -88,7 +88,7 @@ export class NotificationRepository {
       )).orderBy(desc(notifications.updatedAt), desc(notifications.id)).limit(1).get()
       if (group) {
         this.db.update(notifications).set({
-          severity: record.severity, title: record.title, body: record.body,
+          severity: record.severity, title: record.title, body: record.body, readAt: null,
           groupCount: group.groupCount + 1, deepLink: record.deepLink,
           sourceEventType: source.eventType, sourceEventFingerprint: source.fingerprint, updatedAt: record.updatedAt,
         }).where(eq(notifications.id, group.id)).run()
@@ -145,12 +145,20 @@ export class NotificationRepository {
   }
 
   globalPreferences(): NotificationPreferences {
-    const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, 'GLOBAL')).get()
-    return row ? notificationPreferencesSchema.parse(row.value) : defaultNotificationPreferences()
+    return this.readPreferences('GLOBAL') ?? defaultNotificationPreferences()
   }
   projectOverride(projectId: string): NotificationPreferences | null {
-    const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, `PROJECT:${projectId}`)).get()
-    return row ? notificationPreferencesSchema.parse(row.value) : null
+    return this.readPreferences(`PROJECT:${projectId}`)
+  }
+  private readPreferences(scopeKey: string): NotificationPreferences | null {
+    try {
+      const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, scopeKey)).get()
+      const parsed = notificationPreferencesSchema.safeParse(row?.value)
+      return parsed.success ? parsed.data : null
+    } catch (error) {
+      if (error instanceof SyntaxError) return null
+      throw error
+    }
   }
   effectivePreferences(projectId: string): Readonly<{ source: 'GLOBAL' | 'PROJECT'; preferences: NotificationPreferences }> {
     const override = this.projectOverride(projectId)
@@ -229,6 +237,11 @@ export class NodeRepository {
   constructor(private readonly db: NodusOrm) {}
 
   insert(node: Node): void { this.db.insert(nodes).values(node).run() }
+
+  updateConfiguration(id: string, projectId: string, configuration: Node['configuration'], updatedAt: string): void {
+    const result = this.db.update(nodes).set({ configuration, updatedAt }).where(and(eq(nodes.id, id), eq(nodes.projectId, projectId))).run()
+    if (Number(result.changes) !== 1) throw new Error('Canvas node not found in project')
+  }
 
   get(id: string): Node | null {
     return this.db.select().from(nodes).where(eq(nodes.id, id)).get() as Node | undefined ?? null
@@ -405,6 +418,10 @@ export class DiagramRepository {
 
 export class SourceRepository {
   constructor(private readonly db: NodusOrm) {}
+  /** Cheap session-list projection: never materialize captured payloads. */
+  listHeadersByProject(projectId: string): Pick<Source,'id' | 'type' | 'locator'>[] {
+    return this.db.select({id:sources.id,type:sources.type,locator:sources.locator}).from(sources).where(eq(sources.projectId,projectId)).orderBy(asc(sources.createdAt),asc(sources.id)).all()
+  }
 
   insert(source: Source): void {
     const existing = this.db.select({ id: sources.id }).from(sources).where(and(
@@ -449,6 +466,12 @@ export class RunRepository {
 
   get(id: string): Run | null {
     return this.db.select().from(runs).where(eq(runs.id, id)).get() ?? null
+  }
+
+  updateMetadata(id: string, metadata: Readonly<Record<string, unknown>>, updatedAt: string): void {
+    const current = this.get(id)
+    if (!current) throw new Error(`Run not found: ${id}`)
+    this.db.update(runs).set({ metadata: { ...current.metadata, ...metadata }, updatedAt }).where(eq(runs.id, id)).run()
   }
 
   updateStatus(id: string, next: RunStatus, updatedAt: string): Run {
@@ -603,6 +626,10 @@ export class HandoffRepository {
   listContext(handoffId: string): HandoffContextItem[] {
     return this.db.select().from(handoffContextItems).where(eq(handoffContextItems.handoffId, handoffId))
       .orderBy(asc(handoffContextItems.ordinal), asc(handoffContextItems.id)).all()
+  }
+
+  listContextReferences(handoffId: string): Pick<HandoffContextItem, 'source'>[] {
+    return this.db.select({ source: handoffContextItems.source }).from(handoffContextItems).where(eq(handoffContextItems.handoffId, handoffId)).all()
   }
 
   listContextMetrics(handoffId: string): Pick<HandoffContextItem, 'type' | 'characters' | 'bytes' | 'estimatedTokens'>[] {

@@ -25,10 +25,13 @@ import {
 import type { ContextSelection, ContextSnapshot } from '@nodus/orchestration'
 import type { ContextHandoffService } from '@nodus/orchestration'
 import type { SourceService } from '@nodus/orchestration'
+import type { ContextSurfaceService } from '@nodus/orchestration'
 import { z } from 'zod'
 
 export const contextIpcChannels = Object.freeze({
   filesSnapshot: 'nodus:context:files-snapshot',
+  viewFile: 'nodus:context:view-file',
+  fileDiff: 'nodus:context:file-diff',
   setFileSelection: 'nodus:context:set-file-selection',
   getNote: 'nodus:context:get-note',
   saveNote: 'nodus:context:save-note',
@@ -53,6 +56,8 @@ export const contextIpcChannels = Object.freeze({
 
 const nodeScopeSchema = z.object({ projectId: entityIdSchema, nodeId: entityIdSchema })
 const nodeContextSchema = nodeScopeSchema.extend({ ordinal: z.number().int().nonnegative().default(0) })
+const fileViewSchema = nodeScopeSchema.extend({ path: z.string().min(1).max(4_096) }).strict()
+const filesSnapshotSchema = nodeScopeSchema.extend({ directoryPath: z.string().min(1).max(4_096).optional() }).strict()
 const diagramAssetSchema = nodeScopeSchema.extend({ artifactRef: z.string().trim().min(1).max(512) })
 
 export interface ContextIpcMain {
@@ -61,7 +66,9 @@ export interface ContextIpcMain {
 }
 
 export interface ContextIpcServices {
-  filesSnapshot(projectId: string, nodeId: string): readonly WorkspaceEntry[] | Promise<readonly WorkspaceEntry[]>
+  filesSnapshot(projectId: string, nodeId: string, directoryPath?: string): readonly WorkspaceEntry[] | Promise<readonly WorkspaceEntry[]>
+  viewFile?: ContextSurfaceService['viewFile']
+  fileDiff?: ContextSurfaceService['fileDiff']
   setFileSelection(input: SetFileSelectionInput): readonly FileSelection[] | Promise<readonly FileSelection[]>
   getNote(projectId: string, nodeId: string): Note | null | Promise<Note | null>
   saveNote(input: SaveNoteInput): Note | Promise<Note>
@@ -92,6 +99,16 @@ export function registerContextIpc(
     return result.data
   }
   const handlers: ReadonlyArray<readonly [string, (event: unknown, input?: unknown) => unknown]> = [
+    [contextIpcChannels.viewFile, (event, input) => {
+      authorize(event); const value = parse(fileViewSchema, input, 'Invalid file view scope')
+      if (!services.viewFile) throw new Error('Workspace viewer unavailable')
+      return services.viewFile(value.projectId, value.nodeId, value.path)
+    }],
+    [contextIpcChannels.fileDiff, (event, input) => {
+      authorize(event); const value = parse(fileViewSchema, input, 'Invalid file diff scope')
+      if (!services.fileDiff) throw new Error('Workspace diff unavailable')
+      return services.fileDiff(value.projectId, value.nodeId, value.path)
+    }],
     [contextIpcChannels.listHandoffs, (event, input) => {
       authorize(event); const value = parse(z.object({ projectId: entityIdSchema }).strict(), input, 'Invalid Handoff project scope')
       if (!history) throw new Error('Handoff history unavailable')
@@ -147,8 +164,10 @@ export function registerContextIpc(
       authorize(event); return createHandoff(parse(createSurfaceHandoffInputSchema, input, 'Invalid context Handoff input'))
     }],
     [contextIpcChannels.filesSnapshot, (event, input) => {
-      authorize(event); const value = parse(nodeScopeSchema, input, 'Invalid context node scope')
-      return services.filesSnapshot(value.projectId, value.nodeId)
+      authorize(event); const value = parse(filesSnapshotSchema, input, 'Invalid context node scope')
+      return value.directoryPath === undefined
+        ? services.filesSnapshot(value.projectId, value.nodeId)
+        : services.filesSnapshot(value.projectId, value.nodeId, value.directoryPath)
     }],
     [contextIpcChannels.setFileSelection, (event, input) => {
       authorize(event); return services.setFileSelection(parse(setFileSelectionInputSchema, input, 'Invalid file selection input'))

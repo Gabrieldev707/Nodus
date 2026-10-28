@@ -1,0 +1,11 @@
+apps/desktop/src/canvas/ProviderFocusControls.tsx(70,236): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/d/harness/validation-build.mjs:12
+const run=args=>{const r=spawnSync(process.execPath,args,{cwd:repo,encoding:'utf8',maxBuffer:5_000_000});process.stdout.write(r.stdout??'');process.stderr.write(r.stderr??'');if(r.status!==0)throw new Error('Build failed: '+args.join(' '))};
+                                                                                                                                                                                                     ^
+
+Error: Build failed: node_modules/typescript/bin/tsc -p C:/Users/dluxa/OneDrive/Documentos/ChatGPT/Nodus/work/ev15g-build/ev15d-renderer.json --noEmit
+    at run (file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/d/harness/validation-build.mjs:12:198)
+    at file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/d/harness/validation-build.mjs:16:1
+
+Node.js v24.19.0

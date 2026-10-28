@@ -1,0 +1,70 @@
+{
+  "evidenceLane": "NATIVE",
+  "evidencePurpose": "EV14_C_C10_BOUNDED_LOCAL_SHELL",
+  "runId": "ev14-c-native-20261002-01",
+  "sourceCommit": "901d5f0f4794bb26efe651639d0845dcd870b6d1",
+  "fixtureGitBaseline": "8231413c30acb15710b831a4f46edf11b6ddfca8",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Actual Electron local fixture launch",
+      "status": "PASS",
+      "actual": {
+        "databasePath": "C:\\Dev\\Nodus\\docs\\evidence\\ev14\\c\\native\\ev14-c-native-20261002-01\\fixture\\nodus.sqlite",
+        "workspace": "C:\\Dev\\Nodus\\docs\\evidence\\ev14\\c\\native\\ev14-c-native-20261002-01\\fixture\\workspace",
+        "sourceCommit": "901d5f0f4794bb26efe651639d0845dcd870b6d1"
+      }
+    },
+    {
+      "name": "Selected real workspace Source and saved Note",
+      "status": "PASS",
+      "actual": {
+        "projectId": "e3b444e5-fb2e-4378-8889-2abf5fce2fdc",
+        "noteId": "d4471865-a48c-4f7d-9519-40df055692a4",
+        "nodeId": "b76ef6d4-8ef1-4503-9ae8-854b097a407b",
+        "sourceId": "7a3fa29b-f04f-41c9-b3be-672fcd27177c"
+      }
+    },
+    {
+      "name": "Source compilation and human Handoff preview before dispatch",
+      "status": "PASS",
+      "actual": {
+        "preview": "Handoff Preview\n\nnode -e \"require('fs').writeFileSync('artifact.txt','EV14_C_OBSERVED_ARTIFACT\\n')\"\n\nContext items\n2\nBytes\n113\nEstimated tokens\n29\nExecutor\nshell\nModel\nProvider default\nAdvance\nManual\nConfirmation uses this immutable context and execution snapshot.\nChanges to the Note or selected Profile require a new preview.\nConfirm execution\nCancel"
+      }
+    },
+    {
+      "name": "Actual local-shell dispatch and observed Git artifact",
+      "status": "PASS",
+      "actual": {
+        "status": "?? artifact.txt",
+        "sha256": "4dffcfbe40721a173bf458d3491c72cd27e4794c5944adc6af1d425a05e4466b"
+      }
+    },
+    {
+      "name": "Immutable native Handoff retains selected Source bytes",
+      "status": "PASS",
+      "actual": {
+        "handoffId": "6959f63d-13ed-4997-9143-b89423c41a1e",
+        "snapshotHash": "b9b7e324851fec8076e587d22c2cf3167c7d1fd7691cce92dde9daad41dc04ef",
+        "sourceSha256": "69690ec7e666fb2e267aa8ca5b8af676a1c2fef8154045d186db40fcd6a81804"
+      }
+    },
+    {
+      "name": "Run Result from real shell exit",
+      "status": "PASS",
+      "actual": {
+        "runId": "e6ab611c-86cf-4b80-8527-91f3c05a1a2a",
+        "exitCode": 0
+      }
+    },
+    {
+      "name": "Observed output reused as real selected Source",
+      "status": "PASS",
+      "actual": {
+        "sourceId": "b617d9db-f215-45a6-ba9b-1f5c4339f020",
+        "artifactSha256": "4dffcfbe40721a173bf458d3491c72cd27e4794c5944adc6af1d425a05e4466b"
+      }
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,17 @@
+# EV14-D tooling immutability checkpoint
+
+Status: **NOT_FROZEN / NOT_VERSIONED**. No approved formal tooling manifest or `TOOLING_MANIFEST_HASH` exists, and no formal series may start from these working-copy files.
+
+The prospective runner verifies SHA-256 before the first host sample. Its manifest requires roles for the committed PowerShell host collector, formal runner, PERF-01 adapter, EV4 adapter, evidence schema, visible-signal validator, fixture definitions, performance protocol and acceptance matrix. Direct helper code and accepted renderer preload/fixture sources must also be included before freeze. A mismatch blocks without sampling. A future manifest must be computed only after the runtime adapter issues in [D02](EV14_D_PERF_01_ADAPTER.md) and [EV4](EV14_D_EV4_ORCHESTRATION.md) are qualified and the evidence lane authority is resolved. No hash from the current working copy is presented as approved/frozen.
+
+TOOLING_IMMUTABILITY_AUDIT: **BLOCKED** by the unqualified adapter runtime paths and lack of committed manifest. Collector identity from prior commit `aecc2c0` remains `0e09eb97ae431cd68b541ab3b0d1fdfe199fead6930219cc4f860a91d7868669`; the previous failed collector identity remains historical.
+
+## 2026-10-03 continuation
+
+The D02 formal lane is now authoritatively RENDERER_CHROME. The manifest verifier requires explicit `DPR_VALIDATOR` and `FIXTURE_READY_VALIDATOR` hashes, alongside all earlier roles. The one new D02 sanity is BLOCKED on the real visible/delivery path, while the one new EV4 24/48 path is qualified as NON_ACCEPTANCE. Consequently **no immutable tooling manifest is created**, no hash is presented as approved, and no formal execution is authorized by these records. TOOLING_IMMUTABILITY_AUDIT remains **BLOCKED / Important**; the runner and adapters remain working-copy code.
+
+## 2026-10-03 qualified tooling freeze
+
+The preceding blocked checkpoints are historical. After the authorized D02 focus correction, both ordered 100/200 renderer paths qualified in one sealed NON_ACCEPTANCE sanity. The EV4 24/48 native wiring qualification remains unchanged. The [immutable candidate manifest](EV14_D_TOOLING_MANIFEST.json) is now **FROZEN** at SHA-256 `16ee3c851f9afe3433f47e99efef6dfc1967f11151cf4b229e0bf4cc71533f8b`. It contains 135 unique, existing paths with matching SHA-256 and byte counts: the host collector/policy, formal runner/core/contract, D02 adapter and shared Palette/Node signal validator, EV4 adapter, evidence schema, DPR/fixture readiness and definitions, clock/reset/window helpers, renderer preload sources, protocol and acceptance/test matrices, the D02 sanity seal, prior EV4 qualification summary, and current runtime build inputs. The Palette and Node validator roles both resolve to the same signal-module path/hash, reflecting the single implementation.
+
+The file is canonical compact JSON with no trailing byte: `hash(file bytes) == hash(JSON.stringify(parsed manifest))`, as required by the formal runner's pre-host check and core check. The actual manifest passed `verifyToolingManifest` against the checkout. A focused test flips exactly one tooling-file byte and proves the series blocks with `TOOLING_MISMATCH` before host collection. `TOOLING_IMMUTABILITY_AUDIT=PASS` for this candidate. Future formal execution must reference this exact hash and still needs separate human authorization and a new series identity. No formal host or performance execution occurred during freeze.

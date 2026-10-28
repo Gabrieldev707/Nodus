@@ -1,0 +1,40 @@
+.connections-view { max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.connections-view .connections-heading { align-items: flex-start; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-7); }
+.connections-heading h2 { font-size: 26px; font-weight: 600; margin: 0 0 var(--space-2); }
+.connections-view p { line-height: 1.6; color: var(--text-secondary); }
+.connections-view .connections-section { margin-block: var(--space-6); }
+.connections-section > header { margin-bottom: var(--space-4); }
+.connections-section > header h3 { font-size: 16px; margin: 0 0 var(--space-1); }
+.connections-section > header p { margin: 0; }
+.connections-split { display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); border: 1px solid var(--border); border-radius: var(--radius-panel); overflow: hidden; background: var(--surface); }
+.connections-view nav.connections-provider-list { display: flex; flex-direction: column; flex-wrap: nowrap; gap: var(--space-1); margin: 0; padding: var(--space-2); border-right: 1px solid var(--border); background: var(--background); }
+.connections-provider-row { width: 100%; display: flex; gap: var(--space-3); align-items: center; text-align: start; padding: var(--space-3); border: 1px solid transparent; border-radius: var(--radius-surface); background: transparent; color: var(--text); cursor: pointer; font: inherit; }
+.connections-provider-row:hover, .connections-provider-row[aria-pressed="true"] { background: var(--hover); }
+.connections-provider-row > span:not(.provider-glyph) { display: grid; gap: var(--space-1); flex: 1; min-width: 0; }
+.connections-provider-row > .provider-glyph { width: 24px; height: 24px; flex: none; }
+.connections-provider-detail > header > .provider-glyph { width: 28px; height: 28px; flex: none; }
+.connections-provider-row small, .connections-provider-detail small { color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.connections-provider-row > svg:first-child { width: 24px; height: 24px; flex-shrink: 0; }
+.connections-provider-detail { min-width: 0; padding: var(--space-6); display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.connections-provider-detail > header { display: flex; gap: var(--space-3); align-items: center; }
+.connections-provider-detail > header svg { width: 28px; height: 28px; }
+.connections-provider-detail h4 { margin: 0; font-size: 18px; }
+.connections-provider-detail p { margin: 0; }
+.connections-provider-detail .connections-observed { color: var(--text); font-size: 12px; }
+.connections-provider-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.connections-builder, .connections-deferred { margin-block: var(--space-6); border-top: 1px solid var(--border); padding-top: var(--space-4); }
+.connections-builder > summary, .connections-deferred > summary { cursor: pointer; font-weight: 550; min-height: 28px; }
+.connections-builder > article { margin-top: var(--space-4); }
+.connections-deferred > summary svg { vertical-align: middle; margin-inline: var(--space-2); }
+.connections-deferred > summary > span { margin-left: var(--space-2); color: var(--text-secondary); font-size: 12px; }
+.connections-deferred ul { padding: 0; list-style: none; }
+.connections-deferred li { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.connections-deferred li > span:nth-child(2) { flex: 1; }
+.connections-deferred li small { color: var(--text-secondary); }
+.connections-local-sources { display: grid; gap: var(--space-3); padding-block: var(--space-4); border-bottom: 1px solid var(--border); }
+.connections-local-sources > header { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.connections-local-sources > header small { color: var(--text-secondary); margin-left: auto; }
+.connections-local-sources h4, .connections-local-sources p { margin: 0; }
+.connections-local-sources > button { justify-self: start; }
+@media (max-width: 760px) { .connections-split { grid-template-columns: minmax(0, 1fr); } .connections-view nav.connections-provider-list { border-right: 0; border-bottom: 1px solid var(--border); } .connections-provider-detail { padding: var(--space-4); } }
+@media (max-width: 480px) { .connections-view { padding: var(--space-4); } .connections-provider-actions { width: 100%; } .connections-provider-actions > button { flex: 1 1 100%; } }

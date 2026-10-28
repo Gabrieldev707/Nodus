@@ -1,0 +1,66 @@
+PASS Fresh isolated Electron opens actual Nodus checkout
+PASS Restart idle opens the same durable project
+PASS Native Appearance changes save locally
+PASS Restart Conversation open with local draft opens the same durable project
+PASS Native Conversation local draft survives close flush and restart
+PASS Remote configuration saved without a credential or persistent consent
+PASS Native Note saved through existing editor
+PASS Native deterministic Builder applies a durable Path
+PASS Restart Handoff preview and saved Builder draft opens the same durable project
+PASS completed: real executor Result
+PASS Native Notification Center mark-all-read
+PASS Restart completed Result, Files, Library, Path, History and Settings opens the same durable project
+PASS Durable lifecycle inventory matches after native restart
+PASS Restart History open opens the same durable project
+PASS History content/hash preserved when closed from History
+PASS Persistent permission revoked through native Permission Center
+PASS revoked-action: real executor Result
+PASS Revocation returned ASK and required a fresh native Allow once
+PASS Restart failed Result opens the same durable project
+PASS Crash idle restarts without trusting a stored PID
+PASS Idle crash retains immutable Handoff
+PASS Crash unsaved Note draft restarts without trusting a stored PID
+PASS Unsaved Note restored from checkpoint without changing saved Note
+PASS Crash Builder draft editing checkpoint restarts without trusting a stored PID
+PASS Explicit Builder preview checkpoint survives forced shutdown
+PASS terminal-crash: real live owned process confirmed before kill
+PASS Crash Terminal execution restarts without trusting a stored PID
+PASS Native Terminal crash has no ghost ownership and truthful INTERRUPTED Result
+PASS cli-crash: real live owned process confirmed before kill
+AssertionError [ERR_ASSERTION]: ERRO: o processo com PID 19308 (processo filho de PID 20636) não pôde ser finalizado.
+Razão: Não há suporte para a operação tentada.
+
+ERRO: o processo com PID 16100 (processo filho de PID 15808) não pôde ser finalizado.
+Razão: Não há suporte para a operação tentada.
+
+ERRO: o processo com PID 15216 (processo filho de PID 3828) não pôde ser finalizado.
+Razão: Não há suporte para a operação tentada.
+
+ERRO: o processo com PID 16492 (processo filho de PID 4792) não pôde ser finalizado.
+Razão: Não há suporte para a operação tentada.
+
+ERRO: o processo com PID 20636 (processo filho de PID 6056) não pôde ser finalizado.
+Razão: Não há suporte para a operação tentada.
+
+ERRO: o processo com PID 15808 (processo filho de PID 6056) não pôde ser finalizado.
+Razão: Não há suporte para a operação tentada.
+
+ERRO: o processo com PID 4792 (processo filho de PID 6056) não pôde ser finalizado.
+Razão: Não há suporte para a operação tentada.
+
+ERRO: o processo com PID 3828 (processo filho de PID 6056) não pôde ser finalizado.
+Razão: Não há suporte para a operação tentada.
+
+
+
+128 !== 0
+
+    at kill (file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/e/harness/native-lifecycle.mjs:24:97)
+    at file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/e/harness/native-lifecycle.mjs:57:564 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 128,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

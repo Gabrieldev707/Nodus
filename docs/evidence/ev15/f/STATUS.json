@@ -1,0 +1,131 @@
+{
+  "PRIMARY_DOGFOOD": "PASS",
+  "GREENFIELD_DOGFOOD": "PASS",
+  "EXISTING_CODEBASE_DOGFOOD": "PASS",
+  "INTERRUPTION_DOGFOOD": "PASS",
+  "SURFACE_INVENTORY_STATUS": "PASS",
+  "NAVIGATION_STATUS": "PASS",
+  "KEYBOARD_STATUS": "PASS",
+  "FOCUS_STATUS": "PASS",
+  "MODAL_FUNCTION_STATUS": "PASS",
+  "LIBRARY_STATUS": "PASS",
+  "PATH_STATUS": "PASS",
+  "FILES_STATUS": "PASS",
+  "SOURCES_STATUS": "PASS",
+  "NOTES_STATUS": "PASS",
+  "DIAGRAM_STATUS": "PASS",
+  "CODEX_STATUS": "PASS",
+  "CODEX_CONTINUATION_STATUS": "PASS",
+  "TERMINAL_STATUS": "PASS",
+  "RESULT_LOOP_STATUS": "PASS",
+  "THEME_STATUS": "PASS",
+  "VIEWPORT_STATUS": "PASS",
+  "DATA_INTEGRITY_STATUS": "PASS",
+  "DOGFOOD_AUDIT": "PASS",
+  "INTERACTION_AUDIT": "PASS",
+  "ACCESSIBILITY_AUDIT": "PASS",
+  "NAVIGATION_AUDIT": "PASS",
+  "PERMISSION_AUDIT": "PASS",
+  "NOTIFICATION_AUDIT": "PASS",
+  "EXECUTOR_AUDIT": "PASS",
+  "DATA_INTEGRITY_AUDIT": "PASS",
+  "SECURITY_AUDIT": "PASS",
+  "ENGINEERING_AUDIT": "PASS",
+  "EV15_F_STATUS": "PASS_WITH_EXECUTOR_LIMITATIONS",
+  "ACCESSIBILITY_STATUS": "PASS_BOUNDED_NATIVE_AND_AUTOMATED; no screen-reader/WCAG certification claimed",
+  "PERMISSIONS_STATUS": "PASS_ONCE_SESSION_PROJECT_PERSISTENT_DENY_REVOKE_RESTART",
+  "NOTIFICATIONS_STATUS": "PASS_SUPPORTED_EXECUTION_PERMISSION_RECOVERY_EVENTS; provider/auth and remote Builder failures use inline status, no reliable notification event exists",
+  "PROVIDER_FALLBACK_STATUS": "PASS_REAL_OFFLINE_LOAD_FAILURE_COPY_PUBLIC_URL_EXTERNAL_LAUNCH_NOT_CONNECTED",
+  "BUILDER_STATUS": "PASS_DETERMINISTIC_REMOTE_CONSENT_CANCEL_SCHEMA_REGRESSION; fresh-profile synthetic invalid credential was removed; no F live remote inference",
+  "CLAUDE_CODE_STATUS": "UNVERIFIED_ON_HOST",
+  "RESPONSIVENESS_SANITY": "PASS_BOUNDED_OBSERVATIONS_NO_FORMAL_EV14_RECERTIFICATION",
+  "RESOURCE_SANITY": "PASS_BOUNDED_WEBCONTENTS_AND_OWNED_PROCESS_LIFECYCLES; RSS observational, no leak-proof claim",
+  "TESTS": {
+    "passedUnique": 869,
+    "failedFinal": 0,
+    "pendingFinal": 0,
+    "packageRendererElectron": 526,
+    "desktopScriptVitest": 87,
+    "nodeTest": 253,
+    "separatelyOptedInLiveCodex": 3,
+    "addedRegressionTests": 5,
+    "discoveryExpandedExistingDesktopScriptTests": 15,
+    "earlierAttemptsRetained": true
+  },
+  "NATIVE_CHECKS": {
+    "status": "PASS",
+    "uniqueNames": 116,
+    "checkpointPasses": 135,
+    "harnesses": [
+      {
+        "name": "interaction-06",
+        "checkpointPasses": 25
+      },
+      {
+        "name": "workflows-09",
+        "checkpointPasses": 38
+      },
+      {
+        "name": "boundaries-04",
+        "checkpointPasses": 13
+      },
+      {
+        "name": "codex-02",
+        "checkpointPasses": 8
+      },
+      {
+        "name": "mixed-07",
+        "checkpointPasses": 37
+      },
+      {
+        "name": "themes-02",
+        "checkpointPasses": 14
+      }
+    ],
+    "rendererErrors": 0,
+    "counting": "Distinct assertion names across final harnesses; repeated checkpoints and all subset reruns excluded from unique total"
+  },
+  "E2E": "PASS_SIX_REAL_ELECTRON_HARNESSES; four product workflows plus mixed contexts/themes/keyboard/boundaries/official continuation; owned Windows folder/image chooser fixtures, no provider auth fixture",
+  "ACCESSIBILITY_CHECKS": {
+    "status": "PASS",
+    "nativeAXSurfaces": 22,
+    "unnamedInteractiveControls": 0,
+    "keyboardFocusAndModalChecks": true,
+    "themeContrastTests": "existing six-theme text/control contrast suite included in 526; native focus and Terminal dark-surface checks in all three requested themes"
+  },
+  "TYPECHECK": "PASS_7_PACKAGES_ELECTRON_RENDERER_ISOLATED",
+  "PRODUCT_LINT": "PASS_0_ERRORS_0_WARNINGS",
+  "GLOBAL_LINT": "186_EXISTING_ERRORS_0_INTRODUCED",
+  "BUILD": "PASS_ISOLATED_OUTPUT_EXISTING_CHUNK_SIZE_WARNING",
+  "SECRET_SCAN": "PASS_CANONICAL_STAGED_CONTENT_AND_SENSITIVE_FILENAME_ALLOWLIST; final count in staged security/post-push receipt",
+  "SPEC_AUDIT": "PASS_WITH_DOCUMENTED_EXTERNAL_CAPABILITY_LIMITS",
+  "EV14_HASHES": "PASS_498_OF_498_RAW_BYTES",
+  "EV15_C_PRESERVATION": "PASS_UNCHANGED_EVIDENCE_AND_ARCHIVE_CONTRACTS",
+  "EV15_D_PRESERVATION": "PASS_UNCHANGED_EVIDENCE_AND_142_CANONICAL_BASELINE_BLOBS",
+  "EV15_E_PRESERVATION": "PASS_UNCHANGED_EVIDENCE_AND_174_CANONICAL_BASELINE_BLOBS",
+  "PROVIDER_AUTH_001_STATUS": "OPEN_UNQUALIFIED",
+  "CLAUDE_CODE_LIVE_STATUS": "UNVERIFIED_ON_HOST",
+  "OPEN_CRITICAL": 0,
+  "OPEN_IMPORTANT": {
+    "count": 2,
+    "newFunctionalOrAccessibilityBlockers": 0,
+    "items": [
+      "Existing PROVIDER-AUTH-001 qualification debt",
+      "Existing Claude Code live host qualification debt"
+    ]
+  },
+  "OPEN_POLISH": "17_DEFERRED_REVIEW_AREAS; 2_ADDED; no visual overhaul",
+  "VISUAL_DEBT_TOTAL": 17,
+  "VISUAL_DEBT_ADDED": 2,
+  "COMMIT": "Self-reference: containing EV15-F commit; exact hash in verified post-push receipt",
+  "PUSH_RESULT": "Normal push and remote-head verification required after commit; exact result in post-push receipt",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "WORKTREE_STATUS": "Only F production/tests/evidence eligible; 50 existing raw EV14 files excluded; exact state in post-push receipt",
+  "AHEAD_BEHIND": "Verified after normal push in post-push receipt",
+  "CURRENT_WORK_LINT_FAILURES": 0,
+  "NEW_FAILURES": 0,
+  "STOP": true,
+  "NO_G": true,
+  "knownDurabilityBoundary": "~400ms visual checkpoint; wait 900ms before owned kill; Builder durable at explicit Preview, not per keystroke"
+}

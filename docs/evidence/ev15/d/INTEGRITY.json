@@ -1,0 +1,575 @@
+{
+  "schema": "EV15-D-STAGED-CANONICAL-1",
+  "baseline": "048bdc612dcdd1557c44b8030a38f672e1f1b74c",
+  "mode": "SHA-256 of exact Git staged blobs, including canonical text line endings; self excluded",
+  "files": [
+    {
+      "path": "apps/desktop/electron/main/context-ipc.ts",
+      "sha256": "f0b41ea89ce2bfaf16b5733c1a22577122bc06999aff6a534bc9ff771a1353b4"
+    },
+    {
+      "path": "apps/desktop/electron/main/execution-ipc.ts",
+      "sha256": "edeb012c4848272113820df273b3444aa7e66522f8f05bab58a95ed75f1bcb80"
+    },
+    {
+      "path": "apps/desktop/electron/main/index.ts",
+      "sha256": "46f45223ce0497b07fabd6644d9caae6d852ff59f9154f02130d7bcfead053d7"
+    },
+    {
+      "path": "apps/desktop/electron/preload/index.cts",
+      "sha256": "fa797c14b558fc2577951a7845dda1e25a8660dfe89d5f73be70b5c6c7fd54a4"
+    },
+    {
+      "path": "apps/desktop/src/context/ContextHandoff.tsx",
+      "sha256": "80635c752a72254c0ead06088b29dd26d6bd22b172a827ed3d4fb000881dc906"
+    },
+    {
+      "path": "apps/desktop/src/context/ContextInspector.tsx",
+      "sha256": "a7035f2be0476b6398d5e740d4fa3b3de00345595a08abb25634983914b0cd03"
+    },
+    {
+      "path": "apps/desktop/src/context/SourcePanel.tsx",
+      "sha256": "edc0f7d69a97f235920e0765eaedc67f56dfff1f76bce0a68856b195b9235daa"
+    },
+    {
+      "path": "apps/desktop/src/diagram/DiagramEditor.tsx",
+      "sha256": "8452440f80d7a328312b91ae9c41bfbe6eac00c934807438c512675720b7ac87"
+    },
+    {
+      "path": "apps/desktop/src/env.d.ts",
+      "sha256": "46aaedf903089b7099bcecd99f2f6050c8e870515afcf40403281b611f4bf6e7"
+    },
+    {
+      "path": "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+      "sha256": "efb1a535fa1a8f2c51695bab36fe5fa3a260bf8982daeb710202665281c25f5b"
+    },
+    {
+      "path": "apps/desktop/src/spatial/FocusMode.tsx",
+      "sha256": "d9dcfb11c4886241b352666d57875ce1a7dc590ae235c8b7f64509b838e61c31"
+    },
+    {
+      "path": "docs/evidence/ev15/d/AUDITS.md",
+      "sha256": "23d4b2f52f3d5240e94cd7a98e0e3064c3eb1d5cfa21c6fd161b1a12b555b9e3"
+    },
+    {
+      "path": "docs/evidence/ev15/d/INITIAL_AUDIT.md",
+      "sha256": "09022e9fa7a48719f71de6484d089b5fc3b78d328486a6256727b43d94bbd1f6"
+    },
+    {
+      "path": "docs/evidence/ev15/d/REPORT.md",
+      "sha256": "d5c6c1e7d40348dd96eaf1de8433124115dc07b971e50c764eba50be601e08e1"
+    },
+    {
+      "path": "docs/evidence/ev15/d/STATUS.json",
+      "sha256": "4fd5782979d4e7b5077aba179cfb5ddee4512b7ac41b66aed31caa7687bc6f8e"
+    },
+    {
+      "path": "docs/evidence/ev15/d/contracts/codex-exec-help.txt",
+      "sha256": "0e82cfde0122715250e93dc65866caa956b2ac5b9d0b20ec4ad4f9e81486509e"
+    },
+    {
+      "path": "docs/evidence/ev15/d/contracts/codex-exec-resume-help.txt",
+      "sha256": "3246e30965c8127b80e2dad49b1433e4a842699c7607d38bc241319553c6cbd0"
+    },
+    {
+      "path": "docs/evidence/ev15/d/contracts/codex-version.txt",
+      "sha256": "8a8469ab9e45cda52908dc6f57b933a00f602e2dce766709df60161368440a1d"
+    },
+    {
+      "path": "docs/evidence/ev15/d/harness/native-dogfood.mjs",
+      "sha256": "4dc06d26bdfae0f8cbbd61b64461a61667891d9cef5a511d562ac055c5d32b03"
+    },
+    {
+      "path": "docs/evidence/ev15/d/harness/native-files-repo.mjs",
+      "sha256": "585d8569a04168070f3d060a3d68d846fae253b4e9115d52044d6c1bcea81480"
+    },
+    {
+      "path": "docs/evidence/ev15/d/harness/validation-build.mjs",
+      "sha256": "cca23791768c4f3e5ff85307865572d4bdef0cb1e5fd5e038e1e28e286f7fd26"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-01/NATIVE_DOGFOOD.json",
+      "sha256": "feed7d91174dd1914a5d568b4fa85434f42671b843a007629f1114f516658e1b"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-01/dogfood-a-context.json",
+      "sha256": "a8c37fd450804ac38d1a373a302970cc0580cfc52cb936801325b72ce2122a12"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-01/dogfood-a-preview.png",
+      "sha256": "56d98ce037ba19f6b55f6e2bd819414fb41a16c9e4e097889cf5c12982227656"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-01/dogfood-a-result.json",
+      "sha256": "dd66fc0556594a4a3261bf1410d8f284c2a46469ff5a32a33c7f7a8263c5c3d2"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-01/dogfood-a-result.png",
+      "sha256": "fb483dceda54ab27612ef22ec74bdf8ef5fa7700f1b58da474ef10927d62bef4"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-01/failure.png",
+      "sha256": "129f950abf94561b229ef4ec7683876867a6fa011730f7feced9aeee67d4b231"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/NATIVE_DOGFOOD.json",
+      "sha256": "416da9587fd9e466adcf419dd5d5841b9eba6cb748a50b1d89d7bfb469074997"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/dogfood-a-context.json",
+      "sha256": "b35d1e2b2aaa110c6e1b6a45cda1ed7f36caf055b1a48ecefb488cfec8e97fed"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/dogfood-a-preview.png",
+      "sha256": "140529439cf5b6e93679b2f2b8245b1e187d5ab937c0f8c8da8a9732d1439d8a"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/dogfood-a-result.json",
+      "sha256": "91ea35bf7bc30f2e7edc4eb5c419e8faa4dedf85d804fcf5d75e5f9ca3548428"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/dogfood-a-result.png",
+      "sha256": "e824a75b1d16024305cd630284375c262b6e10024da221aff78908069893d8b5"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/dogfood-b-context.json",
+      "sha256": "0c8cc913328ec7e7645b65d8df6d2697bea2d413a2d855e8775efae3ae9f24de"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/dogfood-b-preview.png",
+      "sha256": "a5ba1abbc9c698f16ecff652f81cf5010f3eca11d06c682ad7f3aea47e1a4835"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/failure.png",
+      "sha256": "4643055a62ffeaa0688d68b7e45c4d4cb904b54e9808e940532d4cfeb2b946e6"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/official-resume-preview.png",
+      "sha256": "4b1f6034fd36a8fcffbb233cb03e56b1a62dd2d66a4bd64e1907cfe43af37848"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/official-resume-result.json",
+      "sha256": "a9ae3664aea2dcd8da35e57bc1afe9d2ceaaf5b2c3ffccc8bc22916cff724bd0"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-02/official-resume-result.png",
+      "sha256": "e9c4409001ad3b68bfeecb653b00263ad76ae9dd1e94bfd0e5ea043396665e5c"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-03/NATIVE_DOGFOOD.json",
+      "sha256": "b7affca1d46363637b6fd04d00c8fc506d636bccadeb63d03c28fb6524f07f8b"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-03/dogfood-b-context.json",
+      "sha256": "3e0d91f3af0e12b387d879e08b1053779cd0bb3564a54dda55d92b753a05c08f"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-03/dogfood-b-preview.png",
+      "sha256": "253860b421de2b1ff6824aefbec48f8f3d49827fceb0bd82827e4115bab77138"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-03/dogfood-b-result.json",
+      "sha256": "95a5b21f3918926338862eedfac71110344707be76149c33a92db9d395a445d3"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-03/dogfood-b-result.png",
+      "sha256": "4243393bc54d7f5b6595a3ab15a5eadfac59c5260569cbee0e589ec4d8f1c5b5"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-03/failure.png",
+      "sha256": "67e25ae7466304a9c618ce8f8cc40a75a2b754ec09fc88e11d81eecf6eb5a576"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-04/NATIVE_DOGFOOD.json",
+      "sha256": "23d77e0940b1f37c3720113c242ededd0699e32af3232d199b6db3ffe45ad3da"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-04/dogfood-b-context.json",
+      "sha256": "5ed5b216a6745ad8876535b0d2abbec0a30541d33f55e8efa4e89d23946a36aa"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-04/dogfood-b-preview.png",
+      "sha256": "50ab20c323c444f93276f9599505bd1cc85bf72c864e4410d76acb6e4a016160"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-04/dogfood-b-result.json",
+      "sha256": "df15c85f2a62802658d1dc7b34340f26dcace095a4e01fc4b29158aa4cc7dda4"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-04/dogfood-b-result.png",
+      "sha256": "30791f1819decbf4ad300d588d69eed8a561df30b30a689adaffb236c55472bd"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-04/failure.png",
+      "sha256": "b6e039117e315d9c49299551c619a1188eb14486db2d52ed3d3be8d9901388b4"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-05/NATIVE_DOGFOOD.json",
+      "sha256": "e1a48dd2eb80d282a46772290552109a2369e4e200182b20904f3307aa892459"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-05/dogfood-b-context.json",
+      "sha256": "8fbd73d4e624dba6fcc20b175c6a96407f824d772a49901bef31740494fb9356"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-05/dogfood-b-preview.png",
+      "sha256": "bc4bb1dee306002dc80667e95721094e24ca24c874f7de2d70e69a38d8912d1d"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-05/dogfood-b-result.json",
+      "sha256": "0a6cf2205a2257f096f46fb25de54098de7eb764fd6d61cf3b58ba29091d0cd5"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-05/dogfood-b-result.png",
+      "sha256": "8e5f497427dbe35587b8d0c9880ced0f0b2650e60f43d036dd916aadbac1869f"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-05/failure.png",
+      "sha256": "162bdf168c8c7089044f7ddaa9f7de33b903ab254cebe28d83add65328347f8a"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-06/NATIVE_DOGFOOD.json",
+      "sha256": "63cc7103e15e233fe0d936f27c0929ce1ff0c12d0eeb66bad7aea929441f323d"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-06/dogfood-b-context.json",
+      "sha256": "fd5ffacb26fa24956adc5339b1b28dd8d394e9d79fc817324227fd5f33ced355"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-06/dogfood-b-preview.png",
+      "sha256": "1c20bd411eef1144c7fb7c264b249d179eed6f859f23e9f5394789aef07264d6"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-06/dogfood-b-result.json",
+      "sha256": "70e477824a914b648d97d9c47e42dee97bb75f4ee7e33f1df9b2713c36069a75"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-06/dogfood-b-result.png",
+      "sha256": "3527432e36dc7df882efdfba0224ed09d167b9ae5e23e68874f8dde429a77621"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-06/failure.png",
+      "sha256": "a7caca0d47a5c83fd81603ffe7f666c347f25cdb0e233350081d755eeff82d49"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-07/NATIVE_DOGFOOD.json",
+      "sha256": "c99a65d39b5476cc195a8b838c9af7ab03b26d4f676db345f3276a3fd5b97464"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-07/dogfood-b-context.json",
+      "sha256": "421c03ebb59a1dc978aaf3f07df84a5d58764f90425f3c3f6daf4fcebab3bb44"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-07/dogfood-b-preview.png",
+      "sha256": "bc4bb1dee306002dc80667e95721094e24ca24c874f7de2d70e69a38d8912d1d"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-07/dogfood-b-result.json",
+      "sha256": "0f31edef5420cb038162f18aa2885442cd626fdce8d4a954f5ed8cedb3b2de4b"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-07/dogfood-b-result.png",
+      "sha256": "4c1fec53ef844a6277a2c43d5f3356ccda5435205113b01ea7407ba27b083ceb"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-07/failure.png",
+      "sha256": "a0747d7f667665d4a81a0d44ea629a9b9b1a65af8a9a8998aff56640b406f830"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-07/files-supported-errors.png",
+      "sha256": "bf10b0588688934dc063c409dbf45394c0635f56e77c16b1c5f784a7a7defe49"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/NATIVE_DOGFOOD.json",
+      "sha256": "fb85887eaac9d00c3a7e718ed9b445f025f1207da3d3a1e9d31476f3db785fa3"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/diagram-explicit-source.png",
+      "sha256": "c23400ba9092d43bf9f164ee14f408aecd31c9b79d8981dcde22bc096bf88a1e"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/dogfood-b-context.json",
+      "sha256": "12e2f1d3f21fcc707df0bc7b514601e6d495c5c486091eb6123a9c9955748785"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/dogfood-b-preview.png",
+      "sha256": "69919ee3c03fd8e0938c7cee9bd5f69be5ce189a18562d36f404bcdb8a24aa4f"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/dogfood-b-result.json",
+      "sha256": "a0f5220f9692616477173101a5b1f4d2f3212a38121515de57665449b9c6e00a"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/dogfood-b-result.png",
+      "sha256": "c84a51070c18c3c9f251475c31c7e3661f4e494b49fb6fe28c6e853075e9495a"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/failure.png",
+      "sha256": "7a3cb4500d969ef696df6c6065cd831252258eab1c8ec9446a4a8a3132925f2c"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/files-supported-errors.png",
+      "sha256": "bf10b0588688934dc063c409dbf45394c0635f56e77c16b1c5f784a7a7defe49"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/note-explicit-source.png",
+      "sha256": "503d43fb5d9edd4b5e57514445f27dd5cd56918de592cf516e4e19554f2dde35"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/terminal-nonzero-preview.png",
+      "sha256": "7a611116f80fafab2d009a0ee87b92a45796d7e9cf1ada349c928e0668bdf086"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/terminal-nonzero-result.json",
+      "sha256": "01a97abed9b867e5953f4c0cfc3aba8847c096b5fcdb6c2d5e87c586368d2688"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-08/terminal-nonzero-result.png",
+      "sha256": "b746975779972ca3d52ca36ade5c7c458448090b42ed693348062b1ba65deba3"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/NATIVE_DOGFOOD.json",
+      "sha256": "1154a83bc55224297c66d6ea57abd03f9253aa9b30a8d57c543d05c9fa4ce87a"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/diagram-explicit-source.png",
+      "sha256": "6b7089ad8538fdcdbee697557f491e23a0cbe38a9e0afb8282450dfb93fb4dfe"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/dogfood-b-context.json",
+      "sha256": "5ea11a75bba9d125a16e16905dccc89064ccb894ea20c407976ac6e28706b3f8"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/dogfood-b-preview.png",
+      "sha256": "69919ee3c03fd8e0938c7cee9bd5f69be5ce189a18562d36f404bcdb8a24aa4f"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/dogfood-b-result.json",
+      "sha256": "c02d3177d8280b4393d077d27d9181719be9f412ab0548f9d14050f2c5f704f5"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/dogfood-b-result.png",
+      "sha256": "fe7a7ad6c01a3e2b6fe4f9c2d1ffab77481d50c8ecc3ef64ea2fc0bf7f264a93"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/files-supported-errors.png",
+      "sha256": "8f377cae74b6d468b0a073e18a5163b4b5b1e971bc4927d4f22f66ced9297608"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/note-explicit-source.png",
+      "sha256": "9b80509213728a63e08561ea0b24d1d5c307fe88463fbf14b1611811b16d5e40"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/terminal-cancel-preview.png",
+      "sha256": "0310413c77eb6ab12dacc8a05e3b5b30e20a1c6cb8987698b68d6c9903ceb575"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/terminal-cancel-result.json",
+      "sha256": "25f942e0ae2b55598940f59be4db1ccdd9a9f56a4ac8d7679f3558a6ab75d4b1"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/terminal-cancel-result.png",
+      "sha256": "c28d88751bedd1ba4f41b72065f5ee2da39ace2157d720fc152fd15a2bb57b7d"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/terminal-nonzero-preview.png",
+      "sha256": "8cea839a1aed164994469f8ca2169b1a05ff4f70e7c1c9f1c4c42666f61cd75c"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/terminal-nonzero-result.json",
+      "sha256": "6754b0d63a259f8a558367faef589a6f2be516e51408b22ad8f125ad44c595a8"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-09/terminal-nonzero-result.png",
+      "sha256": "42cdaa72f6ec14658f4ac8caf58b561d94eabd022ea71353d3239ff6e31fc2ad"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/NATIVE_DOGFOOD.json",
+      "sha256": "2ffbe80c34e1dd95fd7e4a5993376b2ebee0de079994af3447a2f5e4767ee165"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/diagram-explicit-source.png",
+      "sha256": "be2b164980d5c9fc31ec01753ad03169f1bcbfc7322ab64acd19b6fa70ed4edb"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/dogfood-b-context.json",
+      "sha256": "0bbe555dfcaa3af0481ccbed6f554458a76358c9710833d4c667787f0e9cfcdf"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/dogfood-b-preview.png",
+      "sha256": "90c3df274563d5485f570e7c24a02f292b1c890534e9df81572721c629f33148"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/dogfood-b-result.json",
+      "sha256": "75a92ded25b4f5202797eb11ec640e76cfd3bf6396cc163a48eef4bc259c8792"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/dogfood-b-result.png",
+      "sha256": "2286ce18c062458c0b67a86fd083bc7c1b70869c81cc98295d59bd37bc91f6fc"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/files-supported-errors.png",
+      "sha256": "80c3dc7b46bf60057803f9fe461a438932fc37c5f8edeaa8c835ab224e4d5a2a"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/note-explicit-source.png",
+      "sha256": "ec7973f011e1c0682d15647132656e110222a45f1c860eb5ecbcf31bc35981cc"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/terminal-cancel-preview.png",
+      "sha256": "80911a139045a2c30b80c294cfd8092471307bb16dbde3d6781e9f8d41d17190"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/terminal-cancel-result.json",
+      "sha256": "af15dd336eba193cd3ec48bf2c926a4b2e39e94cc2de369f7bd273f688504eec"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/terminal-cancel-result.png",
+      "sha256": "cbf89e00940b3bbe28de49cafabe67b0bb6484e47e94c79ee8a1dc14712ad8c0"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/terminal-nonzero-preview.png",
+      "sha256": "e26f7bc2d1f754dcfe512cf432f98fc5f14805d93843e0cb4d99fbbedd4e2084"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/terminal-nonzero-result.json",
+      "sha256": "2d317904cdc31000c63b2c937493556216caf4e634ad103f80cc7171c2363ea8"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/attempt-10/terminal-nonzero-result.png",
+      "sha256": "61f6c537ddfaa380839280155b6d2f06f2a798362e8534b6e9f91ce29287f42f"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/surfaces-01/SURFACE_QA.json",
+      "sha256": "f7948adda12f709a9420a320aa00cfeced976d7257de4003a63ea49b603533e5"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/surfaces-02/SURFACE_QA.json",
+      "sha256": "c14c421b6524152868680b434c26c6b3296677c9e484a0baefec183eaf5f341d"
+    },
+    {
+      "path": "docs/evidence/ev15/d/native/surfaces-02/empty-preview.png",
+      "sha256": "b64d6e23657b49550c764f4175dea78b78d38bf0c8cdab5cd87cb5cb85400a7b"
+    },
+    {
+      "path": "docs/evidence/ev15/d/validation/build-typecheck.log",
+      "sha256": "b519d900c7817eb671e4284b75b13fdba9c51397d1906aab0c530b9d53ab0649"
+    },
+    {
+      "path": "docs/evidence/ev15/d/validation/full-regression.log",
+      "sha256": "cb8ee6809eb54aa1b214d22ed39a3d85156613cc951dedc49dee00c28908857a"
+    },
+    {
+      "path": "docs/evidence/ev15/d/validation/git-scope-focused.log",
+      "sha256": "ee5f3f169c4ce7042531dc2deb829e21304ebfc627a4a8834ed88af217723c17"
+    },
+    {
+      "path": "docs/evidence/ev15/d/validation/lint-freeze.json",
+      "sha256": "2797f46974c17026dfc4b82f3b1fc23d6a1ceee92d7a0b4e709ad25f2f604286"
+    },
+    {
+      "path": "docs/evidence/ev15/d/validation/live-codex.log",
+      "sha256": "2bf1fd83b0446286db57983e1c470caa86cf27b0af2ce0d024f0ebd893181572"
+    },
+    {
+      "path": "docs/evidence/ev15/d/validation/packaged-build.log",
+      "sha256": "119f3ad983fa7c727cb915f5dd65ff0673480c09db82edb090d26c184bc9fd0b"
+    },
+    {
+      "path": "docs/evidence/ev15/d/validation/scope-scan.json",
+      "sha256": "b33b06e6f8d14cb377b4522c7f1136bbbabf8e05d4aae60c0f1db717e02659c9"
+    },
+    {
+      "path": "docs/evidence/ev15/d/validation/staged-scope-scan.json",
+      "sha256": "126317c1999109279e561d2b4e31d668885e5ca54e5b3740ccbe1c6246d06e36"
+    },
+    {
+      "path": "packages/core/src/application.ts",
+      "sha256": "28cc63d3fbe74360d8b24f6524f99284be90c68559acd2e30c694f2648f787cc"
+    },
+    {
+      "path": "packages/orchestration/src/context-handoff-service.ts",
+      "sha256": "deb081af1e5632101c84fab51498124f598ed57cb05e148e2460e9f0db7ee43f"
+    },
+    {
+      "path": "packages/orchestration/src/context-service.ts",
+      "sha256": "ef2c5f04403c4c5b26c5e4b7b69f5e7f78c80191b338c19201307e74dcd97ea2"
+    },
+    {
+      "path": "packages/orchestration/src/context-surface-service.test.ts",
+      "sha256": "797ab423bb475bc56bda058ba7ceddd9bc5f3645c92265bb77ae9c6bb028218d"
+    },
+    {
+      "path": "packages/orchestration/src/context-surface-service.ts",
+      "sha256": "22c607b597218f42f617234f4d0ffcfc19b042c59e3bed687bae9836960849b9"
+    },
+    {
+      "path": "packages/orchestration/src/ev15d-context.test.ts",
+      "sha256": "f41c32850eab162b519c6b2bfe31fe20b90c943b5307652618106400dfb15094"
+    },
+    {
+      "path": "packages/orchestration/src/ev15d-continuation.test.ts",
+      "sha256": "b38dcb070a2262fc0e81283f09c45eed9b683b811bf068a725309db414cd2b44"
+    },
+    {
+      "path": "packages/orchestration/src/ev15d-run-deadline.test.ts",
+      "sha256": "5da75df822d6034171219aff1139a0e95c8802a5610a126d23efee6c6b2738f3"
+    },
+    {
+      "path": "packages/orchestration/src/git-service.test.ts",
+      "sha256": "95e13e18dfd3cdbbd59cc1ffec3508a35b617c6b74879a98f1759cfd3f156878"
+    },
+    {
+      "path": "packages/orchestration/src/git-service.ts",
+      "sha256": "ee93f616de9a3656e41502190e2a8d6520265b9311f55f8044467dc29c7ab3aa"
+    },
+    {
+      "path": "packages/orchestration/src/handoff-service.ts",
+      "sha256": "6d523c2a176937e16e5a8c5a397edcc7574ce63e479ed405a6588dbed12ae0ee"
+    },
+    {
+      "path": "packages/orchestration/src/run-service.ts",
+      "sha256": "298e81af7cd131fbca128ad37816476ae4ecc33f7f4244ac928534e276758d07"
+    },
+    {
+      "path": "packages/orchestration/src/source-service.ts",
+      "sha256": "ec36c42d42365466d49ef6bc84345c83e621a8f55f766a773a68370d6426583b"
+    },
+    {
+      "path": "packages/orchestration/src/structured-run-service.ts",
+      "sha256": "8ba72ead2d2147266d9a1fadcfa968966c6d1b161546b74b6d994bd586614ae0"
+    },
+    {
+      "path": "packages/persistence/src/repositories.ts",
+      "sha256": "7d7abc06ca7810aeb3e82417f15ac9d4702898fc058b519b53e4b11a698d3acb"
+    },
+    {
+      "path": "packages/terminal-runtime/src/claude-adapter.ts",
+      "sha256": "6a4f9a5a867fe8c178ab4558ae97cb5813942816cee1e5996de0e13f2ad99b3f"
+    },
+    {
+      "path": "packages/terminal-runtime/src/codex-adapter.test.ts",
+      "sha256": "7e383eb8c83f745dc7a4d2d6b9553b97a6eb2f312eafbccb809c03bced17f2cc"
+    },
+    {
+      "path": "packages/terminal-runtime/src/codex-adapter.ts",
+      "sha256": "c66ca0502d678c9d41056830e580094e76dc6d5abc5403b9ce46d256e00d4963"
+    },
+    {
+      "path": "packages/terminal-runtime/src/execution-adapter.ts",
+      "sha256": "a2ecaff433b3f335d277d5f5c71ad182ccf2b9319133cd321ecb7819c74e3a78"
+    },
+    {
+      "path": "packages/terminal-runtime/src/execution-capabilities.test.ts",
+      "sha256": "8bda752a1c04101f5b1b28165ac69b547f0de4d4bd44cefbda7e8c0e842415b9"
+    },
+    {
+      "path": "packages/terminal-runtime/src/live-codex.test.ts",
+      "sha256": "21bbfc62f7481c460fd3436985dcf335d35dd753f83b6974435ff3a76835fe84"
+    },
+    {
+      "path": "packages/terminal-runtime/src/provider-cli-adapter.ts",
+      "sha256": "b1d68a3f19b3abc18ce4b06f1b78b6748b9fbab20af9999754aa1ce42b6fa026"
+    }
+  ]
+}

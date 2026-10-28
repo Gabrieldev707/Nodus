@@ -10,7 +10,8 @@ describe('post-EV11 primary chrome hierarchy', () => {
   it.each([
     ['usage', 'Usage'],
     ['github', 'GitHub'],
-    ['integrations', 'Integrations'],
+    ['integrations', 'Connections'],
+    ['library', 'Library'],
   ] as const)('labels the %s primary surface', (view, title) => {
     expect(primaryHeader(view, null, null)).toEqual({ eyebrow: 'General', title })
   })

@@ -1,0 +1,65 @@
+{
+  "CLUSTER": "E",
+  "ISSUES_CLOSED": [
+    "UC-009",
+    "UC-010",
+    "UC-016",
+    "UC-017",
+    "UC-018",
+    "UC-027"
+  ],
+  "TESTS": {
+    "regression": 157,
+    "finalLocaleSpatial": 13,
+    "note": "Overlapping suites, not additive"
+  },
+  "TYPECHECK": "PASS",
+  "LINT": {
+    "files": 123,
+    "diagnostics": 0
+  },
+  "BUILD": "PASS",
+  "HEADED_VALIDATION": "PASS",
+  "REGRESSIONS": 0,
+  "FILES_CHANGED": [
+    "apps/desktop/src/App.tsx",
+    "apps/desktop/src/canvas/CanvasInspector.tsx",
+    "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+    "apps/desktop/src/canvas/SendToAgent.tsx",
+    "apps/desktop/src/context/BrowserInspector.tsx",
+    "apps/desktop/src/context/ContextInspector.tsx",
+    "apps/desktop/src/execution/ExecuteWithDialog.tsx",
+    "apps/desktop/src/i18n/en.json",
+    "apps/desktop/src/i18n/pt-BR.json",
+    "apps/desktop/src/i18n/i18n.test.ts",
+    "apps/desktop/src/library/LibraryView.tsx",
+    "apps/desktop/src/library/PathControls.tsx",
+    "apps/desktop/src/library/library.css",
+    "apps/desktop/src/notifications/NotificationCenter.tsx",
+    "apps/desktop/src/spatial/QuickLook.tsx",
+    "apps/desktop/src/styles.css"
+  ],
+  "NATIVE_MINIMUM": {
+    "requested": 960,
+    "actualCSS": 962,
+    "height": 760,
+    "noRootOverflow": true
+  },
+  "THEMES": [
+    "Pure Light",
+    "Graphite",
+    "True Black"
+  ],
+  "LOCALES": [
+    "en",
+    "pt-BR"
+  ],
+  "EVIDENCE": [
+    "BUILDER_NEXT_GUIDANCE.json",
+    "THEME_LOCALE_MATRIX.json",
+    "HEADED_FINAL_LOCALIZATION.json",
+    "NATIVE_NARROW_FINAL.json",
+    "BROWSER_PROVENANCE_SPACING_FINAL.json"
+  ],
+  "NEXT_CLUSTER": "G Run observation truth and readable missing-CLI diagnostic"
+}

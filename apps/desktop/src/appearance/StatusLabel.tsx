@@ -1,3 +1,4 @@
+import { enumLabel, useLocale } from '../i18n/i18n.js'
 type StatusLabelProps = { readonly value: string; readonly className?: string }
 
 const tone = (value: string) => {
@@ -13,5 +14,6 @@ const tone = (value: string) => {
 }
 
 export function StatusLabel({ value, className = '' }: StatusLabelProps) {
-  return <span className={`ui-status ${className}`.trim()} data-tone={tone(value)}><span className="ui-status__mark" aria-hidden="true" />{value.toLowerCase().replaceAll('_', ' ')}</span>
+  useLocale()
+  return <span className={`ui-status ${className}`.trim()} data-tone={tone(value)}><span className="ui-status__mark" aria-hidden="true" />{enumLabel(value).toLowerCase()}</span>
 }

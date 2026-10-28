@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "isolated": true,
+  "typecheck": [
+    "domain",
+    "events",
+    "persistence",
+    "terminal-runtime",
+    "orchestration",
+    "graphql",
+    "core",
+    "Electron main/preload",
+    "renderer"
+  ],
+  "productionRendererBuild": "PASS",
+  "nativePackage": "PASS Electron 0.0.1; 36 package dependency folders",
+  "rendererLint": {
+    "files": 110,
+    "diagnostics": 0
+  },
+  "buildWarnings": [
+    "Existing chunk >500 kB warning, unchanged qualification"
+  ],
+  "rootProductionBuildRun": false,
+  "shippingDependencyChanges": 0,
+  "failedAttempt": "Isolated emitted declarations could not resolve third-party Zod types; the validation dependency junctions were corrected. Product code/freeze unchanged."
+}

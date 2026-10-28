@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-14",
+  "scope": "Canvas agents, readable inline notes, responsive creation dock and terminal appearance",
+  "status": "IMPLEMENTED_LOCAL_VALIDATED",
+  "review": "AWAITING_HUMAN_REVIEW",
+  "nativePackagedUI": {
+    "method": "REAL_PACKAGED_ELECTRON_OWNED_PROFILE_NO_INFERENCE",
+    "actions": [
+      "Notes edit/save directly on Canvas and remain visible after deselection; new Note and Shell sizes verified",
+      "Agent dock creates a scoped Codex session inside an existing Terminal primitive; task draft stays in the block; no dispatch",
+      "Configured API option creates a native Conversation block; creation issues zero model requests",
+      "Builder is reachable and opens its real dialog at 1320/980/720px; responsive dock has no overlap",
+      "Canvas agent binding, note content and unsent agent draft survive cold restart with normal close"
+    ],
+    "status": "PASS"
+  },
+  "coldRestartAndThemes": {
+    "status": "PASS",
+    "checks": [
+      "Terminal appearance fills its entire content region; note and unsent task survive cold restart",
+      "Builder remains reachable beside docked Inspector; narrow overlay closes normally and restores dock access; light/graphite/true-black rendered"
+    ]
+  },
+  "checks": {
+    "freeze": {
+      "files": 498,
+      "mismatches": []
+    },
+    "lint": {
+      "exit": 0,
+      "errors": ""
+    },
+    "diffCheck": {
+      "exit": 0,
+      "errors": "warning: in the working copy of 'apps/desktop/src/i18n/en.json', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'apps/desktop/src/i18n/pt-BR.json', LF will be replaced by CRLF the next time Git touches it\n"
+    }
+  },
+  "tests": {
+    "full": {
+      "passed": 836,
+      "failed": 1,
+      "pending": 3,
+      "total": 840
+    },
+    "retest": {
+      "file": "packages/core/src/ev7-sources.test.ts",
+      "passed": 6,
+      "failed": 0,
+      "reason": "Existing Git/SQLite Source test exceeded default 5000ms during full suite; same assertions pass isolated without changing timeout"
+    },
+    "uniqueTestsPassingAfterRetest": 837
+  },
+  "newDependencies": 0,
+  "nodeTypes": 6,
+  "creationDispatches": 0,
+  "liveInference": "NOT_RUN",
+  "normalChatGPTAllowance": "UNRESOLVED_CURRENT_INTEGRATION_SHARES_WORK_CODEX_ALLOWANCE",
+  "commit": "NO_NEW_COMMIT",
+  "push": "NOT_PERFORMED",
+  "EV16": "NOT_STARTED"
+}

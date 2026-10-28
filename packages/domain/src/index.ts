@@ -1,4 +1,5 @@
 export * from './entities.js'
+export * from './agent-session.js'
 export * from './execution.js'
 export * from './handoff-state.js'
 export * from './run-state.js'
@@ -14,3 +15,13 @@ export * from './notification.js'
 export * from './permission.js'
 export * from './recovery.js'
 export * from './project-bundle.js'
+
+export * from './conversation-archive.js'
+export * from './library.js'
+export * from './media-flows.js'
+export * from './builder-intelligence.js'
+
+export * from './execution-workspace.js'
+
+export * from './native-conversation.js'
+export * from './canvas-agent.js'

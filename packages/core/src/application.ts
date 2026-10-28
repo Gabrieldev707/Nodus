@@ -1,3 +1,10 @@
+import type { Run } from '@nodus/domain'
+import { InteractiveAgentTerminals } from './interactive-agent-terminals.js'
+import {NativeConversationService,type ConversationApiPort} from './native-conversation-service.js'
+import { CanvasAgentBindingService } from './canvas-agent-binding-service.js'
+import { conversationOrigin } from './conversation-continuity.js'
+import { ArchiveService } from './archive-service.js'
+import { LibraryService } from './library-service.js'
 import { randomUUID } from 'node:crypto'
 import { readFile, stat } from 'node:fs/promises'
 import { availableParallelism } from 'node:os'
@@ -6,6 +13,8 @@ import { dirname, join, relative, resolve } from 'node:path'
 import {
   transitionTerminalSession,
   type CreateHandoffInput,
+  type ExecutionWorkspaceSnapshot,
+  type ExecutionPresentation,
   type CreateProjectInput,
   type ActivityEvent,
   type Project,
@@ -24,8 +33,10 @@ import {
   ContextSurfaceService,
   ContextHandoffService,
   ContextService,
+  sanitizeContextSelections,
   type ContextSelection,
   SourceService,
+  redactContextContent,
   BrowserService,
   UsageService,
   WorkSessionService,
@@ -34,6 +45,7 @@ import {
   GitService,
   HandoffService,
   RunService,
+  AgentSessionService,
   StructuredRunService,
   ExecutionProfileService,
   ExecutableNoteService,
@@ -45,6 +57,10 @@ import {
   type NotificationPresentationPort,
 } from '@nodus/orchestration'
 import {
+  ArchiveRepository,
+  AgentFoundationRepository,
+  NativeConversationRepository,
+  LibraryRepository,
   ActivityRepository,
   BrowserSessionRepository,
   BrowserPolicyRepository,
@@ -74,6 +90,8 @@ import {
   ProjectBundleRepository,
 } from '@nodus/persistence'
 import {
+  resolveCodexLaunch,
+  resolveProviderLaunch,
   ClaudeAdapter,
   CodexAdapter,
   GeminiAdapter,
@@ -81,6 +99,7 @@ import {
   WindowsProcessMetrics,
   ShellAdapter,
   type CodexAdapterOptions,
+  type ProviderCliAdapterOptions,
   type ProcessManagerOptions,
 } from '@nodus/terminal-runtime'
 
@@ -89,6 +108,7 @@ import { EnvironmentService } from './environment-service.js'
 import { createCoreRuntime } from './runtime.js'
 
 export interface CoreApplicationOptions {
+  readonly conversationApi?: ConversationApiPort
   readonly databasePath: string
   readonly clock?: () => string
   readonly createId?: () => string
@@ -101,6 +121,7 @@ export interface CoreApplicationOptions {
   readonly notificationPresentation?: NotificationPresentationPort
   readonly notificationCapabilities?: NotificationCapabilities
   readonly codex?: CodexAdapterOptions
+  readonly claude?: ProviderCliAdapterOptions
   readonly browser?: BrowserRuntimePort
   readonly processMetrics?: ProcessMetricsPort
 }
@@ -120,6 +141,10 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const database = openNodusDatabase(options.databasePath)
   const events = new EventBus()
   const repositories = {
+    agents: new AgentFoundationRepository(database),
+    nativeConversations: new NativeConversationRepository(database),
+    archives: new ArchiveRepository(database),
+    library: new LibraryRepository(database),
     projects: new ProjectRepository(database.db),
     browsers: new BrowserSessionRepository(database.db),
     browserPolicies: new BrowserPolicyRepository(database.db),
@@ -156,6 +181,9 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     listHandoffs: (projectId) => repositories.handoffs.listByProject(projectId),
     contextMetrics: (handoffId) => repositories.handoffs.listContextMetrics(handoffId),
     listRuns: (projectId) => repositories.runs.listByProject(projectId),
+    runMetadata: projectId => repositories.runs.listByProject(projectId),
+    listConversations: projectId => repositories.nodes.listByProject(projectId).filter(node=>node.type==='CONVERSATION').map(node=>({id:node.id,provider:typeof node.configuration['providerId']==='string'?node.configuration['providerId']:null,createdAt:node.createdAt})),
+    listConversationRequests: projectId => repositories.nativeConversations.usage(projectId),
     sampler: options.processMetrics ?? new WindowsProcessMetrics(), logicalCpuCount: availableParallelism(),
   })
   const terminalLogRoot = options.terminal?.logRoot ?? join(dirname(options.databasePath), 'terminal-logs')
@@ -193,7 +221,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
   const shell = new ShellAdapter(terminals, clock)
   const codex = new CodexAdapter({ ...options.codex, clock })
-  const claude = new ClaudeAdapter({ clock })
+  const claude = new ClaudeAdapter({ ...options.claude, clock })
   const gemini = new GeminiAdapter({ clock })
   const executionAdapters = [shell, codex, claude, gemini] as const
   const executionAdaptersById = new Map(executionAdapters.map(adapter => [adapter.id, adapter]))
@@ -203,6 +231,23 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
   const conversationBridge = new ConversationBridgeService({ handoffs: handoffService, createId })
   const conversationNodes = {
+    timeline: async (projectId: string, nodeId: string) => {
+      const node = repositories.nodes.get(nodeId)
+      if (!node || node.projectId !== projectId || node.type !== 'CONVERSATION') throw new Error('Conversation not found in project')
+      const runs = repositories.runs.listByProject(projectId).filter(run => conversationOrigin(projectId, run.handoffId, id => repositories.handoffs.get(id)) === nodeId)
+      // Reconcile durable results after restart or interrupted presentation. No dispatch and no implicit context selection.
+      for (const run of runs) if (repositories.results.getByRun(run.id)) await execution.addResultToConversation(projectId, run.id, nodeId)
+      return { availableSourceCount: repositories.sources.listByProject(projectId).length, objectives: Object.fromEntries(runs.map(run => [run.id, run.handoffId ? repositories.handoffs.get(run.handoffId)?.instruction ?? '' : ''])), sources: repositories.sources.listByProject(projectId).filter(source => source.metadata['conversationNodeId'] === nodeId && (source.type === 'RUN_RESULT' || source.metadata['captureMethod'] === 'LOCAL_USER_MESSAGE')), runs: runs.map(run => structuredRuns.detail(projectId, run.id)).filter(value => value !== null) }
+    },
+    propose: async (input: { projectId: string; nodeId: string; providerId: string; instruction: string; selectedText: string; sourceIds: string[] }) => {
+      const node = repositories.nodes.get(input.nodeId)
+      if (!node || node.projectId !== input.projectId || node.type !== 'CONVERSATION') throw new Error('Conversation node not found in project')
+      const compilation = await sources.compile(input.projectId, input.sourceIds)
+      if (compilation.excluded.length) throw new Error(`Selected context unavailable: ${compilation.excluded.map(item => item.reasonCode).join(', ')}`)
+      const content = redactContextContent(input.selectedText).content
+      return handoffService.create({ projectId: input.projectId, source: { kind: 'CONVERSATION', id: node.id }, destination: { kind: 'EXECUTOR_SELECTION', id: null }, instruction: redactContextContent(input.instruction).content,
+        context: [{ id: createId(), type: 'CONVERSATION_SELECTION', ordinal: 0, included: true, content, source: { providerId: input.providerId, conversationNodeId: node.id, remoteSessionId: null, captureMethod: 'EXPLICIT_USER_PASTE', inclusionReason: 'EXPLICIT_SEND_TO_AGENT', trust: 'UNTRUSTED_DATA' } }, ...compilation.selections.map((item, index) => ({ ...item, ordinal: index + 1 }))] })
+    },
     capture: (input: CaptureConversationSelectionInput & { readonly nodeId: string }) => {
       const source = repositories.nodes.get(input.nodeId)
       const destination = input.destination.id ? repositories.nodes.get(input.destination.id) : null
@@ -212,7 +257,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         candidate.sourceNodeId === source.id && candidate.targetNodeId === destination.id || candidate.direction === 'BIDIRECTIONAL' && candidate.targetNodeId === source.id && candidate.sourceNodeId === destination.id
       ))
       if (!connection) throw new Error('Conversation capture requires an eligible explicit Connection')
-      return conversationBridge.captureSelection(input, connection.id)
+      return conversationBridge.captureSelection({ ...input, conversationSessionId: source.id }, connection.id)
     },
   }
   const canvasService = new CanvasService({
@@ -241,9 +286,13 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const sources = new SourceService({
     projects: repositories.projects, sources: repositories.sources, notes: repositories.notes,
     diagrams: repositories.diagrams, results: repositories.results, git: new GitService(),
+    verifyNativeSource: (projectId,metadata,content) => nativeConversations.verifySource(projectId,metadata,content),
+    verifyArchiveSource: (projectId, metadata, content) => archive.verifySource(projectId, metadata, content),
     exportDiagram: (diagram) => contextSurfaces.exportDiagram(diagram), handoffs: handoffService, events,
     artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), clock, createId,
   })
+  const nativeConversations = new NativeConversationService({store:repositories.nativeConversations,sources,api:options.conversationApi??null,clock,validateOwner:(projectId,nodeId)=>{const project=repositories.projects.get(projectId),node=repositories.nodes.get(nodeId);if(!project||!node||node.projectId!==projectId||node.type!=='CONVERSATION')throw Error('Conversation node not found in project')},cancelAuthorization:async(projectId,nodeId,provider,conversationId)=>{const request=permissionService.snapshot(projectId).pending.find(item=>item.nodeId===nodeId&&item.resource==='conversation-api:'+provider+':'+conversationId);if(request)await permissionService.resolve({requestId:request.id,decision:'DENY',persistScope:null})},authorize:(projectId,nodeId,provider,reason,conversationId)=>permissionService.authorize({projectId,nodeId,workSessionId:null,runId:null,terminalSessionId:null,capability:'EXTERNAL_INTEGRATION_ACTION',resource:'conversation-api:'+provider+':'+conversationId,action:'Send native Conversation message to '+provider,reason}).then(()=>undefined)})
+  const archive = new ArchiveService({ store: repositories.archives, projects: repositories.projects, nodes: repositories.nodes, sources, handoffs: handoffService, clock })
   const runService = new RunService({
     runs: repositories.runs,
     results: repositories.results,
@@ -264,6 +313,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     runs: repositories.runs, events, runtime: options.browser ?? unavailableBrowserRuntime, clock, createId,
   })
   const codexRunService = new RunService({
+    requireExecutionContract: true,
+    responses: repositories.agents,
     runs: repositories.runs,
     results: repositories.results,
     events,
@@ -274,6 +325,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     createId,
   })
   const claudeRunService = new RunService({
+    requireExecutionContract: true,
+    responses: repositories.agents,
     runs: repositories.runs, results: repositories.results, events, adapter: claude,
     artifactsRoot: options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), git: new GitService(),
     clock, createId,
@@ -292,6 +345,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   const executableNotes = new ExecutableNoteService({ store: repositories.executableNotes, events, clock, createId })
   const executionContext = new ContextService()
   const executionPreviews = new Map<string, {
+    readonly foundationPreview?: Awaited<ReturnType<StructuredRunService['preview']>>
     readonly projectId: string
     readonly noteId: string
     readonly noteVersion: number
@@ -390,9 +444,28 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     return updated
   }
 
+  const agentSessions = new AgentSessionService({
+    codexSandbox: options.codex?.sandbox ?? 'workspace-write',
+    store: repositories.agents, project: id => repositories.projects.get(id), profile: id => executionProfiles.snapshot(id),
+    profileProject: id => repositories.executionProfiles.get(id)?.projectId ?? null,
+    handoff: id => repositories.handoffs.get(id), snapshot: id => handoffService.snapshot(id),
+    origin: (projectId, handoffId) => conversationOrigin(projectId, handoffId, id => repositories.handoffs.get(id)), run: id => repositories.runs.get(id), clock, createId,
+  })
+  const canvasAgentBindings = new CanvasAgentBindingService({
+    node: id => repositories.nodes.get(id),
+    liveShell: (projectId, nodeId) => repositories.terminals.listByProject(projectId).some(item => item.nodeId === nodeId && ['CREATED','STARTING','ACTIVE','IDLE','SUSPENDED','STOPPING'].includes(item.status)),
+    createSession: async (projectId, profileId) => { const session = await agentSessions.create(projectId, profileId); repositories.agents.saveWorkspacePreferences(projectId, session.id, profileId); return session },
+    apiStatus: (projectId, nodeId) => nativeConversations.snapshot(projectId, nodeId).providers,
+    createConversation: (projectId, nodeId, provider) => { nativeConversations.create({ projectId, nodeId, provider }) },
+    configure: (node, patch) => repositories.nodes.updateConfiguration(node.id, node.projectId, { ...node.configuration, ...patch }, clock()),
+  })
   const structuredRuns = new StructuredRunService({
+    agentSessions,
+    getResponse: runId => repositories.agents.response(runId),
+    getContract: id => repositories.agents.contract(id),
     clock,
     createId,
+    handoffSnapshot: (projectId, handoffId) => repositories.handoffs.get(handoffId)?.projectId === projectId ? handoffService.snapshot(handoffId) : null,
     profileSnapshot: profileId => executionProfiles.snapshot(profileId).then(deepFreeze),
     profileName: profileId => repositories.executionProfiles.get(profileId)?.name ?? null,
     adapterDescriptor: async executorId => {
@@ -407,6 +480,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     createHandoff: input => handoffService.create(input),
     createSession: async (projectId, executorId, cwd) => {
       if (!runServices.has(executorId)) throw new Error(`Run service unavailable: ${executorId}`)
+      if (executorId === 'shell') return terminals.spawn({ projectId, nodeId: null, cwd, columns: 120, rows: 30 })
       const createdAt = clock()
       let session: TerminalSession = { id: createId(), projectId, nodeId: null, status: 'CREATED', cwd, processId: null, logPath: null, createdAt, updatedAt: createdAt }
       repositories.terminals.insert(session)
@@ -414,9 +488,13 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       return session
     },
     authorize: (projectId, executorId) => permissionService.authorize({
-      projectId, workSessionId: null, nodeId: null, runId: null, terminalSessionId: null,
-      capability: 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${executorId}`,
-      action: `Execute structured Run with ${executorId}`, reason: 'Dispatch confirmed work to an external AI CLI integration',
+      projectId, workSessionId: (() => {
+        const id = repositories.navigation.preferences().activeSessionId
+        const active = id ? repositories.navigation.get(id) : null
+        return active?.projectId === projectId ? active.id : null
+      })(), nodeId: null, runId: null, terminalSessionId: null,
+      capability: executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${executorId}`,
+      action: `Execute structured Run with ${executorId}`, reason: executorId === 'shell' ? 'Start a confirmed project-owned Terminal command' : 'Dispatch confirmed work to an external AI CLI integration',
     }).then(() => undefined),
     execute: async (executorId, input) => {
       const service = runServices.get(executorId)
@@ -425,35 +503,140 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!session) throw new Error('Structured Run terminal session not found')
       try {
         const result = await service.execute({ ...input, onDispatched: async event => {
-          session = updateManagedSession(session!, 'ACTIVE', event.processId ?? null)
+          if (executorId !== 'shell') session = updateManagedSession(session!, 'ACTIVE', event.processId ?? null)
           if (input.handoffId) await handoffService.markSent(input.handoffId)
           await input.onDispatched?.(event)
         } })
-        session = updateManagedSession(session, 'STOPPING', session.processId)
-        updateManagedSession(session, 'STOPPED', null)
+        if (executorId === 'shell') terminals.terminate(session.id)
+        else { session = updateManagedSession(session, 'STOPPING', session.processId); updateManagedSession(session, 'STOPPED', null) }
+        const origin = conversationOrigin(input.projectId, input.handoffId ?? null, id => repositories.handoffs.get(id))
+        if (origin && repositories.nodes.get(origin)?.type === 'CONVERSATION') {
+          // Presentation persistence must not turn a completed execution into a failure. Timeline retries safely.
+          try { await execution.addResultToConversation(input.projectId, result.runId, origin) } catch { /* retried by timeline */ }
+        }
         return result
       } catch (cause) {
-        if (['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)) session = updateManagedSession(session, 'FAILED', null)
+        if (executorId === 'shell') { if (terminals.listLive().some(item => item.id === session!.id)) terminals.terminate(session.id) }
+        else if (['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)) session = updateManagedSession(session, 'FAILED', null)
         if (input.handoffId && repositories.handoffs.get(input.handoffId)?.status === 'READY') await handoffService.markFailed(input.handoffId, cause instanceof Error ? cause.message : String(cause))
         throw cause
       }
     },
     getRun: id => repositories.runs.get(id),
+    listRuns: projectId => repositories.runs.listByProject(projectId),
     getResult: runId => repositories.results.getByRun(runId),
     getSession: id => repositories.terminals.get(id),
     hasFilesNode: projectId => repositories.nodes.listByProject(projectId).some(node => node.type === 'FILES'),
     hasConversationTarget: projectId => repositories.nodes.listByProject(projectId).some(node => node.type === 'CONVERSATION'),
   })
 
+  const requireWorkspaceEntity = (projectId: string, id: string) => {
+    if (!repositories.projects.get(projectId)) throw new Error('Project not found')
+    const agent = repositories.agents.session(id), shell = repositories.terminals.get(id)
+    const presentation = repositories.agents.presentation(id)
+    if (agent?.projectId === projectId) return { kind: 'AGENT' as const, createdAt: agent.createdAt, presentation }
+    if (shell?.projectId === projectId && shell.nodeId === null && presentation?.kind === 'SHELL' && presentation.projectId === projectId) return { kind: 'SHELL' as const, createdAt: shell.createdAt, presentation }
+    throw new Error('Execution session not found in project')
+  }
+  const interactiveAgentTerminals = new InteractiveAgentTerminals({
+    requireAgent: (projectId,agentId) => {
+      const agent = repositories.agents.session(agentId), project = repositories.projects.get(projectId)
+      if (!project || !agent || agent.projectId !== projectId || agent.cwd !== project.workspacePath) throw new Error('AgentSession not found in project workspace')
+      return agent
+    },
+    authorize: async (projectId,agentId) => { await permissionService.authorize({projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'PROCESS_START',resource:'agent-terminal:'+agentId,action:'Start interactive CLI process',reason:'Start a project-owned coding agent process'}); await permissionService.authorize({ projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'EXTERNAL_INTEGRATION_ACTION',resource:'agent-terminal:'+agentId,action:'Open interactive agent CLI',reason:'Start the official coding CLI in this project. Prompts, model choices and action approvals are handled inside this terminal; saved Nodus tasks remain separate.' }) },
+    cancelPermission: async (projectId,agentId) => { for (const request of permissionService.snapshot(projectId).pending) if(request.resource==='agent-terminal:'+agentId) await permissionService.resolve({requestId:request.id,decision:'DENY',persistScope:null}) },
+    launch: async agent => {
+      const codex = agent.configuration.executorId === 'codex'
+      const launch = codex ? await (options.codex?.resolveLaunch ?? resolveCodexLaunch)() : await (options.claude?.resolveLaunch ?? (()=>resolveProviderLaunch('claude')))()
+      const args = [...launch.argsPrefix]
+      if(codex) { args.push('--sandbox',agent.configuration.sandboxMode??'workspace-write','--ask-for-approval',agent.configuration.permissionMode==='deny'?'never':'on-request','--no-alt-screen','--no-daemon'); if(agent.configuration.reasoningMode)args.push('-c','model_reasoning_effort='+JSON.stringify(agent.configuration.reasoningMode)) }
+      else args.push('--permission-mode','default')
+      if(agent.configuration.model)args.push('--model',agent.configuration.model)
+      return {file:launch.file,args}
+    },
+    terminals,
+    persist: (session,agent) => repositories.agents.savePresentation({id:session.id,projectId:agent.projectId,kind:'SHELL',title:(agent.agentType==='CODEX'?'Codex':'Claude Code')+' · CLI',draft:'',hidden:false,createdAt:session.createdAt,updatedAt:clock()}),
+  })
   const execution = {
+    agentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.snapshot(projectId,agentId),
+    startAgentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.start(projectId,agentId),
+    cancelAgentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.cancel(projectId,agentId),
+    workspace: (projectId: string): ExecutionWorkspaceSnapshot => {
+      if (!repositories.projects.get(projectId)) throw new Error('Project not found')
+      const presentations = new Map(repositories.agents.presentations(projectId).map(item => [item.id,item]))
+      const agents = repositories.agents.sessions(projectId), counters = { CODEX: 0, CLAUDE_CODE: 0 }
+      const agentEntries = agents.map(session => { const p = presentations.get(session.id); const ordinal = ++counters[session.agentType]; return { id: session.id, kind: 'AGENT' as const, name: p?.title ?? (session.agentType === 'CODEX' ? 'Codex ' : 'Claude Code ') + ordinal, status: session.status, updatedAt: session.updatedAt, hidden: p?.hidden ?? false, draft: p?.draft ?? '', agentType: session.agentType } })
+      const shells = repositories.terminals.listByProject(projectId).filter(session => session.nodeId === null && presentations.get(session.id)?.kind === 'SHELL')
+      const shellEntries = shells.map((session,index) => { const p = presentations.get(session.id)!; return { id: session.id, kind: 'SHELL' as const, name: p.title ?? 'Shell ' + (index+1), status: session.status, updatedAt: session.updatedAt, hidden: p.hidden, draft: '', agentType: null } })
+      return { entries: [...agentEntries,...shellEntries], ...repositories.agents.workspacePreferences(projectId), sources: repositories.sources.listHeadersByProject(projectId).map((source,index) => ({ id: source.id, type: source.type, label: (source.locator.path ?? source.locator.url ?? source.type.replaceAll('_',' ') + ' ' + (index+1)).slice(0,160) })) }
+    },
+    updatePresentation: (input: { projectId: string; id: string; title?: string | null | undefined; draft?: string | undefined; hidden?: boolean | undefined }) => {
+      const entity = requireWorkspaceEntity(input.projectId,input.id)
+      const current = entity.presentation
+      const value: ExecutionPresentation = { id: input.id, projectId: input.projectId, kind: entity.kind, title: input.title === undefined ? current?.title ?? null : input.title, draft: input.draft ?? current?.draft ?? '', hidden: input.hidden ?? current?.hidden ?? false, createdAt: entity.createdAt, updatedAt: clock() }
+      repositories.agents.savePresentation(value); return value
+    },
+    selectSession: (projectId: string, id: string | null) => {
+      if (!repositories.projects.get(projectId)) throw new Error('Project not found')
+      if (id) requireWorkspaceEntity(projectId,id)
+      const prefs = repositories.agents.workspacePreferences(projectId)
+      repositories.agents.saveWorkspacePreferences(projectId,id,prefs.preferredProfileId)
+    },
+    createShellSession: async (projectId: string) => {
+      const project = repositories.projects.get(projectId); if (!project) throw new Error('Project not found')
+      const session = await terminalActions.start({ projectId, nodeId: null, cwd: project.workspacePath, columns: 100, rows: 30 })
+      try { repositories.agents.savePresentation({ id: session.id, projectId, kind: 'SHELL', title: null, draft: '', hidden: false, createdAt: session.createdAt, updatedAt: clock() }); execution.selectSession(projectId,session.id); return session }
+      catch (error) { terminals.terminate(session.id); throw error }
+    },
+    workspaceShell: (projectId: string, id: string) => {
+      if (requireWorkspaceEntity(projectId,id).kind !== 'SHELL') throw new Error('Not a free Shell session')
+      const session = repositories.terminals.get(id)!
+      return { session, sequence: terminals.listLive().some(item => item.id === id) ? terminals.getOutputSequence(id) : 0, live: terminals.listLive().some(item => item.id === id), scrollback: terminals.listLive().some(item => item.id === id) ? terminals.getScrollback(id) : null }
+    },
+    prepareAgentTask: async (input: { projectId: string; sessionId: string; instruction: string; sourceIds: readonly string[]; includePreviousResult: boolean }) => {
+      const session = repositories.agents.session(input.sessionId)
+      if (!session || session.projectId !== input.projectId) throw new Error('AgentSession not found in project')
+      if(session.activeRunId || session.reservationId || interactiveAgentTerminals.isLive(session.id)) throw new Error('This agent is already working; stop its active task or interactive CLI first')
+      const ids = [...input.sourceIds]
+      if (input.includePreviousResult) {
+        const runId = session.lastRunId, result = runId ? repositories.results.getByRun(runId) : null
+        if (!runId || !result) throw new Error('Previous Result is unavailable')
+        let source = repositories.sources.listByProject(input.projectId).find(item => item.type === 'RUN_RESULT' && item.locator.runId === runId && item.metadata['captureMethod'] === 'EXPLICIT_AGENT_SESSION_RESULT')
+        if (!source) source = await sources.create({ projectId: input.projectId, type: 'RUN_RESULT', origin: 'run', locator: { runId }, metadata: { captureMethod: 'EXPLICIT_AGENT_SESSION_RESULT', agentResponseId: result.agentResponseId ?? null }, content: conversationBridge.formatResult(result) + '\nAgent response (bounded excerpt):\n' + (repositories.agents.response(runId)?.text.slice(0,8192) ?? 'Not reported'), selected: false })
+        ids.push(source.id)
+      }
+      const compilation = await sources.compile(input.projectId,[...new Set(ids)])
+      if (compilation.excluded.length) throw new Error('Selected context is unavailable; reselect Sources')
+      const instruction = redactContextContent(input.instruction).content
+      const selections: ContextSelection[] = [{ id: createId(), type: 'USER_INSTRUCTION', ordinal: 0, included: true, content: instruction, source: { inclusionReason: 'EXPLICIT_AGENT_TASK' } }, ...compilation.selections.map((item,index) => ({ ...item, ordinal: index+1 }))]
+      const created = await handoffService.create({ projectId: input.projectId, source: { kind: 'AGENT_SESSION', id: session.id }, destination: { kind: session.agentType, id: session.id }, instruction, context: selections })
+      return execution.previewRun({ projectId: input.projectId, profileId: session.configuration.profileId, agentSessionId: session.id, source: { kind: 'HANDOFF', id: created.handoff.id }, instruction })
+    },
     catalog: async () => (await executionProfiles.catalog()).map(({ capabilities, availability }) => ({ capabilities, availability })),
     listProfiles: (projectId: string) => executionProfiles.list(projectId),
     saveProfile: (input: Parameters<ExecutionProfileService['save']>[0]) => executionProfiles.save(input),
     deleteProfile: (projectId: string, profileId: string) => executionProfiles.delete(projectId, profileId),
-    previewRun: async (input: { readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string }) => {
+    canvasApiProviders: (projectId: string) => { if (!repositories.projects.get(projectId)) throw new Error('Project not found'); return options.conversationApi?.status(projectId).filter(item => ['OPENAI','ANTHROPIC','GEMINI'].includes(item.provider)) ?? [] },
+    bindCanvasAgent: (input: unknown) => canvasAgentBindings.bind(input),
+    createAgentSession: async (projectId: string, profileId: string) => {
+      const session = await agentSessions.create(projectId,profileId)
+      repositories.agents.saveWorkspacePreferences(projectId,session.id,profileId)
+      return session
+    },
+    listAgentSessions: (projectId: string) => { if (!repositories.projects.get(projectId)) throw new Error('Project not found'); return repositories.agents.sessions(projectId) },
+    agentSessionDetail: (projectId: string, sessionId: string) => {
+      const session = repositories.agents.session(sessionId)
+      if (!session || session.projectId !== projectId) throw new Error('AgentSession not found in project')
+      const activeRun = session.activeRunId ? repositories.runs.get(session.activeRunId) : null
+      const process = activeRun ? repositories.terminals.get(activeRun.terminalSessionId) : null
+      const canStop = Boolean(activeRun && process?.projectId === projectId && process.status === 'ACTIVE' && runServices.get(activeRun.adapterId)?.ownsSession(process.id))
+      return { session, canStop, presentation: repositories.agents.presentation(sessionId), runs: repositories.runs.listByProject(projectId).filter(run => run.agentSessionId === sessionId).map(run => structuredRuns.detail(projectId, run.id)) }
+    },
+    previewRun: async (input: { readonly agentSessionId?: string; readonly projectId: string; readonly profileId: string; readonly source: { readonly kind: 'PROJECT' | 'NOTE' | 'HANDOFF'; readonly id: string }; readonly instruction: string; readonly resumeRunId?: string }) => {
       const project = repositories.projects.get(input.projectId)
       if (!project) throw new Error('Project not found')
-      let instruction = input.instruction
+      let instruction = redactContextContent(input.instruction).content
       let snapshot
       if (input.source.kind === 'HANDOFF') {
         const handoff = repositories.handoffs.get(input.source.id)
@@ -467,13 +650,15 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         if (input.source.kind === 'NOTE') {
           const note = repositories.notes.get(input.source.id)
           if (!note || note.projectId !== input.projectId) throw new Error('Saved Note not found in project')
-          selections.push({ id: note.id, type: 'NOTE' as const, ordinal: selections.length, included: true, content: note.markdown, source: { noteId: note.id, inclusionReason: 'SAVED_NOTE' } })
+          if (!compilation.selections.some(selection => selection.source['sourceType'] === 'NOTE' && selection.source['pathOrUrl'] === note.id)) selections.push({ id: note.id, type: 'NOTE' as const, ordinal: selections.length, included: true, content: note.markdown, source: { noteId: note.id, origin: 'note', version: note.version, inclusionReason: 'SAVED_NOTE' } })
         } else if (input.source.id !== input.projectId) throw new Error('Project Run source does not match project')
-        snapshot = executionContext.compile([...selections, ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: selections.length + index }))])
+        snapshot = executionContext.compile(sanitizeContextSelections([...selections, ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: selections.length + index }))]))
       }
-      return structuredRuns.preview({ ...input, instruction, snapshot, workspacePath: project.workspacePath })
+      const includedSources = new Set(snapshot.manifest.items.map(item => item.sourceId))
+      const excluded = repositories.sources.listByProject(input.projectId).filter(source => !includedSources.has(source.id)).map(source => ({ label: `${source.type}: ${source.locator.path ?? source.locator.url ?? source.id}`, reason: 'Not part of this compiled snapshot' }))
+      return structuredRuns.preview({ ...input, instruction, snapshot, workspacePath: project.workspacePath, excluded })
     },
-    startRun: (projectId: string, previewId: string) => structuredRuns.start({ projectId, previewId }),
+    startRun: (projectId: string, previewId: string, beforeDispatch?: (run: Run) => void | Promise<void>) => structuredRuns.start({ projectId, previewId, beforeDispatch }),
     runDetail: (projectId: string, runId: string) => structuredRuns.detail(projectId, runId),
     runDiff: async (projectId: string, runId: string) => {
       const run = repositories.runs.get(runId)
@@ -493,7 +678,14 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!run || run.projectId !== projectId) throw new Error('Run not found in project')
       const result = repositories.results.getByRun(runId)
       if (!result) throw new Error('RunResult not found')
-      return conversationBridge.formatResult(result)
+      return conversationBridge.formatResult(result, typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null, typeof run.metadata['gitObservationAvailable'] === 'boolean' ? run.metadata['gitObservationAvailable'] : null)
+    },
+    addResultToConversation: async (projectId: string, runId: string, nodeId: string) => {
+      const node = repositories.nodes.get(nodeId), run = repositories.runs.get(runId), result = repositories.results.getByRun(runId)
+      if (!node || node.projectId !== projectId || node.type !== 'CONVERSATION' || !run || run.projectId !== projectId || !result) throw new Error('Run Result and Conversation must belong to this project')
+      const existing = repositories.sources.listByProject(projectId).find(source => source.type === 'RUN_RESULT' && source.locator.runId === runId && source.metadata['conversationNodeId'] === nodeId)
+      if (existing) return existing
+      return sources.create({ projectId, type: 'RUN_RESULT', origin: 'run', locator: { runId, reference: nodeId }, metadata: { conversationNodeId: nodeId, executorId: run.adapterId, handoffId: run.handoffId, resultId: result.id, agentResponseId: result.agentResponseId ?? null, agentSessionId: run.agentSessionId ?? null, captureMethod: 'EXPLICIT_OBSERVED_RUN_RESULT', remoteSessionId: null }, content: `${conversationBridge.formatResult(result, typeof run.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null, typeof run.metadata['gitObservationAvailable'] === 'boolean' ? run.metadata['gitObservationAvailable'] : null)}\nExecutor: ${run.adapterId}\nHandoff: ${run.handoffId ?? 'none'}\nTests: ${result.testResults ? JSON.stringify(result.testResults) : 'Not observed'}\nCommit: not inferred\nAgent response reference: ${result.agentResponseId ?? 'unavailable'}\n${repositories.agents.response(runId)?.text ? 'Agent narrative (bounded excerpt):\n' + repositories.agents.response(runId)!.text.slice(0, 8192) : 'Agent narrative: not reported'}\nWarnings: operational Result and agent narrative are separate; no summary model was called.`, selected: false })
     },
     note: (projectId: string, noteId: string) => {
       const note = repositories.notes.get(noteId)
@@ -504,6 +696,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       const note = repositories.notes.get(noteId)
       if (!note || note.projectId !== projectId) throw new Error('Note not found in project')
       if (profileId && repositories.executionProfiles.get(profileId)?.projectId !== projectId) throw new Error('Execution profile not found in project')
+      if (enabled && advancePolicy === 'ON_SUCCESS' && profileId && ['codex', 'claude'].includes(repositories.executionProfiles.get(profileId)!.executorId)) throw new Error('Agent checklist execution requires MANUAL review for each Run')
       const config = executableNotes.configure(projectId, noteId, enabled, profileId, advancePolicy)
       return { config, items: executableNotes.reconcile(projectId, noteId, note.markdown) }
     },
@@ -523,16 +716,25 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       const noteConfig = repositories.executableNotes.getConfig(noteId)
       if (!noteConfig?.enabled || !noteConfig.profileId) throw new Error('Executable Note requires an explicit Execution Profile')
       const config = deepFreeze(await executionProfiles.snapshot(noteConfig.profileId))
+      if (config.executorId === 'gemini') throw new Error('Gemini checklist execution is not qualified for Agent Session foundation')
       const compilation = await sources.compile(projectId)
       if (compilation.excluded.length) throw new Error(`Context compilation blocked: ${compilation.excluded.map(value => value.reasonCode).join(', ')}`)
       const snapshot = executionContext.compile([{ id: item.id, type: 'USER_INSTRUCTION', ordinal: 0, included: true, content: item.text,
         source: { noteId, checklistItemId: item.id, executable: true, inclusionReason: 'EXPLICIT_CHECKLIST_ITEM' } },
       ...compilation.selections.map((selection, index) => ({ ...selection, ordinal: index + 1 }))])
+      let foundationPreview: Awaited<ReturnType<StructuredRunService['preview']>> | undefined
+      if (['codex', 'claude'].includes(config.executorId)) {
+        if (noteConfig.advancePolicy !== 'MANUAL') throw new Error('Agent checklist requires MANUAL review for each Run')
+        const project = repositories.projects.get(projectId)
+        if (!project) throw new Error('Project not found')
+        const created = await handoffService.create({ projectId, source: { kind: 'NOTE_CHECKLIST_ITEM', id: item.id }, destination: { kind: config.executorId.toUpperCase(), id: null }, instruction: item.text, context: snapshot.items.map(item => ({ ...item, included: true })) })
+        foundationPreview = await structuredRuns.preview({ projectId, profileId: config.profileId, source: { kind: 'HANDOFF', id: created.handoff.id }, instruction: created.handoff.instruction, snapshot: created.snapshot, workspacePath: project.workspacePath })
+      }
       const previewId = createId()
-      const expiresAt = new Date(now + 10 * 60_000).toISOString()
+      const expiresAt = foundationPreview?.expiresAt ?? new Date(now + 10 * 60_000).toISOString()
       executionPreviews.set(previewId, { projectId, noteId, noteVersion: note.version, itemId, itemIdentityKey: item.identityKey, itemText: item.text,
-        noteConfigUpdatedAt: noteConfig.updatedAt, advancePolicy: noteConfig.advancePolicy, config, snapshot, expiresAt })
-      return { previewId, projectId, noteId, itemId, instruction: item.text, snapshot, executionConfig: config, advancePolicy: noteConfig.advancePolicy, expiresAt,
+        noteConfigUpdatedAt: noteConfig.updatedAt, advancePolicy: noteConfig.advancePolicy, config, snapshot: foundationPreview?.snapshot ?? snapshot, expiresAt, ...(foundationPreview ? { foundationPreview } : {}) })
+      return { executionContract: foundationPreview?.executionContract ?? null, previewId, projectId, noteId, itemId, instruction: foundationPreview?.instruction ?? item.text, snapshot: foundationPreview?.snapshot ?? snapshot, executionConfig: config, advancePolicy: noteConfig.advancePolicy, expiresAt,
         warnings: ['Confirmation uses this immutable context and execution snapshot.', 'Changes to the Note or selected Profile require a new preview.'] }
     },
     executeItem: async (projectId: string, noteId: string, itemId: string, previewId: string) => {
@@ -546,13 +748,22 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!noteConfig?.enabled || noteConfig.profileId !== entry.config.profileId || noteConfig.advancePolicy !== entry.advancePolicy || noteConfig.updatedAt !== entry.noteConfigUpdatedAt) throw new Error('Execution configuration changed; preview again')
       const profile = repositories.executionProfiles.get(entry.config.profileId)
       if (!profile || profile.version !== entry.config.profileVersion) throw new Error('Execution Profile changed; preview again')
-      await permissionService.authorize({ projectId, workSessionId: null, nodeId: repositories.notes.get(noteId)?.nodeId ?? null, runId: null, terminalSessionId: null, capability: entry.config.executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${entry.config.executorId}`, action: 'Execute confirmed checklist item', reason: entry.config.executorId === 'shell' ? 'Start a project-owned shell process' : 'Dispatch work to an external CLI integration' })
+      if (!entry.foundationPreview) await permissionService.authorize({ projectId, workSessionId: null, nodeId: repositories.notes.get(noteId)?.nodeId ?? null, runId: null, terminalSessionId: null, capability: entry.config.executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${entry.config.executorId}`, action: 'Execute confirmed checklist item', reason: entry.config.executorId === 'shell' ? 'Start a project-owned shell process' : 'Dispatch work to an external CLI integration' })
       const currentItem = executableNotes.reconcile(projectId, noteId, note.markdown).find(candidate => candidate.id === itemId && candidate.active)
       if (!currentItem || currentItem.identityKey !== entry.itemIdentityKey || currentItem.text !== entry.itemText) throw new Error('Checklist item changed; preview again')
       return executableNotes.execute(itemId, noteId, async (item) => {
         const project = repositories.projects.get(projectId)
         if (!project) throw new Error('Project not found')
         const config = entry.config
+        if (entry.foundationPreview) {
+          const handle = await structuredRuns.start({ projectId, previewId: entry.foundationPreview.previewId })
+          await events.publish({ type: 'VALIDATION_STARTED', occurredAt: clock(), payload: { projectId, runId: handle.runId } })
+          const deadline = Date.now() + 610_000
+          while (!repositories.results.getByRun(handle.runId)) { if (Date.now() >= deadline) throw new Error('Run finalization timed out; inspect durable Run'); await new Promise(resolve => setTimeout(resolve, 25)) }
+          const result = repositories.results.getByRun(handle.runId)!
+          await events.publish(result.status === 'COMPLETED' ? { type: 'VALIDATION_PASSED', occurredAt: clock(), payload: { projectId, runId: result.runId } } : { type: 'VALIDATION_FAILED', occurredAt: clock(), payload: { projectId, runId: result.runId, reason: `Exit code ${result.exitCode}` } })
+          return { runId: result.runId, handoffId: handle.handoffId, success: result.status === 'COMPLETED', ...(result.status === 'COMPLETED' ? {} : { reason: `Exit code ${result.exitCode}` }) }
+        }
         const instructionContext = {
           ...entry.snapshot.items[0]!, id: item.id, content: item.text,
           source: { noteId, checklistItemId: item.id, executable: true, inclusionReason: 'EXPLICIT_CHECKLIST_ITEM' },
@@ -618,18 +829,23 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     interruptTerminal: async sessionId => {
       const session = repositories.terminals.get(sessionId); if (!session) throw new Error('Terminal session not found')
       await permissionService.authorize({ projectId: session.projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: session.id, capability: 'PROCESS_INTERRUPT', resource: `terminal:${session.id}`, action: 'Interrupt managed terminal', reason: 'User requested interruption of a project-owned process' })
-      terminals.interrupt(sessionId)
+      const run = repositories.runs.listByProject(session.projectId).find(value => value.terminalSessionId === sessionId && runServices.get(value.adapterId)?.ownsSession(sessionId))
+      if (run && run.adapterId !== 'shell') await executionProfiles.getAdapter(run.adapterId).interruptRun(run.id)
+      else terminals.interrupt(sessionId)
     },
     stopTerminal: async sessionId => {
       const session = repositories.terminals.get(sessionId); if (!session) throw new Error('Terminal session not found')
       await permissionService.authorize({ projectId: session.projectId, workSessionId: null, nodeId: session.nodeId, runId: null, terminalSessionId: session.id, capability: 'PROCESS_TERMINATE', resource: `terminal:${session.id}`, action: 'Stop managed terminal', reason: 'User requested termination of a project-owned process' })
-      terminals.terminate(sessionId)
+      const run = repositories.runs.listByProject(session.projectId).find(value => value.terminalSessionId === sessionId && runServices.get(value.adapterId)?.ownsSession(sessionId))
+      if (run) await runServices.get(run.adapterId)!.stop(run.id)
+      else terminals.terminate(sessionId)
     },
     stopBrowser: async (projectId, sessionId) => {
       await permissionService.authorize({ projectId, workSessionId: null, nodeId: repositories.browsers.get(sessionId)?.nodeId ?? null, runId: null, terminalSessionId: null, capability: 'PROCESS_TERMINATE', resource: `browser:${sessionId}`, action: 'Stop isolated Browser session', reason: 'User requested termination of a project-owned Browser process' })
       return browserService.close(projectId, sessionId)
     },
     logRoot: terminalLogRoot,
+    runLogRoot: join(options.artifactsRoot ?? join(dirname(options.databasePath), '.data'), 'projects'),
     activityTargetNodes: (activity: readonly ActivityEvent[]) => {
       const projectId = activity[0]?.projectId
       if (!projectId) return new Map<string, string>()
@@ -751,7 +967,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       const projects = repositories.projects.list()
       const terminalSessions = projects.flatMap(project => repositories.terminals.listByProject(project.id).filter(session => ['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)))
       const browserSessions = projects.flatMap(project => repositories.browsers.listByProject(project.id).filter(session => ['CREATED', 'ACTIVE', 'IDLE'].includes(session.status)))
-      const activeRuns = projects.flatMap(project => repositories.runs.listByProject(project.id).filter(run => ['STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status)))
+      const activeRuns = projects.flatMap(project => repositories.runs.listByProject(project.id).filter(run => ['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status)))
       const pending = repositories.permissionRequests.pending()
       const runningChecklist = projects.flatMap(project => repositories.executableNotes.listRunning(project.id))
       const recoveredAt = clock()
@@ -805,48 +1021,16 @@ export function createCoreApplication(options: CoreApplicationOptions) {
         return conversationBridge.captureSelection(input)
       },
       formatConversationResult: (runId) => {
+        const run = repositories.runs.get(runId)
         const result = repositories.results.getByRun(runId)
         if (!result) throw new Error(`RunResult not found: ${runId}`)
-        return conversationBridge.formatResult(result)
+        return conversationBridge.formatResult(result, typeof run?.metadata['failureReason'] === 'string' ? run.metadata['failureReason'] : null, typeof run?.metadata['gitObservationAvailable'] === 'boolean' ? run.metadata['gitObservationAvailable'] : null)
       },
       dispatch: async (handoffId, terminalSessionId) => {
         const handoff = repositories.handoffs.get(handoffId)
         if (!handoff) throw new Error(`Handoff not found: ${handoffId}`)
         if (handoff.status !== 'READY') throw new Error(`Handoff is not ready: ${handoffId}`)
-        if (handoff.destination.kind === 'CODEX') {
-          if (terminalSessionId) throw new Error('Codex Handoff creates its own managed session')
-          const project = repositories.projects.get(handoff.projectId)
-          if (!project) throw new Error(`Project not found: ${handoff.projectId}`)
-          await permissionService.authorize({ projectId: project.id, workSessionId: null, nodeId: null, runId: null, terminalSessionId: null, capability: 'EXTERNAL_INTEGRATION_ACTION', resource: 'executor:codex', action: 'Dispatch Handoff to Codex CLI', reason: 'This operation starts an external provider CLI integration' })
-          const now = clock()
-          let session: TerminalSession = {
-            id: createId(), projectId: project.id, nodeId: null, status: 'CREATED', cwd: project.workspacePath,
-            processId: null, logPath: null, createdAt: now, updatedAt: now,
-          }
-          repositories.terminals.insert(session)
-          session = updateManagedSession(session, 'STARTING', null)
-          const snapshot = handoffService.snapshot(handoffId)
-          try {
-            const result = await codexRunService.execute({
-              projectId: handoff.projectId,
-              terminalSessionId: session.id,
-              handoffId,
-              cwd: session.cwd,
-              instruction: handoff.instruction,
-              contextSerialization: snapshot.serialization,
-              onDispatched: async (dispatched) => {
-                session = updateManagedSession(session, 'ACTIVE', dispatched.processId ?? null)
-                await handoffService.markSent(handoffId)
-              },
-            })
-            session = updateManagedSession(session, 'STOPPING', session.processId)
-            updateManagedSession(session, 'STOPPED', null)
-            return result
-          } catch (error) {
-            updateManagedSession(session, 'FAILED', null)
-            throw error
-          }
-        }
+        if (handoff.destination.kind === 'CODEX') throw new Error('Codex requires reviewed ExecutionContract: use execution.previewRun and execution.startRun')
         if (!terminalSessionId) throw new Error('Shell Handoff requires a terminal session')
         const terminal = repositories.terminals.get(terminalSessionId)
         if (!terminal || terminal.projectId !== handoff.projectId || terminal.status !== 'ACTIVE') {
@@ -891,7 +1075,11 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     sources,
   })
 
+  const library = new LibraryService({ store: repositories.library, documents: repositories.canvasDocuments, canvas: canvasStructure, nodes: repositories.nodes, notes: repositories.notes, connections: repositories.connections, projects: repositories.projects, clock, listSources: projectId => [...sources.list(projectId)], saveNote: input => contextSurfaces.saveNote(input) })
   return {
+    nativeConversations,
+    library,
+    agentSessions,
     runtime,
     database,
     events,
@@ -900,6 +1088,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     codex,
     handoffService,
     conversationBridge,
+    archive,
     conversationNodes,
     canvasService,
     canvasStructure,
@@ -928,14 +1117,20 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     graphql,
     start() {
       migrate(database)
+      nativeConversations.reconcile()
+      repositories.permissionRules.expireSessionRules()
       detachActivity = attachActivityProjector(events, repositories.activity)
       notificationService.attach()
       recoveryService.start()
-      for (const project of repositories.projects.list()) reconcileProject(project.id)
+      permissionService.expirePending()
+      for (const project of repositories.projects.list()) { reconcileProject(project.id); agentSessions.reconcile(project.id) }
       return runtime.start()
     },
     async stop() {
+      permissionService.expirePending()
+      await nativeConversations.shutdown()
       await browserService.shutdown()
+      await Promise.all([...runServices.values()].map(service => service.shutdown()))
       notificationService.detach()
       detachActivity?.()
       detachActivity = null
@@ -945,6 +1140,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       gemini.shutdown()
       executionPreviews.clear()
       await terminals.shutdown()
+      for (const project of repositories.projects.list()) reconcileProject(project.id)
       recoveryService.markClean()
       database.close()
       return snapshot

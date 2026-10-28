@@ -1,6 +1,6 @@
 import type {
   BrowserSession, ContextUsageTotals, Handoff, HandoffContextItem, ProcessCounters, ProcessMetricsPort,
-  Project, Run, TerminalSession, UsageSession, UsageSnapshot,
+  Project, Run, TerminalSession, UsageSession, UsageSnapshot, UsageActivity,
 } from '@nodus/domain'
 
 type ContextMetrics = Pick<HandoffContextItem, 'type' | 'characters' | 'bytes' | 'estimatedTokens'>
@@ -30,6 +30,9 @@ export class UsageService {
     listHandoffs(projectId: string): readonly Pick<Handoff, 'id' | 'sentAt'>[]
     contextMetrics(handoffId: string): readonly ContextMetrics[]
     listRuns?(projectId: string): readonly Pick<Run, 'adapterId' | 'executionConfig' | 'status' | 'startedAt' | 'completedAt' | 'createdAt'>[]
+    listConversations?(projectId:string):readonly {id:string;provider:string|null;createdAt:string}[]
+    listConversationRequests?(projectId:string):readonly {id:string;conversationId:string;provider:string;createdAt:string;status:string;inputTokens:number|null;outputTokens:number|null;messageCount:number}[]
+    runMetadata?(projectId:string):readonly Pick<Run,'id'|'adapterId'|'executionConfig'|'status'|'startedAt'|'completedAt'|'createdAt'>[]
     readonly sampler: ProcessMetricsPort
     readonly now?: () => number
     readonly logicalCpuCount?: number
@@ -95,6 +98,19 @@ export class UsageService {
       }
       return { projectId: project.id, projectName: project.name, total: values.length, active, completed, failed, interrupted, durationMs, executors: [...executors].sort() }
     })
+    const activity:UsageActivity[]=projects.flatMap(project=>[
+      ...(this.dependencies.runMetadata?.(project.id)??[]).map((run):UsageActivity=>({id:run.id,projectId:project.id,projectName:project.name,kind:'RUN',channel:'CLI',createdAt:run.createdAt,provider:null,executor:run.executionConfig?.executorId??run.adapterId,status:run.status,durationMs:run.startedAt?Math.max(0,(run.completedAt?Date.parse(run.completedAt):now)-Date.parse(run.startedAt)):null,cost:{kind:'UNKNOWN_COST',amount:null,currency:null},tokens:null})),
+      ...(this.dependencies.listConversations?.(project.id)??[]).map((conversation):UsageActivity=>({id:conversation.id,projectId:project.id,projectName:project.name,kind:'CONVERSATION',createdAt:conversation.createdAt,provider:conversation.provider,executor:null,status:'LOCAL',durationMs:null,cost:{kind:'UNKNOWN_COST',amount:null,currency:null},tokens:null})),
+    ])
+    for (const project of projects) for (const request of this.dependencies.listConversationRequests?.(project.id)??[]) {
+      const local=request.provider==='LOCAL'
+      activity.push({id:request.id,projectId:project.id,projectName:project.name,kind:'MESSAGE',createdAt:request.createdAt,provider:request.provider,executor:null,status:request.status,durationMs:null,
+        channel:local?'LOCAL':request.provider==='CHATGPT'?'ACCOUNT':'API',messageCount:request.messageCount,
+        cost:local?{kind:'NO_COST',amount:0,currency:null}:{kind:'UNKNOWN_COST',amount:null,currency:null},
+        inputTokens:local?0:request.inputTokens,outputTokens:local?0:request.outputTokens,
+        tokens:local?0:request.inputTokens===null||request.outputTokens===null?null:request.inputTokens+request.outputTokens})
+    }
+    const uniqueActivity=[...new Map(activity.map(item=>[item.kind+':'+item.id,item])).values()]
     const ids = [...new Set(sessions.flatMap((session) => session.processId === null ? [] : [session.processId]))]
     let counters: readonly ProcessCounters[] = []
     try { counters = await this.dependencies.sampler.sample(ids) } catch { /* Availability is explicit, never zero-filled. */ }
@@ -116,6 +132,6 @@ export class UsageService {
       return { ...session, ramBytes: value.ramBytes, peakRamBytes, cpuPercent }
     })
     for (const key of this.baselines.keys()) if (!liveKeys.has(key)) this.baselines.delete(key)
-    return { sampledAt: new Date(measuredAt).toISOString(), metricsAvailable: byPid.size > 0, sessions: measured, runs, context }
+    return { sampledAt: new Date(measuredAt).toISOString(), metricsAvailable: byPid.size > 0, sessions: measured, runs, context, activity:uniqueActivity }
   }
 }

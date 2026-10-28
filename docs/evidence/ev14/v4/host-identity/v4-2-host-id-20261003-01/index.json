@@ -1,0 +1,116 @@
+{
+  "FORMAL_SERIES_ID": "v4-2-host-id-20261003-01",
+  "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+  "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+  "TOOLING_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+  "HEAD_COMMIT": "feb0758ace695dc707948bdee586a671dbe9514a",
+  "BOUND_AT": "2026-10-03T22:41:24.296Z",
+  "BINDING_VERSION": "EV14-HOST-BINDING-1",
+  "EV14_D_STATUS": "OPEN; V4.2 HOST_ID tooling QUALIFIED/FROZEN; no formal acceptance authorized",
+  "HOST_ID_ROOT_CAUSE": "Prior current runner, evidence factory, collector and child identities omitted authoritative HOST_ID and per-unit HEAD binding",
+  "HOST_ID_AUTHORITY": "ev14-d-host-identity.mjs; single immutable persisted series binding",
+  "HOST_ID_DERIVATION_MODEL": "EV14-PHYSICAL-HOST-1; domain-separated SHA256 of normalized SMBIOS UUID, then deterministic model+anchor hash; no raw UUID persisted; allowlisted static metadata digest; no performance inputs",
+  "HOST_ID_BINDING_STATUS": "QUALIFIED; exclusive/fsynced binding before evidence namespace and child spawn",
+  "HOST_ID_PROPAGATION_STATUS": "QUALIFIED",
+  "SERIES_HOST_BINDING_STATUS": "QUALIFIED; host/series/manifest/HEAD immutable and independently validated",
+  "HOST_SAMPLE_HOST_ID_STATUS": "QUALIFIED by deterministic guards, collector universal writer and pre-host receipt; actual samples NOT_STARTED",
+  "D02_HOST_ID_STATUS": "QUALIFIED by deterministic synthetic attempts and bound adapter guards; actual D02 NOT_STARTED",
+  "EV4_HOST_ID_STATUS": "QUALIFIED by deterministic synthetic segments and bound adapter guards; actual EV4 NOT_STARTED",
+  "TERMINAL_SEAL_HOST_ID_STATUS": "QUALIFIED; same HOST_ID in synthetic complete seal and live NON_ACCEPTANCE seal",
+  "LEGACY_RECORD_COMPATIBILITY": "LEGACY_HISTORICAL_RECORD remains read-only; CURRENT_FORMAL_RECORD cannot downgrade; no historical backfill",
+  "NON_ACCEPTANCE_HOST_ID_SANITY": {
+    "id": "v4-2-host-id-20261003-01",
+    "status": "QUALIFIED",
+    "purpose": "TOOLING_QUALIFICATION",
+    "classification": "NON_ACCEPTANCE",
+    "invocations": 1,
+    "retries": 0
+  },
+  "PRE_HOST_BOUNDARY_REACHED": "YES",
+  "HOST_SAMPLE_STARTED": "NO",
+  "FORMAL_SERIES_CREATED": false,
+  "D02_ATTEMPTS_COMPLETED": 0,
+  "EV4_SEGMENTS_COMPLETED": 0,
+  "OLD_MANIFEST_STATUS": "V1/V2/V3/V4/V4.1 byte-identical historical authority; protected current execution sources superseded prospectively",
+  "V4_1_MANIFEST_HASH": "7dd9ec8ab1686467fe816842c579c5f4f2fb51f385f0c9faa4d8c4e1185601c6",
+  "NEW_MANIFEST_VERSION": "4.2",
+  "NEW_MANIFEST_STATUS": "FROZEN / 169 paths PASS; sole external hash-bound NON_ACCEPTANCE receipt QUALIFIED",
+  "NEW_MANIFEST_HASH": "90a870baba4cb97db301a5a354a149cf2f489944ca47d3f0b2853009f0100bee",
+  "NEW_MANIFEST_PATH_COUNT": 169,
+  "COMPONENT_HASHES": {
+    "EVIDENCE_SCHEMA": "440a0c184c116f5b0ad30f07470c12500f38ba7e2dbd0d362e44ac55bbd93fa7",
+    "FORMAL_RUNNER": "0a79760c93f220530ec22afe08f2ca3bed28a5b8c11d27a3277c834162f47108",
+    "HOST_COLLECTOR": "760ac465ced64f2a9e841c55f9689f1e51f8211e52a4f2c54fd079a04922c15f",
+    "HOST_ID_AUTHORITY": "fa7203d682aef629cdf71ef9f068c168452650ad0ef4e748f7ab6a68fd25d0eb",
+    "HOST_METADATA_READER": "de97b8d7678ffca7a87a666505f3d9d24af9ec4c6b27ac4b8eb740fc38c93073"
+  },
+  "CHANGED_PROTECTED_PATHS": [
+    ".gitattributes",
+    "apps/desktop/scripts/ev14-d-contract.mjs",
+    "apps/desktop/scripts/ev14-d-ev4-adapter.mjs",
+    "apps/desktop/scripts/ev14-d-evidence.mjs",
+    "apps/desktop/scripts/ev14-d-formal-core.mjs",
+    "apps/desktop/scripts/ev14-d-formal-runner.mjs",
+    "apps/desktop/scripts/ev14-d-host-gate.ps1",
+    "apps/desktop/scripts/ev14-d-perf01-adapter.mjs"
+  ],
+  "ONE_BYTE_MISMATCH_REJECTION": "PASS",
+  "TESTS": "PASS 34/34 focused deterministic assertions; A-J authority/propagation, schema, pre-unit STOP, synthetic 20/18, seal and manifest rejection",
+  "TYPECHECK": "PASS desktop Electron and renderer noEmit",
+  "LINT": "PASS scoped ESLint",
+  "SYNTAX": "PASS Node checks/imports and PowerShell syntax parsers",
+  "DIFF_CHECK": "PASS",
+  "SECRET_CHECK": "PASS; exact 20 candidates scanned and reviewed; no raw physical UUID/serial, credentials, environment dump, process/window roster or browser profile data. Physical identity anchor is domain-separated SHA256 only.",
+  "COMMIT": "RECORDED_BY_CONTAINING_QUALIFICATION_COMMIT",
+  "PUSH_RESULT": "Recorded after normal push in delivered status JSON",
+  "BRANCH": "codex/ev14-full-regression-product-audit",
+  "HEAD": "feb0758ace695dc707948bdee586a671dbe9514a",
+  "UPSTREAM": "origin/codex/ev14-full-regression-product-audit",
+  "AHEAD_BEHIND": "0/0 before qualification",
+  "WORKTREE_STATUS": "Authorized prospective tooling/evidence pending versioning; originals retained locally",
+  "OPEN_FINDINGS": [],
+  "FINDINGS": {
+    "Critical": 0,
+    "Important": 0
+  },
+  "STOP": true,
+  "receipts": [
+    {
+      "path": "docs/evidence/ev14/v4/host-bindings/tooling/v4-2-host-id-20261003-01.json",
+      "sha256": "0ae5cc3088b04d02cc088ca8e36d816f52660044a4272bf40b765c829430d9cc"
+    },
+    {
+      "path": "docs/evidence/ev14/v4/environment/v4-2-host-id-20261003-01/summary.json",
+      "sha256": "d1b029e5242acaf27cd884e1d47e3775ec9ed33c493aaf299fd1084485b79d44"
+    },
+    {
+      "path": "docs/evidence/ev14/performance/ev14-d-host-v4-2-host-id-20261003-01/environment-summary.json",
+      "sha256": "d135d15056517488a90065c67cc70de0b1a4916fe690884fea60c0cd15403402"
+    },
+    {
+      "path": "docs/evidence/ev14/v4/host-identity/v4-2-host-id-20261003-01/seal.json",
+      "sha256": "0707c987e387607c6510085c5570957412ae649bdd69a8e9300869609dea588b"
+    },
+    {
+      "path": "docs/evidence/ev14/v4/host-identity/v4-2-host-id-20261003-01/0001-pre-host-boundary.json",
+      "sha256": "3b76fb910ef5aee14fdea9613206d5884eb1c33543d59a1b69ee5554b83c4f48"
+    }
+  ],
+  "historicalManifestHashes": {
+    "EV14_D_TOOLING_MANIFEST.json": "16ee3c851f9afe3433f47e99efef6dfc1967f11151cf4b229e0bf4cc71533f8b",
+    "EV14_D_TOOLING_MANIFEST_V2.json": "f58803723edfbf94a43c4eec19695ac057093c82b5b231aaad5f79b0b2618ece",
+    "EV14_D_TOOLING_MANIFEST_V3.json": "6eb504c9a23467c85d889f1fc5c3d6c4a0b8193d1fdaecb3f8d886bd5e8bbd6b",
+    "EV14_D_TOOLING_MANIFEST_V4.json": "cde882211877af8355cbbf17abd831e2637f36e337c485d2947be8043f7a0040",
+    "EV14_D_TOOLING_MANIFEST_V4_1.json": "7dd9ec8ab1686467fe816842c579c5f4f2fb51f385f0c9faa4d8c4e1185601c6"
+  },
+  "qualificationOnly": true,
+  "HOST_ID_AUTHORITY_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved",
+  "HOST_ID_PROPAGATION_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved",
+  "EVIDENCE_SCHEMA_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved",
+  "FORMAL_RUNNER_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved",
+  "HOST_COLLECTOR_INTEGRATION_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved",
+  "D02_PROPAGATION_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved",
+  "EV4_PROPAGATION_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved",
+  "TOOLING_IMMUTABILITY_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved",
+  "ENGINEERING_AUDIT": "PASS; prospective V4.2 methodology scope; historical failures preserved"
+}

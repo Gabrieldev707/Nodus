@@ -1,0 +1,24 @@
+PASS Fresh isolated Electron opens actual Nodus checkout
+PASS Restart idle opens the same durable project
+PASS Native Appearance changes save locally
+PASS Native Note saved through existing editor
+PASS Native deterministic Builder applies a durable Path
+PASS Restart Handoff preview and saved Builder draft opens the same durable project
+PASS completed: real executor Result
+PASS Native Notification Center mark-all-read
+PASS Restart completed Result, Files, Library, Path, History and Settings opens the same durable project
+PASS Durable lifecycle inventory matches after native restart
+PASS Restart History open opens the same durable project
+PASS History content/hash preserved when closed from History
+locator.click: Error: strict mode violation: getByRole('button', { name: 'Permission Center', exact: true }) resolved to 2 elements:
+    1) <button type="button" data-selected="false" class="navigation-row" title="Permission Center" aria-label="Permission Center">…</button> aka getByRole('button', { name: 'Permission Center', description: 'Permission Center' })
+    2) <button type="button" class="icon-button" aria-label="Permission Center">…</button> aka locator('header').filter({ hasText: 'Local project · Nodus — 2026-' }).getByLabel('Permission Center')
+
+Call log:
+  - waiting for getByRole('button', { name: 'Permission Center', exact: true })
+
+    at C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\e\harness\native-lifecycle.mjs:51:71 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Permission Center', exact: true })"
+  ]
+}

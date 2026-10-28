@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "name": "Restart uses a new actual native Electron process",
+      "status": "PASS",
+      "details": {
+        "before": 16068,
+        "after": 21784
+      }
+    },
+    {
+      "name": "Settings theme, fonts, density and PT-BR persist through restart",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Active session and Canvas geometry persist",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Source IDs, baseline hashes and selection persist",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Explicit local Conversation draft survives real app restart",
+      "status": "PASS",
+      "details": {}
+    },
+    {
+      "name": "Unsaved Note draft survives real app restart",
+      "status": "PASS",
+      "details": {}
+    }
+  ],
+  "status": "PASS",
+  "qualification": "Owned synthetic profile only. Provider cookies/auth were not qualified or claimed restored."
+}

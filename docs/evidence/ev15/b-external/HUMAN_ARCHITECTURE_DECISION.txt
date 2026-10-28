@@ -1,0 +1,492 @@
+NODUS — EV15-B
+HUMAN ARCHITECTURE DECISION
+EXTERNAL PROVIDER BROWSER + EXPLICIT CAPTURE
+
+Human decision:
+
+APPROVED ARCHITECTURE FOR NODUS 0.0.1:
+
+External system browser for authenticated provider use
++
+explicit local capture in Nodus.
+
+Do NOT require a non-Google provider login.
+
+Do NOT attempt to bypass Google OAuth embedded-agent restrictions.
+
+Do NOT transfer browser cookies into Electron.
+
+Do NOT modify user-agent to evade authentication restrictions.
+
+Do NOT use undocumented provider APIs.
+
+Do NOT introduce DOM scraping or hidden transcript harvesting.
+
+============================================================
+1. ARCHITECTURE DECISION
+============================================================
+
+For authenticated provider workflows:
+
+ChatGPT
+Claude
+Gemini
+
+Nodus must use the user's normal external browser where authentication is
+provider/browser-owned.
+
+The provider conversation itself remains outside Nodus.
+
+Nodus Conversation is responsible for:
+
+local provider association
+local draft/instruction state
+explicit captured excerpt/content
+Sources
+Handoff
+provider launch/navigation intent
+truthful capability/session status
+
+It must NOT pretend to own the authenticated remote conversation.
+
+============================================================
+2. PROVIDER ACTION
+============================================================
+
+Expose a clear action such as:
+
+Open in ChatGPT
+Open in Claude
+Open in Gemini
+
+Use the system/default browser unless product architecture has an already
+approved explicit browser preference.
+
+No credential handling by Nodus.
+
+============================================================
+3. STATE TRUTHFULNESS
+============================================================
+
+Do NOT use:
+
+PROVIDER_CONNECTED
+
+merely because an external browser was opened.
+
+Possible truthful state model:
+
+LOCAL_ONLY
+PROVIDER_EXTERNAL
+LOCAL_DRAFT
+CAPTURED_EXCERPT
+PROVIDER_UNAVAILABLE
+
+Remote authentication state is UNKNOWN unless officially observable.
+
+Remote session identity is:
+
+UNAVAILABLE
+
+unless an official supported mechanism exists.
+
+============================================================
+4. EXPLICIT CAPTURE
+============================================================
+
+Preserve and refine explicit capture.
+
+The user may intentionally bring provider content back into Nodus through:
+
+paste
+explicit selection/import where supported
+Capture excerpt
+Use as Source
+Add to Handoff
+
+No automatic transcript synchronization.
+
+No background reading of provider history.
+
+============================================================
+5. CONVERSATION FOCUS UX
+============================================================
+
+Conversation Focus should no longer look like provider configuration.
+
+Make content dominate.
+
+Recommended hierarchy:
+
+provider identity
+small capability/status area
+local captured conversation/context
+composer/local instruction where appropriate
+Open in Provider
+Capture / Source / Handoff actions
+
+Clearly distinguish:
+
+LOCAL CONTENT
+
+from:
+
+REMOTE PROVIDER
+
+============================================================
+6. CANVAS NODE
+============================================================
+
+Conversation Canvas node remains compact.
+
+Show:
+
+provider
+local/remote mode label
+last local capture/activity
+Source/Handoff indicators
+
+Do not imply remote unread messages or remote live status.
+
+============================================================
+7. ELECTRON PROVIDER WINDOW
+============================================================
+
+The experimental dedicated provider BrowserWindow may remain only if useful
+for anonymous/public compatibility or future research.
+
+It must NOT be presented as the authenticated production path for Google-auth
+users.
+
+Do not remove qualified evidence.
+
+Do not claim login support.
+
+If it is no longer needed for product UX, keep the implementation bounded or
+mark it diagnostic/future rather than expanding it.
+
+============================================================
+8. SESSION MODEL
+============================================================
+
+For EV15-B / Nodus 0.0.1:
+
+BROWSER_AUTH_SESSION =
+EXTERNAL_BROWSER_OWNED
+
+REMOTE_CONVERSATION_SESSION =
+PROVIDER_OWNED
+
+NODUS_CONVERSATION_STATE =
+LOCAL
+
+REMOTE_SESSION_ID =
+UNAVAILABLE unless officially supported
+
+NODUS restart must restore only what Nodus actually owns.
+
+Do not claim remote-session restoration.
+
+============================================================
+9. HANDOFF / SOURCES
+============================================================
+
+Explicit captured provider content must work with:
+
+Use as Source
+Add to Handoff
+
+Preserve deterministic provenance:
+
+provider
+capture timestamp
+capture method
+content hash
+project
+local Conversation node
+selection/range where applicable
+
+No exact token-count claims.
+
+============================================================
+10. EV15-C BOUNDARY
+============================================================
+
+This decision intentionally unlocks EV15-C.
+
+EV15-C may build:
+
+History / Conversation Archive
+immutable captured transcripts/excerpts
+Off / Ask / Always policy
+captured transcript Sources
+continuation context compilation
+
+EV15-C must NOT assume remote provider history access.
+
+============================================================
+11. FUTURE CAPABILITY
+============================================================
+
+Do not permanently prohibit richer integration.
+
+Document future capability as:
+
+OPTIONAL / NOT_REQUIRED_FOR_0.0.1
+
+A future official provider integration, supported browser extension, or other
+documented mechanism may add:
+
+remote session identity
+remote transcript capture
+remote continuation
+
+only after separate architecture/security review.
+
+Do not implement it now.
+
+============================================================
+12. UPDATE COMPATIBILITY MATRIX
+============================================================
+
+For ChatGPT / Claude / Gemini update capability matrix truthfully.
+
+Expected authenticated production path:
+
+EXTERNAL_BROWSER
+
+Embedded public page:
+
+SUPPORTED/PARTIAL according to existing evidence
+
+Embedded Google login:
+
+UNSUPPORTED for approved architecture
+
+Remote message send from Nodus:
+
+UNSUPPORTED
+
+Remote reply stream into Nodus:
+
+UNSUPPORTED
+
+Remote history synchronization:
+
+UNSUPPORTED
+
+Explicit local capture:
+
+SUPPORTED
+
+Sources/Handoff from explicit capture:
+
+SUPPORTED
+
+============================================================
+13. BOUNDED VALIDATION
+============================================================
+
+Validate:
+
+Open ChatGPT externally
+Open Claude externally
+Open Gemini externally
+
+local draft persistence
+
+explicit paste/capture
+
+Markdown/code fidelity
+
+Source creation
+
+Handoff creation
+
+Nodus restart
+
+Conversation Focus
+
+Canvas Conversation
+
+narrow layout
+
+keyboard navigation
+
+provider unavailable handling
+
+No provider login credentials should appear in evidence.
+
+============================================================
+14. TEST MATRIX
+============================================================
+
+Reclassify EV15-B cases according to the approved architecture.
+
+Tests that assumed embedded authenticated remote chat may become:
+
+NOT_APPLICABLE
+
+only if the architecture decision genuinely removes that requirement.
+
+Do NOT mark unexecuted supported workflows PASS.
+
+Run all remaining applicable B acceptance cases.
+
+============================================================
+15. FINDINGS
+============================================================
+
+Resolve:
+
+EV15-A-I001
+
+by replacing the false expectation of an embedded connected chat with the
+approved external-provider architecture.
+
+Resolve:
+
+EV15-A-I005
+
+by explicitly making authenticated session persistence external-browser-owned,
+not Electron-owned.
+
+Resolve:
+
+EV15-B-I001
+
+if all architecture/UX/test requirements for this bounded model pass.
+
+Do not waive findings silently.
+
+============================================================
+16. AUDITS
+============================================================
+
+Rerun:
+
+CONVERSATION_ARCHITECTURE_AUDIT
+PROVIDER_COMPATIBILITY_AUDIT
+AUTH_OWNERSHIP_AUDIT
+SESSION_PERSISTENCE_AUDIT
+BROWSER_ISOLATION_AUDIT
+CONVERSATION_UX_AUDIT
+ACCESSIBILITY_AUDIT
+SECURITY_AUDIT
+ENGINEERING_AUDIT
+GOVERNANCE_AUDIT
+REGRESSION_AUDIT
+
+Require:
+
+0 Critical
+0 Important
+
+within final EV15-B scope.
+
+============================================================
+17. VALIDATION
+============================================================
+
+Run relevant:
+
+unit
+integration
+E2E
+native product use
+typecheck
+lint
+build
+
+No EV14 benchmark.
+
+============================================================
+18. VERSIONING
+============================================================
+
+If EV15-B reaches PASS:
+
+commit bounded EV15-B implementation/evidence.
+
+Push normally.
+
+No force.
+
+============================================================
+19. STOP
+============================================================
+
+After EV15-B reaches PASS or another legitimate blocker:
+
+STOP.
+
+Do NOT begin EV15-C automatically.
+
+============================================================
+20. RETURN
+============================================================
+
+EV15_B_STATUS
+
+ARCHITECTURE_DECISION
+
+AUTHENTICATED_PROVIDER_PATH
+
+CHATGPT_PATH
+CLAUDE_PATH
+GEMINI_PATH
+
+EXTERNAL_BROWSER_STATUS
+
+EMBEDDED_PROVIDER_STATUS
+
+REMOTE_SEND_STATUS
+REMOTE_REPLY_STATUS
+REMOTE_HISTORY_STATUS
+REMOTE_SESSION_RESUME_STATUS
+
+LOCAL_CAPTURE_STATUS
+SOURCES_STATUS
+HANDOFF_STATUS
+
+CONVERSATION_CANVAS_STATUS
+CONVERSATION_FOCUS_STATUS
+
+SESSION_MODEL
+
+PROVIDER_COMPATIBILITY_MATRIX
+
+EV15_A_I001_DISPOSITION
+EV15_A_I005_DISPOSITION
+EV15_B_I001_DISPOSITION
+
+TESTS_RUN
+TESTS_PASS
+TESTS_FAIL
+TESTS_BLOCKED
+TESTS_NOT_APPLICABLE
+
+AUDITS
+
+CRITICAL_FINDINGS
+IMPORTANT_FINDINGS
+POLISH_FINDINGS
+
+TYPECHECK
+LINT
+BUILD
+
+COMMIT
+PUSH_RESULT
+
+BRANCH
+HEAD
+UPSTREAM
+AHEAD_BEHIND
+WORKTREE_STATUS
+
+RECOMMENDED_EV15_C_SCOPE
+
+STOP.
+
+Do not begin EV15-C.

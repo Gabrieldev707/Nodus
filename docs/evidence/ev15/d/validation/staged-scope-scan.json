@@ -1,0 +1,37 @@
+{
+  "secretScan": {
+    "status": "PASS",
+    "mode": "STAGED_BLOBS",
+    "files": 143,
+    "detections": [],
+    "limitation": "Pattern scan and scope review; private profiles/authentication databases excluded"
+  },
+  "productLint": {
+    "status": "PASS",
+    "files": 318,
+    "errors": 0
+  },
+  "preservation": {
+    "status": "PASS",
+    "paths": [
+      "docs/evidence/ev15/c",
+      "docs/evidence/post-ev15-c",
+      "apps/desktop/src/assets/providers",
+      "apps/desktop/src/providers",
+      "apps/desktop/electron/main/provider-service.ts",
+      "apps/desktop/electron/main/provider-ipc.ts",
+      "apps/desktop/electron/main/builder-remote-service.ts",
+      "apps/desktop/electron/main/builder-remote-storage.ts"
+    ]
+  },
+  "scope": {
+    "status": "PASS",
+    "outside": []
+  },
+  "native": {
+    "status": "PASS",
+    "checksA": 8,
+    "checksB": 14,
+    "checksSurface": 4
+  }
+}

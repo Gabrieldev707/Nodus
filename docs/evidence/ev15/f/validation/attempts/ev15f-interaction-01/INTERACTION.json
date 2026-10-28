@@ -1,0 +1,25 @@
+{
+  "status": "FAIL",
+  "checks": [],
+  "errors": [],
+  "accessibility": [
+    {
+      "label": "Canvas",
+      "missingNames": []
+    }
+  ],
+  "timings": [],
+  "resources": [
+    {
+      "label": "initial",
+      "contents": [
+        {
+          "id": 1,
+          "type": "window"
+        }
+      ],
+      "memory": 241733632
+    }
+  ],
+  "error": "Error: locator.focus: Error: strict mode violation: getByRole('button', { name: 'Commands', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" title=\"Commands\" data-selected=\"false\" aria-label=\"Commands\" class=\"navigation-row\">…</button> aka getByRole('button', { name: 'Commands', description: 'Commands' })\n    2) <button type=\"button\" class=\"icon-button\" aria-label=\"Commands\">…</button> aka locator('header').filter({ hasText: 'Local project · Nodus — 2026-' }).getByLabel('Commands')\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Commands', exact: true })\u001b[22m\n"
+}

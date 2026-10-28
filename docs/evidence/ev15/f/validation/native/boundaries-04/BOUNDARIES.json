@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "chatgpt genuine isolated offline load failure offers recovery",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "chatgpt Copy link is exact public destination",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Actual external browser launch never qualifies embedded authentication",
+      "status": "PASS",
+      "evidence": {
+        "provider": "chatgpt",
+        "status": "PROVIDER_EXTERNAL",
+        "authentication": "UNKNOWN",
+        "remoteSessionId": null
+      }
+    },
+    {
+      "name": "claude genuine isolated offline load failure offers recovery",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "claude Copy link is exact public destination",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "gemini genuine isolated offline load failure offers recovery",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "gemini Copy link is exact public destination",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "All three isolated provider WebContents are released without accumulation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native optional remote consent shows destination/model/purpose/included/excluded payload and Cancel",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Deterministic Builder completes after remote consent denied",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Synthetic test credential removed through visible revocation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Persistent DENY blocks real executor before dispatch",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "DENY persists through restart and visible revocation removes it",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "resources": [
+    {
+      "label": "initial",
+      "count": 1,
+      "memory": 267767808
+    },
+    {
+      "label": "chatgpt released",
+      "count": 1,
+      "memory": 275292160
+    },
+    {
+      "label": "claude released",
+      "count": 1,
+      "memory": 271499264
+    },
+    {
+      "label": "gemini released",
+      "count": 1,
+      "memory": 273678336
+    }
+  ],
+  "rendererErrors": [],
+  "remoteInference": "NOT_ATTEMPTED_CANCEL_ONLY_SYNTHETIC_CREDENTIAL",
+  "providerAuth": "OPEN_UNQUALIFIED"
+}

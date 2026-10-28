@@ -30,6 +30,7 @@ export class PermissionRuleRepository {
   }
 
   remove(id: string): boolean { return this.db.delete(permissionRules).where(eq(permissionRules.id, id)).run().changes > 0 }
+  expireSessionRules(): number { return Number(this.db.delete(permissionRules).where(eq(permissionRules.scope, 'SESSION')).run().changes) }
 }
 
 type StoredRequest = typeof permissionRequests.$inferSelect

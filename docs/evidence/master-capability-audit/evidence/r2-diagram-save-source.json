@@ -1,0 +1,109 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "37baf8997c782b50c8b82483f1400757ba1506df8d1fe17565ecf0a30d33c3c9",
+  "status": "FAIL_OBSERVATION",
+  "error": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.diagram-focus > details pre') to be visible\u001b[22m\n\u001b[2m    33 × locator resolved to hidden <pre>NODUS_DIAGRAM_V2↵format=2↵title=\"Context flow\"↵el…</pre>\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T05:41:22.698Z",
+      "op": "click",
+      "selector": ".diagram-focus__header button:text-is(\"Salvar diagrama\")",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:41:22.998Z",
+      "op": "assertContains",
+      "selector": ".diagram-focus__header",
+      "text": "Salvo localmente",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:41:23.116Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-element-count",
+      "value": "3",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:41:23.210Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-relationship-count",
+      "value": "1",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:41:23.675Z",
+      "op": "screenshot",
+      "name": "60-r2-diagram-shapes-resize-relationship",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T05:41:23.878Z",
+      "op": "click",
+      "selector": ".diagram-focus__header button:text-is(\"Selecionar diagrama salvo como fonte\")",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    }
+  ]
+}

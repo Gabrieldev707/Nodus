@@ -1,0 +1,68 @@
+{
+  "status": "FAILED",
+  "checks": [
+    {
+      "name": "Fresh isolated Electron opens actual Nodus checkout",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart idle opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Appearance changes save locally",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Note saved through existing editor",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native deterministic Builder applies a durable Path",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart Handoff preview and saved Builder draft opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "completed: real executor Result",
+      "status": "PASS",
+      "evidence": "COMPLETED"
+    },
+    {
+      "name": "Native Notification Center mark-all-read",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart completed Result, Files, Library, Path, History and Settings opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Durable lifecycle inventory matches after native restart",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart History open opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "History content/hash preserved when closed from History",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "crashes": [],
+  "rendererErrors": [],
+  "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Permission Center', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\" data-selected=\"false\" class=\"navigation-row\" title=\"Permission Center\" aria-label=\"Permission Center\">…</button> aka getByRole('button', { name: 'Permission Center', description: 'Permission Center' })\n    2) <button type=\"button\" class=\"icon-button\" aria-label=\"Permission Center\">…</button> aka locator('header').filter({ hasText: 'Local project · Nodus — 2026-' }).getByLabel('Permission Center')\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Permission Center', exact: true })\u001b[22m\n"
+}

@@ -1,0 +1,495 @@
+{
+  "at": "2026-10-08T03:29:46.468Z",
+  "baseline": "4278375ed1bad0c89629153693f44830d8d36cf0",
+  "selectedFiles": 114,
+  "secretScan": {
+    "status": "PASS",
+    "matches": [],
+    "scope": "Selected changed production/tests and sanitized audit publication only; high-confidence patterns, not all historical repo/local profiles"
+  },
+  "utf8": {
+    "status": "PASS",
+    "invalidUTF8": []
+  },
+  "publicationPrivacy": {
+    "status": "PASS",
+    "forbidden": [],
+    "excluded": "Local PNGs/full DOM/history, fixtures, credentials, profiles, installers and 50 preexisting untracked EV14 files"
+  },
+  "freeze": {
+    "status": "PRESERVED",
+    "files": 498,
+    "mismatches": []
+  },
+  "evidenceReferences": {
+    "status": "PASS",
+    "missing": []
+  },
+  "preexistingEV14": 50,
+  "diffCheck": "PASS",
+  "hashes": [
+    {
+      "path": "apps/desktop/electron/main/index.ts",
+      "sha256": "d96ee5ce7fc999b886f52e2bda221cec63b6859731a989a92e598e28d0ecf641"
+    },
+    {
+      "path": "apps/desktop/src/canvas/CanvasInspector.tsx",
+      "sha256": "54a825b5c41340d03a423eaab5291747f5a79459db7639cba20d3255edf2d361"
+    },
+    {
+      "path": "apps/desktop/src/canvas/NodeVisualSurface.tsx",
+      "sha256": "709be0a06da07ba9b2642c642edd2e59a647ea5425b1c805d83da64aa638d223"
+    },
+    {
+      "path": "apps/desktop/src/canvas/NodusNode.tsx",
+      "sha256": "a3c2c603809ca07afac028b9fdf9f7633c0f8139e6416754169089c48e7addbd"
+    },
+    {
+      "path": "apps/desktop/src/context/ContextHandoff.tsx",
+      "sha256": "464b0b486e4c002bfb3a0a7bcb77362aeb19144383ea0e1848e2bfae57ad211f"
+    },
+    {
+      "path": "apps/desktop/src/context/ContextInspector.tsx",
+      "sha256": "4e8618a053d81496be3cc763b0fa25f61d9edb8f7a491609b28ba6ebbf7d1f4e"
+    },
+    {
+      "path": "apps/desktop/src/diagram/DiagramEditor.tsx",
+      "sha256": "978d6879b101ee8922f4185e520be8da073f1ecb4f9ff8a14c98bae393109b43"
+    },
+    {
+      "path": "apps/desktop/src/diagram/diagram.css",
+      "sha256": "7bd5bb737e464220dfcd73b49a498414445e30fdee2464379ac7e4f0b44ca5cc"
+    },
+    {
+      "path": "apps/desktop/src/i18n/en.json",
+      "sha256": "42f0df062c26b17ebb1c7adee8e3703bdb6b608fa7ca1c27e1d4ec8fb70c49aa"
+    },
+    {
+      "path": "apps/desktop/src/i18n/i18n.test.ts",
+      "sha256": "dfdc7bb71639ee9f1bc5c6ee570d48a05753dcf53c756c1d26c603ef36d52856"
+    },
+    {
+      "path": "apps/desktop/src/i18n/pt-BR.json",
+      "sha256": "406a8c586ef1bed1db43ca99ebc4853c26b995cc6355409047c12397ec47687f"
+    },
+    {
+      "path": "apps/desktop/src/library/BuilderRemoteControls.tsx",
+      "sha256": "3a176c5c5b8387c7c2f381e3f54ccc58d6963ed44e4299f2de1462eb36d67663"
+    },
+    {
+      "path": "apps/desktop/src/library/ConnectionsView.tsx",
+      "sha256": "70a8e1061c7455ae0f160669f622cbfba169b42f180dcca573c019717abcf6fd"
+    },
+    {
+      "path": "apps/desktop/src/library/PathControls.tsx",
+      "sha256": "6f53bbc73ef0d35cd9ea20f610f2369182fc31bd1907fc943f25133d7a4c841c"
+    },
+    {
+      "path": "apps/desktop/src/spatial/FocusMode.tsx",
+      "sha256": "57866ef0d512111f502700367aff66fd1aebbf4355bd3cf72966ea4796fbdd1c"
+    },
+    {
+      "path": "apps/desktop/src/spatial/FocusSurfaceNavigator.tsx",
+      "sha256": "d4fb309f886eb4578635cfdafd0d64a286b82a4d620329454b621eb874ef2f80"
+    },
+    {
+      "path": "apps/desktop/src/spatial/QuickLook.tsx",
+      "sha256": "75ca43a7f50be885a6f678e04cc002feab0f28381c0b9ac043271bf6b305484a"
+    },
+    {
+      "path": "packages/domain/src/builder-intelligence.ts",
+      "sha256": "ae4bb6db4fa7e7cc70da50691f2534874d73256cf2d6a9a01677ad12e8756ec0"
+    },
+    {
+      "path": "packages/terminal-runtime/src/process-manager.test.ts",
+      "sha256": "ce02e95d6114f4e590f7d593781d6310c0503080e21e4837cf64e0dcbd71de1b"
+    },
+    {
+      "path": "packages/terminal-runtime/src/process-manager.ts",
+      "sha256": "a754c819a9e91dfad8ede0aebce0324223e9edc0ea726bbc446b6fa1c511cecb"
+    },
+    {
+      "path": "apps/desktop/electron/main/terminal-output-recovery.test.ts",
+      "sha256": "f76a8f917fcfce8b738e7fb9688e6644e6500304709789f9f0cd00d17badb9e6"
+    },
+    {
+      "path": "apps/desktop/electron/main/terminal-output-recovery.ts",
+      "sha256": "e151e1d02500c223df980988c11a5f3e0f72f76f91c3dfddb3f99f77185f0cc0"
+    },
+    {
+      "path": "apps/desktop/src/canvas/conversation-events.test.ts",
+      "sha256": "d6f31c48132bae2ab727a5f87aae384737a011b7550510fbf7f73f1643c3eab7"
+    },
+    {
+      "path": "apps/desktop/src/canvas/conversation-events.ts",
+      "sha256": "009bf3463d043353924210a5c619b27e29840ed4df44c58b0aa4d00b4c041961"
+    },
+    {
+      "path": "apps/desktop/src/diagram/label-layout.test.ts",
+      "sha256": "c35a12449e90d0fec89579ad1bebd91b89cedd23a8deb1f946d0ac77c5c22abe"
+    },
+    {
+      "path": "apps/desktop/src/diagram/label-layout.ts",
+      "sha256": "168c3924d6ff08f3e3ec1e953fae162b9d6f1803bfbc1f528da5fba59f7e53f6"
+    },
+    {
+      "path": "apps/desktop/src/i18n/built-in-titles.test.ts",
+      "sha256": "2b291a5f5484e9b5629231aa095e70fec4f593d3d2425b2b32dad648dcc21b29"
+    },
+    {
+      "path": "apps/desktop/src/i18n/built-in-titles.ts",
+      "sha256": "0d19b8c77dc4f6867f7bc433c872e5d457e25ec24bca7ef62456e78bde2e91dd"
+    },
+    {
+      "path": "apps/desktop/src/library/ConnectionsView.test.tsx",
+      "sha256": "22d7e6a91f548d152094ac4c6e9b1a611d34673261079bccca9ffc5008cb4db1"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/ACTUALLY_MISSING.md",
+      "sha256": "cff5e4bd0ddab041b3b03483199696edd95f252656f14ad69c6071b1ac84c6b9"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/AUDIT_STATUS.json",
+      "sha256": "52acdc20f00509ec290153ebe07a439a8f8bc4d3108bf8036ccce6a3d10dd748"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/BLOCKED_CAPABILITIES.md",
+      "sha256": "fc85ad56107771df8026846e491ed7fa86aa2c547b219752c81e2692b2517e2d"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/CONSOLIDATED_USER_ACTION_TRACE.json",
+      "sha256": "126b3c7c4f7e715ef987a2f519ad6d849bc8a03928913cd685cc9c1c31a46d79"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/EVIDENCE_INDEX.json",
+      "sha256": "a30703f19bba862444a7d47ecd8a71ae328cb11797ae18f24de183630c356853"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/INVENTORY_NOTES.md",
+      "sha256": "50f8f429d0e24b77f9e80a2654b7425701d22a4d42eb6920a9b92d9de4fb1546"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/ISSUES.md",
+      "sha256": "28dabb9453b3f319517cf400f10d3572973e2be7f964093bbd85fe8873ffdf81"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/MASTER_CAPABILITY_MATRIX.json",
+      "sha256": "2f6915ef8e93de43a41aa8661c16575cb2a42e7566e2dae4d2c2b4d7c061db85"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/MASTER_CAPABILITY_MATRIX.md",
+      "sha256": "f24f166dc820bd4bc852a35faf9f5e96637c2153d28ba26c59e22b42fe2a2b8c"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/METRICS.json",
+      "sha256": "a4c38343e074360fb52e658610a769e1ab1b262e60c88f92ce132eb5548fa08a"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/NEEDS_VALIDATION.md",
+      "sha256": "8f850e37be577bd84e82bdb05aa36dc65deaebf71148d1a35a65c6abcb3e976e"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/PROVEN_CAPABILITIES.md",
+      "sha256": "b9f4cd86d8d08aa32f43c8eee6e70f6b8b2350095b119c41980b871589a5173f"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/REPORT.md",
+      "sha256": "acd2a978bff0f69fe4996cd4c80df433e8461031eddae94151109fc0e88af45c"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/BLUEPRINT_STRUCTURAL_MATRIX.json",
+      "sha256": "289735264bc44c1393e55daeb3365e04afce1b27853280a97d89f48cdaa41db6"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/CLOSURE_PRODUCT_REGRESSION.json",
+      "sha256": "3df4a476c70980cd92c7a9a14d54e5b6f9973107c1f92f275c0a9866edc76d2c"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/CONNECTION_INVENTORY.md",
+      "sha256": "5c6f0e0d6741528d55de4fb137ea8eb6c91a58592080d136366e358455eafa9c"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/FINAL_PRODUCT_REGRESSION.json",
+      "sha256": "b6b4dbec1bb9228aad763aef77c533be4168631904f422346fc05a21ce1bc67f"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/FRESH_PROFILE_DOGFOOD.json",
+      "sha256": "28f5a84951163642de1fe9ff60e9c0473d09fd6e9a9ddfad246e295f20ec9a08"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/HEADED_CASE_INDEX.json",
+      "sha256": "068ed57e0f9337af28935e193c90d9d567a92571c232b146dbe51295628ae298"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/INVENTORY_TESTS.json",
+      "sha256": "8b2807b5bec8e095e828b5435b80e560e208eb0fee7070dd13d5130b45a3f761"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/NATIVE_NODES.json",
+      "sha256": "400c39f9b7e6465a7c49e9f69607e77658639516078cb363e37685c90b1f9608"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/PTY_FIRST_SESSION.json",
+      "sha256": "7851e1371ef93613add0f5d04893c60824fe9dcb805fcc6a5829256e87ee2711"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/REGRESSION_SUMMARY.json",
+      "sha256": "365a22f85de2dee1db9e6fb558091a2df6a629a98cf029968585fb6efa77a7b3"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/SECOND_INSTANCE_NATIVE.json",
+      "sha256": "8bdd5b8a03981e876c8402ffc94380ce91cfbff352596e0b85578e493d5a1389"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/SHUTDOWN_AFTER_AND_ROUNDTRIP.json",
+      "sha256": "7e6175cee2b06cab3792dcfe14a3d059b3d2432731c81c8ea8f990abf0498ec9"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/SHUTDOWN_REPRO_BEFORE.json",
+      "sha256": "0a66601209a78d78b37dd79f2a83dc3707e2e64299ea864fdec98c32a90b8d0f"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/SOURCE_CHECKS_INTERMEDIATE.json",
+      "sha256": "e659092b05eea2a197a70af5919289bddea8ecf7d9af199fa13c06d88a4e6e61"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/TERMINAL_DENY_ERROR_AFTER.json",
+      "sha256": "0b45731b28e3d338c022e2b3bb68a87310fe9e40e07410de54a906348a4c3b7a"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/TERMINAL_DENY_ERROR_BEFORE.json",
+      "sha256": "bc55ccabb81c195001d200ba72be750d0e5c1c7e962226e98c63578b353b34a1"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/TITLE_AND_RECOVERY_FINAL.json",
+      "sha256": "0cf67d0705f4bf7dc7d6dca325b020cb70ccb897ea0f71e07db22ed97bf1db37"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/browser-local.json",
+      "sha256": "e6716c2db10a686b45b2ff85a7e12e7650e0ee0a14e939e50d318e8eb2054f02"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/builder-required-six-resume.json",
+      "sha256": "6ee1ca421b69379e4b0ed5a0a671f8ee0f03de45e2aa453f0d7d64af56f527cc"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/builder-required-six.json",
+      "sha256": "f00d8cb5f1cc26dbbd6c8949ece3c4220047102ff4071f24722b722beff68c76"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/builder-six-ideas-dom.json",
+      "sha256": "4a6ceefbea819a019b00c0696424d48ac75681fc189716444afd3f7f9b562017"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/closure-restart.json",
+      "sha256": "cc82eeb0b7ed8ac317ffb2a8218e95e1ed3943c7e771f3a5e8380fff6f835240"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/conversation-failure-cancel.json",
+      "sha256": "e5880043ba0edb8bb84880c9eccade5db94123fd986414733d269d090f4110db"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/conversation-history-local-retry.json",
+      "sha256": "a58e3edf8ffcfc066d772ffdccf1a96af450d3008ea3f3cf90bfc18dac2cdf4f"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/conversation-order-restart.json",
+      "sha256": "958e8be6e9a1e499802011df99dc0b40266db9f170ba4557fdee4b25388fc305"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/conversation-owned-stop.json",
+      "sha256": "a4f1da59f612e654a615f8e449fa660eadd38bafa5c27f28ec3877f719630b27"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/conversation-second-loop-review.json",
+      "sha256": "3355d03c4522bc4ba09e7fdcfa759664d267bdcc7342d876c4552a895e73e7bb"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/diagram-long-label.json",
+      "sha256": "190a545a75f3d0fbbf17315a029f9a733668ba99e2cad1396dfcd9d274ece575"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/diagram-note-restart.json",
+      "sha256": "de422e3b50e24f6aec90627ff4a258968dc98f57f00619a357694ba0de2bba2c"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/files-empty-scope-retry.json",
+      "sha256": "a11cf7ffcf4f6cb6be0c048b7394fe5a44cdca28d826ccb8fc9c3c3c2907842a"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/files-extended-read.json",
+      "sha256": "79284c1160efceb8a08c86bfdc79c2ada00aefaa69cef73f3930bfbf4540f856"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/files-focus.json",
+      "sha256": "97cce8e4a70ac75d56ca73422fd7e483b4de5f52ed2c6ce4c96c3396f6eb073a"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/files-read.json",
+      "sha256": "ec8bf3a23db306389d70c61b6edd78f25d8af2570593d3ca845f3980f0f48901"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/files-scope-final.json",
+      "sha256": "470bbccce4a405f6a4fe21b4e77d23a3ef021debd11ed7e8225fb4e3960c28b2"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/git-usage-local-wait.json",
+      "sha256": "9158aef2ad20fe60670f6d10aca86a2c9323a6c50b834c12b7ab3698da409f76"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/handoff-capture-run.json",
+      "sha256": "d0acdc1556cceb8679aea02454b031014ef8e803da5391cce3225eaabc5d0d1b"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/handoff-preview.json",
+      "sha256": "eb0c272f62d87a2349c71a83b8eb37036f8f07512b59db39e02a9c621500e904"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/history-final.json",
+      "sha256": "2c2fa3bb46602a776cafb98e62fff2ab9e6a14d21c6e00a037bea9315dcc003c"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/history-handoff-continuation.json",
+      "sha256": "6721e505a42ae6185659910c11d6a1bbe499bf5f886c9014666e1ce0ca5728d2"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/history-policy-roundtrip.json",
+      "sha256": "01869a17d91046c8e1c19ed829fcced152e680c3a0cf5b202662586c80b7dcda"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/library-all-previews.json",
+      "sha256": "f69da03561ba73637f0eef61a5d6cf4aad63ffd1a6fc029af170ca4b3f1fe066"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/library-version-builder.json",
+      "sha256": "cfbfd4af492f0a172fb69a87fedefad51f1298c724a597a2285a4316455bac2c"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/narrow-motion-profile-restart.json",
+      "sha256": "0879f3111752bfe6978a7e1b58419181834f89ef5e341cc860151c1d768a96f9"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/narrow-settings-profile-owned.json",
+      "sha256": "30928295a0b5704fa67602f988c294640319f01fa897a1961add61bb92ecd99a"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/note-save.json",
+      "sha256": "5f5da29acf537efb92850c3709fd988a0acce787697c19282f7d3ea83e04740e"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/notification-destination-settings.json",
+      "sha256": "4bd051a5cd67fffca48a46e970dd71c1b570ca3da1d75bdd8fe65a103897f7ec"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/notification-preferences-builder.json",
+      "sha256": "ddae9f240750ea05c833217fe4e71bec98acb821c32a9c8bc2e68d201b423cb0"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/notifications-read-all.json",
+      "sha256": "c21df73af676aa7fde7cb399d0526ff6d127221b009a480fc89c988d646e268c"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/permission-deny-terminal.json",
+      "sha256": "f21b1ddbc6543d701c4ac306914c7d3b55b026b4dbaf0b7c7c5a42cd60fe5e70"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/permission-revoke-retry.json",
+      "sha256": "b673e9c1cbf787e64ca4a9e6d53834c8d9100bbe9fd88f19a4e4f7b944dcd1b6"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/result-log-open.json",
+      "sha256": "0c2769fa1d864d755f3503f472d0396c1a79e18684202737316a7d2982faf0c9"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/result-return.json",
+      "sha256": "3d5566c7d6250f127ea0ac283b7f3214d3cf3d47662bc235664a15f1d86c3e28"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/run-result.json",
+      "sha256": "00acc987b53a2a4f8437245cd4c339d731982f6b5f7383535c89dde20fee5c80"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/run-start.json",
+      "sha256": "8e9de0e815fc2d2d352f1e11b4c5873ff2e0dbc9d0bc5a0720e2e2489f46cfb0"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/settings-profile-permissions.json",
+      "sha256": "6a1a46bb26ea8fb0ab3d8216b8e3f9e73e60471778cedd2efe7b644a8c1677e9"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/terminal-capacity-after.json",
+      "sha256": "130c01673f6ed84d172fe01d4c22058fc3272da9713468de11d3c2daad6da2c5"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/terminal-capacity.json",
+      "sha256": "4ed88dca2356d33afcab65234df07325715d4a65690901fc7bacaa4160ee3358"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/terminal-deny-feedback-after.json",
+      "sha256": "b4570e703cc21b70451ab72f46427f62917e9e3affcde54546dede35b42607ea"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/terminal-five.json",
+      "sha256": "7dc5eb43b3268ec6cf7eecd0c6fab4f2034b73a1f5b8636a7af9926378b748fb"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/terminal-isolation.json",
+      "sha256": "41e48208b0c99d37ff8951bfe0f2ac40c4fa417c6120bdfb4e59091834e6909f"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/terminal-recovered-scroll.json",
+      "sha256": "af1d5f7583c5ca8f61e599127646f4eaeabd04d38109b712ab4e44a9e3860328"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/evidence/themes-languages-connections.json",
+      "sha256": "4ac742ace46b61b1cb83a5a7e97e98e8726572457156b99bb80790cf91e9c1e0"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/screenshots/03-six-primitives-undo-redo.png.receipt.json",
+      "sha256": "013c768ce972143848c6e507810e851192e11e7280fdc0514bd5dc908f9f3a5f"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/screenshots/13-diagram-diamond-long-label.png.receipt.json",
+      "sha256": "9d879035e98c704bf41eb86aa2ed00fff1cab8f37274e2fcf2e29ef281d111ff"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/screenshots/21-diagram-label-contained.png.receipt.json",
+      "sha256": "f71bf84806d9b1a4a1b5673bb034a59d050a715bc44a10111c15173ce0e4763f"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/screenshots/35-conversation-result-order-after-restart.png.receipt.json",
+      "sha256": "abdddacce5bbc18b91a45172da97797ab9637386a430a796c67b13c808f39ecd"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/screenshots/36-conversation-narrow-reduced-motion.png.receipt.json",
+      "sha256": "d3f2387270c502e9037f7dc45d988f7454989aad5a6705353d009a2bc1e6d2b0"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/screenshots/37-settings-narrow-reduced-motion.png.receipt.json",
+      "sha256": "9b66273598fb12d04ca9668a6ed3a01059ff2ec944bf532dd6bd3539bcf26267"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/screenshots/38-github-local-truth.png.receipt.json",
+      "sha256": "40b737470740e8708e6b2f14d3e737e2988f33883134e43fd5a1ae63e51db357"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/validation/CONVERSATION_ORDER_FINAL.json",
+      "sha256": "8f6be6b5ad564a31e3675f72106cb5c5cc06c5d2c879bbb1fd33a30e11d1e337"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/validation/LINT.json",
+      "sha256": "d87cbe7d498f2b796012fb4e75c19761d93af9a291213dad40821d024b0ac45a"
+    },
+    {
+      "path": "docs/evidence/master-capability-audit/validation/package.log",
+      "sha256": "90df43eeedda34280c819a99a41ef8a02ae69b46d8217596aebb34fd898a4e44"
+    }
+  ],
+  "sourceFixesCommit": "bfe1447e86e95d7ab26224837474fc10857e98ef",
+  "scopeNote": "Evidence metadata/report finalization after source commit does not alter production code or EV14. High-confidence secret guard rerun on every selected documentation file before staging.",
+  "documentationScan": {
+    "status": "PASS",
+    "files": 86,
+    "matches": 0
+  }
+}

@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';import {_electron as electron} from 'file:///<REPOSITORY>/apps/desktop/node_modules/playwright/index.mjs';
+const thread='<VALIDATION_WORKSPACE>';const root=thread+'/work/ev15-b-native-03';
+const env={...process.env,VITE_DEV_SERVER_URL:'',NODUS_CANVAS_FIXTURE:'1',NODUS_DATA_PATH:root+'/nodus.sqlite',NODUS_SMOKE_TEST:'',PATH:'C:/Program Files/Git/cmd;'+process.env.PATH};delete env.ELECTRON_RUN_AS_NODE;
+const app=await electron.launch({executablePath:'<REPOSITORY>/apps/desktop/node_modules/electron/dist/electron.exe',args:[thread+'/work/ev15-b-build/desktop','--user-data-dir=<OS_APPDATA_FRESH_VALIDATION_PROFILE>'],cwd:root+'/workspace',env,timeout:60000});
+const page=await app.firstWindow();await page.locator('.canvas-node').first().waitFor();await page.locator('.canvas-node[data-node-type="conversation"] .canvas-node__header').click();await page.getByRole('button',{name:'Focus',exact:true}).click();
+const focus=page.getByRole('dialog',{name:'Conversation Focus Mode',exact:true});await focus.waitFor();await focus.getByLabel('Provider page',{exact:true}).selectOption('chatgpt');
+await focus.getByRole('button',{name:'Open ChatGPT page',exact:true}).click();
+await page.waitForFunction(async()=>['PAGE_OPEN','UNAVAILABLE'].includes((await window.nodus.conversation.providerSnapshot('chatgpt')).status));
+await fs.writeFile(root+'/human-auth-ready.json',JSON.stringify({status:'NEEDS_HUMAN_AUTH',provider:'chatgpt',profileLocation:'OS_LOCAL_APPDATA',noSecretsRequested:true,source:'Actual Nodus Conversation Focus IPC'})+'\n');
+console.log('HUMAN_AUTH_READY: real ChatGPT provider window; auth UNKNOWN; no login attempted');
+while(true){try{await fs.access(root+'/stop');break;}catch{}await new Promise(r=>setTimeout(r,1000));}
+await app.close();

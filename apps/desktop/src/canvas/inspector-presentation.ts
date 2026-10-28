@@ -33,3 +33,9 @@ export function inspectorPresentation(workspaceWidth: number, requestedWidth: nu
   }
   return { mode: 'COMPACT', width: workspace, reservesCanvas: false, minWidth: workspace, maxWidth: workspace }
 }
+
+/** Current explicit selection takes precedence over a remembered Inspector. */
+export function inspectorTarget(selectedIds: readonly string[], lastId: string | null, validIds: readonly string[]): string | null {
+  const valid = new Set(validIds)
+  return selectedIds.find(id => valid.has(id)) ?? (lastId && valid.has(lastId) ? lastId : null)
+}

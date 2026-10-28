@@ -70,7 +70,7 @@ describe('structured Run presentation', () => {
     }))
   })
 
-  it('does not let result-navigation actions compete with failure recovery', () => {
+  it('keeps observed files and result continuation available after failure', () => {
     const detail = {
       run: { id: 'run', projectId: 'project', terminalSessionId: 'terminal', handoffId: 'handoff', adapterId: 'codex', status: 'FAILED', startedAt: now, completedAt: now, exitCode: 1, logPath: 'terminal.log', metadata: {}, executionConfig: null, createdAt: now, updatedAt: now },
       result: { id: 'result', runId: 'run', status: 'FAILED', changedFiles: ['src/app.ts'], diffArtifact: 'diff.patch', testResults: null, durationMs: 1250, exitCode: 1, sourcesConsulted: [], artifacts: [], createdAt: now },
@@ -78,16 +78,16 @@ describe('structured Run presentation', () => {
       actions: { viewDiff: true, viewLog: true, openTerminal: true, openFiles: true, continueInConversation: true },
     } satisfies StructuredRunDetail
 
-    expect(runPresentation(detail).actions).toEqual(['OPEN_TERMINAL', 'VIEW_LOG'])
+    expect(runPresentation(detail).actions).toEqual(['VIEW_DIFF', 'OPEN_FILES', 'OPEN_TERMINAL', 'VIEW_LOG', 'CONTINUE_IN_CONVERSATION'])
   })
 
   it.each([
     { status: 'RUNNING', exitCode: null, result: null, metadata: {}, headline: 'Codex running', reason: null, metric: 'Running · 10.0 s', failureKind: null },
     { status: 'COMPLETED', exitCode: 0, result: { status: 'COMPLETED', exitCode: 0, changedFiles: ['src/app.ts'], durationMs: 1250 }, metadata: {}, headline: 'Codex finished', reason: null, metric: '1.3 s · 1 file changed', failureKind: null },
-    { status: 'FAILED', exitCode: 7, result: { status: 'FAILED', exitCode: 7, changedFiles: [], durationMs: 2500 }, metadata: {}, headline: 'Codex failed', reason: 'Process exited with code 7', metric: '2.5 s · 0 files changed', failureKind: 'EXIT_CODE' },
-    { status: 'FAILED', exitCode: null, result: { status: 'FAILED', exitCode: null, changedFiles: [], durationMs: 2500 }, metadata: {}, headline: 'Codex failed', reason: 'Execution failed', metric: '2.5 s · 0 files changed', failureKind: 'UNKNOWN' },
-    { status: 'FAILED', exitCode: null, result: { status: 'FAILED', exitCode: null, changedFiles: [], durationMs: 2500 }, metadata: { failureReason: 'Adapter timed out after 60 seconds' }, headline: 'Codex failed', reason: 'Adapter timed out after 60 seconds', metric: '2.5 s · 0 files changed', failureKind: 'DETERMINISTIC' },
-    { status: 'INTERRUPTED', exitCode: null, result: { status: 'INTERRUPTED', exitCode: null, changedFiles: [], durationMs: 500 }, metadata: {}, headline: 'Codex interrupted', reason: 'Execution interrupted', metric: '0.5 s · 0 files changed', failureKind: 'INTERRUPTED' },
+    { status: 'FAILED', exitCode: 7, result: { status: 'FAILED', exitCode: 7, changedFiles: [], durationMs: 2500 }, metadata: {}, headline: 'Codex failed', reason: 'Process exited with code 7', metric: '2.5 s · File changes not observed; inspect the project files', failureKind: 'EXIT_CODE' },
+    { status: 'FAILED', exitCode: null, result: { status: 'FAILED', exitCode: null, changedFiles: [], durationMs: 2500 }, metadata: {}, headline: 'Codex failed', reason: 'Execution failed', metric: '2.5 s · File changes not observed; inspect the project files', failureKind: 'UNKNOWN' },
+    { status: 'FAILED', exitCode: null, result: { status: 'FAILED', exitCode: null, changedFiles: [], durationMs: 2500 }, metadata: { failureReason: 'Adapter timed out after 60 seconds' }, headline: 'Codex failed', reason: 'Adapter timed out after 60 seconds', metric: '2.5 s · File changes not observed; inspect the project files', failureKind: 'DETERMINISTIC' },
+    { status: 'INTERRUPTED', exitCode: null, result: { status: 'INTERRUPTED', exitCode: null, changedFiles: [], durationMs: 500 }, metadata: {}, headline: 'Codex interrupted', reason: 'Execution interrupted', metric: '0.5 s · File changes not observed; inspect the project files', failureKind: 'INTERRUPTED' },
   ] as const)('derives primary hierarchy for $status without fabricating a reason', fixture => {
     const base = {
       run: { id: 'run', projectId: 'project', terminalSessionId: 'terminal', handoffId: 'handoff', adapterId: 'codex', status: fixture.status, startedAt: now, completedAt: fixture.status === 'RUNNING' ? null : now, exitCode: fixture.exitCode, logPath: 'terminal.log', metadata: fixture.metadata, executionConfig: null, createdAt: now, updatedAt: now },
@@ -99,5 +99,21 @@ describe('structured Run presentation', () => {
     expect(runPresentation(base, Date.parse(now) + 10_000)).toEqual(expect.objectContaining({
       headline: fixture.headline, reason: fixture.reason, metric: fixture.metric, failureKind: fixture.failureKind,
     }))
+  })
+
+  it.each([
+    [{ terminationReason: 'TIMEOUT', failureReason: 'Execution timed out; adapter was stopped' }, 'TIMEOUT'],
+    [{ failureReason: 'Execution timed out; adapter was stopped' }, 'TIMEOUT'],
+    [{ failureReason: 'Upstream connection timed out' }, 'FAILED'],
+  ] as const)('distinguishes execution deadlines from provider failures without changing stored status', (metadata, displayStatus) => {
+    const detail = {
+      run: { id: 'r', projectId: 'p', terminalSessionId: 't', handoffId: null, adapterId: 'codex', status: 'FAILED', startedAt: now, completedAt: now, exitCode: null, logPath: 'run.log', metadata, executionConfig: null, createdAt: now, updatedAt: now },
+      result: { id: 'result', runId: 'r', status: 'FAILED', changedFiles: ['existing.txt'], diffArtifact: null, testResults: null, durationMs: 600000, exitCode: null, sourcesConsulted: [], artifacts: [], createdAt: now },
+      profileName: null, executorLabel: 'Codex', context: null, actions: { viewDiff: false, viewLog: true, openTerminal: false, openFiles: true, continueInConversation: true },
+    } satisfies StructuredRunDetail
+    expect(runPresentation(detail).status).toBe(displayStatus)
+    expect(runPresentation(detail).reason).toBe(metadata.failureReason)
+    expect(runPresentation(detail).actions).toEqual(['OPEN_FILES', 'VIEW_LOG', 'CONTINUE_IN_CONVERSATION'])
+    expect(detail.run.status).toBe('FAILED')
   })
 })

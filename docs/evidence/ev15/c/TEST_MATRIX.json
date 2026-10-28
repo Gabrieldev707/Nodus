@@ -1,0 +1,1247 @@
+{
+  "schema": "EV15-C-MATRIX-1",
+  "date": "2026-10-04",
+  "baseline": "de7ba961ae4ae4b9674c213bea75ae9f590c88ba",
+  "originalMatrix": "../EV15_TEST_MATRIX.json",
+  "originalTotal": 217,
+  "selected": 18,
+  "run": 15,
+  "pass": 15,
+  "fail": 0,
+  "blocked": 0,
+  "notApplicable": 3,
+  "notRun": 0,
+  "selectionRule": "15 original HIS cases; 3 narrow migration/recovery/scale additions. Original 217-case plan preserved. CLI cases not executed in C.",
+  "tests": [
+    {
+      "id": "EV15-HIS-001",
+      "workstream": "HIS",
+      "action": "History empty/search/open transcript",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Native empty view, literal search, open, project/source/provider/pinned filters and bounded chronological pages. Unit tests additionally isolate different projects.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-002",
+      "workstream": "HIS",
+      "action": "explicit import all7 source identities",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Scoped source model: ChatGPT/Claude/Gemini explicit pasted captures, Nodus Conversation and Manual Import; enum slots for three CLI/runtime kinds reject unsupported capture. No claim of seven live integrations. Human ChatGPT + native local/paste/file paths exercised; remaining web labels contract tested.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-003",
+      "workstream": "HIS",
+      "action": "capture Off default",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Fresh SQLite Off; node creation and draft editing do not archive. Explicit Save/import still work. Actual Source event under Off produces no capture.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-004",
+      "workstream": "HIS",
+      "action": "Ask allow/refuse visible policy",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Ask accepts once, decline/Escape stores nothing; visible policy/status. Native keyboard Tab/reverse Tab/Escape returns to Focus after nested-dialog repair.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-005",
+      "workstream": "HIS",
+      "action": "Always explicit opt-in/revocation",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Explicit global Always setting saves one eligible Source/Handoff action; revoked Off persists across navigation/restart and stops captures.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-006",
+      "workstream": "HIS",
+      "action": "immutable transcript hash fidelity",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "LF canonical raw text, whitespace/code/Unicode preserved; content and immutable record SHA-256 verified on read. Trigger blocks historical writes. Pin has a separate metadata version/audit.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-007",
+      "workstream": "HIS",
+      "action": "selection compile separate context",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Exact whole/subset UTF-16 range with end exclusive and surrogate boundary checks; separately compiled CAPTURED_TRANSCRIPT_SELECTION + instruction, local Preview/copy. Original hash unchanged, no session launched/resumed.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-008",
+      "workstream": "HIS",
+      "action": "Continue with Codex official/new",
+      "phase": "EV15-C",
+      "status": "NOT_APPLICABLE",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "GOVERNANCE": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "PERSISTENCE": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "SECURITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "RECOVERY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "ACCESSIBILITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Codex CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-009",
+      "workstream": "HIS",
+      "action": "Continue with Claude Code official/new",
+      "phase": "EV15-C",
+      "status": "NOT_APPLICABLE",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "GOVERNANCE": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "PERSISTENCE": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "SECURITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "RECOVERY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "ACCESSIBILITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE in C: actual Claude Code CLI continuation/execution belongs to EV15-D; C provides the new context Preview/copy under HIS-007 and reports official ID unavailable. No official resume implemented."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-010",
+      "workstream": "HIS",
+      "action": "Use as Source/Add to Handoff",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Native subset creates Source and local immutable Handoff; capture/range/hash provenance retained. Refresh/compile verifies backing archive and rejects forged, corrupt or missing provenance. No dispatch.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-011",
+      "workstream": "HIS",
+      "action": "pin/unpin and related files",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Native pin/unpin/search plus SQLite metadata audit; content/record hash unchanged. Related files are not supplied by these capture paths and are omitted, never inferred.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-012",
+      "workstream": "HIS",
+      "action": "related run and commit integrity",
+      "phase": "EV15-C",
+      "status": "NOT_APPLICABLE",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added."
+        },
+        "GOVERNANCE": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added."
+        },
+        "PERSISTENCE": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added."
+        },
+        "SECURITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added."
+        },
+        "RECOVERY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added."
+        },
+        "ACCESSIBILITY": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "NOT_APPLICABLE",
+          "reason": "NOT_APPLICABLE: supported explicit capture paths provide no verified run/commit associations. Those fields are omitted; no fabricated links or CLI telemetry added."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-013",
+      "workstream": "HIS",
+      "action": "missing foreign references",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Foreign-project lookup rejected; damaged/missing record blocks Source compilation visibly. Existing Handoff serialization is preserved. Damage introduced only into isolated synthetic test database.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-014",
+      "workstream": "HIS",
+      "action": "restart History persistence",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Human and synthetic local captures persist after actual Electron restart, along with policy/pin metadata; durable commit survives abrupt app exit.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-HIS-015",
+      "workstream": "HIS",
+      "action": "safe export/redaction scope",
+      "phase": "EV15-C",
+      "status": "PASS",
+      "dimensions": [
+        "USABILITY",
+        "FUNCTIONAL_CORRECTNESS",
+        "GOVERNANCE",
+        "PERSISTENCE",
+        "SECURITY",
+        "RECOVERY",
+        "ACCESSIBILITY",
+        "PERFORMANCE_OBSERVATION"
+      ],
+      "prerequisites": "Archive contract and explicit capture implementation",
+      "lane": "NATIVE_PRODUCT_PLUS_TARGETED_CONTRACT_TESTS",
+      "oracle": "Original transcript hash unchanged; selected continuation hash/provenance separate; real ID or NEW session disclosure",
+      "evidenceRequired": [
+        "workflow steps and expected/actual result",
+        "safe log with identity/version",
+        "screenshot where visual verification matters",
+        "eight dimension assessments with justified N/A",
+        "findings and regression references"
+      ],
+      "blocking": "Critical/Important must be fixed or explicitly human-waived before EV15 closure; unsupported required paths remain OPEN",
+      "performanceRule": "Diagnostic UX only; no EV14 benchmark substitution",
+      "scope": "EV15-C explicit archive only",
+      "expectedActual": "Existing .nodus artifact policy excludes History; contract export test and visible portability disclosure. Raw archive stays exact locally; derived context uses existing secret redaction. No archive DB, human transcript or credentials committed.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-C-MIG-001",
+      "workstream": "HIS",
+      "phase": "EV15-C",
+      "action": "Fresh/EV15-B migration and failed migration retry",
+      "status": "PASS",
+      "reasonAdded": "Narrow C oracle not represented explicitly in the original History cases.",
+      "expectedActual": "Old-shaped project survives migration; conflicting table rolls back only new migration, no phantom marker, repair/retry idempotent.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-C-REC-001",
+      "workstream": "HIS",
+      "phase": "EV15-C",
+      "action": "Interrupted pending write and capture retry identity",
+      "status": "PASS",
+      "reasonAdded": "Narrow C oracle not represented explicitly in the original History cases.",
+      "expectedActual": "Native durable exit/retry keeps exactly one capture; staged UI close no phantom; isolated SQLite child killed before COMMIT rolls back.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    },
+    {
+      "id": "EV15-C-SCALE-001",
+      "workstream": "HIS",
+      "phase": "EV15-C",
+      "action": "100 captures and large Unicode/code transcript",
+      "status": "PASS",
+      "reasonAdded": "Narrow C oracle not represented explicitly in the original History cases.",
+      "expectedActual": "100 synthetic captures through bounded IPC; metadata-only 30-row UI pages; 564027-character record opened/scrolled/selected; malformed Unicode, NUL and 2MB bounds refused.",
+      "evidence": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ],
+      "dimensionAssessments": {
+        "USABILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Native History/Focus workflows, reviewed synthetic screenshots, clear local provenance."
+        },
+        "FUNCTIONAL_CORRECTNESS": {
+          "status": "PASS_SCOPED",
+          "evidence": "Exact hashes/ranges, Source/Handoff, filters and contract oracles."
+        },
+        "GOVERNANCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Default Off, explicit scope, unsupported integrations gated; EV14 frozen."
+        },
+        "PERSISTENCE": {
+          "status": "PASS_SCOPED",
+          "evidence": "Actual restarts plus old-schema migration and metadata audit tests."
+        },
+        "SECURITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Trusted-frame strict IPC, bounds, no external history access, derived redaction and corrupt/foreign rejection."
+        },
+        "RECOVERY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Abrupt durable exit, staged import interruption, killed uncommitted writer and idempotent retry. Not a kill in the middle of IPC."
+        },
+        "ACCESSIBILITY": {
+          "status": "PASS_SCOPED",
+          "evidence": "Labels, native dialog keyboard, Escape/focus return, Tab/reverse Tab, actual pointer at 960px and 125% zoom, reduced motion. No full WCAG/screen-reader certification."
+        },
+        "PERFORMANCE_OBSERVATION": {
+          "status": "DIAGNOSTIC_ONLY",
+          "evidence": "100 synthetic entries, 30 metadata rows/page, 564027-character transcript read on demand; no formal performance acceptance."
+        }
+      }
+    }
+  ]
+}

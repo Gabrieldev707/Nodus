@@ -1,0 +1,20 @@
+import {createElement} from 'react'
+import {renderToStaticMarkup} from 'react-dom/server'
+import {describe,expect,it} from 'vitest'
+import {SafeAgentMarkdown,safeAgentLink} from './SafeAgentMarkdown.js'
+import {completedTransitions,nearTimelineBottom,nextTimelineTop,permissionCopy,taskEnter} from './agent-polish-model.js'
+import {primaryHeader} from '../navigation/header-model.js'
+import type {ExecutionContract,ExecutionWorkspaceEntry} from '@nodus/domain'
+const render=(text:string)=>renderToStaticMarkup(createElement(SafeAgentMarkdown,{text}))
+describe('Agent final polish',()=>{
+ it('renders paragraphs, headings, both lists, emphasis and inline code',()=>{const html=render('# Answer\n\nHello **world** and *reader* with `name`.\n\n- first\n- second\n\n1. one\n2. two');for(const tag of ['<h3>','<p>','<strong>','<em>','<code>','<ul>','<ol'])expect(html).toContain(tag);expect(html).not.toContain('**world**')})
+ it('keeps fenced code verbatim, readable and copyable without executing HTML',()=>{const html=render('```ts\nconst html = "<img src=x onerror=alert(1)>"\n```');expect(html).toContain('ts');expect(html).toContain('Copy code');expect(html).toContain('&lt;img');expect(html).not.toContain('<img');expect(html).toContain('<pre')})
+ it('rejects raw HTML, embedded content and unsafe navigation',()=>{const html=render('<script>alert(1)</script>\n<iframe src="https://example.test"/>\n[bad](javascript:alert)\n[good](https://example.test/docs)');expect(html).not.toMatch(/<(script|iframe|img|a)\b/u);expect(html).toContain('&lt;script&gt;');expect(html).toContain('Copy link address: good');expect(html).not.toContain('Copy link address: bad')})
+ it.each(['javascript:alert(1)','data:text/html,test','file:///C:/secret','https://user:pass@example.test','https://example.test/\npath','//example.test'])('rejects unsafe link %s',url=>expect(safeAgentLink(url)).toBeNull())
+ it('preserves the full long code-heavy answer exactly once',()=>{const html=render(('# Part\n\n- item **bold**\n\n```js\n'+('x'.repeat(500))+'\n```\n\n').repeat(120)+'FINAL_UNIQUE_TAIL');expect(html.split('FINAL_UNIQUE_TAIL')).toHaveLength(2);expect(html).not.toContain('\n```');expect(html.length).toBeGreaterThan(60000)})
+ it('never sends Enter during composition or Shift+Enter',()=>{const base={key:'Enter',shiftKey:false,isComposing:false,keyCode:13};expect(taskEnter(base)).toBe(true);for(const edit of [{shiftKey:true},{isComposing:true},{keyCode:229},{key:'Tab'}])expect(taskEnter({...base,...edit})).toBe(false)})
+ it('restores readers and follows only users near the bottom',()=>{expect(nearTimelineBottom({scrollTop:120,scrollHeight:2000,clientHeight:600})).toBe(false);expect(nextTimelineTop(120,false,3000,600)).toBe(120);expect(nextTimelineTop(120,true,3000,600)).toBe(2400);expect(nextTimelineTop(900,false,700,600)).toBe(100)})
+ it('marks only observed active-to-ended agent transitions',()=>{const entries=[{id:'a',kind:'AGENT',status:'COMPLETED'},{id:'b',kind:'AGENT',status:'FAILED'},{id:'c',kind:'SHELL',status:'COMPLETED'}] as ExecutionWorkspaceEntry[];expect(completedTransitions(new Map([['a','RUNNING'],['b','IDLE'],['c','RUNNING']]),entries)).toEqual(['a']);expect(completedTransitions(new Map(),entries)).toEqual([])})
+ it('uses human copy without turning deny into no command execution',()=>{const permissions={effectiveSandbox:'workspace-write',approvalPolicy:'deny',network:'CLI_MANAGED'} as ExecutionContract['permissions'];const before=JSON.stringify(permissions),rows=permissionCopy(permissions,false);expect(JSON.stringify(rows)).toContain('permitted actions can still execute');expect(JSON.stringify(rows)).toContain('grants no additional network');expect(JSON.stringify(rows)).toContain('one-time decision applies only to this task');expect(JSON.stringify(permissions)).toBe(before)})
+ it('keeps Shell and Agents as separate project headers',()=>{expect(primaryHeader('terminal',{name:'Test',workspacePath:'x'},null).title).toBe('Terminal');expect(primaryHeader('agents',{name:'Test',workspacePath:'x'},null).title).toBe('Agents')})
+})

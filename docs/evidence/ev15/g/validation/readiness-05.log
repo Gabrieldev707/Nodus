@@ -1,0 +1,20 @@
+PASS Packaged first run migrates fresh local DB and ignores Vite/canvas/EV12 fixture flags
+PASS Version 0.0.1 is coherent in package/runtime/Settings
+PASS Second launch exits and reuses the owning profile window
+PASS Native locale change leaves durable navigation/content unchanged
+PASS Explicit pt-BR preference survives clean packaged restart
+PASS en native core surfaces, modal focus, two widths and three themes
+PASS en native policy decisions store canonical DENY/ALLOW and revoke without translated values
+PASS pt-BR native core surfaces, modal focus, two widths and three themes
+PASS pt-BR native policy decisions store canonical DENY/ALLOW and revoke without translated values
+PASS PT-BR Library search and category preserve canonical option identities
+PASS All 15 built-in Blueprints pass real scenario Preview/Apply with no execution or permission escalation
+AssertionError [ERR_ASSERTION]: keyboard shortcut target must be node
+    at file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/g/harness/native-readiness.mjs:63:448 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

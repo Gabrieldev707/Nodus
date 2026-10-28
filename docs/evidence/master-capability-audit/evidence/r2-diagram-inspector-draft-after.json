@@ -1,0 +1,161 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "05b62f53ca49aabb5e0a7c14e34afdcf36e633adaff0ea69f1482031456ec746",
+  "status": "FAIL_OBSERVATION",
+  "error": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.canvas-inspector').filter({ hasText: '3 elementos' }) to be visible\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T06:01:50.599Z",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "value": "3",
+      "attribute": "data-element-count",
+      "op": "assertAttribute",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Voltar ao Canvas"
+      }
+    },
+    {
+      "at": "2026-10-08T06:01:50.743Z",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "value": "1",
+      "attribute": "data-relationship-count",
+      "op": "assertAttribute",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Voltar ao Canvas"
+      }
+    },
+    {
+      "at": "2026-10-08T06:01:50.862Z",
+      "role": "button",
+      "op": "click",
+      "name": "Selecionar",
+      "exact": true,
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": "Selecionar"
+      }
+    },
+    {
+      "at": "2026-10-08T06:01:51.000Z",
+      "selector": ".diagram-element--rectangle",
+      "op": "click",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "g",
+        "focusLabel": "Retângulo: AUDIT_RECTANGLE_R2 — ação"
+      }
+    },
+    {
+      "at": "2026-10-08T06:01:51.106Z",
+      "role": "textbox",
+      "value": "AUDIT_RECTANGLE_R2_SAVED — ação",
+      "op": "fill",
+      "name": "Texto do elemento selecionado",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "INPUT",
+        "focusLabel": "Texto do elemento selecionado"
+      }
+    },
+    {
+      "at": "2026-10-08T06:01:51.249Z",
+      "selector": ".diagram-focus__header button:text-is(\"Salvar diagrama\")",
+      "op": "click",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T06:01:51.484Z",
+      "selector": ".diagram-focus [data-action=\"diagram.back\"]",
+      "op": "click",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T06:01:51.730Z",
+      "selector": ".diagram-focus",
+      "op": "wait",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    },
+    {
+      "at": "2026-10-08T06:01:51.806Z",
+      "text": "AUDIT_RECTANGLE_R2_SAVED",
+      "selector": ".canvas-inspector",
+      "op": "assertContains",
+      "surfaceMetrics": {
+        "innerWidth": 1442,
+        "innerHeight": 816,
+        "outerWidth": 1456,
+        "outerHeight": 824,
+        "rootScrollWidth": 1442,
+        "rootClientWidth": 1442,
+        "reducedMotion": false,
+        "focusTag": "BUTTON",
+        "focusLabel": null
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { NavigationSnapshot, NotificationRecord } from '@nodus/domain'
 import type { NotificationPresentation } from '@nodus/orchestration'
-import { boundedToasts, notificationNavigationTarget } from './notification-model.js'
+import { boundedToasts, notificationNavigationTarget, notificationDestination } from './notification-model.js'
 
 const projectId = '10000000-0000-4000-8000-000000000001'
 const workSessionId = '20000000-0000-4000-8000-000000000001'
@@ -20,6 +20,16 @@ const record = (patch: Partial<NotificationRecord> = {}): NotificationRecord => 
 })
 
 describe('EV10 notification UI model', () => {
+  it('describes the same permission, Canvas and historical destination hierarchy as navigation', () => {
+    const node = record()
+    expect(notificationDestination(node)).toBe('Opens the related Canvas node')
+    const permission = record({ deepLink: { ...node.deepLink, permissionRequestId: '80000000-0000-4000-8000-000000000001' } })
+    expect(notificationDestination(permission)).toBe('Opens the related permission request')
+    const historicalRun = record({ deepLink: { ...node.deepLink, nodeId: null, fallback: 'HISTORICAL' } })
+    expect(notificationDestination(historicalRun)).toBe('Opens saved execution or related project activity')
+    const history = record({ deepLink: { ...node.deepLink, nodeId: null, runId: null, fallback: 'HISTORICAL' } })
+    expect(notificationDestination(history)).toBe('Opens project activity / historical context')
+  })
   it('routes a live target through exact project, work session and node', () => {
     expect(notificationNavigationTarget(record(), snapshot)).toEqual({ kind: 'CANVAS', projectId, workSessionId, nodeId })
   })

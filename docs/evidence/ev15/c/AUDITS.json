@@ -1,0 +1,161 @@
+{
+  "scope": "EV15-C",
+  "unresolvedCritical": 0,
+  "unresolvedImportant": 0,
+  "audits": {
+    "HISTORY_ARCHITECTURE_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Core owns capture and derivation; domain/schema, SQLite repository, strict IPC, thin renderer. Captured transcript and compiled context remain separate.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "CAPTURE_POLICY_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Off fresh; global Ask/Always only explicit Source/Handoff local event. No external or draft auto-capture. Native settings discovery, accept, decline, revoke.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "TRANSCRIPT_IMMUTABILITY_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Immutable DB trigger, content/record hashes and separate pin audit. Exact LF-canonical Unicode/code. Retry identity distinct from content identity.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "CONTEXT_PROVENANCE_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Range/hash/capture provenance verified at Source create and refresh/compile; derived redaction does not rewrite raw archive.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "SOURCE_INTEGRATION_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Dedicated untrusted CAPTURED_TRANSCRIPT_SELECTION type; foreign/corrupt/missing reject; existing Source tests pass.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "HANDOFF_INTEGRATION_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Local snapshot only; no dispatch or session ID. Existing frozen snapshot survives test damage to backing archive.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "PERSISTENCE_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Transactional appended migration, existing old-shaped projects retained, fresh defaults, actual restarts. No resets.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "RECOVERY_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Actual post-commit abrupt exit, staged pre-save close, isolated pending SQLite writer kill, no phantom/duplicate; retry verified.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "SECURITY_PRIVACY_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Trusted main-frame channels, strict schemas, 2MB UTF-8 bound, malformed Unicode/NUL reject, no scrape or cookie access. Exact staged-file scan separate.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "UX_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Actual user-provided response and second local workflow. Fixed Focus control overlap, hidden Inspector inert ownership, narrow row collapse, reviewed safe screenshots.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "ACCESSIBILITY_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Labeled controls, Tab/reverse Tab/Escape, nested dialog scope and focus fallback repair, zoom/reduced-motion pointer checks. Full WCAG/screen-reader audit not claimed.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "ENGINEERING_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "45 scoped contract/regression tests, 39 native checks; final renderer/Electron typechecks, changed-file lint and separate complete build. Existing >500kB chunk advisory retained.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "GOVERNANCE_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "User C scope, unchanged A/B authority, 498 EV14 hashes unchanged; explicit publication only, preserved pre-existing untracked EV14 raw files. D not started.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    },
+    "REGRESSION_AUDIT": {
+      "status": "PASS_SCOPED",
+      "evidence": "Existing node visual, Source, work session, persistence, ContextService and project export tests pass. Captures add no external account/API ownership. Isolated build avoids frozen dist.",
+      "references": [
+        "UNIT_RESULTS.json",
+        "NATIVE_RESULTS.json",
+        "AUDITS.json",
+        "ATTEMPTS.md",
+        "screenshots/"
+      ]
+    }
+  }
+}

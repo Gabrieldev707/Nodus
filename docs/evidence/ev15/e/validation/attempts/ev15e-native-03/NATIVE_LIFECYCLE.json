@@ -1,0 +1,53 @@
+{
+  "status": "FAILED",
+  "checks": [
+    {
+      "name": "Fresh isolated Electron opens actual Nodus checkout",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart idle opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Appearance changes save locally",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Note saved through existing editor",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native deterministic Builder applies a durable Path",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart Handoff preview and saved Builder draft opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "completed: real executor Result",
+      "status": "PASS",
+      "evidence": "COMPLETED"
+    },
+    {
+      "name": "Native Notification Center mark-all-read",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart completed Result, Files, Library, Path, History and Settings opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "crashes": [],
+  "rendererErrors": [],
+  "error": "AssertionError [ERR_ASSERTION]: result\n+ actual - expected\n... Skipped lines\n\n  {\n    actions: {\n      continueInConversation: true,\n      openFiles: true,\n      openTerminal: false,\n...\n    },\n+   context: null,\n-   context: {\n-     bytes: 1022,\n-     characters: 1022,\n-     estimatedTokens: 256,\n-     itemCount: 2,\n-     sourceTypes: [\n-       'CONVERSATION_SELECTION',\n-       'FILE'\n-     ]\n-   },\n    executorLabel: 'Shell',\n    profileName: 'EV15-E Terminal',\n    result: {\n      artifacts: [\n        'C:\\\\Users\\\\dluxa\\\\OneDrive\\\\Documentos\\\\ChatGPT\\\\Nodus\\\\work\\\\ev15e-native-03\\\\.data\\\\projects\\\\03a1a655-a3c8-416c-af3e-6c15109ca345\\\\runs\\\\8ca8f567-87bc-4433-8c91-1b87b70c6b00\\\\context.txt',\n"
+}

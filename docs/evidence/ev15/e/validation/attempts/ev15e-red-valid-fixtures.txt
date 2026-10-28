@@ -1,0 +1,212 @@
+
+ RUN  v5.0.0 C:/Users/dluxa/Documents/Codex/Nodus
+
+ ❯ packages/persistence/src/ev15e-settings-migrations.test.ts (5 tests | 3 failed) 104ms
+   ❯ EV15-E settings and migration safety (5)
+     × recovers invalid stored settings {} without erasing the original record 31ms
+     × recovers invalid stored settings {"density":"invalid"} without erasing the original record 16ms
+     × recovers invalid stored settings not-json without erasing the original record 14ms
+ ❯ packages/core/src/ev15e-lifecycle.test.ts (10 tests | 6 failed) 1115ms
+   ❯ EV15-E runtime boundaries (10)
+     × expires SESSION decisions on clean restart but preserves scoped persistent decisions 223ms
+     × expires SESSION decisions on crash restart but preserves scoped persistent decisions 120ms
+     × terminates pending permission waiters on clean close and requires a new decision after restart 97ms
+     × recovers orphan CREATED without trusting its stale PID or inventing a resume 98ms
+     × retains durable COMPLETED Result when killed before Run lifecycle update 85ms
+     × retains durable FAILED Result when killed before Run lifecycle update 92ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > expires SESSION decisions on clean restart but preserves scoped persistent decisions
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > expires SESSION decisions on crash restart but preserves scoped persistent decisions
+AssertionError: expected 'ALLOW' to be 'ASK' // Object.is equality
+
+Expected: "ASK"
+Received: "ALLOW"
+
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:31:64
+     29|     if (mode === 'clean') await first.stop(); else first.database.clos…
+     30|     const second = create(databasePath); second.start()
+     31|     expect(second.permissionService.evaluate(intent).decision).toBe('A…
+       |                                                                ^
+     32|     expect(second.permissionService.snapshot().rules).toMatchObject([{…
+     33|     await second.stop()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > terminates pending permission waiters on clean close and requires a new decision after restart
+AssertionError: expected 'not-settled' to be 'expired' // Object.is equality
+
+Expected: "expired"
+Received: "not-settled"
+
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:40:75
+     38|     await vi.waitFor(() => expect(first.permissionService.snapshot().p…
+     39|     await first.stop()
+     40|     expect(await Promise.race([waiting, Promise.resolve('not-settled')…
+       |                                                                           ^
+     41|     const second = create(databasePath); second.start()
+     42|     expect(second.permissionService.snapshot().pending).toEqual([])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > recovers orphan CREATED without trusting its stale PID or inventing a resume
+AssertionError: expected 'CREATED' to be 'INTERRUPTED' // Object.is equality
+
+Expected: "INTERRUPTED"
+Received: "CREATED"
+
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:64:58
+     62|     first.repositories.runs.insert(run); first.database.close()
+     63|     const second = create(databasePath); second.start()
+     64|     expect(second.repositories.runs.get(run.id)?.status).toBe('INTERRU…
+       |                                                          ^
+     65|     expect(second.repositories.results.getByRun(run.id)).toMatchObject…
+     66|     expect(second.repositories.terminals.get(sessionId)).toMatchObject…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > retains durable COMPLETED Result when killed before Run lifecycle update
+AssertionError: expected { …(14) } to match object { status: 'COMPLETED', …(2) }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "completedAt": "2026-10-04T20:12:14.306Z",
+-   "exitCode": 0,
+-   "status": "COMPLETED",
++   "completedAt": "2026-10-04T20:12:14.327Z",
++   "exitCode": null,
++   "status": "INTERRUPTED",
+  }
+
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:79:49
+     77|     const second = create(databasePath); second.start()
+     78|     expect(second.repositories.results.getByRun(runId)).toEqual(result)
+     79|     expect(second.repositories.runs.get(runId)).toMatchObject({ status…
+       |                                                 ^
+     80|     expect(second.repositories.activity.listByProject(project.id).some…
+     81|     await second.stop()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  packages/core/src/ev15e-lifecycle.test.ts > EV15-E runtime boundaries > retains durable FAILED Result when killed before Run lifecycle update
+AssertionError: expected { …(14) } to match object { status: 'FAILED', exitCode: 7, …(1) }
+(11 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "completedAt": "2026-10-04T20:12:14.397Z",
+-   "exitCode": 7,
+-   "status": "FAILED",
++   "completedAt": "2026-10-04T20:12:14.422Z",
++   "exitCode": null,
++   "status": "INTERRUPTED",
+  }
+
+ ❯ packages/core/src/ev15e-lifecycle.test.ts:79:49
+     77|     const second = create(databasePath); second.start()
+     78|     expect(second.repositories.results.getByRun(runId)).toEqual(result)
+     79|     expect(second.repositories.runs.get(runId)).toMatchObject({ status…
+       |                                                 ^
+     80|     expect(second.repositories.activity.listByProject(project.id).some…
+     81|     await second.stop()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  packages/persistence/src/ev15e-settings-migrations.test.ts > EV15-E settings and migration safety > recovers invalid stored settings {} without erasing the original record
+ZodError: [
+  {
+    "expected": "boolean",
+    "code": "invalid_type",
+    "path": [
+      "collapsed"
+    ],
+    "message": "Invalid input: expected boolean, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "activeSessionId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "profile"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+ ❯ NavigationRepository.preferences packages/persistence/src/navigation-repository.ts:35:174
+
+ ❯ packages/persistence/src/ev15e-settings-migrations.test.ts:14:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  packages/persistence/src/ev15e-settings-migrations.test.ts > EV15-E settings and migration safety > recovers invalid stored settings {"density":"invalid"} without erasing the original record
+ZodError: [
+  {
+    "expected": "boolean",
+    "code": "invalid_type",
+    "path": [
+      "collapsed"
+    ],
+    "message": "Invalid input: expected boolean, received undefined"
+  },
+  {
+    "expected": "string",
+    "code": "invalid_type",
+    "path": [
+      "activeSessionId"
+    ],
+    "message": "Invalid input: expected string, received undefined"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "profile"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  },
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "density"
+    ],
+    "path": [],
+    "message": "Unrecognized key: \"density\""
+  }
+]
+ ❯ NavigationRepository.preferences packages/persistence/src/navigation-repository.ts:35:174
+
+ ❯ packages/persistence/src/ev15e-settings-migrations.test.ts:14:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  packages/persistence/src/ev15e-settings-migrations.test.ts > EV15-E settings and migration safety > recovers invalid stored settings not-json without erasing the original record
+SyntaxError: Unexpected token 'o', "not-json" is not valid JSON
+ ❯ SQLiteTextJson.mapFromDriverValue node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/columns/text.ts:86:15
+ ❯ decoder node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/utils.ts:278:30
+ ❯ node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/utils.ts:305:11
+ ❯ node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/utils.ts:289:27
+ ❯ node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/utils.ts:285:8
+ ❯ SQLiteAsyncPreparedQuery.get node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/session.ts:224:11
+ ❯ SQLiteAsyncSelectBase.get node_modules/.pnpm/drizzle-orm@1.0.0-rc.4_zod@4.5.4/node_modules/src/sqlite-core/async/select.ts:169:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  9 failed | 6 passed (15)
+   Start at  17:12:10
+   Duration  4.35s (import 56%, transform 23%, tests 21%)
+

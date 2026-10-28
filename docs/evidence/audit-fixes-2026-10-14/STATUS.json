@@ -1,0 +1,73 @@
+{
+  "date": "2026-10-14",
+  "status": "FIRST_REPAIR_PASS_VALIDATED_WITH_OPEN_FINDINGS",
+  "baseline": "9fe7eb2ac0098003b41f6dc81149933ab7489df9",
+  "commitCreated": false,
+  "pushPerformed": false,
+  "closed": [
+    "A01",
+    "A02",
+    "A04",
+    "A10",
+    "A11",
+    "A12",
+    "A14"
+  ],
+  "partial": [
+    "A13"
+  ],
+  "open": [
+    "A03",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09"
+  ],
+  "additional": [
+    "Official colored Gemini asset across themes"
+  ],
+  "validation": {
+    "fullSuite": {
+      "passed": 843,
+      "failed": 0,
+      "pending": 3
+    },
+    "finalDesktopSuite": {
+      "passed": 463,
+      "failed": 0
+    },
+    "lint": {
+      "files": 25,
+      "errors": 0,
+      "warnings": 0
+    },
+    "ui": {
+      "screens": 17,
+      "checks": [
+        "Provider options carry brand assets; keyboard navigation and Escape preserve selection; switching providers preserves original draft.",
+        "History → Use in conversation attaches exactly the chosen Source to the existing authoritative native draft; text preserved and no send.",
+        "History and Builder use shared menus; API picker options render inside a native modal; Escape closes the menu before the modal. No model request or agent run.",
+        "Legacy note size changes only after preview and explicit Apply; position preserved.",
+        "Menus stay in viewport at 1320/980/720/400 px; Gemini color asset loads in light, graphite and true black; environment CTA has normal height."
+      ],
+      "errors": [],
+      "externalLaunches": 0,
+      "modelNetwork": 0
+    },
+    "frozenFiles": 498,
+    "frozenMismatches": [],
+    "build": "PASS",
+    "rendererMain": {
+      "minifiedKB": 960.43,
+      "gzipKB": 282.45,
+      "previousMinifiedKB": 1327
+    }
+  },
+  "qualificationLimits": [
+    "No live inference, authentication, connector access or CLI task dispatched by this pass.",
+    "Native profile assignment uses protected existing bridge; live CLI continuation is unchanged.",
+    "Remaining provider quota and currency billing are not inferred from token counts.",
+    "Code remains local and uncommitted after the published checkpoint."
+  ]
+}

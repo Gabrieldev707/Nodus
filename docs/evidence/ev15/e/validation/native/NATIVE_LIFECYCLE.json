@@ -1,0 +1,218 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "Fresh isolated Electron opens actual Nodus checkout",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart idle opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Appearance changes save locally",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart Conversation open with local draft opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Conversation local draft survives close flush and restart",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Remote configuration saved without a credential or persistent consent",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Note saved through existing editor",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native deterministic Builder applies a durable Path",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart Handoff preview and saved Builder draft opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "completed: real executor Result",
+      "status": "PASS",
+      "evidence": "COMPLETED"
+    },
+    {
+      "name": "Native Notification Center mark-all-read",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart completed Result, Files, Library, Path, History and Settings opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Durable lifecycle inventory matches after native restart",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart History open opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "History content/hash preserved when closed from History",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Persistent permission revoked through native Permission Center",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "revoked-action: real executor Result",
+      "status": "PASS",
+      "evidence": "FAILED"
+    },
+    {
+      "name": "Revocation returned ASK and required a fresh native Allow once",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Restart failed Result opens the same durable project",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Crash idle restarts without trusting a stored PID",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Idle crash retains immutable Handoff",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Crash unsaved Note draft restarts without trusting a stored PID",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Unsaved Note restored from checkpoint without changing saved Note",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Crash Builder draft editing checkpoint restarts without trusting a stored PID",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Explicit Builder preview checkpoint survives forced shutdown",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "terminal-crash: real live owned process confirmed before kill",
+      "status": "PASS",
+      "evidence": "87b3d6a4-ca29-427d-9fda-b704526ebc19"
+    },
+    {
+      "name": "Crash Terminal execution restarts without trusting a stored PID",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native Terminal crash has no ghost ownership and truthful INTERRUPTED Result",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "cli-crash: real live owned process confirmed before kill",
+      "status": "PASS",
+      "evidence": "9ae5c5c3-f2b1-433c-bde3-aceb5bd0fbe8"
+    },
+    {
+      "name": "Crash Codex CLI execution restarts without trusting a stored PID",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native CLI crash retains observations without fabricated continuation/completion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Offline native Library and Files remain available",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "crashes": [
+    {
+      "label": "idle",
+      "ownedMainPid": 7776,
+      "method": "taskkill freshly launched process tree",
+      "exitCode": 0
+    },
+    {
+      "label": "unsaved Note draft",
+      "ownedMainPid": 15748,
+      "method": "taskkill freshly launched process tree",
+      "exitCode": 0
+    },
+    {
+      "label": "Builder draft editing checkpoint",
+      "ownedMainPid": 16648,
+      "method": "taskkill freshly launched process tree",
+      "exitCode": 0
+    },
+    {
+      "label": "Terminal execution",
+      "ownedMainPid": 15036,
+      "method": "taskkill freshly launched process tree",
+      "exitCode": 0
+    },
+    {
+      "label": "Codex CLI execution",
+      "ownedMainPid": 11816,
+      "method": "taskkill freshly launched process tree",
+      "exitCode": 0
+    }
+  ],
+  "rendererErrors": [],
+  "projectId": "0f7fb335-5b64-4184-b1c4-332918a78a5e",
+  "ids": {
+    "files": "55b08aff-92c3-4038-9fef-e53b50ca1e1e",
+    "note": "36aaf0ef-2e19-4a7c-9c7e-0e784cd1c0a4",
+    "diagram": "36707848-95b2-426d-8a08-daffc1325f5d",
+    "conversation": "6199951e-61ae-4d78-a6be-c083a4842bda",
+    "archiveId": "1c3241b7-128c-4022-bc42-f51a623c35be",
+    "sourceId": "08cfccff-d7cb-44fc-9781-48c690dbcaea",
+    "mineId": "user_9e533cfcfb9b417a9309a1f2baa8f70c",
+    "ruleId": "0a7e99dc-bea4-42b7-aacc-d42c4fadad3b",
+    "pathId": "4dd32bd2-e6c1-414e-b784-97295ef3cbaf",
+    "draftId": "f7301641-d5f5-46ad-8759-e391caaca33b",
+    "handoffId": "7d023cf5-f60f-4172-8e21-c02a3f14eb13",
+    "runId": "b28e416e-d0a1-4959-8c08-39f0cf599e93"
+  },
+  "qualification": {
+    "providerAuth": "OPEN_UNQUALIFIED",
+    "claudeCode": "UNVERIFIED"
+  },
+  "checkpointBoundary": "400ms debounced local visual; explicit Builder preview is durable"
+}

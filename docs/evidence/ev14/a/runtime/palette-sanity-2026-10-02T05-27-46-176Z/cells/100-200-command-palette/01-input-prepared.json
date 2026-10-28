@@ -1,0 +1,115 @@
+{
+  "evidence": {
+    "origin": "STATIC_INSPECTION",
+    "evidenceClass": "STATIC",
+    "purpose": "NON_ACCEPTANCE",
+    "verdict": "HARNESS_SANITY_ONLY",
+    "claims": []
+  },
+  "NATIVE_OBSERVATION_BEGAN": false,
+  "EXECUTION_STATUS": "IN_PROGRESS",
+  "TEST_ID": "EV14-A-PALETTE-1",
+  "CONTRACT_ID": "PERF-01",
+  "EVIDENCE_LANE": "STATIC",
+  "EVIDENCE_PURPOSE": "NON_ACCEPTANCE",
+  "CLASSIFICATION": "HARNESS_SANITY_ONLY",
+  "acceptanceEligible": false,
+  "VALIDITY": {
+    "status": "CAPTURED",
+    "reasons": []
+  },
+  "HOST_GATE": {
+    "provenance": "SYNTHETIC",
+    "samples": [
+      {
+        "at": 0,
+        "totalCpu": 21,
+        "freeMiB": 2048,
+        "singleCpu": 5,
+        "combinedCpu": 15,
+        "gpuMax": null
+      }
+    ],
+    "result": {
+      "verdict": "BLOCKED",
+      "failedSample": 1,
+      "dimensions": [
+        "totalCpu"
+      ]
+    }
+  },
+  "WORKLOAD": {
+    "nodes": 100,
+    "edges": 200
+  },
+  "INTERACTION": "input-prepared",
+  "MEASUREMENT": {
+    "fixture": {
+      "fixtureSha256": "5f53f1e064c0c542a9c8cafca10619508c7ece80bed92f2a1749745f0e7cc0a9",
+      "persistedNodes": 100,
+      "persistedEdges": 200
+    },
+    "target": {
+      "cdpEndpoint": "ws://127.0.0.1:62249/devtools/browser/5d7bfacd-9ab8-49eb-9cee-c827889f1e79",
+      "processId": 34492,
+      "pageUrl": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+      "pageCount": 1,
+      "pre": {
+        "url": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+        "hasFocus": true,
+        "visibility": "visible",
+        "openDialogs": [],
+        "rootInert": false,
+        "canvasMounted": true,
+        "nodusPreload": true,
+        "activeTag": "BODY"
+      }
+    },
+    "clockCalibration": [
+      {
+        "before": 4234.952,
+        "renderer": 764,
+        "after": 4237.5175
+      },
+      {
+        "before": 4237.5233,
+        "renderer": 766.5999999977648,
+        "after": 4239.544
+      },
+      {
+        "before": 4239.5471,
+        "renderer": 768.3999999985099,
+        "after": 4241.0637
+      }
+    ],
+    "clockMapping": {
+      "lower": 3471.14710000149,
+      "upper": 3472.66370000149
+    },
+    "preState": {
+      "url": "file:///C:/Dev/Nodus/apps/desktop/dist/index.html",
+      "hasFocus": true,
+      "visibility": "visible",
+      "openDialogs": [],
+      "rootInert": false,
+      "canvasMounted": true,
+      "nodusPreload": true,
+      "activeTag": "BODY"
+    },
+    "delivery": {
+      "INPUT_PREPARED": true,
+      "INPUT_DISPATCHED": false,
+      "INPUT_DELIVERED_TO_TARGET": false,
+      "PRODUCT_INTERACTION_OBSERVED": false,
+      "PALETTE_VISIBLE": false
+    }
+  },
+  "RUN_ID": "palette-sanity-2026-10-02T05-27-46-176Z",
+  "CELL_ID": "100-200-command-palette",
+  "FIXTURE_ID": "palette-sanity-2026-10-02T05-27-46-176Z-100-200-command-palette",
+  "CLEANUP_STATUS": "NOT_STARTED",
+  "TIMESTAMP": "2026-10-02T05:27:48.731Z",
+  "OUTPUT_LOCATION": "docs/evidence/ev14/a/runtime/palette-sanity-2026-10-02T05-27-46-176Z/cells/100-200-command-palette/01-input-prepared.json",
+  "APP_SHUTDOWN_STATUS": "NOT_STARTED",
+  "FIXTURE_CLEANUP_STATUS": "RETAINED_FOR_EVIDENCE"
+}

@@ -1,0 +1,117 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "9ff435e5e628cb7fe10ee10f0c287afd3257a02a9398ef483a35fcab514dbdcc",
+  "numTotalTestSuites": 6,
+  "numPassedTestSuites": 6,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 11,
+  "numPassedTests": 11,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791418599686,
+  "success": true,
+  "testFiles": [
+    {
+      "name": "<repo>/packages/core/src/ev8-ev9-reconciliation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 to EV9 retrospective integration projects immutable successful and failed Shell Runs through Environment, Activity and Usage",
+          "status": "passed",
+          "duration": 29787.8141,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 to EV9 retrospective integration turns orphaned EV8 work into one durable INTERRUPTED result and truthful EV9 projections",
+          "status": "passed",
+          "duration": 1285.9724999999962,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate3-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 3 deterministic roundtrip persists Handoff, Shell Run, Git result, Activity, notification, and restart history",
+          "status": "passed",
+          "duration": 19539.2428,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/process-manager.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ProcessManager waits for a previously requested Stop during shutdown without killing twice",
+          "status": "passed",
+          "duration": 41.49520000000007,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager does not stop a session that exits while another session is draining",
+          "status": "passed",
+          "duration": 10.507200000000012,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager bounds the default at five owned sessions and releases capacity on exit",
+          "status": "passed",
+          "duration": 37.0929000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager does not advertise output-flow pause as process suspension",
+          "status": "passed",
+          "duration": 5.995200000000068,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager owns a session, streams output, writes input, resizes, and logs to disk",
+          "status": "passed",
+          "duration": 7.4780000000000655,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager caps in-memory scrollback without truncating the disk log",
+          "status": "passed",
+          "duration": 5.763400000000047,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager interrupts, terminates, removes live ownership on exit, and reports resources",
+          "status": "passed",
+          "duration": 5.302599999999984,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager rejects a missing project directory before spawning",
+          "status": "passed",
+          "duration": 3.580299999999852,
+          "failureCount": 0
+        }
+      ]
+    }
+  ]
+}

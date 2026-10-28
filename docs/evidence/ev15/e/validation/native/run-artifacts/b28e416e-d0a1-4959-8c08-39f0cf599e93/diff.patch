@@ -1,0 +1,359 @@
+diff --git a/apps/desktop/electron/main/provider-focus-runtime.test.ts b/apps/desktop/electron/main/provider-focus-runtime.test.ts
+index c1b31c1..b9b850b 100644
+--- a/apps/desktop/electron/main/provider-focus-runtime.test.ts
++++ b/apps/desktop/electron/main/provider-focus-runtime.test.ts
+@@ -33,6 +33,18 @@ const bounds = { x: 10, y: 10, width: 600, height: 300 }
+ afterEach(() => { fixture.views.length = 0; fixture.nextLoad = undefined; vi.useRealTimers() })
+ 
+ describe('Provider sign-in load failures', () => {
++  it('drops human-confirmed auth when its surface is released, expired or restarted', async () => {
++    const runtime = new ProviderFocusRuntime()
++    runtime.connect('chatgpt'); await runtime.open('chatgpt', 'owner', window, bounds)
++    runtime.confirmAuth('chatgpt', 'owner', 'USER_SIGNED_IN')
++    expect(runtime.confirmAuth('chatgpt', 'owner', 'EXPIRE').authentication).toBe('UNKNOWN')
++    runtime.release('owner')
++    expect(runtime.snapshot('chatgpt').authentication).toBe('UNKNOWN')
++    const restarted = new ProviderFocusRuntime()
++    expect(restarted.snapshot('chatgpt').authentication).toBe('UNKNOWN')
++    expect(() => restarted.confirmAuth('chatgpt', 'owner', 'USER_SIGNED_IN')).toThrow('owned')
++    runtime.shutdown(); restarted.shutdown()
++  })
+   it('replaces a failed subsequent email navigation with a visible local fallback state', async () => {
+     const runtime = new ProviderFocusRuntime()
+     runtime.connect('chatgpt'); await runtime.open('chatgpt', 'owner', window, bounds)
+diff --git a/packages/core/src/application.ts b/packages/core/src/application.ts
+index 2fac2cb..d06fc3a 100644
+--- a/packages/core/src/application.ts
++++ b/packages/core/src/application.ts
+@@ -412,6 +412,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
+   const structuredRuns = new StructuredRunService({
+     clock,
+     createId,
++    handoffSnapshot: (projectId, handoffId) => repositories.handoffs.get(handoffId)?.projectId === projectId ? handoffService.snapshot(handoffId) : null,
+     profileSnapshot: profileId => executionProfiles.snapshot(profileId).then(deepFreeze),
+     profileName: profileId => repositories.executionProfiles.get(profileId)?.name ?? null,
+     adapterDescriptor: async executorId => {
+@@ -782,7 +783,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
+       const projects = repositories.projects.list()
+       const terminalSessions = projects.flatMap(project => repositories.terminals.listByProject(project.id).filter(session => ['STARTING', 'ACTIVE', 'IDLE', 'SUSPENDED', 'STOPPING'].includes(session.status)))
+       const browserSessions = projects.flatMap(project => repositories.browsers.listByProject(project.id).filter(session => ['CREATED', 'ACTIVE', 'IDLE'].includes(session.status)))
+-      const activeRuns = projects.flatMap(project => repositories.runs.listByProject(project.id).filter(run => ['STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status)))
++      const activeRuns = projects.flatMap(project => repositories.runs.listByProject(project.id).filter(run => ['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status)))
+       const pending = repositories.permissionRequests.pending()
+       const runningChecklist = projects.flatMap(project => repositories.executableNotes.listRunning(project.id))
+       const recoveredAt = clock()
+@@ -962,14 +963,18 @@ export function createCoreApplication(options: CoreApplicationOptions) {
+     graphql,
+     start() {
+       migrate(database)
++      repositories.permissionRules.expireSessionRules()
+       detachActivity = attachActivityProjector(events, repositories.activity)
+       notificationService.attach()
+       recoveryService.start()
++      permissionService.expirePending()
+       for (const project of repositories.projects.list()) reconcileProject(project.id)
+       return runtime.start()
+     },
+     async stop() {
++      permissionService.expirePending()
+       await browserService.shutdown()
++      await Promise.all([...runServices.values()].map(service => service.shutdown()))
+       notificationService.detach()
+       detachActivity?.()
+       detachActivity = null
+@@ -979,6 +984,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
+       gemini.shutdown()
+       executionPreviews.clear()
+       await terminals.shutdown()
++      for (const project of repositories.projects.list()) reconcileProject(project.id)
+       recoveryService.markClean()
+       database.close()
+       return snapshot
+diff --git a/packages/domain/src/run-state.ts b/packages/domain/src/run-state.ts
+index 07a31e1..8ae99c0 100644
+--- a/packages/domain/src/run-state.ts
++++ b/packages/domain/src/run-state.ts
+@@ -11,7 +11,7 @@ export const RUN_STATES = [
+ export type RunStatus = (typeof RUN_STATES)[number]
+ 
+ const transitions: Readonly<Record<RunStatus, readonly RunStatus[]>> = {
+-  CREATED: ['STARTING'],
++  CREATED: ['STARTING', 'INTERRUPTED'],
+   STARTING: ['RUNNING', 'FAILED', 'INTERRUPTED'],
+   RUNNING: ['WAITING_FOR_INPUT', 'COMPLETED', 'FAILED', 'INTERRUPTED'],
+   WAITING_FOR_INPUT: ['RUNNING', 'FAILED', 'INTERRUPTED'],
+diff --git a/packages/orchestration/src/notification-service.ts b/packages/orchestration/src/notification-service.ts
+index 35ebade..5e06c03 100644
+--- a/packages/orchestration/src/notification-service.ts
++++ b/packages/orchestration/src/notification-service.ts
+@@ -162,7 +162,7 @@ export class NotificationService {
+       case 'CHECKLIST_ITEM_COMPLETED': return { severity: 'success', title: 'Checklist item completed', body: `${project.name} · ${shortText(this.d.checklist.get(event.payload.itemId)?.text ?? 'Executable item')}`, groupKey: `run:${event.payload.runId}`, category: 'runCompleted', presentable: true, deepLink }
+       case 'CHECKLIST_ITEM_BLOCKED': return { severity: 'action-required', title: 'Checklist item blocked', body: `${project.name} · ${shortText(event.payload.reason)}`, groupKey: `checklist:${event.payload.itemId}`, category: 'checklistBlocked', presentable: true, deepLink }
+       case 'PERMISSION_REQUESTED': return { severity: 'action-required', title: 'Permission required', body: `${project.name} · open request`, groupKey: `permission:${event.payload.permissionRequestId}`, category: 'permissionRequests', presentable: true, deepLink }
+-      case 'WORKSPACE_RECOVERED': return { severity: 'warning', title: 'Workspace recovered', body: `${project.name} · ${event.payload.summary.runs} task(s) marked interrupted`, groupKey: `recovery:${event.occurredAt}`, category: 'waitingActionRequired', presentable: true, deepLink }
++      case 'WORKSPACE_RECOVERED': return { severity: 'warning', title: 'Workspace recovered', body: `${project.name} · ${event.payload.summary.runs} task(s) reconciled`, groupKey: `recovery:${event.occurredAt}`, category: 'waitingActionRequired', presentable: true, deepLink }
+       case 'HANDOFF_FAILED': return { severity: 'error', title: 'Handoff failed', body: `${project.name} · ${shortText(event.payload.reason)}`, groupKey: `handoff:${event.payload.handoffId}`, category: 'runFailed', presentable: true, deepLink }
+       case 'SESSION_FAILED': return { severity: 'error', title: 'Session failed', body: `${project.name} · ${shortText(event.payload.reason)}`, groupKey: `session:${event.payload.sessionId}`, category: 'runFailed', presentable: true, deepLink }
+       case 'SESSION_ORPHANED': return { severity: 'warning', title: 'Session interrupted by restart', body: project.name, groupKey: `session:${event.payload.sessionId}`, category: 'waitingActionRequired', presentable: true, deepLink }
+diff --git a/packages/orchestration/src/run-service.ts b/packages/orchestration/src/run-service.ts
+index b1d446d..0ba5c10 100644
+--- a/packages/orchestration/src/run-service.ts
++++ b/packages/orchestration/src/run-service.ts
+@@ -46,10 +46,21 @@ export interface ExecuteRunInput {
+ export class RunService {
+   // Runs owned by this service are never reconciled as dead while finalizing.
+   private readonly executingSessions = new Set<string>()
++  private readonly executingRuns = new Set<string>()
++  private readonly pending = new Set<Promise<RunResult>>()
++  private stopping = false
+   ownsSession(sessionId: string): boolean { return this.executingSessions.has(sessionId) }
+   reconcileOrphan(run: Run): void {
+-    if (!['STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status) || this.ownsSession(run.terminalSessionId)) return
++    if (!['CREATED', 'STARTING', 'RUNNING', 'WAITING_FOR_INPUT'].includes(run.status) || this.ownsSession(run.terminalSessionId)) return
+     const at = this.clock()
++    const durable = this.dependencies.results.getByRun(run.id)
++    if (durable) {
++      // Result is committed before lifecycle publication. A crash in that window
++      // must not rewrite the immutable Result or falsely report interruption.
++      if (run.status === 'WAITING_FOR_INPUT') this.dependencies.runs.updateLifecycle(run.id, 'RUNNING', at, { startedAt: run.startedAt, completedAt: null, exitCode: null })
++      this.dependencies.runs.updateLifecycle(run.id, durable.status, at, { startedAt: run.startedAt, completedAt: durable.createdAt, exitCode: durable.exitCode })
++      return
++    }
+     this.dependencies.runs.updateLifecycle(run.id, 'INTERRUPTED', at, { startedAt: run.startedAt, completedAt: at, exitCode: null })
+     if (!this.dependencies.results.getByRun(run.id)) {
+       const contextPath = typeof run.metadata['contextPath'] === 'string' ? run.metadata['contextPath'] : null
+@@ -82,10 +93,19 @@ export class RunService {
+   }
+ 
+   async execute(input: ExecuteRunInput): Promise<RunResult> {
++    if (this.stopping) throw new Error('Executor is shutting down; no new Run can start')
+     if (this.executingSessions.has(input.terminalSessionId)) throw new Error('A Run already owns this terminal session')
+     this.executingSessions.add(input.terminalSessionId)
+-    try { return await this.executeOwned(input) }
+-    finally { this.executingSessions.delete(input.terminalSessionId) }
++    const task = this.executeOwned(input)
++    this.pending.add(task)
++    try { return await task }
++    finally { this.pending.delete(task); this.executingSessions.delete(input.terminalSessionId) }
++  }
++
++  async shutdown(): Promise<void> {
++    this.stopping = true
++    await Promise.allSettled([...this.executingRuns].map(id => this.dependencies.adapter.stopRun(id)))
++    await Promise.allSettled([...this.pending])
+   }
+ 
+   private async executeOwned(input: ExecuteRunInput): Promise<RunResult> {
+@@ -101,6 +121,7 @@ export class RunService {
+     await mkdir(runDirectory, { recursive: true })
+     await writeFile(contextPath, input.contextSerialization, 'utf8')
+     await writeFile(terminalLogPath, '', 'utf8')
++    if (this.stopping) throw new Error('Executor closed before Run creation')
+ 
+     const createdAt = this.clock()
+     const run: Run = {
+@@ -126,6 +147,8 @@ export class RunService {
+     await this.dependencies.events.publish({
+       type: 'RUN_STARTED', occurredAt: startedAt, payload: { projectId: input.projectId, runId },
+     })
++    if (this.stopping) throw new Error('Executor closed before dispatch')
++    this.executingRuns.add(runId)
+     const stream = this.dependencies.adapter.execute({
+       projectId: input.projectId,
+       cwd: input.cwd,
+@@ -171,6 +194,7 @@ export class RunService {
+       } catch (error) {
+         failureReason ??= error instanceof Error ? error.message : String(error)
+       }
++      this.executingRuns.delete(runId)
+     }
+ 
+     const completedAt = this.clock()
+diff --git a/packages/orchestration/src/structured-run-service.ts b/packages/orchestration/src/structured-run-service.ts
+index f2baa8d..c378866 100644
+--- a/packages/orchestration/src/structured-run-service.ts
++++ b/packages/orchestration/src/structured-run-service.ts
+@@ -106,6 +106,7 @@ export class StructuredRunService {
+     readonly listRuns?: (projectId: string) => readonly Run[]
+     readonly getResult: (runId: string) => RunResult | null
+     readonly getSession: (id: string) => TerminalSession | null
++    readonly handoffSnapshot?: (projectId: string, handoffId: string) => ContextSnapshot | null
+     readonly hasFilesNode?: (projectId: string) => boolean
+     readonly hasConversationTarget?: (projectId: string) => boolean
+     readonly createId?: () => string
+@@ -213,12 +214,13 @@ export class StructuredRunService {
+     if (!run || run.projectId !== projectId) return null
+     const result = this.dependencies.getResult(runId)
+     const session = this.dependencies.getSession(run.terminalSessionId)
++    const historical = run.handoffId ? this.dependencies.handoffSnapshot?.(projectId, run.handoffId) : null
+     return {
+       run,
+       result,
+       profileName: run.executionConfig ? this.dependencies.profileName(run.executionConfig.profileId) : null,
+       executorLabel: run.executionConfig?.capabilities['label'] as string | undefined ?? run.adapterId,
+-      context: this.contextByRun.get(run.id) ?? null,
++      context: this.contextByRun.get(run.id) ?? (historical ? this.summarize(historical) : null),
+       actions: {
+         viewDiff: Boolean(result?.diffArtifact),
+         viewLog: Boolean(run.logPath),
+diff --git a/packages/orchestration/src/work-session-service.ts b/packages/orchestration/src/work-session-service.ts
+index 766bf31..c6be2a7 100644
+--- a/packages/orchestration/src/work-session-service.ts
++++ b/packages/orchestration/src/work-session-service.ts
+@@ -37,13 +37,13 @@ export class WorkSessionService {
+   }
+   save(input: { id: string; expectedVersion: number; visual: SessionVisual }): WorkSession {
+     const value = saveWorkSessionSchema.parse(input); const session = this.require(value.id)
+-    this.validateVisual(session.projectId, value.visual)
++    this.validateVisual(session.projectId, value.visual, session.visual)
+     const refs = this.references(session.projectId)
+     const updated = { ...session, visual: value.visual, version: session.version + 1, updatedAt: this.now(), runIds: [...new Set([...session.runIds, ...refs.runIds])], handoffIds: [...new Set([...session.handoffIds, ...refs.handoffIds])] }
+     this.d.store.update(updated, value.expectedVersion)
+     return updated
+   }
+-  private validateVisual(projectId: string, visual: SessionVisual) {
++  private validateVisual(projectId: string, visual: SessionVisual, prior: SessionVisual) {
+     const check = (id: string, type?: string) => {
+       const node = this.d.nodes.get(id)
+       if (!node || node.projectId !== projectId || (type && node.type !== type)) throw new Error('Visual reference does not belong to the Session project/type')
+@@ -52,9 +52,17 @@ export class WorkSessionService {
+     for (const id of visual.selectedNodeIds ?? []) check(id)
+     const frames = new Set(this.d.frameIds?.(projectId) ?? [])
+     if (visual.selectedFrameIds?.some(id => !frames.has(id))) throw new Error('Frame reference does not belong to Session project')
+-    for (const id of Object.keys(visual.noteDrafts)) check(id, 'NOTE')
+-    for (const id of Object.keys(visual.diagramDrafts)) check(id, 'DIAGRAM')
+-    for (const id of Object.keys(visual.conversationDrafts)) check(id, 'CONVERSATION')
++    const drafts = (current: Record<string, unknown>, previous: Record<string, unknown>, type: string) => {
++      for (const [id, value] of Object.entries(current)) {
++        // Keep an unchanged historical draft when its node has disappeared.
++        // This does not authorize a new/edited dangling or cross-project draft.
++        if (!this.d.nodes.get(id) && Object.hasOwn(previous, id) && JSON.stringify(value) === JSON.stringify(previous[id])) continue
++        check(id, type)
++      }
++    }
++    drafts(visual.noteDrafts, prior.noteDrafts, 'NOTE')
++    drafts(visual.diagramDrafts, prior.diagramDrafts, 'DIAGRAM')
++    drafts(visual.conversationDrafts, prior.conversationDrafts, 'CONVERSATION')
+   }
+   restore(id: string): SessionRestore {
+     const session = this.require(id)
+diff --git a/packages/persistence/src/database.ts b/packages/persistence/src/database.ts
+index 2981177..ec49cc3 100644
+--- a/packages/persistence/src/database.ts
++++ b/packages/persistence/src/database.ts
+@@ -3,13 +3,13 @@ import { DatabaseSync } from 'node:sqlite'
+ 
+ export function openNodusDatabase(path: string) {
+   const sqlite = new DatabaseSync(path)
+-  sqlite.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL;')
+-  const db = drizzle({ client: sqlite })
+-
+-  return {
+-    sqlite,
+-    db,
+-    close: () => sqlite.close(),
++  try {
++    sqlite.exec('PRAGMA foreign_keys = ON; PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL;')
++    const db = drizzle({ client: sqlite })
++    return { sqlite, db, close: () => sqlite.close() }
++  } catch (error) {
++    sqlite.close()
++    throw error
+   }
+ }
+ 
+diff --git a/packages/persistence/src/ev12-repositories.ts b/packages/persistence/src/ev12-repositories.ts
+index 0dfbc14..7553d00 100644
+--- a/packages/persistence/src/ev12-repositories.ts
++++ b/packages/persistence/src/ev12-repositories.ts
+@@ -30,6 +30,7 @@ export class PermissionRuleRepository {
+   }
+ 
+   remove(id: string): boolean { return this.db.delete(permissionRules).where(eq(permissionRules.id, id)).run().changes > 0 }
++  expireSessionRules(): number { return Number(this.db.delete(permissionRules).where(eq(permissionRules.scope, 'SESSION')).run().changes) }
+ }
+ 
+ type StoredRequest = typeof permissionRequests.$inferSelect
+diff --git a/packages/persistence/src/navigation-repository.ts b/packages/persistence/src/navigation-repository.ts
+index cd25855..d51e7c4 100644
+--- a/packages/persistence/src/navigation-repository.ts
++++ b/packages/persistence/src/navigation-repository.ts
+@@ -32,7 +32,16 @@ export class NavigationRepository {
+     return this.db.select().from(workSessions).where(eq(workSessions.projectId, projectId)).orderBy(desc(workSessions.lastOpenedAt), desc(workSessions.id)).all()
+       .find(session => input.runId && session.runIds.includes(input.runId) || input.handoffId && session.handoffIds.includes(input.handoffId))?.id ?? null
+   }
+-  preferences(): NavigationPreferences { const row = this.db.select().from(navigationState).where(eq(navigationState.id, 1)).get(); return row ? navigationPreferencesSchema.parse(row.value) : defaultNavigationPreferences() }
++  preferences(): NavigationPreferences {
++    try {
++      const row = this.db.select().from(navigationState).where(eq(navigationState.id, 1)).get()
++      const parsed = navigationPreferencesSchema.safeParse(row?.value)
++      return parsed.success ? parsed.data : defaultNavigationPreferences()
++    } catch (error) {
++      if (error instanceof SyntaxError) return defaultNavigationPreferences()
++      throw error
++    }
++  }
+   savePreferences(value: NavigationPreferences): void { this.db.insert(navigationState).values({ id: 1, value: navigationPreferencesSchema.parse(value) }).onConflictDoUpdate({ target: navigationState.id, set: { value } }).run() }
+   hidden(): string[] { return this.db.select().from(hiddenProjects).all().map(row => row.projectId) }
+   hide(projectId: string): void { this.db.insert(hiddenProjects).values({ projectId }).onConflictDoNothing().run() }
+diff --git a/packages/persistence/src/notification-repository.test.ts b/packages/persistence/src/notification-repository.test.ts
+index e799888..540cf54 100644
+--- a/packages/persistence/src/notification-repository.test.ts
++++ b/packages/persistence/src/notification-repository.test.ts
+@@ -32,6 +32,18 @@ const record = (patch: Partial<NotificationRecord> = {}): NotificationRecord =>
+ })
+ 
+ describe('EV10 NotificationRepository', () => {
++  it('makes a distinct later grouped outcome unread while suppressing exact replay', () => {
++    const { notifications } = setup()
++    const first = notifications.project(record(), { fingerprint: 'source-1', eventType: 'RUN_COMPLETED', occurredAt: record().occurredAt }, '2026-09-11T09:56:00.000Z').record
++    notifications.markRead(first.id, '2026-09-11T10:01:30.000Z')
++    const later = record({ id: '20000000-0000-4000-8000-000000000004', title: 'Validation failed', sourceEventType: 'VALIDATION_FAILED', sourceEventFingerprint: 'source-later', updatedAt: '2026-09-11T10:02:00.000Z' })
++    const source = { fingerprint: 'source-later', eventType: 'VALIDATION_FAILED', occurredAt: later.updatedAt }
++    const grouped = notifications.project(later, source, '2026-09-11T09:57:00.000Z')
++    expect(grouped.record.readAt).toBeNull(); expect(notifications.unreadCount()).toBe(1)
++    notifications.markRead(first.id, '2026-09-11T10:02:30.000Z')
++    notifications.project(later, source, '2026-09-11T09:57:00.000Z')
++    expect(notifications.unreadCount()).toBe(0); expect(notifications.sourceCount(first.id)).toBe(2)
++  })
+   it('projects idempotent sources and deterministically groups a later event without losing source evidence', () => {
+     const { notifications } = setup()
+     const first = notifications.project(record(), { fingerprint: 'source-1', eventType: 'RUN_COMPLETED', occurredAt: '2026-09-11T10:01:00.000Z' }, '2026-09-11T09:56:00.000Z')
+diff --git a/packages/persistence/src/repositories.ts b/packages/persistence/src/repositories.ts
+index 3b1d579..a4e970f 100644
+--- a/packages/persistence/src/repositories.ts
++++ b/packages/persistence/src/repositories.ts
+@@ -88,7 +88,7 @@ export class NotificationRepository {
+       )).orderBy(desc(notifications.updatedAt), desc(notifications.id)).limit(1).get()
+       if (group) {
+         this.db.update(notifications).set({
+-          severity: record.severity, title: record.title, body: record.body,
++          severity: record.severity, title: record.title, body: record.body, readAt: null,
+           groupCount: group.groupCount + 1, deepLink: record.deepLink,
+           sourceEventType: source.eventType, sourceEventFingerprint: source.fingerprint, updatedAt: record.updatedAt,
+         }).where(eq(notifications.id, group.id)).run()
+@@ -145,12 +145,20 @@ export class NotificationRepository {
+   }
+ 
+   globalPreferences(): NotificationPreferences {
+-    const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, 'GLOBAL')).get()
+-    return row ? notificationPreferencesSchema.parse(row.value) : defaultNotificationPreferences()
++    return this.readPreferences('GLOBAL') ?? defaultNotificationPreferences()
+   }
+   projectOverride(projectId: string): NotificationPreferences | null {
+-    const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, `PROJECT:${projectId}`)).get()
+-    return row ? notificationPreferencesSchema.parse(row.value) : null
++    return this.readPreferences(`PROJECT:${projectId}`)
++  }
++  private readPreferences(scopeKey: string): NotificationPreferences | null {
++    try {
++      const row = this.db.select().from(notificationSettings).where(eq(notificationSettings.scopeKey, scopeKey)).get()
++      const parsed = notificationPreferencesSchema.safeParse(row?.value)
++      return parsed.success ? parsed.data : null
++    } catch (error) {
++      if (error instanceof SyntaxError) return null
++      throw error
++    }
+   }
+   effectivePreferences(projectId: string): Readonly<{ source: 'GLOBAL' | 'PROJECT'; preferences: NotificationPreferences }> {
+     const override = this.projectOverride(projectId)

@@ -1,0 +1,35 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "db3b8ad3f846ef21b108012ee6a7d75eb77f8b7d164f9158ce322aa2e20a40af",
+  "status": "FAIL_OBSERVATION",
+  "error": "Error: locator.click: Error: strict mode violation: locator('.history-entry details > summary') resolved to 2 elements:\n    1) <summary>Proveniência e integridade</summary> aka getByText('Proveniência e integridade')\n    2) <summary>Manifesto do contexto</summary> aka getByText('Manifesto do contexto')\n\nCall log:\n\u001b[2m  - waiting for locator('.history-entry details > summary')\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T01:12:23.216Z",
+      "op": "click",
+      "name": "Adicionar ao Handoff",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T01:12:23.583Z",
+      "selector": ".history-preview > pre",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T01:12:23.675Z",
+      "selector": ".history-preview",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T01:12:23.885Z",
+      "op": "click",
+      "name": "Continuar como novo contexto",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T01:12:23.973Z",
+      "selector": ".history-preview",
+      "op": "assertContains"
+    }
+  ]
+}

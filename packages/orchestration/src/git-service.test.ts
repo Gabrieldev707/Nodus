@@ -12,6 +12,24 @@ const temporaryDirectories: string[] = []
 afterEach(async () => { await Promise.all(temporaryDirectories.splice(0).map((path) => rm(path, { recursive: true, force: true }))) })
 
 describe('GitService', () => {
+  it('confines nested workspace Results and Git Sources to that workspace, preserving filename identity', async () => {
+    const directory = mkdtempSync(join(tmpdir(), 'nodus-git-scope-'))
+    temporaryDirectories.push(directory)
+    const run = (...args: string[]) => execFileSync('git', args, { cwd: directory, stdio: 'ignore' })
+    run('init'); run('config', 'user.email', 'nodus@example.invalid'); run('config', 'user.name', 'Nodus Test')
+    const nested = join(directory, 'nested'); mkdirSync(nested)
+    writeFileSync(join(nested, 'local.txt'), 'before\n'); writeFileSync(join(directory, 'outside.txt'), 'outside before\n')
+    run('add', '.'); run('commit', '-m', 'baseline')
+    writeFileSync(join(nested, 'local.txt'), 'after\n'); writeFileSync(join(nested, 'direção local.txt'), 'new\n')
+    writeFileSync(join(directory, 'outside.txt'), 'OUTSIDE_WORKSPACE_NEVER_INCLUDE\n')
+    const service = new GitService(), observed = await service.observe(nested)
+    expect(observed.changedFiles).toEqual(['direção local.txt', 'local.txt'])
+    expect(observed.diff).toContain('a/local.txt'); expect(observed.diff).not.toContain('OUTSIDE_WORKSPACE')
+    expect((await service.contextSource(nested, 'GIT_STATUS')).content).not.toContain('outside.txt')
+    expect((await service.contextSource(nested, 'GIT_DIFF')).content).not.toContain('OUTSIDE_WORKSPACE')
+    expect((await service.contextSource(nested, 'GIT_COMMIT', 'HEAD')).content).not.toContain('outside.txt')
+    expect((await service.projectInfo(nested)).changedFiles).toBe(2)
+  })
   it('observes tracked and untracked changes without mutating the repository', async () => {
     const directory = mkdtempSync(join(tmpdir(), 'nodus-git-'))
     temporaryDirectories.push(directory)

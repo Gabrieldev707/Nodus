@@ -1,0 +1,105 @@
+{
+  "lane": "NATIVE_PRODUCT_PLUS_EXPLICIT_SYNTHETIC_STORAGE_TEST",
+  "status": "BLOCKED",
+  "checks": [
+    {
+      "name": "Native production asset launch",
+      "status": "PASS",
+      "actual": {
+        "build": "EV15_B_SEPARATE_BUILD",
+        "frozenAssetsOverwritten": false
+      }
+    },
+    {
+      "name": "Actual Conversation Focus opened",
+      "status": "PASS",
+      "actual": "No provider window implicitly started"
+    },
+    {
+      "name": "Code/Markdown source display preserves exact selected text and whitespace",
+      "status": "PASS",
+      "actual": 138
+    },
+    {
+      "name": "Actual Source capture/compile with deterministic provenance",
+      "status": "PASS",
+      "actual": {
+        "sourceType": "CONVERSATION_SELECTION",
+        "remoteSessionId": null
+      }
+    },
+    {
+      "name": "Actual immutable Handoff capture without CLI dispatch",
+      "status": "PASS",
+      "actual": {
+        "source": "CONVERSATION",
+        "handoffId": "992a5b05-b12e-463a-b130-d438276a9cbe"
+      }
+    },
+    {
+      "name": "Narrow native Focus actions remain visible",
+      "status": "PASS",
+      "actual": {
+        "width": 680
+      }
+    },
+    {
+      "name": "Real provider page via actual Nodus IPC with no privileged preload",
+      "status": "PASS",
+      "actual": {
+        "state": {
+          "provider": "chatgpt",
+          "status": "LOADING",
+          "authentication": "UNKNOWN",
+          "remoteSessionId": null,
+          "restriction": "Login and conversation resume are unverified. Google sign-in requires an external supported browser."
+        },
+        "security": [
+          {
+            "sandbox": true,
+            "contextIsolation": true,
+            "nodeIntegration": false,
+            "preload": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Provider window closes independently; local Focus remains",
+      "status": "PASS",
+      "actual": true
+    },
+    {
+      "name": "Persistent container marker written in own localhost fixture only",
+      "status": "PASS",
+      "actual": "NO_LOGIN_PROOF"
+    },
+    {
+      "name": "Persistent native partition survives actual application restart",
+      "status": "PASS",
+      "actual": "SYNTHETIC_STORAGE_ONLY; provider authentication remains UNMEASURED"
+    },
+    {
+      "name": "Local Conversation draft survives actual app restart",
+      "status": "PASS",
+      "actual": "Distinct from remote conversation resume"
+    },
+    {
+      "name": "App restart never invents an open provider window or connected account",
+      "status": "PASS",
+      "actual": true
+    }
+  ],
+  "pageErrors": [],
+  "profileLocation": "OS_LOCAL_APPDATA_NOT_PROJECT",
+  "error": "Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Open ChatGPT page', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\">Open ChatGPT page</button> aka getByTestId('rf__node-6c258e56-95f5-44a5-98c8-2ac43abf8c50').getByRole('button', { name: 'Open ChatGPT page' })\n    2) <button type=\"button\">Open ChatGPT page</button> aka getByRole('dialog', { name: 'Conversation Focus Mode' }).getByRole('button', { name: 'Open ChatGPT page' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Open ChatGPT page', exact: true })\u001b[22m\n",
+  "stack": "locator.click: Error: strict mode violation: getByRole('button', { name: 'Open ChatGPT page', exact: true }) resolved to 2 elements:\n    1) <button type=\"button\">Open ChatGPT page</button> aka getByTestId('rf__node-6c258e56-95f5-44a5-98c8-2ac43abf8c50').getByRole('button', { name: 'Open ChatGPT page' })\n    2) <button type=\"button\">Open ChatGPT page</button> aka getByRole('dialog', { name: 'Conversation Focus Mode' }).getByRole('button', { name: 'Open ChatGPT page' })\n\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Open ChatGPT page', exact: true })\u001b[22m\n\n    at <validation-workspace>\\work\\ev15-b-native.mjs:46:71",
+  "interpretation": "12 individual bounded checks PASS; aggregate original harness BLOCKED at final human-auth launcher selector. Original result not rewritten. Separate scoped launcher then succeeded; human reports Google access. No authenticated chat, send, resume or login persistence PASS.",
+  "humanAuthDecision": {
+    "source": "Direct user reply in this chat",
+    "reply": "meu acesso usa google",
+    "result": "NEEDS_HUMAN_DECISION",
+    "credentialsRequested": false
+  },
+  "narrowEvidenceLimit": "setSize(680,780) requested and action visibility checked; captured image was 1202px wide. No verified 680px viewport geometry claim."
+}

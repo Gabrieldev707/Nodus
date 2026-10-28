@@ -1,0 +1,17 @@
+# EV15-F distinct audits
+
+| Audit | Decision and evidence |
+| --- | --- |
+| DOGFOOD_AUDIT | PASS: four native product workflows in WORKFLOWS.json; real checkout, empty Git workspace, Existing System investigation and owned interruption. No mocked executor Result. |
+| INTERACTION_AUDIT | PASS: interaction/mixed/theme receipts cover primary actions, Source removal/empty selection, Path duplicate/version, Diagram tools and errors. Minimal functional changes only. |
+| ACCESSIBILITY_AUDIT | PASS bounded: 22 native AX snapshots, no unnamed visible interactive controls; actual keyboard focus/traps/return, commands, Inspector/Quick Look, Diagram and three themes; six-theme contrast suite. SVG entry/relationships and focus return corrected. No screen-reader certification claim. |
+| NAVIGATION_AUDIT | PASS: Canvas/Focus/History/Library/Connections/Usage transitions, Settings/Notifications/Permissions dialogs and restarts retain project/context; actual Canvas Enter/Space Inspector/Quick Look. |
+| PERMISSION_AUDIT | PASS: Allow once, SESSION allow/expiry, PROJECT persistent allow/restart/revoke, persistent DENY/restart/revoke; Core verifies session's project and denies cross-project inheritance before process creation. |
+| NOTIFICATION_AUDIT | PASS supported events: completion/failure open exact Run Result, read/group/settings survive restart; permission/recovery projector and grouping regressions pass. Provider/auth and optional remote errors are inline only; unsupported durable events are explicitly unqualified. |
+| EXECUTOR_AUDIT | PASS with host limits: native official Codex Run and verified UUID resume after restart; actual Terminal success/nonzero/Stop and scope gates; explicit payload review/Result return; Claude Code remains UNVERIFIED. |
+| DATA_INTEGRITY_AUDIT | PASS: hash-verified exact immutable Handoffs and context artifacts, unchanged historical Results, Source provenance despite deletion, Path origins through Blueprint metadata versioning, notification read/grouping and permission persistence. EV14/C/D/E verified. |
+| SECURITY_AUDIT | PASS subject to final staged seal: owned fresh profiles/DB/process trees only; test Browser exact origin; no live secret read, no API credential transmission, no personal auth artifacts published; explicit executor consent and protected-store synthetic credential revoked. Selected evidence/artifact allowlists and canonical staged scan are required before commit. |
+| ENGINEERING_AUDIT | PASS: five regression tests; 869 unique tests; minimal changes within existing Core/renderer owners; no parallel state system, migration, visual redesign or formal recertification. Isolated build avoids frozen output mutation. Existing lint and host warning debt is classified. |
+| SPEC_AUDIT | PASS with declared external limits: all four workflows and in-scope interactions complete, no new Critical or Important blocker, no introduced lint issue; remote F inference not attempted, provider auth and Claude live remain bounded. No G work. |
+
+Source review additionally inspected modal pending/starting guards, background inert behavior, contextual close/focus restoration, icon labels, permission scopes, Notification deep links, subscription/timer cleanup and current error/status wording. Modal checks cover important encountered dialogs; project destructive operations are not executed against the real user's project to fabricate coverage. Existing transfer/removal safety regression tests remain in the full suite. No final visual design audit was performed.

@@ -1,0 +1,45 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "ff2499c5c43230d2764efacedae669d9822114d4176d629d2427ca28974bae13",
+  "status": "FAIL_OBSERVATION",
+  "error": "Error: locator.waitFor: Error: strict mode violation: locator('.focus-mode textarea') resolved to 2 elements:\n    1) <textarea spellcheck=\"false\" class=\"note-editor\" placeholder=\"# Note\" aria-label=\"Markdown da nota\"># Nota de auditoria — versão 2↵↵- [ ] Conferir pe…</textarea> aka getByRole('region', { name: 'Área da nota' }).getByRole('textbox', { name: 'Markdown da nota' })\n    2) <textarea aria-label=\"Instrução do Handoff\"></textarea> aka getByRole('dialog', { name: 'Modo de foco de Note' }).getByLabel('Instrução do Handoff')\n\nCall log:\n\u001b[2m  - waiting for locator('.focus-mode textarea') to be visible\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T00:35:10.131Z",
+      "op": "assertContains",
+      "selector": ".diagram-focus"
+    },
+    {
+      "at": "2026-10-08T00:35:10.375Z",
+      "op": "inspect",
+      "selector": ".diagram-element foreignObject"
+    },
+    {
+      "at": "2026-10-08T00:35:10.697Z",
+      "op": "screenshot",
+      "name": "21-diagram-label-contained"
+    },
+    {
+      "at": "2026-10-08T00:35:10.929Z",
+      "op": "click",
+      "role": "button",
+      "name": "Voltar ao Canvas"
+    },
+    {
+      "at": "2026-10-08T00:35:11.181Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]"
+    },
+    {
+      "at": "2026-10-08T00:35:11.321Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "at": "2026-10-08T00:35:12.072Z",
+      "op": "click",
+      "role": "button",
+      "name": "Focar"
+    }
+  ]
+}

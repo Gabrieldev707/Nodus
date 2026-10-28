@@ -1,0 +1,44 @@
+{
+  "unresolvedCritical": 0,
+  "unresolvedImportant": 0,
+  "findings": [
+    {
+      "id": "EV15-C-I001",
+      "severity": "Important",
+      "status": "FIXED_RETESTED",
+      "finding": "Added History controls occupied a separate Focus grid row and overlapped its button.",
+      "repair": "Provider and capture controls share one intended grid cell.",
+      "retest": "Native explicit capture and Focus screenshot."
+    },
+    {
+      "id": "EV15-C-I002",
+      "severity": "Important",
+      "status": "FIXED_RETESTED",
+      "finding": "Retained Canvas Inspector could keep navigation content inert after switching to History.",
+      "repair": "Visible view participates in Inspector modal ownership; Canvas stays mounted.",
+      "retest": "Native restart/History pointer navigation, narrow zoom."
+    },
+    {
+      "id": "EV15-C-I003",
+      "severity": "Important",
+      "status": "FIXED_RETESTED",
+      "finding": "Narrow History grid let a large retained entry collapse the capture list row.",
+      "repair": "Narrow layout uses a vertical flex flow and bounded list height.",
+      "retest": "Actual pointer opens capture at 960px, 125% and 100% zoom."
+    },
+    {
+      "id": "EV15-C-I004",
+      "severity": "Important",
+      "status": "FIXED_RETESTED",
+      "finding": "Nested Ask Escape could propagate to Focus; return focus could be body after the initiating action disabled its button.",
+      "repair": "Native navigation dialog stops Escape propagation and falls back to enclosing live modal when prior control cannot take focus.",
+      "retest": "Final native Tab/reverse Tab/Escape decline, Focus remains open and focused."
+    },
+    {
+      "id": "EV15-C-SCOPE001",
+      "severity": "Scope",
+      "status": "DEFERRED_EV15_D",
+      "finding": "CLI actual execution/official resume and Files integration remain outside C; enum preparation confers no capability."
+    }
+  ]
+}

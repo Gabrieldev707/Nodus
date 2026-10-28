@@ -12,7 +12,7 @@ const temporaryDirectories: string[] = []
 afterEach(async () => { await Promise.all(temporaryDirectories.splice(0).map((path) => rm(path, { recursive: true, force: true }))) })
 
 describe.runIf(process.env['NODUS_LIVE_CODEX'] === '1')('live Codex CLI adapter', () => {
-  it('preserves official auth and maps an ephemeral read-only invocation to deterministic events', async () => {
+  it('preserves official auth and maps a persisted read-only invocation to deterministic events', async () => {
     const directory = mkdtempSync(join(tmpdir(), 'nodus-live-codex-'))
     temporaryDirectories.push(directory)
     execFileSync('git', ['init'], { cwd: directory, stdio: 'ignore' })

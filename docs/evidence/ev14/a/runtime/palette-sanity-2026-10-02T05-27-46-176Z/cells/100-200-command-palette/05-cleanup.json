@@ -1,0 +1,58 @@
+{
+  "evidence": {
+    "origin": "NATIVE_RUNTIME",
+    "evidenceClass": "NATIVE",
+    "purpose": "NON_ACCEPTANCE",
+    "verdict": "HARNESS_SANITY_ONLY",
+    "claims": []
+  },
+  "NATIVE_OBSERVATION_BEGAN": true,
+  "EXECUTION_STATUS": "OBSERVED",
+  "TEST_ID": "EV14-A-PALETTE-5",
+  "CONTRACT_ID": "PERF-01",
+  "EVIDENCE_LANE": "NATIVE",
+  "EVIDENCE_PURPOSE": "NON_ACCEPTANCE",
+  "CLASSIFICATION": "HARNESS_SANITY_ONLY",
+  "acceptanceEligible": false,
+  "VALIDITY": {
+    "status": "VALID_SANITY",
+    "reasons": []
+  },
+  "HOST_GATE": {
+    "provenance": "SYNTHETIC",
+    "samples": [
+      {
+        "at": 0,
+        "totalCpu": 21,
+        "freeMiB": 2048,
+        "singleCpu": 5,
+        "combinedCpu": 15,
+        "gpuMax": null
+      }
+    ],
+    "result": {
+      "verdict": "BLOCKED",
+      "failedSample": 1,
+      "dimensions": [
+        "totalCpu"
+      ]
+    }
+  },
+  "WORKLOAD": {
+    "nodes": 100,
+    "edges": 200
+  },
+  "INTERACTION": "cleanup",
+  "MEASUREMENT": {
+    "APP_SHUTDOWN_STATUS": "COMPLETE",
+    "FIXTURE_CLEANUP_STATUS": "RETAINED_FOR_EVIDENCE"
+  },
+  "RUN_ID": "palette-sanity-2026-10-02T05-27-46-176Z",
+  "CELL_ID": "100-200-command-palette",
+  "FIXTURE_ID": "palette-sanity-2026-10-02T05-27-46-176Z-100-200-command-palette",
+  "CLEANUP_STATUS": "COMPLETE",
+  "TIMESTAMP": "2026-10-02T05:27:49.358Z",
+  "OUTPUT_LOCATION": "docs/evidence/ev14/a/runtime/palette-sanity-2026-10-02T05-27-46-176Z/cells/100-200-command-palette/05-cleanup.json",
+  "APP_SHUTDOWN_STATUS": "COMPLETE",
+  "FIXTURE_CLEANUP_STATUS": "RETAINED_FOR_EVIDENCE"
+}

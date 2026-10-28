@@ -1,0 +1,195 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "1afb77c93f02eb3737dbddeedaa47da7751ea2ccbb6b56f23755e8ce1e017290",
+  "numTotalTestSuites": 10,
+  "numPassedTestSuites": 10,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 22,
+  "numPassedTests": 22,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791420742215,
+  "success": true,
+  "testFiles": [
+    {
+      "name": "<repo>/apps/desktop/electron/main/terminal-output-recovery.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "stopped terminal output recovery boundary retains earlier command output when Windows repaint sequences clear the final screen",
+          "status": "passed",
+          "duration": 40.70229999999901,
+          "failureCount": 0
+        },
+        {
+          "name": "stopped terminal output recovery boundary recovers exact Unicode output from the session-owned log",
+          "status": "passed",
+          "duration": 11.46980000000076,
+          "failureCount": 0
+        },
+        {
+          "name": "stopped terminal output recovery boundary never reads a substituted path, invalid identity or another session log",
+          "status": "passed",
+          "duration": 12.481499999999869,
+          "failureCount": 0
+        },
+        {
+          "name": "stopped terminal output recovery boundary bounds bytes and preserves UTF-8 boundaries in oversized output",
+          "status": "passed",
+          "duration": 112.17160000000149,
+          "failureCount": 0
+        },
+        {
+          "name": "stopped terminal output recovery boundary bounds retained lines and tolerates a missing log",
+          "status": "passed",
+          "duration": 77.746000000001,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/canvas-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas renderer projection maps persisted geometry and observable runtime into controlled flow nodes",
+          "status": "passed",
+          "duration": 9.929099999999949,
+          "failureCount": 0
+        },
+        {
+          "name": "Canvas renderer projection creates a persistence command from final controlled node geometry",
+          "status": "passed",
+          "duration": 1.526899999999955,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/i18n/built-in-titles.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "built-in title presentation ownership localizes unchanged built-in recipe titles without modifying persisted configuration",
+          "status": "passed",
+          "duration": 10.518000000000029,
+          "failureCount": 0
+        },
+        {
+          "name": "built-in title presentation ownership preserves renamed and manual node titles even if they resemble known product labels",
+          "status": "passed",
+          "duration": 2.9518000000000484,
+          "failureCount": 0
+        },
+        {
+          "name": "built-in title presentation ownership localizes only the matching immutable Blueprint name and its known sections",
+          "status": "passed",
+          "duration": 4.947199999999839,
+          "failureCount": 0
+        },
+        {
+          "name": "built-in title presentation ownership presents the original names when the language changes back to English",
+          "status": "passed",
+          "duration": 1.0008000000000266,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/i18n/i18n.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "interface locale boundary translates controlled Handoff warnings without changing unknown content",
+          "status": "passed",
+          "duration": 7.001700000000028,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary hydrates the native owner and waits for confirmed writes; failures are visible",
+          "status": "passed",
+          "duration": 2.559199999999919,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary selects supported system languages and falls back to English",
+          "status": "passed",
+          "duration": 1.8775000000000546,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary ignores corrupt, obsolete or unavailable preference storage",
+          "status": "passed",
+          "duration": 1.625099999999975,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary requires complete locale parity and equal interpolation fields",
+          "status": "passed",
+          "duration": 298.94139999999993,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary falls back to English and interpolates literal content without HTML or recursive evaluation",
+          "status": "passed",
+          "duration": 13.385000000000218,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary uses locale plural rules and preserves exact identifier parameters",
+          "status": "passed",
+          "duration": 3.508600000000115,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary keeps the product catalogs free of Unicode replacement characters and accidental control characters",
+          "status": "passed",
+          "duration": 208.14509999999973,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/spatial/FocusSurfaceNavigator.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Focus surface identity numbers anonymous terminals without inferring a live process before snapshot",
+          "status": "passed",
+          "duration": 46.12880000000223,
+          "failureCount": 0
+        },
+        {
+          "name": "Focus surface identity distinguishes repeated conversation titles and keeps draft provider identity separate",
+          "status": "passed",
+          "duration": 7.496799999997165,
+          "failureCount": 0
+        },
+        {
+          "name": "Focus surface identity keeps unrelated node types out of the switcher and disables creation while saving",
+          "status": "passed",
+          "duration": 4.790499999999156,
+          "failureCount": 0
+        }
+      ]
+    }
+  ]
+}

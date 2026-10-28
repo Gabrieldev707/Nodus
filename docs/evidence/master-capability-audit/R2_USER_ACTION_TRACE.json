@@ -1,0 +1,1850 @@
+{
+  "scope": "Fulfilled public headed-case support actions only, excluding controller lifecycle. Retakes are counted separately; not a human user study.",
+  "steps": [
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:11.608Z",
+      "op": "captureAttribute",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]",
+      "attribute": "style",
+      "capture": "note"
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:12.350Z",
+      "op": "drag",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"] .canvas-node__header",
+      "dx": 58,
+      "dy": 22
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:12.473Z",
+      "op": "assertCaptured",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]",
+      "attribute": "style",
+      "capture": "note",
+      "changed": true
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:12.620Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]"
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:12.788Z",
+      "op": "key",
+      "key": "Control+z"
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:12.908Z",
+      "op": "assertCaptured",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]",
+      "attribute": "style",
+      "capture": "note",
+      "changed": false
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:13.124Z",
+      "op": "key",
+      "key": "Control+Shift+z"
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:13.247Z",
+      "op": "assertCaptured",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]",
+      "attribute": "style",
+      "capture": "note",
+      "changed": true
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:13.418Z",
+      "op": "key",
+      "key": "Control+z"
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:13.552Z",
+      "op": "assertCaptured",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]",
+      "attribute": "style",
+      "capture": "note",
+      "changed": false
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:13.804Z",
+      "op": "click",
+      "role": "button",
+      "name": "Conectar",
+      "exact": true
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:13.944Z",
+      "op": "assertContains",
+      "selector": ".canvas-connect-hint"
+    },
+    {
+      "file": "r2-canvas-drag-undo-connect.json",
+      "at": "2026-10-08T05:33:14.038Z",
+      "op": "key",
+      "key": "Escape"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:22.382Z",
+      "selector": ".react-flow__viewport",
+      "attribute": "style",
+      "op": "captureAttribute",
+      "capture": "pan"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:23.099Z",
+      "x": 470,
+      "dy": 30,
+      "y": 250,
+      "op": "drag",
+      "dx": 65,
+      "selector": ".react-flow__pane"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:23.207Z",
+      "selector": ".react-flow__viewport",
+      "changed": true,
+      "attribute": "style",
+      "op": "assertCaptured",
+      "capture": "pan"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:23.292Z",
+      "selector": ".react-flow__viewport",
+      "attribute": "style",
+      "op": "captureAttribute",
+      "capture": "zoom"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:23.446Z",
+      "op": "click",
+      "selector": ".react-flow__controls-zoomin"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:23.782Z",
+      "selector": ".react-flow__viewport",
+      "changed": true,
+      "attribute": "style",
+      "op": "assertCaptured",
+      "capture": "zoom"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:24.030Z",
+      "name": "Ajustar Canvas",
+      "role": "button",
+      "op": "click",
+      "exact": true
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:24.163Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:24.315Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:24.724Z",
+      "op": "wait",
+      "selector": ".canvas-inspector__header strong:text-is(\"Note\")"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:25.075Z",
+      "selector": ".react-flow__node[data-id=\"316521ad-1b34-48e3-941b-d2f7bc007458\"] .canvas-node__header",
+      "modifiers": [
+        "Control"
+      ],
+      "op": "click"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:25.199Z",
+      "op": "inspect",
+      "selector": ".react-flow__node.selected"
+    },
+    {
+      "file": "r2-canvas-pan-zoom-select.json",
+      "at": "2026-10-08T06:05:25.245Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-canvas-start.json",
+      "at": "2026-10-08T05:31:23.056Z",
+      "op": "click",
+      "role": "button",
+      "name": "Editar"
+    },
+    {
+      "file": "r2-canvas-start.json",
+      "at": "2026-10-08T05:31:23.400Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]"
+    },
+    {
+      "file": "r2-canvas-start.json",
+      "at": "2026-10-08T05:31:23.664Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-canvas-start.json",
+      "at": "2026-10-08T05:31:23.971Z",
+      "op": "wait",
+      "selector": ".canvas-inspector__header strong:text-is(\"Note\")"
+    },
+    {
+      "file": "r2-canvas-start.json",
+      "at": "2026-10-08T05:31:24.098Z",
+      "op": "captureAttribute",
+      "selector": ".react-flow__node[data-id=\"430c3941-fa2d-4c65-8c74-b1894f529bc1\"]",
+      "attribute": "style",
+      "capture": "note-before"
+    },
+    {
+      "file": "r2-canvas-start.json",
+      "at": "2026-10-08T05:31:24.321Z",
+      "op": "inspect",
+      "selector": ".react-flow__pane"
+    },
+    {
+      "file": "r2-canvas-start.json",
+      "at": "2026-10-08T05:31:24.431Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-allow-once.json",
+      "at": "2026-10-08T05:57:39.158Z",
+      "name": "Permitir uma vez",
+      "role": "button",
+      "op": "click"
+    },
+    {
+      "file": "r2-codex-allow-once.json",
+      "at": "2026-10-08T05:57:39.485Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:48:58.809Z",
+      "op": "click",
+      "role": "button",
+      "name": "Fechar inspetor"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:48:59.141Z",
+      "op": "key",
+      "key": "f"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:48:59.250Z",
+      "op": "wait",
+      "selector": ".react-flow__node[data-id=\"51e600e7-91c8-4e7a-8212-6c6112b17b5e\"]"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:48:59.338Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"51e600e7-91c8-4e7a-8212-6c6112b17b5e\"]"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:48:59.588Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:48:59.893Z",
+      "op": "wait",
+      "selector": ".canvas-inspector__header strong:text-is(\"Conversation\")"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:49:01.019Z",
+      "op": "click",
+      "role": "button",
+      "name": "Focar",
+      "exact": true
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:49:01.317Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Seleção explícita da conversa",
+      "value": "Read README.md in this workspace. Do not modify files or start services. Reply with AUDIT_CODEX_R2_OK and one short factual line about this disposable project."
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:49:01.639Z",
+      "op": "click",
+      "selector": ".conversation-focus__composer button:text-is(\"Preparar Handoff\")"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:49:02.287Z",
+      "op": "click",
+      "selector": "dialog[open] button:text-is(\"Preparar Handoff\")"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:49:02.538Z",
+      "op": "wait",
+      "selector": ".conversation-execution-review .executor-card:has-text(\"Codex\")[data-state=\"AVAILABLE\"]",
+      "timeout": 90000
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:49:02.812Z",
+      "op": "click",
+      "selector": ".conversation-execution-review .executor-card:has-text(\"Codex\")"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:49:03.030Z",
+      "op": "click",
+      "selector": ".conversation-execution-review .run-launcher__advanced > summary"
+    },
+    {
+      "file": "r2-codex-config-open.json",
+      "at": "2026-10-08T05:49:03.143Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-dispatch.json",
+      "at": "2026-10-08T05:56:48.739Z",
+      "op": "assertContains",
+      "selector": ".conversation-execution-review"
+    },
+    {
+      "file": "r2-codex-dispatch.json",
+      "at": "2026-10-08T05:56:49.191Z",
+      "op": "assertContains",
+      "selector": ".conversation-execution-review"
+    },
+    {
+      "file": "r2-codex-dispatch.json",
+      "at": "2026-10-08T05:56:49.790Z",
+      "op": "screenshot",
+      "name": "63-r2-codex-low-readonly-preview"
+    },
+    {
+      "file": "r2-codex-dispatch.json",
+      "at": "2026-10-08T05:56:50.128Z",
+      "op": "click",
+      "selector": ".conversation-execution-review button:text-is(\"Executar com Codex\")"
+    },
+    {
+      "file": "r2-codex-dispatch.json",
+      "at": "2026-10-08T05:56:50.258Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-import-confirm.json",
+      "at": "2026-10-08T06:10:24.308Z",
+      "op": "click",
+      "selector": "dialog[open] button:text-is(\"Adicionar resultado local\")"
+    },
+    {
+      "file": "r2-codex-import-confirm.json",
+      "at": "2026-10-08T06:10:24.573Z",
+      "op": "wait",
+      "selector": "dialog[open]"
+    },
+    {
+      "file": "r2-codex-import-confirm.json",
+      "at": "2026-10-08T06:10:24.639Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-import-dedup-qualified.json",
+      "at": "2026-10-08T06:11:32.308Z",
+      "op": "assertContains",
+      "selector": ".conversation-focus__history"
+    },
+    {
+      "file": "r2-codex-import-dedup-qualified.json",
+      "at": "2026-10-08T06:11:32.484Z",
+      "op": "assertChronology",
+      "min": 2,
+      "selector": ".conversation-focus__history > article time"
+    },
+    {
+      "file": "r2-codex-import-dedup-qualified.json",
+      "at": "2026-10-08T06:11:32.796Z",
+      "name": "71-r2-codex-result-imported",
+      "op": "screenshot"
+    },
+    {
+      "file": "r2-codex-import-dedup-qualified.json",
+      "at": "2026-10-08T06:11:32.848Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-import-dedup-qualified.json",
+      "at": "2026-10-08T06:11:32.908Z",
+      "op": "assertCount",
+      "count": 1,
+      "selector": ".conversation-run-card[data-run-id=\"0765282b-4098-4c40-82e3-2a888b1b5470\"]"
+    },
+    {
+      "file": "r2-codex-import-observed.json",
+      "at": "2026-10-08T06:11:01.662Z",
+      "op": "assertContains",
+      "selector": ".conversation-focus__history"
+    },
+    {
+      "file": "r2-codex-live-diagnostic.json",
+      "at": "2026-10-08T05:58:20.525Z",
+      "selector": ".conversation-run-card:has-text(\"AUDIT_CODEX_R2_OK\") button:text-is(\"Ver Result / diagnóstico\")",
+      "op": "click"
+    },
+    {
+      "file": "r2-codex-live-diagnostic.json",
+      "at": "2026-10-08T05:58:20.878Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-live-result.json",
+      "at": "2026-10-08T05:59:27.652Z",
+      "attribute": "data-state",
+      "value": "COMPLETED",
+      "selector": ".conversation-run-card:has-text(\"AUDIT_CODEX_R2_OK\")",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-codex-live-result.json",
+      "at": "2026-10-08T05:59:27.943Z",
+      "selector": ".run-workspace button:text-is(\"Ver log\")",
+      "op": "click"
+    },
+    {
+      "file": "r2-codex-live-result.json",
+      "at": "2026-10-08T05:59:28.154Z",
+      "selector": ".run-workspace__artifact pre",
+      "op": "wait"
+    },
+    {
+      "file": "r2-codex-live-result.json",
+      "at": "2026-10-08T05:59:28.274Z",
+      "selector": ".run-workspace__artifact pre",
+      "op": "inspect"
+    },
+    {
+      "file": "r2-codex-live-result.json",
+      "at": "2026-10-08T05:59:28.651Z",
+      "name": "64-r2-codex-live-completed",
+      "op": "screenshot"
+    },
+    {
+      "file": "r2-codex-live-result.json",
+      "at": "2026-10-08T05:59:28.716Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-profile-edit.json",
+      "at": "2026-10-08T05:50:30.837Z",
+      "op": "click",
+      "selector": ".conversation-execution-review button:text-is(\"Editar perfil deste projeto\")"
+    },
+    {
+      "file": "r2-codex-profile-edit.json",
+      "at": "2026-10-08T05:50:31.242Z",
+      "op": "click",
+      "selector": ".conversation-execution-review .profile-editor > summary"
+    },
+    {
+      "file": "r2-codex-profile-edit.json",
+      "at": "2026-10-08T05:50:31.488Z",
+      "op": "click",
+      "selector": ".conversation-execution-review .profile-editor button:text-is(\"Novo personalizado\")"
+    },
+    {
+      "file": "r2-codex-profile-edit.json",
+      "at": "2026-10-08T05:50:31.711Z",
+      "op": "fill",
+      "selector": ".conversation-execution-review input[aria-label=\"Nome do perfil\"]",
+      "value": "Auditoria R2 — Codex leve"
+    },
+    {
+      "file": "r2-codex-profile-edit.json",
+      "at": "2026-10-08T05:50:31.901Z",
+      "op": "select",
+      "selector": ".conversation-execution-review select[aria-label=\"Executor do perfil\"]",
+      "value": "codex"
+    },
+    {
+      "file": "r2-codex-profile-edit.json",
+      "at": "2026-10-08T05:50:32.143Z",
+      "op": "fill",
+      "selector": ".conversation-execution-review input[aria-label=\"Modelo do perfil\"]",
+      "value": "gpt-5.6-sol"
+    },
+    {
+      "file": "r2-codex-profile-edit.json",
+      "at": "2026-10-08T05:50:32.316Z",
+      "op": "select",
+      "selector": ".conversation-execution-review select[aria-label=\"Raciocínio do perfil\"]",
+      "value": "low"
+    },
+    {
+      "file": "r2-codex-profile-edit.json",
+      "at": "2026-10-08T05:50:32.450Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:49.137Z",
+      "role": "button",
+      "op": "click",
+      "name": "Voltar ao Canvas",
+      "exact": true
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:49.334Z",
+      "op": "key",
+      "key": "f"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:49.380Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"51e600e7-91c8-4e7a-8212-6c6112b17b5e\"]"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:49.470Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:49.692Z",
+      "op": "wait",
+      "selector": ".canvas-inspector__header strong:text-is(\"Conversation\")"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:50.090Z",
+      "op": "click",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:50.285Z",
+      "selector": ".conversation-run-card:has-text(\"AUDIT_CODEX_R2_OK\")",
+      "op": "assertAttribute",
+      "value": "COMPLETED",
+      "attribute": "data-state"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:50.430Z",
+      "op": "click",
+      "selector": ".conversation-run-card:has-text(\"AUDIT_CODEX_R2_OK\") button:text-is(\"Ver Result / diagnóstico\")"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:50.580Z",
+      "op": "click",
+      "selector": ".run-workspace button:text-is(\"Adicionar resultado à conversa\")"
+    },
+    {
+      "file": "r2-codex-restart-import.json",
+      "at": "2026-10-08T06:09:50.700Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-runtime-details.json",
+      "at": "2026-10-08T05:59:04.360Z",
+      "op": "click",
+      "selector": ".run-workspace > details > summary"
+    },
+    {
+      "file": "r2-codex-runtime-details.json",
+      "at": "2026-10-08T05:59:04.763Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-codex-safe-preview.json",
+      "at": "2026-10-08T05:55:56.122Z",
+      "value": "read-only",
+      "op": "select",
+      "selector": ".conversation-execution-review select[aria-label=\"Sandbox do perfil\"]"
+    },
+    {
+      "file": "r2-codex-safe-preview.json",
+      "at": "2026-10-08T05:55:56.461Z",
+      "value": "deny",
+      "op": "select",
+      "selector": ".conversation-execution-review select[aria-label=\"Permissões do perfil\"]"
+    },
+    {
+      "file": "r2-codex-safe-preview.json",
+      "at": "2026-10-08T05:55:56.910Z",
+      "selector": ".conversation-execution-review .profile-editor button:text-is(\"Salvar perfil\")",
+      "op": "click"
+    },
+    {
+      "file": "r2-codex-safe-preview.json",
+      "at": "2026-10-08T05:55:57.457Z",
+      "selector": ".conversation-execution-review button:text-is(\"Ver prévia do Handoff\")",
+      "op": "click"
+    },
+    {
+      "file": "r2-codex-safe-preview.json",
+      "at": "2026-10-08T05:55:57.749Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:50.599Z",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "value": "3",
+      "attribute": "data-element-count",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:50.743Z",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "value": "1",
+      "attribute": "data-relationship-count",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:50.862Z",
+      "role": "button",
+      "op": "click",
+      "name": "Selecionar",
+      "exact": true
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:51.000Z",
+      "selector": ".diagram-element--rectangle",
+      "op": "click"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:51.106Z",
+      "role": "textbox",
+      "value": "AUDIT_RECTANGLE_R2_SAVED — ação",
+      "op": "fill",
+      "name": "Texto do elemento selecionado"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:51.249Z",
+      "selector": ".diagram-focus__header button:text-is(\"Salvar diagrama\")",
+      "op": "click"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:51.484Z",
+      "selector": ".diagram-focus [data-action=\"diagram.back\"]",
+      "op": "click"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:51.730Z",
+      "selector": ".diagram-focus",
+      "op": "wait"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-after.json",
+      "at": "2026-10-08T06:01:51.806Z",
+      "selector": ".canvas-inspector",
+      "op": "assertContains"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-resume.json",
+      "at": "2026-10-08T06:02:49.629Z",
+      "name": "66-r2-diagram-inspector-current",
+      "op": "screenshot"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-resume.json",
+      "at": "2026-10-08T06:02:49.982Z",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")",
+      "op": "click"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-resume.json",
+      "at": "2026-10-08T06:02:50.222Z",
+      "selector": ".diagram-element--rectangle",
+      "op": "click"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-resume.json",
+      "at": "2026-10-08T06:02:50.307Z",
+      "role": "textbox",
+      "value": "AUDIT_RECTANGLE_R2_DRAFT — ação",
+      "op": "fill",
+      "name": "Texto do elemento selecionado"
+    },
+    {
+      "file": "r2-diagram-inspector-draft-resume.json",
+      "at": "2026-10-08T06:02:50.595Z",
+      "selector": ".diagram-focus [data-action=\"diagram.back\"]",
+      "op": "click"
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:10.416Z",
+      "op": "click",
+      "role": "button",
+      "name": "Conectar",
+      "exact": true
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:10.824Z",
+      "op": "wait",
+      "selector": ".canvas-connect-hint"
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:11.014Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"e17b5cdc-6619-452a-89d3-fd4d34af87a2\"]"
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:11.333Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:11.672Z",
+      "op": "wait",
+      "selector": ".canvas-inspector__header strong:text-is(\"Diagram\")"
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:12.158Z",
+      "op": "click",
+      "role": "button",
+      "name": "Focar",
+      "exact": true
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:12.377Z",
+      "op": "wait",
+      "selector": ".diagram-focus svg[role=\"group\"]"
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:12.514Z",
+      "op": "inspect",
+      "selector": ".diagram-tools button"
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:12.609Z",
+      "op": "inspect",
+      "selector": ".diagram-focus svg[role=\"group\"]"
+    },
+    {
+      "file": "r2-diagram-open.json",
+      "at": "2026-10-08T05:38:12.684Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-diagram-restart-v8.json",
+      "at": "2026-10-08T06:01:20.912Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"e17b5cdc-6619-452a-89d3-fd4d34af87a2\"]"
+    },
+    {
+      "file": "r2-diagram-restart-v8.json",
+      "at": "2026-10-08T06:01:21.178Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-diagram-restart-v8.json",
+      "at": "2026-10-08T06:01:21.398Z",
+      "op": "wait",
+      "selector": ".canvas-inspector__header strong:text-is(\"Diagram\")"
+    },
+    {
+      "file": "r2-diagram-restart-v8.json",
+      "at": "2026-10-08T06:01:21.681Z",
+      "op": "click",
+      "role": "button",
+      "name": "Focar",
+      "exact": true
+    },
+    {
+      "file": "r2-diagram-restart-v8.json",
+      "at": "2026-10-08T06:01:21.878Z",
+      "op": "wait",
+      "selector": ".diagram-focus svg[role=\"group\"]"
+    },
+    {
+      "file": "r2-diagram-restart-v8.json",
+      "at": "2026-10-08T06:01:21.974Z",
+      "op": "inspect",
+      "selector": ".diagram-tools button"
+    },
+    {
+      "file": "r2-diagram-restart-v8.json",
+      "at": "2026-10-08T06:01:22.027Z",
+      "op": "inspect",
+      "selector": ".diagram-focus svg[role=\"group\"]"
+    },
+    {
+      "file": "r2-diagram-restart-v8.json",
+      "at": "2026-10-08T06:01:22.067Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-diagram-save-source.json",
+      "at": "2026-10-08T05:41:22.698Z",
+      "op": "click",
+      "selector": ".diagram-focus__header button:text-is(\"Salvar diagrama\")"
+    },
+    {
+      "file": "r2-diagram-save-source.json",
+      "at": "2026-10-08T05:41:22.998Z",
+      "op": "assertContains",
+      "selector": ".diagram-focus__header"
+    },
+    {
+      "file": "r2-diagram-save-source.json",
+      "at": "2026-10-08T05:41:23.116Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-element-count",
+      "value": "3"
+    },
+    {
+      "file": "r2-diagram-save-source.json",
+      "at": "2026-10-08T05:41:23.210Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-relationship-count",
+      "value": "1"
+    },
+    {
+      "file": "r2-diagram-save-source.json",
+      "at": "2026-10-08T05:41:23.675Z",
+      "op": "screenshot",
+      "name": "60-r2-diagram-shapes-resize-relationship"
+    },
+    {
+      "file": "r2-diagram-save-source.json",
+      "at": "2026-10-08T05:41:23.878Z",
+      "op": "click",
+      "selector": ".diagram-focus__header button:text-is(\"Selecionar diagrama salvo como fonte\")"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:07.990Z",
+      "op": "click",
+      "role": "button",
+      "name": "Retângulo",
+      "exact": true
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:08.346Z",
+      "op": "focus",
+      "selector": ".diagram-focus svg[role=\"group\"]"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:08.484Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:08.612Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-element-count",
+      "value": "2"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:08.825Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Texto do elemento selecionado",
+      "value": "AUDIT_RECTANGLE_R2 — ação"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:09.025Z",
+      "op": "focus",
+      "selector": ".diagram-element--rectangle"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:09.165Z",
+      "op": "key",
+      "key": "ArrowRight"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:09.314Z",
+      "op": "captureAttribute",
+      "selector": ".diagram-element--rectangle rect.diagram-selection",
+      "attribute": "width",
+      "capture": "rect-width"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:09.912Z",
+      "op": "drag",
+      "selector": ".diagram-element--rectangle rect.diagram-handle",
+      "dx": 48,
+      "dy": 24
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:09.997Z",
+      "op": "assertCaptured",
+      "selector": ".diagram-element--rectangle rect.diagram-selection",
+      "attribute": "width",
+      "capture": "rect-width",
+      "changed": true
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:10.207Z",
+      "op": "click",
+      "role": "button",
+      "name": "Desfazer no diagrama"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:10.319Z",
+      "op": "assertCaptured",
+      "selector": ".diagram-element--rectangle rect.diagram-selection",
+      "attribute": "width",
+      "capture": "rect-width",
+      "changed": false
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:10.506Z",
+      "op": "click",
+      "role": "button",
+      "name": "Refazer no diagrama"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:10.619Z",
+      "op": "assertCaptured",
+      "selector": ".diagram-element--rectangle rect.diagram-selection",
+      "attribute": "width",
+      "capture": "rect-width",
+      "changed": true
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.007Z",
+      "op": "drag",
+      "selector": ".diagram-element--rectangle",
+      "dx": -200,
+      "dy": -120
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.242Z",
+      "op": "click",
+      "role": "button",
+      "name": "Elipse",
+      "exact": true
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.345Z",
+      "op": "focus",
+      "selector": ".diagram-focus svg[role=\"group\"]"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.464Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.552Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-element-count",
+      "value": "3"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.642Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Texto do elemento selecionado",
+      "value": "AUDIT_ELLIPSE_R2 — café"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.780Z",
+      "op": "click",
+      "role": "button",
+      "name": "Relação de seta",
+      "exact": true
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.880Z",
+      "op": "focus",
+      "selector": ".diagram-element--rectangle"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:11.963Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.029Z",
+      "op": "focus",
+      "selector": ".diagram-element--ellipse"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.132Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.223Z",
+      "op": "assertAttribute",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "attribute": "data-relationship-count",
+      "value": "1"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.305Z",
+      "op": "focus",
+      "selector": ".diagram-relationships g[role=\"button\"]"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.396Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.513Z",
+      "op": "fill",
+      "role": "textbox",
+      "name": "Rótulo da relação",
+      "value": "Relação documentada R2"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.677Z",
+      "op": "click",
+      "role": "button",
+      "name": "Desfazer no diagrama"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.897Z",
+      "op": "click",
+      "role": "button",
+      "name": "Refazer no diagrama"
+    },
+    {
+      "file": "r2-diagram-shapes-resize.json",
+      "at": "2026-10-08T05:40:12.999Z",
+      "op": "assertContains",
+      "selector": ".diagram-relationships"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:36.660Z",
+      "op": "click",
+      "selector": ".diagram-focus > details > summary"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:36.885Z",
+      "op": "assertContains",
+      "selector": ".diagram-focus > details pre"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:36.939Z",
+      "op": "assertContains",
+      "selector": ".diagram-focus > details pre"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:37.189Z",
+      "op": "screenshot",
+      "name": "61-r2-diagram-explicit-source"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:37.350Z",
+      "op": "click",
+      "selector": ".diagram-focus [data-action=\"diagram.back\"]"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:37.546Z",
+      "op": "wait",
+      "selector": ".diagram-focus"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:37.732Z",
+      "op": "click",
+      "selector": ".canvas-spatial-tools button:text-is(\"Prévia rápida\")"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:38.108Z",
+      "op": "screenshot",
+      "name": "62-r2-diagram-quick-look"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:38.157Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:38.249Z",
+      "op": "key",
+      "key": "Escape"
+    },
+    {
+      "file": "r2-diagram-source-quicklook.json",
+      "at": "2026-10-08T05:42:38.349Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-draft-and-escape-final.json",
+      "at": "2026-10-08T06:03:59.012Z",
+      "value": "AUDIT_RECTANGLE_R2_DRAFT — ação",
+      "op": "assertValue",
+      "selector": ".canvas-inspector input[aria-label=\"Rótulo de el_4413c9a319ed474a8705f68cf6c69948\"]"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:36.346Z",
+      "value": "AUDIT_RECTANGLE_R2_DRAFT — ação",
+      "op": "assertValue",
+      "selector": ".canvas-inspector input[aria-label=\"Rótulo de el_4413c9a319ed474a8705f68cf6c69948\"]"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:36.701Z",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")",
+      "op": "click"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:36.939Z",
+      "selector": ".diagram-element--rectangle",
+      "op": "click"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:37.006Z",
+      "role": "textbox",
+      "value": "AUDIT_RECTANGLE_R2_DRAFT — ação",
+      "op": "assertValue",
+      "name": "Texto do elemento selecionado"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:37.082Z",
+      "role": "textbox",
+      "value": "AUDIT_RECTANGLE_R2 — ação",
+      "op": "fill",
+      "name": "Texto do elemento selecionado"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:37.219Z",
+      "selector": ".diagram-focus__header button:text-is(\"Salvar diagrama\")",
+      "op": "click"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:37.469Z",
+      "selector": ".diagram-focus [data-action=\"diagram.back\"]",
+      "op": "click"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:37.668Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:37.852Z",
+      "op": "click",
+      "name": "Editar",
+      "role": "button",
+      "exact": true
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:38.045Z",
+      "op": "click",
+      "name": "Conectar",
+      "role": "button",
+      "exact": true
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:38.118Z",
+      "op": "assertContains",
+      "selector": ".canvas-connect-hint"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:38.195Z",
+      "key": "Escape",
+      "op": "key"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:38.256Z",
+      "op": "wait",
+      "selector": ".canvas-connect-hint"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:38.583Z",
+      "op": "screenshot",
+      "name": "65-r2-escape-fixed-v8"
+    },
+    {
+      "file": "r2-draft-and-escape-qualified.json",
+      "at": "2026-10-08T06:04:38.652Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:35.005Z",
+      "key": "f",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:35.208Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"51e600e7-91c8-4e7a-8212-6c6112b17b5e\"]"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:35.313Z",
+      "key": "Enter",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:35.715Z",
+      "op": "click",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:35.853Z",
+      "selector": ".conversation-run-card[data-run-id=\"0765282b-4098-4c40-82e3-2a888b1b5470\"]",
+      "value": "COMPLETED",
+      "attribute": "data-state",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:35.917Z",
+      "count": 1,
+      "selector": ".conversation-run-card[data-run-id=\"0765282b-4098-4c40-82e3-2a888b1b5470\"]",
+      "op": "assertCount"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:36.047Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Voltar ao Canvas\")"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:36.299Z",
+      "key": "f",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:36.377Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"e17b5cdc-6619-452a-89d3-fd4d34af87a2\"]"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:36.463Z",
+      "key": "Enter",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:36.643Z",
+      "op": "click",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:36.769Z",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "value": "3",
+      "attribute": "data-element-count",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:36.906Z",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "value": "1",
+      "attribute": "data-relationship-count",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:36.938Z",
+      "selector": ".diagram-focus",
+      "op": "assertContains"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:37.108Z",
+      "op": "click",
+      "selector": ".diagram-focus [data-action=\"diagram.back\"]"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:37.430Z",
+      "name": "Fechar inspetor",
+      "exact": true,
+      "role": "button",
+      "op": "click"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:37.517Z",
+      "key": "Control+,",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:37.985Z",
+      "name": "Preto puro",
+      "exact": true,
+      "role": "button",
+      "op": "click"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:38.062Z",
+      "key": "Escape",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:38.421Z",
+      "name": "72-r2-canvas-true-black",
+      "op": "screenshot"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:38.477Z",
+      "key": "Control+,",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:38.741Z",
+      "name": "Claro puro",
+      "exact": true,
+      "role": "button",
+      "op": "click"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:38.841Z",
+      "key": "Escape",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid-qualified.json",
+      "at": "2026-10-08T06:20:38.908Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:46.429Z",
+      "key": "f",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:46.767Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"51e600e7-91c8-4e7a-8212-6c6112b17b5e\"]"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:46.839Z",
+      "key": "Enter",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:47.352Z",
+      "op": "click",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:47.504Z",
+      "selector": ".conversation-run-card[data-run-id=\"0765282b-4098-4c40-82e3-2a888b1b5470\"]",
+      "value": "COMPLETED",
+      "attribute": "data-state",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:47.555Z",
+      "count": 1,
+      "selector": ".conversation-run-card[data-run-id=\"0765282b-4098-4c40-82e3-2a888b1b5470\"]",
+      "op": "assertCount"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:47.843Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Voltar ao Canvas\")"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:48.089Z",
+      "key": "f",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:48.172Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"e17b5cdc-6619-452a-89d3-fd4d34af87a2\"]"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:48.281Z",
+      "key": "Enter",
+      "op": "key"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:48.673Z",
+      "op": "click",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:48.734Z",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "value": "3",
+      "attribute": "data-element-count",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:48.803Z",
+      "selector": ".diagram-focus svg[role=\"group\"]",
+      "value": "1",
+      "attribute": "data-relationship-count",
+      "op": "assertAttribute"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:48.869Z",
+      "selector": ".diagram-focus",
+      "op": "assertContains"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:49.050Z",
+      "op": "click",
+      "selector": ".diagram-focus [data-action=\"diagram.back\"]"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:49.287Z",
+      "name": "Fechar inspetor",
+      "exact": true,
+      "role": "button",
+      "op": "click"
+    },
+    {
+      "file": "r2-final-restart-grid.json",
+      "at": "2026-10-08T06:17:49.357Z",
+      "key": "Control+,",
+      "op": "key"
+    },
+    {
+      "file": "r2-startup.json",
+      "at": "2026-10-08T05:30:24.042Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-terminal-resize-open.json",
+      "at": "2026-10-08T06:06:25.246Z",
+      "op": "focus",
+      "selector": ".react-flow__node[data-id=\"316521ad-1b34-48e3-941b-d2f7bc007458\"]"
+    },
+    {
+      "file": "r2-terminal-resize-open.json",
+      "at": "2026-10-08T06:06:25.412Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-terminal-resize-open.json",
+      "at": "2026-10-08T06:06:25.538Z",
+      "op": "wait",
+      "selector": ".canvas-inspector__header strong:text-is(\"Terminal\")"
+    },
+    {
+      "file": "r2-terminal-resize-open.json",
+      "at": "2026-10-08T06:06:25.995Z",
+      "op": "click",
+      "selector": ".canvas-spatial-tools button:text-is(\"Focar\")"
+    },
+    {
+      "file": "r2-terminal-resize-open.json",
+      "at": "2026-10-08T06:06:26.222Z",
+      "op": "inspect",
+      "selector": ".focus-mode button"
+    },
+    {
+      "file": "r2-terminal-resize-open.json",
+      "at": "2026-10-08T06:06:26.315Z",
+      "op": "inspect",
+      "selector": ".focus-mode .xterm-helper-textarea"
+    },
+    {
+      "file": "r2-terminal-resize-open.json",
+      "at": "2026-10-08T06:06:26.455Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-terminal-size-before-resume.json",
+      "at": "2026-10-08T06:07:33.501Z",
+      "op": "focus",
+      "selector": ".focus-mode .xterm-helper-textarea"
+    },
+    {
+      "file": "r2-terminal-size-before-resume.json",
+      "at": "2026-10-08T06:07:33.710Z",
+      "op": "type",
+      "value": "echo AUDIT_PTY_SIZE_BEFORE & mode con"
+    },
+    {
+      "file": "r2-terminal-size-before-resume.json",
+      "at": "2026-10-08T06:07:33.794Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-terminal-size-before-resume.json",
+      "at": "2026-10-08T06:07:33.909Z",
+      "selector": ".focus-mode .xterm-screen",
+      "op": "assertContains"
+    },
+    {
+      "file": "r2-terminal-size-before-resume.json",
+      "at": "2026-10-08T06:07:33.959Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-terminal-size-before.json",
+      "at": "2026-10-08T06:06:50.015Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:07:59.468Z",
+      "op": "focus",
+      "selector": ".focus-mode .xterm-helper-textarea"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:07:59.643Z",
+      "op": "type",
+      "value": "echo AUDIT_PTY_SIZE_AFTER & mode con"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:07:59.730Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:07:59.833Z",
+      "selector": ".focus-mode .xterm-screen",
+      "op": "assertContains"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:07:59.895Z",
+      "op": "dimensions"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:08:00.142Z",
+      "op": "screenshot",
+      "name": "67-r2-terminal-native-resize"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:08:00.202Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:08:00.274Z",
+      "op": "type",
+      "value": "exit"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:08:00.347Z",
+      "op": "key",
+      "key": "Enter"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:08:02.281Z",
+      "op": "wait",
+      "selector": ".focus-mode button:text-is(\"Iniciar\")"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:08:02.503Z",
+      "op": "click",
+      "selector": ".focus-mode button:text-is(\"Voltar ao Canvas\")"
+    },
+    {
+      "file": "r2-terminal-size-exit.json",
+      "at": "2026-10-08T06:08:02.726Z",
+      "op": "snapshot"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:42.661Z",
+      "role": "button",
+      "op": "click",
+      "name": "Fechar inspetor",
+      "exact": true
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:42.769Z",
+      "op": "emulateMotion",
+      "value": "reduce"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:42.980Z",
+      "op": "key",
+      "key": "Control+,"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.048Z",
+      "op": "wait",
+      "selector": "dialog.appearance-dialog[open]"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.127Z",
+      "op": "select",
+      "role": "combobox",
+      "name": "Idioma",
+      "value": "en"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.318Z",
+      "op": "assertText"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.480Z",
+      "op": "click",
+      "role": "button",
+      "name": "Graphite"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.714Z",
+      "op": "screenshot",
+      "name": "68-r2-settings-graphite-en"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.755Z",
+      "op": "key",
+      "key": "Tab"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.796Z",
+      "op": "key",
+      "key": "Shift+Tab"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.894Z",
+      "op": "key",
+      "key": "Escape"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:43.930Z",
+      "op": "wait",
+      "selector": "dialog[open]"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:44.101Z",
+      "op": "screenshot",
+      "name": "69-r2-canvas-graphite-en"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:44.213Z",
+      "op": "key",
+      "key": "Control+,"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:44.392Z",
+      "op": "click",
+      "role": "button",
+      "name": "True Black"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:44.607Z",
+      "op": "screenshot",
+      "name": "70-r2-settings-true-black-en"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:44.717Z",
+      "op": "key",
+      "key": "Escape"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:44.867Z",
+      "op": "key",
+      "key": "Control+,"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:45.036Z",
+      "op": "click",
+      "role": "button",
+      "name": "Pure Light"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:45.127Z",
+      "op": "select",
+      "role": "combobox",
+      "name": "Language",
+      "value": "pt-BR"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:45.306Z",
+      "op": "assertText"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:45.407Z",
+      "op": "key",
+      "key": "Escape"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:45.596Z",
+      "op": "click",
+      "role": "button",
+      "name": "Conexões"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:45.674Z",
+      "op": "assertText"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:45.706Z",
+      "op": "dimensions"
+    },
+    {
+      "file": "r2-themes-language-narrow-motion.json",
+      "at": "2026-10-08T06:08:45.732Z",
+      "op": "snapshot"
+    }
+  ]
+}

@@ -1,0 +1,1014 @@
+NODUS — EV15-F
+FULL PRODUCT DOGFOOD / INTERACTION / ACCESSIBILITY / REGRESSION
+
+AUTHORITATIVE BASELINE
+
+EV15-E is CLOSED.
+
+EV15_E_STATUS:
+PASS_WITH_EXECUTOR_LIMITATIONS
+
+Commit:
+f16d8c7ac294ffd05f02087b2cfc7ac606005efc
+
+Validation:
+849 PASS
+0 final FAIL
+0 pending
+35 native checks PASS
+
+Persistence PASS
+Restart PASS
+Crash recovery PASS on durable checkpoints
+Process recovery PASS
+Permissions PASS
+Permission persistence PASS
+Revocation PASS
+Remote consent PASS
+Notifications PASS
+Settings PASS
+Connections/stale state PASS
+Offline PASS
+Migrations PASS
+
+EV14:
+498/498 frozen hashes intact
+
+EV15-C:
+preserved
+
+EV15-D:
+preserved
+
+Historical global lint:
+186 existing errors
+0 introduced
+
+Known qualification debts to preserve:
+
+PROVIDER-AUTH-001
+= OPEN / UNQUALIFIED
+
+CLAUDE_CODE_LIVE
+= UNVERIFIED on this host
+
+Known durability boundary:
+
+WorkSession visual checkpoint uses ~400 ms debounce.
+Edits after the most recent checkpoint may be lost on abrupt process kill.
+Do not silently claim per-keystroke durability.
+
+EV15-G has NOT started.
+
+============================================================
+1. EV15-F GOAL
+============================================================
+
+EV15-F is NOT a visual redesign phase.
+
+Its purpose is to prove that Nodus works as one coherent product across
+real user workflows.
+
+Focus on:
+
+- end-to-end dogfood
+- cross-surface interactions
+- keyboard behavior
+- accessibility
+- focus behavior
+- navigation
+- interruptions
+- mixed workflows
+- real executor loops
+- provider fallback
+- Library / Builder / Path usage
+- History / Sources / Files / Notes / Diagram integration
+- notifications / permissions / settings interactions
+- recovery during real product use
+
+This phase should expose integration bugs that isolated subsystem tests
+cannot see.
+
+============================================================
+2. NO FRONTEND OVERHAUL
+============================================================
+
+Do NOT redesign the product.
+
+Do NOT perform the future screenshot-based visual refinement.
+
+Do NOT change:
+
+- card language
+- visual density
+- Notes aesthetic
+- Files aesthetic
+- Terminal aesthetic
+- modal styling
+- button styling
+- filter styling
+- Usage presentation
+- Assets presentation
+
+unless a functional/accessibility defect requires a minimal correction.
+
+Record visual debt.
+
+Do not solve it now.
+
+============================================================
+3. FULL SURFACE INVENTORY
+============================================================
+
+Before dogfood, enumerate all current user-facing product surfaces.
+
+At minimum include:
+
+Canvas
+Conversation
+Terminal
+Files
+Browser
+Note
+Diagram / Architecture
+History
+Library
+Builder
+Paths
+Sources
+Handoffs
+Results
+Notifications
+Permissions
+Connections
+Usage
+Assets if present
+Settings
+Inspector
+Command palette
+modals/popovers/menus relevant to functional workflows
+
+Do not perform the final screenshot archive yet.
+
+This is functional inventory only.
+
+============================================================
+4. PRIMARY DOGFOOD — REAL PROJECT LOOP
+============================================================
+
+Use an actual non-trivial project.
+
+Recommended:
+current Nodus repository or another real project.
+
+Perform the real product flow:
+
+open project
+→ inspect Files
+→ create/use Conversation context
+→ use History
+→ add Sources
+→ create/edit Note
+→ create/use Diagram
+→ use Library
+→ instantiate a Blueprint
+→ modify a Path
+→ use Builder
+→ create Handoff
+→ review context
+→ run real executor
+→ receive Result
+→ inspect result/diff
+→ add Result back to Conversation
+→ continue thinking
+→ create second Handoff
+→ run again
+→ restart Nodus
+→ verify state
+
+Do not fake any stage.
+
+============================================================
+5. SECOND DOGFOOD — GREENFIELD
+============================================================
+
+Create a fresh project.
+
+Use:
+
+Start Builder
+→ idea
+→ deterministic guided flow
+→ Blueprint
+→ Draft Path
+→ Preview
+→ Apply
+
+Then:
+
+Files / Note / Diagram
+→ Conversation
+→ Handoff
+→ Terminal or Codex
+→ Result
+
+Validate that Nodus supports starting from nothing.
+
+============================================================
+6. THIRD DOGFOOD — EXISTING CODEBASE INVESTIGATION
+============================================================
+
+Use:
+
+Existing System / Project Investigation Blueprint
+
+Perform:
+
+Files
+→ inspect code
+→ Sources
+→ Note
+→ Diagram
+→ Conversation
+→ Handoff
+→ executor
+→ Result
+
+Verify that the product supports investigation before implementation.
+
+============================================================
+7. FOURTH DOGFOOD — INTERRUPTION
+============================================================
+
+During a real workflow:
+
+- leave Builder draft
+- leave Note draft
+- have selected Sources
+- have active Path
+- have Handoff/Result history
+
+Then force abnormal shutdown at a meaningful moment.
+
+Restart.
+
+Verify:
+
+truthful recovery
+no stale running state
+no stale permission
+no stale Stop control
+no false completion
+no lost durable records
+only documented checkpoint-bound edits may be lost
+
+============================================================
+8. CROSS-SURFACE NAVIGATION
+============================================================
+
+Exercise transitions among:
+
+Canvas
+Focus
+History
+Library
+Connections
+Settings
+Notifications
+Permissions
+Usage
+
+Verify:
+
+back behavior
+focus return
+selected node retention
+project retention
+no accidental navigation reset
+no duplicate stack behavior
+no dead-end surfaces
+
+============================================================
+9. KEYBOARD / FOCUS
+============================================================
+
+Audit real keyboard behavior.
+
+At minimum:
+
+Tab
+Shift+Tab
+Enter
+Space
+Escape
+arrow keys where relevant
+keyboard activation of buttons
+modal focus trap
+popover/menu dismissal
+command palette
+Canvas focus
+Focus mode transitions
+
+Verify that keyboard users can complete the primary workflows.
+
+============================================================
+10. ACCESSIBILITY
+============================================================
+
+Audit:
+
+semantic names
+accessible labels
+button names
+icon-only actions
+form labels
+error announcement
+status announcement
+focus visibility
+contrast
+disabled states
+modal titles
+dialog descriptions
+keyboard order
+
+Do not rely only on automated accessibility checks.
+
+Perform manual/native verification where possible.
+
+============================================================
+11. ICON-ONLY ACTIONS
+============================================================
+
+Inspect all icon-only actions introduced or already present.
+
+Examples:
+
+provider icons
+open external
+copy link
+more menu
+run controls
+stop
+details
+path controls
+
+Every icon-only action must have:
+
+accessible label
+tooltip where appropriate
+keyboard access
+clear state
+
+============================================================
+12. MODAL / DIALOG FUNCTIONAL AUDIT
+============================================================
+
+Do NOT visually redesign modals.
+
+Functionally verify:
+
+focus trap
+Escape
+Cancel
+primary action
+destructive action
+double-submit prevention
+background interaction blocking
+return focus
+error state
+loading state
+
+Audit all important modals encountered in real use.
+
+============================================================
+13. PERMISSION INTERACTIONS
+============================================================
+
+Exercise permissions during real workflows:
+
+ALLOW_ONCE
+ALLOW_FOR_SESSION
+ALWAYS_ALLOW
+DENY
+revoke
+restart
+
+Verify no stale permission survives incorrectly.
+
+Verify denied actions remain denied until explicitly retried/changed.
+
+============================================================
+14. NOTIFICATION INTERACTIONS
+============================================================
+
+Exercise:
+
+execution completed
+execution failed
+permission required
+provider/auth issue
+remote Builder issue
+recovery outcome
+
+Verify:
+
+open relevant target
+deduplication
+read/unread
+restart behavior
+no duplicate spam
+no dead notification links
+
+============================================================
+15. PROVIDER FALLBACK
+============================================================
+
+PROVIDER-AUTH-001 remains unqualified.
+
+Do NOT try to fake embedded provider authentication.
+
+Exercise current supported behavior:
+
+Open in browser
+Copy link
+load failure recovery
+external-session-only messaging
+
+Verify UI never claims:
+Connected in Nodus
+
+from external browser login alone.
+
+============================================================
+16. BUILDER REGRESSION
+============================================================
+
+Exercise both:
+
+deterministic Builder
+optional remote Builder
+
+Remote Builder must preserve:
+
+explicit consent
+payload preview
+provider/destination/model/purpose
+schema validation
+Draft
+Preview
+Apply
+
+Deny remote consent and confirm deterministic Builder still works.
+
+============================================================
+17. LIBRARY REGRESSION
+============================================================
+
+Exercise:
+
+15 built-in Blueprints
+search
+favorite
+unfavorite
+My Library
+Save as Blueprint
+instantiate
+duplicate
+version retention
+Path origin
+restart
+
+No silent Blueprint mutation.
+
+============================================================
+18. PATH INTERACTION REGRESSION
+============================================================
+
+Exercise:
+
+select Path
+focus Path
+edit Path
+duplicate
+save as Blueprint
+shared/related nodes if supported
+edge semantics
+layout
+restart
+large Canvas interaction
+
+Verify:
+
+visual connection != execution trigger
+
+No automatic process starts from edge/path interaction.
+
+============================================================
+19. FILES / SOURCES MIXED WORKFLOW
+============================================================
+
+Exercise:
+
+Files browsing
+Git diff
+large file
+binary file
+deleted file
+renamed file
+Source creation
+Source deletion
+explicit empty selection
+mixed Files + Source Handoff
+
+Verify provenance and exact inclusion.
+
+============================================================
+20. NOTE / DIAGRAM MIXED WORKFLOW
+============================================================
+
+Exercise:
+
+saved Note
+unsaved Note
+explicit Note Source
+Diagram
+Diagram Source
+Handoff inclusion
+restart
+
+Verify unsaved drafts cannot masquerade as saved context.
+
+Diagram relationships remain documentation only.
+
+============================================================
+21. EXECUTOR DOGFOOD
+============================================================
+
+Use real available executors.
+
+Codex:
+real run
+official continuation
+restart continuation where supported
+
+Terminal:
+real run
+nonzero exit
+Stop
+timeout/failure if practical
+
+Claude Code:
+do NOT fake.
+Keep UNVERIFIED if unavailable.
+
+============================================================
+22. RESULT LOOP
+============================================================
+
+Exercise:
+
+successful Result
+failed Result
+stopped Result
+notification → Result
+Result → Conversation
+Result → new Handoff
+
+Verify origin/provenance throughout.
+
+Do not confuse Result with provider response.
+
+============================================================
+23. USAGE / RESOURCE REGRESSION
+============================================================
+
+Functionally verify Usage does not break under:
+
+executor runs
+remote Builder requests
+provider launches
+multiple Results
+History activity
+
+Do NOT redesign Usage.
+
+Record visual/readability debt only.
+
+============================================================
+24. RESPONSIVENESS SANITY
+============================================================
+
+Do NOT reopen formal EV14 certification.
+
+But perform bounded responsiveness sanity checks during realistic use.
+
+Watch for:
+
+new long freezes
+unbounded rerenders
+provider surface lifecycle leaks
+Library/Path interaction lag
+History lag
+Result rendering lag
+Terminal lag
+notification storms
+
+If a new reproducible regression appears:
+
+investigate.
+
+Do not benchmark-until-pass.
+
+============================================================
+25. MEMORY / RESOURCE SANITY
+============================================================
+
+During long dogfood:
+
+open/close provider surfaces
+open/close Builder
+switch projects if supported
+run executors
+open large Files
+navigate History
+open Results
+
+Check for obvious:
+
+leaked WebContentsView
+leaked PTY
+leaked process
+duplicate listeners
+duplicate subscriptions
+unbounded retained UI state
+
+No need for full EV14 benchmark certification.
+
+============================================================
+26. ERROR MESSAGE AUDIT
+============================================================
+
+Inspect functional error messages encountered.
+
+Flag messages that expose unnecessary raw internals to ordinary users.
+
+Do NOT rewrite the whole product language now.
+
+Only fix messages that are:
+
+misleading
+unsafe
+unusable
+factually wrong
+
+Record the rest for visual/content polish.
+
+============================================================
+27. TECHNICAL TEXT DEBT
+============================================================
+
+Maintain a future-polish list of:
+
+raw IDs
+internal enum names
+debug-like labels
+raw code/error text
+overly technical state names
+developer-oriented wording
+
+Do not hide technical names that are genuinely user-relevant:
+
+file names
+project names
+paths where appropriate
+commands
+Git refs
+actual errors needed for debugging
+
+The future visual/content phase will distinguish user-facing vs advanced
+details.
+
+============================================================
+28. THEMES
+============================================================
+
+Functionally validate:
+
+Pure Light
+Graphite Dark
+True Black
+
+Do not redesign them.
+
+Check:
+
+readability
+focus visibility
+disabled state
+error state
+selection
+modal overlay
+terminal readability
+provider controls
+Builder
+Library
+
+============================================================
+29. WINDOW / VIEWPORT
+============================================================
+
+Test:
+
+normal desktop width
+narrow supported width
+maximized window
+
+Verify:
+
+no unusable overlap
+no unreachable primary actions
+no modal clipped beyond recovery
+no broken focus navigation
+
+Do not perform aesthetic responsive redesign.
+
+============================================================
+30. DATA INTEGRITY
+============================================================
+
+After dogfood, verify:
+
+History hashes
+Handoff hashes
+Result provenance
+Source provenance
+Path origin/version
+Library user definitions
+Settings
+Permissions
+Notifications
+
+No silent data mutation.
+
+============================================================
+31. REGRESSION SUITE
+============================================================
+
+Run:
+
+full relevant package tests
+desktop-script tests
+node:test harnesses
+live Codex gates if available
+native dogfood checks
+renderer E2E
+accessibility checks
+restart checks
+permission checks
+notification checks
+Builder/Library/Path regressions
+History/Handoff/Result regressions
+
+Report unique totals.
+
+Do not double-count subset reruns.
+
+============================================================
+32. LINT / TYPECHECK / BUILD
+============================================================
+
+Run:
+
+typecheck
+product lint
+global lint classification
+build
+
+Historical global lint remains baseline unless changed.
+
+Required:
+
+CURRENT_WORK_LINT_FAILURES = 0
+
+NEW_FAILURES = 0
+
+============================================================
+33. SECRET / SECURITY CHECK
+============================================================
+
+Run secret/sensitive-artifact scan.
+
+Verify no:
+
+API key
+cookie
+OAuth token
+provider profile
+session database
+credential
+private auth artifact
+raw browser profile
+
+is staged.
+
+============================================================
+34. AUDITS
+============================================================
+
+Perform distinct:
+
+DOGFOOD_AUDIT
+INTERACTION_AUDIT
+ACCESSIBILITY_AUDIT
+NAVIGATION_AUDIT
+PERMISSION_AUDIT
+NOTIFICATION_AUDIT
+EXECUTOR_AUDIT
+DATA_INTEGRITY_AUDIT
+SECURITY_AUDIT
+ENGINEERING_AUDIT
+SPEC_AUDIT
+
+Do NOT perform final visual design audit yet.
+
+============================================================
+35. VISUAL DEBT LOG
+============================================================
+
+Update the existing visual debt document.
+
+Record only.
+
+Do NOT solve.
+
+Known areas already approved for later review include:
+
+- Conversation density/readability
+- Files card aesthetic
+- Terminal card aesthetic
+- Note/caderno visual identity
+- Codex Run modal
+- button density
+- filter styling
+- modal consistency
+- raw technical text
+- Connections
+- General
+- Notifications
+- Permissions Center
+- Usage
+- Assets
+- icon consistency
+
+Add new findings discovered during EV15-F.
+
+============================================================
+36. EV14 / C / D / E PRESERVATION
+============================================================
+
+Verify:
+
+EV14 498/498 protected hashes intact
+
+EV15-C preserved
+
+EV15-D preserved
+
+EV15-E evidence preserved
+
+Historical failed attempts remain intact.
+
+Do not rewrite old evidence to look cleaner.
+
+============================================================
+37. EV15-F PASS CRITERIA
+============================================================
+
+EV15-F may PASS if:
+
+- primary real workflows complete
+- no Critical functional integration bug
+- no Important accessibility blocker
+- no new regression
+- no new lint failure
+- data integrity preserved
+- restart/recovery remains truthful
+- permissions remain truthful
+- executor boundary remains explicit
+- security audit passes
+
+Known external qualification debts do not automatically fail F if they
+remain truthful and properly bounded.
+
+============================================================
+38. VERSIONING
+============================================================
+
+If EV15-F passes:
+
+inspect diff
+secret scan
+stage only legitimate F changes/tests/evidence
+commit
+push normally
+
+No force push.
+
+Do NOT start EV15-G automatically.
+
+============================================================
+39. RETURN
+============================================================
+
+Return:
+
+EV15_F_STATUS
+
+PRIMARY_DOGFOOD
+GREENFIELD_DOGFOOD
+EXISTING_CODEBASE_DOGFOOD
+INTERRUPTION_DOGFOOD
+
+SURFACE_INVENTORY_STATUS
+
+NAVIGATION_STATUS
+KEYBOARD_STATUS
+FOCUS_STATUS
+ACCESSIBILITY_STATUS
+MODAL_FUNCTION_STATUS
+
+PERMISSIONS_STATUS
+NOTIFICATIONS_STATUS
+PROVIDER_FALLBACK_STATUS
+
+LIBRARY_STATUS
+BUILDER_STATUS
+PATH_STATUS
+
+FILES_STATUS
+SOURCES_STATUS
+NOTES_STATUS
+DIAGRAM_STATUS
+
+CODEX_STATUS
+CODEX_CONTINUATION_STATUS
+TERMINAL_STATUS
+CLAUDE_CODE_STATUS
+
+RESULT_LOOP_STATUS
+
+THEME_STATUS
+VIEWPORT_STATUS
+
+RESPONSIVENESS_SANITY
+RESOURCE_SANITY
+
+DATA_INTEGRITY_STATUS
+
+TESTS
+NATIVE_CHECKS
+E2E
+ACCESSIBILITY_CHECKS
+TYPECHECK
+PRODUCT_LINT
+GLOBAL_LINT
+BUILD
+SECRET_SCAN
+
+DOGFOOD_AUDIT
+INTERACTION_AUDIT
+ACCESSIBILITY_AUDIT
+NAVIGATION_AUDIT
+PERMISSION_AUDIT
+NOTIFICATION_AUDIT
+EXECUTOR_AUDIT
+DATA_INTEGRITY_AUDIT
+SECURITY_AUDIT
+ENGINEERING_AUDIT
+SPEC_AUDIT
+
+EV14_HASHES
+EV15_C_PRESERVATION
+EV15_D_PRESERVATION
+EV15_E_PRESERVATION
+
+PROVIDER_AUTH_001_STATUS
+CLAUDE_CODE_LIVE_STATUS
+
+OPEN_CRITICAL
+OPEN_IMPORTANT
+OPEN_POLISH
+
+VISUAL_DEBT_TOTAL
+VISUAL_DEBT_ADDED
+
+COMMIT
+PUSH_RESULT
+BRANCH
+UPSTREAM
+WORKTREE_STATUS
+AHEAD_BEHIND
+
+STOP.
+
+Do NOT start EV15-G.

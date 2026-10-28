@@ -1,0 +1,87 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "d13d1bad636c93ab68653d9d04458c01fabbb7e5cdbcefd1d79cce9abf3f9f4f",
+  "status": "PASS",
+  "trace": [
+    {
+      "at": "2026-10-08T03:09:40.700Z",
+      "op": "select",
+      "name": "Entrega",
+      "value": "OFF",
+      "role": "combobox"
+    },
+    {
+      "at": "2026-10-08T03:09:40.974Z",
+      "op": "click",
+      "name": "Salvar configurações",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:09:41.029Z",
+      "selector": "dialog[open]",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:09:41.173Z",
+      "op": "click",
+      "name": "Configurações de notificações",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:09:41.259Z",
+      "selector": ".notification-settings-fields",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:09:41.320Z",
+      "op": "assertValue",
+      "name": "Entrega",
+      "value": "OFF",
+      "role": "combobox"
+    },
+    {
+      "at": "2026-10-08T03:09:41.370Z",
+      "op": "select",
+      "name": "Entrega",
+      "value": "SYSTEM",
+      "role": "combobox"
+    },
+    {
+      "at": "2026-10-08T03:09:41.465Z",
+      "op": "click",
+      "name": "Silenciar por 1 hora",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:09:41.592Z",
+      "op": "click",
+      "name": "Ativar notificações",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:09:41.754Z",
+      "op": "click",
+      "name": "Salvar configurações",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:09:41.813Z",
+      "selector": "dialog[open]",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T03:09:41.851Z",
+      "op": "snapshot"
+    },
+    {
+      "at": "2026-10-08T03:09:41.972Z",
+      "op": "click",
+      "name": "Iniciar Builder",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T03:09:42.035Z",
+      "op": "snapshot"
+    }
+  ]
+}

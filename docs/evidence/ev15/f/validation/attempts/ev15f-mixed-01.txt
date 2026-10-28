@@ -1,0 +1,61 @@
+warning: in the working copy of 'context-a.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'rename-me.txt', LF will be replaced by CRLF the next time Git touches it
+PASS Native Open project with owned folder-dialog selection
+PASS Builder web_app Apply adds structure without execution
+locator.click: Timeout 25000ms exceeded.
+Call log:
+  - waiting for locator('.canvas-node[data-node-type="files"] .canvas-node__header').first()
+    - locator resolved to <header class="canvas-node__header">…</header>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <strong>Browser</strong> from <div tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="05593d63-774e-43ae-8b9d-367ffe680936" class="react-flow__node react-flow__node-nodus selectable" data-testid="rf__node-05593d63-774e-43ae-8b9d-367ffe680936">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <strong>Browser</strong> from <div tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="05593d63-774e-43ae-8b9d-367ffe680936" class="react-flow__node react-flow__node-nodus selectable" data-testid="rf__node-05593d63-774e-43ae-8b9d-367ffe680936">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    47 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <strong>Browser</strong> from <div tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="05593d63-774e-43ae-8b9d-367ffe680936" class="react-flow__node react-flow__node-nodus selectable" data-testid="rf__node-05593d63-774e-43ae-8b9d-367ffe680936">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+    at focus (C:\Users\dluxa\Documents\Codex\Nodus\docs\evidence\ev15\f\harness\native-mixed.mjs:19:220)
+    at async file:///C:/Users/dluxa/Documents/Codex/Nodus/docs/evidence/ev15/f/harness/native-mixed.mjs:37:8 {
+  log: [
+    `  - waiting for locator('.canvas-node[data-node-type="files"] .canvas-node__header').first()`,
+    '    - locator resolved to <header class="canvas-node__header">…</header>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <strong>Browser</strong> from <div tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="05593d63-774e-43ae-8b9d-367ffe680936" class="react-flow__node react-flow__node-nodus selectable" data-testid="rf__node-05593d63-774e-43ae-8b9d-367ffe680936">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <strong>Browser</strong> from <div tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="05593d63-774e-43ae-8b9d-367ffe680936" class="react-flow__node react-flow__node-nodus selectable" data-testid="rf__node-05593d63-774e-43ae-8b9d-367ffe680936">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    47 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <strong>Browser</strong> from <div tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" data-id="05593d63-774e-43ae-8b9d-367ffe680936" class="react-flow__node react-flow__node-nodus selectable" data-testid="rf__node-05593d63-774e-43ae-8b9d-367ffe680936">…</div> subtree intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

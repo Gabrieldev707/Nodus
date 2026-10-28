@@ -1,0 +1,890 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "Packaged first run migrates fresh local DB and ignores Vite/canvas/EV12 fixture flags",
+      "status": "PASS",
+      "evidence": {
+        "packaged": true,
+        "version": "0.0.1",
+        "userData": "C:\\Users\\dluxa\\OneDrive\\Documentos\\ChatGPT\\Nodus\\work\\ev15g-readiness-06\\profile"
+      }
+    },
+    {
+      "name": "Version 0.0.1 is coherent in package/runtime/Settings",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Second launch exits and reuses the owning profile window",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Native locale change leaves durable navigation/content unchanged",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "Explicit pt-BR preference survives clean packaged restart",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "en native core surfaces, modal focus, two widths and three themes",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "en native policy decisions store canonical DENY/ALLOW and revoke without translated values",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "pt-BR native core surfaces, modal focus, two widths and three themes",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "pt-BR native policy decisions store canonical DENY/ALLOW and revoke without translated values",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "PT-BR Library search and category preserve canonical option identities",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "All 15 built-in Blueprints pass real scenario Preview/Apply with no execution or permission escalation",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "en provider actions remain gated, no account read or auth assertion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "en Builder Blank/Describe/Cancel/error states preserve existing Paths",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "pt-BR provider actions remain gated, no account read or auth assertion",
+      "status": "PASS",
+      "evidence": true
+    },
+    {
+      "name": "pt-BR Builder Blank/Describe/Cancel/error states preserve existing Paths",
+      "status": "PASS",
+      "evidence": true
+    }
+  ],
+  "accessibility": [
+    {
+      "label": "en Settings 1320",
+      "missingNames": []
+    },
+    {
+      "label": "en Library 1320",
+      "missingNames": []
+    },
+    {
+      "label": "en History 1320",
+      "missingNames": []
+    },
+    {
+      "label": "en Connections 1320",
+      "missingNames": []
+    },
+    {
+      "label": "en Usage 1320",
+      "missingNames": []
+    },
+    {
+      "label": "en Permission Center 1320",
+      "missingNames": []
+    },
+    {
+      "label": "en Notifications 1320",
+      "missingNames": []
+    },
+    {
+      "label": "en Settings 960",
+      "missingNames": []
+    },
+    {
+      "label": "en Library 960",
+      "missingNames": []
+    },
+    {
+      "label": "en History 960",
+      "missingNames": []
+    },
+    {
+      "label": "en Connections 960",
+      "missingNames": []
+    },
+    {
+      "label": "en Usage 960",
+      "missingNames": []
+    },
+    {
+      "label": "en Permission Center 960",
+      "missingNames": []
+    },
+    {
+      "label": "en Notifications 960",
+      "missingNames": []
+    },
+    {
+      "label": "en Pure Light Settings",
+      "missingNames": []
+    },
+    {
+      "label": "en Graphite Dark Settings",
+      "missingNames": []
+    },
+    {
+      "label": "en True Black Settings",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Settings 1320",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Library 1320",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR History 1320",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Connections 1320",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Usage 1320",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Permission Center 1320",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Notifications 1320",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Settings 960",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Library 960",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR History 960",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Connections 960",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Usage 960",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Permission Center 960",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Notifications 960",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Pure Light Settings",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Graphite Dark Settings",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR True Black Settings",
+      "missingNames": []
+    },
+    {
+      "label": "en CONVERSATION Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "en FILES Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "en NOTE Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "en DIAGRAM Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "en BROWSER Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "en TERMINAL Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "en Builder error/disabled controls",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR CONVERSATION Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR FILES Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR NOTE Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR DIAGRAM Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR BROWSER Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR TERMINAL Focus/controls",
+      "missingNames": []
+    },
+    {
+      "label": "pt-BR Builder error/disabled controls",
+      "missingNames": []
+    }
+  ],
+  "layouts": [
+    {
+      "label": "en Settings 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 420,
+          "right": 900,
+          "top": 28,
+          "bottom": 760
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en Library 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "en History 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "en Connections 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "en Usage 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "en Permission Center 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 380,
+          "right": 940,
+          "top": 187.15000915527344,
+          "bottom": 592.8500213623047
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en Notifications 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 380,
+          "right": 940,
+          "top": 271.70001220703125,
+          "bottom": 508.3000183105469
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en Settings 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 240.8000030517578,
+          "right": 720.8000030517578,
+          "top": 28,
+          "bottom": 760
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en Library 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "en History 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "en Connections 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "en Usage 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "en Permission Center 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 200.8000030517578,
+          "right": 760.8000030517578,
+          "top": 187.15000915527344,
+          "bottom": 592.8500213623047
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en Notifications 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 200.8000030517578,
+          "right": 760.8000030517578,
+          "top": 271.70001220703125,
+          "bottom": 508.3000183105469
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en Pure Light Settings",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 240.8000030517578,
+          "right": 720.8000030517578,
+          "top": 24,
+          "bottom": 756
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en Graphite Dark Settings",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 240.8000030517578,
+          "right": 720.8000030517578,
+          "top": 24,
+          "bottom": 756
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en True Black Settings",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 240.8000030517578,
+          "right": 720.8000030517578,
+          "top": 24,
+          "bottom": 756
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Settings 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 420,
+          "right": 900,
+          "top": 26.152664184570312,
+          "bottom": 758.1526641845703
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Library 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR History 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Connections 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Usage 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Permission Center 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 380,
+          "right": 940,
+          "top": 187.15000915527344,
+          "bottom": 592.8500213623047
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Notifications 1320",
+      "width": 1320,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 380,
+          "right": 940,
+          "top": 271.70001220703125,
+          "bottom": 508.3000183105469
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Settings 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 240.8000030517578,
+          "right": 720.8000030517578,
+          "top": 28,
+          "bottom": 760
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Library 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR History 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Connections 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Usage 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Permission Center 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 200.8000030517578,
+          "right": 760.8000030517578,
+          "top": 187.15000915527344,
+          "bottom": 592.8500213623047
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Notifications 960",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 200.8000030517578,
+          "right": 760.8000030517578,
+          "top": 271.70001220703125,
+          "bottom": 508.3000183105469
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Pure Light Settings",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 240.8000030517578,
+          "right": 720.8000030517578,
+          "top": 24,
+          "bottom": 756
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Graphite Dark Settings",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 240.8000030517578,
+          "right": 720.8000030517578,
+          "top": 24,
+          "bottom": 756
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR True Black Settings",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 240.8000030517578,
+          "right": 720.8000030517578,
+          "top": 24,
+          "bottom": 756
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en CONVERSATION Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0.8702148795127869,
+          "right": 960.7297729849815,
+          "top": 36.67329025268555,
+          "bottom": 779.326732635498
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en FILES Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0.3456054627895355,
+          "right": 961.254418939352,
+          "top": 36.26738357543945,
+          "bottom": 779.7326545715332
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en NOTE Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0.8670898675918579,
+          "right": 960.7329345941544,
+          "top": 36.670875549316406,
+          "bottom": 779.3290786743164
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en DIAGRAM Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0,
+          "right": 961.6000366210938,
+          "top": 36,
+          "bottom": 780
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en BROWSER Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0.865771472454071,
+          "right": 960.7341186404228,
+          "top": 36.66984939575195,
+          "bottom": 779.3301887512207
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en TERMINAL Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 1.3232421875,
+          "right": 960.2767944335938,
+          "top": 37.023780822753906,
+          "bottom": 778.9762344360352
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "en Builder error/disabled controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 200.8000030517578,
+          "right": 760.8000030517578,
+          "top": 16,
+          "bottom": 764
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR CONVERSATION Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0.865917980670929,
+          "right": 960.7340820431709,
+          "top": 36.66994857788086,
+          "bottom": 779.3301048278809
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR FILES Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0,
+          "right": 961.6000366210938,
+          "top": 36,
+          "bottom": 780
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR NOTE Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0.856884777545929,
+          "right": 960.7432373166084,
+          "top": 36.6629638671875,
+          "bottom": 779.3369750976562
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR DIAGRAM Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0,
+          "right": 961.6000366210938,
+          "top": 36,
+          "bottom": 780
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR BROWSER Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0.8692383170127869,
+          "right": 960.7307495474815,
+          "top": 36.67253494262695,
+          "bottom": 779.3274421691895
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR TERMINAL Focus/controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 0.8690429925918579,
+          "right": 960.7309814691544,
+          "top": 36.67236328125,
+          "bottom": 779.32763671875
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "pt-BR Builder error/disabled controls",
+      "width": 962,
+      "height": 780,
+      "bodyOverflow": false,
+      "dialogs": [
+        {
+          "left": 200.8000030517578,
+          "right": 760.8000030517578,
+          "top": 16,
+          "bottom": 764
+        }
+      ],
+      "clipped": []
+    }
+  ],
+  "errors": [],
+  "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'en' !== 'pt-BR'\n"
+}

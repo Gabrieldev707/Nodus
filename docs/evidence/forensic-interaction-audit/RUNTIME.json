@@ -1,0 +1,593 @@
+{
+  "method": "DIRECT_PRODUCTION_CORE_NOT_HEADED_DOGFOOD",
+  "mode": "codex",
+  "events": [
+    {
+      "type": "EXPLICIT_AUDIT_PERMISSION",
+      "capability": "EXTERNAL_INTEGRATION_ACTION",
+      "resource": "executor:codex"
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "executor": "shell",
+      "status": "COMPLETED",
+      "exitCode": 0,
+      "observedMarker": true,
+      "durationMs": 399,
+      "wallMs": 1575,
+      "contextItems": 1,
+      "estimatedTokens": 7,
+      "resultContainsCommandOutput": false,
+      "resultSelected": false
+    },
+    {
+      "cycle": 2,
+      "executor": "shell",
+      "status": "COMPLETED",
+      "exitCode": 0,
+      "observedMarker": true,
+      "durationMs": 101,
+      "wallMs": 994,
+      "contextItems": 2,
+      "estimatedTokens": 110,
+      "resultContainsCommandOutput": false,
+      "resultSelected": false
+    },
+    {
+      "cycle": 3,
+      "executor": "shell",
+      "status": "COMPLETED",
+      "exitCode": 0,
+      "observedMarker": true,
+      "durationMs": 99,
+      "wallMs": 1070,
+      "contextItems": 2,
+      "estimatedTokens": 110,
+      "resultContainsCommandOutput": false,
+      "resultSelected": false
+    }
+  ],
+  "pty": [
+    {
+      "count": 0,
+      "sessionCount": 0,
+      "pids": [],
+      "shell": "cmd.exe",
+      "nodeWorkingSet": 247652352
+    },
+    {
+      "count": 1,
+      "sessionCount": 1,
+      "pids": [
+        14136
+      ],
+      "shell": "cmd.exe",
+      "nodeWorkingSet": 256888832
+    },
+    {
+      "count": 2,
+      "sessionCount": 2,
+      "pids": [
+        14136,
+        25592
+      ],
+      "shell": "cmd.exe",
+      "nodeWorkingSet": 263352320
+    },
+    {
+      "count": 5,
+      "sessionCount": 5,
+      "pids": [
+        14136,
+        25592,
+        23488,
+        13740,
+        24132
+      ],
+      "shell": "cmd.exe",
+      "nodeWorkingSet": 296050688
+    },
+    {
+      "count": 0,
+      "phase": "after_close",
+      "sessionCount": 0,
+      "nodeWorkingSet": 297013248
+    }
+  ],
+  "tokens": [
+    {
+      "messages": 1,
+      "variant": "none",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 99,
+      "estimatedContentTokens": 25,
+      "serializationBytes": 171,
+      "estimatedSerializationTokens": 43,
+      "explicitAllHistoryTokens": 25
+    },
+    {
+      "messages": 1,
+      "variant": "small",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 227,
+      "estimatedContentTokens": 57,
+      "serializationBytes": 381,
+      "estimatedSerializationTokens": 96,
+      "explicitAllHistoryTokens": 25
+    },
+    {
+      "messages": 1,
+      "variant": "multiple",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 995,
+      "estimatedContentTokens": 249,
+      "serializationBytes": 1313,
+      "estimatedSerializationTokens": 329,
+      "explicitAllHistoryTokens": 25
+    },
+    {
+      "messages": 1,
+      "variant": "large",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 262243,
+      "estimatedContentTokens": 65561,
+      "serializationBytes": 262397,
+      "estimatedSerializationTokens": 65600,
+      "explicitAllHistoryTokens": 25
+    },
+    {
+      "messages": 1,
+      "variant": "previous_result",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 146,
+      "estimatedContentTokens": 37,
+      "serializationBytes": 288,
+      "estimatedSerializationTokens": 72,
+      "explicitAllHistoryTokens": 25
+    },
+    {
+      "messages": 1,
+      "variant": "long_logs",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 80099,
+      "estimatedContentTokens": 20025,
+      "serializationBytes": 80253,
+      "estimatedSerializationTokens": 20064,
+      "explicitAllHistoryTokens": 25
+    },
+    {
+      "messages": 10,
+      "variant": "none",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 99,
+      "estimatedContentTokens": 25,
+      "serializationBytes": 171,
+      "estimatedSerializationTokens": 43,
+      "explicitAllHistoryTokens": 250
+    },
+    {
+      "messages": 10,
+      "variant": "small",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 227,
+      "estimatedContentTokens": 57,
+      "serializationBytes": 381,
+      "estimatedSerializationTokens": 96,
+      "explicitAllHistoryTokens": 250
+    },
+    {
+      "messages": 10,
+      "variant": "multiple",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 995,
+      "estimatedContentTokens": 249,
+      "serializationBytes": 1313,
+      "estimatedSerializationTokens": 329,
+      "explicitAllHistoryTokens": 250
+    },
+    {
+      "messages": 10,
+      "variant": "large",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 262243,
+      "estimatedContentTokens": 65561,
+      "serializationBytes": 262397,
+      "estimatedSerializationTokens": 65600,
+      "explicitAllHistoryTokens": 250
+    },
+    {
+      "messages": 10,
+      "variant": "previous_result",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 146,
+      "estimatedContentTokens": 37,
+      "serializationBytes": 288,
+      "estimatedSerializationTokens": 72,
+      "explicitAllHistoryTokens": 250
+    },
+    {
+      "messages": 10,
+      "variant": "long_logs",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 80099,
+      "estimatedContentTokens": 20025,
+      "serializationBytes": 80253,
+      "estimatedSerializationTokens": 20064,
+      "explicitAllHistoryTokens": 250
+    },
+    {
+      "messages": 50,
+      "variant": "none",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 99,
+      "estimatedContentTokens": 25,
+      "serializationBytes": 171,
+      "estimatedSerializationTokens": 43,
+      "explicitAllHistoryTokens": 1250
+    },
+    {
+      "messages": 50,
+      "variant": "small",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 227,
+      "estimatedContentTokens": 57,
+      "serializationBytes": 381,
+      "estimatedSerializationTokens": 96,
+      "explicitAllHistoryTokens": 1250
+    },
+    {
+      "messages": 50,
+      "variant": "multiple",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 995,
+      "estimatedContentTokens": 249,
+      "serializationBytes": 1313,
+      "estimatedSerializationTokens": 329,
+      "explicitAllHistoryTokens": 1250
+    },
+    {
+      "messages": 50,
+      "variant": "large",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 262243,
+      "estimatedContentTokens": 65561,
+      "serializationBytes": 262397,
+      "estimatedSerializationTokens": 65600,
+      "explicitAllHistoryTokens": 1250
+    },
+    {
+      "messages": 50,
+      "variant": "previous_result",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 146,
+      "estimatedContentTokens": 37,
+      "serializationBytes": 288,
+      "estimatedSerializationTokens": 72,
+      "explicitAllHistoryTokens": 1250
+    },
+    {
+      "messages": 50,
+      "variant": "long_logs",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 80099,
+      "estimatedContentTokens": 20025,
+      "serializationBytes": 80253,
+      "estimatedSerializationTokens": 20064,
+      "explicitAllHistoryTokens": 1250
+    },
+    {
+      "messages": 100,
+      "variant": "none",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 99,
+      "estimatedContentTokens": 25,
+      "serializationBytes": 171,
+      "estimatedSerializationTokens": 43,
+      "explicitAllHistoryTokens": 2500
+    },
+    {
+      "messages": 100,
+      "variant": "small",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 227,
+      "estimatedContentTokens": 57,
+      "serializationBytes": 381,
+      "estimatedSerializationTokens": 96,
+      "explicitAllHistoryTokens": 2500
+    },
+    {
+      "messages": 100,
+      "variant": "multiple",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 995,
+      "estimatedContentTokens": 249,
+      "serializationBytes": 1313,
+      "estimatedSerializationTokens": 329,
+      "explicitAllHistoryTokens": 2500
+    },
+    {
+      "messages": 100,
+      "variant": "large",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 262243,
+      "estimatedContentTokens": 65561,
+      "serializationBytes": 262397,
+      "estimatedSerializationTokens": 65600,
+      "explicitAllHistoryTokens": 2500
+    },
+    {
+      "messages": 100,
+      "variant": "previous_result",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 146,
+      "estimatedContentTokens": 37,
+      "serializationBytes": 288,
+      "estimatedSerializationTokens": 72,
+      "explicitAllHistoryTokens": 2500
+    },
+    {
+      "messages": 100,
+      "variant": "long_logs",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 80099,
+      "estimatedContentTokens": 20025,
+      "serializationBytes": 80253,
+      "estimatedSerializationTokens": 20064,
+      "explicitAllHistoryTokens": 2500
+    },
+    {
+      "messages": 200,
+      "variant": "none",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 99,
+      "estimatedContentTokens": 25,
+      "serializationBytes": 171,
+      "estimatedSerializationTokens": 43,
+      "explicitAllHistoryTokens": 5000
+    },
+    {
+      "messages": 200,
+      "variant": "small",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 227,
+      "estimatedContentTokens": 57,
+      "serializationBytes": 381,
+      "estimatedSerializationTokens": 96,
+      "explicitAllHistoryTokens": 5000
+    },
+    {
+      "messages": 200,
+      "variant": "multiple",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 995,
+      "estimatedContentTokens": 249,
+      "serializationBytes": 1313,
+      "estimatedSerializationTokens": 329,
+      "explicitAllHistoryTokens": 5000
+    },
+    {
+      "messages": 200,
+      "variant": "large",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 262243,
+      "estimatedContentTokens": 65561,
+      "serializationBytes": 262397,
+      "estimatedSerializationTokens": 65600,
+      "explicitAllHistoryTokens": 5000
+    },
+    {
+      "messages": 200,
+      "variant": "previous_result",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 146,
+      "estimatedContentTokens": 37,
+      "serializationBytes": 288,
+      "estimatedSerializationTokens": 72,
+      "explicitAllHistoryTokens": 5000
+    },
+    {
+      "messages": 200,
+      "variant": "long_logs",
+      "method": "SYNTHETIC_CONTROLLED_COMPILER_FIXTURE_NOT_UI",
+      "implicitHistory": false,
+      "contentBytes": 80099,
+      "estimatedContentTokens": 20025,
+      "serializationBytes": 80253,
+      "estimatedSerializationTokens": 20064,
+      "explicitAllHistoryTokens": 5000
+    }
+  ],
+  "restart": {
+    "before": {
+      "sources": 5,
+      "runs": 4,
+      "results": 4
+    },
+    "after": {
+      "sources": 5,
+      "runs": 4,
+      "results": 4
+    },
+    "livePtys": 0,
+    "status": "CORE_CLEAN_RESTART_NOT_ELECTRON_UI"
+  },
+  "send": {
+    "sourceType": "CONVERSATION_SELECTION",
+    "selected": false,
+    "visibleMessages": 1,
+    "runsDelta": 0,
+    "livePtys": 0,
+    "selectedContextItems": 0
+  },
+  "duplication": {
+    "sameContentDistinctIdentityAccepted": true,
+    "avoidableContentBytes": 1000,
+    "avoidableEstimatedTokens": 250
+  },
+  "limit": {
+    "rejected": true,
+    "message": "Compiled context exceeds the 10 MB limit; select less context. No content was silently truncated."
+  },
+  "capacity": {
+    "sixthRejected": true,
+    "error": "TerminalCapacityError",
+    "limit": 5
+  },
+  "freeShell": {
+    "arbitrarySafeCommandObserved": true,
+    "cwdMatchesProject": true,
+    "resizeInvoked": true,
+    "sessionIdStable": true
+  },
+  "codexAvailability": {
+    "available": true,
+    "status": "AVAILABLE",
+    "version": "codex-cli 0.160.1"
+  },
+  "codexActive": {
+    "terminalPtyCount": 0,
+    "terminalMetadataStatus": "STARTING"
+  },
+  "codex": {
+    "status": "COMPLETED",
+    "exitCode": 0,
+    "durationMs": 36291,
+    "responseInRawLog": true,
+    "responseInResultSource": false,
+    "officialThreadPersisted": true,
+    "stdoutEventTypes": [
+      "thread.started",
+      "turn.started",
+      "item.started",
+      "item.completed",
+      "item.completed",
+      "turn.completed"
+    ],
+    "reportedUsage": {
+      "input_tokens": 38715,
+      "cached_input_tokens": 32512,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 203,
+      "reasoning_output_tokens": 62
+    },
+    "requestedModel": null,
+    "requestedEffort": null,
+    "effectiveModel": null,
+    "effectiveEffort": null,
+    "changedFiles": []
+  },
+  "usage": {
+    "runs": [
+      {
+        "total": 4,
+        "executors": [
+          "codex",
+          "shell"
+        ]
+      }
+    ],
+    "activities": [
+      {
+        "kind": "RUN",
+        "executor": "shell",
+        "tokens": null,
+        "cost": {
+          "kind": "UNKNOWN_COST",
+          "amount": null,
+          "currency": null
+        }
+      },
+      {
+        "kind": "RUN",
+        "executor": "shell",
+        "tokens": null,
+        "cost": {
+          "kind": "UNKNOWN_COST",
+          "amount": null,
+          "currency": null
+        }
+      },
+      {
+        "kind": "RUN",
+        "executor": "shell",
+        "tokens": null,
+        "cost": {
+          "kind": "UNKNOWN_COST",
+          "amount": null,
+          "currency": null
+        }
+      },
+      {
+        "kind": "RUN",
+        "executor": "codex",
+        "tokens": null,
+        "cost": {
+          "kind": "UNKNOWN_COST",
+          "amount": null,
+          "currency": null
+        }
+      },
+      {
+        "kind": "CONVERSATION",
+        "executor": null,
+        "tokens": null,
+        "cost": {
+          "kind": "UNKNOWN_COST",
+          "amount": null,
+          "currency": null
+        }
+      }
+    ],
+    "context": [
+      {
+        "prepared": {
+          "handoffs": 8,
+          "items": 12,
+          "files": 0,
+          "characters": 1946,
+          "bytes": 1946,
+          "estimatedTokens": 488
+        },
+        "transferred": {
+          "handoffs": 4,
+          "items": 6,
+          "files": 0,
+          "characters": 973,
+          "bytes": 973,
+          "estimatedTokens": 244
+        }
+      }
+    ]
+  }
+}

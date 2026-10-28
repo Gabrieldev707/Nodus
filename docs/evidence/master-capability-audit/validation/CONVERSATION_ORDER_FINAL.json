@@ -1,0 +1,165 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "1c15cf88fce9c45165a7ae69486fdf6b7740b49ad2d36a7316847efd520b377f",
+  "numTotalTestSuites": 8,
+  "numPassedTestSuites": 8,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 17,
+  "numPassedTests": 17,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791421863736,
+  "success": true,
+  "testFiles": [
+    {
+      "name": "<repo>/packages/core/src/conversation-continuity.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "durable conversation continuity boundary rejects provenance cycles and cross-project chains",
+          "status": "passed",
+          "duration": 16.08860000000095,
+          "failureCount": 0
+        },
+        {
+          "name": "durable conversation continuity boundary reconciles actual nested Handoff results once, isolates conversations and leaves context unselected",
+          "status": "passed",
+          "duration": 671.5295000000006,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/conversation-loop.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Conversation Handoff and local Result return compiles only chosen Sources and the excerpt without requiring a connection or executing",
+          "status": "passed",
+          "duration": 758.7377000000015,
+          "failureCount": 0
+        },
+        {
+          "name": "Conversation Handoff and local Result return returns an observed Result idempotently to one Conversation with executor provenance and no hidden inclusion",
+          "status": "passed",
+          "duration": 267.57420000000275,
+          "failureCount": 0
+        },
+        {
+          "name": "Conversation Handoff and local Result return records source-backed research in an existing Note with version conflict protection",
+          "status": "passed",
+          "duration": 229.92029999999795,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/conversation-bridge-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ConversationBridgeService turns only an explicit user selection into a provenance-bearing Handoff",
+          "status": "passed",
+          "duration": 8.340400000000045,
+          "failureCount": 0
+        },
+        {
+          "name": "ConversationBridgeService formats observable RunResult facts without inferred prose or local artifact paths",
+          "status": "passed",
+          "duration": 1.963700000000017,
+          "failureCount": 0
+        },
+        {
+          "name": "ConversationBridgeService never turns unobserved Git changes into an assertion that no files changed",
+          "status": "passed",
+          "duration": 2.766700000000128,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/conversation-events.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "places an explicitly imported earlier Result before the new message and between earlier messages",
+          "status": "passed",
+          "duration": 50.284599999999955,
+          "failureCount": 0
+        },
+        {
+          "name": "shows a Run once when the same Result is also present as an explicit imported Source",
+          "status": "passed",
+          "duration": 1.1295999999999822,
+          "failureCount": 0
+        },
+        {
+          "name": "deduplicates imported Run identities using the first capture and deterministically orders ties",
+          "status": "passed",
+          "duration": 1.0208999999999833,
+          "failureCount": 0
+        },
+        {
+          "name": "does not turn arbitrary captured context into a chat message or executor Result",
+          "status": "passed",
+          "duration": 1.428600000000074,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/ConversationRunMessage.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "renders COMPLETED from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 83.89460000000145,
+          "failureCount": 0
+        },
+        {
+          "name": "renders FAILED from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 6.016600000000835,
+          "failureCount": 0
+        },
+        {
+          "name": "renders INTERRUPTED from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 14.141700000000128,
+          "failureCount": 0
+        },
+        {
+          "name": "renders TIMEOUT from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 7.480999999999767,
+          "failureCount": 0
+        },
+        {
+          "name": "renders RUNNING from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 4.247299999999086,
+          "failureCount": 0
+        }
+      ]
+    }
+  ]
+}

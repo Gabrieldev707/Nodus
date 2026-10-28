@@ -1,0 +1,62 @@
+{
+  "FORMAL_SERIES_ID": "v4-3-git-20261003-01",
+  "HOST_ID": "ev14-host-d47a483da67d991e2f5fcf61108be3577a5e9b275c0ea467484d703b9dcb332e",
+  "HOST_METADATA_DIGEST": "2014b511cc304d8cd4aa9a5ec2029959df174f0e8216e9defc5c632c3f678cd5",
+  "TOOLING_MANIFEST_HASH": "6daab9372de7fdcd30c0ceefdea3522a1f67651a7724a81af99e8f30d279b203",
+  "HEAD_COMMIT": "035b4f2a5fe539f115e91fbedd94f67b6658d58a",
+  "BOUND_AT": "2026-10-04T02:22:38.355Z",
+  "BINDING_VERSION": "EV14-HOST-BINDING-1",
+  "EVIDENCE_PURPOSE": "FORMAL_GIT_RESOLUTION_QUALIFICATION",
+  "CLASSIFICATION": "NON_ACCEPTANCE",
+  "qualificationId": "v4-3-git-20261003-01",
+  "status": "QUALIFIED",
+  "candidates": [
+    {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "basename": "git.exe",
+      "sha256": "7cd588850959546663c81077af076835558c6a6af33506a64a65784743df92a1",
+      "version": "git version 2.56.0.windows.1",
+      "type": "SYSTEM_INSTALLED",
+      "source": "CANONICALIZED_CHILD_PATH",
+      "reachable": true
+    },
+    {
+      "path": "%USERPROFILE%\\.cache\\codex-runtimes\\codex-primary-runtime\\dependencies\\native\\git\\cmd\\git.exe",
+      "basename": "git.exe",
+      "sha256": "c53279919fdea03474bb23b465b3a82287157491f1bd69a5eb82dd9831582333",
+      "version": "NOT_EXECUTED_UNAPPROVED_IDENTITY",
+      "type": "PRIVATE_OR_BUNDLED",
+      "source": "CANONICALIZED_CHILD_PATH",
+      "reachable": true
+    }
+  ],
+  "selected": {
+    "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+    "basename": "git.exe",
+    "sha256": "7cd588850959546663c81077af076835558c6a6af33506a64a65784743df92a1",
+    "version": "git version 2.56.0.windows.1",
+    "type": "SYSTEM_INSTALLED",
+    "source": "CANONICALIZED_CHILD_PATH",
+    "reachable": true
+  },
+  "parentGit": "PASS",
+  "childGit": "PASS",
+  "child": {
+    "git": {
+      "path": "C:\\Program Files\\Git\\cmd\\git.exe",
+      "sha256": "7cd588850959546663c81077af076835558c6a6af33506a64a65784743df92a1",
+      "version": "git version 2.56.0.windows.1",
+      "available": true
+    },
+    "branch": "codex/ev14-full-regression-product-audit",
+    "head": "035b4f2a5fe539f115e91fbedd94f67b6658d58a"
+  },
+  "preHostBoundaryReached": true,
+  "hostSampleStarted": false,
+  "formalSeriesCreated": false,
+  "provenanceSanityRepeated": false,
+  "D02Started": false,
+  "EV4Started": false,
+  "policy": "UNIQUE_CANONICAL_PATH_MATCHING_APPROVED_SHA256_AND_VERSION; NO_ENUMERATION_PRECEDENCE",
+  "timestamp": "2026-10-04T02:22:42.187Z"
+}

@@ -1,0 +1,4644 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "3ac8981af2ac8beeb3f4c566eb2bdd4b9ebe6e2c616160b780d92cfff5c8f063",
+  "numTotalTestSuites": 288,
+  "numPassedTestSuites": 286,
+  "numFailedTestSuites": 2,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 616,
+  "numPassedTests": 612,
+  "numFailedTests": 1,
+  "numPendingTests": 3,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791418712578,
+  "success": false,
+  "testFiles": [
+    {
+      "name": "<repo>/packages/core/src/activity-projector.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Activity projection persists human-readable lifecycle entries with entity provenance",
+          "status": "passed",
+          "duration": 34.53839999999991,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/application.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Core application composition owns migrations, GraphQL services, Activity, and durable project history",
+          "status": "passed",
+          "duration": 349.61320000000023,
+          "failureCount": 0
+        },
+        {
+          "name": "Core application composition keeps an interactive terminal owned by Core across independent GraphQL operations",
+          "status": "passed",
+          "duration": 179.74039999999968,
+          "failureCount": 0
+        },
+        {
+          "name": "Core application composition records startup reconciliation for only sessions that were live before restart",
+          "status": "passed",
+          "duration": 202.81020000000035,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/conversation-continuity.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "durable conversation continuity boundary rejects provenance cycles and cross-project chains",
+          "status": "passed",
+          "duration": 5.5854999999996835,
+          "failureCount": 0
+        },
+        {
+          "name": "durable conversation continuity boundary reconciles actual nested Handoff results once, isolates conversations and leaves context unselected",
+          "status": "passed",
+          "duration": 223.375,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/conversation-loop.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Conversation Handoff and local Result return compiles only chosen Sources and the excerpt without requiring a connection or executing",
+          "status": "passed",
+          "duration": 264.53849999999966,
+          "failureCount": 0
+        },
+        {
+          "name": "Conversation Handoff and local Result return returns an observed Result idempotently to one Conversation with executor provenance and no hidden inclusion",
+          "status": "passed",
+          "duration": 76.23030000000017,
+          "failureCount": 0
+        },
+        {
+          "name": "Conversation Handoff and local Result return records source-backed research in an existing Note with version conflict protection",
+          "status": "passed",
+          "duration": 64.72170000000006,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/environment-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV9 EnvironmentService returns complete scoped Activity without waiting for unrelated adapter discovery",
+          "status": "passed",
+          "duration": 10.120200000000011,
+          "failureCount": 0
+        },
+        {
+          "name": "EV9 EnvironmentService composes scoped truthful environment, process, activity and Usage data",
+          "status": "passed",
+          "duration": 45.6712,
+          "failureCount": 0
+        },
+        {
+          "name": "EV9 EnvironmentService revalidates project ownership and legal action state instead of accepting PIDs",
+          "status": "passed",
+          "duration": 5.610900000000015,
+          "failureCount": 0
+        },
+        {
+          "name": "EV9 EnvironmentService returns a bounded log only after terminal ownership validation",
+          "status": "passed",
+          "duration": 3.536399999999958,
+          "failureCount": 0
+        },
+        {
+          "name": "EV9 EnvironmentService makes stopped structured Run logs available and chooses the latest owned Run",
+          "status": "passed",
+          "duration": 5.303699999999935,
+          "failureCount": 0
+        },
+        {
+          "name": "EV9 EnvironmentService preserves PTY logs and rejects missing or foreign structured Run logs",
+          "status": "passed",
+          "duration": 3.1743999999999915,
+          "failureCount": 0
+        },
+        {
+          "name": "EV9 EnvironmentService bounds structured logs to the current project artifact directory",
+          "status": "passed",
+          "duration": 34.549999999999955,
+          "failureCount": 0
+        },
+        {
+          "name": "EV9 EnvironmentService removes terminal control sequences from display text without changing byte evidence",
+          "status": "passed",
+          "duration": 1.5967999999999165,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev10-notifications.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 Core notification projection attaches after Activity, persists across restart and never fails the source event when delivery throws",
+          "status": "passed",
+          "duration": 431.54089999999997,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev12-permission-recovery.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 Core permission and recovery boundaries blocks external Browser creation before runtime side effects and resumes only after a human grant",
+          "status": "passed",
+          "duration": 372.15160000000014,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 Core permission and recovery boundaries expires dead-epoch permission prompts and exposes a truthful bounded recovery summary",
+          "status": "passed",
+          "duration": 261.9242999999997,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev15-archive.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-C durable archive and truthful continuation canonicalizes CRLF only, preserves Markdown/code/Unicode, separates duplicate events and request retry identities",
+          "status": "passed",
+          "duration": 284.90110000000004,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation enforces Off / Ask decline and accept / Always only for explicit eligible local events",
+          "status": "passed",
+          "duration": 73.59999999999991,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation blocks finalized content/provenance writes, audits pin changes without affecting selections or hashes",
+          "status": "passed",
+          "duration": 63.757500000000164,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation searches content/title/source literally and paginates/filter projects/provider/pins without returning full content",
+          "status": "passed",
+          "duration": 156.64469999999937,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation compiles exact selected ranges and new context deterministically; Source/Handoff preserve archive provenance and content remains unchanged",
+          "status": "passed",
+          "duration": 91.26090000000022,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation rejects corruption and missing archives on Source refresh/compile while frozen Handoff snapshots remain unchanged",
+          "status": "passed",
+          "duration": 61.184400000000096,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation keeps sensitive literal historical text local and applies existing redaction only to derived context",
+          "status": "passed",
+          "duration": 66.5556000000006,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation survives existing database migration and restart with policy/metadata/content unchanged",
+          "status": "passed",
+          "duration": 165.73710000000028,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation does not create phantom captures on transaction interruption; retry after durable commit is idempotent",
+          "status": "passed",
+          "duration": 53.16330000000016,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation keeps History out of project export and rejects forged capture provenance",
+          "status": "passed",
+          "duration": 58.347999999999956,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C durable archive and truthful continuation bounds imports, rejects remote identity and capabilities rather than inferring official sessions",
+          "status": "passed",
+          "duration": 86.11809999999969,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev15e-file-recovery.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E file and Source lifecycle reports deleted live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "duration": 597.777,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports renamed live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "duration": 337.26590000000033,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports binary live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "duration": 173.95040000000063,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports oversized live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "duration": 197.07609999999931,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports workspace-moved live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "duration": 172.45910000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E file and Source lifecycle reports source-deleted live context honestly after restart while retaining the old Handoff",
+          "status": "passed",
+          "duration": 193.50970000000052,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev15e-lifecycle.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E runtime boundaries upgrades a populated pre-Library database without changing immutable History or Handoffs",
+          "status": "passed",
+          "duration": 494.7664999999997,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries derives Run context after restart from its immutable project-scoped Handoff",
+          "status": "passed",
+          "duration": 245.61080000000038,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries retains a historical draft for a missing node without blocking unrelated session checkpoints",
+          "status": "passed",
+          "duration": 199.1309000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries expires SESSION decisions on clean restart but preserves scoped persistent decisions",
+          "status": "passed",
+          "duration": 167.33899999999994,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries expires SESSION decisions on crash restart but preserves scoped persistent decisions",
+          "status": "passed",
+          "duration": 159.67169999999987,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries terminates pending permission waiters on clean close and requires a new decision after restart",
+          "status": "passed",
+          "duration": 162.91320000000087,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries does not reuse an ALLOW_ONCE grant and revocation returns the relevant capability to ASK",
+          "status": "passed",
+          "duration": 155.7399000000005,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries recovers orphan CREATED without trusting its stale PID or inventing a resume",
+          "status": "passed",
+          "duration": 184.76800000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries recovers orphan STARTING without trusting its stale PID or inventing a resume",
+          "status": "passed",
+          "duration": 163.46869999999944,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries recovers orphan RUNNING without trusting its stale PID or inventing a resume",
+          "status": "passed",
+          "duration": 164.60819999999967,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries recovers orphan WAITING_FOR_INPUT without trusting its stale PID or inventing a resume",
+          "status": "passed",
+          "duration": 215.0531000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries retains durable COMPLETED Result when killed before Run lifecycle update",
+          "status": "passed",
+          "duration": 253.11080000000038,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E runtime boundaries retains durable FAILED Result when killed before Run lifecycle update",
+          "status": "passed",
+          "duration": 202.34739999999965,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev15f-permission-session.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "routes structured Run authorization to its own active session (other project: false)",
+          "status": "passed",
+          "duration": 341.02909999999974,
+          "failureCount": 0
+        },
+        {
+          "name": "routes structured Run authorization to its own active session (other project: true)",
+          "status": "passed",
+          "duration": 184.67520000000013,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev3-canvas-structure.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 atomic Canvas structure reports owned Browser startup as live and refuses false stop acknowledgement",
+          "status": "passed",
+          "duration": 181.83110000000033,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 atomic Canvas structure persists an overview zoom needed to fit a large supported Canvas",
+          "status": "passed",
+          "duration": 5.107299999999668,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 atomic Canvas structure keeps legacy creation and geometry atomic with an existing Canvas document",
+          "status": "passed",
+          "duration": 64.14689999999973,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 atomic Canvas structure validates geometry, frame identities and nesting",
+          "status": "passed",
+          "duration": 5.389300000000276,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 atomic Canvas structure bootstraps legacy geometry, atomically saves, hides reversibly and keeps content/history/runtime",
+          "status": "passed",
+          "duration": 63.292399999999816,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 atomic Canvas structure rolls back node creation when the document write fails",
+          "status": "passed",
+          "duration": 73.64019999999982,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 atomic Canvas structure only explicit stop terminates all owned attached processes; Undo and orphan restore never spawn",
+          "status": "passed",
+          "duration": 166.01009999999997,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 atomic Canvas structure rejects using a retained node identity as a Frame",
+          "status": "passed",
+          "duration": 44.09339999999975,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev4-connections.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV4 connection policy and exact preview preserves settings and exact confirmed manifest across restart through the GraphQL boundary",
+          "status": "passed",
+          "duration": 468.3648000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 connection policy and exact preview validates ownership and settings, persists eligibility, confirms only preview bytes once",
+          "status": "passed",
+          "duration": 190.66909999999962,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 connection policy and exact preview rolls back Handoff persistence when its Connection cannot be linked",
+          "status": "passed",
+          "duration": 41.94380000000001,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev5-node-visual.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV5 Core-owned Conversation capture policy requires an eligible explicit Connection and persists a ready Handoff without dispatch",
+          "status": "passed",
+          "duration": 250.93079999999964,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev7-sources.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest preserves exact file, selected range, Note and Diagram bytes after live origins change, move or disappear",
+          "status": "passed",
+          "duration": 801.2626,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries",
+          "status": "passed",
+          "duration": 4892.798999999999,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest rejects traversal and symlink escape, excludes missing/oversize Sources, and detects artifact corruption",
+          "status": "passed",
+          "duration": 371.16949999999997,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest redacts conservative secret forms before context is persisted or previewed",
+          "status": "passed",
+          "duration": 191.9382000000005,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest fails closed on corrupted metadata and excludes aggregate context beyond the frozen total limit",
+          "status": "passed",
+          "duration": 1153.5058000000008,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 first-class Sources and immutable Context Manifest keeps Source scope isolated across project switching and reuses the exact snapshot after a pre-dispatch failure",
+          "status": "passed",
+          "duration": 783.1275999999998,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev8-ev9-reconciliation.test.ts",
+      "status": "failed",
+      "assertions": [
+        {
+          "name": "EV8 to EV9 retrospective integration projects immutable successful and failed Shell Runs through Environment, Activity and Usage",
+          "status": "failed",
+          "duration": 34473.8818,
+          "failureCount": 2
+        },
+        {
+          "name": "EV8 to EV9 retrospective integration turns orphaned EV8 work into one durable INTERRUPTED result and truthful EV9 projections",
+          "status": "passed",
+          "duration": 1889.0017000000007,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/ev8-execution-preview.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 executable checklist Handoff Preview freezes Context and Profile, rejects stale confirmations and has no direct execution bypass",
+          "status": "passed",
+          "duration": 458.0668000000005,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate3-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 3 deterministic roundtrip persists Handoff, Shell Run, Git result, Activity, notification, and restart history",
+          "status": "passed",
+          "duration": 22923.9255,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate6-canvas-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 6 persisted Canvas roundtrip reopens six node types, geometry, and a semantic connection from SQLite",
+          "status": "passed",
+          "duration": 491.81910000000016,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate7-context-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "snapshots explicitly connected Files/Note/Diagram locally and preserves history across restart",
+          "status": "passed",
+          "duration": 549.2252000000003,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate8-browser-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "composes Browser GraphQL, Activity and restart provenance using a simulated runtime port",
+          "status": "passed",
+          "duration": 392.1769000000004,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/gate9-usage.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "exposes durable context metrics through composed GraphQL without dispatching an adapter",
+          "status": "passed",
+          "duration": 367.3939999999998,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/library-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Library Apply and durable composition proposes without changing Canvas, then inserts exactly once with no live processes",
+          "status": "passed",
+          "duration": 181.63789999999972,
+          "failureCount": 0
+        },
+        {
+          "name": "Library Apply and durable composition rejects stale Apply and foreign project/draft ownership",
+          "status": "passed",
+          "duration": 59.61270000000013,
+          "failureCount": 0
+        },
+        {
+          "name": "Library Apply and durable composition reflects Canvas undo and redo without destroying retained Path provenance",
+          "status": "passed",
+          "duration": 74.63360000000011,
+          "failureCount": 0
+        },
+        {
+          "name": "Library Apply and durable composition rolls back nodes, Notes, links and draft status when insertion fails",
+          "status": "passed",
+          "duration": 72.09500000000025,
+          "failureCount": 0
+        },
+        {
+          "name": "Library Apply and durable composition pins old definition versions and excludes private content from saved Blueprints",
+          "status": "passed",
+          "duration": 61.335099999999784,
+          "failureCount": 0
+        },
+        {
+          "name": "Library Apply and durable composition survives a real SQLite restart and idempotent migrations",
+          "status": "passed",
+          "duration": 141.85789999999997,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/live-codex-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 4 live Codex roundtrip turns an explicit Handoff into a deterministic persisted RunResult through the official CLI",
+          "status": "skipped",
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/live-conversation-bridge-roundtrip.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 5 live explicit conversation bridge transfers an explicit selection through real Codex and renders observable result text",
+          "status": "skipped",
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/owned-run-control.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Core owned CLI controls through Environment checks project ownership and permission before stopping the actual CLI, without a PTY lookup",
+          "status": "passed",
+          "duration": 584.1358999999998,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/pre-ev13-structured-run.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "PRE-EV13 structured Run composition previews saved Note context through an actual AI CLI profile without changing Terminal behavior",
+          "status": "passed",
+          "duration": 379.9902000000002,
+          "failureCount": 0
+        },
+        {
+          "name": "PRE-EV13 structured Run composition reuses an immutable confirmed Handoff snapshot instead of recompiling current Sources",
+          "status": "passed",
+          "duration": 182.50649999999996,
+          "failureCount": 0
+        },
+        {
+          "name": "PRE-EV13 structured Run composition returns only a project-owned bounded diff and deterministic conversation text",
+          "status": "passed",
+          "duration": 136.99869999999964,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/runtime.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Core runtime lifecycle starts from a deterministic CREATED snapshot",
+          "status": "passed",
+          "duration": 6.8122999999999365,
+          "failureCount": 0
+        },
+        {
+          "name": "Core runtime lifecycle moves through the only valid Gate 0 lifecycle",
+          "status": "passed",
+          "duration": 1.4402000000000044,
+          "failureCount": 0
+        },
+        {
+          "name": "Core runtime lifecycle rejects duplicate starts instead of silently corrupting state",
+          "status": "passed",
+          "duration": 2.2427000000000135,
+          "failureCount": 0
+        },
+        {
+          "name": "Core runtime lifecycle rejects stopping a runtime that never started",
+          "status": "passed",
+          "duration": 1.026200000000017,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/core/src/work-session.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "historical work continuity accepts legacy local profiles and keeps optional profile text bounded without accepting remote avatar URLs",
+          "status": "passed",
+          "duration": 10.543999999999869,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity upgrades a populated frozen EV1 schema without replacing historical rows",
+          "status": "passed",
+          "duration": 193.58759999999984,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity restores around a real local PTY exit without respawning or claiming it remains ACTIVE",
+          "status": "passed",
+          "duration": 1361.7424999999998,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity keeps visible recents when a hidden project has more than 200 newer sessions",
+          "status": "passed",
+          "duration": 466.91370000000006,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity preserves more than 2000 Core-owned historical references without blocking saves",
+          "status": "passed",
+          "duration": 478.0766000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity fails persistence atomically and leaves the previous session available for retry",
+          "status": "passed",
+          "duration": 54.410899999999856,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity exposes validated navigation through the GraphQL boundary",
+          "status": "passed",
+          "duration": 106.28560000000016,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity persists visual context, pins, profile and history through restart without spawning",
+          "status": "passed",
+          "duration": 179.39500000000044,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity hides only navigation membership, preserves folders/history and rejects cross-project drafts",
+          "status": "passed",
+          "duration": 53.202399999999216,
+          "failureCount": 0
+        },
+        {
+          "name": "historical work continuity restores stale terminal/run references as historical, never ACTIVE and never respawns",
+          "status": "passed",
+          "duration": 87.32309999999961,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/browser-policy.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "isolated Browser origin policy allows only an explicitly granted exact web origin including its port",
+          "status": "passed",
+          "duration": 6.3618000000000166,
+          "failureCount": 0
+        },
+        {
+          "name": "isolated Browser origin policy rejects non-web schemes, credentials and malformed input",
+          "status": "passed",
+          "duration": 3.698099999999954,
+          "failureCount": 0
+        },
+        {
+          "name": "isolated Browser origin policy requires the initial URL to be covered by an explicit origin grant",
+          "status": "passed",
+          "duration": 12.52660000000003,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/builder-intelligence.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Optional Composer and structured research boundaries resolves an explicit structured proposal without granting tools or Canvas authority",
+          "status": "passed",
+          "duration": 19.357899999999972,
+          "failureCount": 0
+        },
+        {
+          "name": "Optional Composer and structured research boundaries accepts only explicit loopback endpoints and never accepts credentials in configuration",
+          "status": "passed",
+          "duration": 4.289200000000051,
+          "failureCount": 0
+        },
+        {
+          "name": "Optional Composer and structured research boundaries preserves research traceability and separates inferred claims from observed evidence",
+          "status": "passed",
+          "duration": 7.203700000000026,
+          "failureCount": 0
+        },
+        {
+          "name": "Optional Composer and structured research boundaries evaluates 50 deterministic intents repeatedly without claiming a live-model ranking",
+          "status": "passed",
+          "duration": 22.151700000000005,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/canvas-schemas.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas boundary schemas accepts only the frozen V1 node taxonomy with bounded geometry",
+          "status": "passed",
+          "duration": 16.217399999999998,
+          "failureCount": 0
+        },
+        {
+          "name": "Canvas boundary schemas rejects non-finite positions and unusably small nodes",
+          "status": "passed",
+          "duration": 2.89530000000002,
+          "failureCount": 0
+        },
+        {
+          "name": "Canvas boundary schemas requires two valid node IDs for an explicit connection command",
+          "status": "passed",
+          "duration": 1.764099999999985,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/execution.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 deterministic executable Markdown parses only canonical checkboxes and gives duplicate text distinct stable occurrence keys",
+          "status": "passed",
+          "duration": 8.363800000000083,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 deterministic executable Markdown rejects illegal state transitions and allows explicit recovery from BLOCKED or SKIPPED",
+          "status": "passed",
+          "duration": 11.526399999999967,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/gate7-schemas.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 context-surface boundaries accepts only normalized project-relative file selections",
+          "status": "passed",
+          "duration": 17.513199999999983,
+          "failureCount": 0
+        },
+        {
+          "name": "Gate 7 context-surface boundaries bounds Markdown, checklist lines, and optimistic versions",
+          "status": "passed",
+          "duration": 6.628699999999981,
+          "failureCount": 0
+        },
+        {
+          "name": "Gate 7 context-surface boundaries accepts a small valid diagram and rejects dangling or duplicate structure",
+          "status": "passed",
+          "duration": 8.269799999999918,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/library.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of product_discovery deterministically",
+          "status": "passed",
+          "duration": 17.235900000000015,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of web_app deterministically",
+          "status": "passed",
+          "duration": 5.404099999999971,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of feature deterministically",
+          "status": "passed",
+          "duration": 14.712100000000078,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of bug deterministically",
+          "status": "passed",
+          "duration": 4.543900000000008,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of research deterministically",
+          "status": "passed",
+          "duration": 9.339899999999943,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of market deterministically",
+          "status": "passed",
+          "duration": 1.3323999999998932,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of competitors deterministically",
+          "status": "passed",
+          "duration": 1.379199999999969,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of ux deterministically",
+          "status": "passed",
+          "duration": 2.6100000000000136,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of architecture deterministically",
+          "status": "passed",
+          "duration": 1.7898999999999887,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of security deterministically",
+          "status": "passed",
+          "duration": 3.3935000000000173,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of onboarding deterministically",
+          "status": "passed",
+          "duration": 2.1014000000000124,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of refactor deterministically",
+          "status": "passed",
+          "duration": 1.6888000000000147,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of api deterministically",
+          "status": "passed",
+          "duration": 1.7816000000000258,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of release deterministically",
+          "status": "passed",
+          "duration": 1.3916000000000395,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts resolves every step and logical relationship of existing_system deterministically",
+          "status": "passed",
+          "duration": 1.8092000000000326,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts preserves six primitives and exactly fifteen substantive built-ins",
+          "status": "passed",
+          "duration": 2.870300000000043,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts rejects invented recipes, wrong versions, duplicates, cycles and incompatible logical outputs",
+          "status": "passed",
+          "duration": 8.17629999999997,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts requires explicit acknowledgement of missing required capabilities",
+          "status": "passed",
+          "duration": 1.8220999999999776,
+          "failureCount": 0
+        },
+        {
+          "name": "Library composition contracts matches English and Portuguese intent without an LLM",
+          "status": "passed",
+          "duration": 2.04079999999999,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/permission.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 permission domain accepts a strict scoped intent and derives a stable deduplication key",
+          "status": "passed",
+          "duration": 13.5856,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 permission domain rejects unknown capabilities and unexpected intent fields",
+          "status": "passed",
+          "duration": 4.427900000000022,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 permission domain validates GLOBAL rules with deterministic scope identity",
+          "status": "passed",
+          "duration": 3.060899999999947,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 permission domain validates PROJECT rules with deterministic scope identity",
+          "status": "passed",
+          "duration": 0.6609999999999445,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 permission domain validates SESSION rules with deterministic scope identity",
+          "status": "passed",
+          "duration": 0.5224000000000615,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 permission domain validates NODE rules with deterministic scope identity",
+          "status": "passed",
+          "duration": 0.3367999999999256,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 permission domain validates RUN rules with deterministic scope identity",
+          "status": "passed",
+          "duration": 0.44499999999993634,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 permission domain requires null identity only for GLOBAL and a UUID for every specific scope",
+          "status": "passed",
+          "duration": 3.3572000000000344,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/project-bundle.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 Nodus bundle V1 accepts a strict current-version empty bundle",
+          "status": "passed",
+          "duration": 18.9375,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects malformed and unsupported versions with readable errors",
+          "status": "passed",
+          "duration": 2.105699999999956,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects unknown fields and count mismatches",
+          "status": "passed",
+          "duration": 3.599299999999971,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects duplicate ids and traversal or absolute workspace references",
+          "status": "passed",
+          "duration": 3.8278000000000247,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects secret-shaped fields anywhere in untrusted input",
+          "status": "passed",
+          "duration": 3.154899999999998,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 Nodus bundle V1 rejects dangling node references and inconsistent external reference metadata",
+          "status": "passed",
+          "duration": 5.330699999999979,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/schemas.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "conversation selection boundary schema preserves selected discussion text exactly",
+          "status": "passed",
+          "duration": 12.065899999999942,
+          "failureCount": 0
+        },
+        {
+          "name": "conversation selection boundary schema rejects an empty or whitespace-only transfer",
+          "status": "passed",
+          "duration": 3.5412999999999784,
+          "failureCount": 0
+        },
+        {
+          "name": "Diagram hierarchy boundary schema rejects transitive parent cycles",
+          "status": "passed",
+          "duration": 7.157700000000091,
+          "failureCount": 0
+        },
+        {
+          "name": "Diagram hierarchy boundary schema accepts an acyclic nested group hierarchy",
+          "status": "passed",
+          "duration": 0.9707000000000789,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 Source provenance boundary schema accepts only the truthful origin assigned to each Source type",
+          "status": "passed",
+          "duration": 13.138799999999947,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 Source provenance boundary schema rejects non-JSON or oversized metadata and duplicate compilation membership",
+          "status": "passed",
+          "duration": 8.531600000000026,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/spatial-navigation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV11 durable navigation contracts restores legacy Session visuals with an empty provider-neutral conversation draft map",
+          "status": "passed",
+          "duration": 21.83750000000009,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 durable navigation contracts restores legacy Navigation Preferences with empty layouts and favorites",
+          "status": "passed",
+          "duration": 4.403700000000072,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 durable navigation contracts does not erase EV11 collections when an unrelated preference is patched",
+          "status": "passed",
+          "duration": 1.2057999999999538,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 durable navigation contracts uses one stable identity for target navigation and favorite de-duplication",
+          "status": "passed",
+          "duration": 3.159900000000107,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 durable navigation contracts captures presentation and applies it only to entities that still exist",
+          "status": "passed",
+          "duration": 8.41229999999996,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 durable navigation contracts rejects layout payloads that can duplicate content or exceed bounded records",
+          "status": "passed",
+          "duration": 51.01290000000006,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/domain/src/state-machines.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Run state machine allows the frozen execution lifecycle",
+          "status": "passed",
+          "duration": 8.297500000000014,
+          "failureCount": 0
+        },
+        {
+          "name": "Run state machine rejects skipping from creation to completion",
+          "status": "passed",
+          "duration": 1.2975999999999885,
+          "failureCount": 0
+        },
+        {
+          "name": "Run state machine keeps terminal Run states terminal",
+          "status": "passed",
+          "duration": 0.8286000000000513,
+          "failureCount": 0
+        },
+        {
+          "name": "Terminal session state machine allows an active session to become idle and active again",
+          "status": "passed",
+          "duration": 0.8075000000000045,
+          "failureCount": 0
+        },
+        {
+          "name": "Terminal session state machine supports explicit shutdown",
+          "status": "passed",
+          "duration": 1.097099999999955,
+          "failureCount": 0
+        },
+        {
+          "name": "Terminal session state machine rejects resurrection of a stopped session",
+          "status": "passed",
+          "duration": 0.9987999999999602,
+          "failureCount": 0
+        },
+        {
+          "name": "Handoff state machine requires readiness before dispatch and rejects redispatch",
+          "status": "passed",
+          "duration": 1.8575000000000728,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/events/src/event-bus.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EventBus delivers events to subscribers in registration order",
+          "status": "passed",
+          "duration": 4.437700000000007,
+          "failureCount": 0
+        },
+        {
+          "name": "EventBus stops delivering after unsubscribe",
+          "status": "passed",
+          "duration": 2.699200000000019,
+          "failureCount": 0
+        },
+        {
+          "name": "EventBus isolates a failing noncritical subscriber",
+          "status": "passed",
+          "duration": 2.8362000000000194,
+          "failureCount": 0
+        },
+        {
+          "name": "EventBus rejects when a critical subscriber fails",
+          "status": "passed",
+          "duration": 2.9453999999999496,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-frame-undo-authority.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "one uninterrupted Frame drag is one history transaction and one Undo restores Frame and children",
+          "status": "passed",
+          "duration": 19.266399999999976,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-palette-policy.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "semantic Commands dialog must be actually open and visible",
+          "status": "passed",
+          "duration": 7.5271999999999935,
+          "failureCount": 0
+        },
+        {
+          "name": "dispatch and trusted delivery alone never cross native Palette observation boundary",
+          "status": "passed",
+          "duration": 1.030499999999961,
+          "failureCount": 0
+        },
+        {
+          "name": "input delivery requires a recorded matching trusted shortcut after dispatch",
+          "status": "passed",
+          "duration": 0.8209999999999695,
+          "failureCount": 0
+        },
+        {
+          "name": "renderer context cannot resolve a Node closure but can execute the self-contained validator",
+          "status": "passed",
+          "duration": 10.468500000000006,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-reset-policy.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "complete reset accepts equality and rejects stale frame, save, viewport and owned collector",
+          "status": "passed",
+          "duration": 9.827600000000018,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 authority requires continuous segments within each fresh workload fixture",
+          "status": "passed",
+          "duration": 0.7053000000000225,
+          "failureCount": 0
+        },
+        {
+          "name": "Canvas and Palette identities differ; a duplicate identity is rejected",
+          "status": "passed",
+          "duration": 14.118600000000015,
+          "failureCount": 0
+        },
+        {
+          "name": "one cell deadline bounds nested work and prevents the next operation",
+          "status": "passed",
+          "duration": 4.7672000000000025,
+          "failureCount": 0
+        },
+        {
+          "name": "deadline aborts the current wait, settles cancellation, and rejects a late result",
+          "status": "passed",
+          "duration": 28.913999999999987,
+          "failureCount": 0
+        },
+        {
+          "name": "shared cell deadline propagates abort through an active wait before timeout cleanup",
+          "status": "passed",
+          "duration": 16.50659999999999,
+          "failureCount": 0
+        },
+        {
+          "name": "owned cleanup is complete only for proven close; rejection and timeout are distinct",
+          "status": "passed",
+          "duration": 14.148300000000006,
+          "failureCount": 0
+        },
+        {
+          "name": "reset failure preserves expected, actual and field diff",
+          "status": "passed",
+          "duration": 2.6335999999999444,
+          "failureCount": 0
+        },
+        {
+          "name": "interaction evidence is on disk before rejecting cleanup and cleanup outcome is appended",
+          "status": "passed",
+          "duration": 10.43040000000002,
+          "failureCount": 0
+        },
+        {
+          "name": "reset rejection is retained, cleanup still runs once, and no replacement executes",
+          "status": "passed",
+          "duration": 1.4843999999999937,
+          "failureCount": 0
+        },
+        {
+          "name": "one global deadline blocks cleanup and preserves captured evidence",
+          "status": "passed",
+          "duration": 16.629800000000046,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-runtime-fixture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "real Core SQLite fixture 24/48 preserves full structure",
+          "status": "passed",
+          "duration": 738.8364000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "real Core SQLite fixture 100/200 preserves full structure",
+          "status": "passed",
+          "duration": 947.8970999999992,
+          "failureCount": 0
+        },
+        {
+          "name": "real Core SQLite fixture 320/640 preserves full structure",
+          "status": "passed",
+          "duration": 2267.8580999999995,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/ev14-runtime-policy.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "failure before native observation remains STATIC harness evidence with explicit blocked execution status",
+          "status": "passed",
+          "duration": 13.812400000000025,
+          "failureCount": 0
+        },
+        {
+          "name": "dispatch request alone cannot claim native observation; provisional capture is not valid",
+          "status": "passed",
+          "duration": 5.624199999999973,
+          "failureCount": 0
+        },
+        {
+          "name": "failed gate refuses acceptance before any interaction; dry run retains failed synthetic metadata",
+          "status": "passed",
+          "duration": 5.195299999999975,
+          "failureCount": 0
+        },
+        {
+          "name": "passing synthetic or incomplete gate cannot expose an acceptance route",
+          "status": "passed",
+          "duration": 1.173599999999965,
+          "failureCount": 0
+        },
+        {
+          "name": "runtime schema refuses absent lane, unregistered workload or fabricated product verdict",
+          "status": "passed",
+          "duration": 3.033800000000042,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 interval statistic discards only first interval and preserves slow valid frames",
+          "status": "passed",
+          "duration": 1.0529999999999973,
+          "failureCount": 0
+        },
+        {
+          "name": "clock map is bracketing intersection and dispatch delay is included",
+          "status": "passed",
+          "duration": 6.025300000000016,
+          "failureCount": 0
+        },
+        {
+          "name": "invalid actual dry path is emitted once and stops without replacement or fallback",
+          "status": "passed",
+          "duration": 3.6323999999999614,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/scripts/verify-utf8-ui.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "post-EV11 UTF-8 UI guard accepts valid Portuguese and rejects replacement/mojibake sequences",
+          "status": "passed",
+          "duration": 9.443100000000072,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/browser-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "enforces ownership and origins before runtime calls and persists explicit page provenance",
+          "status": "passed",
+          "duration": 105.51870000000008,
+          "failureCount": 0
+        },
+        {
+          "name": "caps active sessions, isolates their partitions, and releases capacity after native close",
+          "status": "passed",
+          "duration": 55.259900000000016,
+          "failureCount": 0
+        },
+        {
+          "name": "ignores late runtime callbacks after shutdown and database disposal",
+          "status": "passed",
+          "duration": 32.67059999999992,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/canvas-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "CanvasService persists node geometry and returns a stable project snapshot",
+          "status": "passed",
+          "duration": 48.76499999999987,
+          "failureCount": 0
+        },
+        {
+          "name": "CanvasService creates one explicit project-local connection and rejects self or duplicate edges",
+          "status": "passed",
+          "duration": 37.4036000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "CanvasService deletes only a project-owned connection",
+          "status": "passed",
+          "duration": 30.325000000000273,
+          "failureCount": 0
+        },
+        {
+          "name": "CanvasService projects the latest observable terminal status without storing it on the node",
+          "status": "passed",
+          "duration": 32.97550000000001,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/context-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ContextService compiles only explicit inclusions in stable order with exact metrics",
+          "status": "passed",
+          "duration": 14.315399999999954,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextService returns a deeply immutable dispatch snapshot",
+          "status": "passed",
+          "duration": 11.10329999999999,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextService rejects duplicate ordinals because ordering would be ambiguous",
+          "status": "passed",
+          "duration": 1.0283000000000584,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/context-surface-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ContextSurfaceService views unselected text and real tracked diff without changing selection or executing files",
+          "status": "passed",
+          "duration": 2361.4341000000004,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextSurfaceService reports missing, binary, large and redacted files explicitly with no partial full-file payload",
+          "status": "passed",
+          "duration": 846.3121000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextSurfaceService projects a real bounded file tree with Git status and exports only explicit selections",
+          "status": "passed",
+          "duration": 1293.1209,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextSurfaceService persists checklist state and deterministically exports Notes and structured Diagrams into a Handoff",
+          "status": "passed",
+          "duration": 1027.0015000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextSurfaceService stores Diagram images as safe referenced artifacts and restores their bytes",
+          "status": "passed",
+          "duration": 892.6571000000004,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextSurfaceService rejects traversal and a resolved junction escape before persisting selection",
+          "status": "passed",
+          "duration": 837.5344999999998,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextSurfaceService rejects binary content instead of silently replacing bytes in a text snapshot",
+          "status": "passed",
+          "duration": 866.9035000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "ContextSurfaceService keeps a missing selected file visible so the user can explicitly remove it",
+          "status": "passed",
+          "duration": 1143.379499999999,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/conversation-bridge-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ConversationBridgeService turns only an explicit user selection into a provenance-bearing Handoff",
+          "status": "passed",
+          "duration": 9.987999999999829,
+          "failureCount": 0
+        },
+        {
+          "name": "ConversationBridgeService formats observable RunResult facts without inferred prose or local artifact paths",
+          "status": "passed",
+          "duration": 1.2428999999999633,
+          "failureCount": 0
+        },
+        {
+          "name": "ConversationBridgeService never turns unobserved Git changes into an assertion that no files changed",
+          "status": "passed",
+          "duration": 1.9212999999999738,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/ev15d-context.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-D compiler boundaries rejects invalid ordinals, duplicate identities, tampered content hashes and aggregate overflow",
+          "status": "passed",
+          "duration": 136.78790000000004,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D compiler boundaries retains distinct provenance for equal content, canonicalizes selection order and freezes metadata",
+          "status": "passed",
+          "duration": 41.03939999999989,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D compiler boundaries sanitizes fresh Notes and metadata idempotently without rewriting historical compilation",
+          "status": "passed",
+          "duration": 6.169399999999996,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/ev15d-continuation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-D official continuation boundaries resolves the official UUID separately from the local Run/process handles without dispatch",
+          "status": "passed",
+          "duration": 23.15210000000002,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects foreign project instead of faking resume",
+          "status": "passed",
+          "duration": 4.621899999999982,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects active Run instead of faking resume",
+          "status": "passed",
+          "duration": 1.1084000000000742,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects PID session instead of faking resume",
+          "status": "passed",
+          "duration": 0.8805999999999585,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects invented UUID instead of faking resume",
+          "status": "passed",
+          "duration": 1.1277999999999793,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects changed workspace instead of faking resume",
+          "status": "passed",
+          "duration": 1.0860999999999876,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects legacy unverified Run instead of faking resume",
+          "status": "passed",
+          "duration": 0.8710999999999558,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D official continuation boundaries rejects a changed permission profile",
+          "status": "passed",
+          "duration": 0.7975999999999885,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/ev15d-run-deadline.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-D Run failures and deadline persists timeout as a structured failure and stops only its owned process",
+          "status": "passed",
+          "duration": 79.13409999999999,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-D Run failures and deadline persists nonzero as a structured failure and stops only its owned process",
+          "status": "passed",
+          "duration": 16.0736,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/ev15e-shutdown.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E orderly executor shutdown drains running work before releasing persistence ownership",
+          "status": "passed",
+          "duration": 252.067,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E orderly executor shutdown drains finalizing work before releasing persistence ownership",
+          "status": "passed",
+          "duration": 64.43759999999997,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/executable-note-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 ExecutableNoteService keeps stable identities across reorder and preserves removed items as inactive history",
+          "status": "passed",
+          "duration": 9.859000000000037,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutableNoteService preserves edit and undo history without deriving an illegal transition from Markdown",
+          "status": "passed",
+          "duration": 41.02850000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutableNoteService blocks interrupted work on restart and never resumes it automatically",
+          "status": "passed",
+          "duration": 1.0833000000000084,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutableNoteService advances only on deterministic success and stops with a first-class BLOCKED item",
+          "status": "passed",
+          "duration": 2.5201999999999316,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutableNoteService keeps manual advance manual after success and supports explicit skip and restore",
+          "status": "passed",
+          "duration": 1.1555000000000746,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutableNoteService rejects a changed Profile after preview before entering RUNNING",
+          "status": "passed",
+          "duration": 3.007099999999923,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutableNoteService blocks on Handoff creation failure and does not invent work after the last item",
+          "status": "passed",
+          "duration": 1.4343999999999824,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/execution-profile-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 ExecutionProfileService seeds Quick, Deep Work and Review and snapshots an exact adapter contract",
+          "status": "passed",
+          "duration": 10.294899999999984,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutionProfileService rejects unsupported choices instead of silently selecting or weakening policy",
+          "status": "passed",
+          "duration": 5.9693999999999505,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutionProfileService caches capability detection for one epoch and detects again only after explicit invalidation",
+          "status": "passed",
+          "duration": 1.66640000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutionProfileService does not clear the current default when an optimistic profile edit is stale",
+          "status": "passed",
+          "duration": 3.880800000000022,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutionProfileService adds built-in presets even when a Custom profile was created before first list",
+          "status": "passed",
+          "duration": 1.8020999999999958,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutionProfileService edits and deletes Custom profiles while preserving snapshots and the Nodus policy ceiling",
+          "status": "passed",
+          "duration": 2.6551999999999794,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 ExecutionProfileService requires an atomic replacement before a default Profile can be demoted or deleted",
+          "status": "passed",
+          "duration": 1.8436000000000377,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/git-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "GitService confines nested workspace Results and Git Sources to that workspace, preserving filename identity",
+          "status": "passed",
+          "duration": 2878.5077,
+          "failureCount": 0
+        },
+        {
+          "name": "GitService observes tracked and untracked changes without mutating the repository",
+          "status": "passed",
+          "duration": 2109.8370000000004,
+          "failureCount": 0
+        },
+        {
+          "name": "GitService reports repository root, branch, revision and counts a rename as one changed file",
+          "status": "passed",
+          "duration": 1452.2359000000006,
+          "failureCount": 0
+        },
+        {
+          "name": "GitService reports non-Git directories as unavailable rather than failing a Run",
+          "status": "passed",
+          "duration": 309.79069999999956,
+          "failureCount": 0
+        },
+        {
+          "name": "GitService preserves non-ASCII filenames in the status projection",
+          "status": "passed",
+          "duration": 1127.8711999999996,
+          "failureCount": 0
+        },
+        {
+          "name": "GitService projects status relative to a workspace nested inside a repository",
+          "status": "passed",
+          "duration": 841.9016999999985,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/notification-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 NotificationService projects one grouped execution lineage and presents only the first terminal outcome",
+          "status": "passed",
+          "duration": 102.38519999999994,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 NotificationService ignores high-frequency output and applies event classifications to attention events",
+          "status": "passed",
+          "duration": 34.106399999999894,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 NotificationService preserves records while app DND, category policy and project override suppress presentation",
+          "status": "passed",
+          "duration": 33.641099999999824,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 NotificationService contains presentation failures and exposes safe snapshots/read operations",
+          "status": "passed",
+          "duration": 30.852400000000216,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 NotificationService degrades a deleted exact Canvas target to preserved historical context",
+          "status": "passed",
+          "duration": 26.67390000000023,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/permission-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 PermissionService uses exact capability rules and most-specific precedence",
+          "status": "passed",
+          "duration": 48.38200000000006,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 PermissionService allows bounded defaults but asks for non-local network and outside access",
+          "status": "passed",
+          "duration": 18.105099999999993,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 PermissionService creates one stable pending request and performs no guarded continuation before grant",
+          "status": "passed",
+          "duration": 38.519599999999855,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 PermissionService persists an explicit project denial and rejects the waiting operation",
+          "status": "passed",
+          "duration": 27.505699999999933,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 PermissionService never lets a generic allow authorize destructive Git",
+          "status": "passed",
+          "duration": 17.196199999999862,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/project-bundle-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 ProjectBundleService exports portable metadata without workspace, repository, profile, grants, credentials, or live state",
+          "status": "passed",
+          "duration": 37.59439999999995,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 ProjectBundleService checks permission before any external file write",
+          "status": "passed",
+          "duration": 15.009700000000066,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 ProjectBundleService fully validates before atomic import mutation and performs no executor side effect",
+          "status": "passed",
+          "duration": 5.420000000000073,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/recovery-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 RecoveryService starts a clean epoch without alarming the user or reconciling state",
+          "status": "passed",
+          "duration": 9.653099999999995,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 RecoveryService reconciles an unclean epoch once and publishes one bounded recovery event only when state changed",
+          "status": "passed",
+          "duration": 1.927599999999984,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 RecoveryService does not publish when an unclean marker has no stale state to change",
+          "status": "passed",
+          "duration": 0.9430999999999585,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/run-reconciliation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 orphan Run reconciliation persists exactly one truthful INTERRUPTED RunResult and never claims an exit or Git observation",
+          "status": "passed",
+          "duration": 16.210399999999936,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/run-stop.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "owned Run stop retains artifacts and reports interruption even when the adapter exits with 0",
+          "status": "passed",
+          "duration": 103.61070000000001,
+          "failureCount": 0
+        },
+        {
+          "name": "owned Run stop retains artifacts and reports interruption even when the adapter exits with null",
+          "status": "passed",
+          "duration": 68.64699999999999,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/services.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "HandoffService and RunService persists an immutable ready Handoff and emits creation",
+          "status": "passed",
+          "duration": 26.680999999999926,
+          "failureCount": 0
+        },
+        {
+          "name": "HandoffService and RunService completes a Shell Run, publishes its authoritative event, captures Git provenance, and persists artifacts",
+          "status": "passed",
+          "duration": 30.129999999999995,
+          "failureCount": 0
+        },
+        {
+          "name": "HandoffService and RunService persists a deterministic failed RunResult when the execution adapter throws",
+          "status": "passed",
+          "duration": 20.605500000000006,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/structured-run-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "StructuredRunService previews the frozen profile, model, context provenance and project scope",
+          "status": "passed",
+          "duration": 15.683400000000006,
+          "failureCount": 0
+        },
+        {
+          "name": "StructuredRunService returns a Run handle after CREATED without waiting for execution completion",
+          "status": "passed",
+          "duration": 4.740000000000009,
+          "failureCount": 0
+        },
+        {
+          "name": "StructuredRunService rechecks adapter availability before creating a Handoff or Run",
+          "status": "passed",
+          "duration": 6.826399999999978,
+          "failureCount": 0
+        },
+        {
+          "name": "StructuredRunService rejects a profile changed while the user is resolving ASK",
+          "status": "passed",
+          "duration": 2.213799999999992,
+          "failureCount": 0
+        },
+        {
+          "name": "StructuredRunService rejects a preview that expires while the user is resolving ASK",
+          "status": "passed",
+          "duration": 1.9885000000000446,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/orchestration/src/usage-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "samples only managed live PIDs, calculates CPU deltas and resets reused PID baselines",
+          "status": "passed",
+          "duration": 11.05759999999998,
+          "failureCount": 0
+        },
+        {
+          "name": "separates prepared from sent context and does not invent omitted context or provider billing",
+          "status": "passed",
+          "duration": 1.0926999999999794,
+          "failureCount": 0
+        },
+        {
+          "name": "aggregates exact persisted Run lifecycle and duration without provider billing or quality inference",
+          "status": "passed",
+          "duration": 1.3502000000000294,
+          "failureCount": 0
+        },
+        {
+          "name": "does not report restart downtime as historical Browser runtime or missing counters as zero",
+          "status": "passed",
+          "duration": 1.1546000000000163,
+          "failureCount": 0
+        },
+        {
+          "name": "returns the last real UI sample immediately while a stale refresh runs in the background",
+          "status": "passed",
+          "duration": 13.315300000000036,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/graphql/src/api.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "in-process GraphQL API reports health without opening a network listener",
+          "status": "passed",
+          "duration": 136.57870000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "in-process GraphQL API creates and lists a validated Project",
+          "status": "passed",
+          "duration": 61.87720000000013,
+          "failureCount": 0
+        },
+        {
+          "name": "in-process GraphQL API rejects invalid project input at the boundary",
+          "status": "passed",
+          "duration": 51.7817,
+          "failureCount": 0
+        },
+        {
+          "name": "in-process GraphQL API exposes terminal lifecycle, resources, and subscription output through injected services",
+          "status": "passed",
+          "duration": 45.63469999999984,
+          "failureCount": 0
+        },
+        {
+          "name": "in-process GraphQL API exposes explicit conversation capture and deterministic result transfer",
+          "status": "passed",
+          "duration": 34.73980000000029,
+          "failureCount": 0
+        },
+        {
+          "name": "in-process GraphQL API exposes validated project Canvas snapshots and geometry commands",
+          "status": "passed",
+          "duration": 33.983799999999974,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/graphql/src/ev7-sources-api.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV7 Sources GraphQL boundary validates creation and exposes list, selection, inspection, compilation and removal",
+          "status": "passed",
+          "duration": 214.70440000000008,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/graphql/src/gate7-api.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 GraphQL boundary validates and exposes file selection, Note, Diagram, and context operations",
+          "status": "passed",
+          "duration": 312.55740000000014,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/archive-migration.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-C nondestructive archive migration migrates an EV15-B-shaped schema without changing existing project data or prior migration identities",
+          "status": "passed",
+          "duration": 30.640199999999822,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-C nondestructive archive migration rolls back only the new migration transaction when conflicting schema causes failure",
+          "status": "passed",
+          "duration": 36.12650000000008,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/browser-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "preserves Browser policy/provenance across restart without restoring a dead runtime as active",
+          "status": "passed",
+          "duration": 106.01639999999998,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/canvas-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas repositories persists nodes in stable creation order and updates only geometry",
+          "status": "passed",
+          "duration": 53.17959999999994,
+          "failureCount": 0
+        },
+        {
+          "name": "Canvas repositories roundtrips first-class semantic connections",
+          "status": "passed",
+          "duration": 23.702100000000428,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/context-surface-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 context-surface repositories orders explicit file selections and removes only the scoped path",
+          "status": "passed",
+          "duration": 44.098399999999856,
+          "failureCount": 0
+        },
+        {
+          "name": "Gate 7 context-surface repositories persists Markdown with guarded monotonic versions",
+          "status": "passed",
+          "duration": 28.440900000000056,
+          "failureCount": 0
+        },
+        {
+          "name": "Gate 7 context-surface repositories roundtrips a structured Diagram with guarded monotonic versions",
+          "status": "passed",
+          "duration": 23.35869999999977,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/ev12-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 persistence makes WAL and synchronous FULL explicit on a real temporary database",
+          "status": "passed",
+          "duration": 19.14650000000006,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 persistence persists exact scoped rules and replaces only the same capability/scope key",
+          "status": "passed",
+          "duration": 33.11570000000006,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 persistence deduplicates pending intents, resolves them, and expires only remaining pending rows",
+          "status": "passed",
+          "duration": 33.908500000000004,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 persistence distinguishes clean and unclean epochs durably across reopen",
+          "status": "passed",
+          "duration": 96.37180000000012,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/ev15e-settings-migrations.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E settings and migration safety fails closed on corrupt SQLite without erasing it or retaining a file lock",
+          "status": "passed",
+          "duration": 30.239199999999983,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E settings and migration safety recovers invalid stored settings {} without erasing the original record",
+          "status": "passed",
+          "duration": 38.0318000000002,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E settings and migration safety recovers invalid stored settings {\"density\":\"invalid\"} without erasing the original record",
+          "status": "passed",
+          "duration": 20.892299999999977,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E settings and migration safety recovers invalid stored settings not-json without erasing the original record",
+          "status": "passed",
+          "duration": 18.53859999999986,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E settings and migration safety applies the fresh migration inventory idempotently without changing stored records",
+          "status": "passed",
+          "duration": 25.37519999999995,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E settings and migration safety rolls back a partial migration without deleting earlier archive or Handoff tables",
+          "status": "passed",
+          "duration": 29.26189999999997,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/execution-repositories.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 execution persistence roundtrips profiles, executable configuration and restart-queryable checklist history",
+          "status": "passed",
+          "duration": 72.86349999999993,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/notification-repository.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 NotificationRepository makes a distinct later grouped outcome unread while suppressing exact replay",
+          "status": "passed",
+          "duration": 55.10350000000017,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 NotificationRepository projects idempotent sources and deterministically groups a later event without losing source evidence",
+          "status": "passed",
+          "duration": 31.24890000000005,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 NotificationRepository keeps read state, mark-all scope and project isolation across database restart",
+          "status": "passed",
+          "duration": 98.17349999999988,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 NotificationRepository persists global settings and a removable project override without mutating either scope",
+          "status": "passed",
+          "duration": 27.415700000000015,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 NotificationRepository degrades a missing or corrupt source event to an unavailable historical record",
+          "status": "passed",
+          "duration": 22.827200000000175,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/persistence.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 1 migrations creates every required metadata table and remains idempotent",
+          "status": "passed",
+          "duration": 24.760600000000068,
+          "failureCount": 0
+        },
+        {
+          "name": "repositories roundtrips a Project without changing repository metadata",
+          "status": "passed",
+          "duration": 28.478599999999915,
+          "failureCount": 0
+        },
+        {
+          "name": "repositories persists a Run and updates only through a guarded repository method",
+          "status": "passed",
+          "duration": 21.449800000000096,
+          "failureCount": 0
+        },
+        {
+          "name": "repositories orders Activity chronologically for one project",
+          "status": "passed",
+          "duration": 25.293499999999995,
+          "failureCount": 0
+        },
+        {
+          "name": "repositories bounds recent Activity in SQL and returns newest entries first",
+          "status": "passed",
+          "duration": 19.72070000000008,
+          "failureCount": 0
+        },
+        {
+          "name": "repositories persists terminal metadata, recovers active sessions as orphaned, and records resources",
+          "status": "passed",
+          "duration": 26.417400000000043,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/persistence/src/project-bundle-repository.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "roundtrips representative persisted project data with fresh identities and no process execution",
+          "status": "passed",
+          "duration": 117.10969999999998,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/codex-adapter.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "CodexAdapter captures only an official UUID from fragmented stdout and resumes it through the vendor command",
+          "status": "passed",
+          "duration": 19.792899999999975,
+          "failureCount": 0
+        },
+        {
+          "name": "CodexAdapter rejects PID handles as official IDs and never accepts a mismatched resumed thread",
+          "status": "passed",
+          "duration": 5.073000000000036,
+          "failureCount": 0
+        },
+        {
+          "name": "CodexAdapter detects the official CLI and maps its piped lifecycle to provider-neutral Run events",
+          "status": "passed",
+          "duration": 5.176600000000008,
+          "failureCount": 0
+        },
+        {
+          "name": "CodexAdapter keeps interruption and termination scoped to the adapter-owned process",
+          "status": "passed",
+          "duration": 3.661900000000003,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/codex-byte-stream.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Codex UTF-8 transport preserves accents, arrows and emoji split across stdout/stderr chunks and flushes before completion",
+          "status": "passed",
+          "duration": 17.93119999999999,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/execution-capabilities.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 normalized adapter capabilities exposes only capabilities actually implemented by Shell and Codex",
+          "status": "passed",
+          "duration": 8.306900000000041,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 normalized adapter capabilities maps only supported normalized configuration inside each provider adapter",
+          "status": "passed",
+          "duration": 18.151499999999942,
+          "failureCount": 0
+        },
+        {
+          "name": "EV8 normalized adapter capabilities reports installed and absent executors without making Core startup depend on them",
+          "status": "passed",
+          "duration": 8.014599999999973,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/live-codex.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "live Codex CLI adapter preserves official auth and maps a persisted read-only invocation to deterministic events",
+          "status": "skipped",
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/process-manager.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ProcessManager waits for a previously requested Stop during shutdown without killing twice",
+          "status": "passed",
+          "duration": 22.578000000000088,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager does not stop a session that exits while another session is draining",
+          "status": "passed",
+          "duration": 4.883300000000077,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager bounds the default at five owned sessions and releases capacity on exit",
+          "status": "passed",
+          "duration": 19.874500000000012,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager does not advertise output-flow pause as process suspension",
+          "status": "passed",
+          "duration": 2.846300000000042,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager owns a session, streams output, writes input, resizes, and logs to disk",
+          "status": "passed",
+          "duration": 5.845700000000079,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager caps in-memory scrollback without truncating the disk log",
+          "status": "passed",
+          "duration": 3.5558999999999514,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager interrupts, terminates, removes live ownership on exit, and reports resources",
+          "status": "passed",
+          "duration": 2.640700000000038,
+          "failureCount": 0
+        },
+        {
+          "name": "ProcessManager rejects a missing project directory before spawning",
+          "status": "passed",
+          "duration": 2.165499999999952,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/process-metrics.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejects invalid process identifiers before invoking a host command",
+          "status": "passed",
+          "duration": 9.645999999999958,
+          "failureCount": 0
+        },
+        {
+          "name": "reads real counters only for the current test-owned worker",
+          "status": "passed",
+          "duration": 1085.8595,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/provider-location.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Windows CLI absence diagnostics uses the missing-command exit code without decoding localized console bytes, preserving cause",
+          "status": "passed",
+          "duration": 10.581900000000019,
+          "failureCount": 0
+        },
+        {
+          "name": "Windows CLI absence diagnostics preserves timeout and other failures rather than calling them a missing installation",
+          "status": "passed",
+          "duration": 1.795000000000016,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/real-pty.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "real PTY acceptance runs an interactive shell in the project directory and streams its output to disk",
+          "status": "passed",
+          "duration": 9288.7288,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/packages/terminal-runtime/src/shell-adapter.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "ShellAdapter implements the provider-neutral session contract over ProcessManager",
+          "status": "passed",
+          "duration": 23.865599999999972,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/shared/conversation-provider.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Truthful provider Focus contract keeps chatgpt authentication and identity unknown until evidence exists",
+          "status": "passed",
+          "duration": 8.773500000000013,
+          "failureCount": 0
+        },
+        {
+          "name": "Truthful provider Focus contract keeps claude authentication and identity unknown until evidence exists",
+          "status": "passed",
+          "duration": 2.288000000000011,
+          "failureCount": 0
+        },
+        {
+          "name": "Truthful provider Focus contract keeps gemini authentication and identity unknown until evidence exists",
+          "status": "passed",
+          "duration": 1.8885000000000218,
+          "failureCount": 0
+        },
+        {
+          "name": "Truthful provider Focus contract uses distinct persistent partitions, exact allowed origins, and no embedded Google continuation",
+          "status": "passed",
+          "duration": 1.3928000000000793,
+          "failureCount": 0
+        },
+        {
+          "name": "Truthful provider Focus contract requires explicit human confirmation rather than page load for connected, logout and expiry states",
+          "status": "passed",
+          "duration": 1.3695999999999913,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/appearance-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "restricts window appearance to a trusted sender and three themes",
+          "status": "passed",
+          "duration": 15.222299999999905,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/archive-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "History IPC capability boundary exposes only bounded local operations and denies untrusted frames, arbitrary fields and invalid ranges",
+          "status": "passed",
+          "duration": 24.36839999999995,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/browser-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Browser capability IPC validates trusted sender, UUID scope and exact origin grants",
+          "status": "passed",
+          "duration": 22.59360000000015,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/browser-security.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "agent Browser Electron boundary rejects default/persistent partitions and grants no privileged preload or runtime",
+          "status": "passed",
+          "duration": 14.617700000000013,
+          "failureCount": 0
+        },
+        {
+          "name": "agent Browser Electron boundary independently rejects off-origin subrequests and non-web navigation",
+          "status": "passed",
+          "duration": 2.1843999999998687,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/builder-remote-service.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Remote Builder authorization boundary prepares exact public-only payload locally without reading a secret or calling a provider",
+          "status": "passed",
+          "duration": 20.58579999999995,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary cancel consumes consent and never calls a provider",
+          "status": "passed",
+          "duration": 5.981599999999958,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary enforces project scope without consuming another project authorization",
+          "status": "passed",
+          "duration": 2.4411999999999807,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects expiry and configuration changes before network activity",
+          "status": "passed",
+          "duration": 3.47180000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects paid models, arbitrary destinations, capabilities and credential-like prompt values",
+          "status": "passed",
+          "duration": 2.1181000000000267,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rechecks zero pricing before accessing credentials or sending a completion",
+          "status": "passed",
+          "duration": 61.10419999999999,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary sends exactly the reviewed payload once, through pinned HTTPS with redirects denied",
+          "status": "passed",
+          "duration": 12.006900000000087,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 0",
+          "status": "passed",
+          "duration": 2.994199999999978,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 1",
+          "status": "passed",
+          "duration": 3.4517999999999347,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 2",
+          "status": "passed",
+          "duration": 3.814100000000053,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 3",
+          "status": "passed",
+          "duration": 2.070100000000025,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects malformed, invented, privileged, tool or priced output 4",
+          "status": "passed",
+          "duration": 1.4436999999999216,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary reports HTTP 401 without echoing provider body or credential",
+          "status": "passed",
+          "duration": 2.1271000000000413,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary reports HTTP 429 without echoing provider body or credential",
+          "status": "passed",
+          "duration": 1.3757999999999129,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary reports HTTP 503 without echoing provider body or credential",
+          "status": "passed",
+          "duration": 1.2048000000000911,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary handles timeout and leaves deterministic composition untouched",
+          "status": "passed",
+          "duration": 27.88530000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary revocation during public catalog fetch prevents credential access and completion dispatch",
+          "status": "passed",
+          "duration": 2.683200000000056,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary fails closed when protected credential storage is unavailable",
+          "status": "passed",
+          "duration": 1.240099999999984,
+          "failureCount": 0
+        },
+        {
+          "name": "Remote Builder authorization boundary rejects remote-frame access to every IPC operation before any service call",
+          "status": "passed",
+          "duration": 4.467800000000011,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/canvas-fixture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 6 rendered Canvas fixture creates every frozen node type and representative directed connections once",
+          "status": "passed",
+          "duration": 13.950200000000052,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/canvas-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas IPC boundary registers only narrow channels, validates input, and rejects untrusted senders",
+          "status": "passed",
+          "duration": 25.606400000000008,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/canvas-structure-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejects untrusted and malformed input before fixed GraphQL execution",
+          "status": "passed",
+          "duration": 15.253399999999942,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/context-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 context IPC boundary allowlists narrow channels and validates trust and file-selection inputs",
+          "status": "passed",
+          "duration": 40.59699999999998,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/continuity-close.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "waits for matching renderer persistence acknowledgement before allowing close",
+          "status": "passed",
+          "duration": 7.627299999999991,
+          "failureCount": 0
+        },
+        {
+          "name": "fails closed if renderer persistence does not acknowledge",
+          "status": "passed",
+          "duration": 9.58379999999994,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/conversation-continuity-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejects untrusted, extra-field and malformed timeline requests before Core access",
+          "status": "passed",
+          "duration": 17.340400000000045,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/conversation-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV5 Conversation capture IPC accepts only trusted explicit capture input",
+          "status": "passed",
+          "duration": 21.019699999999943,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/environment-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV9 environment IPC exposes only scoped identifiers, validates input and rejects untrusted senders",
+          "status": "passed",
+          "duration": 20.205100000000016,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev12-fixture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV12 native evidence fixture isolation accepts only an unpackaged synthetic temp workspace with a contained database",
+          "status": "passed",
+          "duration": 6.04849999999999,
+          "failureCount": 0
+        },
+        {
+          "name": "EV12 native evidence fixture isolation seeds all three policy decisions plus contextual pending and recent records without an external operation",
+          "status": "passed",
+          "duration": 5.240099999999984,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev12-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "exposes only validated trusted EV12 capabilities and unregisters them",
+          "status": "passed",
+          "duration": 16.62149999999997,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev15e-remote-lifecycle.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15-E remote consent lifecycle cannot transfer one-use authorization into a restarted service with the same persisted configuration",
+          "status": "passed",
+          "duration": 40.43470000000002,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15-E remote consent lifecycle consumes authorized offline attempts without reading credentials or inventing a proposal/fallback",
+          "status": "passed",
+          "duration": 9.419599999999946,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev3-runtime-fixture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 runtime fixture isolation allows only unpackaged synthetic temp workspace and an explicit local Node executable",
+          "status": "passed",
+          "duration": 10.4692,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/ev4-connections-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV4 validated transport rejects untrusted, malformed and extra confirmation bytes before invoking Core",
+          "status": "passed",
+          "duration": 37.633899999999926,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/execution-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV8 execution IPC validates scope, rejects untrusted senders and exposes the complete bounded surface",
+          "status": "passed",
+          "duration": 39.061300000000074,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/locale-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "retains a confirmed explicit language through a new owner and recovers corrupt records",
+          "status": "passed",
+          "duration": 34.585699999999974,
+          "failureCount": 0
+        },
+        {
+          "name": "rejects untrusted callers and noncanonical settings without changing durable data",
+          "status": "passed",
+          "duration": 15.610100000000102,
+          "failureCount": 0
+        },
+        {
+          "name": "reports storage failure without exposing paths or pretending a save succeeded",
+          "status": "passed",
+          "duration": 1.9364000000000487,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/navigation-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "rejects untrusted callers and execution-shaped inputs before fixed GraphQL operations",
+          "status": "passed",
+          "duration": 13.22320000000002,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/notification-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 notification IPC exposes validated notification operations and rejects untrusted or oversized input",
+          "status": "passed",
+          "duration": 48.79740000000004,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/notification-native.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 native notification delivery shows with real sound policy and reveals/deep-links only after an explicit click",
+          "status": "passed",
+          "duration": 11.233799999999974,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 native notification delivery reports unsupported native delivery instead of simulating it",
+          "status": "passed",
+          "duration": 2.9248999999999796,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/post-evolution-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Post EV15-C trust boundary rejects every Library operation from remote senders before invoking Core",
+          "status": "passed",
+          "duration": 17.119500000000016,
+          "failureCount": 0
+        },
+        {
+          "name": "Post EV15-C trust boundary rejects provider arbitrary URLs, invalid bounds and foreign node ownership",
+          "status": "passed",
+          "duration": 11.055399999999963,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/provider-focus-runtime.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Provider sign-in load failures drops human-confirmed auth when its surface is released, expired or restarted",
+          "status": "passed",
+          "duration": 8.769400000000019,
+          "failureCount": 0
+        },
+        {
+          "name": "Provider sign-in load failures replaces a failed subsequent email navigation with a visible local fallback state",
+          "status": "passed",
+          "duration": 4.171199999999999,
+          "failureCount": 0
+        },
+        {
+          "name": "Provider sign-in load failures preserves the external-auth explanation when a denied OAuth redirect aborts loading",
+          "status": "passed",
+          "duration": 1.6420000000000528,
+          "failureCount": 0
+        },
+        {
+          "name": "Provider sign-in load failures times out a later main-frame navigation without interpreting page content or retaining URLs",
+          "status": "passed",
+          "duration": 7.628699999999981,
+          "failureCount": 0
+        },
+        {
+          "name": "Provider sign-in load failures requires the owned active surface for human sign-in confirmation",
+          "status": "passed",
+          "duration": 2.5301000000000613,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/provider-surface-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV15 provider surface authority isolates known providers and rejects arbitrary partitions",
+          "status": "passed",
+          "duration": 6.488699999999994,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15 provider surface authority allows only exact HTTPS provider origins, without OAuth bypass",
+          "status": "passed",
+          "duration": 1.765700000000038,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15 provider surface authority does not infer authentication or remote identity from a page",
+          "status": "passed",
+          "duration": 2.593900000000019,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15 provider surface authority rejects untrusted callers and arbitrary input; exposes only launch intent",
+          "status": "passed",
+          "duration": 7.636500000000012,
+          "failureCount": 0
+        },
+        {
+          "name": "EV15 provider surface authority keeps local state truthful on OS launch failure, retry and Nodus restart",
+          "status": "passed",
+          "duration": 2.5382000000000176,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/terminal-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV5 Terminal IPC boundary validates sender and ownership before exposing PTY capabilities",
+          "status": "passed",
+          "duration": 18.287599999999998,
+          "failureCount": 0
+        },
+        {
+          "name": "EV5 Terminal IPC boundary isolates output observers by sender identity and session",
+          "status": "passed",
+          "duration": 4.403400000000033,
+          "failureCount": 0
+        },
+        {
+          "name": "EV5 Terminal IPC boundary keeps a replacement stream owned when a detached iterator finishes late",
+          "status": "passed",
+          "duration": 2.389599999999973,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/terminal-output-recovery.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "stopped terminal output recovery boundary retains earlier command output when Windows repaint sequences clear the final screen",
+          "status": "passed",
+          "duration": 23.676600000000008,
+          "failureCount": 0
+        },
+        {
+          "name": "stopped terminal output recovery boundary recovers exact Unicode output from the session-owned log",
+          "status": "passed",
+          "duration": 15.791100000000142,
+          "failureCount": 0
+        },
+        {
+          "name": "stopped terminal output recovery boundary never reads a substituted path, invalid identity or another session log",
+          "status": "passed",
+          "duration": 9.938000000000102,
+          "failureCount": 0
+        },
+        {
+          "name": "stopped terminal output recovery boundary bounds bytes and preserves UTF-8 boundaries in oversized output",
+          "status": "passed",
+          "duration": 45.636200000000144,
+          "failureCount": 0
+        },
+        {
+          "name": "stopped terminal output recovery boundary bounds retained lines and tolerates a missing log",
+          "status": "passed",
+          "duration": 411.29100000000017,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/usage-ipc.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "restricts Usage to the trusted renderer and never accepts arbitrary process ids",
+          "status": "passed",
+          "duration": 16.09680000000003,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/electron/main/window-options.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Electron privileged boundary keeps Node and renderer capabilities isolated",
+          "status": "passed",
+          "duration": 7.72180000000003,
+          "failureCount": 0
+        },
+        {
+          "name": "Electron privileged boundary preserves native controls with platform-appropriate chrome",
+          "status": "passed",
+          "duration": 1.3871000000000322,
+          "failureCount": 0
+        },
+        {
+          "name": "Electron privileged boundary does not permit renderer-created windows",
+          "status": "passed",
+          "duration": 1.810799999999972,
+          "failureCount": 0
+        },
+        {
+          "name": "Electron privileged boundary allows only the configured application origin to navigate",
+          "status": "passed",
+          "duration": 0.9848000000000638,
+          "failureCount": 0
+        },
+        {
+          "name": "Electron privileged boundary rejects malformed navigation targets",
+          "status": "passed",
+          "duration": 0.588799999999992,
+          "failureCount": 0
+        },
+        {
+          "name": "Electron privileged boundary rejects other local documents and UNC hosts in the privileged renderer",
+          "status": "passed",
+          "duration": 1.2930000000000064,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/accessibility/contrast.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "light accessibility contrast ordinary text and semantic operational text retain AA across reading surfaces",
+          "status": "passed",
+          "duration": 6.795000000000016,
+          "failureCount": 0
+        },
+        {
+          "name": "light accessibility contrast focus and meaningful control boundaries remain perceivable at 3:1",
+          "status": "passed",
+          "duration": 1.1981000000000108,
+          "failureCount": 0
+        },
+        {
+          "name": "graphite accessibility contrast ordinary text and semantic operational text retain AA across reading surfaces",
+          "status": "passed",
+          "duration": 1.273399999999981,
+          "failureCount": 0
+        },
+        {
+          "name": "graphite accessibility contrast focus and meaningful control boundaries remain perceivable at 3:1",
+          "status": "passed",
+          "duration": 0.6125999999999863,
+          "failureCount": 0
+        },
+        {
+          "name": "true-black accessibility contrast ordinary text and semantic operational text retain AA across reading surfaces",
+          "status": "passed",
+          "duration": 1.1872999999999934,
+          "failureCount": 0
+        },
+        {
+          "name": "true-black accessibility contrast focus and meaningful control boundaries remain perceivable at 3:1",
+          "status": "passed",
+          "duration": 0.5218999999999596,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/accessibility/keyboard.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "tab keyboard navigation wraps arrow navigation and supports Home/End without stealing unrelated keys",
+          "status": "passed",
+          "duration": 5.775100000000009,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/appearance/appearance.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Appearance preference contract starts following OS with Graphite dark and Comfortable density",
+          "status": "passed",
+          "duration": 7.674900000000093,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract resolves LIGHT / TRUE_BLACK with OS dark=true",
+          "status": "passed",
+          "duration": 1.3425999999999476,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract resolves DARK / GRAPHITE with OS dark=false",
+          "status": "passed",
+          "duration": 0.5215999999999212,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract resolves DARK / TRUE_BLACK with OS dark=false",
+          "status": "passed",
+          "duration": 0.5335000000000036,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract resolves SYSTEM / GRAPHITE with OS dark=true",
+          "status": "passed",
+          "duration": 0.5381999999999607,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract resolves SYSTEM / TRUE_BLACK with OS dark=true",
+          "status": "passed",
+          "duration": 0.4329000000000178,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract resolves SYSTEM / TRUE_BLACK with OS dark=false",
+          "status": "passed",
+          "duration": 0.4497000000000071,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract migrates legacy themes without deleting the old preference",
+          "status": "passed",
+          "duration": 1.566699999999969,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract roundtrips settings and strips unknown properties",
+          "status": "passed",
+          "duration": 5.694299999999998,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract recovers invalid stored data {",
+          "status": "passed",
+          "duration": 2.22219999999993,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract recovers invalid stored data null",
+          "status": "passed",
+          "duration": 0.6244000000000369,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract recovers invalid stored data {\"version\":2}",
+          "status": "passed",
+          "duration": 0.46659999999997126,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract recovers invalid stored data {\"version\":1,\"density\":\"GIANT\"}",
+          "status": "passed",
+          "duration": 0.5095000000000027,
+          "failureCount": 0
+        },
+        {
+          "name": "Appearance preference contract survives denied reads and reports failed writes",
+          "status": "passed",
+          "duration": 0.9198000000000093,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/appearance/StatusLabel.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "StatusLabel retains the Canvas operational tone for ACTIVE",
+          "status": "passed",
+          "duration": 25.25419999999997,
+          "failureCount": 0
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for STARTING",
+          "status": "passed",
+          "duration": 1.8320999999999685,
+          "failureCount": 0
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for STOPPING",
+          "status": "passed",
+          "duration": 1.5855000000000246,
+          "failureCount": 0
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for CREATED",
+          "status": "passed",
+          "duration": 1.3097999999999956,
+          "failureCount": 0
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for ORPHANED",
+          "status": "passed",
+          "duration": 0.8860999999999422,
+          "failureCount": 0
+        },
+        {
+          "name": "StatusLabel retains the Canvas operational tone for FAILED",
+          "status": "passed",
+          "duration": 1.6838999999999942,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/context/context-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Gate 7 renderer context model projects only canonical Markdown checklist lines with stable line indexes",
+          "status": "passed",
+          "duration": 6.949200000000019,
+          "failureCount": 0
+        },
+        {
+          "name": "Gate 7 renderer context model chooses the first unused deterministic diagram element id",
+          "status": "passed",
+          "duration": 1.262900000000002,
+          "failureCount": 0
+        },
+        {
+          "name": "Gate 7 renderer context model preserves edits made after dispatch when a deferred save response resolves",
+          "status": "passed",
+          "duration": 1.0726999999999975,
+          "failureCount": 0
+        },
+        {
+          "name": "Gate 7 renderer context model applies a canonical checklist response when the draft has not changed",
+          "status": "passed",
+          "duration": 0.5443000000000211,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/context/source-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV7 Source UI model uses a narrow stable drag payload and rejects foreign or malformed data",
+          "status": "passed",
+          "duration": 7.815600000000018,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 Source UI model presents provenance without exposing stored payload bodies",
+          "status": "passed",
+          "duration": 82.69830000000002,
+          "failureCount": 0
+        },
+        {
+          "name": "EV7 Source UI model bounds preview rendering without changing the immutable source bytes",
+          "status": "passed",
+          "duration": 6.35450000000003,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/diagram/diagram-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Diagram structured operations adopts the normalized saved document without dropping the undo history",
+          "status": "passed",
+          "duration": 7.796799999999962,
+          "failureCount": 0
+        },
+        {
+          "name": "Diagram structured operations preserves edits made while a Diagram save is in flight",
+          "status": "passed",
+          "duration": 1.0021000000000413,
+          "failureCount": 0
+        },
+        {
+          "name": "Diagram structured operations moves, resizes and rotates explicit geometry without changing stable ids",
+          "status": "passed",
+          "duration": 3.8325000000000955,
+          "failureCount": 0
+        },
+        {
+          "name": "Diagram structured operations duplicates selected structure with new ids and remapped internal relationships",
+          "status": "passed",
+          "duration": 4.74249999999995,
+          "failureCount": 0
+        },
+        {
+          "name": "Diagram structured operations duplicates a selected group with transitive descendants, parent links and internal relationships",
+          "status": "passed",
+          "duration": 3.081099999999992,
+          "failureCount": 0
+        },
+        {
+          "name": "Diagram structured operations groups, aligns, distributes and deletes structural descendants and relationships",
+          "status": "passed",
+          "duration": 2.4067000000000007,
+          "failureCount": 0
+        },
+        {
+          "name": "Diagram structured operations keeps a bounded single history and clears redo after a new structural operation",
+          "status": "passed",
+          "duration": 1.3421000000000731,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/diagram/label-layout.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "shape label containment keeps every label-box corner within a DIAMOND at supported sizes",
+          "status": "passed",
+          "duration": 5.717800000000011,
+          "failureCount": 0
+        },
+        {
+          "name": "shape label containment keeps every label-box corner within a DECISION at supported sizes",
+          "status": "passed",
+          "duration": 1.1243000000000052,
+          "failureCount": 0
+        },
+        {
+          "name": "shape label containment keeps ellipse label-box corners inside the ellipse",
+          "status": "passed",
+          "duration": 1.061200000000042,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/background-grid.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "bounds visible background density at overview while staying aligned to world grid multiples",
+          "status": "passed",
+          "duration": 8.189099999999996,
+          "failureCount": 0
+        },
+        {
+          "name": "keeps dots one CSS pixel wide through the supported zoom range without changing world geometry",
+          "status": "passed",
+          "duration": 1.1011000000000308,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/canvas-autosave.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 autosave boundary serializes latest structure, drains during explicit flush and never overwrites edits with old acknowledgements",
+          "status": "passed",
+          "duration": 9.47400000000016,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 autosave boundary retains unsaved revision after persistence failure and retries explicitly",
+          "status": "passed",
+          "duration": 10.637899999999945,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/canvas-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Canvas renderer projection maps persisted geometry and observable runtime into controlled flow nodes",
+          "status": "passed",
+          "duration": 11.135699999999929,
+          "failureCount": 0
+        },
+        {
+          "name": "Canvas renderer projection creates a persistence command from final controlled node geometry",
+          "status": "passed",
+          "duration": 2.4198000000000093,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/connection-actions.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV4 connection interaction boundary rejects View, self, missing and existing destinations",
+          "status": "passed",
+          "duration": 9.353600000000029,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 connection interaction boundary keeps selected connection and unrelated geometry stable on policy update",
+          "status": "passed",
+          "duration": 1.8820000000000618,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 connection interaction boundary derives a newly created Handoff destination from the live editor edge",
+          "status": "passed",
+          "duration": 3.258799999999951,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 connection interaction boundary persists deletion before recording the reversible editor transition",
+          "status": "passed",
+          "duration": 7.346499999999992,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 connection interaction boundary refuses connection deletion in View mode without calling persistence",
+          "status": "passed",
+          "duration": 5.44909999999993,
+          "failureCount": 0
+        },
+        {
+          "name": "EV4 connection interaction boundary reconciles undo and redo using authoritative persisted connection ids",
+          "status": "passed",
+          "duration": 6.023300000000063,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/connection-gesture.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "forgiving deterministic connection gesture acquires the nearest compatible node within a screen-space radius",
+          "status": "passed",
+          "duration": 7.5989999999999895,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture never acquires self, incompatible, or distant nodes",
+          "status": "passed",
+          "duration": 1.195699999999988,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture keeps acquisition radius in screen pixels at zoom in and zoom out",
+          "status": "passed",
+          "duration": 1.3928999999999974,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture tracks pan translation and current node geometry without stale targets",
+          "status": "passed",
+          "duration": 1.5009999999999764,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture uses stable id ordering when overlapping compatible targets are equally near",
+          "status": "passed",
+          "duration": 40.58279999999996,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture checks compatibility only for geometrically nearby targets in a large workspace",
+          "status": "passed",
+          "duration": 5.808200000000056,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture clears source, pointer and acquired target after cancellation",
+          "status": "passed",
+          "duration": 5.976800000000026,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture starts sequential gestures from clean state",
+          "status": "passed",
+          "duration": 2.4952999999999292,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture anchors preview endpoints to handle centers and routes a stable curve",
+          "status": "passed",
+          "duration": 7.84030000000007,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture routes acquired and zoomed screen points without converting them twice",
+          "status": "passed",
+          "duration": 5.229900000000043,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture routes the temporary preview above an intervening card instead of resembling two attached edges",
+          "status": "passed",
+          "duration": 3.2042999999999893,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture returns no preview path after target cleanup",
+          "status": "passed",
+          "duration": 0.8894000000000233,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture maps node bounds into the preview mask with a one-pixel bleed guard",
+          "status": "passed",
+          "duration": 0.7788000000000466,
+          "failureCount": 0
+        },
+        {
+          "name": "forgiving deterministic connection gesture reuses occlusion state only when every measured rectangle is unchanged",
+          "status": "passed",
+          "duration": 0.8384000000000924,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/ConversationRunMessage.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "renders COMPLETED from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 30.497100000000046,
+          "failureCount": 0
+        },
+        {
+          "name": "renders FAILED from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 3.7935999999999694,
+          "failureCount": 0
+        },
+        {
+          "name": "renders INTERRUPTED from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 4.051300000000083,
+          "failureCount": 0
+        },
+        {
+          "name": "renders TIMEOUT from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 2.5521000000001095,
+          "failureCount": 0
+        },
+        {
+          "name": "renders RUNNING from authoritative detail without inventing validation",
+          "status": "passed",
+          "duration": 3.2146000000000186,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/editor-store.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 granular editor state keeps the owning project on nodes created from a genuinely empty Canvas",
+          "status": "passed",
+          "duration": 11.499900000000025,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state runtime ticks never notify structural subscribers or replace geometry",
+          "status": "passed",
+          "duration": 1.2440000000001419,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state drag has one undo step, stable unrelated node data and stable edges",
+          "status": "passed",
+          "duration": 3.926200000000108,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state View denies structural gestures, selection stays separate and stale selection is pruned",
+          "status": "passed",
+          "duration": 1.5172000000000025,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state clears every transient connection field on cancel and mode change",
+          "status": "passed",
+          "duration": 1.4652999999998428,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state releasing a gesture after Undo cannot resurrect a discarded structural snapshot",
+          "status": "passed",
+          "duration": 1.08199999999988,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state makes the first in-progress drag undoable before pointer release",
+          "status": "passed",
+          "duration": 0.906099999999924,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state does not split one pointer hold when a session flush occurs between updates",
+          "status": "passed",
+          "duration": 2.057199999999966,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state keeps settings and structural operations performed during a gesture on release",
+          "status": "passed",
+          "duration": 2.190599999999904,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state orders connection creation and deletion in the same undo/redo timeline as structure",
+          "status": "passed",
+          "duration": 4.324800000000096,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 granular editor state reconciles recreated connections with their persisted replacement id",
+          "status": "passed",
+          "duration": 0.72849999999994,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/inspector-presentation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 1368px to WIDE without making the Canvas impossible",
+          "status": "passed",
+          "duration": 6.208700000000022,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 1048px to MEDIUM without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.5878999999999905,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 960px to MEDIUM without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.7708000000000084,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 959px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.470799999999997,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 880px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.46289999999999054,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 860px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.3039999999999736,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 859px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.2966000000000122,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 836px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.3775999999999726,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 656px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.39030000000002474,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 576px to NARROW without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.46680000000003474,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector maps 256px to COMPACT without making the Canvas impossible",
+          "status": "passed",
+          "duration": 0.4276999999999589,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector keeps user width inside the presentation-specific safe range",
+          "status": "passed",
+          "duration": 1.0738000000000056,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 960px",
+          "status": "passed",
+          "duration": 0.5258999999999787,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 961px",
+          "status": "passed",
+          "duration": 0.31620000000003756,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1000px",
+          "status": "passed",
+          "duration": 0.2977000000000203,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1048px",
+          "status": "passed",
+          "duration": 0.25989999999995916,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1080px",
+          "status": "passed",
+          "duration": 0.21179999999998245,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1299px",
+          "status": "passed",
+          "duration": 0.2074000000000069,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1300px",
+          "status": "passed",
+          "duration": 0.14279999999996562,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector leaves at least 560px when docked in 1368px",
+          "status": "passed",
+          "duration": 0.12289999999995871,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector provides truthful accessible resize limits",
+          "status": "passed",
+          "duration": 0.36660000000000537,
+          "failureCount": 0
+        },
+        {
+          "name": "EV13-B Canvas-protecting Inspector keeps startup and malformed measurements finite and non-negative",
+          "status": "passed",
+          "duration": 0.38450000000000273,
+          "failureCount": 0
+        },
+        {
+          "name": "Inspector identity recovery opens the selected node instead of an unrelated remembered node",
+          "status": "passed",
+          "duration": 0.40269999999998163,
+          "failureCount": 0
+        },
+        {
+          "name": "Inspector identity recovery ignores deleted selections, recovers only a valid remembered identity, and otherwise clears",
+          "status": "passed",
+          "duration": 0.36299999999999955,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/node-visual-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV5 node visual contract uses only the approved limited tab family for every node type",
+          "status": "passed",
+          "duration": 7.3081999999999425,
+          "failureCount": 0
+        },
+        {
+          "name": "EV5 node visual contract builds bounded truthful previews from persisted data",
+          "status": "passed",
+          "duration": 3.1662999999999784,
+          "failureCount": 0
+        },
+        {
+          "name": "EV5 node visual contract derives safe PTY dimensions from the selected visual surface",
+          "status": "passed",
+          "duration": 0.8648000000000593,
+          "failureCount": 0
+        },
+        {
+          "name": "EV5 node visual contract presents only explicit local conversation lines as truthful transcript entries",
+          "status": "passed",
+          "duration": 2.1182000000000016,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/canvas/structure-commands.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV3 spatial commands moves frame children exactly once even when children are selected",
+          "status": "passed",
+          "duration": 10.651099999999985,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 spatial commands frame removal detaches children preserving world position; rejects nesting",
+          "status": "passed",
+          "duration": 4.0534000000000106,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 spatial commands membership changes and deletion are reversible without content/runtime state",
+          "status": "passed",
+          "duration": 2.377299999999991,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 spatial commands history is bounded, skips no-ops and invalidates redo only on actual edits",
+          "status": "passed",
+          "duration": 1.0153000000000247,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 spatial commands resize is free above per-type minimum; align/distribute preserve frame membership",
+          "status": "passed",
+          "duration": 2.7545000000000073,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 spatial commands snap uses screen-scaled threshold and provides semantic guide coordinates",
+          "status": "passed",
+          "duration": 1.5614000000000487,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 spatial commands scans large snap candidates without a quadratic walk over structure nodes",
+          "status": "passed",
+          "duration": 9.092500000000086,
+          "failureCount": 0
+        },
+        {
+          "name": "EV3 spatial commands membership expands spatial containment and frame resize cannot hide children",
+          "status": "passed",
+          "duration": 1.2473999999999705,
+          "failureCount": 0
+        },
+        {
+          "name": "RC sequential node placement keeps repeated additions clear of nodes and frames without moving existing items",
+          "status": "passed",
+          "duration": 7.609400000000051,
+          "failureCount": 0
+        },
+        {
+          "name": "RC sequential node placement retains an already free negative viewport origin and permits normal structural undo",
+          "status": "passed",
+          "duration": 1.210700000000088,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/execution/execution-entry.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "structured execution entry points offers a saved Note and refuses unsaved editor bytes",
+          "status": "passed",
+          "duration": 9.201099999999997,
+          "failureCount": 0
+        },
+        {
+          "name": "structured execution entry points reuses the exact confirmed Handoff identity and instruction",
+          "status": "passed",
+          "duration": 1.0820999999999685,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/execution/icon-presentation.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "shared icon presentation renders official provider assets and a neutral system glyph at supported sizes",
+          "status": "passed",
+          "duration": 37.6576,
+          "failureCount": 0
+        },
+        {
+          "name": "shared icon presentation keeps reusable node icons decorative while the button owns the accessible name",
+          "status": "passed",
+          "duration": 2.7957999999999856,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/execution/run-presentation.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "structured Run presentation presents exactly Codex, Claude Code, and explicit API in the approved order",
+          "status": "passed",
+          "duration": 11.763699999999972,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation chooses the executor default profile then the first compatible profile deterministically",
+          "status": "passed",
+          "duration": 1.6137999999999693,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation offers only available implemented AI CLI profiles and never Terminal shell",
+          "status": "passed",
+          "duration": 1.9399000000000797,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation keeps canonical state and exposes only deterministic available actions",
+          "status": "passed",
+          "duration": 19.119500000000016,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation keeps observed files and result continuation available after failure",
+          "status": "passed",
+          "duration": 4.150899999999979,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for RUNNING without fabricating a reason",
+          "status": "passed",
+          "duration": 1.6347999999999274,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for COMPLETED without fabricating a reason",
+          "status": "passed",
+          "duration": 1.0138000000000602,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for FAILED without fabricating a reason",
+          "status": "passed",
+          "duration": 0.7048000000000911,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for FAILED without fabricating a reason",
+          "status": "passed",
+          "duration": 1.1186999999999898,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for FAILED without fabricating a reason",
+          "status": "passed",
+          "duration": 0.816599999999994,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation derives primary hierarchy for INTERRUPTED without fabricating a reason",
+          "status": "passed",
+          "duration": 0.5669000000000324,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation distinguishes execution deadlines from provider failures without changing stored status",
+          "status": "passed",
+          "duration": 2.0778999999999996,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation distinguishes execution deadlines from provider failures without changing stored status",
+          "status": "passed",
+          "duration": 4.263500000000022,
+          "failureCount": 0
+        },
+        {
+          "name": "structured Run presentation distinguishes execution deadlines from provider failures without changing stored status",
+          "status": "passed",
+          "duration": 7.2590999999999894,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/command-registry.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "single command foundation finds the structured AI CLI Run without presenting Terminal as an executor",
+          "status": "passed",
+          "duration": 7.576099999999997,
+          "failureCount": 0
+        },
+        {
+          "name": "single command foundation routes structural redo through the same registry without stealing editor undo",
+          "status": "passed",
+          "duration": 1.9506999999999834,
+          "failureCount": 0
+        },
+        {
+          "name": "single command foundation uses aliases and settings metadata to find the same executable command",
+          "status": "passed",
+          "duration": 3.596499999999992,
+          "failureCount": 0
+        },
+        {
+          "name": "single command foundation does not execute disabled, missing or duplicate commands",
+          "status": "passed",
+          "duration": 2.6982000000000426,
+          "failureCount": 0
+        },
+        {
+          "name": "single command foundation respects editor ownership and modifiers for shortcuts",
+          "status": "passed",
+          "duration": 1.0530999999999722,
+          "failureCount": 0
+        },
+        {
+          "name": "single command foundation normalizes the Space key for context-aware Quick Look",
+          "status": "passed",
+          "duration": 1.3259999999999081,
+          "failureCount": 0
+        },
+        {
+          "name": "single command foundation provides bounded deterministic initials without an avatar",
+          "status": "passed",
+          "duration": 1.074799999999982,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/header-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "post-EV11 primary chrome hierarchy keeps a raw workspace path out of the primary header while retaining semantic context",
+          "status": "passed",
+          "duration": 6.800500000000056,
+          "failureCount": 0
+        },
+        {
+          "name": "post-EV11 primary chrome hierarchy labels the usage primary surface",
+          "status": "passed",
+          "duration": 0.7860000000000582,
+          "failureCount": 0
+        },
+        {
+          "name": "post-EV11 primary chrome hierarchy labels the github primary surface",
+          "status": "passed",
+          "duration": 0.5345999999999549,
+          "failureCount": 0
+        },
+        {
+          "name": "post-EV11 primary chrome hierarchy labels the integrations primary surface",
+          "status": "passed",
+          "duration": 0.5373999999999342,
+          "failureCount": 0
+        },
+        {
+          "name": "post-EV11 primary chrome hierarchy labels the library primary surface",
+          "status": "passed",
+          "duration": 0.5572000000000799,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/session-flushers.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "drains registered Canvas persistence before session transition and propagates storage failure",
+          "status": "passed",
+          "duration": 10.020699999999977,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/navigation/session-mutations.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "drains canonical mutations before switching and ignores callbacks from an old Session",
+          "status": "passed",
+          "duration": 6.397899999999936,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/i18n/i18n.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "interface locale boundary translates controlled Handoff warnings without changing unknown content",
+          "status": "passed",
+          "duration": 5.624000000000024,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary hydrates the native owner and waits for confirmed writes; failures are visible",
+          "status": "passed",
+          "duration": 1.4266999999999825,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary selects supported system languages and falls back to English",
+          "status": "passed",
+          "duration": 0.997600000000034,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary ignores corrupt, obsolete or unavailable preference storage",
+          "status": "passed",
+          "duration": 1.3683999999999514,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary requires complete locale parity and equal interpolation fields",
+          "status": "passed",
+          "duration": 119.94979999999998,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary falls back to English and interpolates literal content without HTML or recursive evaluation",
+          "status": "passed",
+          "duration": 1.2269000000000005,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary uses locale plural rules and preserves exact identifier parameters",
+          "status": "passed",
+          "duration": 2.512800000000084,
+          "failureCount": 0
+        },
+        {
+          "name": "interface locale boundary keeps the product catalogs free of Unicode replacement characters and accidental control characters",
+          "status": "passed",
+          "duration": 77.61490000000003,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/i18n/permission-locale.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "localized permission decision contract keeps stored decisions canonical while presenting en",
+          "status": "passed",
+          "duration": 70.85239999999999,
+          "failureCount": 0
+        },
+        {
+          "name": "localized permission decision contract keeps stored decisions canonical while presenting pt-BR",
+          "status": "passed",
+          "duration": 8.888599999999997,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/library/ConnectionsView.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "truthful external connector availability distinguishes absent connectors from usable local Sources in en",
+          "status": "passed",
+          "duration": 48.391000000000076,
+          "failureCount": 0
+        },
+        {
+          "name": "truthful external connector availability distinguishes absent connectors from usable local Sources in pt-BR",
+          "status": "passed",
+          "duration": 11.24980000000005,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/notifications/notification-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV10 notification UI model describes the same permission, Canvas and historical destination hierarchy as navigation",
+          "status": "passed",
+          "duration": 8.49470000000008,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 notification UI model routes a live target through exact project, work session and node",
+          "status": "passed",
+          "duration": 4.217700000000036,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 notification UI model routes deleted or old entities to truthful project history and rejects an unavailable project",
+          "status": "passed",
+          "duration": 1.4717000000000553,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 notification UI model routes permission notifications to the Permission Center",
+          "status": "passed",
+          "duration": 0.8977999999999611,
+          "failureCount": 0
+        },
+        {
+          "name": "EV10 notification UI model deduplicates toast updates and bounds the visible stack",
+          "status": "passed",
+          "duration": 1.7545000000000073,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/spatial/FocusSurfaceNavigator.test.tsx",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "Focus surface identity numbers anonymous terminals without inferring a live process before snapshot",
+          "status": "passed",
+          "duration": 32.86999999999989,
+          "failureCount": 0
+        },
+        {
+          "name": "Focus surface identity distinguishes repeated conversation titles and keeps draft provider identity separate",
+          "status": "passed",
+          "duration": 5.08179999999993,
+          "failureCount": 0
+        },
+        {
+          "name": "Focus surface identity keeps unrelated node types out of the switcher and disables creation while saving",
+          "status": "passed",
+          "duration": 2.798000000000002,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/spatial/spatial-model.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "EV11 renderer spatial rules keeps null as a closed transient surface and uses selection only for an omitted target",
+          "status": "passed",
+          "duration": 5.268700000000024,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 renderer spatial rules maps Note and Diagram nodes to their stable entity identity",
+          "status": "passed",
+          "duration": 2.349999999999966,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 renderer spatial rules keeps Space owned by every editable or interactive work surface",
+          "status": "passed",
+          "duration": 1.150699999999972,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 renderer spatial rules defines truthful read-mostly previews for every node type",
+          "status": "passed",
+          "duration": 3.861699999999985,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 renderer spatial rules marks removed favorite targets unavailable without dropping their reference",
+          "status": "passed",
+          "duration": 1.8040999999999485,
+          "failureCount": 0
+        },
+        {
+          "name": "EV11 renderer spatial rules renames, updates and deletes layouts explicitly without affecting siblings",
+          "status": "passed",
+          "duration": 2.0516999999999825,
+          "failureCount": 0
+        }
+      ]
+    },
+    {
+      "name": "<repo>/apps/desktop/src/permissions/permission-refresh.test.ts",
+      "status": "passed",
+      "assertions": [
+        {
+          "name": "refreshes pending requests on notification change before the polling fallback and disposes both paths",
+          "status": "passed",
+          "duration": 14.689499999999953,
+          "failureCount": 0
+        }
+      ]
+    }
+  ]
+}

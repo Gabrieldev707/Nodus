@@ -1,0 +1,54 @@
+{
+  "publicationScope": "Sanitized action/assertion/test summary; full DOM and unrelated project history omitted. Original hash anchors local receipt.",
+  "originalSha256": "ff8735eac3be814c71be43b21eb37d60e456f13576c430e054ba484c482d123a",
+  "status": "FAIL_OBSERVATION",
+  "error": "TimeoutError: locator.waitFor: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.technical-error').filter({ hasText: 'scope' }) to be visible\u001b[22m\n",
+  "trace": [
+    {
+      "at": "2026-10-08T02:34:32.991Z",
+      "selector": ".files-focus__tree",
+      "op": "assertContains"
+    },
+    {
+      "at": "2026-10-08T02:34:33.262Z",
+      "op": "fill",
+      "name": "Explorar pasta da área de trabalho",
+      "value": "",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:34:33.434Z",
+      "op": "click",
+      "name": "Explorar pasta",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:34:33.840Z",
+      "selector": ".files-focus__file:has-text(\"settings.yaml\")",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:34:33.928Z",
+      "op": "fill",
+      "name": "Abrir caminho de arquivo da área de trabalho",
+      "value": "../outside-audit.txt",
+      "role": "textbox"
+    },
+    {
+      "at": "2026-10-08T02:34:34.138Z",
+      "op": "click",
+      "name": "Abrir arquivo",
+      "role": "button"
+    },
+    {
+      "at": "2026-10-08T02:34:34.217Z",
+      "selector": ".technical-error",
+      "op": "wait"
+    },
+    {
+      "at": "2026-10-08T02:34:34.331Z",
+      "selector": ".technical-error details > summary",
+      "op": "click"
+    }
+  ]
+}

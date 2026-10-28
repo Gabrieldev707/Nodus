@@ -1,0 +1,113 @@
+{
+  "SERIES_ID": "ev14-d-formal-20261003t042645z",
+  "TOOLING_MANIFEST_HASH": "16ee3c851f9afe3433f47e99efef6dfc1967f11151cf4b229e0bf4cc71533f8b",
+  "TEST_ID": "HOST_GATE",
+  "CONTRACT_ID": "EV13-E-HOST",
+  "CELL_OR_SEGMENT_ID": "series",
+  "WORKLOAD": "N/A",
+  "INTERACTION": "HOST_GATE",
+  "EVIDENCE_LANE": "HOST",
+  "HOST_GATE": "BLOCKED",
+  "VALIDITY": "VALID",
+  "MEASUREMENT": {
+    "status": "BLOCKED",
+    "exitCode": 0,
+    "output": "C:\\Dev\\Nodus\\docs\\evidence\\ev14\\performance\\ev14-d-host-ev14-d-formal-20261003t042645z",
+    "summary": {
+      "campaignId": "ev14-d-host-ev14-d-formal-20261003t042645z",
+      "EVIDENCE_PURPOSE": "FORMAL",
+      "CLASSIFICATION": "FORMAL_HOST_GATE",
+      "status": "BLOCKED_BY_METHOD",
+      "collectorWorks": false,
+      "hostEnvironmentCurrentlyEligible": false,
+      "samplesCollected": 1,
+      "sampleIds": [
+        1
+      ],
+      "formalPerformanceAttempts": 0
+    },
+    "samples": [
+      {
+        "campaignId": "ev14-d-host-ev14-d-formal-20261003t042645z",
+        "sampleId": 1,
+        "EVIDENCE_PURPOSE": "FORMAL",
+        "CLASSIFICATION": "FORMAL_HOST_GATE",
+        "capturedAt": "2026-10-03T01:27:16.2752073-03:00",
+        "totalCpu": 33,
+        "freeMiB": 2749.742188,
+        "gpuMax": 3.1784253178203588,
+        "gpuStatus": "AVAILABLE",
+        "largestUnrelatedProcessCpu": 4.807272,
+        "combinedUnrelatedProcessCpu": 12.126452,
+        "classifiedProcessCount": 84,
+        "processIssues": [
+          "PROCESS_EXITED:25912",
+          "PROCESS_STARTED:34692"
+        ],
+        "concurrentBuildTestProfiler": "NONE",
+        "concurrentProcessIdsAndNames": [],
+        "result": "BLOCKED_BY_METHOD",
+        "reasons": [
+          "PROCESS_EXITED:25912",
+          "PROCESS_STARTED:34692"
+        ]
+      }
+    ],
+    "collectorStdout": "{\"campaignId\":\"ev14-d-host-ev14-d-formal-20261003t042645z\",\"EVIDENCE_PURPOSE\":\"FORMAL\",\"CLASSIFICATION\":\"FORMAL_HOST_GATE\",\"status\":\"BLOCKED_BY_METHOD\",\"collectorWorks\":false,\"hostEnvironmentCurrentlyEligible\":false,\"samplesCollected\":1,\"sampleIds\":[1],\"formalPerformanceAttempts\":0}"
+  },
+  "THRESHOLD": "N/A",
+  "RESULT": "BLOCKED",
+  "STATE_ASSERTION": "N/A",
+  "CLEANUP_STATUS": "NOT_STARTED",
+  "TIMESTAMP": "2026-10-03T04:27:16.365Z",
+  "OUTPUT_LOCATION": "docs/evidence/ev14/performance/formal/ev14-d-formal-20261003t042645z/0003-host-gate.json",
+  "EVENT": {
+    "kind": "HOST_GATE",
+    "gate": {
+      "status": "BLOCKED",
+      "exitCode": 0,
+      "output": "C:\\Dev\\Nodus\\docs\\evidence\\ev14\\performance\\ev14-d-host-ev14-d-formal-20261003t042645z",
+      "summary": {
+        "campaignId": "ev14-d-host-ev14-d-formal-20261003t042645z",
+        "EVIDENCE_PURPOSE": "FORMAL",
+        "CLASSIFICATION": "FORMAL_HOST_GATE",
+        "status": "BLOCKED_BY_METHOD",
+        "collectorWorks": false,
+        "hostEnvironmentCurrentlyEligible": false,
+        "samplesCollected": 1,
+        "sampleIds": [
+          1
+        ],
+        "formalPerformanceAttempts": 0
+      },
+      "samples": [
+        {
+          "campaignId": "ev14-d-host-ev14-d-formal-20261003t042645z",
+          "sampleId": 1,
+          "EVIDENCE_PURPOSE": "FORMAL",
+          "CLASSIFICATION": "FORMAL_HOST_GATE",
+          "capturedAt": "2026-10-03T01:27:16.2752073-03:00",
+          "totalCpu": 33,
+          "freeMiB": 2749.742188,
+          "gpuMax": 3.1784253178203588,
+          "gpuStatus": "AVAILABLE",
+          "largestUnrelatedProcessCpu": 4.807272,
+          "combinedUnrelatedProcessCpu": 12.126452,
+          "classifiedProcessCount": 84,
+          "processIssues": [
+            "PROCESS_EXITED:25912",
+            "PROCESS_STARTED:34692"
+          ],
+          "concurrentBuildTestProfiler": "NONE",
+          "concurrentProcessIdsAndNames": [],
+          "result": "BLOCKED_BY_METHOD",
+          "reasons": [
+            "PROCESS_EXITED:25912",
+            "PROCESS_STARTED:34692"
+          ]
+        }
+      ],
+      "collectorStdout": "{\"campaignId\":\"ev14-d-host-ev14-d-formal-20261003t042645z\",\"EVIDENCE_PURPOSE\":\"FORMAL\",\"CLASSIFICATION\":\"FORMAL_HOST_GATE\",\"status\":\"BLOCKED_BY_METHOD\",\"collectorWorks\":false,\"hostEnvironmentCurrentlyEligible\":false,\"samplesCollected\":1,\"sampleIds\":[1],\"formalPerformanceAttempts\":0}"
+    }
+  }
+}

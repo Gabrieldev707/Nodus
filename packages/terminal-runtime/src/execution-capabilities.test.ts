@@ -29,9 +29,9 @@ describe('EV8 normalized adapter capabilities', () => {
       supportsInteractiveInput: true, supportsModelSelection: false,
     })
     expect(new CodexAdapter().getCapabilities()).toMatchObject({
-      adapterId: 'codex', models: [], reasoningOptions: [],
+      adapterId: 'codex', models: [], reasoningOptions: ['low', 'medium', 'high'],
       sandboxModes: ['read-only', 'workspace-write'], permissionModes: ['deny', 'ask'],
-      supportsResume: false, supportsModelSelection: true,
+      supportsResume: true, supportsModelSelection: true,
     })
   })
 
@@ -48,7 +48,7 @@ describe('EV8 normalized adapter capabilities', () => {
       new GeminiAdapter({ processFactory: gemini.factory, resolveLaunch: async () => ({ file: 'gemini', argsPrefix: [] }) }),
     ]
     const configs = [
-      { executorId: 'codex', model: 'explicit-model', reasoningMode: null, sandboxMode: 'read-only', permissionMode: 'deny' },
+      { executorId: 'codex', model: 'explicit-model', reasoningMode: 'medium', sandboxMode: 'read-only', permissionMode: 'deny' },
       { executorId: 'claude', model: 'explicit-model', reasoningMode: 'high', sandboxMode: null, permissionMode: null },
       { executorId: 'gemini', model: 'explicit-model', reasoningMode: null, sandboxMode: 'sandbox', permissionMode: 'plan' },
     ] as const
@@ -57,6 +57,8 @@ describe('EV8 normalized adapter capabilities', () => {
       await iterator.next()
     }
     expect(launches['codex']).toEqual(expect.arrayContaining(['--model', 'explicit-model', '--sandbox', 'read-only', '--ask-for-approval', 'never']))
+    expect(launches['codex']).toEqual(expect.arrayContaining(['--config', 'model_reasoning_effort="medium"']))
+    expect(launches['codex']!.indexOf('--config')).toBeLessThan(launches['codex']!.indexOf('exec'))
     expect(launches['codex']!.indexOf('--ask-for-approval')).toBeLessThan(launches['codex']!.indexOf('exec'))
     expect(launches['claude']).toEqual(expect.arrayContaining(['--model', 'explicit-model', '--effort', 'high']))
     expect(launches['gemini']).toEqual(expect.arrayContaining(['--model', 'explicit-model', '--sandbox', '--approval-mode', 'plan']))

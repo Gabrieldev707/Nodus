@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 
 import { App } from './App.js'
+import { initializeLocalePreference } from './i18n/i18n.js'
 import './styles.css'
 import { applyAppearance, browserPreferenceStorage, readAppearance } from './appearance/appearance.js'
 
@@ -14,8 +15,18 @@ if (!root) {
   throw new Error('Nodus renderer root was not found')
 }
 
-createRoot(root).render(
+async function mount() {
+await initializeLocalePreference()
+createRoot(root!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 )
+}
+void mount()
+
+import './appearance/polish.css'
+
+import './appearance/connections-polish.css'
+
+import './appearance/targeted-product-pass.css'

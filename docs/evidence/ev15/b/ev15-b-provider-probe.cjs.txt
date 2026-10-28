@@ -1,0 +1,27 @@
+const {app,BrowserWindow,session}=require('electron');
+const fs=require('node:fs'),path=require('node:path');
+const output=process.env.EV15_B_PROBE_OUTPUT;
+if(!output)throw Error('Missing isolated evidence root');
+app.setPath('userData',path.join(require('node:os').tmpdir(),'nodus-ev15-b-public-probe-20261004-01'));
+app.on('window-all-closed',()=>{});
+app.whenReady().then(async()=>{
+ const report={purpose:'NATIVE_ELECTRON_PUBLIC_SURFACE_FEASIBILITY_ONLY',electron:process.versions.electron,chromium:process.versions.chrome,auth:'NO_LOGIN_OR_MESSAGE_OR_COOKIE_READ',providers:[]};
+ fs.mkdirSync(output,{recursive:true});
+ for(const [id,url] of [['chatgpt','https://chatgpt.com/'],['claude','https://claude.ai/'],['gemini','https://gemini.google.com/']].filter(([id])=>!process.env.EV15_B_PROBE_PROVIDERS||process.env.EV15_B_PROBE_PROVIDERS.split(',').includes(id))){
+  const ses=session.fromPartition('ev15-b-public-'+id,{cache:false});
+  ses.setPermissionRequestHandler((_w,_p,done)=>done(false));ses.setPermissionCheckHandler(()=>false);ses.setDevicePermissionHandler(()=>false);ses.on('will-download',e=>e.preventDefault());
+  const win=new BrowserWindow({title:'EV15-B Public feasibility — '+id,width:1100,height:780,show:true,webPreferences:{session:ses,sandbox:true,contextIsolation:true,nodeIntegration:false,nodeIntegrationInSubFrames:false,nodeIntegrationInWorker:false,webviewTag:false,webSecurity:true,allowRunningInsecureContent:false,plugins:false,navigateOnDragDrop:false}});
+  const events=[];const wc=win.webContents;wc.setWindowOpenHandler(()=>({action:'deny'}));
+  const permitted=new URL(url).origin;
+  const nav=e=>{try{if(new URL(e.url).origin!==permitted){events.push({type:'EXTERNAL_NAVIGATION_DENIED',origin:new URL(e.url).origin});e.preventDefault();}}catch{e.preventDefault();}};
+  wc.on('will-navigate',nav);wc.on('will-redirect',nav);
+  wc.on('render-process-gone',(_e,d)=>events.push({type:'RENDERER_GONE',reason:d.reason}));
+  let load='PENDING',error=null;try{await Promise.race([win.loadURL(url),new Promise((_,reject)=>setTimeout(()=>reject(Error('BOUNDED_LOAD_TIMEOUT_30S')),30000))]);load='LOAD_EVENT_COMPLETED';}catch(e){load='BLOCKED';error=String(e.message).replace(/https?:\/\/\S+/g,'[URL]');}
+  await new Promise(r=>setTimeout(r,2500));
+  const title=wc.getTitle();const origin=(()=>{try{return new URL(wc.getURL()).origin;}catch{return 'UNAVAILABLE';}})();
+  const screenshot=id+'-public-electron.png';fs.writeFileSync(path.join(output,screenshot),(await wc.capturePage()).toPNG());
+  report.providers.push({id,load,error,title,origin,events,screenshot,status:'NOT_AUTHENTICATED_NOT_COMPATIBILITY_PASS',security:wc.getLastWebPreferences()&&{sandbox:wc.getLastWebPreferences().sandbox,contextIsolation:wc.getLastWebPreferences().contextIsolation,nodeIntegration:wc.getLastWebPreferences().nodeIntegration,preload:'NONE'}});
+  fs.writeFileSync(path.join(output,'public-probe.json'),JSON.stringify(report,null,2)+'\n');win.destroy();
+ }
+ app.quit();
+}).catch(e=>{fs.writeFileSync(path.join(output,'probe-error.txt'),String(e));app.exit(1);});

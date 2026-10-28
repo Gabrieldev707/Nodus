@@ -12,6 +12,7 @@ export type HandoffStatus = 'DRAFT' | 'READY' | 'SENT' | 'FAILED'
 export type ContextItemType =
   | 'USER_INSTRUCTION'
   | 'CONVERSATION_SELECTION'
+  | 'CAPTURED_TRANSCRIPT_SELECTION'
   | 'NOTE'
   | 'FILE'
   | 'FILE_REFERENCE'
@@ -29,6 +30,7 @@ export type SourceType =
   | 'GIT_COMMIT'
   | 'RUN_RESULT'
   | 'CONVERSATION_SELECTION'
+  | 'CAPTURED_TRANSCRIPT_SELECTION'
   | 'WEB_SOURCE'
   | 'DOCUMENTATION_URL'
   | 'REPOSITORY_REFERENCE'
@@ -163,6 +165,9 @@ export interface HandoffContextItem {
 }
 
 export interface Run {
+  readonly agentSessionId?: EntityId | null
+  readonly executionContractId?: EntityId | null
+  readonly executionContractSha256?: string | null
   readonly id: EntityId
   readonly projectId: EntityId
   readonly terminalSessionId: EntityId
@@ -241,6 +246,7 @@ export interface RunEvent {
 }
 
 export interface RunResult {
+  readonly agentResponseId?: EntityId | null
   readonly id: EntityId
   readonly runId: EntityId
   readonly status: Extract<RunStatus, 'COMPLETED' | 'FAILED' | 'INTERRUPTED'>

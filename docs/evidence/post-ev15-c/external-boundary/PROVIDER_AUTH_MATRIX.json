@@ -1,0 +1,38 @@
+{
+  "chatgpt": {
+    "EMBED_LOAD": "PASS — earlier native public page rendered",
+    "LOGIN": "BLOCKED_BY_EMBEDDED_AUTH — human reported email sign-in ended on a blank surface; no authenticated chat claimed",
+    "GOOGLE_OAUTH": "BLOCKED_BY_EMBEDDED_AUTH",
+    "POST_LOGIN": "NOT_TESTED",
+    "REAL_CHAT": "NOT_TESTED",
+    "RESTART_PERSISTENCE": "NOT_TESTED — persistent partition is implemented; authenticated persistence is unqualified",
+    "LOGOUT": "NOT_TESTED — human-state acknowledgement implemented, no actual authenticated logout proof",
+    "SESSION_ISOLATION": "PASS",
+    "EXTERNAL_FALLBACK": "PASS — human Chrome launch plus native system-browser QA",
+    "FINAL_CLASSIFICATION": "PARTIAL"
+  },
+  "claude": {
+    "EMBED_LOAD": "PARTIAL — earlier native security challenge",
+    "LOGIN": "BLOCKED_BY_PROVIDER",
+    "GOOGLE_OAUTH": "BLOCKED_BY_EMBEDDED_AUTH",
+    "POST_LOGIN": "NOT_TESTED",
+    "REAL_CHAT": "NOT_TESTED",
+    "RESTART_PERSISTENCE": "NOT_TESTED",
+    "LOGOUT": "NOT_TESTED",
+    "SESSION_ISOLATION": "PASS",
+    "EXTERNAL_FALLBACK": "PASS — fixed provider URL launcher shared with tested ChatGPT path; Claude browser chat unqualified",
+    "FINAL_CLASSIFICATION": "BLOCKED_BY_PROVIDER"
+  },
+  "gemini": {
+    "EMBED_LOAD": "PARTIAL — earlier native load completed but visible surface was blank",
+    "LOGIN": "BLOCKED_BY_EMBEDDED_AUTH",
+    "GOOGLE_OAUTH": "BLOCKED_BY_EMBEDDED_AUTH",
+    "POST_LOGIN": "NOT_TESTED",
+    "REAL_CHAT": "NOT_TESTED",
+    "RESTART_PERSISTENCE": "NOT_TESTED",
+    "LOGOUT": "NOT_TESTED",
+    "SESSION_ISOLATION": "PASS",
+    "EXTERNAL_FALLBACK": "PARTIAL — explicit fixed provider URL available; per-provider native browser dogfood not repeated",
+    "FINAL_CLASSIFICATION": "BLOCKED_BY_EMBEDDED_AUTH"
+  }
+}

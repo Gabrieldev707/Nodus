@@ -1,0 +1,35 @@
+{
+  "publicationScope": "Sanitized summary. Full DOM, live CLI commands/output and unrelated profile history retained only in local audit.",
+  "originalSha256": "cc846b15323bdbff68f8e155289a0568976270fc32913003dc9c75883d7bc0a4",
+  "status": "PASS",
+  "scope": "One bounded read-only official CLI run through native Nodus UI",
+  "runId": "0765282b-4098-4c40-82e3-2a888b1b5470",
+  "requestedModel": "gpt-5.6-sol",
+  "requestedReasoning": "low",
+  "effectiveModel": "NOT_INDEPENDENTLY_REPORTED",
+  "effectiveReasoning": "NOT_INDEPENDENTLY_REPORTED",
+  "sandbox": "read-only",
+  "permissionMode": "deny",
+  "nodusGrant": "ALLOW_ONCE; no remembered broader grant",
+  "exitCode": 0,
+  "durationMs": 45200,
+  "actualAgentAnswer": "AUDIT_CODEX_R2_OK\n\nThis is a disposable local qualification project with an additional audit diff after Handoff capture.",
+  "usage": {
+    "input_tokens": 36986,
+    "cached_input_tokens": 30336,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 256,
+    "reasoning_output_tokens": 0
+  },
+  "auth": "Official codex login status reported Logged in using ChatGPT; no credential values inspected",
+  "accountQuota": "Ordinary usage was permitted at preflight; no reset consumed or paid credits purchased",
+  "noWritesObserved": "Actual CLI event contained only Get-Content of README and immutable context, no write/service-start command. No pre-run causal Git baseline collected.",
+  "restart": "Completed run/card recovered in v8 before explicit Result import",
+  "limitations": [
+    "The RunResult imports deterministic execution facts, not the agent answer.",
+    "Changed-files list contains the same four preexisting changes.",
+    "CLI Get-Content command emitted replacement glyphs for UTF-8 fixture accents; saved Nodus file/Note/Diagram Unicode remains separately qualified. PowerShell command encoding is not a Nodus font failure.",
+    "Tiny read-only success does not prove full working-project generation."
+  ],
+  "sourceReceipt": "evidence/r2-codex-live-result.json"
+}

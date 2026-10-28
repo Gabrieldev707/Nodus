@@ -258,6 +258,10 @@ button:focus-visible { outline: var(--focus-width) solid var(--text); outline-of
 .browser-actions button { display: flex; gap: var(--space-1); align-items: center; padding: var(--space-2); color: var(--text); background: var(--canvas); border: var(--border-width) solid var(--border); border-radius: var(--radius-control); font-size: var(--type-meta); }
 .browser-provenance, .browser-observation { overflow-wrap: anywhere; color: var(--text-secondary); font-size: var(--type-meta); }
 .browser-observation { display: grid; gap: var(--space-2); }
+.browser-observation > header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2); min-width: 0; }
+.browser-observation > header > span { display: grid; gap: var(--space-1); flex: 1 1 12rem; min-width: 0; }
+.browser-observation__meta { display: grid; gap: var(--space-1); min-width: 0; }
+.browser-observation__meta code, .browser-observation__meta time { overflow-wrap: anywhere; }
 .browser-observation h3 { margin: var(--space-3) 0 0; color: var(--text); font-size: var(--type-meta); }
 .browser-observation pre { max-height: 280px; padding: var(--space-2); overflow: auto; white-space: pre-wrap; background: var(--canvas); border: var(--border-width) solid var(--border); border-radius: var(--radius-control); }
 .handoff-receipt { display: grid; gap: var(--space-2); margin-top: var(--space-3); font-size: var(--type-meta); }
@@ -278,3 +282,27 @@ button:focus-visible { outline: var(--focus-width) solid var(--text); outline-of
 .sidebar h2 { font-size: var(--type-section); font-weight: var(--weight-section); }
 .canvas-node > p, .usage-table { font-size: var(--type-body); }
 :root body :is(button, input, textarea, select, summary, a, [tabindex]):focus-visible { outline: var(--focus-width) solid var(--text); outline-offset: var(--focus-offset); }
+
+/* Read-first GitHub context, using existing product surfaces. */
+.github-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.github-account-identity { display:flex; align-items:center; gap:10px; }
+.github-account-identity img { border-radius:50%; flex-shrink:0; }
+.github-account-identity > div { display:grid; gap:4px; min-width:0; }
+.github-management { display:grid; gap:10px; }
+.github-search { display:grid; gap:8px; margin:12px 0; max-width:480px; }
+.github-object { padding:14px 0; border-bottom:1px solid var(--border); display:grid; gap:10px; }
+.github-object pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:320px; overflow:auto; font-size:12px; }
+.github-context { margin-top:20px; }
+.github-view code,.github-view small,.github-view dd { overflow-wrap:anywhere; }
+.github-view .github-facts { min-width:0; }
+
+.github-object > button { justify-self:start; }
+.github-context > label { display:grid; gap:8px; max-width:560px; }
+.github-context select { max-width:100%; }
+
+/* Keep the Agents entry out of the environment facts grid. */
+.environment-overview>.environment-agent-shortcut{grid-column:1/-1;justify-self:start;align-self:start;min-height:36px;max-width:100%;height:auto}
+.environment-overview .agent-provider-links{flex-wrap:wrap;justify-content:flex-start}
+.environment-overview>section{border-right:0;border:1px solid var(--border);border-radius:12px}
+@media(max-width:1050px){.environment-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.environment-overview>section:last-child{grid-column:1/-1}}
+@media(max-width:720px){.environment-overview{grid-template-columns:minmax(0,1fr)}}

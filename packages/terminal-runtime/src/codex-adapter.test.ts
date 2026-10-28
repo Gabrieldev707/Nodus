@@ -18,6 +18,37 @@ class FakeCliProcess extends EventEmitter implements CliProcess {
 }
 
 describe('CodexAdapter', () => {
+  it('captures only an official UUID from fragmented stdout and resumes it through the vendor command', async () => {
+    const process = new FakeCliProcess()
+    let args: readonly string[] = []
+    const adapter = new CodexAdapter({ resolveLaunch: async () => ({ file: 'codex', argsPrefix: [] }), processFactory: { spawn: (_file, values) => { args = values; return process } } })
+    const officialId = '10000000-0000-4000-8000-000000000001'
+    const iterator = adapter.execute({ projectId: 'p', runId: 'r', cwd: '.', contextPath: 'context.txt', instruction: 'Review', resumeSessionId: officialId })[Symbol.asyncIterator]()
+    await iterator.next()
+    expect(args).toEqual(expect.arrayContaining(['exec', 'resume', '--json', officialId]))
+    expect(args).not.toContain('--ephemeral')
+    expect(args.indexOf('--sandbox')).toBeLessThan(args.indexOf('exec'))
+    process.emit('output', '{"type":"thread.started","thread_')
+    expect((await iterator.next()).value?.type).toBe('OUTPUT')
+    process.emit('output', `id":"${officialId}"}\n`)
+    expect((await iterator.next()).value?.type).toBe('OUTPUT')
+    expect((await iterator.next()).value).toMatchObject({ type: 'VENDOR_SESSION', vendorSessionId: officialId, sessionId: 'codex-81' })
+    process.emit('exit', { exitCode: 0, signal: null })
+    expect((await iterator.next()).value).toMatchObject({ type: 'COMPLETED', exitCode: 0 })
+  })
+
+  it('rejects PID handles as official IDs and never accepts a mismatched resumed thread', async () => {
+    const process = new FakeCliProcess()
+    const adapter = new CodexAdapter({ resolveLaunch: async () => ({ file: 'codex', argsPrefix: [] }), processFactory: { spawn: () => process } })
+    const input = { projectId: 'p', runId: 'r', cwd: '.', contextPath: 'context.txt', instruction: 'Review' }
+    await expect(adapter.execute({ ...input, resumeSessionId: 'codex-81' })[Symbol.asyncIterator]().next()).rejects.toThrow('official Codex thread UUID')
+    const iterator = adapter.execute({ ...input, resumeSessionId: '10000000-0000-4000-8000-000000000001' })[Symbol.asyncIterator]()
+    await iterator.next()
+    process.emit('output', '{"type":"thread.started","thread_id":"10000000-0000-4000-8000-000000000002"}\n')
+    await iterator.next()
+    await expect(iterator.next()).rejects.toThrow('changed unexpectedly')
+    expect(process.terminated).toBe(true)
+  })
   it('detects the official CLI and maps its piped lifecycle to provider-neutral Run events', async () => {
     const directory = mkdtempSync(join(tmpdir(), 'nodus-codex-adapter-'))
     const process = new FakeCliProcess()
@@ -36,7 +67,7 @@ describe('CodexAdapter', () => {
     })[Symbol.asyncIterator]()
     expect((await events.next()).value).toMatchObject({ type: 'DISPATCHED' })
     expect(launched).not.toBeNull()
-    expect((launched! as { args: readonly string[] }).args.join(' ')).toContain('codex.js exec')
+    expect((launched! as { args: readonly string[] }).args).toEqual(expect.arrayContaining(['codex.js', 'exec']))
     expect((launched! as { args: readonly string[] }).args.join(' ')).toContain('Inspect only.')
     process.emit('output', '{"type":"item.completed"}\n')
     expect((await events.next()).value).toMatchObject({ type: 'OUTPUT', data: expect.stringContaining('item.completed') })

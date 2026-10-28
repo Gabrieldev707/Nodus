@@ -1,5 +1,5 @@
 import { open, realpath } from 'node:fs/promises'
-import { relative, resolve } from 'node:path'
+import { join, relative, resolve } from 'node:path'
 import { stripVTControlCharacters } from 'node:util'
 
 import type {
@@ -66,6 +66,7 @@ export class EnvironmentService {
     readonly stopBrowser: (projectId: string, sessionId: string) => unknown | Promise<unknown>
     readonly readTerminalLog?: (path: string) => Promise<{ content: string; truncated: boolean; bytes: number }>
     readonly logRoot?: string
+    readonly runLogRoot?: string
     readonly activityTargetNodes?: (events: readonly ActivityEvent[]) => ReadonlyMap<string, string>
   }) {}
 
@@ -94,7 +95,7 @@ export class EnvironmentService {
         return { projectId, sessionId: session.id, nodeId: session.nodeId, kind: 'TERMINAL' as const, state: session.status,
           processId: sample?.processId ?? session.processId, runtimeMs: sample?.runtimeMs ?? null, ramBytes: sample?.ramBytes ?? null,
           peakRamBytes: sample?.peakRamBytes ?? null, cpuPercent: sample?.cpuPercent ?? null, createdAt: session.createdAt, updatedAt: session.updatedAt,
-          canOpenTerminal: session.nodeId !== null, canInterrupt: live, canStop: live, logAvailable: session.logPath !== null, runIds }
+          canOpenTerminal: session.nodeId !== null, canInterrupt: live, canStop: live, logAvailable: session.logPath !== null || this.latestRunLog(projectId, session.id, storedRuns) !== null, runIds }
       }),
       ...browsers.map(session => {
         const sample = metrics.get(session.id); const live = LIVE_BROWSER.has(session.status)
@@ -166,9 +167,16 @@ export class EnvironmentService {
   async log(projectId: string, sessionId: string): Promise<ManagedProcessLog> {
     this.requireProject(projectId); const terminal = this.dependencies.listTerminals(projectId).find(item => item.id === sessionId)
     if (!terminal) throw new Error('Terminal session not found in project')
-    if (!terminal.logPath) throw new Error('Terminal session log is unavailable')
-    const result = this.dependencies.readTerminalLog ? await this.dependencies.readTerminalLog(terminal.logPath) : await readBoundedLog(terminal.logPath, this.dependencies.logRoot)
+    const path = terminal.logPath ?? this.latestRunLog(projectId, sessionId, this.dependencies.listRuns(projectId))
+    if (!path) throw new Error('Terminal session log is unavailable')
+    const root = terminal.logPath ? this.dependencies.logRoot : this.dependencies.runLogRoot ? join(this.dependencies.runLogRoot, projectId, 'runs') : undefined
+    const result = this.dependencies.readTerminalLog ? await this.dependencies.readTerminalLog(path) : await readBoundedLog(path, root)
     return { sessionId, ...result, content: stripVTControlCharacters(result.content) }
+  }
+
+  private latestRunLog(projectId: string, sessionId: string, runs: readonly Run[]): string | null {
+    return runs.filter(run => run.projectId === projectId && run.terminalSessionId === sessionId && run.logPath)
+      .sort((left, right) => right.createdAt.localeCompare(left.createdAt) || right.id.localeCompare(left.id))[0]?.logPath ?? null
   }
 
   private requireProject(projectId: string): Project {

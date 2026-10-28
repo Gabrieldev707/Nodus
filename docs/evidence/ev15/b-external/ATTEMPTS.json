@@ -1,0 +1,59 @@
+{
+  "attempts": [
+    {
+      "id": "01",
+      "status": "FAILED_HARNESS_OR_PRODUCT_PENDING_TRIAGE",
+      "checksPassed": 2,
+      "reason": "Harness expected LF clipboard bytes; Windows emits CRLF; normalized explicitly for content comparison."
+    },
+    {
+      "id": "02",
+      "status": "FAILED_HARNESS_OR_PRODUCT_PENDING_TRIAGE",
+      "checksPassed": 9,
+      "reason": "Harness async IPC polling returned before OS launcher completed; replaced with explicit Node-side snapshot polling."
+    },
+    {
+      "id": "03",
+      "status": "FAILED_HARNESS_OR_PRODUCT_PENDING_TRIAGE",
+      "checksPassed": 9,
+      "reason": "Harness async IPC polling returned before OS launcher completed; replaced with explicit Node-side snapshot polling."
+    },
+    {
+      "id": "04",
+      "status": "FAILED_HARNESS_OR_PRODUCT_PENDING_TRIAGE",
+      "checksPassed": 9,
+      "reason": "Harness async IPC polling returned before OS launcher completed; replaced with explicit Node-side snapshot polling."
+    },
+    {
+      "id": "05",
+      "status": "FAILED_HARNESS_OR_PRODUCT_PENDING_TRIAGE",
+      "checksPassed": 13,
+      "reason": "Remaining Settings click at supported minimum width intercepted by existing sidebar/workspace layout; continued at normal width."
+    },
+    {
+      "id": "browser-ui-result.json",
+      "status": "FAILED",
+      "checksPassed": 0,
+      "reason": "Canvas target outside restored viewport; Fit Canvas used. Completed Browser checks preserved and only remaining provider change rerun."
+    },
+    {
+      "id": "browser-ui-02-result.json",
+      "status": "FAILED",
+      "checksPassed": 5,
+      "reason": "Canvas target outside restored viewport; Fit Canvas used. Completed Browser checks preserved and only remaining provider change rerun."
+    },
+    {
+      "id": "canvas-final-result.json",
+      "status": "FAILED",
+      "checksPassed": 0,
+      "reason": "Visual assertion reproduced clipped Canvas capture indicators; implementation compacted and final geometry PASS."
+    },
+    {
+      "id": "sync-result.json",
+      "status": "FAILED",
+      "checksPassed": 2,
+      "reason": "Canvas target outside restored viewport; Fit Canvas used. Completed Browser checks preserved and only remaining provider change rerun."
+    }
+  ],
+  "rule": "All original attempt files remain local; no failure rewritten as PASS. Successful composed lanes identify earlier checks retained. Narrow Settings is an inherited general-navigation review target outside B, not silently claimed fixed."
+}

@@ -1,0 +1,176 @@
+{
+  "OVERALL_STATUS": "PASS_WITH_HISTORICAL_DEBT — local implementation is versionable; authenticated embedded provider qualification remains partial",
+  "LOCAL_PRODUCT_LOOP": "PASS — prior native Terminal x2 and Codex review x1 retained; final regression and actual CLI roundtrips PASS",
+  "TEST_TOTAL": 800,
+  "PASS": 800,
+  "PENDING": 0,
+  "FAIL": 0,
+  "PENDING_TEST_CLASSIFICATION": {
+    "defaultSuiteSkipped": 3,
+    "classification": "EXPECTED_PENDING — intentionally gated by NODUS_LIVE_CODEX; all three resolved by separate real official-CLI run",
+    "tests": [
+      {
+        "file": "C:/Users/dluxa/Documents/Codex/Nodus/packages/core/src/live-codex-roundtrip.test.ts",
+        "name": "Gate 4 live Codex roundtrip turns an explicit Handoff into a deterministic persisted RunResult through the official CLI",
+        "status": "passed"
+      },
+      {
+        "file": "C:/Users/dluxa/Documents/Codex/Nodus/packages/core/src/live-conversation-bridge-roundtrip.test.ts",
+        "name": "Gate 5 live explicit conversation bridge transfers an explicit selection through real Codex and renders observable result text",
+        "status": "passed"
+      },
+      {
+        "file": "C:/Users/dluxa/Documents/Codex/Nodus/packages/terminal-runtime/src/live-codex.test.ts",
+        "name": "live Codex CLI adapter preserves official auth and maps an ephemeral read-only invocation to deterministic events",
+        "status": "passed"
+      }
+    ],
+    "priorFailures": "Initial optional run timed out before answering ASK; fixtures now assert and grant the exact one-time pending permission, without a persistent rule. Earlier failures are recorded in VALIDATION_TRAIL.md."
+  },
+  "TYPECHECK": "PASS — renderer noEmit and all packages/Electron compiled in isolated complete build",
+  "PRODUCT_LINT": "PASS",
+  "GLOBAL_LINT": "PASS_WITH_HISTORICAL_DEBT — raw global command still exits nonzero on historical errors",
+  "GLOBAL_LINT_BASELINE": {
+    "commit": "256f0a8791baa4e803e11b86d4d2c31e57a8dd9a",
+    "errors": 186,
+    "files": 17,
+    "classification": "PRE_EXISTING_BASELINE",
+    "UNKNOWN": 0
+  },
+  "CURRENT_WORK_LINT_FAILURES": 0,
+  "BUILD": "PASS — isolated output; frozen dist/configs preserved",
+  "NATIVE_CHECKS": {
+    "providerUi": {
+      "status": "PASS",
+      "checks": [
+        "All three official provider marks load with accessible text labels",
+        "Actual system-browser launch displays separate-session guidance without claiming embedded authentication",
+        "Synthetic subsequent email-navigation failure replaces the blank surface with a local browser fallback",
+        "Cancel disconnects the failed surface and preserves local Conversation"
+      ],
+      "limitation": "Synthetic navigation failure verifies recovery UI only; no authenticated embedded chat is claimed."
+    },
+    "remoteBuilder": {
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "Native credential input clears immediately and bridge status contains no credential",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Actual Windows protected credential file is encrypted and SQLite contains no API key",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native Cancel preserves Canvas and guided Builder",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Actual free Nemotron proposal passes validation without Canvas mutation",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native remote proposal follows Draft, Preview and explicit Apply",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Protected credential configuration survives isolated app restart",
+          "status": "PASS",
+          "actual": true
+        },
+        {
+          "name": "Native revocation leaves deterministic Builder working with no remote credential",
+          "status": "PASS",
+          "actual": true
+        }
+      ]
+    }
+  },
+  "E2E": "PASS local and scoped free remote Builder; PARTIAL authenticated embedded provider chat",
+  "CHATGPT_AUTH": "BLOCKED_BY_EMBEDDED_AUTH — email and Google attempts not qualified",
+  "CLAUDE_AUTH": "BLOCKED_BY_PROVIDER — security challenge not bypassed",
+  "GEMINI_AUTH": "BLOCKED_BY_EMBEDDED_AUTH",
+  "PROVIDER_AUTH_MATRIX": {
+    "chatgpt": {
+      "EMBED_LOAD": "PASS — earlier native public page rendered",
+      "LOGIN": "BLOCKED_BY_EMBEDDED_AUTH — human reported email sign-in ended on a blank surface; no authenticated chat claimed",
+      "GOOGLE_OAUTH": "BLOCKED_BY_EMBEDDED_AUTH",
+      "POST_LOGIN": "NOT_TESTED",
+      "REAL_CHAT": "NOT_TESTED",
+      "RESTART_PERSISTENCE": "NOT_TESTED — persistent partition is implemented; authenticated persistence is unqualified",
+      "LOGOUT": "NOT_TESTED — human-state acknowledgement implemented, no actual authenticated logout proof",
+      "SESSION_ISOLATION": "PASS",
+      "EXTERNAL_FALLBACK": "PASS — human Chrome launch plus native system-browser QA",
+      "FINAL_CLASSIFICATION": "PARTIAL"
+    },
+    "claude": {
+      "EMBED_LOAD": "PARTIAL — earlier native security challenge",
+      "LOGIN": "BLOCKED_BY_PROVIDER",
+      "GOOGLE_OAUTH": "BLOCKED_BY_EMBEDDED_AUTH",
+      "POST_LOGIN": "NOT_TESTED",
+      "REAL_CHAT": "NOT_TESTED",
+      "RESTART_PERSISTENCE": "NOT_TESTED",
+      "LOGOUT": "NOT_TESTED",
+      "SESSION_ISOLATION": "PASS",
+      "EXTERNAL_FALLBACK": "PASS — fixed provider URL launcher shared with tested ChatGPT path; Claude browser chat unqualified",
+      "FINAL_CLASSIFICATION": "BLOCKED_BY_PROVIDER"
+    },
+    "gemini": {
+      "EMBED_LOAD": "PARTIAL — earlier native load completed but visible surface was blank",
+      "LOGIN": "BLOCKED_BY_EMBEDDED_AUTH",
+      "GOOGLE_OAUTH": "BLOCKED_BY_EMBEDDED_AUTH",
+      "POST_LOGIN": "NOT_TESTED",
+      "REAL_CHAT": "NOT_TESTED",
+      "RESTART_PERSISTENCE": "NOT_TESTED",
+      "LOGOUT": "NOT_TESTED",
+      "SESSION_ISOLATION": "PASS",
+      "EXTERNAL_FALLBACK": "PARTIAL — explicit fixed provider URL available; per-provider native browser dogfood not repeated",
+      "FINAL_CLASSIFICATION": "BLOCKED_BY_EMBEDDED_AUTH"
+    }
+  },
+  "SESSION_PARTITION_ISOLATION": "PASS — exact persist:nodus-provider-{chatgpt,claude,gemini}; prior native selected-partition reset isolated the other two. No cookie/session transfer from Chrome.",
+  "AUTH_GATEWAY": "PASS implemented transitions and trusted owner checks; public load never authenticates. USER_CONFIRMED is human attestation only. Later load failures/timeouts now hide the blank surface and show a local recovery card.",
+  "EXTERNAL_BROWSER_FALLBACK": "PASS ChatGPT system-browser launch and truthful notice; Open browser/Copy link/Cancel remain explicit. Launch does not claim browser or embedded authentication.",
+  "REMOTE_DATA_CONSENT": "PASS — immutable exact scoped payload with SHA-256, provider/model/destination/purpose/included/excluded data; Cancel or Allow once; 5-minute expiry, one-time consumption, configuration/revocation invalidation, trusted-main-frame IPC. No persistent grant.",
+  "NVIDIA_NIM": "NOT_APPLICABLE — no NIM credential/configuration supplied; not implemented or silently selected",
+  "OPENROUTER": "PASS — 6/6 synthetic free-model proposals (Nemotron and Qwen) plus actual native consent-to-Apply dogfood. Three fixed free IDs, current all-zero price check, max_price=0, allow_fallbacks=false, HTTPS with redirect:error.",
+  "GPT_OSS": "NOT_APPLICABLE — local provider not configured",
+  "DETERMINISTIC_BUILDER_FALLBACK": "PASS — default provider NONE; cancel, failure and credential revocation preserve guided setup",
+  "REMOTE_BUILDER_DOGFOOD": "PASS — credential cleared/encrypted; Cancel; Allow once; validated proposal; unchanged Canvas until Draft/Preview/Apply; restart; revoke; guided fallback",
+  "PROVIDER_EXECUTION_DOGFOOD": "PASS official CLI/Handoff and prior native Result flow; provider website execution bridge is absent",
+  "INTEGRATION_CAPABILITY_MODEL": "PARTIAL — manual Sources and existing typed capability validation work. Drive, Calendar, Gmail and GitHub connectors are unavailable and grant no implicit read/write access; account web login confers no data-integration or execution capability.",
+  "SECURITY_AUDIT": "PASS implemented boundary: no provider preload/Node/privileged bridge; exact HTTPS origins; denied permission/popups/downloads; no TLS/UA/OAuth bypass; trusted scoped IPC; OS-encrypted credential outside project/SQLite; no private file/History/Source/Canvas data in Builder payload; strict public Library proposal validation; no tools or execution grant. Authenticated provider behavior remains unqualified.",
+  "SPEC_AUDIT": "PASS local/auth-recovery/consent implementation; PARTIAL external authenticated provider qualification. Six primitives, existing Conversation UI, History EV15-C, permission gates and deterministic fallback preserved.",
+  "EV14_HASHES": {
+    "status": "PASS",
+    "checked": 498,
+    "mismatches": 0
+  },
+  "EV15_C_PRESERVATION": "PASS — tracked docs/evidence/ev15/c unchanged against HEAD; existing History contract and final regressions preserved; EV15-D not started",
+  "OPEN_CRITICAL": [],
+  "OPEN_IMPORTANT": {
+    "implementation": [],
+    "external": [
+      "Embedded ChatGPT email/Google sign-in is not qualified after the human failure report.",
+      "Claude challenge and Gemini embedded Google authentication remain unsupported/unqualified.",
+      "Authenticated real chat, persistence and logout for all three providers have no PASS evidence."
+    ]
+  },
+  "OPEN_POLISH": [
+    "Existing Vite main bundle exceeds 500 KB.",
+    "Future connectors/NIM/local model support remains unavailable; no new evolution started."
+  ],
+  "HISTORICAL_DEBT": {
+    "lint": 186,
+    "files": 17,
+    "localTemporaryParserRootErrors": 1441,
+    "preserved": true
+  },
+  "FILES_CHANGED": "See FILES_CHANGED.json; only this authorized evolution, excluding pre-existing untracked EV14 evidence",
+  "COMMIT_DECISION": "VERSIONABLE — authorized closure meets local/security/current-lint gates. Git commit and push are verified after this artifact is saved; see the final response for its exact commit."
+}

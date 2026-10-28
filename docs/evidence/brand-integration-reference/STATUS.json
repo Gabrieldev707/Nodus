@@ -1,0 +1,53 @@
+{
+  "BRAND_INTEGRATION_STATUS": "PASS",
+  "CANONICAL_ASSET_STATUS": "DERIVED_FROM_OFFICIAL_REFERENCE_HUMAN_APPROVED",
+  "NODUS_BRAND_REFERENCE": "APPROVED",
+  "BRAND_ASSET_PENDING_ORIGINAL": "CLOSED_BY_HUMAN_DECISION",
+  "GEOMETRY_MATCH": "PASS_HUMAN_VISUAL_REVIEW",
+  "NEGATIVE_SPACE_MATCH": "PASS_HUMAN_VISUAL_REVIEW",
+  "RIBBON_WIDTH_MATCH": "PASS_SOURCE_PIXELS",
+  "FOLD_MATCH": "PASS_SOURCE_PIXELS",
+  "SMALL_SIZE_READABILITY": "PASS_HUMAN_REVIEW_AND_NATIVE",
+  "APP_ICON_STATUS": "PASS_WINDOWS_PE_7_FRAMES_AND_WINDOW_ICON; MACOS_DOCK_PATH_IMPLEMENTED_NOT_NATIVE_CERTIFIED",
+  "SPLASH_STATUS": "PASS_EXISTING_STARTUP_OWNER_NO_SHIPPING_DELAY",
+  "SHELL_BRAND_STATUS": "PASS_EXISTING_17PX_SLOT",
+  "LOGIN_BRAND_STATUS": "EXISTING_PROVIDER_AUTH_PRESERVED; NO_SEPARATE_NODUS_ACCOUNT_OWNER",
+  "THEMES_VALIDATED": [
+    "Pure Light",
+    "Graphite",
+    "True Black"
+  ],
+  "LANGUAGES_VALIDATED": [
+    "EN",
+    "PT-BR"
+  ],
+  "NARROW_WINDOW": "PASS_962_CSS_PX",
+  "KEYBOARD_FOCUS": "PASS",
+  "REDUCED_MOTION": "PASS",
+  "TESTS": {
+    "passed": 589,
+    "failed": 0,
+    "ignored": 3
+  },
+  "NATIVE": {
+    "checks": 113,
+    "failures": 0,
+    "captures": 24,
+    "platform": "Windows packaged Electron"
+  },
+  "TYPECHECK": "PASS_7_PACKAGES_ELECTRON_RENDERER",
+  "LINT": "PASS_113_FILES_ZERO_DIAGNOSTICS",
+  "BUILD": "PASS_ISOLATED_PRODUCTION_AND_PACKAGE",
+  "SECRET_SCAN": "PASS_CANDIDATE_AND_INDEX",
+  "NEW_FUNCTIONAL_FAILURES": 0,
+  "NEW_SECURITY_REGRESSIONS": 0,
+  "EV14_FREEZE": "PASS_498_UNCHANGED",
+  "EV14_PERFORMANCE_STATUS": "NOT_STARTED_PHASE_A_CLOSED",
+  "EV16": "NOT_STARTED",
+  "BRAND_BRANCH": "codex/nodus-brand-integration",
+  "OPEN_FINDINGS": [
+    "Raster source is 174x150; larger exports add no detail. Hybrid SVG is a derived technical container, not an original vector.",
+    "macOS native app/Dock and installer/signing/updater are unqualified.",
+    "Existing provider-auth, execution quota and historical native/performance qualifications remain unchanged."
+  ]
+}
