@@ -47,16 +47,33 @@ export function LibraryView({ projectId, onUse, onCanvas }: { projectId: string 
   </section>
 }
 
+/** The goal a flow is usually run for, so the Builder does not default a bug fix to 'Build'. */
+export function goalFor(blueprintId: string): BuilderAnswers['goal'] {
+  if (/bug|existing|intake/u.test(blueprintId)) return 'INVESTIGATE'
+  if (/arch_|security|refactor|release|review/u.test(blueprintId)) return 'REVIEW'
+  if (/research|market|competitor|discovery|ux/u.test(blueprintId)) return 'DISCOVER'
+  return 'BUILD'
+}
 const defaults: BuilderAnswers = { idea: '', region: '', goal: 'BUILD', research: false, acknowledgedMissing: [] }
 export function StartBuilder({ projectId, initialBlueprint, beforePreview, onApplied, onClose }: { projectId: string; initialBlueprint?: Blueprint | null; beforePreview: () => Promise<void>; onApplied: (path: LibraryPath) => Promise<void>; onClose: () => void }) {
   useLocale()
 
-  const [catalog, setCatalog] = useState<Blueprint[]>([]), [blueprintId, setBlueprintId] = useState(initialBlueprint?.id ?? 'web_app')
+  const [catalog, setCatalog] = useState<Blueprint[]>([]), [blueprintId, setBlueprintId] = useState(initialBlueprint?.id ?? 'flow_project_intake')
   const [answers, setAnswers] = useState<BuilderAnswers>(defaults), [draft, setDraft] = useState<BuilderDraft | null>(null)
   const [stage, setStage] = useState<'ENTRY' | 'CONFIGURE' | 'PREVIEW'>(initialBlueprint ? 'CONFIGURE' : 'ENTRY')
   const [pending, setPending] = useState(false), [error, setError] = useState<string | null>(null)
   const [proposal, setProposal] = useState<BuilderProposal | null>(null), [proposalText, setProposalText] = useState('')
-  const applied = useRef(false)
+  const applied = useRef(false), chosen = useRef(Boolean(initialBlueprint)), goalChosen = useRef(false)
+  // Suggest a flow (and a matching goal) while the idea is typed, until the person picks either one themselves.
+  useEffect(() => {
+    if (chosen.current || !answers.idea.trim() || !catalog.length || stage !== 'CONFIGURE') return
+    const timer = setTimeout(() => {
+      const suggested = suggestBlueprint(answers.idea, catalog)
+      setProposal(null); setBlueprintId(suggested.id)
+      if (!goalChosen.current) setAnswers(current => ({ ...current, goal: goalFor(suggested.id) }))
+    }, 350)
+    return () => clearTimeout(timer)
+  }, [answers.idea, catalog, stage])
   useEffect(() => {
     let active = true
     void Promise.all([window.nodus!.library.catalog(), window.nodus!.library.drafts(projectId)]).then(([value, drafts]) => {
@@ -90,8 +107,8 @@ export function StartBuilder({ projectId, initialBlueprint, beforePreview, onApp
     {stage === 'ENTRY' ? <div className="builder-entry"><Button variant="primary" type="button" onClick={() => setStage('CONFIGURE')}>{t("ui.describe_an_idea_cdeb41")}</Button><Button variant="secondary" type="button" onClick={() => setStage('CONFIGURE')}>{t("ui.choose_from_library_626d06")}</Button><Button variant="secondary" type="button" onClick={onClose}>{t("ui.blank_canvas_manual_79e93a")}</Button></div> : stage === 'CONFIGURE' ? <div className="builder-fields">
       <label>{t("ui.idea_b202bc")}<textarea placeholder={t('placeholder.LibraryView_87_0')} aria-label={t("ui.builder_idea_bf36b1")} value={answers.idea} onChange={event => setAnswers({ ...answers, idea: event.target.value })} /></label>
       <Button variant="secondary" type="button" disabled={!answers.idea.trim() || !catalog.length} onClick={() => { setProposal(null); setBlueprintId(suggestBlueprint(answers.idea, catalog).id) }}>{t("ui.suggest_from_library_ae2583")}</Button>
-      <label>{t("ui.blueprint_696f52")}<select aria-label={t("ui.builder_blueprint_2d4065")} value={blueprintId} onChange={event => { setProposal(null); setBlueprintId(event.target.value) }}>{catalog.map(item => <option key={item.id} value={item.id}>{item.builtIn ? productLabel(item.name) : item.name} {t("ui.v_0bb917")}{item.version}</option>)}</select></label>
-      <label>{t("ui.goal_cdbf69")}<select value={answers.goal} onChange={event => setAnswers({ ...answers, goal: event.target.value as BuilderAnswers['goal'] })}>{['DISCOVER', 'BUILD', 'INVESTIGATE', 'REVIEW'].map(value => <option key={value} value={value}>{enumLabel(value)}</option>)}</select></label>
+      <label>{t("ui.blueprint_696f52")}<select aria-label={t("ui.builder_blueprint_2d4065")} value={blueprintId} onChange={event => { chosen.current = true; setProposal(null); setBlueprintId(event.target.value) }}>{catalog.map(item => <option key={item.id} value={item.id}>{item.builtIn ? productLabel(item.name) : item.name} {t("ui.v_0bb917")}{item.version}</option>)}</select></label>
+      <label>{t("ui.goal_cdbf69")}<select value={answers.goal} onChange={event => { goalChosen.current = true; setAnswers({ ...answers, goal: event.target.value as BuilderAnswers['goal'] }) }}>{['DISCOVER', 'BUILD', 'INVESTIGATE', 'REVIEW'].map(value => <option key={value} value={value}>{enumLabel(value)}</option>)}</select></label>
       {['Research', 'Product'].includes(blueprint?.category ?? '') ? <label>{t("ui.region_d3a008")}<input placeholder={t('placeholder.LibraryView_91_0')} aria-label={t("ui.builder_region_c7452e")} value={answers.region} onChange={event => setAnswers({ ...answers, region: event.target.value })} /></label> : null}
       <label><input type="checkbox" checked={answers.research} onChange={event => setAnswers({ ...answers, research: event.target.checked })} />{t("ui.include_a_manual_research_step_edc8a0")}</label>
       {answers.research ? <p>{t("ui.use_browser_and_explicit_sources_after_apply_a_live_search_c_758be4")}</p> : null}

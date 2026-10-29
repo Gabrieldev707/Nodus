@@ -41,7 +41,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 29/10: o Path guarda a ideia do usuário (`objective`) e toda tarefa de agente começa com "Objetivo do fluxo: …". Validado no app com o fluxo de refatoração.
 8c. [x] Aplicar vários fluxos coloca todos numa fileira longa no Canvas; posicionar cada Path novo em área livre.
    - ✅ 29/10: cada Path novo começa abaixo do conteúdo existente, alinhado à esquerda (teste novo); validado no app aplicando 2 fluxos.
-9. [ ] Builder sugere o fluxo certo: testar `suggestBlueprint` com frases reais em pt e EN.
+9. [x] Builder sugere o fluxo certo: testar `suggestBlueprint` com frases reais em pt e EN.
+   - ✅ 29/10: 32 frases reais viraram teste (eram 24/30 certas; agora 32/32). Padrão neutro sem intenção = "Levantamento do projeto" (antes caía em "Pesquisa de mercado"). No app, o Builder agora sugere o fluxo e o objetivo enquanto você digita, até você escolher à mão.
 
 ### C. Motor de fluxo
 
@@ -60,6 +61,7 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
 17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
 18a. [ ] Terminal abre `cmd` por padrão no Windows; decidir se deve ser PowerShell. Cabeçalho da sessão mostra "Shell ·  · Parado" com separador sobrando.
+18a2. [ ] Painel lateral do diagrama lista relações com IDs internos (`el_7978…`) em vez dos nomes dos blocos.
 18b. [ ] Status "Rascunho da sessão restaurado" aparece mesmo quando o rascunho é igual ao salvo.
 18c. [ ] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa (verificar se é intencional).
 18d. [ ] Textos errados/em inglês: "nenhum provedor conectado" com ChatGPT ligado, pedidos de permissão, toast "Permission required", dois botões "Editar".
