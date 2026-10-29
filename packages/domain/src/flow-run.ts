@@ -63,9 +63,10 @@ export interface FlowStepInput { readonly title: string; readonly output: string
 const LIMIT_PER_INPUT = 12_000
 
 /** The task handed to an agent: the step's goal plus everything the previous steps delivered. */
-export function composeStepTask(step: { readonly title: string; readonly guidance: string }, inputs: readonly FlowStepInput[], locale: 'en' | 'pt-BR' = 'en'): string {
+export function composeStepTask(step: { readonly title: string; readonly guidance: string; readonly objective?: string | undefined }, inputs: readonly FlowStepInput[], locale: 'en' | 'pt-BR' = 'en'): string {
   const pt = locale === 'pt-BR'
   const parts = [
+    step.objective?.trim() ? `${pt ? 'Objetivo do fluxo' : 'Flow goal'}: ${step.objective.trim()}` : '',
     `${pt ? 'Etapa do fluxo' : 'Flow step'}: ${step.title}`,
     step.guidance,
     inputs.length ? (pt ? 'Entrada das etapas anteriores (use como contexto; não invente o que não está aqui):' : 'Input from previous steps (use it as context; do not invent what is not here):') : '',

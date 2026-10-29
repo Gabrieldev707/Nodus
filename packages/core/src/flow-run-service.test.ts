@@ -42,6 +42,8 @@ describe('Flow engine on a real Core', () => {
     expect(byTitle(steps, 'Verify checks').status).toBe('PENDING')
 
     const approved = core.flows.approve(project.id, path.id, enforce.nodeId, 'pt-BR')
+    // The user's own goal leads the task, so an agent step never gets only a generic step title.
+    expect(approved.task.startsWith('Objetivo do fluxo: A API importa infra direto')).toBe(true)
     expect(approved.task).toContain('Etapa do fluxo: Impor regras com checagens automáticas')
     expect(approved.task).toContain('Registro de decisão (ADR)')
     // The whole chain reaches the agent (rules from step 2, not only the ADR), and Canvas UI hints do not.

@@ -104,7 +104,7 @@ export class LibraryService {
         this.d.connections.insert({ id, projectId, sourceNodeId: ids.get(edge.source)!, targetNodeId: ids.get(edge.target)!, direction: 'FORWARD', contextPolicy: { explicit: true, semantic: edge.semantic, pathId, pathColor: draft.blueprint.color }, capabilities: ['HANDOFF'], state: 'IDLE', lastHandoffId: null, createdAt: now, updatedAt: now }); return id
       })
       const sections = [...new Set(draft.blueprint.nodes.map(node => node.section))].map(name => ({ name, nodeIds: draft.blueprint.nodes.filter(node => node.section === name).map(node => ids.get(node.key)!) }))
-      const path = pathSchema.parse({ id: pathId, projectId, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, name: draft.blueprint.name, color: draft.blueprint.color, nodeIds: [...ids.values()], connectionIds, sections, status: 'ACTIVE', createdAt: now, updatedAt: now })
+      const path = pathSchema.parse({ id: pathId, projectId, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, name: draft.blueprint.name, color: draft.blueprint.color, nodeIds: [...ids.values()], connectionIds, sections, status: 'ACTIVE', createdAt: now, updatedAt: now, ...(draft.answers.idea.trim() ? { objective: draft.answers.idea.trim().slice(0, 8000) } : {}) })
       const document = canvasDocumentSchema.parse({ ...current, version: current.version + 1, updatedAt: now, structure: { ...current.structure, nodes: [...current.structure.nodes, ...placed] } })
       this.d.documents.save(document); this.d.store.savePath(path); this.d.store.saveDraft({ ...draft, status: 'APPLIED', pathId, updatedAt: now })
       return { path, document }

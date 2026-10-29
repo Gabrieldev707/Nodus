@@ -85,7 +85,7 @@ export class FlowRunService {
     })
     // The execution recipe's guidance describes the Canvas UI, not the work; the step title is the goal.
     const guidance = recipe && recipe.id !== 'execution' ? recipe.guidance : ''
-    const task = composeStepTask({ title: libraryText(this.title(node), locale), guidance: libraryText(guidance, locale) }, inputs, locale)
+    const task = composeStepTask({ title: libraryText(this.title(node), locale), guidance: libraryText(guidance, locale), objective: path.objective }, inputs, locale)
     const now = this.d.clock()
     this.save(path, { ...path.run!, updatedAt: now, steps: { ...steps, [nodeId]: { status: 'RUNNING', output: null, updatedAt: now } } })
     const session = node.configuration['agentSessionId'], executor = node.configuration['executorId']

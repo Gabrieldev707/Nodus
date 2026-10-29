@@ -54,6 +54,8 @@ export const pathSchema = z.object({
   sections: z.array(z.object({ name: label, nodeIds: z.array(entityIdSchema).min(1).max(100) }).strict()).max(100),
   status: z.enum(['ACTIVE', 'COMPLETE', 'PAUSED']), createdAt: z.string().datetime(), updatedAt: z.string().datetime(),
   run: flowRunSchema.optional(),
+  /** What the user asked for when the flow was created; agents need it to know the concrete goal of each step. */
+  objective: z.string().max(8000).optional(),
 }).strict()
 export type LibraryPath = z.infer<typeof pathSchema>
 
@@ -167,6 +169,7 @@ export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[]
 export const supersededBlueprints: Readonly<Record<string, string>> = {
   product_discovery: 'flow_product_discovery', web_app: 'flow_web_app', feature: 'flow_feature_delivery',
   bug: 'flow_bug_fix', research: 'flow_deep_research', competitors: 'flow_competitor_analysis',
+  architecture: 'arch_layer_review',
 }
 
 export function suggestBlueprint(idea: string, blueprints: readonly Blueprint[] = builtInBlueprints): Blueprint {
