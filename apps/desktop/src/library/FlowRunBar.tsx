@@ -71,6 +71,39 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
     return Boolean(data && 'configuration' in data && typeof data.configuration['agentSessionId'] === 'string')
   }
 
+  // Runs the agent without a terminal (same engine as a Handoff) and completes the step with what it delivered.
+  const approveAndRun = (step: Step) => act(async () => {
+    const api = window.nodus!.execution
+    const approved = await library.flowApprove(projectId, pathId, step.nodeId, getLocale() === 'pt-BR' ? 'pt-BR' : 'en')
+    const profile = (await api.profiles(projectId)).find(item => item.executorId === approved.executorId)
+    if (!profile) throw new Error(t('flow.noProfile'))
+    const preview = await api.previewRun({ projectId, profileId: profile.id, source: { kind: 'PROJECT', id: projectId }, instruction: approved.task.slice(0, 32_000), ...(approved.agentSessionId ? { agentSessionId: approved.agentSessionId } : {}) })
+    let settled = false
+    const starting = api.startRun(projectId, preview.previewId).finally(() => { settled = true })
+    // Approving the step is the consent to dispatch this exact run: grant that one request, once, no lasting rule.
+    for (let attempt = 0; attempt < 40 && !settled; attempt++) {
+      const request = (await window.nodus!.permissions.snapshot(projectId)).pending.find(item => item.resource === `executor:${approved.executorId}`)
+      if (request) { await window.nodus!.permissions.resolve({ requestId: request.id, decision: 'ALLOW', persistScope: null }); break }
+      await new Promise(resolve => setTimeout(resolve, 150))
+    }
+    const handle = await starting
+    setNotice(t('flow.agentRunning'))
+    let detail = await api.runDetail(projectId, handle.runId)
+    for (let waited = 0; waited < 900 && (!detail?.result || ['CREATED', 'STARTING', 'RUNNING'].includes(detail.run.status)); waited += 2) {
+      await new Promise(resolve => setTimeout(resolve, 2000)); detail = await api.runDetail(projectId, handle.runId)
+    }
+    if (!detail?.result) { setNotice(t('flow.agentStillRunning')); return library.flowState(projectId, pathId) }
+    const denials = detail.run.metadata['permissionDenials'] as { tools?: string[] } | undefined
+    const output = [
+      detail.agentResponse?.text ?? '',
+      detail.result.changedFiles.length ? `${t('flow.changedFiles')}\n${detail.result.changedFiles.map(file => `- ${file}`).join('\n')}` : '',
+      denials?.tools?.length ? t('flow.deniedActions', { tools: denials.tools.join(', ') }) : '',
+    ].filter(Boolean).join('\n\n')
+    if (detail.run.status !== 'COMPLETED' || !output.trim()) { setNotice(t('flow.agentFailed')); setResult(output); return library.flowState(projectId, pathId) }
+    setNotice(t('flow.agentDone'))
+    return library.flowComplete(projectId, pathId, step.nodeId, output)
+  })
+
   const approve = (step: Step) => act(async () => {
     const approved = await library.flowApprove(projectId, pathId, step.nodeId, getLocale() === 'pt-BR' ? 'pt-BR' : 'en')
     if (approved.agentSessionId) {
@@ -130,7 +163,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
         <textarea aria-label={t('flow.result')} value={result} onChange={event => setResult(event.target.value)} placeholder={t('flow.resultPlaceholder')} />
       </> : null}
       <div className="flow-run__actions">
-        {next.status === 'WAITING_APPROVAL' && configured(next) ? <Button variant="primary" type="button" disabled={pending} onClick={() => void approve(next)}>{t('flow.approve')}</Button> : null}
+        {next.status === 'WAITING_APPROVAL' && configured(next) ? <><Button variant="primary" type="button" disabled={pending} onClick={() => void approveAndRun(next)}>{t('flow.approveRun')}</Button><Button variant="secondary" type="button" disabled={pending} onClick={() => void approve(next)}>{t('flow.approveTerminal')}</Button></> : null}
         {next.status === 'RUNNING' || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <Button variant="primary" type="button" disabled={pending || !result.trim()} onClick={() => void act(async () => { const value = await library.flowComplete(projectId, pathId, next.nodeId, result); setResult(''); return value })}>{t('flow.complete')}</Button> : null}
         {next.status === 'NEEDS_INPUT' && next.template ? <Button variant="primary" type="button" disabled={pending} onClick={() => void act(() => library.flowComplete(projectId, pathId, next.nodeId, ''))}>{t('flow.keepTemplate')}</Button> : null}
         <Button variant="secondary" type="button" onClick={() => frame(next.nodeId)}>{t('flow.goTo')}</Button>

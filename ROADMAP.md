@@ -46,7 +46,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 ### C. Motor de fluxo
 
-10. [ ] Resultado do agente volta sozinho para a etapa (sem colar): usar o mesmo motor do Handoff, com opção de abrir no terminal para acompanhar.
+10. [x] Resultado do agente volta sozinho para a etapa (sem colar): usar o mesmo motor do Handoff, com opção de abrir no terminal para acompanhar.
+   - ✅ 29/10: "Aprovar e executar" roda o agente sem terminal e conclui a etapa com a resposta, arquivos alterados e ações negadas; "Acompanhar no terminal" mantém o caminho antigo. Validado no app com Claude Code (Haiku) na Revisão de arquitetura: etapa concluída sozinha, fluxo foi a 7/8.
 11. [ ] Etapa de Conversa dentro do fluxo (ChatGPT conversando, saída vira contexto da próxima etapa).
 12. [ ] Tarefa enviada com títulos localizados e quebras de linha preservadas; checar prontidão também quando a sessão já está aberta.
 13. [ ] Arestas coloridas por estado; aviso de etapa desatualizada quando algo anterior muda; contador do painel atualiza quando a etapa é concluída por fora.
