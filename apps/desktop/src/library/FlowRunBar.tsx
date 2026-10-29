@@ -6,6 +6,7 @@ import { getLocale, productLabel, t, useLocale } from '../i18n/i18n.js'
 import { userMessage } from '../i18n/user-message.js'
 import { useEditor } from '../canvas/EditorContext.js'
 import { getCanvasFlow } from '../canvas/canvas-flow.js'
+import { libraryText } from '@nodus/domain'
 
 type Library = NonNullable<Window['nodus']>['library']
 type FlowState = Awaited<ReturnType<Library['flowState']>>
@@ -16,6 +17,8 @@ const icons = { PENDING: CircleDashed, NEEDS_INPUT: UserRound, WAITING_APPROVAL:
 const paste = (text: string) => `\u001b[200~${text}\u001b[201~`
 // Terminal escape sequences (CSI and OSC) are stripped before looking for the CLI prompt.
 const csi = new RegExp(String.raw`\u001b\[[0-9;?]*[ -/]*[@-~]`, 'gu'), osc = new RegExp(String.raw`\u001b\][^\u0007]*\u0007`, 'gu')
+// Built-in step titles have their pt-BR text in the domain Library dictionary; anything else goes through the UI labels.
+const stepTitle = (title: string) => productLabel(libraryText(title, getLocale() === 'pt-BR' ? 'pt-BR' : 'en'))
 const plain = (text: string) => text.replace(csi, '').replace(osc, '')
 
 /**
@@ -149,13 +152,13 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
     {collapsed ? null : <>
     <ol className="flow-run__steps">
       {steps.map((step, index) => { const Icon = icons[step.status]; return <li key={step.nodeId} data-status={step.status}>
-        <button type="button" onClick={() => frame(step.nodeId)} title={`${index + 1}. ${productLabel(step.title)} · ${t(`flow.status.${step.status}`)}`}>
-          <Icon size={13} aria-hidden="true" /><span>{index + 1}. {productLabel(step.title)}</span>
+        <button type="button" onClick={() => frame(step.nodeId)} title={`${index + 1}. ${stepTitle(step.title)} · ${t(`flow.status.${step.status}`)}`}>
+          <Icon size={13} aria-hidden="true" /><span>{index + 1}. {stepTitle(step.title)}</span>
         </button>
       </li> })}
     </ol>
     {next ? <div className="flow-run__next" role="status">
-      <p><strong>{productLabel(next.title)}</strong> · {t(`flow.status.${next.status}`)}</p>
+      <p><strong>{stepTitle(next.title)}</strong> · {t(`flow.status.${next.status}`)}</p>
       {next.status === 'NEEDS_INPUT' ? <p>{next.template ? t('flow.template') : next.mode === 'MANUAL' ? t('flow.needsManual') : t('flow.needsInput')}</p> : null}
       {next.status === 'WAITING_APPROVAL' ? <p>{configured(next) ? t('flow.approveHint', { count: next.inputs.length }) : t('flow.configureAgent')}</p> : null}
       {next.status === 'RUNNING' || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <>
