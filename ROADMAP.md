@@ -23,8 +23,10 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 29/10: shell novo, comandos, 2 shells ao mesmo tempo, Interromper e Encerrar, trocar de tela e reiniciar o app. Corrigido: saída restaurada embaralhada (o log agora grava o tamanho a cada redimensionamento e a reapresentação segue esses tamanhos), "ORPHANED" cru, sessões mortas misturadas às vivas (agora em "Encerradas") e app abrindo numa sessão morta.
 3. [x] **Todos os 34 fluxos da Biblioteca no motor**: aplicar → Executar fluxo → ver o que cada etapa automática lê e qual tarefa o agente recebe. Pronto: uma nota por fluxo (funciona / quebra / tarefa inútil).
    - ✅ 29/10: relatório em `docs/product/flow-audit-2026-10-29.md`. 34/34 aplicam; 20 chegam ao agente com a ideia; 14 só documentos. Corrigido: nota com texto modelo contava como concluída (agora pede revisão, com "Usar como está", validado clicando no painel).
-4. [ ] **Mídia** (`media_*`): imagem e vídeo com o plugin, arquivo salvo no projeto, você no controle de cada passo.
-5. [ ] **Outros provedores**: Claude e Gemini na Conversa (web/API); Codex no fluxo quando houver cota (usar modelo leve).
+4. [ ] 🔒 **Mídia** (`media_*`): imagem e vídeo com o plugin, arquivo salvo no projeto, você no controle de cada passo.
+   - 29/10: bloqueado. Os 5 fluxos `media_*` só planejam (briefing, referências, prompt por agente, revisão); não há adaptador de geração de imagem/vídeo no Nodus e a etapa diz "BLOCKED". Precisa de decisão sua: provedor (OpenAI Images, Gemini, Firefly…) e chave de API. Com a regra nova de notas, a etapa de configuração já não passa sozinha.
+5. [ ] 🔒 **Outros provedores**: Claude e Gemini na Conversa (web/API); Codex no fluxo quando houver cota (usar modelo leve).
+   - 29/10: depende do seu login (Claude/Gemini web) ou chave de API, e de cota do Codex.
 6. [ ] 🔒 **Iniciar Builder com a API**: aguardando a chave/configuração que você vai colocar.
 
 ### B. Biblioteca
@@ -44,7 +46,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 ### D. Usabilidade do Canvas e telas
 
-14. [ ] Painéis flutuantes (Visualizar/Editar, Conectar/Inspetor, Path) não podem cobrir nós; nó novo não pode nascer atrás do dock ou do painel do fluxo.
+14. [ ] Nós sobrepostos: a Conversa criada pelo dock ficou exatamente embaixo de outro nó (clicar nela seleciona o diagrama).
+14a. [ ] Painéis flutuantes (Visualizar/Editar, Conectar/Inspetor, Path) não podem cobrir nós; nó novo não pode nascer atrás do dock ou do painel do fluxo.
 15. [ ] Dock desabilitado em Visualizar precisa dizer por quê, em pt, sem depender de passar o mouse.
 16. [ ] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
 17. [ ] Primeiro uso de 7 para 2 passos; agente em 1 clique; arestas arrastáveis.
