@@ -4,6 +4,93 @@ Levantamento de 27/10/2026, consolidado a partir de `docs/evidence/ev15/g/RELEAS
 
 > Observação: a auditoria de 16/10 foi feita em outro checkout com mudanças não commitadas. Antes de começar, confirme se algum item já foi resolvido fora deste `main`.
 
+## Fila de execução — atualizada em 29/10/2026
+
+Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autorizado em 29/10/2026): testar → corrigir → validar no app → commit local na branch → próximo item. Nunca enviar (push) sem pedido, nunca fazer login pelo usuário, usar modelos leves (Haiku, GPT-6-Luna). Achados novos entram na fase certa desta lista. Cada item só fecha com o critério de pronto verificado no app real (perfil de teste `C:\dev\_review\ver-profile`, projeto `C:\dev\_review\proj`), não só com teste automatizado. Itens marcados 🔒 dependem de algo seu.
+
+### Estado atual (o que já foi verificado de verdade)
+
+- Branch local `claude/flow-engine-and-handoff` (commit `31c1fad`), não enviada. Histórico/Uso da outra sessão fora do commit.
+- Motor de fluxo: Revisão de arquitetura rodou de ponta a ponta com Claude Code (Haiku); com Codex a tarefa chegou, mas a cota acabou.
+- Handoff Conversa (ChatGPT, GPT-6-Luna) → Claude Code (Haiku): aplicou a correção e `node --test` passou 4/4.
+- Home com 3 caminhos; 4 fluxos de arquitetura com modelos pt/EN.
+
+### A. Testes que faltaram (fazer antes de construir mais)
+
+1. [x] **Diagramas**: criar, editar, conectar, layout e salvar; usar o diagrama preenchido como etapa de fluxo (até agora a etapa foi sempre pulada vazia). Pronto: o agente recebe os elementos e relações do diagrama.
+   - ✅ 29/10: desenhado com mouse (3 blocos, renomear, 3 setas), salvo v1, etapa fechou sozinha e a tarefa do agente trouxe elementos e relações. Corrigido: arrastar o fundo move a vista (Shift = seleção), roda rola e Ctrl+roda dá zoom, ponta da seta aparecia escondida sob o bloco, barra do topo apertada, título "Context flow" e rótulos "Rounded rectangle" em inglês.
+2. [ ] **Terminal**: shell avulso, vários terminais, agente no nó e em Focar, redimensionar, fechar e reabrir o app e retomar. Pronto: nada se perde e nada fica preso atrás de painéis.
+3. [ ] **Todos os 34 fluxos da Biblioteca no motor**: aplicar → Executar fluxo → ver o que cada etapa automática lê e qual tarefa o agente recebe. Pronto: uma nota por fluxo (funciona / quebra / tarefa inútil).
+4. [ ] **Mídia** (`media_*`): imagem e vídeo com o plugin, arquivo salvo no projeto, você no controle de cada passo.
+5. [ ] **Outros provedores**: Claude e Gemini na Conversa (web/API); Codex no fluxo quando houver cota (usar modelo leve).
+6. [ ] 🔒 **Iniciar Builder com a API**: aguardando a chave/configuração que você vai colocar.
+
+### B. Biblioteca
+
+7. [ ] Revisar os 30 fluxos sem modelo (15 blueprints simples + 10 `flow_*` + 5 de mídia): modelo pt/EN como nos de arquitetura, títulos de etapa em pt, orientação útil para o agente.
+8. [ ] Decidir e fundir as duplicações (ex.: `feature` × `flow_feature_delivery`, `bug` × `flow_bug_fix`, `web_app` × `flow_web_app`).
+9. [ ] Builder sugere o fluxo certo: testar `suggestBlueprint` com frases reais em pt e EN.
+
+### C. Motor de fluxo
+
+10. [ ] Resultado do agente volta sozinho para a etapa (sem colar): usar o mesmo motor do Handoff, com opção de abrir no terminal para acompanhar.
+11. [ ] Etapa de Conversa dentro do fluxo (ChatGPT conversando, saída vira contexto da próxima etapa).
+12. [ ] Tarefa enviada com títulos localizados e quebras de linha preservadas; checar prontidão também quando a sessão já está aberta.
+13. [ ] Arestas coloridas por estado; aviso de etapa desatualizada quando algo anterior muda; contador do painel atualiza quando a etapa é concluída por fora.
+
+### D. Usabilidade do Canvas e telas
+
+14. [ ] Painéis flutuantes (Visualizar/Editar, Conectar/Inspetor, Path) não podem cobrir nós; nó novo não pode nascer atrás do dock ou do painel do fluxo.
+15. [ ] Dock desabilitado em Visualizar precisa dizer por quê, em pt, sem depender de passar o mouse.
+16. [ ] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
+17. [ ] Primeiro uso de 7 para 2 passos; agente em 1 clique; arestas arrastáveis.
+18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
+18b. [ ] Status "Rascunho da sessão restaurado" aparece mesmo quando o rascunho é igual ao salvo.
+18c. [ ] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa (verificar se é intencional).
+18d. [ ] Textos errados/em inglês: "nenhum provedor conectado" com ChatGPT ligado, pedidos de permissão, toast "Permission required", dois botões "Editar".
+19. [ ] Página "Login concluído" do ChatGPT bonita; pesquisar se o login da OpenAI aceita o logo do Nodus (hoje mostra robô padrão).
+20. [ ] Modais: integrar a branch `claude/frosty-dhawan-db47f3` (commit `52e1ee3`).
+
+### E. Diagramas para engenharia
+
+21. [ ] Mapa de dependências gerado a partir dos imports do projeto.
+22. [ ] Exportar diagrama em Mermaid.
+
+### F. Fechamento
+
+23. [ ] 🔒 Enviar a branch e abrir PR (quando você pedir); integrar o trabalho de Histórico/Uso da outra sessão.
+24. [ ] Estabilizar testes que estouram 5 s com a suíte inteira (ev7, ev8-ev9, git-service, context-surface) — já falham sem as mudanças recentes.
+
+### G. Segurança (tentar quebrar)
+
+25. [ ] Handoff e fluxo: contexto com instruções maliciosas (UNTRUSTED_DATA) não pode virar comando; segredos (.env, tokens) não podem entrar no contexto enviado.
+26. [ ] IPC: chamar cada método do preload com entradas inválidas/caminhos fora do projeto (`..`, absolutos, links) e confirmar recusa.
+27. [ ] Permissões: a auto-aprovação de "Aprovar e enviar"/"Executar com" só resolve o pedido exato, uma vez; nunca outro recurso.
+28. [ ] Perfil de execução: `workspace-write` do Claude não escreve fora do projeto; `read-only` realmente não edita.
+
+### H. Desempenho
+
+29. [ ] FPS do Canvas com 50/200 nós, arrastar e dar zoom; comparar com a EV congelada (sem alterar a evidência).
+30. [ ] Tempo de abertura do app, do primeiro terminal e do agente; memória do renderer após 30 min com fluxo rodando.
+
+### I. Robustez e dados
+
+31. [ ] Fechar o app no meio de um fluxo e de um Handoff: ao reabrir, estado honesto (sem "rodando" eterno), nada perdido.
+32. [ ] Backup → restaurar no perfil de teste com fluxos, conversas e execuções; conferir que tudo volta.
+33. [ ] Projeto sem Git, projeto com Git sujo e pasta com espaço/acentos no caminho.
+
+### J. Idioma e acessibilidade
+
+34. [ ] Varredura de textos em inglês na interface pt-BR (todas as telas tocadas nesta fila).
+35. [ ] Fluxo completo só com teclado (Tab/Enter/Esc), foco visível, rótulos para leitor de tela no painel do fluxo e nos cards de execução.
+
+### K. Ajuda e primeiro uso
+
+36. [ ] Explicação curta dentro do app de como um fluxo roda (etapas automáticas, aprovação, resultado), sem tutorial longo.
+37. [ ] Estados vazios com próxima ação clara em Biblioteca, Conversa, Terminal e Diagrama.
+
+Depois desta fila, seguir as seções P1–P9 abaixo. Já avançado nesta rodada: backup com verificação de integridade (P1), Claude Code real com login e primeira tarefa (P3, falta continuação), atribuição de alterações com baseline no Handoff (P7).
+
 ## Já entregue (referência)
 
 - [x] Canvas local, seis primitivas e Paths

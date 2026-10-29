@@ -6,7 +6,7 @@ import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalDistributeCenter,
   AlignStartHorizontal, AlignStartVertical, AlignVerticalDistributeCenter, ArrowRight, BringToFront, Circle,
   ArrowLeft, Copy, Diamond, Frame, Group, ImagePlus, MousePointer2, Move, Pencil, Redo2, Save, SendToBack,
-  Slash, Square, Trash2, Type, Undo2,
+  ShieldCheck, Slash, Square, Trash2, Type, Undo2,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useModalFocus } from '../accessibility/useModalFocus.js'
@@ -34,6 +34,13 @@ const toolItems: readonly { tool: Tool; label: string; icon: typeof Square }[] =
 ]
 const editingTarget = (target: EventTarget | null) => target instanceof HTMLElement && (target.matches('input,textarea,[contenteditable="true"]') || Boolean(target.closest('input,textarea,[contenteditable="true"]')))
 const center = (element: DiagramElement) => ({ x: element.geometry!.x + element.geometry!.width / 2, y: element.geometry!.y + element.geometry!.height / 2 })
+/** Where the line from `from` to the centre of `element` crosses its box, so an arrowhead is drawn at the border instead of under the shape. */
+const border = (element: DiagramElement, from: { x: number; y: number }) => {
+  const c = center(element), dx = from.x - c.x, dy = from.y - c.y
+  if (!dx && !dy) return c
+  const scale = Math.min(Math.abs(dx) ? (element.geometry!.width / 2 + 2) / Math.abs(dx) : Infinity, Math.abs(dy) ? (element.geometry!.height / 2 + 2) / Math.abs(dy) : Infinity, 1)
+  return { x: c.x + dx * scale, y: c.y + dy * scale }
+}
 
 export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { readonly projectId: string; readonly nodeId: string; readonly nodeTitle: string; readonly onClose: () => void }) {
   useLocale()
@@ -74,7 +81,9 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
     let disposed = false
     void window.nodus?.context.getDiagram(projectId, nodeId).then(value => {
       if (disposed) return
-      const present = initialDraft ? { title: initialDraft.title, elements: initialDraft.elements, edges: initialDraft.edges } : value ? { title: value.title, elements: value.elements, edges: value.edges } : { title: nodeTitle, elements: [], edges: [] }
+      const present = initialDraft ? { title: initialDraft.title, elements: initialDraft.elements, edges: initialDraft.edges } : value ? { title: value.title, elements: value.elements, edges: value.edges } : { title: productLabel(nodeTitle), elements: [], edges: [] }
+      // 'Context flow' was the old hard-coded default; the step's own name says more.
+      if (present.title === 'Context flow') present.title = productLabel(nodeTitle)
       setHistory(initialDiagramHistory(present)); setVersion(initialDraft?.baseVersion ?? value?.version ?? null); setStatus(initialDraft ? t('polish.diagramDraftRestored') : value ? t('ui.saved_locally_vvalue_8d20c3', { value0: value.version }) : t('polish.diagramNew'))
     }, cause => { if (!disposed) setStatus(cause instanceof Error ? userMessage(cause) : t("ui.diagram_could_not_be_loaded_d8df29")) })
     return () => { disposed = true }
@@ -161,7 +170,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
       root.current?.querySelector<SVGElement>('[data-element-id]')?.focus(); return
     }
     const box = event.currentTarget.getBoundingClientRect(), point = canvasPoint(box.x + box.width / 2, box.y + box.height / 2)
-    const element = createDiagramElement(diagramId('el'), tool as DiagramElementKind, point.x, point.y, document.elements.length)
+    const created = createDiagramElement(diagramId('el'), tool as DiagramElementKind, point.x, point.y, document.elements.length), element = { ...created, label: productLabel(created.label) }
     commit({ ...document, elements: [...document.elements, element] }); setSelection(new Set([element.id])); setTool('select'); setStatus(t("ui.element_added_arrow_keys_move_it_f2_edits_its_text_60ba96"))
     queueMicrotask(() => root.current?.querySelector<SVGElement>(`[data-element-id="${element.id}"]`)?.focus())
   }
@@ -185,14 +194,16 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
   }
 
   const onPointerDown = (event: ReactPointerEvent<SVGSVGElement>) => {
-    if (!document || event.button !== 0) return
+    if (!document || (event.button !== 0 && event.button !== 1)) return
     setEditingId(null)
     const point = canvasPoint(event.clientX, event.clientY)
     surface.current?.setPointerCapture(event.pointerId)
-    if (tool === 'pan') { setGesture({ kind: 'pan', startX: event.clientX, startY: event.clientY, origin: document, viewport }); return }
+    // Dragging empty space moves the view, like any whiteboard; Shift+drag draws a selection box.
+    if (tool === 'pan' || event.button === 1 || (tool === 'select' && !event.shiftKey)) { if (tool === 'select') { setSelection(new Set()); setSelectedEdge(null) } setGesture({ kind: 'pan', startX: event.clientX, startY: event.clientY, origin: document, viewport }); return }
     if (tool === 'FREEHAND') { setGesture({ kind: 'freehand', startX: point.x, startY: point.y, origin: document, viewport, points: [point] }); setSelection(new Set()); return }
     if (['RECTANGLE', 'ROUNDED_RECTANGLE', 'ELLIPSE', 'DIAMOND', 'TEXT', 'FRAME'].includes(tool)) {
-      const element = createDiagramElement(diagramId('el'), tool as DiagramElementKind, point.x, point.y, document.elements.length)
+      // New shapes start with a label in the user's language; it is plain text the agent will read.
+      const created = createDiagramElement(diagramId('el'), tool as DiagramElementKind, point.x, point.y, document.elements.length), element = { ...created, label: productLabel(created.label) }
       commit({ ...document, elements: [...document.elements, element] }); setSelection(new Set([element.id])); setTool('select')
       if (tool === 'TEXT') setEditingId(element.id)
       return
@@ -265,7 +276,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
 
   if (!document) return <div className="diagram-focus" role="dialog" aria-modal="true" aria-label={t("ui.diagram_editor_51a98d")} ref={root} tabIndex={-1}><p>{status}</p></div>
   return <div className="diagram-focus" tabIndex={-1} role="dialog" aria-modal="true" aria-label={t("ui.value_diagram_editor_27a6f0", { value0: nodeTitle })} ref={root}>
-    <header className="diagram-focus__header"><div><NetworkMark /><input placeholder={t('placeholder.DiagramEditor_267_0')} aria-label={t("ui.diagram_title_17d39e")} value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span role="status" aria-atomic="true" title={status}>{status}</span></div><div><Button variant="primary" onClick={() => void save()} type="button"><Save size={15} />{t("ui.save_diagram_e55852")}</Button><Button variant="secondary" onClick={() => void selectSavedSource()} type="button">{t("ui.select_saved_diagram_as_source_bd2434")}</Button><Button variant="ghost" type="button" onClick={() => window.dispatchEvent(new CustomEvent("nodus:permissions-open", { detail: { projectId } }))}>{t("ui.permission_center_30c38b")}</Button><Button variant="ghost" data-action="diagram.back" aria-label={t("ui.back_to_canvas_7fd47e")} onClick={onClose} type="button"><ArrowLeft size={17} />{t("ui.back_to_canvas_7fd47e")}</Button></div></header>
+    <header className="diagram-focus__header"><div className="diagram-focus__identity"><NetworkMark /><input placeholder={t('placeholder.DiagramEditor_267_0')} aria-label={t("ui.diagram_title_17d39e")} value={document.title} onChange={event => commit({ ...document, title: event.target.value })} /><span className="diagram-focus__status" role="status" aria-atomic="true" title={status}>{status}</span></div><div className="diagram-focus__actions"><Button variant="ghost" className="diagram-focus__icon" type="button" aria-label={t("ui.permission_center_30c38b")} title={t("ui.permission_center_30c38b")} onClick={() => window.dispatchEvent(new CustomEvent("nodus:permissions-open", { detail: { projectId } }))}><ShieldCheck size={16} /></Button><Button variant="secondary" onClick={() => void selectSavedSource()} type="button" title={t("ui.select_saved_diagram_as_source_bd2434")}>{t("diagram.useAsSource")}</Button><Button variant="primary" onClick={() => void save()} type="button"><Save size={15} />{t("ui.save_diagram_e55852")}</Button><span className="diagram-focus__divider" aria-hidden="true" /><Button variant="ghost" data-action="diagram.back" aria-label={t("ui.back_to_canvas_7fd47e")} onClick={onClose} type="button"><ArrowLeft size={17} />{t("ui.back_to_canvas_7fd47e")}</Button></div></header>
     {contextPreview !== null ? <details aria-label={t("ui.saved_diagram_context_3a6a09")}><summary>{t("ui.saved_deterministic_context_documentation_relationships_only_b70394")}</summary><pre>{contextPreview.slice(0, 50_000)}</pre>{contextPreview.length > 50_000 ? <p>{t("ui.display_limited_to_50_000_characters_compilation_uses_the_co_d44cc3")}</p> : null}</details> : null}
     <div className="diagram-focus__body">
       <nav className="diagram-tools" aria-label={t("ui.diagram_tools_3e723c")}>
@@ -276,10 +287,10 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
         <Button variant="icon" aria-label={t("ui.redo_diagram_8906a2")} disabled={!history.future.length} onClick={() => setHistory(redoDiagram(history))} type="button"><Redo2 size={16} /></Button>
       </nav>
       <main className="diagram-stage">
-        <svg aria-label={t("ui.diagram_whiteboard_6c0ff0")} role="group" tabIndex={0} aria-description={t('polish.diagramKeyboard')} onKeyDown={keyboardWhiteboard} data-element-count={document.elements.length} data-relationship-count={document.edges.length} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onWheel={event => { event.preventDefault(); const factor = event.deltaY < 0 ? 1.1 : 0.9; setViewport(current => ({ ...current, zoom: Math.min(3, Math.max(.2, current.zoom * factor)) })) }} ref={surface}>
+        <svg aria-label={t("ui.diagram_whiteboard_6c0ff0")} role="group" tabIndex={0} aria-description={t('polish.diagramKeyboard')} onKeyDown={keyboardWhiteboard} data-element-count={document.elements.length} data-relationship-count={document.edges.length} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onWheel={event => { event.preventDefault(); if (!event.ctrlKey && !event.metaKey) { setViewport(current => ({ ...current, x: current.x - event.deltaX, y: current.y - event.deltaY })); return } const factor = event.deltaY < 0 ? 1.1 : 0.9; setViewport(current => ({ ...current, zoom: Math.min(3, Math.max(.2, current.zoom * factor)) })) }} ref={surface}>
           <defs><marker id="diagram-arrow" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" /></marker></defs>
           <g transform={`translate(${viewport.x} ${viewport.y}) scale(${viewport.zoom})`}>
-            <g className="diagram-relationships">{document.edges.map(edge => { const source = elementsById.get(edge.sourceId); const target = elementsById.get(edge.targetId); if (!source || !target) return null; const a = center(source); const b = center(target); return <g role="button" tabIndex={0} aria-label={t("ui.value_relationship_value_9b9279", { value0: enumLabel(edge.kind ?? 'LINE'), value1: edge.label || t('polish.diagramRelationshipNodes', { source: source.label, target: target.label }) })} aria-pressed={selectedEdge === edge.id} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) } }} className={selectedEdge === edge.id ? 'is-selected' : ''} key={edge.id} onPointerDown={event => { event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) }}><line markerEnd={edge.kind === 'ARROW' ? 'url(#diagram-arrow)' : undefined} stroke={edge.stroke} strokeWidth={edge.strokeWidth} x1={a.x} x2={b.x} y1={a.y} y2={b.y} /><line className="diagram-relationship-hit" x1={a.x} x2={b.x} y1={a.y} y2={b.y} />{edge.label ? <text x={(a.x+b.x)/2} y={(a.y+b.y)/2-8}>{edge.label}</text> : null}</g> })}</g>
+            <g className="diagram-relationships">{document.edges.map(edge => { const source = elementsById.get(edge.sourceId); const target = elementsById.get(edge.targetId); if (!source || !target) return null; const a = border(source, center(target)); const b = border(target, center(source)); return <g role="button" tabIndex={0} aria-label={t("ui.value_relationship_value_9b9279", { value0: enumLabel(edge.kind ?? 'LINE'), value1: edge.label || t('polish.diagramRelationshipNodes', { source: source.label, target: target.label }) })} aria-pressed={selectedEdge === edge.id} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) } }} className={selectedEdge === edge.id ? 'is-selected' : ''} key={edge.id} onPointerDown={event => { event.stopPropagation(); setSelectedEdge(edge.id); setSelection(new Set()) }}><line markerEnd={edge.kind === 'ARROW' ? 'url(#diagram-arrow)' : undefined} stroke={edge.stroke} strokeWidth={edge.strokeWidth} x1={a.x} x2={b.x} y1={a.y} y2={b.y} /><line className="diagram-relationship-hit" x1={a.x} x2={b.x} y1={a.y} y2={b.y} />{edge.label ? <text x={(a.x+b.x)/2} y={(a.y+b.y)/2-8}>{edge.label}</text> : null}</g> })}</g>
             {[...document.elements].sort((a,b)=>(a.zIndex??0)-(b.zIndex??0)).map(element => <DiagramElementView assetData={element.asset ? assets[element.asset.artifactRef] : undefined} editing={editingId === element.id} element={element} key={element.id} onBeginHandle={beginHandle} onEdit={() => setEditingId(element.id)} onFinishEdit={() => setEditingId(null)} onLabel={value => updateLabel(element.id, value)} onSelect={event => selectElement(event, element)} onKeyDown={event => keyboardElement(event, element)} selected={selection.has(element.id)} />)}
             {gesture?.kind === 'freehand' && gesture.points?.length ? <polyline className="diagram-freehand-preview" points={gesture.points.map(point => `${point.x},${point.y}`).join(' ')} /> : null}
             {marquee ? <rect className="diagram-marquee" {...marquee} /> : null}

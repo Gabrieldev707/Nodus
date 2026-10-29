@@ -437,7 +437,7 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
   const [loading, setLoading] = useState(true)
   const [loadedSuccessfully, setLoadedSuccessfully] = useState(false)
   const [diagram, setDiagram] = useState<Diagram | null>(null)
-  const [title, setTitle] = useState(initialDraft?.title ?? 'Context flow')
+  const [title, setTitle] = useState(initialDraft?.title ?? (productLabel(String(node.configuration['title'] ?? '')) || enumLabel('DIAGRAM')))
   const [elements, setElements] = useState<DiagramElement[]>(initialDraft?.elements ?? [])
   const [edges, setEdges] = useState<DiagramEdge[]>(initialDraft?.edges ?? [])
   const [exportText, setExportText] = useState('')
