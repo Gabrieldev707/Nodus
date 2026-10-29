@@ -39,7 +39,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 29/10: `architecture` passou a apontar para a Revisão de arquitetura (`arch_layer_review`, mesma descrição, com agente). Catálogo no app: 27.
 8b. [x] Etapa de agente dos blueprints simples manda só "Implement explicitly": incluir o objetivo concreto (ideia do usuário) na tarefa.
    - ✅ 29/10: o Path guarda a ideia do usuário (`objective`) e toda tarefa de agente começa com "Objetivo do fluxo: …". Validado no app com o fluxo de refatoração.
-8c. [ ] Aplicar vários fluxos coloca todos numa fileira longa no Canvas; posicionar cada Path novo em área livre.
+8c. [x] Aplicar vários fluxos coloca todos numa fileira longa no Canvas; posicionar cada Path novo em área livre.
+   - ✅ 29/10: cada Path novo começa abaixo do conteúdo existente, alinhado à esquerda (teste novo); validado no app aplicando 2 fluxos.
 9. [ ] Builder sugere o fluxo certo: testar `suggestBlueprint` com frases reais em pt e EN.
 
 ### C. Motor de fluxo
@@ -101,6 +102,7 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 ### K. Ajuda e primeiro uso
 
 36. [ ] Explicação curta dentro do app de como um fluxo roda (etapas automáticas, aprovação, resultado), sem tutorial longo.
+36a. [ ] A dica após aplicar um Path ("abra a Conversa e use Revisar e executar…") está desatualizada: o caminho agora é "Executar fluxo" no painel do fluxo.
 37. [ ] Estados vazios com próxima ação clara em Biblioteca, Conversa, Terminal e Diagrama.
 
 Depois desta fila, seguir as seções P1–P9 abaixo. Já avançado nesta rodada: backup com verificação de integridade (P1), Claude Code real com login e primeira tarefa (P3, falta continuação), atribuição de alterações com baseline no Handoff (P7).

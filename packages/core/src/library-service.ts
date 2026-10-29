@@ -90,14 +90,18 @@ export class LibraryService {
       const { layout } = validateComposition(draft.blueprint, builtInRecipes, ['MANUAL_SOURCES'], draft.answers.acknowledgedMissing)
       const now = this.d.clock(), pathId = randomUUID()
       const ids = new Map(draft.blueprint.nodes.map(node => [node.key, randomUUID()]))
-      const baseX = current.structure.nodes.length ? Math.max(...current.structure.nodes.map(node => node.position.x + node.size.width)) + 180 : 80
+      // Each new Path starts below what is already on the Canvas, aligned left: flows read left to right and stack
+      // downwards instead of growing one endless row.
+      const existing = current.structure.nodes
+      const baseX = existing.length ? Math.min(...existing.map(node => node.position.x)) : 80
+      const baseY = existing.length ? Math.max(...existing.map(node => node.position.y + node.size.height)) + 180 : 80
       const placed = draft.blueprint.nodes.map(node => {
         const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId && recipe.version === node.recipeVersion)!
         const position = layout.get(node.key)!, id = ids.get(node.key)!
         const size = recipeNodeSize(recipe)
-        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance, ...(assessBlueprint(draft.blueprint).missingMedia.length ? { mediaPreparationOnly: true } : {}), ...(recipe.id==='execution'?{canvasAgentSetup:true}:{}) }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
+        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + baseY }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance, ...(assessBlueprint(draft.blueprint).missingMedia.length ? { mediaPreparationOnly: true } : {}), ...(recipe.id==='execution'?{canvasAgentSetup:true}:{}) }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
         if (recipe.primitive === 'NOTE') this.d.notes.insert({ id: randomUUID(), projectId, nodeId: id, markdown: noteMarkdown(node, recipe.guidance, draft.answers), version: 1, createdAt: now, updatedAt: now })
-        return { id, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, frameId: null }
+        return { id, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + baseY }, size, frameId: null }
       })
       const connectionIds = draft.blueprint.connections.map(edge => {
         const id = randomUUID()
