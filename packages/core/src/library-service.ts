@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { assessBlueprint, blueprintSchema, builderAnswersSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
+import { assessBlueprint, blueprintSchema, supersededBlueprints, builderAnswersSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
 import type { CanvasStructureService } from '@nodus/orchestration'
 import type { CanvasStructureRepository, ConnectionRepository, LibraryRepository, NodeRepository, NoteRepository, ProjectRepository } from '@nodus/persistence'
 import { libraryText, resolveBuilderProposal, validateResearchReferences, type BuilderProposal, type Note, type Source } from '@nodus/domain'
@@ -9,7 +9,7 @@ export class LibraryService {
   private project(id: string) { const project = this.d.projects.get(entityIdSchema.parse(id)); if (!project) throw new Error('Library project not found'); return project }
   catalog() {
     const latest = new Map<string, Blueprint>()
-    for (const blueprint of [...builtInBlueprints, ...this.d.store.definitions()]) if ((latest.get(blueprint.id)?.version ?? 0) < blueprint.version) latest.set(blueprint.id, blueprint)
+    for (const blueprint of [...builtInBlueprints.filter(item => !supersededBlueprints[item.id]), ...this.d.store.definitions()]) if ((latest.get(blueprint.id)?.version ?? 0) < blueprint.version) latest.set(blueprint.id, blueprint)
     return { blueprints: [...latest.values()], recipes: builtInRecipes, favorites: this.d.store.favorites(), capabilities: ['MANUAL_SOURCES'] as const }
   }
   definition(id: string, version: number): Blueprint {

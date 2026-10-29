@@ -17,3 +17,13 @@ describe('pt-BR Library text', () => {
     expect(libraryText('Something new', 'pt-BR')).toBe('Something new')
   })
 })
+
+describe('superseded built-in flows', () => {
+  it('point to an existing fuller flow and stay resolvable for Paths created from them', async () => {
+    const { supersededBlueprints } = await import('./library.js')
+    for (const [old, replacement] of Object.entries(supersededBlueprints)) {
+      expect(builtInBlueprints.some(item => item.id === old)).toBe(true)
+      expect(builtInBlueprints.some(item => item.id === replacement)).toBe(true)
+    }
+  })
+})

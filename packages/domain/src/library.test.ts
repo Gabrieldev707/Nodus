@@ -35,5 +35,5 @@ describe('Library composition contracts', () => {
     expect(() => validateComposition(value, builtInRecipes, ['MANUAL_SOURCES'], [])).toThrow('Missing capabilities')
     expect(validateComposition(value, builtInRecipes, ['MANUAL_SOURCES'], ['DRIVE_READ']).missing).toEqual(['DRIVE_READ'])
   })
-  it('matches English and Portuguese intent without an LLM', () => { expect(suggestBlueprint('uma loja de bicicletas').id).toBe('web_app'); expect(suggestBlueprint('investigar projeto existente').id).toBe('existing_system'); expect(suggestBlueprint('review security').id).toBe('security') })
+  it('matches English and Portuguese intent without an LLM', () => { expect(suggestBlueprint('uma loja de bicicletas').id).toBe('flow_web_app'); expect(suggestBlueprint('investigar projeto existente').id).toBe('existing_system'); expect(suggestBlueprint('review security').id).toBe('security') })
 })

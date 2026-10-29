@@ -33,7 +33,9 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 7. [x] Revisar os 30 fluxos sem modelo (15 blueprints simples + 10 `flow_*` + 5 de mídia): modelo pt/EN como nos de arquitetura, títulos de etapa em pt, orientação útil para o agente.
    - ✅ 29/10: notas criadas em pt-BR agora saem em português (título e orientação), via dicionário `libraryPtBR` no domínio com os 125 títulos, 15 orientações e rótulos de arquitetura; teste garante cobertura de todo fluxo novo. A tarefa do agente também leva os títulos em pt. Validado aplicando `media_create_image` no app. A orientação do agente nos fluxos simples segue no 8b.
-8. [ ] Decidir e fundir as duplicações (ex.: `feature` × `flow_feature_delivery`, `bug` × `flow_bug_fix`, `web_app` × `flow_web_app`).
+8. [x] Decidir e fundir as duplicações (ex.: `feature` × `flow_feature_delivery`, `bug` × `flow_bug_fix`, `web_app` × `flow_web_app`).
+   - ✅ 29/10: as versões `flow_*` (mais etapas, tarefa com mais contexto na auditoria) ficaram como oficiais; 6 curtas saíram do catálogo e das sugestões do Builder, mas seguem resolvíveis por id para Paths antigos. Biblioteca no app mostra 28.
+8a. [ ] Sobreposição restante: "Design de arquitetura" (`architecture`, 5 etapas manuais) × os 4 fluxos novos de arquitetura.
 8b. [ ] Etapa de agente dos blueprints simples manda só "Implement explicitly": incluir o objetivo concreto (ideia do usuário) na tarefa.
 8c. [ ] Aplicar vários fluxos coloca todos numa fileira longa no Canvas; posicionar cada Path novo em área livre.
 9. [ ] Builder sugere o fluxo certo: testar `suggestBlueprint` com frases reais em pt e EN.

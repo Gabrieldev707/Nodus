@@ -27,7 +27,7 @@ describe('Optional Composer and structured research boundaries', () => {
     expect(integrationConnectors.filter(item => item.status === 'AVAILABLE').map(item => item.id)).toEqual(['manual'])
   })
   it('evaluates 50 deterministic intents repeatedly without claiming a live-model ranking', () => {
-    const categories = [['bicycle store app', 'web_app'], ['bug reproduction', 'bug'], ['market research', 'market'], ['competitor comparison', 'competitors'], ['feature request', 'feature'], ['security review', 'security'], ['architecture design', 'architecture'], ['API endpoint', 'api'], ['refactor modules', 'refactor'], ['existing codebase investigation', 'existing_system']] as const
+    const categories = [['bicycle store app', 'flow_web_app'], ['bug reproduction', 'flow_bug_fix'], ['market research', 'market'], ['competitor comparison', 'flow_competitor_analysis'], ['feature request', 'flow_feature_delivery'], ['security review', 'security'], ['architecture design', 'architecture'], ['API endpoint', 'api'], ['refactor modules', 'refactor'], ['existing codebase investigation', 'existing_system']] as const
     const cases = Array.from({ length: 50 }, (_, index) => ({ intent: `${categories[index % 10]![0]} scenario ${index}`, expected: categories[index % 10]![1] }))
     for (const item of cases) {
       const first = suggestBlueprint(item.intent), second = suggestBlueprint(item.intent)

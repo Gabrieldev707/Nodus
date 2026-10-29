@@ -32,7 +32,8 @@ describe('ten additive flows with real SQLite persistence', () => {
     } finally { await first.stop() }
     const second = createCoreApplication({ databasePath: file }); second.start()
     try {
-      expect(second.library.catalog().blueprints).toHaveLength(34)
+      // 34 built-ins minus the 6 short flows superseded by fuller ones.
+      expect(second.library.catalog().blueprints).toHaveLength(28)
       for (const item of expected) {
         expect(second.library.paths(item.projectId)[0]?.id).toBe(item.pathId)
         expect(second.repositories.nodes.listByProject(item.projectId)).toHaveLength(item.nodes)

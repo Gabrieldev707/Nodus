@@ -73,10 +73,10 @@ describe('Library Apply and durable composition', () => {
   it('survives a real SQLite restart and idempotent migrations', async () => {
     const root = await mkdtemp(join(tmpdir(), 'nodus-library-')); cleanup.push(() => rm(root, { recursive: true, force: true }))
     const file = join(root, 'nodus.sqlite'), first = await fixture(file), draft = first.propose()
-    first.core.library.favorite('web_app', true); const { path } = first.core.library.apply(first.project.id, draft.id)
+    first.core.library.favorite('flow_web_app', true); const { path } = first.core.library.apply(first.project.id, draft.id)
     await cleanup.pop()!()
     const second = createCoreApplication({ databasePath: file }); second.start(); cleanup.push(() => second.stop()); migrate(second.database)
-    expect(second.library.catalog().favorites).toContain('web_app')
+    expect(second.library.catalog().favorites).toContain('flow_web_app')
     expect(second.library.apply(first.project.id, draft.id).path.id).toBe(path.id)
     expect(second.library.paths(first.project.id)).toHaveLength(1)
   })

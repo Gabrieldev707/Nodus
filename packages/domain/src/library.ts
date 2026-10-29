@@ -160,10 +160,21 @@ export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[]
   return result
 }
 
+/**
+ * Short built-in flows replaced by a fuller flow for the same job. They leave the catalog and suggestions, but stay
+ * resolvable by id so Paths and drafts created from them keep working.
+ */
+export const supersededBlueprints: Readonly<Record<string, string>> = {
+  product_discovery: 'flow_product_discovery', web_app: 'flow_web_app', feature: 'flow_feature_delivery',
+  bug: 'flow_bug_fix', research: 'flow_deep_research', competitors: 'flow_competitor_analysis',
+}
+
 export function suggestBlueprint(idea: string, blueprints: readonly Blueprint[] = builtInBlueprints): Blueprint {
   const text = idea.toLocaleLowerCase()
   const matches: Array<[RegExp, string]> = [[/bug|erro|defeito|crash/u, 'bug'], [/security|seguran/u, 'security'], [/refactor|refator/u, 'refactor'], [/campaign|campanha/u, 'media_campaign'], [/video|vídeo/u, 'media_create_video'], [/(edit|retoc|retouch|editar).*(photo|foto)|(photo|foto).*(edit|retoc|retouch)/u, 'media_edit_photo'], [/(edit|editar).*(image|imagem)|(image|imagem).*(edit|editar)/u, 'media_edit_image'], [/\b(image|imagem|foto|photo)\b/u, 'media_create_image'], [/competitor|concorr/u, 'competitors'], [/market|mercado/u, 'market'], [/release|lançamento/u, 'release'], [/\badr\b|architecture decision|decis[aã]o de arquitetura|trade-?offs?/u, 'arch_decision'], [/migra|strangler|legacy|legado/u, 'arch_migration'], [/\bc4\b|from scratch|do zero|greenfield|novo sistema|nova arquitetura|new system|new architecture/u, 'arch_new_system'], [/(review|revis|audit|analis|analy).*(architecture|arquitet|layer|camada)|(layer|camada|dependenc|depend[eê]ncia|acoplamento|coupling)/u, 'arch_layer_review'], [/existing|existente|codebase|investig/u, 'existing_system'], [/\bapi\b/u, 'api'], [/architecture|arquitet/u, 'architecture'], [/research|pesquisa/u, 'research'], [/feature|funcionalidade/u, 'feature'], [/\b(app|site|store|loja|ecommerce)\b/u, 'web_app']]
-  return blueprints.find(blueprint => blueprint.id === matches.find(([pattern]) => pattern.test(text))?.[1]) ?? blueprints[0]!
+  const id = matches.find(([pattern]) => pattern.test(text))?.[1] ?? blueprints[0]!.id
+  const preferred = supersededBlueprints[id] ?? id
+  return blueprints.find(blueprint => blueprint.id === preferred) ?? blueprints.find(blueprint => blueprint.id === id) ?? blueprints[0]!
 }
 
 export function validateComposition(blueprint: Blueprint, recipes: readonly Recipe[], available: readonly IntegrationCapability[], acknowledged: readonly IntegrationCapability[]) {
