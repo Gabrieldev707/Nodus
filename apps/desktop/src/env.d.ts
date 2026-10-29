@@ -78,7 +78,7 @@ type ProviderFocusScope = { projectId: string; nodeId: string; provider: Provide
 type ProviderFocusBounds = { x: number; y: number; width: number; height: number }
 
 /** Flow engine view of a Library Path (see @nodus/core FlowRunService). */
-type FlowState = { startedAt: string | null; steps: Array<{ nodeId: string; title: string; type: string; mode: 'AUTO' | 'APPROVAL' | 'MANUAL'; status: 'PENDING' | 'NEEDS_INPUT' | 'WAITING_APPROVAL' | 'RUNNING' | 'DONE' | 'SKIPPED'; output: string | null; inputs: string[] }> }
+type FlowState = { startedAt: string | null; steps: Array<{ nodeId: string; title: string; type: string; mode: 'AUTO' | 'APPROVAL' | 'MANUAL'; status: 'PENDING' | 'NEEDS_INPUT' | 'WAITING_APPROVAL' | 'RUNNING' | 'DONE' | 'SKIPPED'; output: string | null; inputs: string[]; template: boolean }> }
 declare global {
   interface Window {
     readonly nodus?: {

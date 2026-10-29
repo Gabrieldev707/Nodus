@@ -6,7 +6,7 @@ export interface FlowRunDependencies {
   readonly store: { path(id: string): LibraryPath | null; savePath(value: LibraryPath): void }
   readonly nodes: { get(id: string): Node | null }
   readonly connections: { get(id: string): { readonly sourceNodeId: string; readonly targetNodeId: string } | null }
-  readonly notes: { getByNode(projectId: string, nodeId: string): { readonly markdown: string } | null }
+  readonly notes: { getByNode(projectId: string, nodeId: string): { readonly markdown: string; readonly version?: number } | null }
   readonly diagrams: { getByNode(projectId: string, nodeId: string): { readonly elements: ReadonlyArray<{ readonly id: string; readonly label: string; readonly kind: string }>; readonly edges: ReadonlyArray<{ readonly sourceId: string; readonly targetId: string; readonly label: string }> } | null }
   readonly selections: { list(projectId: string, nodeId: string): ReadonlyArray<{ readonly path: string }> }
   readonly conversations: {
@@ -24,6 +24,8 @@ export interface FlowStepView {
   readonly status: FlowStepState['status']
   readonly output: string | null
   readonly inputs: readonly string[]
+  /** A note still holding the text the flow was created with: it waits for the user to edit it or keep it as is. */
+  readonly template: boolean
 }
 
 const OUTPUT_LIMIT = 200_000
@@ -38,7 +40,7 @@ export class FlowRunService {
       startedAt: path.run?.startedAt ?? null,
       steps: flowOrder(graph).map(nodeId => {
         const node = this.node(projectId, nodeId), state = path.run?.steps[nodeId]
-        return { nodeId, title: this.title(node), type: node.type, mode: this.mode(node), status: state?.status ?? 'PENDING', output: state?.output ?? null, inputs: upstreamOf(graph, nodeId) }
+        return { nodeId, title: this.title(node), type: node.type, mode: this.mode(node), status: state?.status ?? 'PENDING', output: state?.output ?? null, inputs: upstreamOf(graph, nodeId), template: this.template(projectId, node) }
       }),
     }
   }
@@ -56,7 +58,9 @@ export class FlowRunService {
       }
       if (mode === 'AUTO') {
         const output = this.read(projectId, node)
-        steps[nodeId] = { status: output ? 'DONE' : 'NEEDS_INPUT', output, updatedAt: now }
+        // An untouched template is not an output: it counts only once the user edits it or keeps it on purpose.
+        const unconfirmed = output !== null && this.template(projectId, node) && current?.status !== 'DONE'
+        steps[nodeId] = { status: output && !unconfirmed ? 'DONE' : 'NEEDS_INPUT', output: unconfirmed ? null : output, updatedAt: now }
       } else if (!current || (current.status !== 'DONE' && current.status !== 'RUNNING')) {
         steps[nodeId] = { status: mode === 'APPROVAL' ? 'WAITING_APPROVAL' : 'NEEDS_INPUT', output: null, updatedAt: now }
       }
@@ -92,7 +96,8 @@ export class FlowRunService {
   complete(projectId: string, pathId: string, nodeId: string, output: string) {
     const path = this.path(projectId, pathId), status = path.run?.steps[nodeId]?.status
     if (status !== 'RUNNING' && status !== 'NEEDS_INPUT' && status !== 'WAITING_APPROVAL') throw new Error('FLOW_NOT_ACTIVE: This step cannot be completed now')
-    const text = output.trim()
+    // Completing a note step without text keeps the note as written (e.g. its template).
+    const node = this.node(projectId, nodeId), text = output.trim() || (node.type === 'NOTE' ? this.read(projectId, node) ?? '' : '')
     if (!text) throw new Error('FLOW_EMPTY_OUTPUT: Describe what this step delivered')
     const now = this.d.clock()
     this.save(path, { ...path.run!, updatedAt: now, steps: { ...path.run!.steps, [nodeId]: { status: 'DONE', output: text.slice(0, OUTPUT_LIMIT), updatedAt: now } } })
@@ -133,6 +138,12 @@ export class FlowRunService {
       return messages.length ? messages.map(message => `${message.role}: ${message.text}`).join('\n\n') : null
     }
     return null
+  }
+
+  private template(projectId: string, node: Node): boolean {
+    if (node.type !== 'NOTE') return false
+    const note = this.d.notes.getByNode(projectId, node.id)
+    return Boolean(note?.markdown.trim()) && note?.version === 1
   }
 
   private mode(node: Node): FlowStepMode {

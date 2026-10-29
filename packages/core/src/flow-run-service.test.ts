@@ -25,10 +25,16 @@ describe('Flow engine on a real Core', () => {
     expect(steps.filter(step => step.status === 'PENDING')).toHaveLength(7)
 
     steps = core.flows.skip(project.id, path.id, byTitle(steps, 'Map modules').nodeId).steps
+    // A note still holding its template waits for the user; completing it without text keeps the template on purpose.
+    const rules = byTitle(steps, 'Intended architecture')
+    expect(rules).toMatchObject({ status: 'NEEDS_INPUT', template: true, output: null })
+    steps = core.flows.complete(project.id, path.id, rules.nodeId, '').steps
     expect(byTitle(steps, 'Intended architecture').status).toBe('DONE')
+    expect(byTitle(steps, 'Intended architecture').output).toContain('Arquitetura pretendida e regras de dependência')
     expect(byTitle(steps, 'As-is dependency map').status).toBe('NEEDS_INPUT')
 
     steps = core.flows.skip(project.id, path.id, byTitle(steps, 'As-is dependency map').nodeId).steps
+    for (const title of ['Violations', 'Quality attributes', 'Decision record']) steps = core.flows.complete(project.id, path.id, byTitle(steps, title).nodeId, '').steps
     const enforce = byTitle(steps, 'Enforce rules')
     expect(byTitle(steps, 'Decision record').status).toBe('DONE')
     expect(enforce.status).toBe('WAITING_APPROVAL')
@@ -46,7 +52,8 @@ describe('Flow engine on a real Core', () => {
 
     steps = core.flows.complete(project.id, path.id, enforce.nodeId, 'Criado test/architecture.test.js; node --test falha em api/handler.js -> infra/db.js').steps
     expect(byTitle(steps, 'Enforce rules').status).toBe('DONE')
-    expect(byTitle(steps, 'Verify checks').status).toBe('DONE')
+    expect(byTitle(steps, 'Verify checks')).toMatchObject({ status: 'NEEDS_INPUT', template: true })
+    steps = core.flows.complete(project.id, path.id, byTitle(steps, 'Verify checks').nodeId, '').steps
     expect(steps.every(step => step.status === 'DONE' || step.status === 'SKIPPED')).toBe(true)
   })
 

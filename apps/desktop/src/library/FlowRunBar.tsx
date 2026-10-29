@@ -123,7 +123,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
     </ol>
     {next ? <div className="flow-run__next" role="status">
       <p><strong>{productLabel(next.title)}</strong> · {t(`flow.status.${next.status}`)}</p>
-      {next.status === 'NEEDS_INPUT' ? <p>{next.mode === 'MANUAL' ? t('flow.needsManual') : t('flow.needsInput')}</p> : null}
+      {next.status === 'NEEDS_INPUT' ? <p>{next.template ? t('flow.template') : next.mode === 'MANUAL' ? t('flow.needsManual') : t('flow.needsInput')}</p> : null}
       {next.status === 'WAITING_APPROVAL' ? <p>{configured(next) ? t('flow.approveHint', { count: next.inputs.length }) : t('flow.configureAgent')}</p> : null}
       {next.status === 'RUNNING' || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <>
         <p>{t('flow.resultHint')}</p>
@@ -132,6 +132,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
       <div className="flow-run__actions">
         {next.status === 'WAITING_APPROVAL' && configured(next) ? <Button variant="primary" type="button" disabled={pending} onClick={() => void approve(next)}>{t('flow.approve')}</Button> : null}
         {next.status === 'RUNNING' || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <Button variant="primary" type="button" disabled={pending || !result.trim()} onClick={() => void act(async () => { const value = await library.flowComplete(projectId, pathId, next.nodeId, result); setResult(''); return value })}>{t('flow.complete')}</Button> : null}
+        {next.status === 'NEEDS_INPUT' && next.template ? <Button variant="primary" type="button" disabled={pending} onClick={() => void act(() => library.flowComplete(projectId, pathId, next.nodeId, ''))}>{t('flow.keepTemplate')}</Button> : null}
         <Button variant="secondary" type="button" onClick={() => frame(next.nodeId)}>{t('flow.goTo')}</Button>
         <Button variant="ghost" type="button" disabled={pending} onClick={() => void act(() => library.flowSkip(projectId, pathId, next.nodeId))}>{t('flow.skip')}</Button>
       </div>

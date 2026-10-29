@@ -21,7 +21,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 29/10: desenhado com mouse (3 blocos, renomear, 3 setas), salvo v1, etapa fechou sozinha e a tarefa do agente trouxe elementos e relações. Corrigido: arrastar o fundo move a vista (Shift = seleção), roda rola e Ctrl+roda dá zoom, ponta da seta aparecia escondida sob o bloco, barra do topo apertada, título "Context flow" e rótulos "Rounded rectangle" em inglês.
 2. [x] **Terminal**: shell avulso, vários terminais, agente no nó e em Focar, redimensionar, fechar e reabrir o app e retomar. Pronto: nada se perde e nada fica preso atrás de painéis.
    - ✅ 29/10: shell novo, comandos, 2 shells ao mesmo tempo, Interromper e Encerrar, trocar de tela e reiniciar o app. Corrigido: saída restaurada embaralhada (o log agora grava o tamanho a cada redimensionamento e a reapresentação segue esses tamanhos), "ORPHANED" cru, sessões mortas misturadas às vivas (agora em "Encerradas") e app abrindo numa sessão morta.
-3. [ ] **Todos os 34 fluxos da Biblioteca no motor**: aplicar → Executar fluxo → ver o que cada etapa automática lê e qual tarefa o agente recebe. Pronto: uma nota por fluxo (funciona / quebra / tarefa inútil).
+3. [x] **Todos os 34 fluxos da Biblioteca no motor**: aplicar → Executar fluxo → ver o que cada etapa automática lê e qual tarefa o agente recebe. Pronto: uma nota por fluxo (funciona / quebra / tarefa inútil).
+   - ✅ 29/10: relatório em `docs/product/flow-audit-2026-10-29.md`. 34/34 aplicam; 20 chegam ao agente com a ideia; 14 só documentos. Corrigido: nota com texto modelo contava como concluída (agora pede revisão, com "Usar como está", validado clicando no painel).
 4. [ ] **Mídia** (`media_*`): imagem e vídeo com o plugin, arquivo salvo no projeto, você no controle de cada passo.
 5. [ ] **Outros provedores**: Claude e Gemini na Conversa (web/API); Codex no fluxo quando houver cota (usar modelo leve).
 6. [ ] 🔒 **Iniciar Builder com a API**: aguardando a chave/configuração que você vai colocar.
@@ -30,6 +31,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 7. [ ] Revisar os 30 fluxos sem modelo (15 blueprints simples + 10 `flow_*` + 5 de mídia): modelo pt/EN como nos de arquitetura, títulos de etapa em pt, orientação útil para o agente.
 8. [ ] Decidir e fundir as duplicações (ex.: `feature` × `flow_feature_delivery`, `bug` × `flow_bug_fix`, `web_app` × `flow_web_app`).
+8b. [ ] Etapa de agente dos blueprints simples manda só "Implement explicitly": incluir o objetivo concreto (ideia do usuário) na tarefa.
+8c. [ ] Aplicar vários fluxos coloca todos numa fileira longa no Canvas; posicionar cada Path novo em área livre.
 9. [ ] Builder sugere o fluxo certo: testar `suggestBlueprint` com frases reais em pt e EN.
 
 ### C. Motor de fluxo
@@ -46,6 +49,7 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 16. [ ] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
 17. [ ] Primeiro uso de 7 para 2 passos; agente em 1 clique; arestas arrastáveis.
 18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
+17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
 18a. [ ] Terminal abre `cmd` por padrão no Windows; decidir se deve ser PowerShell. Cabeçalho da sessão mostra "Shell ·  · Parado" com separador sobrando.
 18b. [ ] Status "Rascunho da sessão restaurado" aparece mesmo quando o rascunho é igual ao salvo.
 18c. [ ] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa (verificar se é intencional).
