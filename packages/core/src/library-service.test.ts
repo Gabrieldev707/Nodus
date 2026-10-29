@@ -81,3 +81,25 @@ describe('Library Apply and durable composition', () => {
     expect(second.library.paths(first.project.id)).toHaveLength(1)
   })
 })
+
+describe('Architecture flows applied to a real Core', () => {
+  it.each(['arch_layer_review', 'arch_decision', 'arch_new_system', 'arch_migration'])('%s seeds localized structured Notes and keeps the chain connected', async id => {
+    const { core, project } = await fixture()
+    const blueprint = builtInBlueprints.find(item => item.id === id)!
+    for (const locale of ['pt-BR', 'en'] as const) {
+      const draft = core.library.propose({ projectId: project.id, blueprintId: id, blueprintVersion: 1, answers: { idea: 'orders-service: a API importa infra direto', region: '', goal: 'REVIEW', research: false, locale, acknowledgedMissing: [] } })
+      const before = core.repositories.nodes.listByProject(project.id).length
+      const { path } = core.library.apply(project.id, draft.id)
+      expect(path.nodeIds).toHaveLength(blueprint.nodes.length)
+      expect(core.repositories.nodes.listByProject(project.id).length - before).toBe(blueprint.nodes.length)
+      const notes = path.nodeIds.map(nodeId => core.repositories.notes.getByNode(project.id, nodeId)).filter(Boolean) as Array<{ markdown: string }>
+      expect(notes.length).toBe(blueprint.nodes.filter(node => node.template).length)
+      for (const note of notes) {
+        expect(note.markdown).not.toContain('{{idea}}'); expect(note.markdown).not.toContain('Unspecified')
+      }
+      const joined = notes.map(note => note.markdown).join('\n')
+      expect(joined.includes('Region:') || joined.includes('Região:')).toBe(false)
+      expect(/Contexto|Camadas|Decisão|Fatia|Costuras|Paridade|Violações|Objetivos|Atributos/.test(joined) === (locale === 'pt-BR')).toBe(true)
+    }
+  })
+})

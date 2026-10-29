@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { ContextItemType } from '@nodus/domain'
 import { useEditor, useEditorSlice } from './EditorContext.js'
 import { canConnect, deleteConnection, saveConnection } from './connection-actions.js'
+import { userMessage } from '../i18n/user-message.js'
 
 const policies: readonly [ContextItemType, string][] = [['USER_INSTRUCTION', 'Instruction'], ['CONVERSATION_SELECTION', 'Selected messages and decisions'], ['NOTE', 'Notes'], ['FILE', 'File content'], ['FILE_REFERENCE', 'File references'], ['GIT_STATUS', 'Git status'], ['GIT_DIFF', 'Git diff'], ['RUN_RESULT', 'Previous results'], ['DIAGRAM_EXPORT', 'Diagram']]
 
@@ -17,7 +18,7 @@ export function NodeConnections({ projectId, nodeId, flush }: { projectId: strin
   return <section className="connection-inspector" aria-label={t("ui.node_connections_b79c27")}><h3>{t("ui.connections_dc2731")}</h3>
     {edges.filter(edge => edge.source === nodeId || edge.target === nodeId).map(edge => <Button variant="secondary" key={edge.id} type="button" onClick={() => editor.selectInspector(edge.id)}>{t("ui.inspect_e0723a")}{' '}{edge.source === nodeId ? t("ui.outgoing_connection_to_88a28e") : t("ui.incoming_connection_from_a7a5c0")} {nodes.find(node => node.id === (edge.source === nodeId ? edge.target : edge.source))?.data.title ?? 'Node'}</Button>)}
     <label>{t("ui.destination_293d40")}<select aria-label={t("ui.connection_destination_08d694")} disabled={!editing || pending} value={value} onChange={event => setTarget(event.target.value)}><option value="" disabled>{t("ui.choose_destination_5853e2")}</option>{targets.map(node => <option value={node.id} key={node.id}>{node.data.title} · {node.id.slice(0, 8)}</option>)}</select></label>
-    <Button variant="secondary" actionIcon="connect" type="button" disabled={!editing || !value || pending} onClick={() => { setPending(true); setError(''); void saveConnection(editor, projectId, nodeId, value, flush).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.connection_failed_596c52"))).finally(() => setPending(false)) }}>{t("ui.connect_destination_485bcc")}</Button>
+    <Button variant="secondary" actionIcon="connect" type="button" disabled={!editing || !value || pending} onClick={() => { setPending(true); setError(''); void saveConnection(editor, projectId, nodeId, value, flush).catch(cause => setError(cause instanceof Error ? userMessage(cause) : t("ui.connection_failed_596c52"))).finally(() => setPending(false)) }}>{t("ui.connect_destination_485bcc")}</Button>
     {!editing ? <p>{t("ui.switch_to_edit_to_change_connections_acfc6d")}</p> : null}{error ? <p role="alert">{error}</p> : null}
   </section>
 }
@@ -36,13 +37,13 @@ export function ConnectionSettings({ projectId, edgeId }: { projectId: string; e
     try {
       const updated = await window.nodus!.canvas.updateConnection({ projectId, connectionId: edgeId, routing: routing as 'SMOOTH' | 'STRAIGHT' | 'STEP', eligibleContextTypes: eligible })
       editor.updateEdge({ ...edge, data: { state: updated.state, direction: updated.direction, connection: updated } }); setMessage('Connection saved locally.')
-    } catch (cause) { setMessage(cause instanceof Error ? cause.message : t("ui.connection_save_failed_41b6ae")) }
+    } catch (cause) { setMessage(cause instanceof Error ? userMessage(cause) : t("ui.connection_save_failed_41b6ae")) }
     finally { setPending(false) }
   }
   const remove = async () => {
     setPending(true); setMessage('')
     try { await deleteConnection(editor, projectId, edgeId) }
-    catch (cause) { setMessage(cause instanceof Error ? cause.message : t("ui.connection_deletion_failed_a753ba")) }
+    catch (cause) { setMessage(cause instanceof Error ? userMessage(cause) : t("ui.connection_deletion_failed_a753ba")) }
     finally { setPending(false) }
   }
   return <section className="connection-inspector" aria-label={t("ui.connection_settings_b4ddb3")}><p>{connection.capabilities.join(' / ')} · {connection.state.toLowerCase()}</p><p>{t("ui.direction_value_95c259", { value0: connection.direction.toLowerCase() })}</p>

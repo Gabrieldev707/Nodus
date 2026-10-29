@@ -68,7 +68,7 @@ export class AgentSessionService {
         sourceId: item.sourceId, type: item.sourceType, sha256: item.sha256, trust: item.trust, byteSize: item.byteSize,
       })) },
       permissions: { scope: 'PROJECT', capability: 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${session.configuration.executorId}`,
-        gate: 'NODUS_AUTHORIZE_BEFORE_DISPATCH', effectiveSandbox: session.configuration.executorId === 'codex' ? session.configuration.sandboxMode ?? this.deps.codexSandbox ?? 'workspace-write' : 'CLI_MANAGED',
+        gate: 'NODUS_AUTHORIZE_BEFORE_DISPATCH', effectiveSandbox: session.configuration.sandboxMode ?? (session.configuration.executorId === 'codex' ? this.deps.codexSandbox ?? 'workspace-write' : 'workspace-write'),
         approvalPolicy: session.configuration.permissionMode ?? 'CLI_DEFAULT', network: 'CLI_MANAGED' },
       provenance: { handoffId: handoff.id, conversationNodeId: this.deps.origin(handoff.projectId, handoff.id), handoffCreatedAt: handoff.createdAt, preparedAt: this.clock() },
     })

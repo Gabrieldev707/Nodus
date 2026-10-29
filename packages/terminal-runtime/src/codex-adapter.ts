@@ -1,4 +1,5 @@
 import { execFile, spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { StringDecoder } from 'node:string_decoder'
 import { promisify } from 'node:util'
@@ -51,8 +52,11 @@ export async function resolveCodexLaunch(): Promise<CodexLaunch> {
   const located = await executeFile('where.exe', ['codex.cmd'], { encoding: 'utf8', windowsHide: true, timeout: 5_000 })
   const shim = located.stdout.split(/\r?\n/u).find(Boolean)
   if (!shim) throw new Error('Codex CLI shim was not found on PATH')
+  // node-pty on Windows does not apply PATHEXT: a bare "node" fails with "File not found".
+  // npm shims sit next to the node.exe that installed them, so prefer that exact runtime.
+  const bundledNode = join(dirname(shim), 'node.exe')
   return {
-    file: 'node',
+    file: existsSync(bundledNode) ? bundledNode : 'node.exe',
     argsPrefix: [join(dirname(shim), 'node_modules', '@openai', 'codex', 'bin', 'codex.js')],
   }
 }

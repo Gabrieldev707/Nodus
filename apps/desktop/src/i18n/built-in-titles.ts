@@ -1,9 +1,10 @@
 import { builtInBlueprints, builtInRecipes, type LibraryPath } from '@nodus/domain'
-import { productLabel } from './i18n.js'
+import { enumLabel, productLabel } from './i18n.js'
 
 /** Localize only an unchanged title with matching built-in provenance. Stored/user text stays raw. */
 export function nodeDisplayTitle(data: { readonly title: string; readonly nodeType?: string; readonly configuration?: Readonly<Record<string, unknown>> }): string {
   const config=data.configuration
+  if (data.nodeType && data.title.toUpperCase()===data.nodeType && !(config && typeof config['pathId']==='string')) return enumLabel(data.nodeType)
   if (!config || typeof config['pathId'] !== 'string') return data.title
   const recipe=builtInRecipes.find(item=>item.id===config['recipeId'] && item.version===config['recipeVersion'] && item.primitive===data.nodeType)
   const blueprint=builtInBlueprints.find(item=>item.id===config['originBlueprintId'] && item.version===config['originBlueprintVersion'])

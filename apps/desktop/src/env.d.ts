@@ -1,4 +1,5 @@
 import type {McpBridge} from '../electron/shared/mcp.js'
+import type { BackupBridge } from '../electron/shared/backup.js'
 import type { ChatGPTAccountStatus } from '../electron/shared/chatgpt-account.js'
 import type { CanvasAgentBindingInput } from '@nodus/domain'
 import type {NativeConversation,NativeConversationSnapshot,NativeMessage,NativeProviderStatus} from '@nodus/domain'
@@ -76,6 +77,8 @@ import type { ProviderGatewaySnapshot } from '../electron/shared/conversation-pr
 type ProviderFocusScope = { projectId: string; nodeId: string; provider: ProviderId; owner: string }
 type ProviderFocusBounds = { x: number; y: number; width: number; height: number }
 
+/** Flow engine view of a Library Path (see @nodus/core FlowRunService). */
+type FlowState = { startedAt: string | null; steps: Array<{ nodeId: string; title: string; type: string; mode: 'AUTO' | 'APPROVAL' | 'MANUAL'; status: 'PENDING' | 'NEEDS_INPUT' | 'WAITING_APPROVAL' | 'RUNNING' | 'DONE' | 'SKIPPED'; output: string | null; inputs: string[] }> }
 declare global {
   interface Window {
     readonly nodus?: {
@@ -102,6 +105,12 @@ declare global {
         apply(projectId: string, draftId: string): Promise<{ path: LibraryPath; document: CanvasDocument }>
         editPath(input: { projectId: string; pathId: string; name: string; color: LibraryPath['color']; status: LibraryPath['status'] }): Promise<LibraryPath>
         savePath(projectId: string, pathId: string, name: string): Promise<Blueprint>
+        flowState(projectId: string, pathId: string): Promise<FlowState>
+        flowRun(projectId: string, pathId: string): Promise<FlowState>
+        flowApprove(projectId: string, pathId: string, nodeId: string, locale: 'en' | 'pt-BR'): Promise<{ task: string; agentSessionId: string | null; executorId: string | null }>
+        flowComplete(projectId: string, pathId: string, nodeId: string, output: string): Promise<FlowState>
+        flowSkip(projectId: string, pathId: string, nodeId: string): Promise<FlowState>
+        flowReset(projectId: string, pathId: string): Promise<FlowState>
       }
       readonly providerFocus: {
         confirmAuth(input: ProviderFocusScope & { event: 'USER_SIGNED_IN' | 'USER_SIGNED_OUT' | 'EXPIRE' | 'UNSUPPORTED' }): Promise<ProviderGatewaySnapshot>
@@ -190,6 +199,7 @@ snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;cre
         previewImport(authorityProjectId: string): Promise<{ readonly path: string; readonly preview: { readonly projectName: string; readonly manifest: ProjectBundleV1['manifest']; readonly relinkRequired: number } } | null>
         importProject(authorityProjectId: string, sourcePath: string): Promise<Project | null>
       }
+      readonly backup: BackupBridge
       readonly runtime: {
         readonly appName: 'Nodus'
         readonly platform: NodeJS.Platform

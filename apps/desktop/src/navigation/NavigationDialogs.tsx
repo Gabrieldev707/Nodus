@@ -4,7 +4,7 @@ import { t, getLocale, useLocale } from '../i18n/i18n.js'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, Bell, BookOpen, Command, FolderOutput, History, LayoutPanelLeft, Link2, Network, Play, Settings, ShieldCheck, Sparkles, UserRound, X } from 'lucide-react'
 import type { NavigationPreferences, SessionRestore } from '@nodus/domain'
-import { type CommandRegistry, profileInitials } from './command-registry.js'
+import { type CommandRegistry, formatShortcut, profileInitials } from './command-registry.js'
 import { AvatarError, readProfileAvatar } from './profile-avatar.js'
 
 const dialogIcons = { notification: Bell, library: BookOpen, command: Command, transfer: FolderOutput, session: History, history: History, layout: LayoutPanelLeft, path: Link2, canvas: Network, execution: Play, settings: Settings, environment: Settings, permission: ShieldCheck, builder: Sparkles, source: BookOpen, profile: UserRound }
@@ -29,12 +29,17 @@ export function NavigationDialog({ title, onClose, children, size = 'M', family 
   </dialog>
 }
 
+const MAX_COMMAND_ROWS = 40
+
 export function CommandDialog({ registry, settingsOnly, onClose, onRun }: { registry: CommandRegistry; settingsOnly: boolean; onClose: () => void; onRun: (id: string) => void }) {
   useLocale()
 
   const [query, setQuery] = useState('')
   const [cursor, setCursor] = useState(0)
-  const rows = registry.search(query).filter(command => !settingsOnly || (command.id.startsWith('settings.') && command.id !== 'settings.search'))
+  const matched = registry.search(query).filter(command => !settingsOnly || (command.id.startsWith('settings.') && command.id !== 'settings.search'))
+  // Opening the palette must stay instant on big projects: render the best matches only; typing narrows the full list.
+  const rows = matched.slice(0, MAX_COMMAND_ROWS)
+  const enabledRows = rows.map(command => command.enabled?.() !== false)
   const active = Math.min(cursor, Math.max(0, rows.length - 1))
   useEffect(() => { document.getElementById(`command-${active}`)?.scrollIntoView({ block: 'nearest' }) }, [active, query])
   return <NavigationDialog size="M" family="command" title={settingsOnly ? t("ui.settings_74a883") : t("ui.commands_b269dc")} onClose={onClose}>
@@ -43,9 +48,9 @@ export function CommandDialog({ registry, settingsOnly, onClose, onRun }: { regi
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); setCursor((active + (event.key === 'ArrowDown' ? 1 : -1) + Math.max(rows.length, 1)) % Math.max(rows.length, 1)) }
       if (event.key === 'Enter' && rows[active]) { event.preventDefault(); if (rows[active]!.enabled?.() !== false) onRun(rows[active]!.id) }
     }} />
-    <div id="command-results" role="listbox" aria-label={t("ui.results_219c4a")} className="command-results">{rows.map((command, index) => <Button variant="ghost" role="option" aria-selected={index === active} aria-disabled={command.enabled?.() === false} tabIndex={-1} id={`command-${index}`} key={command.id} type="button" disabled={command.enabled?.() === false} onClick={() => onRun(command.id)}>
-      <span className="command-label">{command.id==='agents.open'?<span className="agent-provider-links"><IdentityGlyph identity="codex"/><IdentityGlyph identity="claude"/></span>:<Command aria-hidden="true" strokeWidth={1.7}/>}<span><span>{command.title}</span><small>{command.description}</small></span></span><small>{command.scope}{command.shortcut ? t("ui.value_940234", { value0: command.shortcut }) : ''}</small>
-    </Button>)}</div>{rows.length === 0 ? <p>{t("ui.no_matching_commands_or_settings_8e847f")}</p> : null}
+    <div id="command-results" role="listbox" aria-label={t("ui.results_219c4a")} className="command-results">{rows.map((command, index) => <Button variant="ghost" role="option" aria-selected={index === active} aria-disabled={!enabledRows[index]} tabIndex={-1} id={`command-${index}`} key={command.id} type="button" disabled={!enabledRows[index]} onClick={() => onRun(command.id)}>
+      <span className="command-label">{command.id==='agents.open'?<span className="agent-provider-links"><IdentityGlyph identity="codex"/><IdentityGlyph identity="claude"/></span>:<Command aria-hidden="true" strokeWidth={1.7}/>}<span><span>{command.title}</span><small>{command.description}</small></span></span><small>{command.scope}{command.shortcut ? t("ui.value_940234", { value0: formatShortcut(command.shortcut) }) : ''}</small>
+    </Button>)}</div>{matched.length > rows.length ? <p className="command-more" role="status">{t('ui.more_commands', { count: matched.length - rows.length })}</p> : null}{rows.length === 0 ? <p>{t("ui.no_matching_commands_or_settings_8e847f")}</p> : null}
   </NavigationDialog>
 }
 

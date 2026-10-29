@@ -18,6 +18,8 @@ export * from './project-bundle.js'
 
 export * from './conversation-archive.js'
 export * from './library.js'
+export * from './architecture-flows.js'
+export * from './flow-run.js'
 export * from './media-flows.js'
 export * from './builder-intelligence.js'
 

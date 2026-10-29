@@ -4,6 +4,7 @@ import type { StructuredRunDetail } from '@nodus/orchestration'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { runPresentation } from '../execution/run-presentation.js'
+import { friendlyText } from '../i18n/user-message.js'
 
 export function ConversationRunMessage({detail, objective, source, onUse, onCorrection, onRefresh}: { detail: StructuredRunDetail; objective?: string | undefined; source?: Source | undefined; onUse: (source: Source) => void; onCorrection: () => void; onRefresh: () => void }) {
  useLocale()
@@ -12,12 +13,12 @@ export function ConversationRunMessage({detail, objective, source, onUse, onCorr
  const stop = async () => {
   if(stopping)return
   setStopping(true);setError(null)
-  try { await window.nodus!.environment.stop(detail.run.projectId,detail.run.terminalSessionId);onRefresh() } catch(cause){setError(String(cause))}finally{setStopping(false)}
+  try { await window.nodus!.environment.stop(detail.run.projectId,detail.run.terminalSessionId);onRefresh() } catch(cause){setError(friendlyText(String(cause)))}finally{setStopping(false)}
  }
  return <article className="conversation-run-card" tabIndex={-1} data-state={view.status} data-run-id={detail.run.id}>
  <header><strong role="status">{view.headline}</strong><small>{view.duration}</small></header>
  <p className="conversation-run-card__objective">{objective}</p><p>{view.model} · {view.reasoning}</p><p>{view.metric}</p>
- {view.reason ? <p>{view.reason}</p> : null}
+ {view.reason ? <p>{friendlyText(view.reason)}</p> : null}
  {!view.active && !detail.result ? <p role="status">{t('loop.finalizing')}</p> : null}
  {detail.result ? <p>{detail.result.testResults ? t('loop.testEvidence') : t('loop.notValidated')}</p> : null}
  <div className="conversation-run-card__actions">

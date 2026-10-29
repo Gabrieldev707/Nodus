@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import { entityIdSchema, nodeTypeSchema } from './schemas.js'
 import { targetedFlowDefinitions } from './targeted-flows.js'
+import { flowRunSchema } from './flow-run.js'
+import { architectureBlueprintDefinitions } from './architecture-flows.js'
 import { mediaBlueprintDefinitions, mediaRecipeDefinitions } from './media-flows.js'
 
 export const integrationCapabilitySchema = z.enum(['WEB_RESEARCH', 'MANUAL_SOURCES', 'DRIVE_READ', 'DRIVE_SEARCH', 'CALENDAR_READ', 'MAIL_READ', 'MAIL_SEARCH', 'GITHUB_READ'])
@@ -21,7 +23,7 @@ export const blueprintSchema = z.object({
   id: key, version: z.number().int().positive(), name: label, description: z.string().min(1).max(2000), category: label,
   tags: z.array(label).max(20), builtIn: z.boolean(), color: pathColorSchema,
   layout: z.enum(['LAYERED', 'ROWS']).optional(),
-  nodes: z.array(z.object({ key, recipeId: key, recipeVersion: z.number().int().positive(), title: label, section: label }).strict()).min(1).max(100),
+  nodes: z.array(z.object({ key, recipeId: key, recipeVersion: z.number().int().positive(), title: label, section: label, template: z.object({ en: z.string().max(8000), 'pt-BR': z.string().max(8000) }).strict().optional() }).strict()).min(1).max(100),
   connections: z.array(z.object({ source: key, target: key, semantic: relationshipSchema }).strict()).max(400),
   requiredCapabilities: z.array(integrationCapabilitySchema).max(8), optionalCapabilities: z.array(integrationCapabilitySchema).max(8),
 }).strict().superRefine((value, ctx) => {
@@ -37,7 +39,7 @@ export const blueprintSchema = z.object({
 export type Blueprint = z.infer<typeof blueprintSchema>
 export const builderAnswersSchema = z.object({
   idea: z.string().max(8000), region: z.string().max(200), goal: z.enum(['DISCOVER', 'BUILD', 'INVESTIGATE', 'REVIEW']),
-  research: z.boolean(), acknowledgedMissing: z.array(integrationCapabilitySchema).max(8),
+  research: z.boolean(), locale: z.enum(['en', 'pt-BR']).optional(), acknowledgedMissing: z.array(integrationCapabilitySchema).max(8),
 }).strict()
 export type BuilderAnswers = z.infer<typeof builderAnswersSchema>
 export const builderDraftSchema = z.object({
@@ -51,6 +53,7 @@ export const pathSchema = z.object({
   name: label, color: pathColorSchema, nodeIds: z.array(entityIdSchema).min(1).max(100), connectionIds: z.array(entityIdSchema).max(400),
   sections: z.array(z.object({ name: label, nodeIds: z.array(entityIdSchema).min(1).max(100) }).strict()).max(100),
   status: z.enum(['ACTIVE', 'COMPLETE', 'PAUSED']), createdAt: z.string().datetime(), updatedAt: z.string().datetime(),
+  run: flowRunSchema.optional(),
 }).strict()
 export type LibraryPath = z.infer<typeof pathSchema>
 
@@ -97,7 +100,7 @@ export const builtInBlueprints: readonly Blueprint[] = [...originalBlueprints, .
   nodes: flow.steps.map((step, index) => ({ key: 'step_' + index, recipeId: step.recipeId, recipeVersion: 1, title: step.title, section: index < 2 ? 'Understand' : step.recipeId === 'execution' ? 'Implement' : 'Decide and validate' })),
   connections: flow.steps.slice(1).map((step, index) => ({ source: 'step_' + index, target: 'step_' + (index + 1), semantic: step.recipeId === 'validation' ? 'VALIDATION' : flow.steps[index]!.recipeId === 'research' ? 'EVIDENCE' : 'PROGRESSION' })),
   requiredCapabilities: [], optionalCapabilities: flow.steps.some(step => step.recipeId === 'research') ? ['WEB_RESEARCH'] : [],
-})), ...mediaBlueprintDefinitions.map(flow => blueprintSchema.parse(flow))]
+})), ...architectureBlueprintDefinitions.map(flow => blueprintSchema.parse(flow)), ...mediaBlueprintDefinitions.map(flow => blueprintSchema.parse(flow))]
 
 /** Shared geometry keeps preview layout and persisted flow nodes aligned. */
 export function recipeNodeSize(recipe: Recipe): {width:number;height:number} {
@@ -159,7 +162,7 @@ export function layoutBlueprint(blueprint: Blueprint, recipes: readonly Recipe[]
 
 export function suggestBlueprint(idea: string, blueprints: readonly Blueprint[] = builtInBlueprints): Blueprint {
   const text = idea.toLocaleLowerCase()
-  const matches: Array<[RegExp, string]> = [[/bug|erro|defeito|crash/u, 'bug'], [/security|seguran/u, 'security'], [/refactor|refator/u, 'refactor'], [/campaign|campanha/u, 'media_campaign'], [/video|vídeo/u, 'media_create_video'], [/(edit|retoc|retouch|editar).*(photo|foto)|(photo|foto).*(edit|retoc|retouch)/u, 'media_edit_photo'], [/(edit|editar).*(image|imagem)|(image|imagem).*(edit|editar)/u, 'media_edit_image'], [/\b(image|imagem|foto|photo)\b/u, 'media_create_image'], [/competitor|concorr/u, 'competitors'], [/market|mercado/u, 'market'], [/release|lançamento/u, 'release'], [/existing|existente|codebase|investig/u, 'existing_system'], [/\bapi\b/u, 'api'], [/architecture|arquitet/u, 'architecture'], [/research|pesquisa/u, 'research'], [/feature|funcionalidade/u, 'feature'], [/app|site|store|loja|ecommerce/u, 'web_app']]
+  const matches: Array<[RegExp, string]> = [[/bug|erro|defeito|crash/u, 'bug'], [/security|seguran/u, 'security'], [/refactor|refator/u, 'refactor'], [/campaign|campanha/u, 'media_campaign'], [/video|vídeo/u, 'media_create_video'], [/(edit|retoc|retouch|editar).*(photo|foto)|(photo|foto).*(edit|retoc|retouch)/u, 'media_edit_photo'], [/(edit|editar).*(image|imagem)|(image|imagem).*(edit|editar)/u, 'media_edit_image'], [/\b(image|imagem|foto|photo)\b/u, 'media_create_image'], [/competitor|concorr/u, 'competitors'], [/market|mercado/u, 'market'], [/release|lançamento/u, 'release'], [/\badr\b|architecture decision|decis[aã]o de arquitetura|trade-?offs?/u, 'arch_decision'], [/migra|strangler|legacy|legado/u, 'arch_migration'], [/\bc4\b|from scratch|do zero|greenfield|novo sistema|nova arquitetura|new system|new architecture/u, 'arch_new_system'], [/(review|revis|audit|analis|analy).*(architecture|arquitet|layer|camada)|(layer|camada|dependenc|depend[eê]ncia|acoplamento|coupling)/u, 'arch_layer_review'], [/existing|existente|codebase|investig/u, 'existing_system'], [/\bapi\b/u, 'api'], [/architecture|arquitet/u, 'architecture'], [/research|pesquisa/u, 'research'], [/feature|funcionalidade/u, 'feature'], [/\b(app|site|store|loja|ecommerce)\b/u, 'web_app']]
   return blueprints.find(blueprint => blueprint.id === matches.find(([pattern]) => pattern.test(text))?.[1]) ?? blueprints[0]!
 }
 

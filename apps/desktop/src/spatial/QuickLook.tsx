@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSessionContext } from '../navigation/SessionContext.js'
 import { quickLookCapability } from './spatial-model.js'
 import { useModalFocus } from '../accessibility/useModalFocus.js'
+import { userMessage } from '../i18n/user-message.js'
 
 export function QuickLook({ node, onClose }: { readonly node: NodusFlowNode; readonly onClose: () => void }) {
   const locale = useLocale()
@@ -42,7 +43,7 @@ export function QuickLook({ node, onClose }: { readonly node: NodusFlowNode; rea
       const provider = typeof node.data.configuration['providerId'] === 'string' ? node.data.configuration['providerId'] : null
       return `${provider ?? t('uc.noLinkedProvider')}\n\n${t('uc.explicitConversationPreview')}`
     }
-    void load().then(value => { if (!disposed) setContent(value) }, cause => { if (!disposed) setContent(cause instanceof Error ? cause.message : t("ui.preview_unavailable_b99fa6")) })
+    void load().then(value => { if (!disposed) setContent(value) }, cause => { if (!disposed) setContent(cause instanceof Error ? userMessage(cause) : t("ui.preview_unavailable_b99fa6")) })
     return () => { disposed = true }
   }, [continuity, node, type, locale])
   const icon = type === 'NOTE' || type === 'FILES' ? <FileText /> : type === 'DIAGRAM' ? <Network /> : type === 'BROWSER' ? <Globe2 /> : type === 'TERMINAL' ? <SquareTerminal /> : <MessageSquareText />

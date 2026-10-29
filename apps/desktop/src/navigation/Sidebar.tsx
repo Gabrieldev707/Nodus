@@ -2,7 +2,7 @@ import { NodusMark } from '../appearance/NodusMark.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import type { NavigationSnapshot } from '@nodus/domain'
-import { Bell, BookOpen, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, LogIn, Pin, Plug, Plus, Search, Settings } from 'lucide-react'
+import { Bell, BookOpen, House, ChevronLeft, ChevronRight, CircleGauge, Clock3, FolderGit2, LogIn, Pin, Plug, Plus, Search, Settings } from 'lucide-react'
 import { profileInitials } from './command-registry.js'
 
 export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId, onCommand, onCollapse }: {
@@ -20,7 +20,7 @@ export function Sidebar({ snapshot, collapsed, narrow, selected, activeSessionId
       <section aria-labelledby="projects-label"><h2 id="projects-label">{t("ui.projects_04e2a9")}</h2><div className="navigation-list">{snapshot?.projects.map(project => <div key={project.id}>{row(`project.${project.id}`, project.name, <FolderGit2 />)}</div>)}</div>
         {row('project.open', t("ui.open_project_folder_703864"), <Plus />)}
       </section>
-      <section aria-labelledby="general-label"><h2 id="general-label">{t("ui.general_c910d4")}</h2>{row('view.library', t("ui.library_dc20b3"), <BookOpen />)}{row('view.history', t("ui.history_0e7696"), <Clock3 />)}{row('settings.notifications', t("ui.notification_settings_63568f"), <Bell />)}{row('view.usage', t("ui.usage_8d5982"), <CircleGauge />)}{row('view.github', t("ui.github_f911e4"), <GitHubMark />)}{row('view.integrations', t("ui.connections_dc2731"), <Plug />)}</section>
+      <section aria-labelledby="general-label"><h2 id="general-label">{t("ui.general_c910d4")}</h2>{row('view.home', t('home.nav'), <House />)}{row('view.library', t("ui.library_dc20b3"), <BookOpen />)}{row('view.history', t("ui.history_0e7696"), <Clock3 />)}{row('settings.notifications', t("ui.notification_settings_63568f"), <Bell />)}{row('view.usage', t("ui.usage_8d5982"), <CircleGauge />)}{row('view.github', t("ui.github_f911e4"), <GitHubMark />)}{row('view.integrations', t("ui.connections_dc2731"), <Plug />)}</section>
       <section aria-labelledby="pinned-label"><h2 id="pinned-label">{t("ui.fixados_edd6dd")}</h2><div className="navigation-list">{snapshot?.sessions.filter(session => session.pinned).map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Pin />)}</div>)}</div>{!snapshot?.sessions.some(session => session.pinned) && !collapsed ? <p>{t("ui.no_pinned_sessions_c02230")}</p> : null}</section>
       <section aria-labelledby="recent-label"><h2 id="recent-label">{t("ui.recentes_3068eb")}</h2><div className="navigation-list">{recents.map(session => <div key={session.id}>{row(`session.${session.id}`, session.title, <Clock3 />)}</div>)}</div>{!recents.length && !collapsed ? <p>{t("ui.no_recent_sessions_b2fbba")}</p> : null}</section>
     </nav>

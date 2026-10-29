@@ -16,7 +16,7 @@ export function OnboardingDialog({preferences,project,onSave,onOpenProject,onClo
   useEffect(()=>{if(step===3)detect()},[step])
   const save=async(status:'IN_PROGRESS'|'COMPLETED'|'SKIPPED',next=step)=>{if(busy)return false;setBusy(true);setError(false);try{if(!await onSave({setup:setupUpdate(status,next)}))throw Error('Setup save');setStep(next);if(status!=='IN_PROGRESS')onClose();return true}catch{setError(true);return false}finally{setBusy(false)}}
   if(profileOpen)return <ProfileDialog profile={preferences.profile} onClose={()=>setProfileOpen(false)} onSave={async profile=>{if(!await onSave({profile}))throw Error('Profile save');setProfileOpen(false)}}/>
-  return <NavigationDialog size={step===4?'L':'M'} family="settings" title={t('fc.setupTitle')} onClose={onClose}><section className="setup-flow" aria-busy={busy}>
+  return <NavigationDialog critical size={step===4?'L':'M'} family="settings" title={t('fc.setupTitle')} onClose={onClose}><section className="setup-flow" aria-busy={busy}>
     <ol className="setup-progress" aria-label={t('fc.setupTitle')}>{steps.map((s,i)=><li key={s} aria-current={step===i?'step':undefined}>{i+1}. {t(('fc.'+s) as Parameters<typeof t>[0])}</li>)}</ol>
     <h3 tabIndex={-1} key={step} ref={heading}>{t(('fc.'+steps[step]) as Parameters<typeof t>[0])}</h3>
     {step===0?<><p>{t('fc.setupIntro')}</p><p>{t('fc.saved')}</p></>:null}

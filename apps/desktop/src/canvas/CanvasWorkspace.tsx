@@ -19,6 +19,7 @@ import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import { reconcileConnectionTransition } from './connection-actions.js'
 import './canvas.css'
 import { PathControls } from '../library/PathControls.js'
+import { userMessage } from '../i18n/user-message.js'
 
 function SaveStatus({ flush }: { flush: () => Promise<void> }) {
   useLocale()
@@ -61,7 +62,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
       const mapped = projectCanvas(snapshot)
       const next = new CanvasEditor(document, mapped.nodes, mapped.edges, [...(initialVisual?.selectedNodeIds ?? (initialVisual?.selectedNodeId ? [initialVisual.selectedNodeId] : [])), ...(initialVisual?.selectedFrameIds ?? [])])
       next.selectInspector(initialVisual?.selectedNodeId ?? null); setEditor(next)
-    }).catch((cause: unknown) => { if (!disposed) setError(cause instanceof Error ? cause.message : t("ui.canvas_unavailable_c7e179")) })
+    }).catch((cause: unknown) => { if (!disposed) setError(cause instanceof Error ? userMessage(cause) : t("ui.canvas_unavailable_c7e179")) })
     return () => { disposed = true }
   }, [project.id, initialVisual])
   useEffect(() => {
@@ -91,7 +92,7 @@ export const CanvasWorkspace = memo(function CanvasWorkspace({ project, onComman
   const flush = useCallback(async () => { editor?.flushGesture(); await saver.current?.flush() }, [editor])
   useEffect(() => {
     if (!editor || !window.nodus) return
-    const reload = () => { void Promise.all([window.nodus!.canvasStructure.snapshot(project.id), window.nodus!.canvas.snapshot(project.id)]).then(([document, snapshot]) => { const mapped = projectCanvas(snapshot); editor.adoptPersisted(document, mapped.nodes, mapped.edges) }).catch(cause => editor.store.setState({ error: cause instanceof Error ? cause.message : t("ui.applied_path_could_not_be_displayed_reopen_project_to_recove_0621f6") })) }
+    const reload = () => { void Promise.all([window.nodus!.canvasStructure.snapshot(project.id), window.nodus!.canvas.snapshot(project.id)]).then(([document, snapshot]) => { const mapped = projectCanvas(snapshot); editor.adoptPersisted(document, mapped.nodes, mapped.edges) }).catch(cause => editor.store.setState({ error: cause instanceof Error ? userMessage(cause) : t("ui.applied_path_could_not_be_displayed_reopen_project_to_recove_0621f6") })) }
     window.addEventListener('nodus:canvas-persisted', reload)
     return () => window.removeEventListener('nodus:canvas-persisted', reload)
   }, [editor, project.id])

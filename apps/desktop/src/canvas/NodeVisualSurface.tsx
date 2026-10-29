@@ -36,6 +36,7 @@ import { ConversationResultMessage } from './ConversationResultMessage.js'
 import { ExecuteWithDialog, type ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import { ConversationRunMessage } from './ConversationRunMessage.js'
 import { SendToAgent } from './SendToAgent.js'
+import { userMessage, friendlyText } from '../i18n/user-message.js'
 
 interface NodeDestination { readonly id: string; readonly type: NodusNodeData['nodeType']; readonly title: string }
 interface Props { readonly id: string; readonly data: NodusNodeData; readonly destinations: readonly NodeDestination[]; readonly selected: boolean; readonly status: OperationalStatus; readonly nodeSize?: {width:number;height:number}; readonly variant?: 'node' | 'focus'; readonly conversationNavigation?: ReactNode; readonly conversationControls?: ReactNode }
@@ -78,7 +79,7 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
   const refresh = async () => {
     if (!window.nodus?.terminal) return
     try { setSnapshot(await window.nodus.terminal.snapshot(projectId, id)); setSnapshotError(null) }
-    catch (cause) { setSnapshotError(cause instanceof Error ? cause.message : t("ui.terminal_state_unavailable_31f228")) }
+    catch (cause) { setSnapshotError(cause instanceof Error ? userMessage(cause) : t("ui.terminal_state_unavailable_31f228")) }
   }
   useEffect(() => { void refresh() }, [id, projectId])
   useEffect(() => {
@@ -88,7 +89,7 @@ function TerminalSurface({ id, projectId, active, focus }: { id: string; project
   }, [id, projectId, session?.id, session?.status])
   const perform = async (operation: () => Promise<unknown>) => {
     if (pending) return; setPending(true); setError(null)
-    try { await operation(); await refresh() } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.terminal_action_failed_39ba00")) }
+    try { await operation(); await refresh() } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.terminal_action_failed_39ba00")) }
     finally { setPending(false) }
   }
   if (active !== 'Terminal') return <TruthPanel title={active} text={active === 'Changes' ? t("ui.no_repository_change_is_inferred_from_terminal_output_73bf68") : active === 'Context' ? t("ui.context_is_attached_only_through_an_explicit_handoff_f2d24d") : t("ui.no_execution_profile_is_implied_by_this_shell_session_9ebd01")} />
@@ -132,8 +133,8 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
   const revealedRun = useRef<number | null>(null)
   const history = useRef<HTMLDivElement>(null), composer = useRef<HTMLTextAreaElement>(null), followsBottom = useRef(true), sending = useRef(false)
   const [scrollTail,setScrollTail] = useState(false)
-  const refreshTimeline = async () => { try { const value = await window.nodus!.conversation.timeline(data.projectId,id); setTimeline(value);setAvailableSourceCount(value.availableSourceCount) } catch (cause) {setError(String(cause))} }
-  useEffect(() => { if (!focus) return; let current = true, polling = false; const refresh = async () => { if(polling)return;polling=true; try { const value = await window.nodus!.conversation.timeline(data.projectId,id); if(current){setTimeline(value);setAvailableSourceCount(value.availableSourceCount)} }catch(cause){if(current)setError(String(cause))}finally{polling=false} }; void refresh(); const timer=window.setInterval(()=>void refresh(),1500);return()=>{current=false;window.clearInterval(timer)} },[data.projectId,id,focus])
+  const refreshTimeline = async () => { try { const value = await window.nodus!.conversation.timeline(data.projectId,id); setTimeline(value);setAvailableSourceCount(value.availableSourceCount) } catch (cause) {setError(friendlyText(String(cause)))} }
+  useEffect(() => { if (!focus) return; let current = true, polling = false; const refresh = async () => { if(polling)return;polling=true; try { const value = await window.nodus!.conversation.timeline(data.projectId,id); if(current){setTimeline(value);setAvailableSourceCount(value.availableSourceCount)} }catch(cause){if(current)setError(friendlyText(String(cause)))}finally{polling=false} }; void refresh(); const timer=window.setInterval(()=>void refresh(),1500);return()=>{current=false;window.clearInterval(timer)} },[data.projectId,id,focus])
   const [localResults, setLocalResults] = useState<Awaited<ReturnType<NonNullable<Window['nodus']>['context']['listSources']>>>([])
   const timelineRevision = localResults.map(source=>source.id).join(',')+timeline.sources.map(source=>source.id).join(',')+timeline.runs.map(detail=>detail.run.id+detail.run.status+String(Boolean(detail.result))).join(',')
   useEffect(()=>{const element=history.current;if(element && followsBottom.current)element.scrollTop=element.scrollHeight},[timelineRevision,review])
@@ -185,7 +186,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
     try {
       const handoff = await window.nodus.conversation.capture({ projectId: data.projectId, nodeId: id, providerId: provider.trim(), conversationSessionId: null, destination: { kind: destination.type, id: destination.id }, instruction: instruction.trim(), selectedText: selection })
       setReceipt(handoff.id); setCapturedHandoff(handoff)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.conversation_capture_failed_b53f8f")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.conversation_capture_failed_b53f8f")) }
     finally { setPending(false) }
   }
   if (focus) {
@@ -205,7 +206,7 @@ function ConversationSurface({ id, data, active, destinations, focus }: { id: st
       try {
         await window.nodus!.context.createSource({projectId:data.projectId,type:'CONVERSATION_SELECTION',origin:'conversation',locator:{reference:id+':'+crypto.randomUUID()},metadata:{conversationNodeId:id,provider:'manual',associatedProvider:provider,captureMethod:'LOCAL_USER_MESSAGE',remoteSessionId:null},content:text,selected:false})
         setSelection(current=>current===text ? '' : current);await refreshTimeline();composer.current?.focus({preventScroll:true})
-      }catch(cause){setError(String(cause))}finally{sending.current=false;setPending(false)}
+      }catch(cause){setError(friendlyText(String(cause)))}finally{sending.current=false;setPending(false)}
     }
     const useResult = (source: (typeof localResults)[number]) => {setContextIds(current=>current.includes(source.id)?current:[...current,source.id]);composer.current?.focus({preventScroll:true})}
     const prepared = (handoff: Handoff) => {followsBottom.current=true;setReview({source:{kind:'HANDOFF',id:handoff.id},instruction:handoff.instruction,label:handoff.id.slice(0,8)})}

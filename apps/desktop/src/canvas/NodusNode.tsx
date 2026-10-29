@@ -1,5 +1,5 @@
 import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, useLocale, enumLabel } from '../i18n/i18n.js'
 import { Handle, NodeResizer, Position, type NodeProps } from '@xyflow/react'
 import { memo, useRef } from 'react'
 import { useStore } from 'zustand'
@@ -44,7 +44,7 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
       <header className="canvas-node__header">
         <span className="canvas-node__icon">{setup?<Bot size={16}/>:agent?<ExecutorGlyph executor={agent==='API'?'api':data.configuration['executorId']==='claude'?'claude':'codex'}/>:<NodeTypeIcon type={data.nodeType} />}</span>
         <strong>{nodeDisplayTitle(data)}</strong>
-        <span className="canvas-node__type">{agent?(agent==='API'?'API':locale==='pt-BR'?'Agente':'Agent'):data.nodeType.toLowerCase()}</span>
+        <span className="canvas-node__type">{agent?(agent==='API'?'API':locale==='pt-BR'?'Agente':'Agent'):enumLabel(data.nodeType)}</span>
       </header>
       <NodeVisualSurface nodeSize={{width:props.width ?? 0,height:props.height ?? 0}} data={data} destinations={destinations} id={id} selected={selected} status={status} />
       <footer>

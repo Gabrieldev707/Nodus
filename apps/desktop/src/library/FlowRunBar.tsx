@@ -1,0 +1,143 @@
+import { useCallback, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { Check, ChevronDown, ChevronUp, CircleDashed, CirclePause, Loader2, Play, RotateCcw, SkipForward, UserRound } from 'lucide-react'
+import { Button } from '../appearance/Button.js'
+import { getLocale, productLabel, t, useLocale } from '../i18n/i18n.js'
+import { userMessage } from '../i18n/user-message.js'
+import { useEditor } from '../canvas/EditorContext.js'
+import { getCanvasFlow } from '../canvas/canvas-flow.js'
+
+type Library = NonNullable<Window['nodus']>['library']
+type FlowState = Awaited<ReturnType<Library['flowState']>>
+type Step = FlowState['steps'][number]
+
+const icons = { PENDING: CircleDashed, NEEDS_INPUT: UserRound, WAITING_APPROVAL: CirclePause, RUNNING: Loader2, DONE: Check, SKIPPED: SkipForward } as const
+// Bracketed paste keeps a multi-line task in one prompt instead of submitting it line by line.
+const paste = (text: string) => `\u001b[200~${text}\u001b[201~`
+// Terminal escape sequences (CSI and OSC) are stripped before looking for the CLI prompt.
+const csi = new RegExp(String.raw`\u001b\[[0-9;?]*[ -/]*[@-~]`, 'gu'), osc = new RegExp(String.raw`\u001b\][^\u0007]*\u0007`, 'gu')
+const plain = (text: string) => text.replace(csi, '').replace(osc, '')
+
+/**
+ * Waits until the CLI shows its prompt. Input typed while it boots is lost. A folder-trust question
+ * is left for the user to answer; dismissible banners are closed with Esc.
+ */
+async function agentPrompt(projectId: string, sessionId: string, onTrust: () => void): Promise<'READY' | 'LOGIN' | 'TIMEOUT'> {
+  const api = window.nodus!, subscription = { projectId, nodeId: null, sessionId, subscriptionId: crypto.randomUUID() }
+  let seen = '', dismissed = false, asked = false
+  return new Promise(resolve => {
+    const finish = (value: 'READY' | 'LOGIN' | 'TIMEOUT') => { clearTimeout(timer); unsubscribe(); void api.terminal.detach(subscription).catch(() => undefined); resolve(value) }
+    const unsubscribe = api.terminal.onOutput((event: { sessionId?: string; subscriptionId?: string; data?: string }) => {
+      if (event.sessionId !== sessionId || event.subscriptionId !== subscription.subscriptionId) return
+      seen = (seen + plain(event.data ?? '')).slice(-4000)
+      // The user answers the folder-trust question; the task is sent once the prompt appears after it.
+      if (!asked && /Trust this folder|Do you trust/iu.test(seen)) { asked = true; seen = ''; clearTimeout(timer); timer = setTimeout(() => finish('TIMEOUT'), 300_000); onTrust(); return }
+      if (/Select login method|Sign in with|Not logged in|Please run \/login/iu.test(seen)) return finish('LOGIN')
+      if (!dismissed && /esc to dismiss/iu.test(seen)) { dismissed = true; void api.terminal.write({ projectId, nodeId: null, sessionId, data: '\u001b' }) }
+      if (/Ask Codex|\? for shortcuts|context left|bypass permissions|auto mode/iu.test(seen)) setTimeout(() => finish('READY'), 400)
+    })
+    let timer = setTimeout(() => finish('TIMEOUT'), 30_000)
+    void api.terminal.attach(subscription).catch(() => finish('TIMEOUT'))
+  })
+}
+
+/** n8n-style run bar for a Library flow: run, see each step, approve the agent, record what it delivered. */
+export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: string }) {
+  useLocale()
+  const editor = useEditor()
+  const [state, setState] = useState<FlowState | null>(null)
+  const [pending, setPending] = useState(false), [error, setError] = useState<string | null>(null), [notice, setNotice] = useState<string | null>(null)
+  const [result, setResult] = useState(''), [collapsed, setCollapsed] = useState(false)
+  const [left, setLeft] = useState<number | null>(null), [host, setHost] = useState<Element | null>(null)
+  // Docked over the Canvas' lower-left corner, clear of the node dock, the Inspector and the top controls.
+  useEffect(() => {
+    const place = () => { const canvas = document.querySelector('.navigation-canvas'); setHost(canvas); setLeft(canvas ? canvas.getBoundingClientRect().left + 56 : null) }
+    place(); window.addEventListener('resize', place)
+    const observer = new ResizeObserver(place); for (const element of [document.querySelector('.navigation-sidebar'), document.querySelector('.navigation-canvas')]) if (element) observer.observe(element)
+    return () => { window.removeEventListener('resize', place); observer.disconnect() }
+  }, [])
+  const library = window.nodus!.library
+  useEffect(() => { let active = true; void library.flowState(projectId, pathId).then(value => { if (active) setState(value) }, () => undefined); return () => { active = false } }, [projectId, pathId, library])
+  const act = async (action: () => Promise<FlowState | void>) => {
+    if (pending) return; setPending(true); setError(null); setNotice(null)
+    try { const value = await action(); if (value) setState(value) } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t('errors.generic')) } finally { setPending(false) }
+  }
+  const frame = useCallback((nodeId: string) => { void getCanvasFlow(editor)?.fitView({ nodes: [{ id: nodeId }], padding: .4, maxZoom: .7, duration: 200 }) }, [editor])
+  if (!state || left === null || !host) return null
+  const steps = state.steps, done = steps.filter(step => step.status === 'DONE' || step.status === 'SKIPPED').length
+  const next = steps.find(step => step.status === 'RUNNING' || step.status === 'WAITING_APPROVAL' || step.status === 'NEEDS_INPUT')
+  const configured = (step: Step) => {
+    const data = editor.store.getState().nodes.find(node => node.id === step.nodeId)?.data
+    return Boolean(data && 'configuration' in data && typeof data.configuration['agentSessionId'] === 'string')
+  }
+
+  const approve = (step: Step) => act(async () => {
+    const approved = await library.flowApprove(projectId, pathId, step.nodeId, getLocale() === 'pt-BR' ? 'pt-BR' : 'en')
+    if (approved.agentSessionId) {
+      const agentId = approved.agentSessionId
+      // An already-open CLI sits idle at its prompt and prints nothing new, so there is nothing to wait for.
+      const alreadyOpen = Boolean((await window.nodus!.execution.agentTerminal(projectId, agentId).catch(() => null))?.sessionId)
+      let settled = false
+      const opening = window.nodus!.execution.startAgentTerminal(projectId, agentId).finally(() => { settled = true })
+      // "Approve and send" is the user's explicit consent to open this exact agent: grant that one request, once, no lasting rule.
+      for (let attempt = 0; attempt < 40 && !settled; attempt++) {
+        const request = (await window.nodus!.permissions.snapshot(projectId)).pending.find(item => item.resource === `agent-terminal:${agentId}`)
+        if (request) { await window.nodus!.permissions.resolve({ requestId: request.id, decision: 'ALLOW', persistScope: null }); break }
+        await new Promise(resolve => setTimeout(resolve, 150))
+      }
+      const sessionId = await opening
+      window.dispatchEvent(new CustomEvent('nodus:agent-terminal-opened', { detail: { agentId, sessionId } }))
+      const prompt = alreadyOpen ? 'READY' : await agentPrompt(projectId, sessionId, () => setNotice(t('flow.trust')))
+      if (prompt !== 'READY') {
+        // Never type into a CLI that is not at its prompt: a login menu or a trust question would receive the task.
+        await navigator.clipboard.writeText(approved.task).catch(() => undefined)
+        setNotice(t(prompt === 'LOGIN' ? 'flow.login' : 'flow.notReady'))
+      } else {
+        await window.nodus!.terminal.write({ projectId, nodeId: null, sessionId, data: paste(approved.task) })
+        await new Promise(resolve => setTimeout(resolve, 300))
+        await window.nodus!.terminal.write({ projectId, nodeId: null, sessionId, data: '\r' })
+        setNotice(t('flow.sent'))
+      }
+    } else {
+      await navigator.clipboard.writeText(approved.task).catch(() => undefined)
+      setNotice(t('flow.copied'))
+    }
+    frame(step.nodeId)
+    return library.flowState(projectId, pathId)
+  })
+
+  return createPortal(<section className="flow-run flow-run--docked" style={{ left }} data-collapsed={collapsed} aria-label={t('flow.title')}>
+    <header>
+      <strong>{t('flow.progress', { done, total: steps.length })}</strong>
+      <Button variant="primary" type="button" disabled={pending} onClick={() => void act(() => library.flowRun(projectId, pathId))}><Play size={14} aria-hidden="true" />{state.startedAt ? t('flow.runAgain') : t('flow.run')}</Button>
+      {state.startedAt && !collapsed ? <Button variant="ghost" type="button" disabled={pending} onClick={() => void act(() => library.flowReset(projectId, pathId))}><RotateCcw size={14} aria-hidden="true" />{t('flow.reset')}</Button> : null}
+      <Button variant="icon" type="button" aria-expanded={!collapsed} aria-label={collapsed ? t('flow.expand') : t('flow.collapse')} onClick={() => setCollapsed(value => !value)}>{collapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</Button>
+    </header>
+    {collapsed ? null : <>
+    <ol className="flow-run__steps">
+      {steps.map((step, index) => { const Icon = icons[step.status]; return <li key={step.nodeId} data-status={step.status}>
+        <button type="button" onClick={() => frame(step.nodeId)} title={`${index + 1}. ${productLabel(step.title)} · ${t(`flow.status.${step.status}`)}`}>
+          <Icon size={13} aria-hidden="true" /><span>{index + 1}. {productLabel(step.title)}</span>
+        </button>
+      </li> })}
+    </ol>
+    {next ? <div className="flow-run__next" role="status">
+      <p><strong>{productLabel(next.title)}</strong> · {t(`flow.status.${next.status}`)}</p>
+      {next.status === 'NEEDS_INPUT' ? <p>{next.mode === 'MANUAL' ? t('flow.needsManual') : t('flow.needsInput')}</p> : null}
+      {next.status === 'WAITING_APPROVAL' ? <p>{configured(next) ? t('flow.approveHint', { count: next.inputs.length }) : t('flow.configureAgent')}</p> : null}
+      {next.status === 'RUNNING' || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <>
+        <p>{t('flow.resultHint')}</p>
+        <textarea aria-label={t('flow.result')} value={result} onChange={event => setResult(event.target.value)} placeholder={t('flow.resultPlaceholder')} />
+      </> : null}
+      <div className="flow-run__actions">
+        {next.status === 'WAITING_APPROVAL' && configured(next) ? <Button variant="primary" type="button" disabled={pending} onClick={() => void approve(next)}>{t('flow.approve')}</Button> : null}
+        {next.status === 'RUNNING' || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <Button variant="primary" type="button" disabled={pending || !result.trim()} onClick={() => void act(async () => { const value = await library.flowComplete(projectId, pathId, next.nodeId, result); setResult(''); return value })}>{t('flow.complete')}</Button> : null}
+        <Button variant="secondary" type="button" onClick={() => frame(next.nodeId)}>{t('flow.goTo')}</Button>
+        <Button variant="ghost" type="button" disabled={pending} onClick={() => void act(() => library.flowSkip(projectId, pathId, next.nodeId))}>{t('flow.skip')}</Button>
+      </div>
+    </div> : state.startedAt && done === steps.length ? <p className="flow-run__done" role="status">{t('flow.finished')}</p> : null}
+    </>}
+    {notice ? <p role="status" className="flow-run__notice">{notice}</p> : null}
+    {error ? <p role="alert">{error}</p> : null}
+  </section>, host)
+}

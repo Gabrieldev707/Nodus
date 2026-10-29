@@ -2,7 +2,7 @@ import { InspectorSession } from './InspectorSession.js'
 import { IdentityGlyph } from '../appearance/IdentityLabel.js'
 import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
 import { Button } from '../appearance/Button.js'
-import { t, useLocale, productLabel } from '../i18n/i18n.js'
+import { t, useLocale, productLabel, enumLabel } from '../i18n/i18n.js'
 import { Pin, X } from 'lucide-react'
 import type { Connection } from '@nodus/domain'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -115,7 +115,7 @@ export function CanvasInspector({ projectId, onClose, flush, onExecute, visible 
     <div className="canvas-inspector__body" key={`${projectId}:${id}:${multi ? "selection" : nodeType ?? "connection"}`} data-inspector-node-id={id}>
       {multi ? <>
         <p className="inspector-hint">{editable ? t("ui.arrange_the_selected_visual_items_1e8afe") : t("ui.switch_to_edit_mode_to_arrange_this_selection_8f61c3")}</p>
-        <section className="inspector-section"><h3>{t("ui.align_b1b1b4")}</h3><div className="inspector-command-grid">{['left', 'center', 'right', 'top', 'middle', 'bottom'].map(value => <Button variant="secondary" type="button" key={value} disabled={!editable} onClick={() => editor.runCommand(`canvas.align.${value}`)}>{t("ui.align_value_4015b3", { value0: value })}</Button>)}</div></section>
+        <section className="inspector-section"><h3>{t("ui.align_b1b1b4")}</h3><div className="inspector-command-grid">{['left', 'center', 'right', 'top', 'middle', 'bottom'].map(value => <Button variant="secondary" type="button" key={value} disabled={!editable} onClick={() => editor.runCommand(`canvas.align.${value}`)}>{t("ui.align_value_4015b3", { value0: enumLabel(value) })}</Button>)}</div></section>
         <section className="inspector-section"><h3>{t("ui.distribute_b0585a")}</h3><div className="inspector-command-grid">{['horizontal', 'vertical'].map(value => <Button variant="secondary" type="button" key={value} disabled={!editable || ids.length < 3} onClick={() => editor.runCommand(`canvas.distribute.${value}`)}>{t("ui.distribute_value_519cc4", { value0: value })}</Button>)}</div></section>
         <Button variant="secondary" type="button" disabled={!editable || editor.structure.frames.some(frame => ids.includes(frame.id))} onClick={() => editor.runCommand('canvas.frame')}>{t("ui.group_selection_in_frame_a8a056")}</Button>
         <Button variant="destructive" actionIcon="remove" type="button" disabled={!editable || !editor.structure.nodes.some(item => ids.includes(item.id) && item.frameId)} onClick={() => editor.runCommand('canvas.detach')}>{t("ui.remove_from_frame_e2bd8f")}</Button>

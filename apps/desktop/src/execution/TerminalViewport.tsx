@@ -16,7 +16,7 @@ export function TerminalViewport({ projectId, nodeId, sessionId, live, readSnaps
     let disposed = false, attached = false, ready = false, cursor = 0, frame = 0
     let cleanup = () => {}
     const buffered: Output[] = [], api = window.nodus!, scope = { projectId, nodeId, sessionId }, subscription = { ...scope, subscriptionId: crypto.randomUUID() }
-    const fail = (error: unknown) => { if (!disposed) latest.current.onError(error instanceof Error ? error.message : String(error)) }
+    const fail = (error: unknown) => { if (!disposed) latest.current.onError(error instanceof Error ? userMessage(error) : String(error)) }
     const consume = (event: Output) => { if (event.sequence <= cursor) return; cursor = event.sequence; instance.current?.write(event.data) }
     const unsubscribe = api.terminal.onOutput(event => { if (disposed || event.sessionId !== sessionId || event.subscriptionId !== subscription.subscriptionId) return; if (ready) consume(event); else buffered.push(event) })
     void (async () => {
@@ -59,3 +59,5 @@ export function TerminalViewport({ projectId, nodeId, sessionId, live, readSnaps
   }, [projectId, nodeId, sessionId])
   return <div className="terminal-viewport nodrag nopan nowheel" data-canvas-keyboard-owner aria-label={label} ref={host} onKeyDown={event => event.stopPropagation()} onPointerDown={event => { event.stopPropagation(); instance.current?.focus() }} />
 }
+
+import { userMessage } from '../i18n/user-message.js'

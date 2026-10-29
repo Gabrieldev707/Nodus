@@ -17,9 +17,11 @@ const providers = [
 ] as const
 const deferred = [{ id: 'mcp', name: 'MCP do Nodus' }, { id: 'drive', name: 'Google Drive' }, { id: 'calendar', name: 'Google Calendar' }, { id: 'mail', name: 'Gmail' }, { id: 'notion', name: 'Notion' }]
 
-export function ConnectionsView({ onCanvas, onPermissions, onGitHub, setupMode = false, onConversation, currentProjectId = null }: {
+export function ConnectionsView({ onCanvas, onPermissions, onGitHub, setupMode = false, onConversation, onOpenProject, currentProjectId = null }: {
   onCanvas: () => void; onPermissions: () => void; onGitHub: () => void
   onConversation?: ((provider: NativeProvider) => void | Promise<void>) | undefined
+  /** Offered when no project is open: AI access lives in a project conversation. */
+  onOpenProject?: (() => void | Promise<void>) | undefined
   setupMode?: boolean; currentProjectId?: string | null
 }) {
   const pt = useLocale() === 'pt-BR', text = (br: string, en: string) => pt ? br : en
@@ -47,6 +49,7 @@ export function ConnectionsView({ onCanvas, onPermissions, onGitHub, setupMode =
     if (id === 'chatgpt' && current?.account?.state === 'CONNECTED') return text('Conta conectada', 'Account connected')
     if (config?.qualification === 'RESPONSE_OBSERVED') return text('Resposta API recebida', 'API response received')
     if (config?.credentialConfigured) return text('API configurada', 'API configured')
+    if (!currentProjectId) return text('Abra um projeto para conectar', 'Open a project to connect')
     return current ? text('Configuração necessária', 'Setup needed') : text('Verificar na conversa', 'Check in conversation')
   }
   const open = async (provider: NativeProvider) => {
@@ -59,8 +62,8 @@ export function ConnectionsView({ onCanvas, onPermissions, onGitHub, setupMode =
     <section className="connections-section" aria-labelledby="connections-ai-title"><header><h3 id="connections-ai-title">{text('Inteligência artificial', 'Artificial intelligence')}</h3><p>{text('Escolha o serviço e configure o acesso na conversa do projeto.', 'Choose a service and configure access in the project conversation.')}</p></header>
       <div className="connections-split"><nav className="connections-provider-list" aria-label={text('Serviços de IA', 'AI services')}>{providers.map(provider => <button type="button" key={provider.id} className="connections-provider-row" aria-pressed={selected === provider.id} onClick={() => setSelected(provider.id)}><ProviderGlyph provider={provider.id}/><span><strong>{provider.name}</strong><small>{status(provider.id)}</small></span><ChevronRight size={15}/></button>)}</nav>
         <div className="connections-provider-detail"><header><ProviderGlyph provider={selected}/><h4>{selectedProvider.name}</h4></header><p>{selected === 'chatgpt' ? text('Converse dentro do Nodus com sua conta ChatGPT ou com uma chave de API da OpenAI.', 'Chat inside Nodus with your ChatGPT account or an OpenAI API key.') : text(`Converse dentro do Nodus com a API ${selected === 'claude' ? 'Anthropic' : 'Gemini'}. O acesso da assinatura pelo modo WEB depende da compatibilidade do serviço.`, `Chat inside Nodus with the ${selected === 'claude' ? 'Anthropic' : 'Gemini'} API. Subscription access through WEB mode depends on service compatibility.`)}</p>
-          <p className="connections-observed" role="status">{status(selected)}</p>{!setupMode ? <div className="connections-provider-actions">{selected === 'chatgpt' ? <Button variant="primary" disabled={!onConversation || pending} onClick={() => void open('CHATGPT')}>{text('Abrir ChatGPT', 'Open ChatGPT')}<ArrowRight size={15}/></Button> : null}<Button variant={selected === 'chatgpt' ? 'secondary' : 'primary'} disabled={!onConversation || pending} onClick={() => void open(selectedProvider.api)}>{text('Configurar API', 'Configure API')}<ArrowRight size={15}/></Button></div> : null}
-          {!setupMode && !onConversation ? <small>{text('Abra um projeto para configurar o acesso.', 'Open a project to configure access.')}</small> : null}<small>{text('As credenciais e o histórico de cada serviço ficam separados. O uso segue os limites do provedor.', 'Credentials and history stay separate for each service. Usage follows provider limits.')}</small>
+          <p className="connections-observed" role="status">{status(selected)}</p>{!setupMode && !onConversation ? <div className="connections-provider-actions connections-needs-project"><p>{text('A conta e a chave de API ficam na conversa de um projeto. Abra a pasta de um projeto para conectar.', 'Your account and API key live in a project conversation. Open a project folder to connect.')}</p>{onOpenProject ? <Button variant="primary" onClick={() => void onOpenProject()}>{text('Abrir pasta do projeto', 'Open project folder')}<ArrowRight size={15}/></Button> : null}</div> : null}{!setupMode && onConversation ? <div className="connections-provider-actions">{selected === 'chatgpt' ? <Button variant="primary" disabled={!onConversation || pending} onClick={() => void open('CHATGPT')}>{text('Abrir ChatGPT', 'Open ChatGPT')}<ArrowRight size={15}/></Button> : null}<Button variant={selected === 'chatgpt' ? 'secondary' : 'primary'} disabled={!onConversation || pending} onClick={() => void open(selectedProvider.api)}>{text('Configurar API', 'Configure API')}<ArrowRight size={15}/></Button></div> : null}
+          <small>{text('As credenciais e o histórico de cada serviço ficam separados. O uso segue os limites do provedor.', 'Credentials and history stay separate for each service. Usage follows provider limits.')}</small>
         </div>
       </div>{failure ? <p role="alert">{failure}</p> : null}
     </section>

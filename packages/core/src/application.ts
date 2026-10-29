@@ -1,3 +1,4 @@
+import { FlowRunService } from './flow-run-service.js'
 import type { Run } from '@nodus/domain'
 import { InteractiveAgentTerminals } from './interactive-agent-terminals.js'
 import {NativeConversationService,type ConversationApiPort} from './native-conversation-service.js'
@@ -70,6 +71,7 @@ import {
   FileSelectionRepository,
   HandoffRepository,
   migrate,
+  migrationIds,
   openNodusDatabase,
   NodeRepository,
   NoteRepository,
@@ -105,6 +107,7 @@ import {
 
 import { attachActivityProjector } from './activity-projector.js'
 import { EnvironmentService } from './environment-service.js'
+import { ProfileBackupService } from './profile-backup.js'
 import { createCoreRuntime } from './runtime.js'
 
 export interface CoreApplicationOptions {
@@ -116,6 +119,8 @@ export interface CoreApplicationOptions {
     readonly logRoot?: string
   }
   readonly artifactsRoot?: string
+  /** Product version recorded in profile backups. */
+  readonly appVersion?: string
   /** Legacy native host port retained for Gate 3/4 compatibility; delivery is invoked only by NotificationService. */
   readonly notifications?: Readonly<{ notify(input: Readonly<{ title: string; body: string; projectId: string; runId: string | null }>): void | Promise<void> }>
   readonly notificationPresentation?: NotificationPresentationPort
@@ -1076,9 +1081,11 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
 
   const library = new LibraryService({ store: repositories.library, documents: repositories.canvasDocuments, canvas: canvasStructure, nodes: repositories.nodes, notes: repositories.notes, connections: repositories.connections, projects: repositories.projects, clock, listSources: projectId => [...sources.list(projectId)], saveNote: input => contextSurfaces.saveNote(input) })
+  const flows = new FlowRunService({ store: repositories.library, nodes: repositories.nodes, connections: repositories.connections, notes: repositories.notes, diagrams: repositories.diagrams, selections: repositories.fileSelections, conversations: repositories.nativeConversations, clock })
   return {
     nativeConversations,
     library,
+    flows,
     agentSessions,
     runtime,
     database,
@@ -1110,6 +1117,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     permissionService,
     recoveryService,
     projectBundleService,
+    profileBackup: new ProfileBackupService({ profileRoot: dirname(options.databasePath), sqlite: database.sqlite, appVersion: options.appVersion ?? 'development', knownMigrations: migrationIds, clock }),
     terminalActions,
     browserActions,
     execution,

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { researchFindingSchema, type Source } from '@nodus/domain'
 import type { z } from 'zod'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
+import { userMessage } from '../i18n/user-message.js'
 type Finding = z.infer<typeof researchFindingSchema>
 const emptyFinding = (): Finding => ({ id: crypto.randomUUID(), kind: 'FINDING', statement: '', sourceIds: [], evidence: 'OBSERVED' })
 
@@ -21,7 +22,7 @@ export function ResearchFindings({ projectId, sources, onClose }: { projectId: s
   const save = async () => {
     if (guard.current || !ready) return; guard.current = true; setPending(true); setError(null)
     try { await window.nodus!.library.recordResearch({ projectId, nodeId, report: { title, findings }, expectedVersion: version }); onClose() }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.research_report_is_invalid_0b22c6")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.research_report_is_invalid_0b22c6")) }
     finally { guard.current = false; setPending(false) }
   }
   return <NavigationDialog size="L" family="source" title={t("ui.research_findings_2ba7ac")} onClose={() => { if (!pending) onClose() }}><p>{t("ui.record_evidence_questions_and_recommendations_from_explicit__555f6b")}</p><div className="builder-fields"><label>{t("ui.title_7e8cd2")}<input placeholder={t('placeholder.ResearchFindings_27_0')} value={title} onChange={event => setTitle(event.target.value)} maxLength={200} /></label><label>{t("ui.destination_note_22a758")}<select aria-label={t("ui.research_destination_note_739cd1")} value={nodeId} disabled={pending} onChange={event => setNodeId(event.target.value)}>{nodes.map(node => <option key={node.id} value={node.id}>{node.title}</option>)}</select></label>{!nodes.length ? <p>{t("ui.add_a_note_on_canvas_first_be6688")}</p> : null}

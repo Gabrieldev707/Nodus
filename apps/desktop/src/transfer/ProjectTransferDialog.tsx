@@ -6,6 +6,7 @@ import { Archive, Download, Upload } from 'lucide-react'
 
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 import { PermissionRequests } from '../permissions/PermissionCenter.js'
+import { userMessage } from '../i18n/user-message.js'
 
 type Preview = { readonly projectName: string; readonly manifest: ProjectBundleV1['manifest']; readonly relinkRequired: number }
 
@@ -19,10 +20,10 @@ export function ProjectTransferDialog({ project, onImported, onClose }: { projec
   useLocale()
 
   const [manifest, setManifest] = useState<ProjectBundleV1['manifest'] | null>(null); const [candidate, setCandidate] = useState<{ path: string; preview: Preview } | null>(null); const [busy, setBusy] = useState<'export' | 'preview' | 'import' | null>(null); const [waiting, setWaiting] = useState(false); const [message, setMessage] = useState<string | null>(null); const [error, setError] = useState<string | null>(null)
-  useEffect(() => { void window.nodus?.bundle.summary(project.id).then(setManifest).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.bundle_summary_unavailable_d59ff4"))) }, [project.id])
+  useEffect(() => { void window.nodus?.bundle.summary(project.id).then(setManifest).catch(cause => setError(cause instanceof Error ? userMessage(cause) : t("ui.bundle_summary_unavailable_d59ff4"))) }, [project.id])
   const run = async <Value,>(kind: 'export' | 'preview' | 'import', action: () => Promise<Value>, complete: (value: Value) => void | Promise<void>) => {
     setBusy(kind); setWaiting(false); setError(null); const timer = window.setTimeout(() => setWaiting(true), 250)
-    try { await complete(await action()) } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.transfer_failed_safely_39f03f")) } finally { window.clearTimeout(timer); setWaiting(false); setBusy(null) }
+    try { await complete(await action()) } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.transfer_failed_safely_39f03f")) } finally { window.clearTimeout(timer); setWaiting(false); setBusy(null) }
   }
   return <NavigationDialog size="M" family="settings" title={t("ui.project_transfer_cfb2c1")} onClose={onClose}>
     <p className="bundle-intro"><Archive />{t("ui.versioned_nodus_bundle_it_restores_authorized_project_data_o_9b61b4")}</p>

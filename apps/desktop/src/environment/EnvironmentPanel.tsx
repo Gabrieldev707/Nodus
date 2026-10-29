@@ -7,6 +7,7 @@ import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 import { tabKeyIndex } from '../accessibility/keyboard.js'
 import { StatusLabel } from '../appearance/StatusLabel.js'
+import { userMessage } from '../i18n/user-message.js'
 
 
 type Tab = 'overview' | 'processes' | 'activity'
@@ -44,25 +45,25 @@ export function EnvironmentPanel({ projectId, initialTab, highlightActivityId, o
   const [pending, setPending] = useState<string | null>(null); const [log, setLog] = useState<ManagedProcessLog | null>(null)
   const refresh = useCallback(async () => {
     try { if (!window.nodus) throw new Error('Local Environment service unavailable'); setSnapshot(await window.nodus.environment.snapshot(projectId)); setError(null) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.environment_unavailable_2ccc3d")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.environment_unavailable_2ccc3d")) }
   }, [projectId])
   useEffect(() => { void refresh() }, [refresh])
   useEffect(() => {
     if (initialTab !== 'activity' || !window.nodus) return
     let active = true
-    void window.nodus.environment.activity(projectId).then(items => { if (active) setInitialActivity(items) }).catch(cause => { if (active) setError(cause instanceof Error ? cause.message : t("ui.activity_unavailable_4a902e")) })
+    void window.nodus.environment.activity(projectId).then(items => { if (active) setInitialActivity(items) }).catch(cause => { if (active) setError(cause instanceof Error ? userMessage(cause) : t("ui.activity_unavailable_4a902e")) })
     return () => { active = false }
   }, [initialTab, projectId])
   const action = async (name: 'interrupt' | 'stop', process: ManagedProcessInfo) => {
     setPending(process.sessionId); setError(null)
     try { await window.nodus!.environment[name](projectId, process.sessionId); await refresh() }
-    catch (cause) { setError(cause instanceof Error ? cause.message : `Could not ${name} the managed process`) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : `Could not ${name} the managed process`) }
     finally { setPending(null) }
   }
   const readLog = async (process: ManagedProcessInfo) => {
     setPending(process.sessionId); setError(null)
     try { setLog(await window.nodus!.environment.log(projectId, process.sessionId)) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.log_unavailable_adee0f")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.log_unavailable_adee0f")) }
     finally { setPending(null) }
   }
   const activitySource = snapshot?.activity ?? initialActivity

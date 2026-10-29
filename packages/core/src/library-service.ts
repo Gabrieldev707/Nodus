@@ -96,7 +96,7 @@ export class LibraryService {
         const position = layout.get(node.key)!, id = ids.get(node.key)!
         const size = recipeNodeSize(recipe)
         this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance, ...(assessBlueprint(draft.blueprint).missingMedia.length ? { mediaPreparationOnly: true } : {}), ...(recipe.id==='execution'?{canvasAgentSetup:true}:{}) }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
-        if (recipe.primitive === 'NOTE') this.d.notes.insert({ id: randomUUID(), projectId, nodeId: id, markdown: `# ${node.title}\n\n${recipe.guidance}\n\nGoal: ${draft.answers.idea}\nRegion: ${draft.answers.region || 'Unspecified'}\n`, version: 1, createdAt: now, updatedAt: now })
+        if (recipe.primitive === 'NOTE') this.d.notes.insert({ id: randomUUID(), projectId, nodeId: id, markdown: noteMarkdown(node, recipe.guidance, draft.answers), version: 1, createdAt: now, updatedAt: now })
         return { id, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, frameId: null }
       })
       const connectionIds = draft.blueprint.connections.map(edge => {
@@ -134,4 +134,13 @@ export class LibraryService {
     const connections = this.d.connections.listByProject(projectId).filter(edge => keys.has(edge.sourceNodeId) && keys.has(edge.targetNodeId)).map(edge => ({ source: keys.get(edge.sourceNodeId)!, target: keys.get(edge.targetNodeId)!, semantic: edge.contextPolicy['semantic'] ?? 'CONTEXT' }))
     return this.saveDefinition(blueprintSchema.parse({ id: `user_${randomUUID().replaceAll('-', '')}`, version: 1, name, description: `Saved composition from ${path.name}; private content and execution state are excluded.`, category: 'My Library', tags: [], builtIn: false, color: path.color, nodes, connections, requiredCapabilities: [], optionalCapabilities: [] }))
   }
+}
+
+/** Seeds a Note from the localized step template, or the generic guidance; never invents facts. */
+function noteMarkdown(node: { readonly title: string; readonly template?: Record<'en' | 'pt-BR', string> | undefined }, guidance: string, answers: { readonly idea: string; readonly region: string; readonly locale?: 'en' | 'pt-BR' | undefined }): string {
+  const pt = answers.locale === 'pt-BR'
+  const idea = answers.idea.trim() || (pt ? '_(descreva o contexto aqui)_' : '_(describe the context here)_')
+  if (node.template) return (pt ? node.template['pt-BR'] : node.template.en).replaceAll('{{idea}}', idea)
+  const region = answers.region.trim() ? `${pt ? 'Região' : 'Region'}: ${answers.region.trim()}\n` : ''
+  return `# ${node.title}\n\n${guidance}\n\n${pt ? 'Objetivo' : 'Goal'}: ${answers.idea}\n${region}`
 }

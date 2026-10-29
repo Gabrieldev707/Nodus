@@ -87,6 +87,12 @@ const library = Object.freeze({
   savePath: (projectId: string, pathId: string, name: string) => ipcRenderer.invoke('nodus:library:savePath', { projectId, pathId, name }),
   discardDraft: (projectId: string, draftId: string) => ipcRenderer.invoke('nodus:library:discardDraft', { projectId, draftId }),
   recordResearch: (input: unknown) => ipcRenderer.invoke('nodus:library:recordResearch', input),
+  flowState: (projectId: string, pathId: string) => ipcRenderer.invoke('nodus:library:flowState', { projectId, pathId }),
+  flowRun: (projectId: string, pathId: string) => ipcRenderer.invoke('nodus:library:flowRun', { projectId, pathId }),
+  flowApprove: (projectId: string, pathId: string, nodeId: string, locale: 'en' | 'pt-BR') => ipcRenderer.invoke('nodus:library:flowApprove', { projectId, pathId, nodeId, locale }),
+  flowComplete: (projectId: string, pathId: string, nodeId: string, output: string) => ipcRenderer.invoke('nodus:library:flowComplete', { projectId, pathId, nodeId, output }),
+  flowSkip: (projectId: string, pathId: string, nodeId: string) => ipcRenderer.invoke('nodus:library:flowSkip', { projectId, pathId, nodeId }),
+  flowReset: (projectId: string, pathId: string) => ipcRenderer.invoke('nodus:library:flowReset', { projectId, pathId }),
 })
 const conversation = Object.freeze({ timeline: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:conversation:timeline', { projectId, nodeId }), capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
   propose: (input: unknown) => ipcRenderer.invoke('nodus:conversation:propose', input),
@@ -224,6 +230,14 @@ const bundle = Object.freeze({
   previewImport: (authorityProjectId: string) => ipcRenderer.invoke('nodus:bundle:preview-import', { projectId: authorityProjectId }),
   importProject: (authorityProjectId: string, sourcePath: string) => ipcRenderer.invoke('nodus:bundle:import', { authorityProjectId, sourcePath }),
 })
+const backup = Object.freeze({
+  state: () => ipcRenderer.invoke('nodus:backup:state'),
+  create: () => ipcRenderer.invoke('nodus:backup:create'),
+  previewRestore: () => ipcRenderer.invoke('nodus:backup:preview-restore'),
+  scheduleRestore: () => ipcRenderer.invoke('nodus:backup:schedule-restore'),
+  cancelRestore: () => ipcRenderer.invoke('nodus:backup:cancel-restore'),
+  restart: () => ipcRenderer.invoke('nodus:backup:restart'),
+})
 const github = Object.freeze({
   open: (input: unknown) => ipcRenderer.invoke('nodus:github:open', input),
   status: () => ipcRenderer.invoke('nodus:github:status'), connect: () => ipcRenderer.invoke('nodus:github:connect'), cancel: () => ipcRenderer.invoke('nodus:github:cancel'), disconnect: () => ipcRenderer.invoke('nodus:github:disconnect'), refresh: () => ipcRenderer.invoke('nodus:github:refresh'),
@@ -240,4 +254,4 @@ const mcp = Object.freeze({
   return()=>{pending.clear();ipcRenderer.removeListener('nodus:mcp:mutation-prepare',begin);ipcRenderer.removeListener('nodus:mcp:mutation-finish',end);ipcRenderer.removeListener('nodus:mcp:project-changed',changed);release(null)}
  }
 })
-contextBridge.exposeInMainWorld('nodus', Object.freeze({ mcp, frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))
+contextBridge.exposeInMainWorld('nodus', Object.freeze({ mcp, frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, backup, appearance, navigation }))

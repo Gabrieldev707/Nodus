@@ -4,6 +4,7 @@ import { t, useLocale } from '../i18n/i18n.js'
 import { useEffect, useState } from 'react'
 import type { NotificationPreferences, NotificationSnapshot } from '@nodus/domain'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
+import { userMessage } from '../i18n/user-message.js'
 
 const categoryLabels: Readonly<Record<keyof NotificationPreferences['categories'], string>> = {
   runCompleted: 'Run completed', runFailed: 'Run failed or interrupted', waitingActionRequired: 'Waiting / action required',
@@ -44,7 +45,7 @@ export function NotificationSettings({ globalSnapshot, projectSnapshot, projectI
         else await window.nodus.notifications.useGlobal(projectId)
       }
       onSaved()
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.notification_settings_could_not_be_saved_dbf63d")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.notification_settings_could_not_be_saved_dbf63d")) }
     finally { setPending(false) }
   }
   return <NavigationDialog size="M" family="notification" title={t("ui.notification_settings_63568f")} onClose={onClose} onBack={onBack}>

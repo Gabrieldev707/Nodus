@@ -83,7 +83,7 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
       if (!saved) setPreferenceError('The navigation change could not be saved. Retry when the current save finishes.')
       return saved
     } catch (cause) {
-      setPreferenceError(cause instanceof Error ? cause.message : t("ui.the_navigation_change_could_not_be_saved_0a22ce"))
+      setPreferenceError(cause instanceof Error ? userMessage(cause) : t("ui.the_navigation_change_could_not_be_saved_0a22ce"))
       return false
     } finally { preferencePendingRef.current = false; setPreferencePending(false) }
   }, [onPreferences])
@@ -142,7 +142,7 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
       await flush()
       const created = editor.structure.nodes.find(node => !before.has(node.id) && node.type === current.data.nodeType)
       if (created) setFocusId(created.id)
-    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? cause.message : t('ui.canvas_save_failed_local_changes_are_retained_839e0b') }) }
+    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? userMessage(cause) : t('ui.canvas_save_failed_local_changes_are_retained_839e0b') }) }
     finally { setCreationPending(false) }
   }
   const focusNode = findNode(focusId); const quickLookNode = findNode(quickLookId)
@@ -156,3 +156,5 @@ export function SpatialNavigationProvider({ project, collapsed, layouts, favorit
     {layoutsOpen ? <LayoutsDialog layouts={layouts} pending={preferencePending} error={preferenceError} onSave={saveLayout} onApply={applyLayout} onUpdate={updateLayout} onRename={renameLayout} onDelete={deleteLayout} onClose={() => setLayoutsOpen(false)} /> : null}
   </SpatialContext.Provider>
 }
+
+import { userMessage } from '../i18n/user-message.js'

@@ -74,6 +74,7 @@ export interface RunExecutionInput {
 
 export type RunExecutionEvent =
   | Readonly<{ type: 'AGENT_MESSAGE'; sessionId: string; vendor: 'codex' | 'claude'; messageId: string; text: string; occurredAt: string }>
+  | Readonly<{ type: 'PERMISSION_DENIED'; sessionId: string; vendor: 'codex' | 'claude'; tools: readonly string[]; occurredAt: string }>
   | Readonly<{ type: 'CLI_USAGE'; sessionId: string; vendor: 'codex' | 'claude'; source: string; tokens: Readonly<Record<string, number>>; occurredAt: string }>
   | { readonly type: 'VENDOR_SESSION'; readonly sessionId: string; readonly vendorSessionId: string; readonly vendor: 'codex' | 'claude'; readonly occurredAt: string }
   | Readonly<{ type: 'DISPATCHED'; sessionId: string; processId?: number; occurredAt: string }>

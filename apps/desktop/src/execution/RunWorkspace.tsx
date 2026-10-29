@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AgentNarrative } from './AgentNarrative.js'
 import { runPresentation } from './run-presentation.js'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
+import { userMessage } from '../i18n/user-message.js'
 
 export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, onOpenNode }: {
   readonly projectId: string
@@ -41,7 +42,7 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
   const refresh = useCallback(async () => {
     if (!window.nodus) return
     try { setDetail(await window.nodus.execution.runDetail(projectId, handle.runId)); setError(null) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.run_state_could_not_be_loaded_5b9a6b")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.run_state_could_not_be_loaded_5b9a6b")) }
   }, [handle.runId, projectId])
   useEffect(() => { void refresh(); const id = window.setInterval(() => { setTick(Date.now()); void refresh() }, 1000); return () => window.clearInterval(id) }, [refresh])
   const presentation = useMemo(() => detail ? runPresentation(detail, tick) : null, [detail, tick])
@@ -53,23 +54,23 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
   }
   const prepareConversation = async () => {
     try { setConversationText(await window.nodus!.execution.formatRunResult(projectId, handle.runId)); const snapshot = await window.nodus!.canvas.snapshot(projectId); const targets = snapshot.nodes.filter(node => node.type === 'CONVERSATION').map(node => ({ id: node.id, title: String(node.configuration['title'] ?? 'Conversation') })); setConversationTargets(targets); setTargetId(targets[0]?.id ?? '') }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.conversation_result_could_not_be_prepared_81e90b")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.conversation_result_could_not_be_prepared_81e90b")) }
   }
   const addToConversation = async () => {
     if (addingGuard.current || !targetId) return
     addingGuard.current = true; setAdding(true)
     try { await window.nodus!.execution.addResultToConversation(projectId, handle.runId, targetId); window.dispatchEvent(new CustomEvent('nodus:conversation-result')); setConversationTargets(null); onOpenNode(targetId); onClose() }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.result_could_not_be_added_1c0922")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.result_could_not_be_added_1c0922")) }
     finally { addingGuard.current = false; setAdding(false) }
   }
   const readLog = async () => {
     if (!window.nodus || logPending) return
     setLogPending(true); setError(null)
     try { setLog(await window.nodus.environment.log(projectId, handle.terminalSessionId)) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t('ui.log_unavailable_adee0f')) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t('ui.log_unavailable_adee0f')) }
     finally { setLogPending(false) }
   }
-  const openDiff = () => void window.nodus!.execution.runDiff(projectId, handle.runId).then(setDiff).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.diff_unavailable_ac50c6")))
+  const openDiff = () => void window.nodus!.execution.runDiff(projectId, handle.runId).then(setDiff).catch(cause => setError(cause instanceof Error ? userMessage(cause) : t("ui.diff_unavailable_ac50c6")))
   const failed = presentation?.status === 'FAILED' || presentation?.status === 'INTERRUPTED' || presentation?.status === 'TIMEOUT'
 
   return <aside ref={panel} className="run-workspace" aria-label={t("ui.run_workspace_730e76")} onKeyDown={event => {
@@ -88,7 +89,7 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
         {presentation.actions.includes('CONTINUE_IN_CONVERSATION') ? <Button variant="secondary" type="button" onClick={() => void prepareConversation()}><MessageSquareText />{t("ui.add_result_to_conversation_72a5e9")}</Button> : null}
         {failed && presentation.actions.includes('VIEW_LOG') ? <Button variant="ghost" type="button" disabled={logPending} onClick={() => void readLog()}><ScrollText />{t("ui.view_error_dcfb19")}</Button> : null}
         {presentation.actions.includes('OPEN_TERMINAL') ? <Button variant="ghost" type="button" onClick={onOpenEnvironment}><ExternalLink />{t("ui.open_terminal_ae088e")}</Button> : null}
-        {presentation.actions.includes('STOP') ? <Button variant="destructive" className="run-workspace__stop" type="button" onClick={() => void window.nodus!.environment.stop(projectId, handle.terminalSessionId).then(refresh).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.run_could_not_be_stopped_713372")))}><Square />{t("ui.stop_cae7d5")}</Button> : null}
+        {presentation.actions.includes('STOP') ? <Button variant="destructive" className="run-workspace__stop" type="button" onClick={() => void window.nodus!.environment.stop(projectId, handle.terminalSessionId).then(refresh).catch(cause => setError(cause instanceof Error ? userMessage(cause) : t("ui.run_could_not_be_stopped_713372")))}><Square />{t("ui.stop_cae7d5")}</Button> : null}
       </div>
       <AgentNarrative response={detail.agentResponse} />
       <details className="run-workspace__details"><summary>{t("ui.details_45989d")}</summary>
@@ -96,7 +97,7 @@ export function RunWorkspace({ projectId, handle, onClose, onOpenEnvironment, on
         {typeof detail.run.metadata['failureReason'] === 'string' ? <p><strong>{t('uc.rawReason')}</strong> <code>{detail.run.metadata['failureReason']}</code></p> : null}
         {detail.result ? <section className="run-workspace__result"><h3>{t("ui.observed_changes_4e87b8")}</h3><p>{detail.result.changedFiles.length ? t('polish.changedFiles', { count: detail.result.changedFiles.length }) : detail.run.metadata['gitObservationAvailable'] === true ? t("ui.no_changed_files_observed_009831") : t('uc.changesUnreported')}</p>{detail.result.changedFiles.length ? <ul>{detail.result.changedFiles.map(file => <li key={file}><code>{file}</code></li>)}</ul> : null}</section> : null}
         <div className="run-workspace__actions run-workspace__actions--secondary">
-          {presentation.actions.includes('OPEN_FILES') ? <Button variant="ghost" type="button" onClick={() => void openNodeType('FILES').catch(cause => setError(cause instanceof Error ? cause.message : t("ui.files_unavailable_2c0cd8")))}><Files />{t("ui.open_files_6e60f9")}</Button> : null}
+          {presentation.actions.includes('OPEN_FILES') ? <Button variant="ghost" type="button" onClick={() => void openNodeType('FILES').catch(cause => setError(cause instanceof Error ? userMessage(cause) : t("ui.files_unavailable_2c0cd8")))}><Files />{t("ui.open_files_6e60f9")}</Button> : null}
           {!failed && presentation.actions.includes('VIEW_LOG') ? <Button variant="ghost" type="button" disabled={logPending} onClick={() => void readLog()}><ScrollText />{t("ui.view_log_a76646")}</Button> : null}
         </div>
       </details>

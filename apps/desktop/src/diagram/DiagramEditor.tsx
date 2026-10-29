@@ -18,6 +18,7 @@ import {
   undoDiagram, updateDiagramElements, type DiagramDocumentState, type DiagramHistory,
 } from './diagram-model.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
+import { userMessage } from '../i18n/user-message.js'
 
 type Tool = 'select' | 'pan' | 'RECTANGLE' | 'ROUNDED_RECTANGLE' | 'ELLIPSE' | 'DIAMOND' | 'TEXT' | 'FREEHAND' | 'FRAME' | 'LINE' | 'ARROW'
 interface Viewport { x: number; y: number; zoom: number }
@@ -75,7 +76,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
       if (disposed) return
       const present = initialDraft ? { title: initialDraft.title, elements: initialDraft.elements, edges: initialDraft.edges } : value ? { title: value.title, elements: value.elements, edges: value.edges } : { title: nodeTitle, elements: [], edges: [] }
       setHistory(initialDiagramHistory(present)); setVersion(initialDraft?.baseVersion ?? value?.version ?? null); setStatus(initialDraft ? t('polish.diagramDraftRestored') : value ? t('ui.saved_locally_vvalue_8d20c3', { value0: value.version }) : t('polish.diagramNew'))
-    }, cause => { if (!disposed) setStatus(cause instanceof Error ? cause.message : t("ui.diagram_could_not_be_loaded_d8df29")) })
+    }, cause => { if (!disposed) setStatus(cause instanceof Error ? userMessage(cause) : t("ui.diagram_could_not_be_loaded_d8df29")) })
     return () => { disposed = true }
   }, [initialDraft, nodeId, nodeTitle, projectId])
 
@@ -101,7 +102,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
       const saved = await window.nodus.context.saveDiagram({ projectId, nodeId, ...document, elements: [...document.elements], edges: [...document.edges], formatVersion: 2, expectedVersion: version })
       setHistory(current => current ? reconcileDiagramSave(current, document, { title: saved.title, elements: saved.elements, edges: saved.edges }) : current)
       setVersion(saved.version); setStatus(t("ui.saved_locally_vvalue_8d20c3", { value0: saved.version }))
-    } catch (cause) { setStatus(cause instanceof Error ? cause.message : t("ui.diagram_could_not_be_saved_ecc787")) }
+    } catch (cause) { setStatus(cause instanceof Error ? userMessage(cause) : t("ui.diagram_could_not_be_saved_ecc787")) }
   }, [document, nodeId, projectId, version])
 
   const deleteSelection = useCallback(() => {
@@ -241,7 +242,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
       if (!asset) return
       const element = createDiagramElement(diagramId('el'), 'IMAGE', (120 - viewport.x) / viewport.zoom, (120 - viewport.y) / viewport.zoom, document.elements.length, asset)
       commit({ ...document, elements: [...document.elements, element] }); setSelection(new Set([element.id])); setTool('select'); setStatus(t("ui.image_added_save_to_persist_diagram_reference_611861"))
-    } catch (cause) { setStatus(cause instanceof Error ? cause.message : t("ui.image_could_not_be_added_e89be8")) }
+    } catch (cause) { setStatus(cause instanceof Error ? userMessage(cause) : t("ui.image_could_not_be_added_e89be8")) }
   }
   const apply = (operation: (value: DiagramDocumentState) => DiagramDocumentState) => document && commit(operation(document))
   const selectSavedSource = async () => {
@@ -256,7 +257,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
       const exported = await window.nodus.context.contextForNode(projectId, nodeId)
       setContextPreview(exported[0]?.content ?? null); setStatus(t("ui.saved_diagram_selected_as_source_vvalue_relationships_remain_576402", { value0: saved.version }))
       window.dispatchEvent(new CustomEvent('nodus:sources-changed', { detail: { projectId } }))
-    } catch (cause) { setStatus(cause instanceof Error ? cause.message : t("ui.diagram_source_unavailable_620727")) }
+    } catch (cause) { setStatus(cause instanceof Error ? userMessage(cause) : t("ui.diagram_source_unavailable_620727")) }
   }
   const selectedElement = selection.size === 1 ? document?.elements.find(item => selection.has(item.id)) : null
   const selectedRelationship = selectedEdge ? document?.edges.find(edge => edge.id === selectedEdge) : null

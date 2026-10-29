@@ -1,6 +1,6 @@
 import { assessBlueprint, type Blueprint, type MediaRequirement } from '@nodus/domain'
 import { Bot, ClipboardList, Image, ImagePlus, Film, CircleAlert } from 'lucide-react'
-import { useLocale } from '../i18n/i18n.js'
+import { getLocale, useLocale } from '../i18n/i18n.js'
 
 export function FlowReadiness({ blueprint, detailed = false }: { blueprint: Blueprint; detailed?: boolean }) {
   const pt = useLocale() === 'pt-BR'
@@ -18,4 +18,15 @@ export function FlowReadiness({ blueprint, detailed = false }: { blueprint: Blue
 export function MediaPreparationNotice() {
   const pt = useLocale() === 'pt-BR'
   return <p className="media-preparation-notice"><CircleAlert size={15} aria-hidden="true"/>{pt ? 'Este agente prepara o trabalho. Geração e edição de mídia ainda não estão integradas.' : 'This agent prepares the work. Media generation and editing are not integrated yet.'}</p>
+}
+
+const capabilityNames: Record<string, readonly [string, string]> = {
+  WEB_RESEARCH: ['Web research', 'Pesquisa na web'], MANUAL_SOURCES: ['Manual sources', 'Fontes manuais'], GITHUB_READ: ['GitHub (read)', 'GitHub (leitura)'],
+  CALENDAR_READ: ['Calendar (read)', 'Calendário (leitura)'], DRIVE_READ: ['Drive (read)', 'Drive (leitura)'], DRIVE_SEARCH: ['Drive search', 'Busca no Drive'],
+  MAIL_READ: ['Mail (read)', 'E-mail (leitura)'], MAIL_SEARCH: ['Mail search', 'Busca no e-mail'],
+}
+/** Human name for an integration capability; the raw identifier is never shown to users. */
+export function capabilityLabel(capability: string): string {
+  const names = capabilityNames[capability]
+  return names ? names[getLocale() === 'pt-BR' ? 1 : 0] : capability
 }

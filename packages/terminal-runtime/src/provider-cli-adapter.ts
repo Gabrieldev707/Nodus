@@ -46,6 +46,9 @@ export async function locateProviderShim(command: string): Promise<string> {
 
 export async function resolveProviderLaunch(command: string): Promise<CodexLaunch> {
   if (process.platform !== 'win32') return { file: command, argsPrefix: [] }
+  // Native installs (e.g. Claude Code from winget) ship a real .exe and no npm .cmd/.ps1 shim.
+  const native = await executeFile('where.exe', [`${command}.exe`], { encoding: 'utf8', windowsHide: true, timeout: 5_000 }).then(result => result.stdout.split(/\r?\n/u).find(Boolean), () => undefined)
+  if (native) return { file: native, argsPrefix: [] }
   const shim = await locateProviderShim(command)
   const powershellShim = `${shim.slice(0, -extname(shim).length)}.ps1`
   await access(powershellShim)

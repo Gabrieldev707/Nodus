@@ -190,6 +190,7 @@ CREATE TABLE native_conversation_messages(id TEXT PRIMARY KEY,conversation_id TE
 CREATE TABLE native_conversation_selection(node_id TEXT PRIMARY KEY,project_id TEXT NOT NULL REFERENCES projects(id),selected_id TEXT REFERENCES native_conversations(id));`,
 }
 const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration, executionWorkspaceMigration,nativeConversationMigration] as const
+export const migrationIds: readonly string[] = migrations.map(migration => migration.id)
 
 export function migrate(database: NodusDatabase): void {
   database.sqlite.exec(
