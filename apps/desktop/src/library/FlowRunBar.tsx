@@ -44,6 +44,16 @@ async function agentPrompt(projectId: string, sessionId: string, onTrust: () => 
   })
 }
 
+/** For a CLI that is already open: what its screen shows last decides whether it is at its prompt. */
+async function currentPrompt(projectId: string, sessionId: string): Promise<'READY' | 'TRUST' | 'LOGIN' | 'TIMEOUT'> {
+  const shell = await window.nodus!.execution.workspaceShell(projectId, sessionId).catch(() => null)
+  const screen = plain(shell?.scrollback ?? '').slice(-3000)
+  const last = (pattern: RegExp) => Math.max(-1, ...[...screen.matchAll(pattern)].map(match => match.index ?? -1))
+  const at = { READY: last(/Ask Codex|\? for shortcuts|context left|bypass permissions|auto mode/giu), TRUST: last(/Trust this folder|Do you trust/giu), LOGIN: last(/Select login method|Sign in with|Not logged in|Please run \/login/giu) }
+  const latest = (Object.entries(at) as Array<[keyof typeof at, number]>).sort((a, b) => b[1] - a[1])[0]!
+  return latest[1] < 0 ? 'TIMEOUT' : latest[0]
+}
+
 /** n8n-style run bar for a Library flow: run, see each step, approve the agent, record what it delivered. */
 export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: string }) {
   useLocale()
@@ -123,11 +133,11 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
       }
       const sessionId = await opening
       window.dispatchEvent(new CustomEvent('nodus:agent-terminal-opened', { detail: { agentId, sessionId } }))
-      const prompt = alreadyOpen ? 'READY' : await agentPrompt(projectId, sessionId, () => setNotice(t('flow.trust')))
+      const prompt = alreadyOpen ? await currentPrompt(projectId, sessionId) : await agentPrompt(projectId, sessionId, () => setNotice(t('flow.trust')))
       if (prompt !== 'READY') {
         // Never type into a CLI that is not at its prompt: a login menu or a trust question would receive the task.
         await navigator.clipboard.writeText(approved.task).catch(() => undefined)
-        setNotice(t(prompt === 'LOGIN' ? 'flow.login' : 'flow.notReady'))
+        setNotice(t(prompt === 'LOGIN' ? 'flow.login' : prompt === 'TRUST' ? 'flow.trust' : 'flow.notReady'))
       } else {
         await window.nodus!.terminal.write({ projectId, nodeId: null, sessionId, data: paste(approved.task) })
         await new Promise(resolve => setTimeout(resolve, 300))

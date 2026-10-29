@@ -75,3 +75,21 @@ describe('Flow engine on a real Core', () => {
     expect(state.steps[0]!.status).toBe('SKIPPED')
   })
 })
+
+describe('Flow task language', () => {
+  it('shows structural labels of step outputs in Portuguese for a pt-BR task', async () => {
+    const { core, project, path } = await appliedReview()
+    const files = core.flows.state(project.id, path.id).steps[0]!
+    await core.contextSurfaces.setFileSelection({ projectId: project.id, nodeId: files.nodeId, path: 'package.json', selected: true })
+    let { steps } = core.flows.run(project.id, path.id)
+    expect(steps[0]!.output).toContain('Selected files:')
+    for (let guard = 0; guard < 10; guard++) {
+      const waiting = steps.find(step => step.status === 'NEEDS_INPUT')
+      if (!waiting) break
+      steps = (waiting.template ? core.flows.complete(project.id, path.id, waiting.nodeId, '') : core.flows.skip(project.id, path.id, waiting.nodeId)).steps
+    }
+    const task = core.flows.approve(project.id, path.id, steps.find(step => step.status === 'WAITING_APPROVAL')!.nodeId, 'pt-BR').task
+    expect(task).toContain('Arquivos selecionados:\n- package.json')
+    expect(task).not.toContain('Selected files:')
+  })
+})

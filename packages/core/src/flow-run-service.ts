@@ -30,6 +30,10 @@ export interface FlowStepView {
 
 const OUTPUT_LIMIT = 200_000
 
+// Step outputs are stored with English structural labels; a pt-BR task shows them in Portuguese.
+const ptLabels: ReadonlyArray<readonly [RegExp, string]> = [[/^Selected files:$/gmu, 'Arquivos selecionados:'], [/^Elements:$/gmu, 'Elementos:'], [/^Relationships:$/gmu, 'Relações:'], [/^USER: /gmu, 'Você: '], [/^ASSISTANT: /gmu, 'Assistente: ']]
+const portugueseLabels = (output: string) => ptLabels.reduce((text, [pattern, label]) => text.replace(pattern, label), output)
+
 /** Runs a Library Path like an n8n workflow: outputs flow along connections; agents wait for approval. */
 export class FlowRunService {
   constructor(private readonly d: FlowRunDependencies) {}
@@ -81,7 +85,7 @@ export class FlowRunService {
     while (queue.length) { const id = queue.shift()!; if (!ancestors.has(id)) { ancestors.add(id); queue.push(...upstreamOf(graph, id)) } }
     const inputs = flowOrder(graph).filter(id => ancestors.has(id)).flatMap(source => {
       const output = steps[source]?.output
-      return output ? [{ title: libraryText(this.title(this.node(projectId, source)), locale), output }] : []
+      return output ? [{ title: libraryText(this.title(this.node(projectId, source)), locale), output: locale === 'pt-BR' ? portugueseLabels(output) : output }] : []
     })
     // The execution recipe's guidance describes the Canvas UI, not the work; the step title is the goal.
     const guidance = recipe && recipe.id !== 'execution' ? recipe.guidance : ''
