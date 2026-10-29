@@ -1,4 +1,4 @@
-import { builtInRecipes, composeStepTask, flowOrder, stepUnblocked, upstreamOf, type FlowGraph, type FlowRun, type FlowStepMode, type FlowStepState, type LibraryPath, type Node } from '@nodus/domain'
+import { builtInRecipes, composeStepTask, libraryText, flowOrder, stepUnblocked, upstreamOf, type FlowGraph, type FlowRun, type FlowStepMode, type FlowStepState, type LibraryPath, type Node } from '@nodus/domain'
 
 type Locale = 'en' | 'pt-BR'
 
@@ -81,11 +81,11 @@ export class FlowRunService {
     while (queue.length) { const id = queue.shift()!; if (!ancestors.has(id)) { ancestors.add(id); queue.push(...upstreamOf(graph, id)) } }
     const inputs = flowOrder(graph).filter(id => ancestors.has(id)).flatMap(source => {
       const output = steps[source]?.output
-      return output ? [{ title: this.title(this.node(projectId, source)), output }] : []
+      return output ? [{ title: libraryText(this.title(this.node(projectId, source)), locale), output }] : []
     })
     // The execution recipe's guidance describes the Canvas UI, not the work; the step title is the goal.
     const guidance = recipe && recipe.id !== 'execution' ? recipe.guidance : ''
-    const task = composeStepTask({ title: this.title(node), guidance }, inputs, locale)
+    const task = composeStepTask({ title: libraryText(this.title(node), locale), guidance: libraryText(guidance, locale) }, inputs, locale)
     const now = this.d.clock()
     this.save(path, { ...path.run!, updatedAt: now, steps: { ...steps, [nodeId]: { status: 'RUNNING', output: null, updatedAt: now } } })
     const session = node.configuration['agentSessionId'], executor = node.configuration['executorId']

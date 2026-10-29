@@ -42,7 +42,7 @@ describe('Flow engine on a real Core', () => {
     expect(byTitle(steps, 'Verify checks').status).toBe('PENDING')
 
     const approved = core.flows.approve(project.id, path.id, enforce.nodeId, 'pt-BR')
-    expect(approved.task).toContain('Etapa do fluxo: Enforce rules')
+    expect(approved.task).toContain('Etapa do fluxo: Impor regras com checagens automáticas')
     expect(approved.task).toContain('Registro de decisão (ADR)')
     // The whole chain reaches the agent (rules from step 2, not only the ADR), and Canvas UI hints do not.
     expect(approved.task).toContain('Arquitetura pretendida e regras de dependência')

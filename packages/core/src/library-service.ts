@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { assessBlueprint, blueprintSchema, builderAnswersSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
 import type { CanvasStructureService } from '@nodus/orchestration'
 import type { CanvasStructureRepository, ConnectionRepository, LibraryRepository, NodeRepository, NoteRepository, ProjectRepository } from '@nodus/persistence'
-import { resolveBuilderProposal, validateResearchReferences, type BuilderProposal, type Note, type Source } from '@nodus/domain'
+import { libraryText, resolveBuilderProposal, validateResearchReferences, type BuilderProposal, type Note, type Source } from '@nodus/domain'
 
 export class LibraryService {
   constructor(private readonly d: { store: LibraryRepository; documents: CanvasStructureRepository; canvas: CanvasStructureService; nodes: NodeRepository; notes: NoteRepository; connections: ConnectionRepository; projects: ProjectRepository; clock: () => string; listSources: (projectId: string) => Source[]; saveNote: (input: { projectId: string; nodeId: string; markdown: string; expectedVersion: number | null }) => Promise<Note> }) {}
@@ -142,5 +142,5 @@ function noteMarkdown(node: { readonly title: string; readonly template?: Record
   const idea = answers.idea.trim() || (pt ? '_(descreva o contexto aqui)_' : '_(describe the context here)_')
   if (node.template) return (pt ? node.template['pt-BR'] : node.template.en).replaceAll('{{idea}}', idea)
   const region = answers.region.trim() ? `${pt ? 'Região' : 'Region'}: ${answers.region.trim()}\n` : ''
-  return `# ${node.title}\n\n${guidance}\n\n${pt ? 'Objetivo' : 'Goal'}: ${answers.idea}\n${region}`
+  return `# ${libraryText(node.title, answers.locale)}\n\n${libraryText(guidance, answers.locale)}\n\n${pt ? 'Objetivo' : 'Goal'}: ${answers.idea}\n${region}`
 }
