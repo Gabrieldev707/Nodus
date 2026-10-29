@@ -1,9 +1,9 @@
 import {lstat, open, realpath} from 'node:fs/promises'
 import {dirname, join, resolve} from 'node:path'
-import {stripVTControlCharacters} from 'node:util'
 import {entityIdSchema, type TerminalSession} from '@nodus/domain'
 
 const MAX_BYTES=2*1024*1024
+const CLEARING=new RegExp(String.raw`\u001b\[[23]J|\u001bc`,'gu')
 /** Recover only the bounded log of an already ownership-validated terminal. */
 export async function readStoppedTerminalOutput(logRoot: string, session: Pick<TerminalSession,'id'|'logPath'>): Promise<string> {
   if(!entityIdSchema.safeParse(session.id).success || !session.logPath) return ''
@@ -21,8 +21,9 @@ export async function readStoppedTerminalOutput(logRoot: string, session: Pick<T
       const {bytesRead}=await handle.read(buffer,0,buffer.length,start)
       let offset=0
       if(start>0) while(offset<bytesRead && (buffer[offset]!&0xc0)===0x80) offset++
-      // Archived output is a transcript; replaying ConPTY redraw commands can erase history.
-      return stripVTControlCharacters(buffer.subarray(offset,bytesRead).toString('utf8')).split('\n').slice(-10_000).join('\n')
+      // ConPTY output keeps its cursor moves and recorded sizes so the viewer lays it out as it was drawn; only
+      // clear-screen, clear-scrollback and full resets are dropped, since those would erase the archived history.
+      return buffer.subarray(offset,bytesRead).toString('utf8').replace(CLEARING,'').split('\n').slice(-10_000).join('\n')
     } finally {await handle.close()}
   } catch(cause) {
     if((cause as NodeJS.ErrnoException).code==='ENOENT') return ''

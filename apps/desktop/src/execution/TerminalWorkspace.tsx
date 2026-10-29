@@ -39,7 +39,9 @@ export function TerminalWorkspace({ project, openSessionId = null, newRequest = 
   const refresh = useCallback(async () => {
     const value = await window.nodus!.execution.workspace(project.id)
     setSnapshot(value)
-    if (initial.current) { initial.current = false; const viewKey = project.id+mode; const remembered = selectedViews.get(viewKey); const preferred = value.entries.find(v => v.id === (openSessionId ?? remembered ?? value.selectedId) && v.kind === mode && !v.hidden); setSelected(selectedViews.has(viewKey) && remembered === null && !openSessionId ? null : preferred?.id ?? value.entries.find(v => v.kind === mode && !v.hidden)?.id ?? null); setProfileId(value.preferredProfileId ?? '') }
+    if (initial.current) { initial.current = false; const viewKey = project.id+mode; const remembered = selectedViews.get(viewKey); // After a restart the last selection is usually a session that ended with the app; open a live one instead, or none.
+      const live = (v: (typeof value.entries)[number]) => !['ORPHANED', 'STOPPED', 'FAILED'].includes(v.status)
+      const preferred = value.entries.find(v => v.id === (openSessionId ?? remembered ?? value.selectedId) && v.kind === mode && !v.hidden && (openSessionId || remembered || live(v))); setSelected(selectedViews.has(viewKey) && remembered === null && !openSessionId ? null : preferred?.id ?? value.entries.find(v => v.kind === mode && !v.hidden && live(v))?.id ?? null); setProfileId(value.preferredProfileId ?? '') }
   },[project.id,openSessionId,mode])
   useEffect(() => {
     let active = true
@@ -75,9 +77,18 @@ export function TerminalWorkspace({ project, openSessionId = null, newRequest = 
     <nav className="terminal-sessions" aria-label={mode === 'SHELL' ? T('Shell sessions','Sessões de Shell') : T('Agent sessions','Sessões de agente')}>
       <div className="terminal-sessions__heading"><strong>{mode === 'SHELL' ? 'Terminal' : T('Agents','Agentes')}</strong><Button variant="secondary" disabled={creating} onClick={() => { if(mode === 'SHELL') void create('SHELL'); else setLauncher(true) }}>{mode === 'SHELL' ? T('New Shell','Novo Shell') : T('New agent','Novo agente')}</Button></div>
       <small>{project.name}</small>
-      <div className="terminal-session-list">{snapshot?.entries.filter(item => item.kind === mode && (history || !item.hidden || selected === item.id)).map(item => <Button key={item.id} variant="ghost" className="terminal-session-row" aria-pressed={selected === item.id} onClick={() => void select(item.id).catch(cause => setError(message(cause)))}>
+      {(() => {
+        // Sessions that ended (app closed, stopped, failed) are kept for their output but grouped away from the live ones.
+        const visible = snapshot?.entries.filter(item => item.kind === mode && (history || !item.hidden || selected === item.id)) ?? []
+        const ended = visible.filter(item => ['ORPHANED', 'STOPPED', 'FAILED'].includes(item.status)), live = visible.filter(item => !ended.includes(item))
+        const row = (item: (typeof visible)[number]) => <Button key={item.id} variant="ghost" className="terminal-session-row" aria-pressed={selected === item.id} onClick={() => void select(item.id).catch(cause => setError(message(cause)))}>
         <span className="terminal-session-row__kind"><ExecutorGlyph executor={item.kind==='SHELL'?'shell':item.agentType==='CODEX'?'codex':'claude'}/></span><span><strong>{item.name}</strong><small>{enumLabel(item.status)}{completedIds.includes(item.id) ? <span className="agent-completion-mark">{T(' · new outcome',' · novo resultado')}</span> : null}{item.hidden ? T(' · hidden',' · oculta') : ''} · <time dateTime={item.updatedAt}>{new Date(item.updatedAt).toLocaleTimeString(locale,{hour:'2-digit',minute:'2-digit'})}</time></small></span>
-      </Button>)}</div>
+      </Button>
+        return <>
+          <div className="terminal-session-list">{live.map(row)}</div>
+          {ended.length ? <details className="terminal-session-ended" open={ended.some(item => item.id === selected)}><summary>{T('Ended', 'Encerradas')} ({ended.length})</summary><div className="terminal-session-list">{ended.map(row)}</div></details> : null}
+        </>
+      })()}
       {!snapshot?.entries.some(v => v.kind === mode) ? <p className="terminal-muted">{mode === 'SHELL' ? T('Your command prompts live here.','Seus prompts de comandos ficam aqui.') : T('Your coding agents live here.','Seus agentes de programação ficam aqui.')}</p> : null}
       <label><input type="checkbox" checked={history} onChange={e => setHistory(e.target.checked)} /> {T('Show hidden sessions','Mostrar sessões ocultas')}</label>
     </nav>

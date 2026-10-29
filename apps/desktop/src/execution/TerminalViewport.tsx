@@ -31,8 +31,10 @@ export function TerminalViewport({ projectId, nodeId, sessionId, live, readSnaps
       }
       const term = new Terminal({ disableStdin: !latest.current.live, cursorBlink: latest.current.live, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim(), fontSize: 13, lineHeight: 1.2, scrollback: 10000, theme: appearance() })
       instance.current = term; term.open(host.current)
+      let replaying = true
       const fit = () => {
-        if (!host.current || disposed || host.current.closest('[inert]')) return
+        // xterm parses writes asynchronously: resizing mid-replay would lay the history out at the wrong size.
+        if (replaying || !host.current || disposed || host.current.closest('[inert]')) return
         const screen = host.current.querySelector<HTMLElement>('.xterm-screen'), width = screen?.offsetWidth ?? 0, height = screen?.offsetHeight ?? 0
         if (!width || !height || !host.current.clientWidth || !host.current.clientHeight) return
         const columns = Math.max(20, Math.min(240, Math.floor((host.current.clientWidth - 18) / (width / term.cols))))
@@ -49,7 +51,21 @@ export function TerminalViewport({ projectId, nodeId, sessionId, live, readSnaps
       cleanup = () => { ready = false; cancelAnimationFrame(frame); resize.disconnect(); theme.disconnect(); input.dispose(); term.dispose(); instance.current = null }
       cursor = snapshot.sequence ?? 0
       // Register output first, attach, then read the authoritative cursor. Never replay a byte twice.
-      term.write(snapshot.scrollback ?? '')
+      // Windows ConPTY repaints with absolute cursor positions for the current size, and each resize is recorded as
+      // ESC[8;rows;cols t. Replaying everything at xterm's default 80×24 scrambles the text, so each stretch of history
+      // is written at the size it was drawn for; fit() reflows to the panel once the replay is done.
+      const history = snapshot.scrollback ?? '', sizes = [...history.matchAll(new RegExp(String.raw`\u001b\[8;(\d{1,3});(\d{1,3})t`, 'gu'))]
+      const sizeOf = (match: RegExpMatchArray) => [Math.max(20, Math.min(240, Number(match[2]))), Math.max(4, Math.min(80, Number(match[1])))] as const
+      if (sizes[0]) term.resize(...sizeOf(sizes[0]))
+      let offset = 0
+      for (const match of sizes) {
+        await new Promise<void>(resolve => term.write(history.slice(offset, match.index), resolve))
+        if (disposed) return
+        term.resize(...sizeOf(match)); offset = match.index + match[0].length
+      }
+      await new Promise<void>(resolve => term.write(history.slice(offset), resolve))
+      if (disposed) return
+      replaying = false
       for (const event of buffered.splice(0)) consume(event)
       ready = true; scheduleFit()
       void document.fonts.ready.then(() => { if (!disposed) scheduleFit() })
