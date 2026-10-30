@@ -307,3 +307,7 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary); opacit
 .canvas-agent-surface .agent-terminal-panel__heading,
 .canvas-agent-surface .agent-terminal-panel > footer,
 .canvas-agent-surface .shell-session-details { display: none; }
+
+/* The agent chevron sits tight against the Agent button as one split control. */
+.canvas-toolbar .canvas-toolbar__more{min-width:0;width:26px;padding:0;margin-left:-6px}
+.canvas-toolbar .canvas-toolbar__more svg{width:14px;height:14px}

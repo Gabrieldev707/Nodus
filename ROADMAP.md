@@ -71,7 +71,10 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: é proposital (`canvas-structure-service`: nós omitidos mantêm conteúdo, histórico e processos). A lacuna de produto foi para a fase I (item 33a: lixeira para ver/restaurar/apagar blocos removidos).
 16. [x] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
    - ✅ 30/10: dentro do bloco, o título repetido, a dica de comandos e os detalhes técnicos ficam só no Focar; área do terminal de 277px para 372px (~6 linhas a mais), medido no app com a CLI aberta.
-17. [ ] Primeiro uso de 7 para 2 passos; agente em 1 clique; arestas arrastáveis.
+17. [x] Agente em 1 clique.
+   - ✅ 30/10: "Agente" no dock repete a última escolha (Codex/Claude + perfil) e cria direto; a setinha ao lado abre o seletor; na primeira vez abre o seletor. Validado no app: seletor → Claude Code criado e lembrado; clique seguinte criou outro Claude Code sem diálogo.
+17a. [ ] Primeiro uso de 7 para 2 passos (medir o caminho atual com perfil novo).
+17b. [ ] Arestas arrastáveis (reconectar uma conexão arrastando a ponta).
 18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
 17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
 18a. [ ] Terminal abre `cmd` por padrão no Windows; decidir se deve ser PowerShell. Cabeçalho da sessão mostra "Shell ·  · Parado" com separador sobrando.
