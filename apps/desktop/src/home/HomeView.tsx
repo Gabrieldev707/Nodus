@@ -36,6 +36,7 @@ export function HomeView({ projectName, onStart, onOpenProject, onLibrary }: {
     <footer>
       {projectName ? null : <Button variant="secondary" type="button" onClick={onOpenProject}>{t('home.openProject')}</Button>}
       <Button variant="ghost" type="button" onClick={onLibrary}>{t('home.library')}</Button>
+      <Button variant="ghost" type="button" onClick={() => window.dispatchEvent(new CustomEvent('nodus:open-setup'))}>{t('home.setup')}</Button>
     </footer>
   </section>
 }

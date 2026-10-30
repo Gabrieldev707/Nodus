@@ -73,7 +73,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: dentro do bloco, o título repetido, a dica de comandos e os detalhes técnicos ficam só no Focar; área do terminal de 277px para 372px (~6 linhas a mais), medido no app com a CLI aberta.
 17. [x] Agente em 1 clique.
    - ✅ 30/10: "Agente" no dock repete a última escolha (Codex/Claude + perfil) e cria direto; a setinha ao lado abre o seletor; na primeira vez abre o seletor. Validado no app: seletor → Claude Code criado e lembrado; clique seguinte criou outro Claude Code sem diálogo.
-17a. [ ] Primeiro uso de 7 para 2 passos (medir o caminho atual com perfil novo).
+17a. [x] Primeiro uso de 7 para 2 passos.
+   - ✅ 30/10 (perfil zerado): o assistente de 7 etapas não abre mais sobre a Home quando ainda não há projeto (fica opcional por link na Home e comando). Caminho real: Começar revisão → pasta → Ver alterações → Aplicar = fluxo no Canvas com "Executar fluxo". Builder já vem com o objetivo certo (Revisão). Resta: foco automático na ideia não pega (o diálogo foca o botão de fechar).
 17b. [ ] Arestas arrastáveis (reconectar uma conexão arrastando a ponta).
 18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
 17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).

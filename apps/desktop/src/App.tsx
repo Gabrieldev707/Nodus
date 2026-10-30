@@ -57,7 +57,9 @@ export function App() {
   const navigation = useNavigation()
   const appearance = useAppearance()
   const [setupOpen,setSetupOpen]=useState(false),setupObserved=useRef(false)
-  useEffect(()=>{if(navigation.snapshot&&!setupObserved.current){setupObserved.current=true;setSetupOpen(shouldOfferSetup(navigation.snapshot.preferences,navigation.snapshot.projects.length))}},[navigation.snapshot])
+  // With no project yet the Home's three paths are the first-run experience; the full setup stays optional (Home link and command).
+  useEffect(()=>{if(navigation.snapshot&&!setupObserved.current){setupObserved.current=true;setSetupOpen(navigation.snapshot.projects.length>0&&shouldOfferSetup(navigation.snapshot.preferences,navigation.snapshot.projects.length))}},[navigation.snapshot])
+  useEffect(()=>{const open=()=>{void navigation.preferences({setup:setupUpdate('IN_PROGRESS',0)}).then(ok=>{if(ok)setSetupOpen(true)})};window.addEventListener('nodus:open-setup',open);return()=>window.removeEventListener('nodus:open-setup',open)},[navigation])
   const [canvasCommands, setCanvasCommands] = useState<Command[]>([])
   const latestNavigation = useRef(navigation)
   latestNavigation.current = navigation

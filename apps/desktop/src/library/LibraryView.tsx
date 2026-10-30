@@ -59,7 +59,7 @@ export function StartBuilder({ projectId, initialBlueprint, beforePreview, onApp
   useLocale()
 
   const [catalog, setCatalog] = useState<Blueprint[]>([]), [blueprintId, setBlueprintId] = useState(initialBlueprint?.id ?? 'flow_project_intake')
-  const [answers, setAnswers] = useState<BuilderAnswers>(defaults), [draft, setDraft] = useState<BuilderDraft | null>(null)
+  const [answers, setAnswers] = useState<BuilderAnswers>(() => initialBlueprint ? { ...defaults, goal: goalFor(initialBlueprint.id) } : defaults), [draft, setDraft] = useState<BuilderDraft | null>(null)
   const [stage, setStage] = useState<'ENTRY' | 'CONFIGURE' | 'PREVIEW'>(initialBlueprint ? 'CONFIGURE' : 'ENTRY')
   const [pending, setPending] = useState(false), [error, setError] = useState<string | null>(null)
   const [proposal, setProposal] = useState<BuilderProposal | null>(null), [proposalText, setProposalText] = useState('')
@@ -105,7 +105,7 @@ export function StartBuilder({ projectId, initialBlueprint, beforePreview, onApp
   return <NavigationDialog size={stage === 'ENTRY' ? 'M' : 'L'} family="builder" title={t("ui.start_builder_0def73")} onClose={() => { if (!pending) onClose() }}>
     <p>{t("ui.guided_setup_works_offline_no_model_or_automatic_execution_674121")}</p>
     {stage === 'ENTRY' ? <div className="builder-entry"><Button variant="primary" type="button" onClick={() => setStage('CONFIGURE')}>{t("ui.describe_an_idea_cdeb41")}</Button><Button variant="secondary" type="button" onClick={() => setStage('CONFIGURE')}>{t("ui.choose_from_library_626d06")}</Button><Button variant="secondary" type="button" onClick={onClose}>{t("ui.blank_canvas_manual_79e93a")}</Button></div> : stage === 'CONFIGURE' ? <div className="builder-fields">
-      <label>{t("ui.idea_b202bc")}<textarea placeholder={t('placeholder.LibraryView_87_0')} aria-label={t("ui.builder_idea_bf36b1")} value={answers.idea} onChange={event => setAnswers({ ...answers, idea: event.target.value })} /></label>
+      <label>{t("ui.idea_b202bc")}<textarea placeholder={t('placeholder.LibraryView_87_0')} autoFocus aria-label={t("ui.builder_idea_bf36b1")} value={answers.idea} onChange={event => setAnswers({ ...answers, idea: event.target.value })} /></label>
       <Button variant="secondary" type="button" disabled={!answers.idea.trim() || !catalog.length} onClick={() => { setProposal(null); setBlueprintId(suggestBlueprint(answers.idea, catalog).id) }}>{t("ui.suggest_from_library_ae2583")}</Button>
       <label>{t("ui.blueprint_696f52")}<select aria-label={t("ui.builder_blueprint_2d4065")} value={blueprintId} onChange={event => { chosen.current = true; setProposal(null); setBlueprintId(event.target.value) }}>{catalog.map(item => <option key={item.id} value={item.id}>{item.builtIn ? productLabel(item.name) : item.name} {t("ui.v_0bb917")}{item.version}</option>)}</select></label>
       <label>{t("ui.goal_cdbf69")}<select value={answers.goal} onChange={event => { goalChosen.current = true; setAnswers({ ...answers, goal: event.target.value as BuilderAnswers['goal'] }) }}>{['DISCOVER', 'BUILD', 'INVESTIGATE', 'REVIEW'].map(value => <option key={value} value={value}>{enumLabel(value)}</option>)}</select></label>
