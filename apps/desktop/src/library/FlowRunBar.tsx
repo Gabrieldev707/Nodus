@@ -73,6 +73,16 @@ async function currentPrompt(projectId: string, sessionId: string): Promise<'REA
   return /Ask Codex|\? for shortcuts|context left|bypass permissions|auto mode/iu.test(screen) ? 'READY' : 'TIMEOUT'
 }
 
+/** Fit padding that keeps a framed step out from under the Canvas toolbars above and this bar and the dock below. */
+function clearOfOverlays() {
+  const canvas = document.querySelector('.navigation-canvas')?.getBoundingClientRect()
+  if (!canvas) return 0.4
+  const rect = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].filter(element => element.offsetParent).map(element => element.getBoundingClientRect())
+  const top = Math.max(canvas.top, ...rect('.canvas-mode-tools, .canvas-connection-tools, .path-controls, .canvas-spatial-tools').map(box => box.bottom)) - canvas.top + 16
+  const bottom = canvas.bottom - Math.min(canvas.bottom, ...rect('.flow-run, .canvas-toolbar').map(box => box.top)) + 16
+  return { top: `${Math.round(top)}px`, bottom: `${Math.round(bottom)}px`, left: '48px', right: '48px' } as const
+}
+
 /** n8n-style run bar for a Library flow: run, see each step, approve the agent, record what it delivered. */
 export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: string }) {
   useLocale()
@@ -108,7 +118,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
     if (pending) return; setPending(true); setError(null); setNotice(null)
     try { const value = await action(); if (value) setState(value) } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t('errors.generic')) } finally { setPending(false) }
   }
-  const frame = useCallback((nodeId: string) => { void getCanvasFlow(editor)?.fitView({ nodes: [{ id: nodeId }], padding: .4, maxZoom: .7, duration: 200 }) }, [editor])
+  const frame = useCallback((nodeId: string) => { void getCanvasFlow(editor)?.fitView({ nodes: [{ id: nodeId }], padding: clearOfOverlays(), maxZoom: .7, duration: 200 }) }, [editor])
   if (!state || left === null || !host) return null
   const stale = state.steps.find(step => step.stale)
   const steps = state.steps, done = steps.filter(step => step.status === 'DONE' || step.status === 'SKIPPED').length
