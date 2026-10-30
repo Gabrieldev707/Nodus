@@ -1,5 +1,5 @@
 import { Button } from '../appearance/Button.js'
-import { t, useLocale, productLabel } from '../i18n/i18n.js'
+import { t, useLocale, productLabel, notificationText } from '../i18n/i18n.js'
 import { CheckCheck, ExternalLink, Maximize2, Settings2 } from 'lucide-react'
 import type { NotificationRecord, NotificationSnapshot, Project } from '@nodus/domain'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
@@ -27,7 +27,7 @@ export function NotificationCenter({ snapshot, projects, error, onClose, onOpen,
         <span className="notification-severity" aria-label={record.severity} />
         <Button variant="ghost" className="notification-content" type="button" onClick={() => onOpen(record)}>
           <span><strong>{productLabel(record.title)}</strong>{record.groupCount > 1 ? <small>{record.groupCount} {t("ui.grouped_events_6d6397")}</small> : null}</span>
-          <p>{record.body}</p>
+          <p>{notificationText(record.body)}</p>
           <small>{names.get(record.projectId) ?? t('uc.unavailableProject')} · <time dateTime={record.updatedAt}>{time(record.updatedAt)}</time></small>
           <small className="notification-destination">{names.has(record.projectId) ? notificationDestination(record) : t("uc.unavailableProject")}</small>
           {!record.sourceEventAvailable ? <small className="notification-limitation">{t("ui.source_event_unavailable_opening_safe_historical_context_b3c892")}</small> : null}

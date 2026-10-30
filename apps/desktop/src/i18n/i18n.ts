@@ -87,3 +87,6 @@ if (typeof window !== 'undefined') {
   window.addEventListener('storage', event => { if (!nativeLocale() && (event.key === LOCALE_STORAGE_KEY || event.key === null)) { preference = readLocalePreference(storage()); persistenceError = false; changed() } })
   changed()
 }
+
+/** Notification bodies are built from parts joined by " · " (project name, short English phrases); translate each known part. */
+export function notificationText(text: string): string { return text.split(' · ').map(part => productLabel(part)).join(' · ') }

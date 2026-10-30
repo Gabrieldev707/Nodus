@@ -88,8 +88,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: rascunho idêntico à versão salva aparece como "Salvo localmente · vN"; validado salvando, recarregando e reabrindo (v2). Com mudança real não salva, segue avisando.
 18c. [x] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa.
    - ✅ 30/10: não é do app: nenhum caminho do código preenche o campo com a instrução; o texto foi escrito ali pelo meu script de teste (que procurou o primeiro campo do diálogo).
-18d. [~] Textos errados/em inglês.
-   - ✅ 30/10: "nenhum provedor conectado" virou "Trechos e resultados guardados neste dispositivo"; pedidos de permissão de execução e de mensagem a provedor agora em pt com contagem e cobrança certas (validado: "Enviar mensagem ao ChatGPT · … O uso conta no seu plano do ChatGPT"). Falta: toast "Permission required" e dois botões "Editar".
+18d. [x] Textos errados/em inglês.
+   - ✅ 30/10: "nenhum provedor conectado" virou "Trechos e resultados guardados neste dispositivo"; pedidos de permissão de execução e de mensagem a provedor agora em pt com contagem e cobrança certas (validado: "Enviar mensagem ao ChatGPT · … O uso conta no seu plano do ChatGPT"). Também: avisos e lista de notificações traduzem título e partes do corpo ("Permissão necessária", "proj · pedido aberto", teste novo); botão da nota agora diz "Editar nota" (o outro "Editar" é o modo do Canvas).
 19. [ ] Página "Login concluído" do ChatGPT bonita; pesquisar se o login da OpenAI aceita o logo do Nodus (hoje mostra robô padrão).
 20. [ ] Modais: integrar a branch `claude/frosty-dhawan-db47f3` (commit `52e1ee3`).
 
