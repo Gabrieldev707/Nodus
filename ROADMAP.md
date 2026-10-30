@@ -80,7 +80,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 18. [x] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
    - ✅ 30/10: nomes repetidos ganham o objetivo do usuário (ou a data, nos antigos): "… · 28/10, 02:12" e "… · 28/10, 21:40" no app.
 17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
-18a. [ ] Terminal abre `cmd` por padrão no Windows; decidir se deve ser PowerShell. Cabeçalho da sessão mostra "Shell ·  · Parado" com separador sobrando.
+18a. [ ] 🔒 Terminal abre `cmd` por padrão no Windows: decisão sua. Recomendo PowerShell (padrão do Windows Terminal); mudar exige revisar testes que esperam `cmd`.
+   - 30/10: o "separador sobrando" no cabeçalho não existe; era a leitura de texto juntando o ícone ao rótulo (na tela: "Shell · Encerrada ao fechar o app").
 18a2. [ ] Painel lateral do diagrama lista relações com IDs internos (`el_7978…`) em vez dos nomes dos blocos.
 18b. [ ] Status "Rascunho da sessão restaurado" aparece mesmo quando o rascunho é igual ao salvo.
 18c. [ ] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa (verificar se é intencional).
