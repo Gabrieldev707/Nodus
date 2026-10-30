@@ -63,7 +63,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: não é bug: medido no app, arrastar o fundo move a vista (+150/+40). O teste anterior começou o arrasto sobre um painel.
 14a. [x] Painéis flutuantes (Visualizar/Editar, Conectar/Inspetor, Path) não podem cobrir nós; nó novo não pode nascer atrás do dock ou do painel do fluxo.
    - ✅ 30/10: ao ir para uma etapa, o enquadramento desconta as barras de cima, o painel do fluxo e o dock; 8/8 etapas do fluxo de teste ficaram livres. Resta: bloco mais alto que a área livre (Conversa 720×560) ainda encosta ~20px no painel.
-15. [ ] Dock desabilitado em Visualizar precisa dizer por quê, em pt, sem depender de passar o mouse.
+15. [x] Dock desabilitado em Visualizar precisa dizer por quê, em pt, sem depender de passar o mouse.
+   - ✅ 30/10: o dock não fica mais desabilitado: clicar num bloco no modo Visualizar muda para Editar e cria o bloco já selecionado. Validado no app (Nota criada a partir de Visualizar, depois desfeita).
 16. [ ] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
 17. [ ] Primeiro uso de 7 para 2 passos; agente em 1 clique; arestas arrastáveis.
 18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
