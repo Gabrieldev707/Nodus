@@ -59,7 +59,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 14. [x] Nós sobrepostos: a Conversa criada pelo dock ficou exatamente embaixo de outro nó (clicar nela seleciona o diagrama).
    - ✅ 30/10: não havia sobreposição nos dados; o conteúdo interativo (conversa, terminal) impedia a seleção do bloco, e Focar/Inspetor agiam no bloco anterior. Agora qualquer clique dentro do bloco o seleciona; validado no app (Focar abriu a Conversa clicada).
-14b. [ ] Arrastar o fundo do Canvas não move a vista em algumas áreas (mesmo sintoma que o diagrama tinha).
+14b. [x] Arrastar o fundo do Canvas não move a vista em algumas áreas.
+   - ✅ 30/10: não é bug: medido no app, arrastar o fundo move a vista (+150/+40). O teste anterior começou o arrasto sobre um painel.
 14a. [x] Painéis flutuantes (Visualizar/Editar, Conectar/Inspetor, Path) não podem cobrir nós; nó novo não pode nascer atrás do dock ou do painel do fluxo.
    - ✅ 30/10: ao ir para uma etapa, o enquadramento desconta as barras de cima, o painel do fluxo e o dock; 8/8 etapas do fluxo de teste ficaram livres. Resta: bloco mais alto que a área livre (Conversa 720×560) ainda encosta ~20px no painel.
 15. [ ] Dock desabilitado em Visualizar precisa dizer por quê, em pt, sem depender de passar o mouse.
