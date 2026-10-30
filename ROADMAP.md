@@ -67,8 +67,10 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: o dock não fica mais desabilitado: clicar num bloco no modo Visualizar muda para Editar e cria o bloco já selecionado. Validado no app (Nota criada a partir de Visualizar, depois desfeita).
 15a. [x] Criar um bloco pelo dock não entra no histórico.
    - ✅ 30/10: não se reproduz: criar (de Editar ou de Visualizar) habilita o Desfazer, e dois Desfazer removeram as duas notas da tela. A leitura anterior foi feita depois de já ter desfeito.
-15b. [ ] Remover um bloco tira do Canvas mas mantém o registro do nó nos dados (snapshot continua contando); decidir se precisa de limpeza/lixeira visível.
-16. [ ] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
+15b. [x] Remover um bloco tira do Canvas mas mantém o registro do nó nos dados (snapshot continua contando); decidir se precisa de limpeza/lixeira visível.
+   - ✅ 30/10: é proposital (`canvas-structure-service`: nós omitidos mantêm conteúdo, histórico e processos). A lacuna de produto foi para a fase I (item 33a: lixeira para ver/restaurar/apagar blocos removidos).
+16. [x] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
+   - ✅ 30/10: dentro do bloco, o título repetido, a dica de comandos e os detalhes técnicos ficam só no Focar; área do terminal de 277px para 372px (~6 linhas a mais), medido no app com a CLI aberta.
 17. [ ] Primeiro uso de 7 para 2 passos; agente em 1 clique; arestas arrastáveis.
 18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
 17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
@@ -106,6 +108,7 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 31. [ ] Fechar o app no meio de um fluxo e de um Handoff: ao reabrir, estado honesto (sem "rodando" eterno), nada perdido.
 32. [ ] Backup → restaurar no perfil de teste com fluxos, conversas e execuções; conferir que tudo volta.
+33a. [ ] Lixeira de blocos removidos: ver, restaurar ou apagar de vez (hoje ficam guardados sem acesso).
 33. [ ] Projeto sem Git, projeto com Git sujo e pasta com espaço/acentos no caminho.
 
 ### J. Idioma e acessibilidade
