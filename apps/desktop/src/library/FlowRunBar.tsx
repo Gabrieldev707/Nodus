@@ -44,14 +44,33 @@ async function agentPrompt(projectId: string, sessionId: string, onTrust: () => 
   })
 }
 
-/** For a CLI that is already open: what its screen shows last decides whether it is at its prompt. */
-async function currentPrompt(projectId: string, sessionId: string): Promise<'READY' | 'TRUST' | 'LOGIN' | 'TIMEOUT'> {
+/** The text currently on a CLI's screen: ConPTY only redraws changed cells, so the raw stream cannot be searched. */
+async function visibleScreen(history: string): Promise<string> {
+  const { Terminal } = await import('@xterm/xterm')
+  const sizes = [...history.matchAll(new RegExp(String.raw`\u001b\[8;(\d{1,3});(\d{1,3})t`, 'gu'))]
+  const size = (match: RegExpMatchArray | undefined) => match ? [Math.max(20, Math.min(240, Number(match[2]))), Math.max(4, Math.min(80, Number(match[1])))] as const : [120, 30] as const
+  const term = new Terminal({ cols: size(sizes[0])[0], rows: size(sizes[0])[1], allowProposedApi: false })
+  try {
+    let offset = 0
+    for (const match of sizes) { await new Promise<void>(resolve => term.write(history.slice(offset, match.index), resolve)); term.resize(...size(match)); offset = match.index + match[0].length }
+    await new Promise<void>(resolve => term.write(history.slice(offset), resolve))
+    const buffer = term.buffer.active, rows: string[] = []
+    for (let line = buffer.baseY; line < buffer.baseY + term.rows; line++) rows.push(buffer.getLine(line)?.translateToString(true) ?? '')
+    return rows.join('\n')
+  } finally { term.dispose() }
+}
+
+/** For a CLI that is already open: only what is on its screen now decides whether it is at its prompt. */
+async function currentPrompt(projectId: string, sessionId: string): Promise<'READY' | 'TRUST' | 'LOGIN' | 'ASKING' | 'TIMEOUT'> {
   const shell = await window.nodus!.execution.workspaceShell(projectId, sessionId).catch(() => null)
-  const screen = plain(shell?.scrollback ?? '').slice(-3000)
-  const last = (pattern: RegExp) => Math.max(-1, ...[...screen.matchAll(pattern)].map(match => match.index ?? -1))
-  const at = { READY: last(/Ask Codex|\? for shortcuts|context left|bypass permissions|auto mode/giu), TRUST: last(/Trust this folder|Do you trust/giu), LOGIN: last(/Select login method|Sign in with|Not logged in|Please run \/login/giu) }
-  const latest = (Object.entries(at) as Array<[keyof typeof at, number]>).sort((a, b) => b[1] - a[1])[0]!
-  return latest[1] < 0 ? 'TIMEOUT' : latest[0]
+  const screen = await visibleScreen(shell?.scrollback ?? '')
+  if (/Trust this folder|Do you trust/iu.test(screen)) return 'TRUST'
+  if (/Select login method|Sign in with|Not logged in|Please run \/login/iu.test(screen)) return 'LOGIN'
+  // A question on screen (permission, confirmation) waits for the person; typing the task there would answer it.
+  if (/Do you want to proceed|Esc to cancel|\(y\/n\)/iu.test(screen)) return 'ASKING'
+  // A CLI still working ("esc to interrupt") is not at its prompt, even when its status line looks ready.
+  if (/esc to interrupt/iu.test(screen)) return 'TIMEOUT'
+  return /Ask Codex|\? for shortcuts|context left|bypass permissions|auto mode/iu.test(screen) ? 'READY' : 'TIMEOUT'
 }
 
 /** n8n-style run bar for a Library flow: run, see each step, approve the agent, record what it delivered. */
@@ -137,7 +156,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
       if (prompt !== 'READY') {
         // Never type into a CLI that is not at its prompt: a login menu or a trust question would receive the task.
         await navigator.clipboard.writeText(approved.task).catch(() => undefined)
-        setNotice(t(prompt === 'LOGIN' ? 'flow.login' : prompt === 'TRUST' ? 'flow.trust' : 'flow.notReady'))
+        setNotice(t(prompt === 'LOGIN' ? 'flow.login' : prompt === 'TRUST' ? 'flow.trust' : prompt === 'ASKING' ? 'flow.agentAsking' : 'flow.notReady'))
       } else {
         await window.nodus!.terminal.write({ projectId, nodeId: null, sessionId, data: paste(approved.task) })
         await new Promise(resolve => setTimeout(resolve, 300))

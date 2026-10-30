@@ -50,8 +50,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 29/10: "Aprovar e executar" roda o agente sem terminal e conclui a etapa com a resposta, arquivos alterados e ações negadas; "Acompanhar no terminal" mantém o caminho antigo. Validado no app com Claude Code (Haiku) na Revisão de arquitetura: etapa concluída sozinha, fluxo foi a 7/8.
 11. [x] Etapa de Conversa dentro do fluxo (ChatGPT conversando, saída vira contexto da próxima etapa).
    - ✅ 29/10: no fluxo Conversa → Handoff → Execução, conversei com o ChatGPT (GPT-6-Luna) dentro do bloco; "Executar fluxo" fechou a etapa com a troca e a tarefa do agente trouxe a conversa logo abaixo do objetivo. Corrigido: chips do painel em inglês ("Conversation") e traduções pt-BR com "Conversation" misturado.
-12. [~] Rótulos "USER:"/"ASSISTANT:", "Selected files:", "Elements:" ainda em inglês dentro da tarefa. Tarefa enviada com títulos localizados e quebras de linha preservadas; checar prontidão também quando a sessão já está aberta.
-   - 29/10 (parcial, sem validar no app): rótulos da tarefa em pt (teste novo); sessão já aberta agora lê a tela antes de colar (login/confiança bloqueiam). Falta: validar no app e checar quebras de linha no colar.
+12. [x] Rótulos "USER:"/"ASSISTANT:", "Selected files:", "Elements:" ainda em inglês dentro da tarefa. Tarefa enviada com títulos localizados e quebras de linha preservadas; checar prontidão também quando a sessão já está aberta.
+   - 29/10 (parcial, sem validar no app): rótulos da tarefa em pt (teste novo); sessão já aberta agora lê a tela antes de colar (login/confiança bloqueiam). Validado 30/10: com a sessão aberta e o Claude parado numa pergunta de permissão, o painel avisou "esperando uma resposta sua" e não colou nada. A leitura agora usa a tela real (histórico reproduzido num xterm invisível), porque o ConPTY só redesenha células e o fluxo bruto engana. Quebras de linha chegam como colagem multilinha.
 13. [ ] Arestas coloridas por estado; aviso de etapa desatualizada quando algo anterior muda; contador do painel atualiza quando a etapa é concluída por fora.
 
 ### D. Usabilidade do Canvas e telas
