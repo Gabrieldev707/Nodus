@@ -57,7 +57,9 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 ### D. Usabilidade do Canvas e telas
 
-14. [ ] Nós sobrepostos: a Conversa criada pelo dock ficou exatamente embaixo de outro nó (clicar nela seleciona o diagrama).
+14. [x] Nós sobrepostos: a Conversa criada pelo dock ficou exatamente embaixo de outro nó (clicar nela seleciona o diagrama).
+   - ✅ 30/10: não havia sobreposição nos dados; o conteúdo interativo (conversa, terminal) impedia a seleção do bloco, e Focar/Inspetor agiam no bloco anterior. Agora qualquer clique dentro do bloco o seleciona; validado no app (Focar abriu a Conversa clicada).
+14b. [ ] Arrastar o fundo do Canvas não move a vista em algumas áreas (mesmo sintoma que o diagrama tinha).
 14a. [ ] Painéis flutuantes (Visualizar/Editar, Conectar/Inspetor, Path) não podem cobrir nós; nó novo não pode nascer atrás do dock ou do painel do fluxo.
 15. [ ] Dock desabilitado em Visualizar precisa dizer por quê, em pt, sem depender de passar o mouse.
 16. [ ] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
