@@ -82,7 +82,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
 18a. [ ] 🔒 Terminal abre `cmd` por padrão no Windows: decisão sua. Recomendo PowerShell (padrão do Windows Terminal); mudar exige revisar testes que esperam `cmd`.
    - 30/10: o "separador sobrando" no cabeçalho não existe; era a leitura de texto juntando o ícone ao rótulo (na tela: "Shell · Encerrada ao fechar o app").
-18a2. [ ] Painel lateral do diagrama lista relações com IDs internos (`el_7978…`) em vez dos nomes dos blocos.
+18a2. [x] Painel lateral do diagrama lista relações com IDs internos (`el_7978…`) em vez dos nomes dos blocos.
+   - ✅ 30/10: origem e destino mostram o nome do bloco ("api (handler.js)" → "domain (order.js)"), validado no Inspetor do diagrama.
 18b. [ ] Status "Rascunho da sessão restaurado" aparece mesmo quando o rascunho é igual ao salvo.
 18c. [ ] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa (verificar se é intencional).
 18d. [ ] Textos errados/em inglês: "nenhum provedor conectado" com ChatGPT ligado, pedidos de permissão, toast "Permission required", dois botões "Editar".
