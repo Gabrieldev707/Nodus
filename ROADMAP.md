@@ -86,7 +86,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: origem e destino mostram o nome do bloco ("api (handler.js)" → "domain (order.js)"), validado no Inspetor do diagrama.
 18b. [x] Status "Rascunho da sessão restaurado" aparece mesmo quando o rascunho é igual ao salvo.
    - ✅ 30/10: rascunho idêntico à versão salva aparece como "Salvo localmente · vN"; validado salvando, recarregando e reabrindo (v2). Com mudança real não salva, segue avisando.
-18c. [ ] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa (verificar se é intencional).
+18c. [x] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa.
+   - ✅ 30/10: não é do app: nenhum caminho do código preenche o campo com a instrução; o texto foi escrito ali pelo meu script de teste (que procurou o primeiro campo do diálogo).
 18d. [ ] Textos errados/em inglês: "nenhum provedor conectado" com ChatGPT ligado, pedidos de permissão, toast "Permission required", dois botões "Editar".
 19. [ ] Página "Login concluído" do ChatGPT bonita; pesquisar se o login da OpenAI aceita o logo do Nodus (hoje mostra robô padrão).
 20. [ ] Modais: integrar a branch `claude/frosty-dhawan-db47f3` (commit `52e1ee3`).
