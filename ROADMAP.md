@@ -88,7 +88,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: rascunho idêntico à versão salva aparece como "Salvo localmente · vN"; validado salvando, recarregando e reabrindo (v2). Com mudança real não salva, segue avisando.
 18c. [x] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa.
    - ✅ 30/10: não é do app: nenhum caminho do código preenche o campo com a instrução; o texto foi escrito ali pelo meu script de teste (que procurou o primeiro campo do diálogo).
-18d. [ ] Textos errados/em inglês: "nenhum provedor conectado" com ChatGPT ligado, pedidos de permissão, toast "Permission required", dois botões "Editar".
+18d. [~] Textos errados/em inglês.
+   - ✅ 30/10: "nenhum provedor conectado" virou "Trechos e resultados guardados neste dispositivo"; pedidos de permissão de execução e de mensagem a provedor agora em pt com contagem e cobrança certas (validado: "Enviar mensagem ao ChatGPT · … O uso conta no seu plano do ChatGPT"). Falta: toast "Permission required" e dois botões "Editar".
 19. [ ] Página "Login concluído" do ChatGPT bonita; pesquisar se o login da OpenAI aceita o logo do Nodus (hoje mostra robô padrão).
 20. [ ] Modais: integrar a branch `claude/frosty-dhawan-db47f3` (commit `52e1ee3`).
 
@@ -106,6 +107,7 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 25. [ ] Handoff e fluxo: contexto com instruções maliciosas (UNTRUSTED_DATA) não pode virar comando; segredos (.env, tokens) não podem entrar no contexto enviado.
 26. [ ] IPC: chamar cada método do preload com entradas inválidas/caminhos fora do projeto (`..`, absolutos, links) e confirmar recusa.
+27a. [ ] Em 30/10 um pedido de mensagem ao ChatGPT foi aprovado ~1–3 s depois de aparecer, sem clique dos scripts; não há aprovação automática no código para esse recurso. Confirmar com o usuário se clicou; se não, investigar e registrar a origem de cada decisão.
 27. [ ] Permissões: a auto-aprovação de "Aprovar e enviar"/"Executar com" só resolve o pedido exato, uma vez; nunca outro recurso.
 28. [ ] Perfil de execução: `workspace-write` do Claude não escreve fora do projeto; `read-only` realmente não edita.
 

@@ -30,8 +30,8 @@ export function PermissionRequests({ projectId, compact = false, highlightId = n
     {error ? <p role="alert" className="permission-error">{error}</p> : null}
     {!requests.length ? <p className="permission-empty">{t("ui.no_pending_requests_4c963f")}</p> : null}
     {requests.map(request => <article key={request.id} className="permission-card" data-highlighted={request.id === highlightId}>
-      <header><ShieldCheck /><span><small>{productLabel(permissionCapabilityLabels[request.capability])}</small><strong>{request.resource.startsWith('agent-terminal:')?(pt?'Abrir terminal do agente':'Open agent terminal'):request.action}</strong></span><em>{pt?'Aguardando você':'Awaiting you'}</em></header>
-      {request.resource.startsWith('agent-terminal:')?<p>{pt?'Permitir que a CLI do agente seja iniciada na pasta deste projeto. As ações seguintes usam as permissões da própria CLI.':'Allow the agent CLI to start in this project folder. Subsequent actions use the CLI’s own permissions.'}</p>:<><code>{request.resource}</code><p>{request.reason}</p></>}
+      <header><ShieldCheck /><span><small>{productLabel(permissionCapabilityLabels[request.capability])}</small><strong>{describe(request, pt).title}</strong></span><em>{pt?'Aguardando você':'Awaiting you'}</em></header>
+      {describe(request, pt).known ? <p>{describe(request, pt).body}</p> : <><code>{request.resource}</code><p>{request.reason}</p></>}
       <details className="permission-context"><summary>{t("ui.request_context_b9c115")}</summary><code>{request.capability}</code><code>{request.resource}</code><dl>{contextRows(request).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{productLabel(label)}</dt><dd><code>{value}</code></dd></div>)}</dl></details>
       <p className="permission-duration">{t("hp.permissionOnce")}</p><div className="permission-primary-actions"><Button variant="secondary" disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'DENY', null)}>{t("ui.deny_once_45b82e")}</Button><Button variant="primary" actionIcon="check" className="permission-allow" disabled={busy === request.id} type="button" onClick={() => void resolve(request, 'ALLOW', null)}>{t("ui.allow_once_168511")}</Button></div>
       <details><summary>{t("ui.remember_decision_0cc4ee")}</summary><div className="permission-scope-actions">
@@ -39,6 +39,22 @@ export function PermissionRequests({ projectId, compact = false, highlightId = n
       </div></details>
     </article>)}
   </section>
+}
+
+const executorNames: Readonly<Record<string, string>> = { codex: 'Codex', claude: 'Claude Code' }
+const providerNames: Readonly<Record<string, string>> = { CHATGPT: 'ChatGPT', OPENAI: 'OpenAI', ANTHROPIC: 'Claude', GEMINI: 'Gemini' }
+/** Plain-language title and body for the requests people meet in normal use; anything else shows the core's own text. */
+function describe(request: { readonly resource: string; readonly action: string; readonly reason: string }, pt: boolean): { readonly title: string; readonly body: string; readonly known: boolean } {
+  if (request.resource.startsWith('agent-terminal:')) return { known: true, title: pt ? 'Abrir terminal do agente' : 'Open agent terminal', body: pt ? 'Permitir que a CLI do agente seja iniciada na pasta deste projeto. As ações seguintes usam as permissões da própria CLI.' : 'Allow the agent CLI to start in this project folder. Subsequent actions use the CLI’s own permissions.' }
+  if (request.resource.startsWith('executor:')) { const name = executorNames[request.resource.slice(9)] ?? request.resource.slice(9); return { known: true, title: pt ? `Executar ${name}` : `Run ${name}`, body: pt ? `Rodar ${name} uma vez com a tarefa e o contexto que você revisou, sem terminal, na pasta deste projeto.` : `Run ${name} once with the task and context you reviewed, without a terminal, in this project folder.` } }
+  const api = /^conversation-api:([A-Z]+):/u.exec(request.resource)
+  if (api) {
+    const name = providerNames[api[1]!] ?? api[1]!, counts = /(\d+) recent messages, (\d+) selected references and (\d+) text attachments/u.exec(request.reason)
+    const what = counts ? (pt ? `a mensagem atual, ${counts[1]} mensagem(ns) recente(s), ${counts[2]} referência(s) e ${counts[3]} anexo(s) de texto` : `the current message, ${counts[1]} recent message(s), ${counts[2]} reference(s) and ${counts[3]} text attachment(s)`) : (pt ? 'a mensagem atual' : 'the current message')
+    const billing = api[1] === 'CHATGPT' ? (pt ? 'O uso conta no seu plano do ChatGPT.' : 'Usage counts against your ChatGPT plan.') : (pt ? 'A cobrança é da API do provedor, separada de assinaturas.' : 'Billing is the provider API’s, separate from subscriptions.')
+    return { known: true, title: pt ? `Enviar mensagem ao ${name}` : `Send a message to ${name}`, body: `${pt ? 'Enviar' : 'Send'} ${what}. ${billing}` }
+  }
+  return { known: false, title: request.action, body: request.reason }
 }
 
 export function PermissionCenter({ projectId, projectName, highlightId, onClose }: { projectName?: string | null; projectId: string | null; highlightId?: string | null; onClose: () => void }) {
