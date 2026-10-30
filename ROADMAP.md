@@ -65,7 +65,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: ao ir para uma etapa, o enquadramento desconta as barras de cima, o painel do fluxo e o dock; 8/8 etapas do fluxo de teste ficaram livres. Resta: bloco mais alto que a área livre (Conversa 720×560) ainda encosta ~20px no painel.
 15. [x] Dock desabilitado em Visualizar precisa dizer por quê, em pt, sem depender de passar o mouse.
    - ✅ 30/10: o dock não fica mais desabilitado: clicar num bloco no modo Visualizar muda para Editar e cria o bloco já selecionado. Validado no app (Nota criada a partir de Visualizar, depois desfeita).
-15a. [ ] Criar um bloco pelo dock não entra no histórico: o Desfazer fica desabilitado logo depois.
+15a. [x] Criar um bloco pelo dock não entra no histórico.
+   - ✅ 30/10: não se reproduz: criar (de Editar ou de Visualizar) habilita o Desfazer, e dois Desfazer removeram as duas notas da tela. A leitura anterior foi feita depois de já ter desfeito.
 15b. [ ] Remover um bloco tira do Canvas mas mantém o registro do nó nos dados (snapshot continua contando); decidir se precisa de limpeza/lixeira visível.
 16. [ ] Terminal do agente no nó com altura útil (hoje 13 linhas; menus do Codex não cabem).
 17. [ ] Primeiro uso de 7 para 2 passos; agente em 1 clique; arestas arrastáveis.
