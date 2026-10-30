@@ -290,3 +290,14 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary); opacit
 .flow-run__next textarea { min-height: 44px; max-height: 140px; resize: vertical; }
 .flow-run__actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .flow-run__done, .flow-run__notice { margin: 0; font-size: 12px; opacity: .85; }
+
+/* Flow progress on the Canvas: delivered connections are solid, the one feeding a working step moves, stale ones warn. */
+.react-flow__edge[data-flow="done"] .react-flow__edge-path{stroke:var(--success,#3fb37f);stroke-width:2}
+.react-flow__edge[data-flow="active"] .react-flow__edge-path{stroke:var(--accent,#7c8cff);stroke-width:2;stroke-dasharray:6 4;animation:flow-edge-run 900ms linear infinite}
+.react-flow__edge[data-flow="stale"] .react-flow__edge-path{stroke:var(--warning,#d6a23a);stroke-width:2;stroke-dasharray:3 4}
+.react-flow__edge[data-flow="pending"] .react-flow__edge-path{opacity:.55}
+@keyframes flow-edge-run{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.react-flow__edge[data-flow="active"] .react-flow__edge-path{animation:none}}
+.flow-run__steps li[data-status="STALE"] button{border-color:var(--warning,#d6a23a);color:var(--warning,#d6a23a)}
+.flow-run__stale{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:8px;padding:8px 10px;border:1px solid var(--warning,#d6a23a);border-radius:8px;font-size:12px}
+.flow-run__stale p{margin:0;display:flex;gap:6px;align-items:flex-start}

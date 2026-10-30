@@ -30,6 +30,7 @@ export function registerLibraryIpc(ipc: ContextIpcMain, service: CoreApplication
       flowApprove: (value: unknown) => { const v = step.extend({ locale }).strict().parse(value); return flows.approve(v.projectId, v.pathId, v.nodeId, v.locale) },
       flowComplete: (value: unknown) => { const v = step.extend({ output: z.string().max(200_000) }).strict().parse(value); return flows.complete(v.projectId, v.pathId, v.nodeId, v.output) },
       flowSkip: (value: unknown) => { const v = step.parse(value); return flows.skip(v.projectId, v.pathId, v.nodeId) },
+      flowReopen: (value: unknown) => { const v = step.parse(value); return flows.reopen(v.projectId, v.pathId, v.nodeId) },
       flowReset: (value: unknown) => { const v = path.parse(value); return flows.reset(v.projectId, v.pathId) },
     } : {}),
   }

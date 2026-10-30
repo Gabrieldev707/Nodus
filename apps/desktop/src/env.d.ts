@@ -78,7 +78,7 @@ type ProviderFocusScope = { projectId: string; nodeId: string; provider: Provide
 type ProviderFocusBounds = { x: number; y: number; width: number; height: number }
 
 /** Flow engine view of a Library Path (see @nodus/core FlowRunService). */
-type FlowState = { startedAt: string | null; steps: Array<{ nodeId: string; title: string; type: string; mode: 'AUTO' | 'APPROVAL' | 'MANUAL'; status: 'PENDING' | 'NEEDS_INPUT' | 'WAITING_APPROVAL' | 'RUNNING' | 'DONE' | 'SKIPPED'; output: string | null; inputs: string[]; template: boolean }> }
+type FlowState = { startedAt: string | null; steps: Array<{ nodeId: string; title: string; type: string; mode: 'AUTO' | 'APPROVAL' | 'MANUAL'; status: 'PENDING' | 'NEEDS_INPUT' | 'WAITING_APPROVAL' | 'RUNNING' | 'DONE' | 'SKIPPED'; output: string | null; inputs: string[]; template: boolean; stale: boolean }>; edges: Array<{ id: string; source: string; target: string }> }
 declare global {
   interface Window {
     readonly nodus?: {
@@ -110,6 +110,7 @@ declare global {
         flowApprove(projectId: string, pathId: string, nodeId: string, locale: 'en' | 'pt-BR'): Promise<{ task: string; agentSessionId: string | null; executorId: string | null }>
         flowComplete(projectId: string, pathId: string, nodeId: string, output: string): Promise<FlowState>
         flowSkip(projectId: string, pathId: string, nodeId: string): Promise<FlowState>
+        flowReopen(projectId: string, pathId: string, nodeId: string): Promise<FlowState>
         flowReset(projectId: string, pathId: string): Promise<FlowState>
       }
       readonly providerFocus: {

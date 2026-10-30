@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { builtInRecipes, composeStepTask, libraryText, flowOrder, stepUnblocked, upstreamOf, type FlowGraph, type FlowRun, type FlowStepMode, type FlowStepState, type LibraryPath, type Node } from '@nodus/domain'
 
 type Locale = 'en' | 'pt-BR'
@@ -26,6 +27,8 @@ export interface FlowStepView {
   readonly inputs: readonly string[]
   /** A note still holding the text the flow was created with: it waits for the user to edit it or keep it as is. */
   readonly template: boolean
+  /** Done, but something a previous step delivered has changed since: its result may no longer hold. */
+  readonly stale: boolean
 }
 
 const OUTPUT_LIMIT = 200_000
@@ -38,13 +41,14 @@ const portugueseLabels = (output: string) => ptLabels.reduce((text, [pattern, la
 export class FlowRunService {
   constructor(private readonly d: FlowRunDependencies) {}
 
-  state(projectId: string, pathId: string): { readonly startedAt: string | null; readonly steps: readonly FlowStepView[] } {
-    const path = this.path(projectId, pathId), graph = this.graph(path)
+  state(projectId: string, pathId: string): { readonly startedAt: string | null; readonly steps: readonly FlowStepView[]; readonly edges: ReadonlyArray<{ readonly id: string; readonly source: string; readonly target: string }> } {
+    const path = this.path(projectId, pathId), graph = this.graph(path), steps = path.run?.steps ?? {}
     return {
       startedAt: path.run?.startedAt ?? null,
+      edges: path.connectionIds.flatMap(id => { const edge = this.d.connections.get(id); return edge && graph.nodeIds.includes(edge.sourceNodeId) && graph.nodeIds.includes(edge.targetNodeId) ? [{ id, source: edge.sourceNodeId, target: edge.targetNodeId }] : [] }),
       steps: flowOrder(graph).map(nodeId => {
         const node = this.node(projectId, nodeId), state = path.run?.steps[nodeId]
-        return { nodeId, title: this.title(node), type: node.type, mode: this.mode(node), status: state?.status ?? 'PENDING', output: state?.output ?? null, inputs: upstreamOf(graph, nodeId), template: this.template(projectId, node) }
+        return { nodeId, title: this.title(node), type: node.type, mode: this.mode(node), status: state?.status ?? 'PENDING', output: state?.output ?? null, inputs: upstreamOf(graph, nodeId), template: this.template(projectId, node), stale: Boolean(state?.status === 'DONE' && state.basis && state.basis !== this.basis(projectId, graph, steps, nodeId)) }
       }),
     }
   }
@@ -104,7 +108,19 @@ export class FlowRunService {
     const node = this.node(projectId, nodeId), text = output.trim() || (node.type === 'NOTE' ? this.read(projectId, node) ?? '' : '')
     if (!text) throw new Error('FLOW_EMPTY_OUTPUT: Describe what this step delivered')
     const now = this.d.clock()
-    this.save(path, { ...path.run!, updatedAt: now, steps: { ...path.run!.steps, [nodeId]: { status: 'DONE', output: text.slice(0, OUTPUT_LIMIT), updatedAt: now } } })
+    const basis = this.mode(node) === 'AUTO' ? {} : { basis: this.basis(projectId, this.graph(path), path.run!.steps, nodeId) }
+    this.save(path, { ...path.run!, updatedAt: now, steps: { ...path.run!.steps, [nodeId]: { status: 'DONE', output: text.slice(0, OUTPUT_LIMIT), updatedAt: now, ...basis } } })
+    return this.run(projectId, pathId)
+  }
+
+  /** Opens a completed step again, with every step after it, so the flow redoes them from current inputs. */
+  reopen(projectId: string, pathId: string, nodeId: string) {
+    const path = this.path(projectId, pathId), graph = this.graph(path), now = this.d.clock()
+    if (!graph.nodeIds.includes(nodeId)) throw new Error('FLOW_UNKNOWN_STEP: Step not found in this flow')
+    const reset = new Set<string>([nodeId]), queue = [nodeId]
+    while (queue.length) { const id = queue.shift()!; for (const edge of graph.edges) if (edge.source === id && !reset.has(edge.target)) { reset.add(edge.target); queue.push(edge.target) } }
+    const steps = Object.fromEntries(Object.entries(path.run?.steps ?? {}).filter(([id]) => !reset.has(id)))
+    this.save(path, { startedAt: path.run?.startedAt ?? now, updatedAt: now, steps })
     return this.run(projectId, pathId)
   }
 
@@ -142,6 +158,18 @@ export class FlowRunService {
       return messages.length ? messages.map(message => `${message.role}: ${message.text}`).join('\n\n') : null
     }
     return null
+  }
+
+  /** Fingerprint of everything before a step, reading Canvas-backed steps live so an edit shows up without a rerun. */
+  private basis(projectId: string, graph: FlowGraph, steps: Readonly<Record<string, FlowStepState>>, nodeId: string): string {
+    const ancestors = new Set<string>(), queue = upstreamOf(graph, nodeId)
+    while (queue.length) { const id = queue.shift()!; if (!ancestors.has(id)) { ancestors.add(id); queue.push(...upstreamOf(graph, id)) } }
+    const hash = createHash('sha256')
+    for (const id of flowOrder(graph).filter(item => ancestors.has(item))) {
+      const node = this.node(projectId, id), state = steps[id]
+      hash.update(id).update('\0').update(state?.status === 'SKIPPED' ? '' : this.mode(node) === 'AUTO' ? this.read(projectId, node) ?? '' : state?.output ?? '').update('\0')
+    }
+    return hash.digest('hex')
   }
 
   private template(projectId: string, node: Node): boolean {

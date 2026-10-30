@@ -93,3 +93,28 @@ describe('Flow task language', () => {
     expect(task).not.toContain('Selected files:')
   })
 })
+
+describe('Flow staleness', () => {
+  it('marks a completed step stale when something before it changes, and exposes the flow edges', async () => {
+    const { core, project, path } = await appliedReview()
+    let { steps } = core.flows.run(project.id, path.id)
+    for (let guard = 0; guard < 10; guard++) {
+      const waiting = steps.find(step => step.status === 'NEEDS_INPUT')
+      if (!waiting) break
+      steps = (waiting.template ? core.flows.complete(project.id, path.id, waiting.nodeId, '') : core.flows.skip(project.id, path.id, waiting.nodeId)).steps
+    }
+    const enforce = steps.find(step => step.status === 'WAITING_APPROVAL')!
+    core.flows.approve(project.id, path.id, enforce.nodeId, 'pt-BR')
+    core.flows.complete(project.id, path.id, enforce.nodeId, 'Checagem criada.')
+    let state = core.flows.state(project.id, path.id)
+    expect(state.steps.find(step => step.nodeId === enforce.nodeId)).toMatchObject({ status: 'DONE', stale: false })
+    expect(state.edges.length).toBeGreaterThan(0)
+    expect(state.edges.every(edge => path.nodeIds.includes(edge.source) && path.nodeIds.includes(edge.target))).toBe(true)
+
+    const rules = state.steps.find(step => step.title.includes('Intended architecture'))!
+    const note = core.repositories.notes.getByNode(project.id, rules.nodeId)!
+    await core.contextSurfaces.saveNote({ projectId: project.id, nodeId: rules.nodeId, markdown: '# Regras\n\nnova regra', expectedVersion: note.version })
+    state = core.flows.state(project.id, path.id)
+    expect(state.steps.find(step => step.nodeId === enforce.nodeId)).toMatchObject({ status: 'DONE', stale: true })
+  })
+})

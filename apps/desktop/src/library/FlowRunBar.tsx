@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Check, ChevronDown, ChevronUp, CircleDashed, CirclePause, Loader2, Play, RotateCcw, SkipForward, UserRound } from 'lucide-react'
+import { AlertTriangle, Check, ChevronDown, ChevronUp, CircleDashed, CirclePause, Loader2, Play, RotateCcw, SkipForward, UserRound } from 'lucide-react'
 import { Button } from '../appearance/Button.js'
 import { getLocale, productLabel, t, useLocale } from '../i18n/i18n.js'
 import { userMessage } from '../i18n/user-message.js'
@@ -90,12 +90,27 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
   }, [])
   const library = window.nodus!.library
   useEffect(() => { let active = true; void library.flowState(projectId, pathId).then(value => { if (active) setState(value) }, () => undefined); return () => { active = false } }, [projectId, pathId, library])
+  // Steps also change outside this bar (a note edited, a file selected, a result completed elsewhere): keep the bar current.
+  useEffect(() => {
+    const refresh = () => { if (!document.hidden) void library.flowState(projectId, pathId).then(value => setState(current => JSON.stringify(current) === JSON.stringify(value) ? current : value), () => undefined) }
+    const timer = setInterval(refresh, 3000); window.addEventListener('focus', refresh)
+    return () => { clearInterval(timer); window.removeEventListener('focus', refresh) }
+  }, [projectId, pathId, library])
+  // Colour the flow's connections on the Canvas by progress: delivered, in progress, or not reached yet.
+  useEffect(() => {
+    if (!state) return
+    const status = new Map(state.steps.map(step => [step.nodeId, step]))
+    const paint = () => { for (const edge of state.edges) { const element = document.querySelector<HTMLElement>(`.react-flow__edge[data-id="${edge.id}"]`); if (!element) continue; const source = status.get(edge.source), target = status.get(edge.target); element.dataset.flow = source?.stale || target?.stale ? 'stale' : target?.status === 'RUNNING' ? 'active' : source?.status === 'DONE' || source?.status === 'SKIPPED' ? 'done' : 'pending' } }
+    paint(); const timer = setInterval(paint, 1500)
+    return () => { clearInterval(timer); for (const edge of state.edges) delete document.querySelector<HTMLElement>(`.react-flow__edge[data-id="${edge.id}"]`)?.dataset.flow }
+  }, [state])
   const act = async (action: () => Promise<FlowState | void>) => {
     if (pending) return; setPending(true); setError(null); setNotice(null)
     try { const value = await action(); if (value) setState(value) } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t('errors.generic')) } finally { setPending(false) }
   }
   const frame = useCallback((nodeId: string) => { void getCanvasFlow(editor)?.fitView({ nodes: [{ id: nodeId }], padding: .4, maxZoom: .7, duration: 200 }) }, [editor])
   if (!state || left === null || !host) return null
+  const stale = state.steps.find(step => step.stale)
   const steps = state.steps, done = steps.filter(step => step.status === 'DONE' || step.status === 'SKIPPED').length
   const next = steps.find(step => step.status === 'RUNNING' || step.status === 'WAITING_APPROVAL' || step.status === 'NEEDS_INPUT')
   const configured = (step: Step) => {
@@ -180,12 +195,13 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
     </header>
     {collapsed ? null : <>
     <ol className="flow-run__steps">
-      {steps.map((step, index) => { const Icon = icons[step.status]; return <li key={step.nodeId} data-status={step.status}>
-        <button type="button" onClick={() => frame(step.nodeId)} title={`${index + 1}. ${stepTitle(step.title)} · ${t(`flow.status.${step.status}`)}`}>
+      {steps.map((step, index) => { const Icon = step.stale ? AlertTriangle : icons[step.status]; return <li key={step.nodeId} data-status={step.stale ? 'STALE' : step.status}>
+        <button type="button" onClick={() => frame(step.nodeId)} title={`${index + 1}. ${stepTitle(step.title)} · ${step.stale ? t('flow.stale') : t(`flow.status.${step.status}`)}`}>
           <Icon size={13} aria-hidden="true" /><span>{index + 1}. {stepTitle(step.title)}</span>
         </button>
       </li> })}
     </ol>
+    {stale ? <div className="flow-run__stale" role="status"><p><AlertTriangle size={13} aria-hidden="true" /> {t('flow.staleHint', { step: stepTitle(stale.title) })}</p><Button variant="secondary" type="button" disabled={pending} onClick={() => void act(() => library.flowReopen(projectId, pathId, stale.nodeId))}>{t('flow.redo')}</Button></div> : null}
     {next ? <div className="flow-run__next" role="status">
       <p><strong>{stepTitle(next.title)}</strong> · {t(`flow.status.${next.status}`)}</p>
       {next.status === 'NEEDS_INPUT' ? <p>{next.template ? t('flow.template') : next.mode === 'MANUAL' ? t('flow.needsManual') : t('flow.needsInput')}</p> : null}

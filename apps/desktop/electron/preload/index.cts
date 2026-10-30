@@ -92,6 +92,7 @@ const library = Object.freeze({
   flowApprove: (projectId: string, pathId: string, nodeId: string, locale: 'en' | 'pt-BR') => ipcRenderer.invoke('nodus:library:flowApprove', { projectId, pathId, nodeId, locale }),
   flowComplete: (projectId: string, pathId: string, nodeId: string, output: string) => ipcRenderer.invoke('nodus:library:flowComplete', { projectId, pathId, nodeId, output }),
   flowSkip: (projectId: string, pathId: string, nodeId: string) => ipcRenderer.invoke('nodus:library:flowSkip', { projectId, pathId, nodeId }),
+  flowReopen: (projectId: string, pathId: string, nodeId: string) => ipcRenderer.invoke('nodus:library:flowReopen', { projectId, pathId, nodeId }),
   flowReset: (projectId: string, pathId: string) => ipcRenderer.invoke('nodus:library:flowReset', { projectId, pathId }),
 })
 const conversation = Object.freeze({ timeline: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:conversation:timeline', { projectId, nodeId }), capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
