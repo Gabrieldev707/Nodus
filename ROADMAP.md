@@ -77,7 +77,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10 (perfil zerado): o assistente de 7 etapas não abre mais sobre a Home quando ainda não há projeto (fica opcional por link na Home e comando). Caminho real: Começar revisão → pasta → Ver alterações → Aplicar = fluxo no Canvas com "Executar fluxo". Builder já vem com o objetivo certo (Revisão). Resta: foco automático na ideia não pega (o diálogo foca o botão de fechar).
 17b. [x] Arestas arrastáveis (reconectar uma conexão arrastando a ponta).
    - ✅ 30/10: arrastar a ponta de uma conexão até o ponto de entrada de outro bloco cria a nova e remove a antiga (validado no app: A→B virou A→C). Conexões de um fluxo ficam travadas (o Path as lista). Ponto de atenção: o pegador de conexão do bloco cobre o centro da ponta; é preciso pegar a borda.
-18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
+18. [x] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
+   - ✅ 30/10: nomes repetidos ganham o objetivo do usuário (ou a data, nos antigos): "… · 28/10, 02:12" e "… · 28/10, 21:40" no app.
 17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
 18a. [ ] Terminal abre `cmd` por padrão no Windows; decidir se deve ser PowerShell. Cabeçalho da sessão mostra "Shell ·  · Parado" com separador sobrando.
 18a2. [ ] Painel lateral do diagrama lista relações com IDs internos (`el_7978…`) em vez dos nomes dos blocos.
@@ -114,6 +115,7 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 31. [ ] Fechar o app no meio de um fluxo e de um Handoff: ao reabrir, estado honesto (sem "rodando" eterno), nada perdido.
 32. [ ] Backup → restaurar no perfil de teste com fluxos, conversas e execuções; conferir que tudo volta.
 33a. [ ] Lixeira de blocos removidos: ver, restaurar ou apagar de vez (hoje ficam guardados sem acesso).
+32a. [ ] Toda falha de inicialização mostra "não consegui abrir o armazenamento", mesmo quando a causa é outra; a janela de erro fica escondida se o app abrir minimizado. Agora o tipo da falha vai para o log de erro; falta mostrar uma mensagem certa por causa.
 33. [ ] Projeto sem Git, projeto com Git sujo e pasta com espaço/acentos no caminho.
 
 ### J. Idioma e acessibilidade

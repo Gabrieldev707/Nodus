@@ -476,8 +476,10 @@ if (ownsProfile) app.whenReady().then(async () => {
       void createMainWindow()
     }
   })
-}).catch(async () => {
-  // Never display raw database paths, SQL, credentials or provider diagnostics.
+}).catch(async (error: unknown) => {
+  // Never display raw database paths, SQL, credentials or provider diagnostics; stderr gets only the failure's kind.
+  const kind = error instanceof Error ? `${error.name}${typeof (error as NodeJS.ErrnoException).code === 'string' ? ` ${(error as NodeJS.ErrnoException).code}` : ''}` : typeof error
+  process.stderr.write(`[nodus] startup failed: ${kind}\n`)
   dialog.showErrorBox('Nodus', 'Nodus could not open local storage. Your data has not been reset. Close other instances, check storage permissions and retry.')
   try { await core?.stop() } catch { /* bounded startup failure */ }
   shutdownComplete = true
