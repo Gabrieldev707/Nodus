@@ -90,7 +90,7 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: não é do app: nenhum caminho do código preenche o campo com a instrução; o texto foi escrito ali pelo meu script de teste (que procurou o primeiro campo do diálogo).
 18d. [x] Textos errados/em inglês.
    - ✅ 30/10: "nenhum provedor conectado" virou "Trechos e resultados guardados neste dispositivo"; pedidos de permissão de execução e de mensagem a provedor agora em pt com contagem e cobrança certas (validado: "Enviar mensagem ao ChatGPT · … O uso conta no seu plano do ChatGPT"). Também: avisos e lista de notificações traduzem título e partes do corpo ("Permissão necessária", "proj · pedido aberto", teste novo); botão da nota agora diz "Editar nota" (o outro "Editar" é o modo do Canvas).
-19. [ ] Página "Login concluído" do ChatGPT bonita; pesquisar se o login da OpenAI aceita o logo do Nodus (hoje mostra robô padrão).
+19. [x] Página "Login concluído" do ChatGPT bonita; pesquisar se o login da OpenAI aceita o logo do Nodus. — Sucesso e erro agora usam a mesma página com a marca (Nodus ↔ GPT, claro/escuro, sem script, mesma CSP); o erro deixou de ser texto puro. Renderizado no Edge headless; chatgpt-account.test 8/8. Logo na tela de consentimento: a doc oficial de "Sign in with ChatGPT" (developers.openai.com/siwc) só tem `agent_name_hint` (nome editável pelo usuário), nenhum parâmetro de logo — o robô é da OpenAI e não dá para trocar daqui. Botão já diz "Continuar com ChatGPT", como pede a guia.
 20. [ ] Modais: integrar a branch `claude/frosty-dhawan-db47f3` (commit `52e1ee3`).
 
 ### E. Diagramas para engenharia
