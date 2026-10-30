@@ -75,7 +75,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: "Agente" no dock repete a última escolha (Codex/Claude + perfil) e cria direto; a setinha ao lado abre o seletor; na primeira vez abre o seletor. Validado no app: seletor → Claude Code criado e lembrado; clique seguinte criou outro Claude Code sem diálogo.
 17a. [x] Primeiro uso de 7 para 2 passos.
    - ✅ 30/10 (perfil zerado): o assistente de 7 etapas não abre mais sobre a Home quando ainda não há projeto (fica opcional por link na Home e comando). Caminho real: Começar revisão → pasta → Ver alterações → Aplicar = fluxo no Canvas com "Executar fluxo". Builder já vem com o objetivo certo (Revisão). Resta: foco automático na ideia não pega (o diálogo foca o botão de fechar).
-17b. [ ] Arestas arrastáveis (reconectar uma conexão arrastando a ponta).
+17b. [x] Arestas arrastáveis (reconectar uma conexão arrastando a ponta).
+   - ✅ 30/10: arrastar a ponta de uma conexão até o ponto de entrada de outro bloco cria a nova e remove a antiga (validado no app: A→B virou A→C). Conexões de um fluxo ficam travadas (o Path as lista). Ponto de atenção: o pegador de conexão do bloco cobre o centro da ponta; é preciso pegar a borda.
 18. [ ] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
 17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
 18a. [ ] Terminal abre `cmd` por padrão no Windows; decidir se deve ser PowerShell. Cabeçalho da sessão mostra "Shell ·  · Parado" com separador sobrando.

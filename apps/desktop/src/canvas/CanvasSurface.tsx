@@ -1,10 +1,10 @@
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { Background, BackgroundVariant, Controls, ReactFlow, SelectionMode, useStore, useViewport, type ReactFlowInstance, type Viewport } from '@xyflow/react'
-import { memo, useCallback, useImperativeHandle, useRef, useState, type PointerEvent, type Ref } from 'react'
+import { memo, useCallback, useImperativeHandle, useMemo, useRef, useState, type PointerEvent, type Ref } from 'react'
 import type { NodeType } from '@nodus/domain'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
-import { canConnect, saveConnection } from './connection-actions.js'
+import { canConnect, deleteConnection, saveConnection } from './connection-actions.js'
 import { NodusNode } from './NodusNode.js'
 import { CanvasFrame } from './CanvasFrame.js'
 import { SemanticEdge } from './SemanticEdge.js'
@@ -41,6 +41,8 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
   useLocale()
 
   const editor = useEditor(); const nodes = useEditorSlice(state => state.nodes); const edges = useEditorSlice(state => state.edges); const editing = useEditorSlice(state => state.mode === 'EDIT')
+  // Connections that belong to a flow (Path) stay fixed: the Path lists them, so moving one would break the flow.
+  const reconnectableEdges = useMemo(() => edges.map(edge => ({ ...edge, reconnectable: editing && !edge.data?.connection?.contextPolicy?.pathId })), [edges, editing])
   const spatial = useSpatialNavigation()
   const surface = useRef<HTMLDivElement>(null)
   const connectMode = useEditorSlice(state => state.connectMode); const connectSource = useEditorSlice(state => state.connectSource); const connectDragging = useEditorSlice(state => state.connectDragging); const connectTarget = useEditorSlice(state => state.connectTarget)
@@ -68,6 +70,14 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     if (!window.nodus || editor.store.getState().mode !== 'EDIT') return
     try {
       await saveConnection(editor, projectId, connection.source, connection.target, flush)
+    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? userMessage(cause) : t("ui.connection_could_not_be_saved_9c569c") }); editor.clearConnection() }
+  }, [editor, projectId, flush])
+  // Dragging an end of a connection onto another block moves it: the new connection is saved, then the old one removed.
+  const reconnect = useCallback(async (old: NodusFlowEdge, next: { source: string | null; target: string | null }) => {
+    if (!window.nodus || editor.store.getState().mode !== 'EDIT' || !next.source || !next.target || (next.source === old.source && next.target === old.target)) return
+    try {
+      await saveConnection(editor, projectId, next.source, next.target, flush)
+      await deleteConnection(editor, projectId, old.id)
     } catch (cause) { editor.store.setState({ error: cause instanceof Error ? userMessage(cause) : t("ui.connection_could_not_be_saved_9c569c") }); editor.clearConnection() }
   }, [editor, projectId, flush])
   const onNodeClick = useCallback((_event: unknown, node: EditorNode) => {
@@ -129,9 +139,9 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     }
   }} onPointerCancel={() => { if (!editor.store.getState().connectMode) cancelConnection() }} onPointerMove={connectDragging && connectSource ? onConnectionPointerMove : undefined}>
     {!nodes.length ? <div className="canvas-empty"><strong>{t("ui.your_workspace_is_empty_ec6437")}</strong><span>{t("ui.switch_to_edit_and_add_a_node_14ae9a")}</span><div className="canvas-empty__actions"><Button variant="primary" type="button" onClick={() => window.dispatchEvent(new Event('nodus:start-builder'))}>{t('empty.startFlow')}</Button><Button variant="secondary" type="button" onClick={() => editor.setMode('EDIT')}>{t('empty.addNodes')}</Button></div></div> : null}
-    <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onInit={onInit}
+    <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={reconnectableEdges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onInit={onInit}
       onNodesChange={editor.changes} onNodeDragStart={editor.beginGesture} onNodeDrag={onDrag} onNodeDragStop={editor.finishGesture}
-      onConnect={connect} isValidConnection={valid} connectionRadius={30} onNodeClick={onNodeClick} onPaneClick={onPaneClick}
+      onConnect={connect} onReconnect={(old, next) => void reconnect(old, next)} isValidConnection={valid} connectionRadius={30} onNodeClick={onNodeClick} onPaneClick={onPaneClick}
       onNodeDoubleClick={(event, node) => { if (node.type === 'nodus' && !(event.target instanceof Element && event.target.closest('input,textarea,select,button,[contenteditable="true"],.xterm'))) spatial?.enterFocus(node.id) }}
       onEdgeClick={(_event, edge) => callbacks.current.onInspect(edge.id)}
       onSelectionEnd={() => { const id = editor.store.getState().selectedIds[0]; if (id) callbacks.current.onInspect(id) }}
