@@ -81,10 +81,12 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
     let disposed = false
     void window.nodus?.context.getDiagram(projectId, nodeId).then(value => {
       if (disposed) return
+      // A session draft identical to what is saved is not news: show it as saved.
+      const unchanged = Boolean(initialDraft && value && initialDraft.baseVersion === value.version && JSON.stringify({ title: initialDraft.title, elements: initialDraft.elements, edges: initialDraft.edges }) === JSON.stringify({ title: value.title, elements: value.elements, edges: value.edges }))
       const present = initialDraft ? { title: initialDraft.title, elements: initialDraft.elements, edges: initialDraft.edges } : value ? { title: value.title, elements: value.elements, edges: value.edges } : { title: productLabel(nodeTitle), elements: [], edges: [] }
       // 'Context flow' was the old hard-coded default; the step's own name says more.
       if (present.title === 'Context flow') present.title = productLabel(nodeTitle)
-      setHistory(initialDiagramHistory(present)); setVersion(initialDraft?.baseVersion ?? value?.version ?? null); setStatus(initialDraft ? t('polish.diagramDraftRestored') : value ? t('ui.saved_locally_vvalue_8d20c3', { value0: value.version }) : t('polish.diagramNew'))
+      setHistory(initialDiagramHistory(present)); setVersion(initialDraft?.baseVersion ?? value?.version ?? null); setStatus(initialDraft && !unchanged ? t('polish.diagramDraftRestored') : value ? t('ui.saved_locally_vvalue_8d20c3', { value0: value.version }) : t('polish.diagramNew'))
     }, cause => { if (!disposed) setStatus(cause instanceof Error ? userMessage(cause) : t("ui.diagram_could_not_be_loaded_d8df29")) })
     return () => { disposed = true }
   }, [initialDraft, nodeId, nodeTitle, projectId])

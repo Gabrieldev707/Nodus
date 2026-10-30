@@ -84,7 +84,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - 30/10: o "separador sobrando" no cabeçalho não existe; era a leitura de texto juntando o ícone ao rótulo (na tela: "Shell · Encerrada ao fechar o app").
 18a2. [x] Painel lateral do diagrama lista relações com IDs internos (`el_7978…`) em vez dos nomes dos blocos.
    - ✅ 30/10: origem e destino mostram o nome do bloco ("api (handler.js)" → "domain (order.js)"), validado no Inspetor do diagrama.
-18b. [ ] Status "Rascunho da sessão restaurado" aparece mesmo quando o rascunho é igual ao salvo.
+18b. [x] Status "Rascunho da sessão restaurado" aparece mesmo quando o rascunho é igual ao salvo.
+   - ✅ 30/10: rascunho idêntico à versão salva aparece como "Salvo localmente · vN"; validado salvando, recarregando e reabrindo (v2). Com mudança real não salva, segue avisando.
 18c. [ ] Depois de um Handoff, a instrução fica no campo de mensagem da Conversa (verificar se é intencional).
 18d. [ ] Textos errados/em inglês: "nenhum provedor conectado" com ChatGPT ligado, pedidos de permissão, toast "Permission required", dois botões "Editar".
 19. [ ] Página "Login concluído" do ChatGPT bonita; pesquisar se o login da OpenAI aceita o logo do Nodus (hoje mostra robô padrão).
