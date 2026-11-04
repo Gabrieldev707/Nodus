@@ -37,6 +37,11 @@ const canvasStructure = Object.freeze({
   stopNode: (input: unknown) => ipcRenderer.invoke('nodus:canvas-structure:stop', input),
 })
 const terminalAttachments = new Map<string, number>()
+const canvasTrash = Object.freeze({
+  list: (projectId: string) => ipcRenderer.invoke('nodus:canvas-trash:list', { projectId }),
+  restore: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:canvas-trash:restore', { projectId, nodeId }),
+  purge: (projectId: string, nodeId: string, confirmation: 'DELETE') => ipcRenderer.invoke('nodus:canvas-trash:purge', { projectId, nodeId, confirmation }),
+})
 const terminal = Object.freeze({
   snapshot: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:terminal:snapshot', { projectId, nodeId }),
   start: (input: unknown) => ipcRenderer.invoke('nodus:terminal:start', input),
@@ -256,4 +261,4 @@ const mcp = Object.freeze({
   return()=>{pending.clear();ipcRenderer.removeListener('nodus:mcp:mutation-prepare',begin);ipcRenderer.removeListener('nodus:mcp:mutation-finish',end);ipcRenderer.removeListener('nodus:mcp:project-changed',changed);release(null)}
  }
 })
-contextBridge.exposeInMainWorld('nodus', Object.freeze({ mcp, frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, backup, appearance, navigation }))
+contextBridge.exposeInMainWorld('nodus', Object.freeze({ mcp, frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, canvasTrash, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, backup, appearance, navigation }))

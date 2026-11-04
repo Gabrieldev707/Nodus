@@ -189,7 +189,11 @@ CREATE INDEX native_conversations_owner ON native_conversations(project_id,node_
 CREATE TABLE native_conversation_messages(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL REFERENCES native_conversations(id),project_id TEXT NOT NULL REFERENCES projects(id),node_id TEXT NOT NULL,ordinal INTEGER NOT NULL,request_id TEXT NOT NULL,role TEXT NOT NULL,record TEXT NOT NULL,UNIQUE(conversation_id,ordinal),UNIQUE(conversation_id,request_id,role));
 CREATE TABLE native_conversation_selection(node_id TEXT PRIMARY KEY,project_id TEXT NOT NULL REFERENCES projects(id),selected_id TEXT REFERENCES native_conversations(id));`,
 }
-const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration, executionWorkspaceMigration,nativeConversationMigration] as const
+const canvasTrashMigration = {
+  id: '0016_canvas_trash',
+  sql: 'CREATE TABLE purged_canvas_nodes (id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id), purged_at TEXT NOT NULL);',
+}
+const migrations = [foundationMigration, contextSurfacesMigration, browserRuntimeMigration, navigationMigration, canvasStructureMigration, diagramWhiteboardMigration, evolutionContextSourcesMigration, executionProfilesMigration, notificationMigration, permissionsRecoveryMigration, bundleReferencesMigration, conversationArchiveMigration, libraryMigration, agentFoundationMigration, executionWorkspaceMigration,nativeConversationMigration,canvasTrashMigration] as const
 export const migrationIds: readonly string[] = migrations.map(migration => migration.id)
 
 export function migrate(database: NodusDatabase): void {

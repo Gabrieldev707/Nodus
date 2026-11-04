@@ -14,6 +14,7 @@
 .canvas-mode-tools .segmented-control { background: var(--surface); }
 .canvas-workspace .canvas-toolbar { top: auto; bottom: var(--space-4); left: 50%; transform: translateX(-50%); max-width: calc(100% - var(--space-8)); overflow-x: auto; padding: var(--space-2); }
 .canvas-toolbar button { flex: none; }
+.canvas-trash-list{display:grid;gap:12px;list-style:none;padding:0;margin:0}.canvas-trash-list li{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid var(--border);border-radius:8px}.canvas-trash-list li>div{flex:1;min-width:0}.canvas-trash-list strong,.canvas-trash-list small{display:block;overflow-wrap:anywhere}.canvas-trash-list small{color:var(--text-secondary);margin-top:4px}.canvas-trash-list p{margin:4px 0 0}.canvas-trash-list button{flex:none}@media(max-width:600px){.canvas-trash-list li{flex-wrap:wrap}.canvas-trash-list li>div{flex-basis:100%}}
 .canvas-toolbar button:disabled { opacity: .5; cursor: default; }
 .canvas-structure-tools { position: absolute; z-index: 10; top: calc(var(--control-height) + var(--space-6)); left: var(--space-3); max-width: calc(100% - var(--space-6)); display: flex; align-items: center; gap: var(--space-1); overflow-x: auto; padding: var(--space-1); background: var(--surface); border: var(--border-width) solid var(--border); border-radius: var(--radius-control); }
 .canvas-structure-tools > * { flex: none; }

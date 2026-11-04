@@ -2,7 +2,7 @@ import { canvasCommitInputSchema, canvasNodeScopeSchema, defaultCanvasPreference
 import type { CanvasStructureRepository, NodeRepository, ProjectRepository } from '@nodus/persistence'
 
 export class CanvasStructureService {
-  constructor(private readonly d: { store: CanvasStructureRepository; nodes: NodeRepository; projects: ProjectRepository; clock: () => string; runtime: (projectId: string) => CanvasRuntimeItem[]; stop: (projectId: string, nodeId: string) => Promise<void> }) {}
+  constructor(private readonly d: { store: CanvasStructureRepository; nodes: NodeRepository; projects: ProjectRepository; clock: () => string; runtime: (projectId: string) => CanvasRuntimeItem[]; stop: (projectId: string, nodeId: string) => Promise<void>; isPurged?: (id: string) => boolean }) {}
   private project(projectId: string) { const project = this.d.projects.get(entityIdSchema.parse(projectId)); if (!project) throw new Error('Canvas project not found'); return project }
   snapshot(projectId: string): CanvasDocument {
     const project = this.project(projectId)
@@ -20,6 +20,7 @@ export class CanvasStructureService {
       if (value.structure.nodes.some(node => priorFrameIds.has(node.id))) throw new Error('Node identity collides with a Frame')
       const now = this.d.clock()
       for (const item of value.structure.nodes) {
+        if (this.d.isPurged?.(item.id)) throw new Error('TRASH_PERMANENTLY_DELETED')
         const existing = this.d.nodes.get(item.id)
         if (existing) {
           if (existing.projectId !== value.projectId || existing.type !== item.type) throw new Error('Canvas node does not belong to project/type')
@@ -36,6 +37,7 @@ export class CanvasStructureService {
   persistLegacyNode(node: Node, created: boolean): Node {
     this.project(node.projectId)
     this.d.store.transaction(() => {
+      if (this.d.isPurged?.(node.id)) throw new Error('TRASH_PERMANENTLY_DELETED')
       const document = this.d.store.get(node.projectId)
       if (document?.structure.frames.some(frame => frame.id === node.id)) throw new Error('Node identity collides with a Frame')
       if (created) this.d.nodes.insert(node)

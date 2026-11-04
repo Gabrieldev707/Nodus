@@ -1,3 +1,4 @@
+import type { CanvasTrashEntry } from '@nodus/core'
 import type {McpBridge} from '../electron/shared/mcp.js'
 import type { BackupBridge } from '../electron/shared/backup.js'
 import type { ChatGPTAccountStatus } from '../electron/shared/chatgpt-account.js'
@@ -79,7 +80,7 @@ type ProviderFocusScope = { projectId: string; nodeId: string; provider: Provide
 type ProviderFocusBounds = { x: number; y: number; width: number; height: number }
 
 /** Flow engine view of a Library Path (see @nodus/core FlowRunService). */
-type FlowState = { startedAt: string | null; steps: Array<{ nodeId: string; title: string; type: string; mode: 'AUTO' | 'APPROVAL' | 'MANUAL'; status: 'PENDING' | 'NEEDS_INPUT' | 'WAITING_APPROVAL' | 'RUNNING' | 'DONE' | 'SKIPPED'; output: string | null; inputs: string[]; template: boolean; stale: boolean }>; edges: Array<{ id: string; source: string; target: string }> }
+type FlowState = { startedAt: string | null; steps: Array<{ nodeId: string; title: string; type: string; mode: 'AUTO' | 'APPROVAL' | 'MANUAL'; status: 'PENDING' | 'NEEDS_INPUT' | 'WAITING_APPROVAL' | 'RUNNING' | 'DONE' | 'SKIPPED'; output: string | null; inputs: string[]; template: boolean; stale: boolean; interrupted: boolean }>; edges: Array<{ id: string; source: string; target: string }> }
 declare global {
   interface Window {
     readonly nodus?: {
@@ -125,6 +126,11 @@ declare global {
         reset(input: ProviderFocusScope): Promise<ProviderGatewaySnapshot>
       }
       readonly canvasStructure: { snapshot(projectId: string): Promise<CanvasDocument>; commit(input: CanvasCommitInput): Promise<CanvasDocument>; runtime(projectId: string): Promise<CanvasRuntimeItem[]>; stopNode(input: { projectId: string; nodeId: string }): Promise<void> }
+      readonly canvasTrash: {
+        list(projectId: string): Promise<CanvasTrashEntry[]>
+        restore(projectId: string, nodeId: string): Promise<CanvasDocument>
+        purge(projectId: string, nodeId: string, confirmation: 'DELETE'): Promise<void>
+      }
       readonly terminal: {
         snapshot(projectId: string, nodeId: string): Promise<{ readonly session: TerminalSession | null; readonly scrollback: string; readonly sequence?:number }>
         start(input: { projectId: string; nodeId: string; columns: number; rows: number }): Promise<TerminalSession>

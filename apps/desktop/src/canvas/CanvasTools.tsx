@@ -15,6 +15,8 @@ import { getCanvasFlow } from './canvas-flow.js'
 import type { CanvasEditor } from './editor-store.js'
 import { alignItems, assignFrame, createFrame, distributeItems, moveItems, removeItems, type Alignment } from './structure-commands.js'
 import { userMessage } from '../i18n/user-message.js'
+import { CanvasTrashDialog } from './CanvasTrashDialog.js'
+import { projectCanvas } from './canvas-model.js'
 
 export function connectionCancelCommand(editor: CanvasEditor): Command {
   return { id: 'canvas.cancel-connect', title: `${t('ui.cancel_19766e')} · ${t('ui.connect_1a2303')}`, scope: 'Canvas', shortcut: 'escape',
@@ -32,6 +34,7 @@ export const CanvasTools = memo(function CanvasTools({ projectId, onCommands, fl
   const [agentNodeId,setAgentNodeId]=useState<string|null>(null)
   useEffect(()=>{const configure=(event:Event)=>{const detail=(event as CustomEvent<{projectId:string;nodeId:string}>).detail;const state=editor.store.getState();const node=state.nodes.find(n=>n.id===detail?.nodeId);if(detail?.projectId!==projectId||state.mode!=='EDIT'||node?.type!=='nodus'||node.data.nodeType!=='TERMINAL'||node.data.configuration['canvasAgentSetup']!==true)return;setAgentNodeId(detail.nodeId);setAgentPicker(true)};window.addEventListener('nodus:configure-canvas-agent',configure);return()=>window.removeEventListener('nodus:configure-canvas-agent',configure)},[editor,projectId])
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [trashOpen, setTrashOpen] = useState(false)
   const [removal, setRemoval] = useState<{ ids: string[]; stoppable: boolean } | null>(null)
   const [deleting, setDeleting] = useState(false)
   const commands = useMemo<Command[]>(() => {
@@ -49,6 +52,7 @@ export const CanvasTools = memo(function CanvasTools({ projectId, onCommands, fl
     }
     const result: Command[] = [
       connectionCancelCommand(editor),
+      { id: 'canvas.trash', title: t('trash.title'), scope: 'Canvas', run: () => setTrashOpen(true) },
       { id: 'canvas.view', title: t("ui.canvas_view_mode_ecb9b4"), scope: 'Canvas', shortcut: 'v', run: () => editor.setMode('VIEW') },
       { id: 'canvas.edit', title: t("ui.canvas_edit_mode_446710"), scope: 'Canvas', shortcut: 'e', run: () => editor.setMode('EDIT') },
       { id: 'canvas.fit', title: t("ui.fit_canvas_09f433"), scope: 'Canvas', shortcut: 'f', run: () => getCanvasFlow(editor)?.fitView({ padding: .22, duration: 0 }) },
@@ -82,7 +86,7 @@ export const CanvasTools = memo(function CanvasTools({ projectId, onCommands, fl
     finally { setDeleting(false) }
   }
   return <>
-    <div className="canvas-connection-tools"><Button variant="secondary" type="button" disabled={mode !== 'EDIT'} onClick={() => run('canvas.connect')}>{t("ui.connect_1a2303")}</Button><Button variant="secondary" type="button" onClick={() => run('canvas.inspector')}>{t("ui.inspector_da188e")}</Button></div>
+    <div className="canvas-connection-tools"><Button variant="secondary" type="button" disabled={mode !== 'EDIT'} onClick={() => run('canvas.connect')}>{t("ui.connect_1a2303")}</Button><Button variant="secondary" type="button" onClick={() => run('canvas.inspector')}>{t("ui.inspector_da188e")}</Button><Button variant="secondary" type="button" onClick={() => setTrashOpen(true)}><Trash2 size={14}/>{t('trash.title')}</Button></div>
     <div className="canvas-mode-tools"><div className="segmented-control" aria-label={t("ui.canvas_mode_b87278")}><Button variant="ghost" actionIcon="preview" type="button" aria-pressed={mode === 'VIEW'} title={t("ui.work_with_content_v_3edfdf")} onClick={() => run('canvas.view')}>{t("ui.view_dcc839")}</Button><Button variant="ghost" type="button" aria-pressed={mode === 'EDIT'} title={t("ui.organize_structure_e_86f6db")} onClick={() => run('canvas.edit')}>{t("ui.edit_464c4f")}</Button></div><Button variant="icon" className="icon-button" type="button" aria-label={t("ui.fit_canvas_09f433")} title={t("ui.fit_canvas_f_118c5f")} onClick={() => run('canvas.fit')}><Maximize /></Button><Button variant="icon" className="icon-button" type="button" aria-label={t("ui.canvas_settings_780586")} onClick={() => run('settings.canvas')}><Settings2 /></Button></div>
     <div className="canvas-toolbar" aria-label={t("ui.add_node_1ba444")}><Button variant="secondary" type="button" aria-label={locale==='pt-BR'?'Criar agente no Canvas':'Create agent on Canvas'} onClick={()=>{if(mode!=='EDIT')editor.setMode('EDIT');setAgentNodeId(null);const last=lastCanvasAgent();if(!last){setAgentPicker(true);return}
       // One click repeats the last agent choice; the chevron opens the full choice.
@@ -91,6 +95,16 @@ export const CanvasTools = memo(function CanvasTools({ projectId, onCommands, fl
     </div> : null}
     {agentPicker?<CanvasAgentPicker existingNodeId={agentNodeId} projectId={projectId} flush={flush} onClose={()=>setAgentPicker(false)}/>:null}
     {settingsOpen ? <CanvasSettings onClose={() => setSettingsOpen(false)} /> : null}
+    {trashOpen ? <CanvasTrashDialog projectId={projectId} beforeChange={flush} onClose={() => setTrashOpen(false)} onChanged={async change => {
+      const [document, snapshot] = await Promise.all([window.nodus!.canvasStructure.snapshot(projectId), window.nodus!.canvas.snapshot(projectId)])
+      if (change.purged) editor.forgetPurgedNode(change.nodeId)
+      const mapped = projectCanvas(snapshot); editor.adoptPersisted(document, mapped.nodes, mapped.edges)
+      if (!change.purged) {
+        editor.changes(editor.store.getState().nodes.map(node => ({ id: node.id, type: 'select' as const, selected: node.id === change.nodeId })))
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+        await getCanvasFlow(editor)?.fitView({ nodes: [{ id: change.nodeId }], padding: .35, maxZoom: 1, duration: 0 })
+      }
+    }} /> : null}
     {removal ? <NavigationDialog critical size="M" family="settings" title={t("ui.remove_nodes_with_active_processes_6ff6e6")} onClose={() => { if (!deleting) setRemoval(null) }}><p>{t("ui.removing_visual_items_does_not_stop_their_processes_undo_res_efe972")}</p><Button variant="secondary" type="button" disabled={deleting} onClick={() => { editor.perform(structure => removeItems(structure, removal.ids)); setRemoval(null) }}>{t("ui.keep_process_running_ebe1f7")}</Button><Button variant="destructive" type="button" disabled={deleting || !removal.stoppable} onClick={() => void stopAndRemove()}>{t("ui.stop_process_and_remove_79a429")}</Button>{!removal.stoppable ? <p>{t("ui.at_least_one_process_cannot_be_safely_stopped_by_this_runtim_10c847")}</p> : null}<Button variant="ghost" type="button" disabled={deleting} onClick={() => setRemoval(null)}>{t("ui.cancel_19766e")}</Button></NavigationDialog> : null}
   </>
 })

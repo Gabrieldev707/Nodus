@@ -1,4 +1,6 @@
 import { NodusMcpService } from './mcp-service.js'
+import { startupFailureMessage } from './startup-failure.js'
+import { registerCanvasTrashIpc } from './canvas-trash-ipc.js'
 import { registerMcpIpc } from './mcp-ipc.js'
 import { randomUUID } from 'node:crypto'
 import { ChatGPTAccount } from './chatgpt-account.js'
@@ -91,6 +93,7 @@ function ev12FixtureDialogPath(key: 'NODUS_EV12_EXPORT_PATH' | 'NODUS_EV12_IMPOR
   return absolute
 }
 let disposeCanvasIpc: (() => void) | null = null
+let disposeCanvasTrashIpc: (() => void) | null = null
 let disposeContextIpc: (() => void) | null = null
 let disposeBrowserIpc: (() => void) | null = null
 let disposeUsageIpc: (() => void) | null = null
@@ -192,6 +195,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeAppearanceIpc?.()
   disposeLocaleIpc?.()
   disposeLocaleIpc = registerLocaleIpc(ipcMain, join(app.getPath('userData'), 'locale-preference.json'), event => trusted(event as IpcMainInvokeEvent))
+  disposeCanvasTrashIpc?.()
+  disposeCanvasTrashIpc = registerCanvasTrashIpc(ipcMain, requireCore().canvasTrash, event => trusted(event as IpcMainInvokeEvent))
   disposeAppearanceIpc = registerAppearanceIpc(ipcMain, (theme) => {
     if (window.isDestroyed()) return
     const palette = themePalettes[theme]
@@ -374,6 +379,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeLocaleIpc = null
       disposeCanvasIpc?.()
       disposeCanvasIpc = null
+      disposeCanvasTrashIpc?.(); disposeCanvasTrashIpc = null
       disposeContextIpc?.()
       disposeContextIpc = null
       disposeBrowserIpc?.()
@@ -480,7 +486,12 @@ if (ownsProfile) app.whenReady().then(async () => {
   // Never display raw database paths, SQL, credentials or provider diagnostics; stderr gets only the failure's kind.
   const kind = error instanceof Error ? `${error.name}${typeof (error as NodeJS.ErrnoException).code === 'string' ? ` ${(error as NodeJS.ErrnoException).code}` : ''}` : typeof error
   process.stderr.write(`[nodus] startup failed: ${kind}\n`)
-  dialog.showErrorBox('Nodus', 'Nodus could not open local storage. Your data has not been reset. Close other instances, check storage permissions and retry.')
+  const failureOptions = { type: 'error' as const, title: 'Nodus', message: startupFailureMessage(error, app.getLocale()), buttons: [app.getLocale().startsWith('pt') ? 'Fechar' : 'Close'], noLink: true }
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    if (mainWindow.isMinimized()) mainWindow.restore()
+    mainWindow.show(); mainWindow.focus()
+    await dialog.showMessageBox(mainWindow, failureOptions)
+  } else await dialog.showMessageBox(failureOptions)
   try { await core?.stop() } catch { /* bounded startup failure */ }
   shutdownComplete = true
   app.quit()
@@ -508,6 +519,7 @@ app.on('before-quit', (event) => {
       // closed event: renderer layout effects may still invoke it during quit.
       disposeCanvasIpc?.()
       disposeCanvasIpc = null
+      disposeCanvasTrashIpc?.(); disposeCanvasTrashIpc = null
       disposeContextIpc?.()
       disposeContextIpc = null
       disposeTerminalIpc?.()

@@ -14,3 +14,4 @@ export { ArchiveService, canonicalTranscript } from './archive-service.js'
 
 export {NativeConversationService,type ConversationApiPort} from './native-conversation-service.js'
 export * from './flow-run-service.js'
+export * from './canvas-trash-service.js'

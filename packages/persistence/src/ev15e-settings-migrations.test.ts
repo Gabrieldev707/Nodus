@@ -32,7 +32,7 @@ describe('EV15-E settings and migration safety', () => {
     const database = openNodusDatabase(':memory:'); migrate(database)
     try {
       const before = database.sqlite.prepare('SELECT * FROM schema_migrations ORDER BY id').all()
-      expect(before).toHaveLength(16); migrate(database)
+      expect(before).toHaveLength(17); migrate(database)
       expect(database.sqlite.prepare('SELECT * FROM schema_migrations ORDER BY id').all()).toEqual(before)
       expect(database.sqlite.prepare('PRAGMA integrity_check').get()).toEqual({ integrity_check: 'ok' })
     } finally { database.close() }
@@ -44,7 +44,7 @@ describe('EV15-E settings and migration safety', () => {
       expect(() => migrate(database)).toThrow(/already exists/)
       expect(database.sqlite.prepare("SELECT name FROM sqlite_master WHERE name='library_blueprints'").get()).toBeUndefined()
       expect(database.sqlite.prepare("SELECT name FROM sqlite_master WHERE name IN ('conversation_archive','handoffs')").all()).toHaveLength(2)
-      expect(database.sqlite.prepare('SELECT * FROM schema_migrations').all()).toHaveLength(15)
+      expect(database.sqlite.prepare('SELECT * FROM schema_migrations').all()).toHaveLength(16)
       expect(database.sqlite.prepare('PRAGMA integrity_check').get()).toEqual({ integrity_check: 'ok' })
     } finally { database.close() }
   })

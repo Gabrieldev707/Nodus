@@ -1,4 +1,6 @@
 import { FlowRunService } from './flow-run-service.js'
+import { CanvasTrashService } from './canvas-trash-service.js'
+import { CanvasTrashRepository } from '@nodus/persistence'
 import type { Run } from '@nodus/domain'
 import { reviewedPermissionAction } from '@nodus/domain'
 import { InteractiveAgentTerminals } from './interactive-agent-terminals.js'
@@ -397,7 +399,9 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     activity: { find: (projectId, eventType, occurredAt, entityId) => repositories.activity.findProjection(projectId, eventType, occurredAt, entityId)?.id ?? null },
     presentation: notificationPresentation, capabilities: notificationCapabilities, clock, createId,
   })
+  const canvasTrashStore = new CanvasTrashRepository(database.sqlite)
   const canvasStructure = new CanvasStructureService({
+    isPurged: id => canvasTrashStore.isPurged(id),
     store: repositories.canvasDocuments, nodes: repositories.nodes, projects: repositories.projects, clock,
     runtime: projectId => {
       reconcileProject(projectId)
@@ -1083,6 +1087,16 @@ export function createCoreApplication(options: CoreApplicationOptions) {
 
   const library = new LibraryService({ store: repositories.library, documents: repositories.canvasDocuments, canvas: canvasStructure, nodes: repositories.nodes, notes: repositories.notes, connections: repositories.connections, projects: repositories.projects, clock, listSources: projectId => [...sources.list(projectId)], saveNote: input => contextSurfaces.saveNote(input) })
   const flows = new FlowRunService({ store: repositories.library, nodes: repositories.nodes, connections: repositories.connections, notes: repositories.notes, diagrams: repositories.diagrams, selections: repositories.fileSelections, conversations: repositories.nativeConversations, clock })
+  const canvasTrash = new CanvasTrashService({
+    nodes: repositories.nodes, projects: repositories.projects, canvas: canvasStructure, store: canvasTrashStore, clock,
+    isActive: node => {
+      if (canvasStructure.runtime(node.projectId).some(item => item.nodeId === node.id && item.canStop)) return true
+      const sessionId = node.configuration['agentSessionId']
+      if (typeof sessionId !== 'string') return false
+      const session = repositories.agents.session(sessionId)
+      return interactiveAgentTerminals.isLive(sessionId) || Boolean(session?.activeRunId || session?.reservationId)
+    },
+  })
   return {
     nativeConversations,
     library,
@@ -1100,6 +1114,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     conversationNodes,
     canvasService,
     canvasStructure,
+    canvasTrash,
     contextSurfaces,
     contextHandoffs,
     sources,

@@ -78,6 +78,7 @@ describe('Gate 1 migrations', () => {
       'project_settings',
       'projects',
       'provider_settings',
+      'purged_canvas_nodes',
       'recovery_state',
       'resource_samples',
       'run_results',

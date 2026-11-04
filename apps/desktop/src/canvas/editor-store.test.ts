@@ -3,6 +3,20 @@ import type { CanvasDocument } from '@nodus/domain'
 import { CanvasEditor } from './editor-store.js'
 const document = (): CanvasDocument => ({ projectId: 'project', version: 0, updatedAt: '', structure: { nodes: [{ id: 'a', type: 'NOTE', position: { x: 0, y: 0 }, size: { width: 280, height: 180 }, frameId: null }, { id: 'b', type: 'NOTE', position: { x: 500, y: 0 }, size: { width: 280, height: 180 }, frameId: null }], frames: [], preferences: { background: 'DOTS', intensity: .35, minimap: true, snap: false } } })
 describe('EV3 granular editor state', () => {
+  it('forgets a permanently deleted node in every undo and redo snapshot while preserving unrelated edits', async () => {
+    const editor = new CanvasEditor(document(), [], [])
+    editor.setMode('EDIT')
+    editor.perform(structure => ({ ...structure, nodes: structure.nodes.map(node => node.id === 'b' ? { ...node, position: { x: 700, y: 0 } } : node) }))
+    editor.perform(structure => ({ ...structure, nodes: structure.nodes.filter(node => node.id !== 'a') }))
+    await editor.undo()
+    editor.forgetPurgedNode('a')
+    await editor.redo(); await editor.undo(); await editor.undo()
+    expect(editor.structure.nodes.map(node => node.id)).toEqual(['b'])
+    expect(editor.structure.nodes[0]!.position.x).toBe(500)
+    await editor.redo()
+    expect(editor.structure.nodes.map(node => node.id)).toEqual(['b'])
+    expect(editor.structure.nodes[0]!.position.x).toBe(700)
+  })
   it('keeps the owning project on nodes created from a genuinely empty Canvas', () => {
     const initial = { ...document(), structure: { ...document().structure, nodes: [] } }
     const editor = new CanvasEditor(initial, [], [])
