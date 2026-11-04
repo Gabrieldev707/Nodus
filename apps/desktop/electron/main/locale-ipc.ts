@@ -8,8 +8,9 @@ const record = z.object({ version: z.literal(1), preference }).strict()
 /** One durable preference owner. The renderer never chooses a path or reads other files. */
 export function registerLocaleIpc(ipc: ContextIpcMain, file: string, isTrusted: (event: unknown) => boolean): () => void {
   const get = 'nodus:locale:read', set = 'nodus:locale:save'
-  ipc.handle(get, event => {
+  ipc.handle(get, (event, input) => {
     if (!isTrusted(event)) throw new Error('Untrusted locale IPC sender')
+    if (input !== undefined) throw new Error('Locale read input is not accepted')
     try { return record.parse(JSON.parse(readFileSync(file, 'utf8'))).preference } catch { return 'system' }
   })
   ipc.handle(set, (event, input) => {

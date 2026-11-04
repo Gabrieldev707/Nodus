@@ -11,7 +11,7 @@ const step = path.extend({ nodeId: entityIdSchema }).strict()
 const locale = z.enum(['en', 'pt-BR'])
 export function registerLibraryIpc(ipc: ContextIpcMain, service: CoreApplication['library'], trusted: (event: unknown) => boolean, flows?: CoreApplication['flows']): () => void {
   const operations: Record<string, (value: unknown) => unknown> = {
-    catalog: () => service.catalog(),
+    catalog: value => { z.undefined().parse(value); return service.catalog() },
     favorite: value => { const v = z.object({ id: z.string().max(80), enabled: z.boolean() }).strict().parse(value); return service.favorite(v.id, v.enabled) },
     saveDefinition: value => service.saveDefinition(blueprintSchema.parse(value)),
     duplicateDefinition: value => { const v = version.parse(value); return service.duplicateDefinition(v.id, v.version) },

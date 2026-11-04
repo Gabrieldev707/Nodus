@@ -11,7 +11,7 @@ import { dpapi, protectMcpDirectory } from './mcp-protection.js'
 
 const uuid=z.uuid(),project=z.object({projectId:uuid}).strict(),request=project.extend({requestId:uuid}).strict()
 const access=z.enum(['READ','ORGANIZE','AGENTS','EXECUTE']),states=z.enum(['ACTIVE','PAUSED','REVOKED'])
-const connectionInput=z.object({id:uuid.optional(),name:z.string().trim().min(1).max(80),client:z.enum(['CLAUDE_CODE','OTHER']),projectIds:z.array(uuid).min(1).max(50).refine(a=>new Set(a).size===a.length),access}).strict()
+export const connectionInput=z.object({id:uuid.optional(),name:z.string().trim().min(1).max(80),client:z.enum(['CLAUDE_CODE','OTHER']),projectIds:z.array(uuid).min(1).max(50).refine(a=>new Set(a).size===a.length),access}).strict()
 const record=connectionInput.required({id:true}).extend({actorId:z.string().regex(/^mcp:[a-f0-9-]{36}$/u),state:states,revision:z.number().int().positive(),createdAt:z.iso.datetime(),lastSeenAt:z.iso.datetime().nullable()}).strict()
 const hash=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex')
 const proof=(token:Buffer,value:string)=>createHmac('sha256',token).update(value).digest('hex')

@@ -68,7 +68,7 @@ export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIp
   const parse = <T>(schema: z.ZodType<T>, value: unknown) => { const result = schema.safeParse(value); if (!result.success) throw new Error('Invalid execution input'); return result.data }
   const authorize = (event: unknown) => { if (!trusted(event)) throw new Error('Untrusted execution IPC sender') }
   const handlers: ReadonlyArray<readonly [string, (event: unknown, input?: unknown) => unknown]> = [
-    [executionIpcChannels.catalog, event => { authorize(event); return service.catalog() }],
+    [executionIpcChannels.catalog, (event, input) => { authorize(event); parse(z.undefined(), input); return service.catalog() }],
     [executionIpcChannels.profiles, (event, input) => { authorize(event); return service.listProfiles(parse(project, input).projectId) }],
     [executionIpcChannels.saveProfile, (event, input) => { authorize(event); return service.saveProfile(parse(saveExecutionProfileInputSchema, input)) }],
     [executionIpcChannels.deleteProfile, (event, input) => { authorize(event); const value = parse(profile, input); return service.deleteProfile(value.projectId, value.profileId) }],
