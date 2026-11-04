@@ -1,0 +1,354 @@
+
+ RUN  v5.0.0 C:/dev/Nodus
+
+C:\dev\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\dev\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1854:14)
+    at Object..js (node:internal/modules/cjs/loader:1985:10)
+    at Module.load (node:internal/modules/cjs/loader:1577:32)
+    at Module._load (node:internal/modules/cjs/loader:1379:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.17.0
+C:\dev\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\dev\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1854:14)
+    at Object..js (node:internal/modules/cjs/loader:1985:10)
+    at Module.load (node:internal/modules/cjs/loader:1577:32)
+    at Module._load (node:internal/modules/cjs/loader:1379:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.17.0
+ ✓ packages/orchestration/src/context-surface-service.test.ts (8 tests) 3950ms
+   ✓ ContextSurfaceService (8)
+     ✓ views unselected text and real tracked diff without changing selection or executing files 856ms
+     ✓ reports missing, binary, large and redacted files explicitly with no partial full-file payload 362ms
+     ✓ projects a real bounded file tree with Git status and exports only explicit selections 507ms
+     ✓ persists checklist state and deterministically exports Notes and structured Diagrams into a Handoff 360ms
+     ✓ stores Diagram images as safe referenced artifacts and restores their bytes 344ms
+     ✓ rejects traversal and a resolved junction escape before persisting selection 428ms
+     ✓ rejects binary content instead of silently replacing bytes in a text snapshot 560ms
+     ✓ keeps a missing selected file visible so the user can explicitly remove it 532ms
+ ✓ packages/core/src/ev8-ev9-reconciliation.test.ts (2 tests) 5973ms
+   ✓ EV8 to EV9 retrospective integration (2)
+     ✓ projects immutable successful and failed Shell Runs through Environment, Activity and Usage 3529ms
+     ✓ turns orphaned EV8 work into one durable INTERRUPTED result and truthful EV9 projections 2443ms
+ ✓ packages/core/src/agent-foundation.test.ts (12 tests) 3463ms
+   ✓ AgentSession foundation through production core (10)
+     ✓ enables Stop only after the live owned process is dispatched and clears readiness on completion 397ms
+     ✓ reviews only explicit task context and continues with one dispatch per approval, never copying logs 506ms
+     ✓ persists two Runs, same vendor UUID, exact contract and real redacted narrative/result/conversation references across restart 539ms
+     ✓ reserves once, stops only the active owned Run, finalizes a failure and leaves the logical session reusable 567ms
+     ✓ requires a fresh explicit review to retry a failed attempt without inventing a vendor thread 486ms
+ ✓ apps/desktop/electron/main/mcp-service.test.ts (11 tests) 2633ms
+   ✓ roundtrips a real Windows DPAPI credential under an owned private directory 746ms
+   ✓ attributes a locally approved task and exposes only its bounded redacted result to the owning connection 425ms
+   ✓ rechecks a revoked connection after the existing human permission gate before any dispatch 344ms
+ ✓ packages/core/src/ev7-sources.test.ts (6 tests) 3019ms
+   ✓ EV7 first-class Sources and immutable Context Manifest (6)
+     ✓ supports every approved Source type, deterministic Git revisions, duplicate identity and web trust boundaries 1631ms
+     ✓ keeps Source scope isolated across project switching and reuses the exact snapshot after a pre-dispatch failure 629ms
+ ✓ packages/orchestration/src/git-service.test.ts (6 tests) 2969ms
+   ✓ GitService (6)
+     ✓ confines nested workspace Results and Git Sources to that workspace, preserving filename identity 1111ms
+     ✓ observes tracked and untracked changes without mutating the repository 772ms
+     ✓ reports repository root, branch, revision and counts a rename as one changed file 501ms
+ ✓ apps/desktop/electron/main/chatgpt-account.test.ts (8 tests) 2363ms
+   ✓ Official browser authorization into native Nodus conversation (8)
+     ✓ starts the callback listener before opening the browser and binds fresh PKCE/state/nonce to a stable host 1679ms
+ ✓ packages/core/src/native-conversation.test.ts (20 tests) 2261ms
+   ✓ Native Conversation through the production core (19)
+     ✓ paginates 200 local messages chronologically without silent truncation 651ms
+ ✓ packages/core/src/work-session.test.ts (10 tests) 2033ms
+   ✓ historical work continuity (10)
+     ✓ restores around a real local PTY exit without respawning or claiming it remains ACTIVE 1177ms
+ ✓ packages/core/src/pre-ev13-structured-run.test.ts (3 tests) 352ms
+ ✓ packages/core/src/ev3-canvas-structure.test.ts (8 tests) 299ms
+ ✓ packages/core/src/ev15e-lifecycle.test.ts (13 tests) 1323ms
+ ✓ packages/core/src/claude-continuation.test.ts (3 tests) 1403ms
+   ✓ persists the official Claude init UUID and resumes the same owned reviewed session across two runs 589ms
+   ✓ rejects a changed vendor UUID during resume and never adopts it as the session identity 495ms
+   ✓ requires the original project and profile version, and recovers the Claude identity after cold restart without dispatch 317ms
+ ✓ apps/desktop/scripts/ev14-runtime-fixture.test.ts (3 tests) 1498ms
+   ✓ real Core SQLite fixture 100/200 preserves full structure 342ms
+   ✓ real Core SQLite fixture 320/640 preserves full structure 947ms
+ ✓ packages/core/src/ev12-permission-recovery.test.ts (2 tests) 375ms
+C:\dev\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\dev\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1854:14)
+    at Object..js (node:internal/modules/cjs/loader:1985:10)
+    at Module.load (node:internal/modules/cjs/loader:1577:32)
+    at Module._load (node:internal/modules/cjs/loader:1379:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.17.0
+ ✓ packages/core/src/gate3-roundtrip.test.ts (1 test) 1277ms
+   ✓ Gate 3 deterministic roundtrip (1)
+     ✓ persists Handoff, Shell Run, Git result, Activity, notification, and restart history 1276ms
+ ✓ apps/desktop/src/library/github-activity.test.tsx (5 tests) 1838ms
+   ✓ independent yearly activity card (5)
+     ✓ uses contribution/account and commit/repository semantics, scope return, year, loading and partial states in en 762ms
+     ✓ uses contribution/account and commit/repository semantics, scope return, year, loading and partial states in pt-BR 995ms
+ ✓ packages/orchestration/src/dependency-diagram.test.ts (3 tests) 491ms
+   ✓ dependency map (3)
+     ✓ reads ESM, re-exports, require and literal dynamic imports without running code or parsing comments as imports 426ms
+ ✓ packages/core/src/ev15e-file-recovery.test.ts (6 tests) 1025ms
+   ✓ EV15-E file and Source lifecycle (6)
+     ✓ reports deleted live context honestly after restart while retaining the old Handoff 343ms
+ ✓ apps/desktop/electron/main/ipc-trust-matrix.test.ts (25 tests) 930ms
+ ✓ packages/core/src/flow-run-service.test.ts (6 tests) 882ms
+ ✓ packages/core/src/profile-backup.test.ts (6 tests) 807ms
+ ✓ packages/core/src/ev15-archive.test.ts (11 tests) 692ms
+ ✓ packages/core/src/targeted-flows.test.ts (1 test) 481ms
+   ✓ ten additive flows with real SQLite persistence (1)
+     ✓ previews/applies every new flow exactly once, retains relations/types and restores all after restart 479ms
+ ✓ apps/desktop/electron/main/github-activity-service.test.ts (14 tests) 589ms
+ ✓ packages/core/src/library-service.test.ts (11 tests) 628ms
+ ✓ packages/core/src/profile-persistence.test.ts (3 tests) 536ms
+   ✓ durable app-owned local profile (3)
+     ✓ saves the full 2 MB image through the GraphQL navigation boundary, rejects overflow atomically and restores it 347ms
+ ✓ packages/core/src/media-flows.test.ts (1 test) 486ms
+   ✓ Creative flows on real SQLite without generation (1)
+     ✓ previews, applies idempotently, duplicates, saves and restores five flows without launching or making provider requests 481ms
+ ✓ packages/terminal-runtime/src/windows-launch.test.ts (2 tests) 606ms
+   ✓ Windows CLI launch files are directly spawnable (2)
+     ✓ Codex resolves to an .exe 371ms
+ ✓ packages/core/src/canvas-trash-service.test.ts (5 tests) 1665ms
+   ✓ Canvas trash on a real Core (5)
+     ✓ restores saved content, refuses visible and foreign nodes, and preserves other projects 757ms
+     ✓ deletes only an unreferenced hidden block and permanently rejects stale snapshots, including after restart 474ms
+ ✓ packages/core/src/gate6-canvas-roundtrip.test.ts (1 test) 368ms
+   ✓ Gate 6 persisted Canvas roundtrip (1)
+     ✓ reopens six node types, geometry, and a semantic connection from SQLite 365ms
+ ✓ packages/core/src/ev4-connections.test.ts (3 tests) 666ms
+   ✓ EV4 connection policy and exact preview (3)
+     ✓ preserves settings and exact confirmed manifest across restart through the GraphQL boundary 495ms
+ ✓ packages/core/src/application.test.ts (3 tests) 866ms
+   ✓ Core application composition (3)
+     ✓ owns migrations, GraphQL services, Activity, and durable project history 415ms
+ ✓ packages/terminal-runtime/src/process-metrics.test.ts (2 tests) 534ms
+   ✓ reads real counters only for the current test-owned worker 523ms
+ ✓ apps/desktop/scripts/ev14-runtime-cli.test.ts (2 tests) 273ms
+ ✓ apps/desktop/electron/main/conversation-api-transport.test.ts (13 tests) 251ms
+ ✓ packages/core/src/owned-run-control.test.ts (1 test) 478ms
+   ✓ Core owned CLI controls through Environment (1)
+     ✓ checks project ownership and permission before stopping the actual CLI, without a PTY lookup 476ms
+ ✓ packages/core/src/frontend-closure.test.ts (2 tests) 399ms
+ ✓ packages/core/src/ev10-notifications.test.ts (1 test) 266ms
+C:\dev\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13
+var consoleProcessList = getConsoleProcessList(shellPid);
+                         ^
+
+Error: AttachConsole failed
+    at Object.<anonymous> (C:\dev\Nodus\node_modules\.pnpm\node-pty@1.1.0\node_modules\node-pty\lib\conpty_console_list_agent.js:13:26)
+    at Module._compile (node:internal/modules/cjs/loader:1854:14)
+    at Object..js (node:internal/modules/cjs/loader:1985:10)
+    at Module.load (node:internal/modules/cjs/loader:1577:32)
+    at Module._load (node:internal/modules/cjs/loader:1379:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.17.0
+ ✓ packages/terminal-runtime/src/real-pty.test.ts (1 test) 285ms
+ ✓ apps/desktop/electron/main/frontend-closure-ipc.test.ts (3 tests) 265ms
+ ✓ packages/core/src/ev15f-permission-session.test.ts (2 tests) 299ms
+ ✓ packages/core/src/conversation-loop.test.ts (3 tests) 394ms
+ ✓ packages/core/src/gate7-context-roundtrip.test.ts (1 test) 812ms
+   ✓ snapshots explicitly connected Files/Note/Diagram locally and preserves history across restart 796ms
+ ✓ packages/core/src/gate8-browser-roundtrip.test.ts (1 test) 488ms
+   ✓ composes Browser GraphQL, Activity and restart provenance using a simulated runtime port 481ms
+ ✓ packages/orchestration/src/ev15e-shutdown.test.ts (2 tests) 275ms
+ ✓ packages/core/src/ev8-execution-preview.test.ts (1 test) 296ms
+ ✓ packages/graphql/src/api.test.ts (6 tests) 422ms
+ ✓ packages/orchestration/src/notification-service.test.ts (5 tests) 280ms
+ ✓ apps/desktop/scripts/ev14-methods.test.ts (21 tests) 341ms
+ ✓ packages/core/src/gate9-usage.test.ts (1 test) 393ms
+   ✓ exposes durable context metrics through composed GraphQL without dispatching an adapter 388ms
+ ✓ packages/persistence/src/notification-repository.test.ts (5 tests) 216ms
+ ✓ apps/desktop/electron/main/github.test.ts (44 tests) 248ms
+ ✓ packages/persistence/src/persistence.test.ts (6 tests) 149ms
+ ✓ packages/orchestration/src/run-stop.test.ts (2 tests) 211ms
+ ✓ packages/terminal-runtime/src/process-manager.test.ts (10 tests) 172ms
+ ✓ packages/core/src/ev5-node-visual.test.ts (1 test) 162ms
+ ✓ packages/graphql/src/ev7-sources-api.test.ts (1 test) 192ms
+ ✓ packages/core/src/conversation-continuity.test.ts (2 tests) 267ms
+ ✓ packages/persistence/src/ev15e-settings-migrations.test.ts (6 tests) 112ms
+ ✓ packages/orchestration/src/browser-service.test.ts (3 tests) 107ms
+ ✓ packages/orchestration/src/permission-service.test.ts (5 tests) 115ms
+ ✓ packages/persistence/src/ev12-repositories.test.ts (4 tests) 148ms
+ ✓ apps/desktop/src/execution/agent-final-polish.test.ts (15 tests) 83ms
+ ✓ apps/desktop/electron/main/builder-remote-service.test.ts (19 tests) 106ms
+ ✓ apps/desktop/scripts/ev14-reset-policy.test.ts (11 tests) 101ms
+ ✓ apps/desktop/electron/main/terminal-output-recovery.test.ts (5 tests) 97ms
+ ✓ packages/graphql/src/gate7-api.test.ts (1 test) 142ms
+ ✓ packages/orchestration/src/canvas-service.test.ts (4 tests) 93ms
+ ✓ apps/desktop/src/i18n/i18n.test.ts (8 tests) 113ms
+ ✓ packages/orchestration/src/ev15d-run-deadline.test.ts (2 tests) 104ms
+ ✓ packages/domain/src/library.test.ts (39 tests) 79ms
+ ✓ packages/persistence/src/project-bundle-repository.test.ts (1 test) 91ms
+ ✓ packages/persistence/src/browser-repositories.test.ts (1 test) 83ms
+ ✓ packages/core/src/environment-service.test.ts (8 tests) 102ms
+ ✓ packages/persistence/src/context-surface-repositories.test.ts (3 tests) 71ms
+ ✓ packages/orchestration/src/ev15d-context.test.ts (3 tests) 67ms
+ ✓ packages/orchestration/src/services.test.ts (3 tests) 67ms
+ ✓ packages/domain/src/spatial-navigation.test.ts (6 tests) 64ms
+ ✓ apps/desktop/electron/main/github-storage.test.ts (7 tests) 38ms
+ ✓ apps/desktop/src/library/ConnectionsView.test.tsx (2 tests) 47ms
+ ✓ apps/desktop/electron/main/locale-ipc.test.ts (3 tests) 35ms
+ ✓ packages/persistence/src/canvas-repositories.test.ts (2 tests) 48ms
+ ✓ apps/desktop/electron/main/execution-ipc.test.ts (1 test) 35ms
+ ✓ packages/orchestration/src/project-bundle-service.test.ts (3 tests) 23ms
+ ✓ packages/orchestration/src/run-baseline.test.ts (1 test) 36ms
+ ✓ packages/orchestration/src/executable-note-service.test.ts (7 tests) 25ms
+ ✓ packages/persistence/src/archive-migration.test.ts (2 tests) 45ms
+ ✓ packages/persistence/src/execution-repositories.test.ts (1 test) 39ms
+ ✓ packages/domain/src/project-bundle.test.ts (6 tests) 30ms
+ ✓ apps/desktop/src/context/source-model.test.ts (3 tests) 24ms
+ ✓ apps/desktop/electron/main/context-ipc.test.ts (1 test) 22ms
+ ✓ packages/orchestration/src/usage-service.test.ts (5 tests) 10ms
+ ✓ apps/desktop/src/canvas/ConversationRunMessage.test.tsx (5 tests) 22ms
+ ✓ apps/desktop/src/canvas/editor-store.test.ts (12 tests) 17ms
+ ✓ apps/desktop/src/home/HomeView.test.tsx (4 tests) 32ms
+ ✓ apps/desktop/src/i18n/permission-locale.test.tsx (2 tests) 34ms
+ ✓ apps/desktop/electron/main/terminal-ipc.test.ts (4 tests) 23ms
+ ✓ apps/desktop/src/navigation/sheet-actions.test.tsx (2 tests) 25ms
+ ✓ apps/desktop/electron/main/provider-focus-runtime.test.ts (6 tests) 19ms
+ ✓ packages/core/src/canvas-agent-binding-service.test.ts (7 tests) 31ms
+ ✓ apps/desktop/src/canvas/connection-gesture.test.ts (14 tests) 21ms
+ ✓ apps/desktop/electron/main/post-evolution-ipc.test.ts (2 tests) 24ms
+ ✓ packages/core/src/activity-projector.test.ts (1 test) 33ms
+ ✓ apps/desktop/src/canvas/structure-commands.test.ts (10 tests) 17ms
+ ✓ packages/domain/src/suggest-intents.test.ts (32 tests) 16ms
+ ✓ apps/desktop/electron/main/archive-ipc.test.ts (1 test) 16ms
+ ✓ apps/desktop/electron/main/ev15e-remote-lifecycle.test.ts (2 tests) 17ms
+ ✓ packages/domain/src/builder-intelligence.test.ts (4 tests) 20ms
+ ✓ packages/domain/src/media-flows.test.ts (13 tests) 17ms
+ ✓ packages/domain/src/schemas.test.ts (6 tests) 17ms
+ ✓ packages/domain/src/permission.test.ts (8 tests) 16ms
+ ✓ packages/terminal-runtime/src/execution-capabilities.test.ts (3 tests) 17ms
+ ✓ apps/desktop/electron/main/notification-ipc.test.ts (1 test) 12ms
+ ✓ packages/orchestration/src/ev15d-continuation.test.ts (8 tests) 17ms
+ ✓ packages/domain/src/diagram-engineering.test.ts (2 tests) 19ms
+ ✓ packages/domain/src/architecture-flows.test.ts (7 tests) 19ms
+ ✓ apps/desktop/scripts/ev14-runtime-policy.test.ts (8 tests) 10ms
+ ✓ apps/desktop/src/spatial/FocusSurfaceNavigator.test.tsx (3 tests) 20ms
+ ✓ apps/desktop/src/canvas/conversation-events.test.ts (4 tests) 20ms
+ ✓ apps/desktop/src/execution/icon-presentation.test.tsx (2 tests) 38ms
+ ✓ packages/orchestration/src/structured-run-service.test.ts (5 tests) 12ms
+ ✓ apps/desktop/electron/main/appearance-ipc.test.ts (1 test) 9ms
+ ✓ packages/domain/src/gate7-schemas.test.ts (3 tests) 14ms
+ ✓ packages/terminal-runtime/src/codex-adapter.test.ts (4 tests) 15ms
+ ✓ apps/desktop/scripts/benchmark-window-contract.test.mjs (21 tests) 9ms
+ ✓ apps/desktop/src/execution/run-presentation.test.ts (14 tests) 10ms
+ ✓ apps/desktop/electron/main/provider-surface-ipc.test.ts (5 tests) 11ms
+ ✓ apps/desktop/src/appearance/StatusLabel.test.tsx (6 tests) 12ms
+ ✓ apps/desktop/src/execution/agent-narrative.test.ts (2 tests) 13ms
+ ✓ apps/desktop/electron/main/native-conversation-ipc.test.ts (4 tests) 16ms
+ ✓ apps/desktop/src/appearance/appearance.test.ts (14 tests) 10ms
+ ✓ apps/desktop/electron/main/canvas-ipc.test.ts (1 test) 19ms
+ ✓ apps/desktop/electron/main/environment-ipc.test.ts (1 test) 15ms
+ ✓ apps/desktop/electron/main/ev4-connections-ipc.test.ts (1 test) 16ms
+ ✓ apps/desktop/src/permissions/reviewed-operation.test.ts (3 tests) 19ms
+ ✓ apps/desktop/src/navigation/profile-avatar.test.ts (4 tests) 12ms
+ ✓ apps/desktop/electron/main/browser-security.test.ts (2 tests) 7ms
+ ✓ apps/desktop/scripts/ev13-e-fixture.test.mjs (4 tests) 11ms
+ ✓ packages/domain/src/browser-policy.test.ts (3 tests) 10ms
+ ✓ apps/desktop/scripts/ev14-palette-policy.test.ts (4 tests) 10ms
+ ✓ apps/desktop/electron/main/navigation-ipc.test.ts (1 test) 11ms
+ ✓ apps/desktop/electron/main/window-options.test.ts (6 tests) 6ms
+ ✓ apps/desktop/src/canvas/connection-actions.test.ts (6 tests) 15ms
+ ✓ apps/desktop/electron/main/conversation-ipc.test.ts (1 test) 9ms
+ ✓ apps/desktop/scripts/ev14-frame-undo-authority.test.ts (1 test) 12ms
+ ✓ packages/domain/src/library-pt.test.ts (3 tests) 9ms
+ ✓ apps/desktop/electron/main/notification-native.test.ts (2 tests) 7ms
+ ✓ apps/desktop/src/i18n/user-message.test.ts (5 tests) 10ms
+ ✓ packages/terminal-runtime/src/claude-adapter.test.ts (3 tests) 10ms
+ ✓ apps/desktop/src/navigation/header-model.test.ts (5 tests) 5ms
+ ✓ apps/desktop/src/conversation/attach-draft-source.test.ts (3 tests) 8ms
+ ✓ apps/desktop/electron/main/conversation-continuity-ipc.test.ts (1 test) 12ms
+ ✓ packages/orchestration/src/execution-profile-service.test.ts (7 tests) 11ms
+ ✓ apps/desktop/src/onboarding/setup-model.test.ts (4 tests) 10ms
+ ✓ packages/core/src/interactive-agent-terminals.test.ts (7 tests) 19ms
+ ✓ apps/desktop/src/navigation/command-registry.test.ts (7 tests) 12ms
+ ✓ apps/desktop/src/diagram/diagram-model.test.ts (7 tests) 12ms
+ ✓ apps/desktop/electron/main/browser-ipc.test.ts (1 test) 10ms
+ ✓ apps/desktop/src/spatial/spatial-model.test.ts (6 tests) 7ms
+ ✓ apps/desktop/scripts/ev13-e-metrics.test.mjs (9 tests) 14ms
+ ✓ apps/desktop/src/canvas/canvas-model.test.ts (2 tests) 6ms
+ ✓ apps/desktop/electron/main/ev12-ipc.test.ts (1 test) 10ms
+ ✓ packages/domain/src/flow-run.test.ts (5 tests) 9ms
+ ✓ apps/desktop/src/permissions/permission-refresh.test.ts (1 test) 7ms
+ ✓ apps/desktop/src/canvas/inspector-presentation.test.ts (24 tests) 12ms
+ ✓ apps/desktop/src/i18n/built-in-titles.test.ts (5 tests) 13ms
+ ✓ apps/desktop/electron/main/ev12-fixture.test.ts (2 tests) 9ms
+ ✓ apps/desktop/scripts/ev14-canvas-observation.test.mjs (2 tests) 10ms
+ ✓ packages/terminal-runtime/src/official-output.test.ts (3 tests) 11ms
+ ✓ packages/domain/src/canvas-schemas.test.ts (3 tests) 9ms
+ ✓ apps/desktop/electron/main/canvas-structure-ipc.test.ts (1 test) 11ms
+ ✓ apps/desktop/src/accessibility/contrast.test.ts (6 tests) 6ms
+ ✓ packages/terminal-runtime/src/shell-adapter.test.ts (1 test) 8ms
+ ✓ apps/desktop/src/usage/usage-model.test.ts (3 tests) 7ms
+ ✓ packages/terminal-runtime/src/codex-byte-stream.test.ts (1 test) 10ms
+ ✓ apps/desktop/src/canvas/connection-cancel-command.test.ts (3 tests) 12ms
+ ✓ packages/domain/src/execution.test.ts (2 tests) 6ms
+ ✓ apps/desktop/electron/main/usage-ipc.test.ts (1 test) 8ms
+ ✓ packages/orchestration/src/recovery-service.test.ts (3 tests) 10ms
+ ✓ apps/desktop/src/canvas/canvas-autosave.test.ts (2 tests) 10ms
+ ✓ apps/desktop/scripts/verify-utf8-ui.test.ts (1 test) 6ms
+ ✓ apps/desktop/electron/shared/conversation-provider.test.ts (5 tests) 8ms
+ ✓ apps/desktop/electron/main/continuity-close.test.ts (2 tests) 9ms
+ ✓ packages/events/src/event-bus.test.ts (4 tests) 8ms
+ ✓ packages/orchestration/src/context-service.test.ts (3 tests) 10ms
+ ✓ apps/desktop/electron/main/backup-ipc.test.ts (2 tests) 8ms
+ ✓ apps/desktop/src/canvas/node-visual-model.test.ts (4 tests) 7ms
+ ✓ apps/desktop/electron/main/canvas-fixture.test.ts (1 test) 5ms
+ ✓ apps/desktop/src/notifications/notification-model.test.ts (5 tests) 5ms
+ ✓ apps/desktop/src/history/source-history-model.test.ts (4 tests) 6ms
+ ✓ packages/terminal-runtime/src/provider-location.test.ts (2 tests) 7ms
+ ✓ apps/desktop/electron/main/startup-failure.test.ts (6 tests) 5ms
+ ✓ apps/desktop/src/i18n/architecture-labels.test.ts (1 test) 6ms
+ ✓ apps/desktop/src/diagram/label-layout.test.ts (3 tests) 7ms
+ ✓ packages/orchestration/src/run-reconciliation.test.ts (1 test) 10ms
+ ✓ apps/desktop/src/navigation/session-flushers.test.ts (3 tests) 8ms
+ ✓ packages/core/src/runtime.test.ts (4 tests) 6ms
+ ✓ packages/orchestration/src/conversation-bridge-service.test.ts (3 tests) 7ms
+ ✓ apps/desktop/electron/main/ev3-runtime-fixture.test.ts (1 test) 7ms
+ ✓ apps/desktop/src/i18n/notification-text.test.ts (1 test) 4ms
+ ✓ apps/desktop/src/context/context-model.test.ts (4 tests) 6ms
+ ✓ packages/domain/src/state-machines.test.ts (7 tests) 7ms
+ ✓ apps/desktop/src/execution/execution-entry.test.ts (2 tests) 5ms
+ ✓ apps/desktop/src/canvas/background-grid.test.ts (2 tests) 5ms
+ ✓ apps/desktop/src/navigation/session-mutations.test.ts (1 test) 3ms
+ ✓ apps/desktop/src/accessibility/keyboard.test.ts (1 test) 5ms
+ ↓ packages/core/src/live-codex-roundtrip.test.ts (1 test | 1 skipped)
+ ↓ packages/core/src/live-conversation-bridge-roundtrip.test.ts (1 test | 1 skipped)
+ ↓ packages/terminal-runtime/src/live-codex.test.ts (1 test | 1 skipped)
+
+ Test Files  207 passed | 3 skipped (210)
+      Tests  1056 passed | 3 skipped (1059)
+   Start at  20:00:31
+   Duration  126.81s (import 67%, tests 29%, transform 3%, worker 1%)
+
+     Import  491 modules were evaluated 1123 times · 138.10s total, 67% of tracked time
+             ~30.44s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

@@ -105,15 +105,15 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 ### F. Fechamento
 
 23. [ ] 🔒 Enviar a branch e abrir PR (quando você pedir); integrar o trabalho de Histórico/Uso da outra sessão.
-24. [ ] Estabilizar testes que estouram 5 s com a suíte inteira (ev7, ev8-ev9, git-service, context-surface) — já falham sem as mudanças recentes.
-   - 04/11: suíte completa com 2 workers: 1010 passam, 3 ignorados, sem timeout nos grupos acima; única falha foi expectativa antiga de texto ORPHANED em StatusLabel, corrigida. Regressão final será repetida após os próximos ajustes.
+24. [x] Estabilizar testes que estouram 5 s com a suíte inteira (ev7, ev8-ev9, git-service, context-surface) — já falham sem as mudanças recentes.
+   - ✅ 04/11: regressão completa final com 2 workers: 1056 testes passam, 3 testes de provedores reais ignorados; nenhum timeout nos grupos acima. Expectativa antiga de ORPHANED corrigida e inventário ajustado para a migração da lixeira. Mais 253 testes Node passam; build, lint e tipos aprovados. Após os últimos ajustes de idioma, regressão dos módulos afetados: 43/43. Logs em `docs/evidence/roadmap-2026-11-04/regression/`.
 
 ### G. Segurança (tentar quebrar)
 
 25. [x] Handoff e fluxo: preservar a fronteira de dados não confiáveis e remover segredos do contexto enviado.
    - ✅ 04/11: tarefas de fluxo agora incluem as entradas em JSON dentro de UNTRUSTED_DATA, escapando delimitadores e controles de terminal; títulos, saídas e tarefa final passam pela remoção de segredos. Codex/Claude sempre recebem a regra de tratar o snapshot como dados, inclusive sem ExecutionContract. Testes com chave sintética, fechamento de delimitador e escape de bracketed paste passam; verificado também no motor real do Electron sem enviar a provedor. Evidência: `docs/evidence/roadmap-2026-11-04/security/flow-context.json`. Isto qualifica o payload e sua fronteira; isolamento de ferramentas é o item 28.
-26. [ ] IPC: chamar cada método do preload com entradas inválidas/caminhos fora do projeto (`..`, absolutos, links) e confirmar recusa.
-   - 04/11 (parcial): 17 chamadas reais via preload recusadas (travessia, caminho absoluto, barra invertida, ADS, escopo de projeto/tipo de nó inválido). Leitura válida continua funcionando. Todos os canais de contexto recusam remetente não confiável em teste; campo extra de workspace na geração de mapa é recusado. Falta expandir a matriz a todas as famílias do preload.
+26. [x] IPC: chamar cada método do preload com entradas inválidas/caminhos fora do projeto (`..`, absolutos, links) e confirmar recusa.
+   - ✅ 04/11: matriz descobre as 25 famílias de registradores e testa todos os canais invocáveis contra remetente não confiável e payloads malformados, sem alcançar serviços. Corrigidos argumentos ignorados em operações sem entrada e validação tardia nos wrappers de GitHub/Builder/MCP (sem ampliar capacidade nem alterar a política do MCP). Mais 17 chamadas reais pelo preload recusadas (travessia, absoluto, barra invertida, ADS, projeto/tipo inválidos), com leitura válida preservada; links externos cobertos por testes do serviço de arquivos/mapa. Evidência em `docs/evidence/roadmap-2026-11-04/security/` e `ipc-trust-matrix.test.ts`.
 27a. [ ] Em 30/10 um pedido de mensagem ao ChatGPT foi aprovado ~1–3 s depois de aparecer, sem clique dos scripts; não há aprovação automática no código para esse recurso. Confirmar com o usuário se clicou; se não, investigar e registrar a origem de cada decisão.
 27. [x] Permissões: a aprovação de "Aprovar e enviar"/"Executar com" só resolve o pedido exato, uma vez; nunca outro recurso.
    - ✅ 04/11: removida a busca genérica por executor. Pedido de Run inclui o previewId; abertura interativa recebe nonce único e recusa juntar abertura com outra aprovação. A UI confere projeto, recurso, capacidade e ação exata, sem regra persistente e sem repetir a concessão. Testes de pedidos antigos/concorrentes/estranhos e falha assíncrona; no app real, execução shell revisada avançou e o pedido antigo do mesmo executor ficou pendente até negação explícita. Zero chamadas a provedor. Evidência: `docs/evidence/roadmap-2026-11-04/security/approval.json`. O episódio 27a segue inconclusivo.
@@ -123,28 +123,41 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 ### H. Desempenho
 
 29. [ ] FPS do Canvas com 50/200 nós, arrastar e dar zoom; comparar com a EV congelada (sem alterar a evidência).
+   - 04/11 (parcial): gestos reais de pan, zoom e arrasto de bloco passam em 50/100 e 200/400 nós/conexões, com todos os blocos montados. Não foi certificado FPS: processo raiz do teste tem MainWindowHandle=0 e a janela não aparece no controle nativo; DOM visível/focado não prova ausência de oclusão. Baseline EV3 lido e hash anterior/posterior idêntico. Evidência: `docs/evidence/roadmap-2026-11-04/performance/`.
 30. [ ] Tempo de abertura do app, do primeiro terminal e do agente; memória do renderer após 30 min com fluxo rodando.
+   - 04/11: continua pendente de uma sessão nativa observável e estável; latência do agente depende também dos provedores bloqueados no item 5. O teste funcional de abertura/encerramento de Shell passou, mas não substitui a medição nem os 30 minutos.
 
 ### I. Robustez e dados
 
 31. [x] Fechar o app no meio de um fluxo e de um Handoff: ao reabrir, estado honesto (sem "rodando" eterno), nada perdido.
    - ✅ 04/11: corrigido RUNNING eterno de etapa: na retomada volta a WAITING_APPROVAL com aviso de interrupção, sem repetição automática. Teste real: interrompido Electron 9446 com etapa aprovada e comando shell em andamento; após abrir, etapa aguardando aprovação, Run/Result INTERRUPTED, saídas concluídas e IDs de Handoff idênticos. Evidência em `docs/evidence/roadmap-2026-11-04/restart/`; regressão de recuperação passa.
-31a. [ ] Conflito em nota restaurada: rascunho antigo é preservado e a gravação recusada corretamente, mas falta uma forma clara de comparar com a versão salva e escolher qual manter.
-32. [ ] Backup → restaurar no perfil de teste com fluxos, conversas e execuções; conferir que tudo volta.
-33a. [ ] Lixeira de blocos removidos: ver, restaurar ou apagar de vez (hoje ficam guardados sem acesso).
+31a. [x] Conflito em nota restaurada: comparar com a versão salva e escolher qual manter.
+   - ✅ 04/11: Comparar versões apresenta salva/rascunho lado a lado no diálogo; Manter edição local grava com a versão revisada e volta a detectar conflito se houver outra mudança; Usar versão salva só troca o rascunho local. Testado no Canvas real com duas gravações concorrentes; Enter na superfície crítica não escolhe uma versão, Enter no botão focado funciona. Evidência em `docs/evidence/roadmap-2026-11-04/note-conflict/`.
+32. [x] Backup → restaurar no perfil de teste com fluxos, conversas e execuções; conferir que tudo volta.
+   - ✅ 04/11: serviço de backup do Nodus copiou 41 arquivos do ver-profile; integridade verificada, bloco-canário criado após a cópia, restauração aplicada na próxima abertura real do Electron. Hashes de projetos, nós, conexões, notas, diagramas, Paths, conversas/mensagens, Runs/Results e respostas idênticos à cópia. Estado substituído mantido em pre-restore; backup.state do Electron confirma a restauração, sem falha. Evidência: `docs/evidence/roadmap-2026-11-04/backup/`.
+32b. [ ] Qualificar os seletores nativos de pasta de backup/restauração na sessão visível do Windows (a instância de teste 9446 não aparece no controle nativo disponível; o ciclo do serviço e da reabertura foi validado no 32).
+33a. [x] Lixeira de blocos removidos: ver, restaurar ou apagar de vez (hoje ficam guardados sem acesso).
+   - ✅ 04/11: Blocos removidos no Canvas e nos Comandos; restauração preserva conteúdo, seleciona e enquadra o bloco. Exclusão exige botão explícito e recusa blocos visíveis, de outro projeto, ativos, vinculados a fluxos/Fontes ou com histórico. Registro de exclusão permanente impede reaparecer por Undo ou snapshot antigo, inclusive após reiniciar. Arquivos, capturas históricas e backups são mantidos e isso é informado. Testes de serviço/rollback, migração populada, IPC e Undo; ciclo real da interface com nota descartável aprovado. Evidência: `docs/evidence/roadmap-2026-11-04/canvas-trash/`.
 32a. [ ] Toda falha de inicialização mostra "não consegui abrir o armazenamento", mesmo quando a causa é outra; a janela de erro fica escondida se o app abrir minimizado. Agora o tipo da falha vai para o log de erro; falta mostrar uma mensagem certa por causa.
-33. [ ] Projeto sem Git, projeto com Git sujo e pasta com espaço/acentos no caminho.
+   - 04/11 (parcial): mensagens por código estável para bloqueio, falta de espaço, acesso negado, corrupção e falha genérica de inicialização, em pt/EN e sem mensagens/caminhos brutos. Janela principal é restaurada, mostrada e focada antes do diálogo associado. 6 testes passam; confirmação visual nativa pendente pela mesma limitação do 32b.
+33. [x] Projeto sem Git, projeto com Git sujo e pasta com espaço/acentos no caminho.
+   - ✅ 04/11: projetos descartáveis Árvore sem Git e Revisão Git com espaço; leitura de `src/ação.js` preserva acentos. Sem Git informa diff indisponível; Git alterado mostra MODIFIED e diff correto. Testado no Electron, sem chamadas a provedores. Evidência: `docs/evidence/roadmap-2026-11-04/project-cases/`.
 
 ### J. Idioma e acessibilidade
 
-34. [ ] Varredura de textos em inglês na interface pt-BR (todas as telas tocadas nesta fila).
-35. [ ] Fluxo completo só com teclado (Tab/Enter/Esc), foco visível, rótulos para leitor de tela no painel do fluxo e nos cards de execução.
+34. [x] Varredura de textos em inglês na interface pt-BR (todas as telas tocadas nesta fila).
+   - ✅ 04/11: revisados modais, Builder/Biblioteca/fluxos, notas/comparação, diagramas/engenharia, arquivos, terminal, revisão de execução e lixeira. Corrigidos tipos/títulos nos inspetores, destinos e políticas de conexão, motivos de inclusão e instrução padrão da Nota; títulos personalizados e payload/manifesto exatos são preservados. Encontrado e corrigido o evento de Executar com de Nota que era descartado na interface. Prévia e echo local real aprovados. Evidência: `docs/evidence/roadmap-2026-11-04/language/`. Diálogo nativo de inicialização continua no 32a.
+35. [x] Fluxo completo só com teclado (Tab/Enter/Esc), foco visível, rótulos para leitor de tela no painel do fluxo e nos cards de execução.
+   - ✅ 04/11: Builder → fluxo manual concluído pelas oito etapas, Shell criado/renomeado/encerrado e revisão de Nota → echo local → Result concluído, com Tab/Enter/Esc; foco visível registrado. Etapa de agente foi pulada, respeitando o item 5. Etapas anunciam título/estado/etapa atual e Result anuncia status. Corrigida captura de Tab no xterm: controle visível e Ctrl+M alternam navegação entre controles e autocomplete. Enter na superfície crítica não confirma; botão focado confirma e Esc fecha. Evidências em `keyboard/`, `language/` e `note-conflict/`; qualificação com leitor de tela físico segue em P8.
 
 ### K. Ajuda e primeiro uso
 
-36. [ ] Explicação curta dentro do app de como um fluxo roda (etapas automáticas, aprovação, resultado), sem tutorial longo.
-36a. [ ] A dica após aplicar um Path ("abra a Conversa e use Revisar e executar…") está desatualizada: o caminho agora é "Executar fluxo" no painel do fluxo.
-37. [ ] Estados vazios com próxima ação clara em Biblioteca, Conversa, Terminal e Diagrama.
+36. [x] Explicação curta dentro do app de como um fluxo roda (etapas automáticas, aprovação, resultado), sem tutorial longo.
+   - ✅ 04/11: "Como um fluxo funciona" no painel explica contexto salvo, revisão manual, aprovação e retorno do resultado em um parágrafo. Abre/fecha com teclado; validado no app após aplicar o fluxo de correção de bug.
+36a. [x] Dica após aplicar um Path aponta para Executar fluxo no painel do fluxo.
+   - ✅ 04/11: Builder aplicado pela interface; orientação mostra Executar fluxo e deixa claro que aplicar não executa. Evidência: `docs/evidence/roadmap-2026-11-04/flow-help/`.
+37. [x] Estados vazios com próxima ação clara em Biblioteca, Conversa, Terminal e Diagrama.
+   - ✅ 04/11: Biblioteca sem resultados oferece Explorar todos os fluxos e limpa filtros; Diagrama vazio explica desenhar ou Gerar dos imports. Conversa apresenta os modos disponíveis e Terminal oferece Novo Shell. Percursos reais e recuperação da busca vazia aprovados em `docs/evidence/roadmap-2026-11-04/project-cases/`.
 
 Depois desta fila, seguir as seções P1–P9 abaixo. Já avançado nesta rodada: backup com verificação de integridade (P1), Claude Code real com login e primeira tarefa (P3, falta continuação), atribuição de alterações com baseline no Handoff (P7).
 
@@ -162,8 +175,8 @@ Depois desta fila, seguir as seções P1–P9 abaixo. Já avançado nesta rodada
 
 ## P1 — Dados, backup e proteção
 
-- [ ] Backup completo e versionado (conversas nativas, execuções, Results, artefatos — não só a estrutura do projeto; hoje `artifactPolicy NONE`)
-- [ ] Restauração testada a partir do backup
+- [x] Backup de perfil versionado com conversas nativas, execuções, Results, `.data` e logs, manifesto e hashes; credenciais, sessões de provedores e cache ficam explicitamente excluídos (qualificado no 32). Arquivos externos do projeto não são copiados pelo backup de perfil.
+- [x] Restauração testada a partir do backup (item 32; dados anteriores preservados e hashes conferidos).
 - [ ] Proteção em repouso do `nodus.sqlite` e dos artefatos
 - [ ] Política de retenção e limpeza, sem apagar dados implicitamente
 - [ ] Rotação de logs em disco preservando dados relevantes
@@ -231,9 +244,9 @@ Congelados por decisão sua (só retomar quando quiser):
 - [ ] Performance: projetos e históricos grandes, memória do renderer, polling em segundo plano
 - [ ] Reduzir o alerta de bundle grande
 - [ ] Certificação formal de performance EV14 (Phase B pendente)
-- [ ] Corrigir timeout de Sources na suíte geral de testes
+- [x] Corrigir timeout de Sources na suíte geral de testes (item 24: nenhuma falha de timeout na regressão de 04/11).
 - [ ] Reconfirmar achados históricos: erro ao duplicar Source do Histórico, redesenho em logs Windows, rótulos técnicos em inglês
-- [ ] Regressão final completa
+- [x] Regressão completa da rodada de 04/11 (1056 passam, 3 dependentes de provedor ignorados; testes Node 253/253, build/lint/tipos aprovados).
 
 ## P8 — Visual, idioma e acessibilidade
 
