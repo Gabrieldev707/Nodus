@@ -79,7 +79,8 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
    - ✅ 30/10: arrastar a ponta de uma conexão até o ponto de entrada de outro bloco cria a nova e remove a antiga (validado no app: A→B virou A→C). Conexões de um fluxo ficam travadas (o Path as lista). Ponto de atenção: o pegador de conexão do bloco cobre o centro da ponta; é preciso pegar a borda.
 18. [x] Seletor de Path mostra dois Paths com o mesmo nome sem como diferenciar.
    - ✅ 30/10: nomes repetidos ganham o objetivo do usuário (ou a data, nos antigos): "… · 28/10, 02:12" e "… · 28/10, 21:40" no app.
-17b. [ ] Não existe como remover um projeto do Nodus (nem pela interface nem pelo backend).
+17b. [x] Remover um projeto do Nodus pela interface sem apagar a pasta ou o histórico.
+   - ✅ 04/11: a função já existia em Comandos → Remover projeto do Nodus. Validado no app: remover Downloads da navegação, restaurar via SHOW_PROJECT e conferir os mesmos IDs de sessão. 10 testes de sessões passam. Evidência em `docs/evidence/roadmap-2026-11-04/project-removal/`.
 18a. [ ] 🔒 Terminal abre `cmd` por padrão no Windows: decisão sua. Recomendo PowerShell (padrão do Windows Terminal); mudar exige revisar testes que esperam `cmd`.
    - 30/10: o "separador sobrando" no cabeçalho não existe; era a leitura de texto juntando o ícone ao rótulo (na tela: "Shell · Encerrada ao fechar o app").
 18a2. [x] Painel lateral do diagrama lista relações com IDs internos (`el_7978…`) em vez dos nomes dos blocos.
