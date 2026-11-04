@@ -31,6 +31,9 @@ export class ClaudeAdapter extends ProviderCliAdapter {
     // workspace-write accepts file edits in the project; shell commands still need the CLI's own approval.
     const sandbox = config?.sandboxMode ?? input.effectiveSandbox
     // --add-dir is variadic, so it is followed by another option rather than by the prompt; it lets Claude read the Nodus context file.
-    return ['--print', '--add-dir', dirname(input.contextPath), '--output-format', 'stream-json', '--verbose', ...(sandbox === 'workspace-write' ? ['--permission-mode', 'acceptEdits'] : []), ...(input.resumeSessionId?['--resume',input.resumeSessionId]:[]), ...(config?.model ? ['--model', config.model] : []), ...(config?.reasoningMode ? ['--effort', config.reasoningMode] : []), prompt]
+    const permissions = sandbox === 'read-only'
+      ? ['--permission-mode', 'plan', '--safe-mode', '--strict-mcp-config', '--tools', 'Read,Glob,Grep']
+      : sandbox === 'workspace-write' ? ['--permission-mode', 'acceptEdits'] : []
+    return ['--print', '--add-dir', dirname(input.contextPath), '--output-format', 'stream-json', '--verbose', ...permissions, ...(input.resumeSessionId?['--resume',input.resumeSessionId]:[]), ...(config?.model ? ['--model', config.model] : []), ...(config?.reasoningMode ? ['--effort', config.reasoningMode] : []), prompt]
   }
 }

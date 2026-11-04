@@ -22,7 +22,9 @@ describe('ClaudeAdapter print-mode permissions', () => {
   it('accepts project edits only when the reviewed sandbox is workspace-write', async () => {
     const write = await launchArgs('workspace-write')
     expect(write).toEqual(expect.arrayContaining(['--permission-mode', 'acceptEdits']))
-    expect(await launchArgs('read-only')).not.toContain('--permission-mode')
+    const read = await launchArgs('read-only')
+    expect(read).toEqual(expect.arrayContaining(['--permission-mode', 'plan', '--safe-mode', '--strict-mcp-config', '--tools', 'Read,Glob,Grep']))
+    expect(read).not.toContain('acceptEdits')
     expect(await launchArgs()).not.toContain('--permission-mode')
   })
 

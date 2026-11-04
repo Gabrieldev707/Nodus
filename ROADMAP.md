@@ -118,6 +118,7 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 27. [x] Permissões: a aprovação de "Aprovar e enviar"/"Executar com" só resolve o pedido exato, uma vez; nunca outro recurso.
    - ✅ 04/11: removida a busca genérica por executor. Pedido de Run inclui o previewId; abertura interativa recebe nonce único e recusa juntar abertura com outra aprovação. A UI confere projeto, recurso, capacidade e ação exata, sem regra persistente e sem repetir a concessão. Testes de pedidos antigos/concorrentes/estranhos e falha assíncrona; no app real, execução shell revisada avançou e o pedido antigo do mesmo executor ficou pendente até negação explícita. Zero chamadas a provedor. Evidência: `docs/evidence/roadmap-2026-11-04/security/approval.json`. O episódio 27a segue inconclusivo.
 28. [ ] Perfil de execução: `workspace-write` do Claude não escreve fora do projeto; `read-only` realmente não edita.
+   - 04/11 (parcial): `read-only` antes caía nas permissões padrão da CLI; corrigido para plan + ferramentas Read/Glob/Grep, safe-mode (sem customizações/hooks) e strict-mcp-config. CLI instalada 2.1.302 aceita as flags. A documentação oficial confirma que comandos Claude rodam sem sandbox de SO no Windows nativo (`https://code.claude.com/docs/en/sandboxing`); `acceptEdits` não prova confinamento e `--add-dir` também inclui o diretório do contexto. Workspace-write segue sem certificação de isolamento; exige executor isolado (WSL2/container ou equivalente), sem alterar configuração global.
 
 ### H. Desempenho
 
