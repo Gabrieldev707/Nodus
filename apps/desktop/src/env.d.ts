@@ -35,6 +35,7 @@ import type {
   FileSelection,
   Note,
   SaveDiagramInput,
+  DependencyDiagram,
   SaveNoteInput,
   SetFileSelectionInput,
   ToggleChecklistItemInput,
@@ -227,6 +228,7 @@ snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;cre
         saveNote(input: SaveNoteInput): Promise<Note>
         toggleChecklistItem(input: ToggleChecklistItemInput): Promise<Note>
         getDiagram(projectId: string, nodeId: string): Promise<Diagram | null>
+        dependencyDiagram(projectId: string, nodeId: string): Promise<DependencyDiagram>
         saveDiagram(input: SaveDiagramInput): Promise<Diagram>
         chooseDiagramImage(projectId: string, nodeId: string): Promise<DiagramAssetReference | null>
         diagramAssetData(projectId: string, nodeId: string, artifactRef: string): Promise<string>

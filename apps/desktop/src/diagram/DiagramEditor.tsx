@@ -1,7 +1,7 @@
 import { diagramLabelBox } from './label-layout.js'
 import { Button } from '../appearance/Button.js'
 import { t, useLocale, productLabel, enumLabel } from '../i18n/i18n.js'
-import type { DiagramElement, DiagramElementKind } from '@nodus/domain'
+import { diagramToMermaid, type DependencyDiagram, type DiagramElement, type DiagramElementKind } from '@nodus/domain'
 import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalDistributeCenter,
   AlignStartHorizontal, AlignStartVertical, AlignVerticalDistributeCenter, ArrowRight, BringToFront, Circle,
@@ -19,6 +19,7 @@ import {
 } from './diagram-model.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
 import { userMessage } from '../i18n/user-message.js'
+import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 
 type Tool = 'select' | 'pan' | 'RECTANGLE' | 'ROUNDED_RECTANGLE' | 'ELLIPSE' | 'DIAMOND' | 'TEXT' | 'FREEHAND' | 'FRAME' | 'LINE' | 'ARROW'
 interface Viewport { x: number; y: number; zoom: number }
@@ -60,6 +61,9 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
   const [assets, setAssets] = useState<Record<string, string>>({})
   const [status, setStatus] = useState(() => t('polish.loadingDiagram'))
   const [contextPreview, setContextPreview] = useState<string | null>(null)
+  const [dependencyPreview, setDependencyPreview] = useState<DependencyDiagram | null>(null)
+  const [generating, setGenerating] = useState(false)
+  const [mermaid, setMermaid] = useState<string | null>(null)
   const root = useRef<HTMLDivElement>(null)
   useModalFocus(root)
   const initialFocusSet = useRef(false)
@@ -273,6 +277,29 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
     } catch (cause) { setStatus(cause instanceof Error ? userMessage(cause) : t("ui.diagram_source_unavailable_620727")) }
   }
   const selectedElement = selection.size === 1 ? document?.elements.find(item => selection.has(item.id)) : null
+  const generateDependencies = async () => {
+    if (generating || !window.nodus) return
+    setGenerating(true)
+    try { setDependencyPreview(await window.nodus.context.dependencyDiagram(projectId, nodeId)) }
+    catch (cause) { setStatus(cause instanceof Error ? userMessage(cause) : t('diagram.engineeringFailed')) }
+    finally { setGenerating(false) }
+  }
+  const downloadMermaid = () => {
+    if (mermaid === null) return
+    const url = URL.createObjectURL(new Blob([mermaid], { type: 'text/plain;charset=utf-8' }))
+    const anchor = globalThis.document.createElement('a')
+    anchor.href = url; anchor.download = 'diagram.mmd'; anchor.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  const useDependencyMap = () => {
+    if (!dependencyPreview) return
+    commit({ title: t('diagram.dependencyTitle'), elements: dependencyPreview.elements, edges: dependencyPreview.edges })
+    const width = Math.max(1, ...dependencyPreview.elements.map(element => element.geometry!.x + element.geometry!.width))
+    const height = Math.max(1, ...dependencyPreview.elements.map(element => element.geometry!.y + element.geometry!.height))
+    const bounds = surface.current?.getBoundingClientRect()
+    const zoom = bounds ? Math.max(0.15, Math.min(1, (bounds.width - 80) / width, (bounds.height - 80) / height)) : 0.8
+    setSelection(new Set()); setSelectedEdge(null); setViewport({ x: 40, y: 40, zoom }); setContextPreview(null); setDependencyPreview(null); setStatus(t('diagram.generatedDraft'))
+  }
   const selectedRelationship = selectedEdge ? document?.edges.find(edge => edge.id === selectedEdge) : null
   const elementsById = useMemo(() => new Map(document?.elements.map(element => [element.id, element]) ?? []), [document])
 
@@ -311,8 +338,28 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
         </div> : null}
         {selection.size ? <div className="diagram-properties__actions"><Button variant="secondary" onClick={duplicate} type="button"><Copy size={14} />{t("ui.duplicate_02cdaa")}</Button><Button variant="secondary" onClick={() => apply(value => reorderDiagramSelection(value, selection, 'front'))} type="button"><BringToFront size={14} />{t("ui.front_a61759")}</Button><Button variant="ghost" onClick={() => apply(value => reorderDiagramSelection(value, selection, 'back'))} type="button"><SendToBack size={14} />{t("ui.back_76900f")}</Button><Button variant="destructive" onClick={deleteSelection} type="button"><Trash2 size={14} />{t("ui.delete_e2d0a5")}</Button></div> : null}
         {!selection.size && !selectedRelationship ? <><p>{document.elements.length} {t("ui.elements_b0b178")}</p><p>{document.edges.length} {t("ui.relationships_834686")}</p><p>{t("ui.diagram_relationships_are_deterministic_documentation_and_re_e0b07b")}</p></> : null}
+        <section className="diagram-engineering" aria-label={t('diagram.engineering')}>
+          <h2>{t('diagram.engineering')}</h2>
+          <p>{t('diagram.importHint')}</p>
+          <Button variant="secondary" type="button" disabled={generating} onClick={() => void generateDependencies()}>{generating ? t('diagram.readingImports') : t('diagram.fromImports')}</Button>
+          <Button variant="secondary" type="button" onClick={() => setMermaid(diagramToMermaid(document))}>{t('diagram.exportMermaid')}</Button>
+        </section>
       </aside>
     </div>
+    {dependencyPreview ? <NavigationDialog title={t('diagram.dependencyPreview')} family="source" onClose={() => setDependencyPreview(null)}>
+      <p>{t('diagram.importCounts', { files: dependencyPreview.elements.length, edges: dependencyPreview.edges.length })}</p>
+      <p>{t('diagram.importOmissions', { external: dependencyPreview.externalImports, unresolved: dependencyPreview.unresolvedImports, skipped: dependencyPreview.skippedFiles })}</p>
+      <p>{t('diagram.replaceHint')}</p>
+      <ol>{dependencyPreview.elements.slice(0, 30).map(element => <li key={element.id}>{element.label}</li>)}</ol>
+      <Button variant="ghost" type="button" onClick={() => setDependencyPreview(null)}>{t('ui.cancel_19766e')}</Button>
+      <Button variant="primary" type="button" disabled={!dependencyPreview.elements.length} onClick={useDependencyMap}>{t('diagram.useMap')}</Button>
+    </NavigationDialog> : null}
+    {mermaid !== null ? <NavigationDialog title={t('diagram.exportMermaid')} family="source" onClose={() => setMermaid(null)}>
+      <p>{t('diagram.mermaidHint')}</p>
+      <textarea className="diagram-mermaid" aria-label={t('diagram.mermaidCode')} readOnly value={mermaid} rows={12} />
+      <Button variant="ghost" type="button" onClick={() => setMermaid(null)}>{t('ui.cancel_19766e')}</Button>
+      <Button variant="primary" type="button" onClick={downloadMermaid}>{t('diagram.downloadMermaid')}</Button>
+    </NavigationDialog> : null}
   </div>
 }
 

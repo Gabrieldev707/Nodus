@@ -97,8 +97,10 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 ### E. Diagramas para engenharia
 
-21. [ ] Mapa de dependências gerado a partir dos imports do projeto.
-22. [ ] Exportar diagrama em Mermaid.
+21. [x] Mapa de dependências gerado a partir dos imports do projeto.
+   - ✅ 04/11: editor → Engenharia → Gerar dos imports → prévia → Usar mapa → Salvar. Parser JS/TS (ESM, re-export, require e import literal), sem executar código; mapa por dependências com ciclos agrupados, limites explícitos, pacotes/aliases e imports não resolvidos contabilizados. Links externos recusados. No app real: 7 arquivos/6 imports locais do proj, salvar/reabrir preserva o mapa. Evidência em `docs/evidence/roadmap-2026-11-04/diagram-engineering/`.
+22. [x] Exportar diagrama em Mermaid.
+   - ✅ 04/11: editor → Exportar Mermaid → Baixar .mmd. Exporta o rascunho atual, IDs estáveis e rótulos escapados; não exporta links executáveis. Download comparado byte a byte à prévia, preservado após reabrir. 14 testes de mapa/exportação/IPC/idioma, lint, typecheck e build passam. Sintaxe de entidades conforme `https://mermaid.js.org/syntax/flowchart.html#entity-codes-to-escape-characters`.
 
 ### F. Fechamento
 
