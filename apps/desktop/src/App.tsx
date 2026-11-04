@@ -162,7 +162,7 @@ export function App() {
   useEffect(() => {
     const open = (event: Event) => {
       const request = (event as CustomEvent<ExecuteWithSource & { projectId: string }>).detail
-      if (!request || !['HANDOFF', 'PROJECT'].includes(request.source?.kind) || !latestNavigation.current.snapshot?.projects.some(item => item.id === request.projectId)) return
+      if (!request || !['HANDOFF', 'PROJECT', 'NOTE'].includes(request.source?.kind) || !latestNavigation.current.snapshot?.projects.some(item => item.id === request.projectId)) return
       void (async () => { try { await latestNavigation.current.flush(); await latestNavigation.current.selectProject(request.projectId); setView('canvas'); setExecuteRequest(request); setDialog('execute') } catch { setActionError(t("ui.handoff_project_could_not_be_opened_nothing_was_executed_13ca9f")) } })()
     }
     window.addEventListener('nodus:execute-request', open)

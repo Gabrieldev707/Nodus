@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Terminal } from '@xterm/xterm'
+import { Button } from '../appearance/Button.js'
+import { t, useLocale } from '../i18n/i18n.js'
 import '@xterm/xterm/css/xterm.css'
 import './terminal-viewport.css'
 
@@ -9,8 +11,12 @@ export function TerminalViewport({ projectId, nodeId, sessionId, live, readSnaps
   readSnapshot: () => Promise<{ scrollback: string | null; sequence?: number }>
   onError: (error: string) => void; label: string
 }) {
+  useLocale()
+  const tabNavigation = useRef(false), [tabMovesFocus, setTabMovesFocus] = useState(false)
+  const toggleTabNavigation = () => { tabNavigation.current = !tabNavigation.current; setTabMovesFocus(tabNavigation.current) }
   const host = useRef<HTMLDivElement>(null), instance = useRef<Terminal | null>(null), latest = useRef({ live, readSnapshot, onError })
   latest.current = { live, readSnapshot, onError }
+  useEffect(() => { instance.current?.textarea?.setAttribute('aria-label', label) }, [label])
   useEffect(() => { if (instance.current) { instance.current.options.disableStdin = !live; instance.current.options.cursorBlink = live } }, [live])
   useEffect(() => {
     let disposed = false, attached = false, ready = false, cursor = 0, frame = 0
@@ -31,6 +37,15 @@ export function TerminalViewport({ projectId, nodeId, sessionId, live, readSnaps
       }
       const term = new Terminal({ disableStdin: !latest.current.live, cursorBlink: latest.current.live, fontFamily: getComputedStyle(host.current).getPropertyValue('--font-mono').trim(), fontSize: 13, lineHeight: 1.2, scrollback: 10000, theme: appearance() })
       instance.current = term; term.open(host.current)
+      term.textarea?.setAttribute('aria-label', label)
+      // Keep shell completion available, with an explicit escape from xterm's Tab capture.
+      term.attachCustomKeyEventHandler(event => {
+        if (event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && event.key.toLowerCase() === 'm') {
+          if (event.type === 'keydown') { event.preventDefault(); toggleTabNavigation() }
+          return false
+        }
+        return !(event.key === 'Tab' && (tabNavigation.current || !latest.current.live))
+      })
       let replaying = true
       const fit = () => {
         // xterm parses writes asynchronously: resizing mid-replay would lay the history out at the wrong size.
@@ -73,7 +88,10 @@ export function TerminalViewport({ projectId, nodeId, sessionId, live, readSnaps
     })().catch(fail)
     return () => { disposed = true; unsubscribe(); cleanup(); if (attached) { attached = false; void api.terminal.detach(subscription).catch(() => undefined) } }
   }, [projectId, nodeId, sessionId])
-  return <div className="terminal-viewport nodrag nopan nowheel" data-canvas-keyboard-owner aria-label={label} ref={host} onKeyDown={event => event.stopPropagation()} onPointerDown={event => { event.stopPropagation(); instance.current?.focus() }} />
+  return <div className="terminal-viewport nodrag nopan nowheel" data-canvas-keyboard-owner onKeyDown={event => event.stopPropagation()}>
+    <Button variant="ghost" className="terminal-tab-navigation" type="button" aria-pressed={tabMovesFocus} onClick={toggleTabNavigation}>{t('terminal.tabNavigation')} · Ctrl+M</Button>
+    <div className="terminal-viewport__screen" aria-label={label} ref={host} onPointerDown={event => { event.stopPropagation(); instance.current?.focus() }} />
+  </div>
 }
 
 import { userMessage } from '../i18n/user-message.js'

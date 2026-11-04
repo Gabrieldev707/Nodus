@@ -11,6 +11,7 @@ type SystemCode = typeof systemCodes[number]
 export function friendlyText(raw: string): string {
   const text = raw.replace(ipcPrefix, '').trim()
   if (!text) return ''
+  if (text === 'TRASH_PERMANENTLY_DELETED') return t('trash.staleSnapshot')
   if (/^[[{]/u.test(text)) {
     try { JSON.parse(text); return t('errors.invalidInput') } catch { /* not a structured dump */ }
   }

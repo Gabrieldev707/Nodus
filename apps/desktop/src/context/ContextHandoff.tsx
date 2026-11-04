@@ -110,7 +110,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
     {sourceDropStatus ? <p className="inspector-hint" role="status">{sourceDropStatus}</p> : null}
     {destinations.length ? <>
       <label className="field-label">{t("ui.destination_293d40")}<select value={destination} onChange={(event) => setDestination(event.target.value)}>
-        {destinations.map((node) => <option key={node.id} value={node.id}>{node.type.toLowerCase()} · {node.id.slice(0, 8)}</option>)}
+        {destinations.map((node) => <option key={node.id} value={node.id}>{enumLabel(node.type)} · {node.id.slice(0, 8)}</option>)}
       </select></label>
       <label className="field-label">{t("ui.instruction_112f3c")}<textarea placeholder={t('placeholder.ContextHandoff_112_0')} aria-label={t("ui.handoff_instruction_e53a54")} value={instruction} onChange={(event) => setInstruction(event.target.value)} /></label>
       <Button variant="primary" className="inspector-primary" disabled={pending || !instruction.trim()} onClick={() => void create()} type="button">{pending ? t("ui.preparing_preview_215803") : t("ui.handoff_preview_e5b9ad")}</Button>

@@ -190,9 +190,10 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
       <Button variant="icon" type="button" aria-expanded={!collapsed} aria-label={collapsed ? t('flow.expand') : t('flow.collapse')} onClick={() => setCollapsed(value => !value)}>{collapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</Button>
     </header>
     {collapsed ? null : <>
+    <details className="flow-run__help"><summary>{t('flow.howItWorks')}</summary><p>{t('flow.shortHelp')}</p></details>
     <ol className="flow-run__steps">
       {steps.map((step, index) => { const Icon = step.stale ? AlertTriangle : icons[step.status]; return <li key={step.nodeId} data-status={step.stale ? 'STALE' : step.status}>
-        <button type="button" onClick={() => frame(step.nodeId)} title={`${index + 1}. ${stepTitle(step.title)} · ${step.stale ? t('flow.stale') : t(`flow.status.${step.status}`)}`}>
+        <button type="button" onClick={() => frame(step.nodeId)} aria-current={next?.nodeId === step.nodeId ? 'step' : undefined} aria-label={`${index + 1}. ${stepTitle(step.title)} · ${step.stale ? t('flow.stale') : t(`flow.status.${step.status}`)}`} title={`${index + 1}. ${stepTitle(step.title)} · ${step.stale ? t('flow.stale') : t(`flow.status.${step.status}`)}`}>
           <Icon size={13} aria-hidden="true" /><span>{index + 1}. {stepTitle(step.title)}</span>
         </button>
       </li> })}

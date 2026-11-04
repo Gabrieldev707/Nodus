@@ -80,8 +80,9 @@ export function NavigationDialog({ title, onClose, children, footer, size = 'M',
   const { body, actions } = splitSheetActions(children)
   const keyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'Escape') { event.stopPropagation(); if (presentation === 'panel') { event.preventDefault(); onClose() } return }
-    if (event.key !== 'Enter' || event.shiftKey || event.altKey || event.defaultPrevented || event.nativeEvent.isComposing) return
+    if (event.key !== 'Enter' || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented || event.nativeEvent.isComposing) return
     if (event.target instanceof HTMLElement && event.target.closest(ownsEnter)) return
+    if (isCritical) return
     if (confirmSheet(event.currentTarget)) event.preventDefault()
   }
   const content = <>

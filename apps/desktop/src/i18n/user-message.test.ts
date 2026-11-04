@@ -8,6 +8,9 @@ describe('user-facing error text', () => {
   it('drops the Electron IPC wrapper', () => {
     expect(userMessage(new Error("Error invoking remote method 'nodus:context:view-file': Error: Path is outside the project workspace: x"))).toBe('Path is outside the project workspace: x')
   })
+  it('explains a stale Canvas draft after permanent deletion without exposing the internal code', () => {
+    expect(friendlyText('TRASH_PERMANENTLY_DELETED')).toBe('Um bloco deste rascunho foi apagado definitivamente. Reabra o Canvas para carregar a versão atual.')
+  })
   it('never shows a validation dump', () => {
     expect(userMessage(new Error(`Error invoking remote method 'nodus:chatgpt-account:status': [\n  {"expected": "object", "code": "invalid_type", "path": []}\n]`))).toBe('A solicitação veio incompleta ou inválida. Tente de novo.')
   })

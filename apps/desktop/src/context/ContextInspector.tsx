@@ -45,9 +45,9 @@ function InspectorFrame({ node, projectId, onClose, children, embedded, focus, h
 
   if (embedded) return <>{children}{focus ? <details className="focus-context-disclosure"><summary>{t("ui.sources_and_handoff_8fc50f")}</summary><ContextHandoff availableDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} projectId={projectId} nodeId={node.id} /></details> : <ContextHandoff availableDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} projectId={projectId} nodeId={node.id} />}</>
   return (
-    <aside className="context-inspector" aria-label={t("ui.value_inspector_3243d2", { value0: node.type.toLowerCase() })}>
+    <aside className="context-inspector" aria-label={t("ui.value_inspector_3243d2", { value0: enumLabel(node.type) })}>
       <header className="context-inspector__header">
-        <span><NodeTypeIcon type={node.type} /><strong>{node.type.charAt(0) + node.type.slice(1).toLowerCase()}</strong></span>
+        <span><NodeTypeIcon type={node.type} /><strong>{enumLabel(node.type)}</strong></span>
         <Button variant="icon" aria-label={t("ui.close_inspector_5ac712")} className="inspector-icon-button" onClick={onClose} type="button"><X size={16} /></Button>
       </header>
       {children}
