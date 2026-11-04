@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, it, vi } from 'vitest'
 import { createCoreApplication } from './application.js'
+import { reviewedPermissionAction } from '@nodus/domain'
 
 it.each([false, true])('routes structured Run authorization to its own active session (other project: %s)', async otherProject => {
   const root = await mkdtemp(join(tmpdir(), 'nodus-ev15f-session-'))
@@ -17,7 +18,7 @@ it.each([false, true])('routes structured Run authorization to its own active se
     const preview = await core.execution.previewRun({ projectId: project.id, profileId: profile.id, source: { kind: 'HANDOFF', id: captured.handoff.id }, instruction: 'ignored' })
     const authorize = vi.spyOn(core.permissionService, 'authorize').mockRejectedValue(new Error('Gated before dispatch'))
     await expect(core.execution.startRun(project.id, preview.previewId)).rejects.toThrow('Gated before dispatch')
-    expect(authorize).toHaveBeenCalledWith(expect.objectContaining({ projectId: project.id, capability: 'PROCESS_START', workSessionId: otherProject ? null : active.id }))
+    expect(authorize).toHaveBeenCalledWith(expect.objectContaining({ projectId: project.id, capability: 'PROCESS_START', workSessionId: otherProject ? null : active.id, action: reviewedPermissionAction('Execute structured Run with shell', preview.previewId) }))
     expect(core.repositories.runs.listByProject(project.id)).toEqual([])
     expect(core.repositories.terminals.listByProject(project.id)).toEqual([])
     expect(core.handoffService.snapshot(captured.handoff.id)).toEqual(captured.snapshot)

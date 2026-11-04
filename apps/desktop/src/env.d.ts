@@ -244,7 +244,7 @@ snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;cre
       }
       readonly execution: {
         agentTerminal(projectId:string,agentId:string):Promise<{sessionId:string|null;starting:boolean}>
-        startAgentTerminal(projectId:string,agentId:string):Promise<string>
+        startAgentTerminal(projectId:string,agentId:string,approvalId?:string):Promise<string>
         cancelAgentTerminal(projectId:string,agentId:string):Promise<void>
         workspace(projectId: string): Promise<ExecutionWorkspaceSnapshot>
         updatePresentation(input: { projectId: string; id: string; title?: string | null; draft?: string; hidden?: boolean }): Promise<ExecutionPresentation>

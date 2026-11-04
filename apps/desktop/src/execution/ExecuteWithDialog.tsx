@@ -12,6 +12,7 @@ import { ExecutorGlyph } from '../icons.js'
 import { availableRunProfiles, executorChoices, type ExecutionCatalog, type PrimaryExecutorId } from './run-presentation.js'
 import { userMessage } from '../i18n/user-message.js'
 import { friendlyText } from '../i18n/user-message.js'
+import { structuredRunApproval, withReviewedApproval } from '../permissions/reviewed-operation.js'
 
 export interface ExecuteWithSource {
   readonly agentSessionId?: string
@@ -80,15 +81,9 @@ export function ExecuteWithDialog({ projectId, request, onClose, onStarted, inli
     if (!window.nodus || !preview || starting.current) return
     starting.current = true; setPending(true); setError(null)
     try {
-      let settled = false
-      const running = window.nodus.execution.startRun(projectId, preview.previewId).finally(() => { settled = true })
-      // "Run with …" after reviewing the exact contract is the consent: grant that one dispatch request, once, no lasting rule.
-      for (let attempt = 0; attempt < 40 && !settled; attempt++) {
-        const request = (await window.nodus.permissions.snapshot(projectId)).pending.find(item => item.resource === `executor:${executorId}`)
-        if (request) { await window.nodus.permissions.resolve({ requestId: request.id, decision: 'ALLOW', persistScope: null }); break }
-        await new Promise(resolve => setTimeout(resolve, 150))
-      }
-      onStarted(await running); onClose()
+      const api = window.nodus
+      const handle = await withReviewedApproval(api.permissions, [structuredRunApproval(projectId, preview.executionConfig.executorId, preview.previewId)], () => api.execution.startRun(projectId, preview.previewId))
+      onStarted(handle); onClose()
     }
     catch (cause) { setPreview(null); setError(cause instanceof Error ? userMessage(cause) : t("ui.run_could_not_start_prepare_a_new_preview_0d187d")) }
     finally { starting.current = false; setPending(false) }

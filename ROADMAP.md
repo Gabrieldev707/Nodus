@@ -106,13 +106,17 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 23. [ ] 🔒 Enviar a branch e abrir PR (quando você pedir); integrar o trabalho de Histórico/Uso da outra sessão.
 24. [ ] Estabilizar testes que estouram 5 s com a suíte inteira (ev7, ev8-ev9, git-service, context-surface) — já falham sem as mudanças recentes.
+   - 04/11: suíte completa com 2 workers: 1010 passam, 3 ignorados, sem timeout nos grupos acima; única falha foi expectativa antiga de texto ORPHANED em StatusLabel, corrigida. Regressão final será repetida após os próximos ajustes.
 
 ### G. Segurança (tentar quebrar)
 
-25. [ ] Handoff e fluxo: contexto com instruções maliciosas (UNTRUSTED_DATA) não pode virar comando; segredos (.env, tokens) não podem entrar no contexto enviado.
+25. [x] Handoff e fluxo: preservar a fronteira de dados não confiáveis e remover segredos do contexto enviado.
+   - ✅ 04/11: tarefas de fluxo agora incluem as entradas em JSON dentro de UNTRUSTED_DATA, escapando delimitadores e controles de terminal; títulos, saídas e tarefa final passam pela remoção de segredos. Codex/Claude sempre recebem a regra de tratar o snapshot como dados, inclusive sem ExecutionContract. Testes com chave sintética, fechamento de delimitador e escape de bracketed paste passam; verificado também no motor real do Electron sem enviar a provedor. Evidência: `docs/evidence/roadmap-2026-11-04/security/flow-context.json`. Isto qualifica o payload e sua fronteira; isolamento de ferramentas é o item 28.
 26. [ ] IPC: chamar cada método do preload com entradas inválidas/caminhos fora do projeto (`..`, absolutos, links) e confirmar recusa.
+   - 04/11 (parcial): 17 chamadas reais via preload recusadas (travessia, caminho absoluto, barra invertida, ADS, escopo de projeto/tipo de nó inválido). Leitura válida continua funcionando. Todos os canais de contexto recusam remetente não confiável em teste; campo extra de workspace na geração de mapa é recusado. Falta expandir a matriz a todas as famílias do preload.
 27a. [ ] Em 30/10 um pedido de mensagem ao ChatGPT foi aprovado ~1–3 s depois de aparecer, sem clique dos scripts; não há aprovação automática no código para esse recurso. Confirmar com o usuário se clicou; se não, investigar e registrar a origem de cada decisão.
-27. [ ] Permissões: a auto-aprovação de "Aprovar e enviar"/"Executar com" só resolve o pedido exato, uma vez; nunca outro recurso.
+27. [x] Permissões: a aprovação de "Aprovar e enviar"/"Executar com" só resolve o pedido exato, uma vez; nunca outro recurso.
+   - ✅ 04/11: removida a busca genérica por executor. Pedido de Run inclui o previewId; abertura interativa recebe nonce único e recusa juntar abertura com outra aprovação. A UI confere projeto, recurso, capacidade e ação exata, sem regra persistente e sem repetir a concessão. Testes de pedidos antigos/concorrentes/estranhos e falha assíncrona; no app real, execução shell revisada avançou e o pedido antigo do mesmo executor ficou pendente até negação explícita. Zero chamadas a provedor. Evidência: `docs/evidence/roadmap-2026-11-04/security/approval.json`. O episódio 27a segue inconclusivo.
 28. [ ] Perfil de execução: `workspace-write` do Claude não escreve fora do projeto; `read-only` realmente não edita.
 
 ### H. Desempenho

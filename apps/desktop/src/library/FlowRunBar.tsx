@@ -7,6 +7,7 @@ import { userMessage } from '../i18n/user-message.js'
 import { useEditor } from '../canvas/EditorContext.js'
 import { getCanvasFlow } from '../canvas/canvas-flow.js'
 import { libraryText } from '@nodus/domain'
+import { interactiveApproval, structuredRunApproval, withReviewedApproval } from '../permissions/reviewed-operation.js'
 
 type Library = NonNullable<Window['nodus']>['library']
 type FlowState = Awaited<ReturnType<Library['flowState']>>
@@ -135,15 +136,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
     const profile = (await api.profiles(projectId)).find(item => item.executorId === approved.executorId)
     if (!profile) throw new Error(t('flow.noProfile'))
     const preview = await api.previewRun({ projectId, profileId: profile.id, source: { kind: 'PROJECT', id: projectId }, instruction: approved.task.slice(0, 32_000), ...(approved.agentSessionId ? { agentSessionId: approved.agentSessionId } : {}) })
-    let settled = false
-    const starting = api.startRun(projectId, preview.previewId).finally(() => { settled = true })
-    // Approving the step is the consent to dispatch this exact run: grant that one request, once, no lasting rule.
-    for (let attempt = 0; attempt < 40 && !settled; attempt++) {
-      const request = (await window.nodus!.permissions.snapshot(projectId)).pending.find(item => item.resource === `executor:${approved.executorId}`)
-      if (request) { await window.nodus!.permissions.resolve({ requestId: request.id, decision: 'ALLOW', persistScope: null }); break }
-      await new Promise(resolve => setTimeout(resolve, 150))
-    }
-    const handle = await starting
+    const handle = await withReviewedApproval(window.nodus!.permissions, [structuredRunApproval(projectId, preview.executionConfig.executorId, preview.previewId)], () => api.startRun(projectId, preview.previewId))
     setNotice(t('flow.agentRunning'))
     let detail = await api.runDetail(projectId, handle.runId)
     for (let waited = 0; waited < 900 && (!detail?.result || ['CREATED', 'STARTING', 'RUNNING'].includes(detail.run.status)); waited += 2) {
@@ -167,15 +160,8 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
       const agentId = approved.agentSessionId
       // An already-open CLI sits idle at its prompt and prints nothing new, so there is nothing to wait for.
       const alreadyOpen = Boolean((await window.nodus!.execution.agentTerminal(projectId, agentId).catch(() => null))?.sessionId)
-      let settled = false
-      const opening = window.nodus!.execution.startAgentTerminal(projectId, agentId).finally(() => { settled = true })
-      // "Approve and send" is the user's explicit consent to open this exact agent: grant that one request, once, no lasting rule.
-      for (let attempt = 0; attempt < 40 && !settled; attempt++) {
-        const request = (await window.nodus!.permissions.snapshot(projectId)).pending.find(item => item.resource === `agent-terminal:${agentId}`)
-        if (request) { await window.nodus!.permissions.resolve({ requestId: request.id, decision: 'ALLOW', persistScope: null }); break }
-        await new Promise(resolve => setTimeout(resolve, 150))
-      }
-      const sessionId = await opening
+      const approvalId = crypto.randomUUID()
+      const sessionId = await withReviewedApproval(window.nodus!.permissions, interactiveApproval(projectId, agentId, approvalId), () => window.nodus!.execution.startAgentTerminal(projectId, agentId, approvalId))
       window.dispatchEvent(new CustomEvent('nodus:agent-terminal-opened', { detail: { agentId, sessionId } }))
       const prompt = alreadyOpen ? await currentPrompt(projectId, sessionId) : await agentPrompt(projectId, sessionId, () => setNotice(t('flow.trust')))
       if (prompt !== 'READY') {

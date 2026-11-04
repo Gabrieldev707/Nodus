@@ -4,11 +4,11 @@ import type { ProcessCommand, ProcessManager } from '@nodus/terminal-runtime'
 /** An interactive CLI is a separately authorized PTY, never a structured Run. */
 export class InteractiveAgentTerminals {
   private readonly sessions = new Map<string, string>()
-  private readonly pending = new Map<string, { cancelled: boolean; promise: Promise<string> }>()
+  private readonly pending = new Map<string, { cancelled: boolean; promise: Promise<string>; approvalId: string | undefined }>()
   constructor(private readonly d: {
     requireAgent(projectId: string, agentId: string): AgentSession
     launch(agent: AgentSession): Promise<ProcessCommand>
-    authorize(projectId: string, agentId: string): Promise<void>
+    authorize(projectId: string, agentId: string, approvalId?: string): Promise<void>
     cancelPermission(projectId: string, agentId: string): Promise<void>
     terminals: Pick<ProcessManager, 'spawn'|'listLive'|'terminate'>
     persist(session: TerminalSession, agent: AgentSession): void
@@ -17,14 +17,14 @@ export class InteractiveAgentTerminals {
     this.d.requireAgent(projectId, agentId)
     return { sessionId: this.sessions.get(agentId) ?? null, starting: this.pending.has(agentId) }
   }
-  start(projectId: string, agentId: string): Promise<string> {
+  start(projectId: string, agentId: string, approvalId?: string): Promise<string> {
     const agent = this.d.requireAgent(projectId, agentId)
     const pending = this.pending.get(agentId)
-    if (pending) return pending.promise
+    if (pending) return pending.approvalId === approvalId ? pending.promise : Promise.reject(new Error('This agent is already waiting for another approval'))
     const current = this.sessions.get(agentId)
     if (current && this.d.terminals.listLive().some(session => session.id === current)) return Promise.resolve(current)
     if (agent.activeRunId || agent.reservationId) return Promise.reject(new Error('Stop the active task before opening the interactive CLI'))
-    const record = { cancelled: false, promise: Promise.resolve('') }
+    const record = { cancelled: false, promise: Promise.resolve(''), approvalId }
     const check = () => {
       const fresh = this.d.requireAgent(projectId, agentId)
       if (record.cancelled) throw new Error('Interactive CLI launch cancelled')
@@ -34,7 +34,7 @@ export class InteractiveAgentTerminals {
       // Set pending synchronously before allowing any external action.
       await Promise.resolve()
       try {
-        await this.d.authorize(projectId, agentId)
+        await this.d.authorize(projectId, agentId, approvalId)
         check()
         const command = await this.d.launch(agent)
         check()

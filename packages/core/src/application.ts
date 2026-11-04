@@ -1,5 +1,6 @@
 import { FlowRunService } from './flow-run-service.js'
 import type { Run } from '@nodus/domain'
+import { reviewedPermissionAction } from '@nodus/domain'
 import { InteractiveAgentTerminals } from './interactive-agent-terminals.js'
 import {NativeConversationService,type ConversationApiPort} from './native-conversation-service.js'
 import { CanvasAgentBindingService } from './canvas-agent-binding-service.js'
@@ -492,14 +493,14 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       session = updateManagedSession(session, 'STARTING', null)
       return session
     },
-    authorize: (projectId, executorId) => permissionService.authorize({
+    authorize: (projectId, executorId, previewId) => permissionService.authorize({
       projectId, workSessionId: (() => {
         const id = repositories.navigation.preferences().activeSessionId
         const active = id ? repositories.navigation.get(id) : null
         return active?.projectId === projectId ? active.id : null
       })(), nodeId: null, runId: null, terminalSessionId: null,
       capability: executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${executorId}`,
-      action: `Execute structured Run with ${executorId}`, reason: executorId === 'shell' ? 'Start a confirmed project-owned Terminal command' : 'Dispatch confirmed work to an external AI CLI integration',
+      action: reviewedPermissionAction(`Execute structured Run with ${executorId}`, previewId), reason: executorId === 'shell' ? 'Start a confirmed project-owned Terminal command' : 'Dispatch confirmed work to an external AI CLI integration',
     }).then(() => undefined),
     execute: async (executorId, input) => {
       const service = runServices.get(executorId)
@@ -549,7 +550,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!project || !agent || agent.projectId !== projectId || agent.cwd !== project.workspacePath) throw new Error('AgentSession not found in project workspace')
       return agent
     },
-    authorize: async (projectId,agentId) => { await permissionService.authorize({projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'PROCESS_START',resource:'agent-terminal:'+agentId,action:'Start interactive CLI process',reason:'Start a project-owned coding agent process'}); await permissionService.authorize({ projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'EXTERNAL_INTEGRATION_ACTION',resource:'agent-terminal:'+agentId,action:'Open interactive agent CLI',reason:'Start the official coding CLI in this project. Prompts, model choices and action approvals are handled inside this terminal; saved Nodus tasks remain separate.' }) },
+    authorize: async (projectId,agentId,approvalId) => { await permissionService.authorize({projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'PROCESS_START',resource:'agent-terminal:'+agentId,action:approvalId ? reviewedPermissionAction('Start interactive CLI process',approvalId) : 'Start interactive CLI process',reason:'Start a project-owned coding agent process'}); await permissionService.authorize({ projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'EXTERNAL_INTEGRATION_ACTION',resource:'agent-terminal:'+agentId,action:approvalId ? reviewedPermissionAction('Open interactive agent CLI',approvalId) : 'Open interactive agent CLI',reason:'Start the official coding CLI in this project. Prompts, model choices and action approvals are handled inside this terminal; saved Nodus tasks remain separate.' }) },
     cancelPermission: async (projectId,agentId) => { for (const request of permissionService.snapshot(projectId).pending) if(request.resource==='agent-terminal:'+agentId) await permissionService.resolve({requestId:request.id,decision:'DENY',persistScope:null}) },
     launch: async agent => {
       const codex = agent.configuration.executorId === 'codex'
@@ -565,7 +566,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
   const execution = {
     agentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.snapshot(projectId,agentId),
-    startAgentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.start(projectId,agentId),
+    startAgentTerminal: (projectId:string,agentId:string,approvalId?:string) => interactiveAgentTerminals.start(projectId,agentId,approvalId),
     cancelAgentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.cancel(projectId,agentId),
     workspace: (projectId: string): ExecutionWorkspaceSnapshot => {
       if (!repositories.projects.get(projectId)) throw new Error('Project not found')

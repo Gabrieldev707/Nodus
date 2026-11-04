@@ -110,7 +110,7 @@ export class StructuredRunService {
       context: readonly ContextSelection[]
     }>) => Promise<Readonly<{ handoff: Handoff; snapshot: ContextSnapshot }>>
     readonly createSession: (projectId: string, executorId: string, cwd: string) => Promise<TerminalSession>
-    readonly authorize: (projectId: string, executorId: string) => Promise<void>
+    readonly authorize: (projectId: string, executorId: string, previewId: string) => Promise<void>
     readonly execute: (executorId: string, input: ExecuteRunInput) => Promise<RunResult>
     readonly getRun: (id: string) => Run | null
     readonly listRuns?: (projectId: string) => readonly Run[]
@@ -209,7 +209,7 @@ export class StructuredRunService {
     const currentConfig = await this.dependencies.profileSnapshot(record.value.executionConfig.profileId)
     if (currentConfig.profileVersion !== record.value.executionConfig.profileVersion) throw new Error('Execution Profile changed; preview again')
     this.previews.delete(input.previewId)
-    await this.dependencies.authorize(input.projectId, record.value.executionConfig.executorId)
+    await this.dependencies.authorize(input.projectId, record.value.executionConfig.executorId, input.previewId)
     if (Date.parse(record.value.expiresAt) <= Date.parse(this.clock())) throw new Error('Structured Run preview expired while awaiting permission; preview again')
     const authorizedConfig = await this.dependencies.profileSnapshot(record.value.executionConfig.profileId)
     if (authorizedConfig.profileVersion !== record.value.executionConfig.profileVersion) throw new Error('Execution Profile changed while awaiting permission; preview again')

@@ -34,7 +34,7 @@ const run = z.object({ projectId: entityIdSchema, runId: entityIdSchema }).stric
 export interface ExecutionIpcMain { handle(channel: string, handler: (event: unknown, input?: unknown) => unknown): void; removeHandler(channel: string): void }
 export interface ExecutionIpcService {
   agentTerminal?(projectId:string,agentId:string):unknown
-  startAgentTerminal?(projectId:string,agentId:string):unknown
+  startAgentTerminal?(projectId:string,agentId:string,approvalId?:string):unknown
   cancelAgentTerminal?(projectId:string,agentId:string):unknown
   canvasApiProviders?(projectId: string): unknown
   bindCanvasAgent?(input: unknown): unknown
@@ -85,7 +85,8 @@ export function registerExecutionIpc(ipc: ExecutionIpcMain, service: ExecutionIp
   ]
   const canvasHandlers: [string, (event: unknown, input?: unknown) => unknown][] = []
   if (service.bindCanvasAgent) canvasHandlers.push([executionIpcChannels.bindCanvasAgent, (event, input) => { authorize(event); return service.bindCanvasAgent!(parse(canvasAgentBindingSchema, input)) }])
-  for (const method of ['agentTerminal','startAgentTerminal','cancelAgentTerminal'] as const) if(service[method]) canvasHandlers.push([executionIpcChannels[method],(event,input)=>{authorize(event);const value=parse(project.extend({agentId:entityIdSchema}).strict(),input);return service[method]!(value.projectId,value.agentId)}])
+  for (const method of ['agentTerminal','cancelAgentTerminal'] as const) if(service[method]) canvasHandlers.push([executionIpcChannels[method],(event,input)=>{authorize(event);const value=parse(project.extend({agentId:entityIdSchema}).strict(),input);return service[method]!(value.projectId,value.agentId)}])
+  if (service.startAgentTerminal) canvasHandlers.push([executionIpcChannels.startAgentTerminal, (event, input) => { authorize(event); const value = parse(project.extend({ agentId: entityIdSchema, approvalId: entityIdSchema.optional() }).strict(), input); return value.approvalId === undefined ? service.startAgentTerminal!(value.projectId, value.agentId) : service.startAgentTerminal!(value.projectId, value.agentId, value.approvalId) }])
   if (service.canvasApiProviders) canvasHandlers.push([executionIpcChannels.canvasApiProviders, (event, input) => { authorize(event); return service.canvasApiProviders!(parse(project, input).projectId) }])
   const sessionHandlers: typeof handlers = service.createAgentSession && service.listAgentSessions && service.agentSessionDetail ? [
     [executionIpcChannels.createAgentSession, (event, input) => { authorize(event); const value = parse(profile, input); return service.createAgentSession!(value.projectId, value.profileId) }],

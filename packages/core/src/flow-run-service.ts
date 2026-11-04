@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { redactContextContent } from '@nodus/orchestration'
 import { builtInRecipes, composeStepTask, libraryText, flowOrder, stepUnblocked, upstreamOf, type FlowGraph, type FlowRun, type FlowStepMode, type FlowStepState, type LibraryPath, type Node } from '@nodus/domain'
 
 type Locale = 'en' | 'pt-BR'
@@ -93,7 +94,7 @@ export class FlowRunService {
     })
     // The execution recipe's guidance describes the Canvas UI, not the work; the step title is the goal.
     const guidance = recipe && recipe.id !== 'execution' ? recipe.guidance : ''
-    const task = composeStepTask({ title: libraryText(this.title(node), locale), guidance: libraryText(guidance, locale), objective: path.objective }, inputs, locale)
+    const task = redactContextContent(composeStepTask({ title: libraryText(this.title(node), locale), guidance: libraryText(guidance, locale), objective: path.objective }, inputs.map(input => ({ title: redactContextContent(input.title).content, output: redactContextContent(input.output).content })), locale)).content
     const now = this.d.clock()
     this.save(path, { ...path.run!, updatedAt: now, steps: { ...steps, [nodeId]: { status: 'RUNNING', output: null, updatedAt: now } } })
     const session = node.configuration['agentSessionId'], executor = node.configuration['executorId']

@@ -31,6 +31,9 @@ export const permissionIntentSchema = z.object({
 }).strict()
 export type PermissionIntent = z.infer<typeof permissionIntentSchema>
 
+/** A reviewed UI action grants only the operation carrying this one-use nonce. */
+export const reviewedPermissionAction = (action: string, nonce: string) => `${action} [${nonce}]`
+
 export const permissionRuleSchema = z.object({
   id: entityIdSchema,
   capability: permissionCapabilitySchema,
