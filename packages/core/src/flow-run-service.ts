@@ -5,7 +5,7 @@ import { builtInRecipes, composeStepTask, libraryText, flowOrder, stepUnblocked,
 type Locale = 'en' | 'pt-BR'
 
 export interface FlowRunDependencies {
-  readonly store: { path(id: string): LibraryPath | null; savePath(value: LibraryPath): void }
+  readonly store: { path(id: string): LibraryPath | null; paths(projectId: string): LibraryPath[]; savePath(value: LibraryPath): void }
   readonly nodes: { get(id: string): Node | null }
   readonly connections: { get(id: string): { readonly sourceNodeId: string; readonly targetNodeId: string } | null }
   readonly notes: { getByNode(projectId: string, nodeId: string): { readonly markdown: string; readonly version?: number } | null }
@@ -30,6 +30,7 @@ export interface FlowStepView {
   readonly template: boolean
   /** Done, but something a previous step delivered has changed since: its result may no longer hold. */
   readonly stale: boolean
+  readonly interrupted: boolean
 }
 
 const OUTPUT_LIMIT = 200_000
@@ -42,6 +43,20 @@ const portugueseLabels = (output: string) => ptLabels.reduce((text, [pattern, la
 export class FlowRunService {
   constructor(private readonly d: FlowRunDependencies) {}
 
+  /** A restarted process cannot keep owning an in-flight flow step. Never replay it. */
+  reconcileRestart(projectId: string): number {
+    let recovered = 0
+    for (const path of this.d.store.paths(projectId)) {
+      if (!path.run || !Object.values(path.run.steps).some(step => step.status === 'RUNNING')) continue
+      const now = this.d.clock(), steps = { ...path.run.steps }
+      for (const [id, step] of Object.entries(steps)) if (step.status === 'RUNNING') {
+        steps[id] = { ...step, status: 'WAITING_APPROVAL', interrupted: true, updatedAt: now }; recovered++
+      }
+      this.save(path, { ...path.run, steps, updatedAt: now })
+    }
+    return recovered
+  }
+
   state(projectId: string, pathId: string): { readonly startedAt: string | null; readonly steps: readonly FlowStepView[]; readonly edges: ReadonlyArray<{ readonly id: string; readonly source: string; readonly target: string }> } {
     const path = this.path(projectId, pathId), graph = this.graph(path), steps = path.run?.steps ?? {}
     return {
@@ -49,7 +64,7 @@ export class FlowRunService {
       edges: path.connectionIds.flatMap(id => { const edge = this.d.connections.get(id); return edge && graph.nodeIds.includes(edge.sourceNodeId) && graph.nodeIds.includes(edge.targetNodeId) ? [{ id, source: edge.sourceNodeId, target: edge.targetNodeId }] : [] }),
       steps: flowOrder(graph).map(nodeId => {
         const node = this.node(projectId, nodeId), state = path.run?.steps[nodeId]
-        return { nodeId, title: this.title(node), type: node.type, mode: this.mode(node), status: state?.status ?? 'PENDING', output: state?.output ?? null, inputs: upstreamOf(graph, nodeId), template: this.template(projectId, node), stale: Boolean(state?.status === 'DONE' && state.basis && state.basis !== this.basis(projectId, graph, steps, nodeId)) }
+        return { nodeId, title: this.title(node), type: node.type, mode: this.mode(node), status: state?.status ?? 'PENDING', output: state?.output ?? null, inputs: upstreamOf(graph, nodeId), template: this.template(projectId, node), interrupted: state?.interrupted ?? false, stale: Boolean(state?.status === 'DONE' && state.basis && state.basis !== this.basis(projectId, graph, steps, nodeId)) }
       }),
     }
   }

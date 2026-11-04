@@ -74,6 +74,26 @@ describe('Flow engine on a real Core', () => {
     expect(state.startedAt).not.toBeNull()
     expect(state.steps[0]!.status).toBe('SKIPPED')
   })
+  it('recovers an interrupted approval as waiting, preserves context and never replays work after restart', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'nodus-flow-interrupted-')); cleanup.push(() => rm(directory, { recursive: true, force: true }))
+    const databasePath = join(directory, 'nodus.sqlite')
+    const { core, project, path } = await appliedReview(databasePath, false)
+    let { steps } = core.flows.run(project.id, path.id)
+    for (let guard = 0; guard < 10; guard++) {
+      const waiting = steps.find(step => step.status === 'NEEDS_INPUT')
+      if (!waiting) break
+      steps = waiting.template ? core.flows.complete(project.id, path.id, waiting.nodeId, '').steps : core.flows.skip(project.id, path.id, waiting.nodeId).steps
+    }
+    const agent = steps.find(step => step.status === 'WAITING_APPROVAL')!
+    core.flows.approve(project.id, path.id, agent.nodeId)
+    const before = core.flows.state(project.id, path.id), completed = before.steps.filter(step => step.status === 'DONE')
+    await core.stop()
+    const reopened = createCoreApplication({ databasePath }); reopened.start(); cleanup.push(async () => reopened.stop())
+    expect(reopened.flows.state(project.id, path.id).steps.find(step => step.nodeId === agent.nodeId)).toMatchObject({ status: 'WAITING_APPROVAL', interrupted: true })
+    expect(reopened.flows.state(project.id, path.id).steps.filter(step => step.status === 'DONE')).toEqual(completed)
+    expect(reopened.terminals.listLive()).toEqual([])
+    expect(reopened.flows.reconcileRestart(project.id)).toBe(0)
+  })
 })
 
 describe('Flow task language', () => {

@@ -1132,7 +1132,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       notificationService.attach()
       recoveryService.start()
       permissionService.expirePending()
-      for (const project of repositories.projects.list()) { reconcileProject(project.id); agentSessions.reconcile(project.id) }
+      for (const project of repositories.projects.list()) { reconcileProject(project.id); agentSessions.reconcile(project.id); flows.reconcileRestart(project.id) }
       return runtime.start()
     },
     async stop() {

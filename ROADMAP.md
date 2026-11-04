@@ -127,7 +127,9 @@ Ordem de trabalho do Claude, executada em loop sem pedir confirmação (autoriza
 
 ### I. Robustez e dados
 
-31. [ ] Fechar o app no meio de um fluxo e de um Handoff: ao reabrir, estado honesto (sem "rodando" eterno), nada perdido.
+31. [x] Fechar o app no meio de um fluxo e de um Handoff: ao reabrir, estado honesto (sem "rodando" eterno), nada perdido.
+   - ✅ 04/11: corrigido RUNNING eterno de etapa: na retomada volta a WAITING_APPROVAL com aviso de interrupção, sem repetição automática. Teste real: interrompido Electron 9446 com etapa aprovada e comando shell em andamento; após abrir, etapa aguardando aprovação, Run/Result INTERRUPTED, saídas concluídas e IDs de Handoff idênticos. Evidência em `docs/evidence/roadmap-2026-11-04/restart/`; regressão de recuperação passa.
+31a. [ ] Conflito em nota restaurada: rascunho antigo é preservado e a gravação recusada corretamente, mas falta uma forma clara de comparar com a versão salva e escolher qual manter.
 32. [ ] Backup → restaurar no perfil de teste com fluxos, conversas e execuções; conferir que tudo volta.
 33a. [ ] Lixeira de blocos removidos: ver, restaurar ou apagar de vez (hoje ficam guardados sem acesso).
 32a. [ ] Toda falha de inicialização mostra "não consegui abrir o armazenamento", mesmo quando a causa é outra; a janela de erro fica escondida se o app abrir minimizado. Agora o tipo da falha vai para o log de erro; falta mostrar uma mensagem certa por causa.

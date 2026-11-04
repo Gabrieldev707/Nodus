@@ -14,6 +14,7 @@ export const flowStepStateSchema = z.object({
   updatedAt: z.string().datetime(),
   /** Fingerprint of what the previous steps had delivered when this step was completed, to notice later changes. */
   basis: z.string().max(128).optional(),
+  interrupted: z.boolean().optional(),
 }).strict()
 export type FlowStepState = z.infer<typeof flowStepStateSchema>
 

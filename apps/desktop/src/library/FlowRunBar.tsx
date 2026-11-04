@@ -198,6 +198,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
       </li> })}
     </ol>
     {stale ? <div className="flow-run__stale" role="status"><p><AlertTriangle size={13} aria-hidden="true" /> {t('flow.staleHint', { step: stepTitle(stale.title) })}</p><Button variant="secondary" type="button" disabled={pending} onClick={() => void act(() => library.flowReopen(projectId, pathId, stale.nodeId))}>{t('flow.redo')}</Button></div> : null}
+    {steps.some(step => step.interrupted) ? <p className="flow-run__notice" role="status">{t('flow.interrupted')}</p> : null}
     {next ? <div className="flow-run__next" role="status">
       <p><strong>{stepTitle(next.title)}</strong> · {t(`flow.status.${next.status}`)}</p>
       {next.status === 'NEEDS_INPUT' ? <p>{next.template ? t('flow.template') : next.mode === 'MANUAL' ? t('flow.needsManual') : t('flow.needsInput')}</p> : null}
