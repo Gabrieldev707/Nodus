@@ -23,14 +23,14 @@ export function AppearanceSettings({ settings, onChange, error, onClose, onSearc
   useEffect(() => {
     const previous = document.activeElement
     const element = dialog.current!
-    element.showModal()
+    element.showModal(); element.focus({ preventScroll: true })
     return () => { element.close(); if (previous instanceof HTMLElement && previous.isConnected) previous.focus() }
   }, [])
-  return <dialog ref={dialog} className="appearance-dialog" aria-labelledby="appearance-title" onCancel={event => { event.preventDefault(); onClose() }}>
-    <header className="appearance-header">{onBack ? <Button variant="icon" type="button" aria-label={t("hp.backSettings")} onClick={onBack}><ArrowLeft /></Button> : null}<div><span className="appearance-eyebrow">{t("ui.settings_74a883")}</span><h2 id="appearance-title"><Settings aria-hidden="true" size={20} strokeWidth={1.7} />{t("ui.appearance_3907fa")}</h2></div>
+  return <dialog ref={dialog} className="appearance-dialog sheet" data-presentation="sheet" data-size="L" tabIndex={-1} aria-labelledby="appearance-title" onCancel={event => { event.preventDefault(); onClose() }}>
+    <header className="appearance-header sheet__header">{onBack ? <Button variant="icon" type="button" aria-label={t("hp.backSettings")} onClick={onBack}><ArrowLeft /></Button> : null}<div><span className="appearance-eyebrow">{t("ui.settings_74a883")}</span><h2 id="appearance-title"><Settings aria-hidden="true" size={20} strokeWidth={1.7} />{t("ui.appearance_3907fa")}</h2></div>
       <Button variant="icon" type="button" className="icon-button" aria-label={t("ui.close_appearance_a4c30c")} onClick={onClose}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></Button>
     </header>
-    <div className="navigation-dialog__body" role="region" aria-labelledby="appearance-title" tabIndex={0}>
+    <div className="navigation-dialog__body sheet__body" role="region" aria-labelledby="appearance-title" tabIndex={0}>
     <LanguageSettings />
     <p className="appearance-hint">{t('settings.version', { version: productVersion })}</p>
     <p className="appearance-intro">{t("ui.a_quieter_space_for_your_work_changes_apply_immediately_c1bf85")}</p>
