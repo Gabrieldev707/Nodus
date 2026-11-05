@@ -6,7 +6,7 @@ import { builtInBlueprints, builtInRecipes, suggestBlueprint } from './library.j
 describe('Optional Composer and structured research boundaries', () => {
   it('resolves an explicit structured proposal without granting tools or Canvas authority', () => {
     const original = builtInBlueprints.find(item => item.id === 'web_app')!
-    const input = { blueprintId: original.id, blueprintVersion: 1, explanation: 'Use existing structures', questions: [], nodes: original.nodes, connections: original.connections }
+    const input = { blueprintId: original.id, blueprintVersion: original.version, explanation: 'Use existing structures', questions: [], nodes: original.nodes, connections: original.connections }
     expect(resolveBuilderProposal(input, builtInBlueprints, ['MANUAL_SOURCES'], []).nodes).toHaveLength(5)
     expect(() => builderProposalSchema.parse({ ...input, execute: 'powershell' })).toThrow()
     expect(() => resolveBuilderProposal({ ...input, blueprintId: 'invented' }, builtInBlueprints, [], [])).toThrow('unknown Blueprint')

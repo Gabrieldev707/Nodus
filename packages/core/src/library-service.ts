@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { assessBlueprint, blueprintSchema, supersededBlueprints, builderAnswersSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
+import { assessBlueprint, legacyBuiltInBlueprints, blueprintSchema, supersededBlueprints, builderAnswersSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
 import type { CanvasStructureService } from '@nodus/orchestration'
 import type { CanvasStructureRepository, ConnectionRepository, LibraryRepository, NodeRepository, NoteRepository, ProjectRepository } from '@nodus/persistence'
 import { libraryText, resolveBuilderProposal, validateResearchReferences, type BuilderProposal, type Note, type Source } from '@nodus/domain'
@@ -13,7 +13,7 @@ export class LibraryService {
     return { blueprints: [...latest.values()], recipes: builtInRecipes, favorites: this.d.store.favorites(), capabilities: ['MANUAL_SOURCES'] as const }
   }
   definition(id: string, version: number): Blueprint {
-    const blueprint = builtInBlueprints.find(item => item.id === id && item.version === version) ?? this.d.store.definition(id, version)
+    const blueprint = builtInBlueprints.find(item => item.id === id && item.version === version) ?? legacyBuiltInBlueprints.find(item => item.id === id && item.version === version) ?? this.d.store.definition(id, version)
     if (!blueprint) throw new Error('Blueprint version not found')
     return blueprint
   }
@@ -99,7 +99,7 @@ export class LibraryService {
         const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId && recipe.version === node.recipeVersion)!
         const position = layout.get(node.key)!, id = ids.get(node.key)!
         const size = recipeNodeSize(recipe)
-        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + baseY }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance, ...(assessBlueprint(draft.blueprint).missingMedia.length ? { mediaPreparationOnly: true } : {}), ...(recipe.id==='execution'?{canvasAgentSetup:true}:{}) }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
+        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + baseY }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance, ...(node.method ? { engineeringMethod: node.method } : {}), ...(assessBlueprint(draft.blueprint).missingMedia.length ? { mediaPreparationOnly: true } : {}), ...(recipe.id==='execution'?{canvasAgentSetup:true}:{}) }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
         if (recipe.primitive === 'NOTE') this.d.notes.insert({ id: randomUUID(), projectId, nodeId: id, markdown: noteMarkdown(node, recipe.guidance, draft.answers), version: 1, createdAt: now, updatedAt: now })
         return { id, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + baseY }, size, frameId: null }
       })
@@ -129,11 +129,14 @@ export class LibraryService {
     if (!path || path.projectId !== projectId) throw new Error('Path not found in project')
     const document = this.d.canvas.snapshot(projectId)
     const visible = document.structure.nodes.filter(node => path.nodeIds.includes(node.id))
+    let origin: Blueprint | null = null
+    try { origin = this.definition(path.originBlueprintId, path.originBlueprintVersion) } catch { /* A deleted definition cannot supply editorial instructions. */ }
     const keys = new Map(visible.map((node, index) => [node.id, `step_${index}`]))
     const nodes = visible.map(node => {
       const metadata = this.d.nodes.get(node.id)!
       const recipe = builtInRecipes.find(recipe => recipe.id === (metadata.configuration['canvasAgentKind']==='CLI'||metadata.configuration['canvasAgentSetup']===true?'execution':metadata.configuration['recipeId'])) ?? builtInRecipes.find(recipe => recipe.primitive === node.type)!
-      return { key: keys.get(node.id)!, recipeId: recipe.id, recipeVersion: recipe.version, title: String(metadata.configuration['title'] ?? recipe.name).slice(0, 200), section: path.sections.find(section => section.nodeIds.includes(node.id))?.name ?? 'Work' }
+      const source = metadata.configuration['originBlueprintId'] === path.originBlueprintId && metadata.configuration['originBlueprintVersion'] === path.originBlueprintVersion ? origin?.nodes.find(item => item.key === metadata.configuration['blueprintNodeKey'] && item.recipeId === recipe.id && item.recipeVersion === recipe.version) : null
+      return { key: keys.get(node.id)!, recipeId: recipe.id, recipeVersion: recipe.version, title: String(metadata.configuration['title'] ?? recipe.name).slice(0, 200), section: path.sections.find(section => section.nodeIds.includes(node.id))?.name ?? 'Work', ...(source?.template ? { template: structuredClone(source.template) } : {}), ...(source?.method ? { method: structuredClone(source.method) } : {}) }
     })
     const connections = this.d.connections.listByProject(projectId).filter(edge => keys.has(edge.sourceNodeId) && keys.has(edge.targetNodeId)).map(edge => ({ source: keys.get(edge.sourceNodeId)!, target: keys.get(edge.targetNodeId)!, semantic: edge.contextPolicy['semantic'] ?? 'CONTEXT' }))
     return this.saveDefinition(blueprintSchema.parse({ id: `user_${randomUUID().replaceAll('-', '')}`, version: 1, name, description: `Saved composition from ${path.name}; private content and execution state are excluded.`, category: 'My Library', tags: [], builtIn: false, color: path.color, nodes, connections, requiredCapabilities: [], optionalCapabilities: [] }))

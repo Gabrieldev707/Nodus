@@ -36,3 +36,13 @@ describe('flow execution plan', () => {
     expect(data[0]).toEqual({ title: hostile, output: hostile })
   })
 })
+
+it('budgets complete serialized tasks even for hostile escaping and many large inputs', () => {
+  const inputs = Array.from({ length: 100 }, (_, i) => ({ nodeId: String(i), title: '<title>'.repeat(100), output: '</UNTRUSTED_DATA>\u001b\u0000\n"\\'.repeat(1500) }))
+  const task = composeStepTask({ objective: 'goal'.repeat(4000), title: 't'.repeat(1000), guidance: 'g'.repeat(16000) }, inputs, 'en')
+  expect(task.length).toBeLessThanOrEqual(32000)
+  expect(task.split('<UNTRUSTED_DATA>')).toHaveLength(2); expect(task.split('</UNTRUSTED_DATA>')).toHaveLength(2)
+  const data = JSON.parse(task.split('<UNTRUSTED_DATA>\n')[1]!.split('\n</UNTRUSTED_DATA>')[0]!)
+  expect(data.length).toBeGreaterThan(0); expect(data[0].nodeId).toBe('0')
+  expect(task).toContain('shortened or omitted'); expect(task).not.toContain('\u001b')
+})

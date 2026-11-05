@@ -273,3 +273,12 @@ Congelados por decisão sua (só retomar quando quiser):
 - [ ] Layout automático do Diagram somente por geometria (Vertical/Horizontal/Decision/Compact)
 - [ ] Classificar alterações em arquivos do projeto, configuração do projeto e configuração global
 - [ ] Execução coordenada de fluxos da Library (agendador)
+
+
+## Revisão de engenharia — 05/11/2026
+
+- [x] Corrigir E01–E07 da auditoria de 04/11: conteúdo dos arquivos na validade, orçamento íntegro da tarefa, execução durável no Core, qualificação explícita, método/análise revisável, preservação de modelos editoriais e sugestões opcionais após resultados.
+- [x] Versionar os 22 fluxos ativos de projeto para v2, preservando resolução de v1 e a qualificação separada dos fluxos criativos.
+- [x] Verificar no Electron a aplicação v2, prévia somente leitura e cancelamento/Enter sem dispatch; corrigir e repetir medição da barra em 1440/960/700 px.
+- [ ] Após configuração da API, qualificar autenticação, resposta real, qualidade e consumo; testes de ciclo nesta revisão usaram CLI sintética.
+- Pesquisa: `docs/product/engineering-workflows-research-2026-11-04.md`. Auditoria original: `docs/product/engineering-flow-review-2026-11-04.md`. Correções e limites: `docs/product/engineering-flow-fixes-2026-11-05.md`. Evidências novas separadas em `docs/evidence/engineering-flow-fixes-2026-11-05/`.

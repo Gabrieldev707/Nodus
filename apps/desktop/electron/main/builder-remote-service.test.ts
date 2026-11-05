@@ -1,3 +1,4 @@
+import { builtInBlueprints } from '@nodus/domain'
 import { describe, expect, it, vi } from 'vitest'
 import { BuilderRemoteService } from './builder-remote-service.js'
 import { registerBuilderRemoteIpc } from './builder-remote-ipc.js'
@@ -5,7 +6,7 @@ import type { RemoteBuilderConfig } from '../shared/builder-remote.js'
 const projectId = '10000000-0000-4000-8000-000000000001', otherProject = '10000000-0000-4000-8000-000000000002'
 const model = 'nvidia/nemotron-3-super-120b-a12b:free' as const
 const request = { projectId, answers: { idea: 'Synthetic bicycle catalog', region: 'Fortaleza', goal: 'BUILD' as const, research: false, acknowledgedMissing: [] }, request: 'Choose a public Blueprint for this synthetic catalog' }
-const proposal = { blueprintId: 'web_app', blueprintVersion: 1, explanation: 'Public app structure', questions: [] }
+const proposal = { blueprintId: 'web_app', blueprintVersion: builtInBlueprints.find(item => item.id === 'web_app')!.version, explanation: 'Public app structure', questions: [] }
 const catalog = { data: [{ id: model, pricing: { prompt: '0', completion: '0' } }] }
 function fixture(response: unknown = { choices: [{ message: { content: JSON.stringify(proposal) } }], usage: { cost: 0 } }) {
   let config: RemoteBuilderConfig = { provider: 'OPENROUTER', model }, now = Date.now(), key: string | null = 'protected-fixture-value'

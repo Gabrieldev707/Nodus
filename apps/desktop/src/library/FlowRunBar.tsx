@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AlertTriangle, Check, ChevronDown, ChevronUp, CircleDashed, CirclePause, Loader2, Play, RotateCcw, SkipForward, UserRound } from 'lucide-react'
+import { FlowEngineeringReview } from './FlowEngineeringReview.js'
 import { Button } from '../appearance/Button.js'
 import { getLocale, productLabel, t, useLocale } from '../i18n/i18n.js'
 import { userMessage } from '../i18n/user-message.js'
 import { useEditor } from '../canvas/EditorContext.js'
 import { getCanvasFlow } from '../canvas/canvas-flow.js'
-import { libraryText } from '@nodus/domain'
-import { interactiveApproval, structuredRunApproval, withReviewedApproval } from '../permissions/reviewed-operation.js'
+import { builtInBlueprints, libraryText } from '@nodus/domain'
+import { interactiveApproval, withReviewedApproval } from '../permissions/reviewed-operation.js'
 
 type Library = NonNullable<Window['nodus']>['library']
 type FlowState = Awaited<ReturnType<Library['flowState']>>
@@ -90,6 +91,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
   const editor = useEditor()
   const [state, setState] = useState<FlowState | null>(null)
   const [pending, setPending] = useState(false), [error, setError] = useState<string | null>(null), [notice, setNotice] = useState<string | null>(null)
+  const [selectedId, setSelectedId] = useState<string | null>(null)
   const [result, setResult] = useState(''), [collapsed, setCollapsed] = useState(false)
   const [left, setLeft] = useState<number | null>(null), [host, setHost] = useState<Element | null>(null)
   // Docked over the Canvas' lower-left corner, clear of the node dock, the Inspector and the top controls.
@@ -123,36 +125,12 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
   if (!state || left === null || !host) return null
   const stale = state.steps.find(step => step.stale)
   const steps = state.steps, done = steps.filter(step => step.status === 'DONE' || step.status === 'SKIPPED').length
+  const structuredActive = steps.some(step => step.execution && ['STARTING', 'RUNNING'].includes(step.execution.status))
   const next = steps.find(step => step.status === 'RUNNING' || step.status === 'WAITING_APPROVAL' || step.status === 'NEEDS_INPUT')
   const configured = (step: Step) => {
     const data = editor.store.getState().nodes.find(node => node.id === step.nodeId)?.data
     return Boolean(data && 'configuration' in data && typeof data.configuration['agentSessionId'] === 'string')
   }
-
-  // Runs the agent without a terminal (same engine as a Handoff) and completes the step with what it delivered.
-  const approveAndRun = (step: Step) => act(async () => {
-    const api = window.nodus!.execution
-    const approved = await library.flowApprove(projectId, pathId, step.nodeId, getLocale() === 'pt-BR' ? 'pt-BR' : 'en')
-    const profile = (await api.profiles(projectId)).find(item => item.executorId === approved.executorId)
-    if (!profile) throw new Error(t('flow.noProfile'))
-    const preview = await api.previewRun({ projectId, profileId: profile.id, source: { kind: 'PROJECT', id: projectId }, instruction: approved.task.slice(0, 32_000), ...(approved.agentSessionId ? { agentSessionId: approved.agentSessionId } : {}) })
-    const handle = await withReviewedApproval(window.nodus!.permissions, [structuredRunApproval(projectId, preview.executionConfig.executorId, preview.previewId)], () => api.startRun(projectId, preview.previewId))
-    setNotice(t('flow.agentRunning'))
-    let detail = await api.runDetail(projectId, handle.runId)
-    for (let waited = 0; waited < 900 && (!detail?.result || ['CREATED', 'STARTING', 'RUNNING'].includes(detail.run.status)); waited += 2) {
-      await new Promise(resolve => setTimeout(resolve, 2000)); detail = await api.runDetail(projectId, handle.runId)
-    }
-    if (!detail?.result) { setNotice(t('flow.agentStillRunning')); return library.flowState(projectId, pathId) }
-    const denials = detail.run.metadata['permissionDenials'] as { tools?: string[] } | undefined
-    const output = [
-      detail.agentResponse?.text ?? '',
-      detail.result.changedFiles.length ? `${t('flow.changedFiles')}\n${detail.result.changedFiles.map(file => `- ${file}`).join('\n')}` : '',
-      denials?.tools?.length ? t('flow.deniedActions', { tools: denials.tools.join(', ') }) : '',
-    ].filter(Boolean).join('\n\n')
-    if (detail.run.status !== 'COMPLETED' || !output.trim()) { setNotice(t('flow.agentFailed')); setResult(output); return library.flowState(projectId, pathId) }
-    setNotice(t('flow.agentDone'))
-    return library.flowComplete(projectId, pathId, step.nodeId, output)
-  })
 
   const approve = (step: Step) => act(async () => {
     const approved = await library.flowApprove(projectId, pathId, step.nodeId, getLocale() === 'pt-BR' ? 'pt-BR' : 'en')
@@ -182,40 +160,43 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
     return library.flowState(projectId, pathId)
   })
 
-  return createPortal(<section className="flow-run flow-run--docked" style={{ left }} data-collapsed={collapsed} aria-label={t('flow.title')}>
+  return createPortal(<section className="flow-run flow-run--docked" style={{ left, width: `min(460px, calc(100vw - ${left + 24}px))` }} data-collapsed={collapsed} aria-label={t('flow.title')}>
     <header>
       <strong>{t('flow.progress', { done, total: steps.length })}</strong>
-      <Button variant="primary" type="button" disabled={pending} onClick={() => void act(() => library.flowRun(projectId, pathId))}><Play size={14} aria-hidden="true" />{state.startedAt ? t('flow.runAgain') : t('flow.run')}</Button>
-      {state.startedAt && !collapsed ? <Button variant="ghost" type="button" disabled={pending} onClick={() => void act(() => library.flowReset(projectId, pathId))}><RotateCcw size={14} aria-hidden="true" />{t('flow.reset')}</Button> : null}
+      <Button variant="primary" type="button" disabled={pending || structuredActive} onClick={() => void act(() => library.flowRun(projectId, pathId))}><Play size={14} aria-hidden="true" />{state.startedAt ? t('flow.runAgain') : t('flow.run')}</Button>
+      {state.startedAt && !collapsed ? <Button variant="ghost" type="button" disabled={pending || structuredActive} onClick={() => void act(() => library.flowReset(projectId, pathId))}><RotateCcw size={14} aria-hidden="true" />{t('flow.reset')}</Button> : null}
       <Button variant="icon" type="button" aria-expanded={!collapsed} aria-label={collapsed ? t('flow.expand') : t('flow.collapse')} onClick={() => setCollapsed(value => !value)}>{collapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</Button>
     </header>
     {collapsed ? null : <>
     <details className="flow-run__help"><summary>{t('flow.howItWorks')}</summary><p>{t('flow.shortHelp')}</p></details>
     <ol className="flow-run__steps">
       {steps.map((step, index) => { const Icon = step.stale ? AlertTriangle : icons[step.status]; return <li key={step.nodeId} data-status={step.stale ? 'STALE' : step.status}>
-        <button type="button" onClick={() => frame(step.nodeId)} aria-current={next?.nodeId === step.nodeId ? 'step' : undefined} aria-label={`${index + 1}. ${stepTitle(step.title)} · ${step.stale ? t('flow.stale') : t(`flow.status.${step.status}`)}`} title={`${index + 1}. ${stepTitle(step.title)} · ${step.stale ? t('flow.stale') : t(`flow.status.${step.status}`)}`}>
+        <button type="button" onClick={() => { setSelectedId(step.nodeId); frame(step.nodeId) }} aria-current={next?.nodeId === step.nodeId ? 'step' : undefined} aria-label={`${index + 1}. ${stepTitle(step.title)} · ${step.stale ? t('flow.stale') : t(`flow.status.${step.status}`)}`} title={`${index + 1}. ${stepTitle(step.title)} · ${step.stale ? t('flow.stale') : t(`flow.status.${step.status}`)}`}>
           <Icon size={13} aria-hidden="true" /><span>{index + 1}. {stepTitle(step.title)}</span>
         </button>
       </li> })}
     </ol>
-    {stale ? <div className="flow-run__stale" role="status"><p><AlertTriangle size={13} aria-hidden="true" /> {t('flow.staleHint', { step: stepTitle(stale.title) })}</p><Button variant="secondary" type="button" disabled={pending} onClick={() => void act(() => library.flowReopen(projectId, pathId, stale.nodeId))}>{t('flow.redo')}</Button></div> : null}
+    {stale ? <div className="flow-run__stale" role="status"><p><AlertTriangle size={13} aria-hidden="true" /> {t('flow.staleHint', { step: stepTitle(stale.title) })}</p><Button variant="secondary" type="button" disabled={pending || structuredActive} onClick={() => void act(() => library.flowReopen(projectId, pathId, stale.nodeId))}>{t('flow.redo')}</Button></div> : null}
+    <p className="flow-run__notice">{t('flow.qualification', { executed: steps.filter(step => step.qualification === 'EXECUTED').length, recorded: steps.filter(step => step.status === 'DONE' && step.qualification !== 'EXECUTED').length, skipped: steps.filter(step => step.status === 'SKIPPED').length })}</p>
     {steps.some(step => step.interrupted) ? <p className="flow-run__notice" role="status">{t('flow.interrupted')}</p> : null}
     {next ? <div className="flow-run__next" role="status">
       <p><strong>{stepTitle(next.title)}</strong> · {t(`flow.status.${next.status}`)}</p>
       {next.status === 'NEEDS_INPUT' ? <p>{next.template ? t('flow.template') : next.mode === 'MANUAL' ? t('flow.needsManual') : t('flow.needsInput')}</p> : null}
       {next.status === 'WAITING_APPROVAL' ? <p>{configured(next) ? t('flow.approveHint', { count: next.inputs.length }) : t('flow.configureAgent')}</p> : null}
-      {next.status === 'RUNNING' || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <>
+      {next.status === 'RUNNING' && !next.execution || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <>
         <p>{t('flow.resultHint')}</p>
         <textarea aria-label={t('flow.result')} value={result} onChange={event => setResult(event.target.value)} placeholder={t('flow.resultPlaceholder')} />
       </> : null}
       <div className="flow-run__actions">
-        {next.status === 'WAITING_APPROVAL' && configured(next) ? <><Button variant="primary" type="button" disabled={pending} onClick={() => void approveAndRun(next)}>{t('flow.approveRun')}</Button><Button variant="secondary" type="button" disabled={pending} onClick={() => void approve(next)}>{t('flow.approveTerminal')}</Button></> : null}
-        {next.status === 'RUNNING' || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <Button variant="primary" type="button" disabled={pending || !result.trim()} onClick={() => void act(async () => { const value = await library.flowComplete(projectId, pathId, next.nodeId, result); setResult(''); return value })}>{t('flow.complete')}</Button> : null}
-        {next.status === 'NEEDS_INPUT' && next.template ? <Button variant="primary" type="button" disabled={pending} onClick={() => void act(() => library.flowComplete(projectId, pathId, next.nodeId, ''))}>{t('flow.keepTemplate')}</Button> : null}
+        {next.status === 'WAITING_APPROVAL' && configured(next) ? <><Button variant="secondary" type="button" disabled={pending || structuredActive} onClick={() => void approve(next)}>{t('flow.approveTerminal')}</Button></> : null}
+        {next.status === 'RUNNING' && !next.execution || (next.status === 'NEEDS_INPUT' && next.mode === 'MANUAL') ? <Button variant="primary" type="button" disabled={pending || structuredActive || !result.trim()} onClick={() => void act(async () => { const value = await library.flowComplete(projectId, pathId, next.nodeId, result); setResult(''); return value })}>{t('flow.complete')}</Button> : null}
+        {next.status === 'NEEDS_INPUT' && next.template ? <Button variant="primary" type="button" disabled={pending || structuredActive} onClick={() => void act(() => library.flowComplete(projectId, pathId, next.nodeId, ''))}>{t('flow.keepTemplate')}</Button> : null}
         <Button variant="secondary" type="button" onClick={() => frame(next.nodeId)}>{t('flow.goTo')}</Button>
-        <Button variant="ghost" type="button" disabled={pending} onClick={() => void act(() => library.flowSkip(projectId, pathId, next.nodeId))}>{t('flow.skip')}</Button>
+        <Button variant="ghost" type="button" disabled={pending || structuredActive} onClick={() => void act(() => library.flowSkip(projectId, pathId, next.nodeId))}>{t('flow.skip')}</Button>
       </div>
     </div> : state.startedAt && done === steps.length ? <p className="flow-run__done" role="status">{t('flow.finished')}</p> : null}
+    {state.recommendations.length ? <details className="flow-run__engineering"><summary>{t('flow.nextReviews')}</summary>{state.recommendations.map(item => <div key={item.blueprintId}><p>{t(item.reason === 'SENSITIVE_GOAL' ? 'flow.suggestSecurity' : item.reason === 'INTERFACE_CHANGED' ? 'flow.suggestDesign' : 'flow.suggestRelease')}</p><Button variant="secondary" type="button" onClick={() => window.dispatchEvent(new CustomEvent('nodus:start-builder', { detail: { blueprintId: item.blueprintId } }))}>{stepTitle(builtInBlueprints.find(blueprint => blueprint.id === item.blueprintId)?.name ?? item.blueprintId)}</Button></div>)}</details> : null}
+    <FlowEngineeringReview key={`${projectId}:${pathId}`} projectId={projectId} pathId={pathId} step={steps.find(step => step.nodeId === selectedId) ?? next ?? steps.at(-1) ?? null} canImplement={configured} onRefresh={() => { void library.flowState(projectId, pathId).then(setState).catch(() => undefined) }} />
     </>}
     {notice ? <p role="status" className="flow-run__notice">{notice}</p> : null}
     {error ? <p role="alert">{error}</p> : null}

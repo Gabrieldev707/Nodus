@@ -1,4 +1,5 @@
 import { FlowRunService } from './flow-run-service.js'
+import { flowFileEvidence } from './flow-file-evidence.js'
 import { CanvasTrashService } from './canvas-trash-service.js'
 import { CanvasTrashRepository } from '@nodus/persistence'
 import type { Run } from '@nodus/domain'
@@ -1086,7 +1087,32 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
 
   const library = new LibraryService({ store: repositories.library, documents: repositories.canvasDocuments, canvas: canvasStructure, nodes: repositories.nodes, notes: repositories.notes, connections: repositories.connections, projects: repositories.projects, clock, listSources: projectId => [...sources.list(projectId)], saveNote: input => contextSurfaces.saveNote(input) })
-  const flows = new FlowRunService({ store: repositories.library, nodes: repositories.nodes, connections: repositories.connections, notes: repositories.notes, diagrams: repositories.diagrams, selections: repositories.fileSelections, conversations: repositories.nativeConversations, clock })
+  const flows = new FlowRunService({
+    store: repositories.library, nodes: repositories.nodes, connections: repositories.connections, notes: repositories.notes, diagrams: repositories.diagrams, selections: repositories.fileSelections, conversations: repositories.nativeConversations, clock,
+    fileEvidence: (projectId, paths) => { const project = repositories.projects.get(projectId); return project ? flowFileEvidence(project.workspacePath, paths) : null },
+    execution: {
+      preview: async (projectId, node, instruction, selectedProfileId, purpose) => {
+        const agentId = node.configuration['agentSessionId']
+        const session = typeof agentId === 'string' ? repositories.agents.session(agentId) : null
+        if (purpose === 'IMPLEMENT') {
+          if (!session || session.projectId !== projectId) throw new Error('FLOW_NO_AGENT')
+          return execution.previewRun({ projectId, profileId: session.configuration.profileId, agentSessionId: session.id, source: { kind: 'PROJECT', id: projectId }, instruction })
+        }
+        let profile = (await execution.listProfiles(projectId)).find(item => item.id === selectedProfileId)
+        if (!profile || !['codex', 'claude'].includes(profile.executorId)) throw new Error('FLOW_REVIEW_PROFILE')
+        if (profile.sandboxMode !== 'read-only' || profile.executorId === 'codex' && profile.permissionMode !== 'deny') {
+          const base = profile
+          profile = (await execution.listProfiles(projectId)).find(item => item.name === ('Review · ' + base.name).slice(0, 80) && item.executorId === base.executorId && item.model === base.model && item.reasoningMode === base.reasoningMode && item.sandboxMode === 'read-only' && item.permissionMode === (base.executorId === 'codex' ? 'deny' : null))
+            ?? await execution.saveProfile({ projectId, name: ('Review · ' + base.name).slice(0, 80), kind: 'REVIEW', executorId: base.executorId as 'codex' | 'claude', model: base.model, reasoningMode: base.reasoningMode, sandboxMode: 'read-only', permissionMode: base.executorId === 'codex' ? 'deny' : null, isDefault: false })
+        }
+        return execution.previewRun({ projectId, profileId: profile.id, source: { kind: 'PROJECT', id: projectId }, instruction })
+      },
+      start: (projectId, previewId, beforeDispatch) => execution.startRun(projectId, previewId, beforeDispatch),
+      detail: (projectId, runId) => execution.runDetail(projectId, runId),
+      saveNote: (projectId, nodeId, markdown, expectedVersion) => contextSurfaces.saveNote({ projectId, nodeId, markdown, expectedVersion }),
+    },
+  })
+  let detachFlowResults: (() => void)[] = []
   const canvasTrash = new CanvasTrashService({
     nodes: repositories.nodes, projects: repositories.projects, canvas: canvasStructure, store: canvasTrashStore, clock,
     isActive: node => {
@@ -1145,6 +1171,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       repositories.permissionRules.expireSessionRules()
       detachActivity = attachActivityProjector(events, repositories.activity)
       notificationService.attach()
+      detachFlowResults = ['RUN_COMPLETED', 'RUN_FAILED', 'RUN_INTERRUPTED'].map(type => events.subscribe(type as 'RUN_COMPLETED' | 'RUN_FAILED' | 'RUN_INTERRUPTED', event => flows.reconcile(event.payload.projectId)))
       recoveryService.start()
       permissionService.expirePending()
       for (const project of repositories.projects.list()) { reconcileProject(project.id); agentSessions.reconcile(project.id); flows.reconcileRestart(project.id) }
@@ -1156,6 +1183,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       await browserService.shutdown()
       await Promise.all([...runServices.values()].map(service => service.shutdown()))
       notificationService.detach()
+      for (const detach of detachFlowResults) detach()
+      detachFlowResults = []
       detachActivity?.()
       detachActivity = null
       const snapshot = runtime.stop()

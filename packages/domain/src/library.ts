@@ -4,6 +4,7 @@ import { targetedFlowDefinitions } from './targeted-flows.js'
 import { flowRunSchema } from './flow-run.js'
 import { architectureBlueprintDefinitions } from './architecture-flows.js'
 import { mediaBlueprintDefinitions, mediaRecipeDefinitions } from './media-flows.js'
+import { engineeringMethodSchema, enrichEngineeringBlueprint } from './engineering-flows.js'
 
 export const integrationCapabilitySchema = z.enum(['WEB_RESEARCH', 'MANUAL_SOURCES', 'DRIVE_READ', 'DRIVE_SEARCH', 'CALENDAR_READ', 'MAIL_READ', 'MAIL_SEARCH', 'GITHUB_READ'])
 export type IntegrationCapability = z.infer<typeof integrationCapabilitySchema>
@@ -23,7 +24,7 @@ export const blueprintSchema = z.object({
   id: key, version: z.number().int().positive(), name: label, description: z.string().min(1).max(2000), category: label,
   tags: z.array(label).max(20), builtIn: z.boolean(), color: pathColorSchema,
   layout: z.enum(['LAYERED', 'ROWS']).optional(),
-  nodes: z.array(z.object({ key, recipeId: key, recipeVersion: z.number().int().positive(), title: label, section: label, template: z.object({ en: z.string().max(8000), 'pt-BR': z.string().max(8000) }).strict().optional() }).strict()).min(1).max(100),
+  nodes: z.array(z.object({ key, recipeId: key, recipeVersion: z.number().int().positive(), title: label, section: label, method: engineeringMethodSchema.optional(), template: z.object({ en: z.string().max(8000), 'pt-BR': z.string().max(8000) }).strict().optional() }).strict()).min(1).max(100),
   connections: z.array(z.object({ source: key, target: key, semantic: relationshipSchema }).strict()).max(400),
   requiredCapabilities: z.array(integrationCapabilitySchema).max(8), optionalCapabilities: z.array(integrationCapabilitySchema).max(8),
 }).strict().superRefine((value, ctx) => {
@@ -95,7 +96,7 @@ const originalBlueprints: readonly Blueprint[] = definitions.map(([id, name, cat
   requiredCapabilities: [], optionalCapabilities: recipeIds.includes('research') ? ['WEB_RESEARCH'] : id === 'release' ? ['GITHUB_READ', 'CALENDAR_READ'] : [],
 }))
 
-export const builtInBlueprints: readonly Blueprint[] = [...originalBlueprints, ...targetedFlowDefinitions.map(flow => blueprintSchema.parse({
+export const legacyBuiltInBlueprints: readonly Blueprint[] = [...originalBlueprints, ...targetedFlowDefinitions.map(flow => blueprintSchema.parse({
   id: flow.id, version: 1, name: flow.name, description: flow.description, category: flow.category, color: flow.color, builtIn: true,
   tags: [flow.category.toLowerCase(), 'flow', ...new Set(flow.steps.map(step => step.recipeId))],
   layout: 'ROWS',
@@ -103,6 +104,7 @@ export const builtInBlueprints: readonly Blueprint[] = [...originalBlueprints, .
   connections: flow.steps.slice(1).map((step, index) => ({ source: 'step_' + index, target: 'step_' + (index + 1), semantic: step.recipeId === 'validation' ? 'VALIDATION' : flow.steps[index]!.recipeId === 'research' ? 'EVIDENCE' : 'PROGRESSION' })),
   requiredCapabilities: [], optionalCapabilities: flow.steps.some(step => step.recipeId === 'research') ? ['WEB_RESEARCH'] : [],
 })), ...architectureBlueprintDefinitions.map(flow => blueprintSchema.parse(flow)), ...mediaBlueprintDefinitions.map(flow => blueprintSchema.parse(flow))]
+export const builtInBlueprints: readonly Blueprint[] = legacyBuiltInBlueprints.map(enrichEngineeringBlueprint)
 
 /** Shared geometry keeps preview layout and persisted flow nodes aligned. */
 export function recipeNodeSize(recipe: Recipe): {width:number;height:number} {

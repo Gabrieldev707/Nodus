@@ -108,7 +108,7 @@ export function App() {
   const currentSession = navigation.current?.session ?? null
   const header = primaryHeader(view, project, currentSession?.title ?? null)
   useEffect(() => {
-    const open = () => { if (project) setBuilder({ blueprint: null }) }
+    const open = (event: Event) => { if (project) { const id = (event as CustomEvent<{ blueprintId?: string }>).detail?.blueprintId; setBuilder({ blueprint: builtInBlueprints.find(blueprint => blueprint.id === id) ?? null }) } }
     window.addEventListener('nodus:start-builder', open)
     return () => window.removeEventListener('nodus:start-builder', open)
   }, [project?.id])
@@ -247,7 +247,7 @@ export function App() {
     window.addEventListener('keydown', handler, true); return () => window.removeEventListener('keydown', handler, true)
   })
   const sessionId = navigation.current?.session.id ?? null
-  const context = useMemo(() => ({ ...sessionBoundVisual(sessionId, () => latestNavigation.current.getSessionId(), () => latestNavigation.current.visual.current, patch => latestNavigation.current.changeVisual(patch)), beginMutation: () => latestNavigation.current.beginMutation(), registerFlush: (flush: () => Promise<void>) => latestNavigation.current.registerFlush(flush) }), [sessionId])
+  const context = useMemo(() => ({ ...sessionBoundVisual(sessionId, () => latestNavigation.current.getSessionId(), () => latestNavigation.current.visual.current, patch => latestNavigation.current.changeVisual(patch)), beginMutation: () => latestNavigation.current.beginMutation(), flush: () => latestNavigation.current.flush(), registerFlush: (flush: () => Promise<void>) => latestNavigation.current.registerFlush(flush) }), [sessionId])
   const close = () => { setSettingsOrigin(false); setDialog(null) }
   const backToSettings = settingsOrigin ? () => { setSettingsOrigin(false); setDialog('settings-search') } : undefined
   const status = navigation.error ?? actionError

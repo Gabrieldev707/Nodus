@@ -11,6 +11,11 @@ type SystemCode = typeof systemCodes[number]
 export function friendlyText(raw: string): string {
   const text = raw.replace(ipcPrefix, '').trim()
   if (!text) return ''
+  if (/^FLOW_INPUT_CHANGED/u.test(text)) return t('flow.inputChanged')
+  if (/^FLOW_EXECUTION_ACTIVE/u.test(text)) return t('flow.executionActive')
+  if (/^FLOW_PREVIEW_(CHANGED|EXPIRED)/u.test(text)) return t('flow.previewChanged')
+  if (/^FLOW_ANALYSIS_UNAVAILABLE/u.test(text)) return t('flow.analysisUnavailable')
+  if (/^FLOW_(NO_PROFILE|AGENT_NOT_CONFIGURED|REVIEW_PROFILE)/u.test(text)) return t('flow.chooseProfile')
   if (text === 'TRASH_PERMANENTLY_DELETED') return t('trash.staleSnapshot')
   if (/^[[{]/u.test(text)) {
     try { JSON.parse(text); return t('errors.invalidInput') } catch { /* not a structured dump */ }

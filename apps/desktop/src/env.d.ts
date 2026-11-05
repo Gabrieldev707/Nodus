@@ -1,4 +1,4 @@
-import type { CanvasTrashEntry } from '@nodus/core'
+import type { CanvasTrashEntry, FlowStepView } from '@nodus/core'
 import type {McpBridge} from '../electron/shared/mcp.js'
 import type { BackupBridge } from '../electron/shared/backup.js'
 import type { ChatGPTAccountStatus } from '../electron/shared/chatgpt-account.js'
@@ -11,7 +11,7 @@ import type { SourceService } from '@nodus/orchestration'
 import type { WorkspaceFileView, WorkspaceFileDiff } from '@nodus/orchestration'
 
 import type { CapturePolicy, ArchiveCaptureInput, ArchiveCaptureResult, ArchiveQuery, CapturedTranscript, ArchiveEntryView, ArchiveSelectionInput } from '@nodus/domain'
-import type { Blueprint, BuilderAnswers, BuilderDraft, BuilderProposal, LibraryPath, Recipe, IntegrationCapability } from '@nodus/domain'
+import type { EngineeringRecommendation, Blueprint, BuilderAnswers, BuilderDraft, BuilderProposal, LibraryPath, Recipe, IntegrationCapability } from '@nodus/domain'
 import type { RemoteBuilderConfig, RemoteBuilderStatus, BuilderConsentPreview } from '../electron/shared/builder-remote.js'
 import type { GitHubBridge } from '../electron/shared/github.js'
 import type {
@@ -80,7 +80,7 @@ type ProviderFocusScope = { projectId: string; nodeId: string; provider: Provide
 type ProviderFocusBounds = { x: number; y: number; width: number; height: number }
 
 /** Flow engine view of a Library Path (see @nodus/core FlowRunService). */
-type FlowState = { startedAt: string | null; steps: Array<{ nodeId: string; title: string; type: string; mode: 'AUTO' | 'APPROVAL' | 'MANUAL'; status: 'PENDING' | 'NEEDS_INPUT' | 'WAITING_APPROVAL' | 'RUNNING' | 'DONE' | 'SKIPPED'; output: string | null; inputs: string[]; template: boolean; stale: boolean; interrupted: boolean }>; edges: Array<{ id: string; source: string; target: string }> }
+type FlowState = { startedAt: string | null; recommendations: readonly EngineeringRecommendation[]; steps: readonly FlowStepView[]; edges: ReadonlyArray<{ id: string; source: string; target: string }> }
 declare global {
   interface Window {
     readonly nodus?: {
@@ -109,6 +109,9 @@ declare global {
         savePath(projectId: string, pathId: string, name: string): Promise<Blueprint>
         flowState(projectId: string, pathId: string): Promise<FlowState>
         flowRun(projectId: string, pathId: string): Promise<FlowState>
+        flowPreview(projectId: string, pathId: string, nodeId: string, profileId: string | null, locale: 'en' | 'pt-BR', purpose: 'ANALYZE' | 'IMPLEMENT'): Promise<StructuredRunPreview>
+        flowStart(projectId: string, pathId: string, nodeId: string, previewId: string): Promise<StructuredRunHandle>
+        flowApplyAnalysis(projectId: string, pathId: string, nodeId: string): Promise<void>
         flowApprove(projectId: string, pathId: string, nodeId: string, locale: 'en' | 'pt-BR'): Promise<{ task: string; agentSessionId: string | null; executorId: string | null }>
         flowComplete(projectId: string, pathId: string, nodeId: string, output: string): Promise<FlowState>
         flowSkip(projectId: string, pathId: string, nodeId: string): Promise<FlowState>
