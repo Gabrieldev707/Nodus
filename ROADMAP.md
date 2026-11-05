@@ -226,6 +226,7 @@ Infraestrutura necessária (decisão e contratação suas):
 
 Produto:
 
+- [x] SUPERVISOR-LOCAL (05/11): plugin PowerShell + MCP stdio com Haiku; leitura de critérios dos fluxos, revisão em nota própria com evidências e delegação até revisão local. Validado em perfil isolado `.tmp/supervisor-real/profile`: 10/10 perguntas finais, três notas originais intactas, duas conexões e tarefa recusada sem execução. Evidências e limites em `docs/evidence/supervisor-mcp-2026-11-05/`; guia em `packages/mcp-server/README.md`. HTTPS, OAuth e autonomia permanente continuam separados.
 - [ ] MCP-01: conectar a clientes de IA compatíveis em geral (não só Claude Code)
 - [ ] MCP-02: link MCP copiável (depende de INFRA-01)
 - [ ] MCP-03: prova de conexão externa dentro do app (data, estado observado)

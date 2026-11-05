@@ -14,6 +14,7 @@ import { NodeTypeIcon } from '../icons.js'
 import { ContextHandoff } from './ContextHandoff.js'
 import { checklistItems, nextDiagramElementId, reconcileSavedDraft } from './context-model.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
+import { updateNoteDrafts } from '../navigation/note-drafts.js'
 import { useDiagramFocus } from '../diagram/DiagramFocusContext.js'
 import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import { noteExecutionEntry } from '../execution/execution-entry.js'
@@ -354,6 +355,8 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
   const [loading, setLoading] = useState(true)
   const [note, setNote] = useState<Note | null>(null)
   const [markdown, setMarkdown] = useState('')
+  const latestMarkdown = useRef(markdown)
+  latestMarkdown.current = markdown
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   useEffect(() => {
@@ -363,9 +366,9 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
       .finally(() => setLoading(false))
   }, [node.id, projectId, initialDraft])
   useEffect(()=>{const refresh=(event:Event)=>{const value=(event as CustomEvent<{projectId:string;nodeId:string}>).detail;if(value?.projectId!==projectId||value.nodeId!==node.id||markdown!==(note?.markdown??''))return;void window.nodus!.context.getNote(projectId,node.id).then(value=>{setNote(value);setMarkdown(value?.markdown??'');setBaseVersion(value?.version??null)},()=>undefined)};window.addEventListener('nodus:note-saved',refresh);return()=>window.removeEventListener('nodus:note-saved',refresh)},[projectId,node.id,markdown,note?.markdown])
-  const draft = (text: string, version: number | null = baseVersion) => {
+  const draft = (text: string, version: number | null = baseVersion, savedMarkdown = note?.markdown ?? '') => {
     const visual = continuity?.getVisual()
-    if (visual) continuity?.change({ noteDrafts: { ...visual.noteDrafts, [node.id]: { markdown: text, baseVersion: version } } })
+    if (visual) continuity?.change({ noteDrafts: updateNoteDrafts(visual.noteDrafts, node.id, text, version, savedMarkdown) })
   }
   const save = async () => {
     if (!window.nodus) return
@@ -374,8 +377,8 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
     try {
       const saved = await window.nodus.context.saveNote({ projectId, nodeId: node.id, markdown, expectedVersion: baseVersion })
       window.dispatchEvent(new CustomEvent('nodus:note-saved',{detail:{projectId,nodeId:node.id}}))
-      const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? markdown
-      draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version)
+      const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? latestMarkdown.current
+      draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version, saved.markdown)
       setBaseVersion(saved.version); setNote(saved); setMarkdown((current) => reconcileSavedDraft(markdown, current, saved.markdown)); setError(null)
     } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.note_could_not_be_saved_6ce2ff")) }
     finally { setSaving(false); finish?.() }
@@ -386,8 +389,8 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
     setSaving(true)
     try {
       const saved = await window.nodus.context.toggleChecklistItem({ projectId, noteId: note.id, line, expectedVersion: note.version })
-      const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? markdown
-      setBaseVersion(saved.version); draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version)
+      const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? latestMarkdown.current
+      setBaseVersion(saved.version); draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version, saved.markdown)
       setNote(saved); setMarkdown((current) => reconcileSavedDraft(markdown, current, saved.markdown)); setError(null)
     } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.checklist_could_not_be_updated_65211c")) }
     finally { setSaving(false); finish?.() }
@@ -404,7 +407,7 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
       window.dispatchEvent(new CustomEvent('nodus:sources-changed', { detail: { projectId } })); setError(null)
     } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.note_source_unavailable_2b1fb0")) }
   }
-  const editor = <textarea aria-label={t("ui.note_markdown_db6918")} className="note-editor" disabled={loading} onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }} placeholder={t('placeholder.note')} spellCheck="false" value={markdown} />
+  const editor = <textarea aria-label={t("ui.note_markdown_db6918")} className="note-editor" disabled={loading} onChange={(event) => { latestMarkdown.current = event.target.value; setMarkdown(event.target.value); draft(event.target.value) }} placeholder={t('placeholder.note')} spellCheck="false" value={markdown} />
   const saveButton = <Button variant="primary" className="inspector-primary" disabled={saving || loading} onClick={() => void save()} type="button"><Save size={14} />{saving ? t("ui.saving_096b73") : t("ui.save_note_6501e1")}</Button>
   const execution = <>{note && markdown === note.markdown ? <ExecutionPanel note={note} projectId={projectId} /> : null}
     {executionEntry ? <Button variant="secondary" type="button" onClick={() => void selectSavedNote()}>{t("ui.select_saved_note_as_source_02e6dd")}</Button> : null}

@@ -44,6 +44,19 @@ it('exposes only granted projects and read tools; copying configuration does not
 it('rejects an invalid credential and cannot resolve permissions or impersonate another actor through arbitrary tools',async()=>{
  const f=await fixture();await expect(client(f.home,f.c.id,true)).rejects.toThrow('rejected');const a=await client(f.home,f.c.id);await expect(a.call('permissions.resolve',{allow:true})).rejects.toThrow('MCP_TOOL_UNAVAILABLE');await expect(a.call('nodus_get_status',{actorId:'human'})).rejects.toThrow('MCP_INVALID_INPUT');expect(f.service.snapshot().connections[0]?.actorId).toBe('mcp:'+f.c.id)
 })
+it('exposes paginated workflow methods without advancing steps or reading another project',async()=>{
+ const f=await fixture(),a=await client(f.home,f.c.id)
+ const draft=f.core.library.propose({projectId:f.first.id,blueprintId:'arch_layer_review',blueprintVersion:2,answers:{idea:'Review dependency evidence',region:'',goal:'REVIEW',research:false,locale:'en',acknowledgedMissing:[]}})
+ const {path}=f.core.library.apply(f.first.id,draft.id)
+ const listed=await a.call('nodus_list_flows',{projectId:f.first.id,limit:1}) as {total:number;hasMore:boolean;flows:{id:string;nodeCount:number}[]}
+ expect(listed).toMatchObject({total:1,hasMore:false,flows:[{id:path.id,nodeCount:8}]})
+ expect(await a.call('nodus_list_flows',{projectId:f.first.id,offset:1,limit:1})).toMatchObject({flows:[],hasMore:false})
+ const flow=await a.call('nodus_get_flow',{projectId:f.first.id,pathId:path.id}) as {steps:{method:unknown;status:string}[]}
+ expect(flow.steps).toHaveLength(8);expect(flow.steps.every(step=>step.method&&step.status==='PENDING')).toBe(true)
+ await expect(a.call('nodus_get_flow',{projectId:f.other.id,pathId:path.id})).rejects.toThrow('MCP_SCOPE_DENIED')
+ await expect(a.call('nodus_get_flow',{projectId:f.first.id,pathId:randomUUID()})).rejects.toThrow('MCP_SCOPE_DENIED')
+ expect(f.core.repositories.runs.listByProject(f.first.id)).toHaveLength(0)
+})
 it('preserves Unicode, CAS and idempotency; records the connection actor and blocks foreign note ownership',async()=>{
  const f=await fixture();const connection=await f.service.save({id:f.c.id,name:f.c.name,client:f.c.client,projectIds:f.c.projectIds,access:'ORGANIZE'});const a=await client(f.home,connection.id),doc=f.core.canvasStructure.snapshot(f.first.id),nodeId=randomUUID(),requestId=randomUUID()
  const patch={projectId:f.first.id,requestId,expectedVersion:doc.version,nodes:[{id:nodeId,type:'NOTE',position:{x:20,y:30},size:{width:400,height:300},frameId:null}]}

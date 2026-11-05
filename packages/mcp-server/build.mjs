@@ -4,6 +4,8 @@ const runtimeVersion=execFileSync(path.resolve(nodeRuntime),['--version'],{encod
 const {build}=await import(pathToFileURL(dependenciesRoot+'/node_modules/esbuild/lib/main.js').href);
 await fs.mkdir(out,{recursive:true});
 const result=await build({entryPoints:[root+'/src/server.mjs'],outfile:out+'/server.mjs',bundle:true,platform:'node',target:'node24',format:'esm',nodePaths:[dependenciesRoot+'/node_modules'],banner:{js:"import {createRequire as __nodusRequire} from 'node:module';const require=__nodusRequire(import.meta.url);"},metafile:true,legalComments:'linked',sourcemap:false});
+const supervisorResult=await build({entryPoints:[root+'/src/supervisor.mjs'],outfile:out+'/supervisor.mjs',bundle:true,platform:'node',target:'node24',format:'esm',nodePaths:[dependenciesRoot+'/node_modules'],banner:{js:"import {createRequire as __nodusRequire} from 'node:module';const require=__nodusRequire(import.meta.url);"},metafile:true,legalComments:'linked',sourcemap:false});
+Object.assign(result.metafile.inputs,supervisorResult.metafile.inputs);
 await fs.copyFile(path.resolve(nodeRuntime),out+'/node.exe');
 const packages=new Set();for(const input of Object.keys(result.metafile.inputs)){const normalized=input.replaceAll('\\','/');const match=normalized.match(/node_modules\/(?!\.pnpm\/)(@[^/]+\/[^/]+|[^/]+)\//u);if(match)packages.add(match[1]);}
 let notices='# Nodus MCP bundled dependency notices\n\n';const dependencies=[];
@@ -11,6 +13,6 @@ for(const name of [...packages].sort()){let directory;try{directory=await fs.rea
 try{const meta=JSON.parse(await fs.readFile(directory+'/package.json','utf8'));dependencies.push({name:meta.name,version:meta.version,license:meta.license});const license=(await fs.readdir(directory)).find(n=>/^licen[cs]e(?:\.|$)/iu.test(n));if(license)notices+='\n## '+meta.name+' '+meta.version+'\n\n'+await fs.readFile(directory+'/'+license,'utf8')+'\n';}catch{throw Error('Missing dependency attribution '+name)}}
 await fs.writeFile(out+'/THIRD_PARTY_NOTICES.md',notices);
 await fs.copyFile(path.resolve(nodeLicense),out+'/NODE_LICENSE.txt');
-const exe=await fs.readFile(out+'/node.exe'),helper=await fs.readFile(out+'/server.mjs');
-await fs.writeFile(out+'/PROVENANCE.json',JSON.stringify({nodeVersion:runtimeVersion,nodeSource:'Build-supplied Node runtime; see nodeSha256 and NODE_LICENSE.txt',nodeSha256:crypto.createHash('sha256').update(exe).digest('hex'),helperSha256:crypto.createHash('sha256').update(helper).digest('hex'),sdk:'@modelcontextprotocol/sdk@1.32.1',protocol:'2025-11-25 SDK v1 interoperable profile',dependencies},null,2));
+const exe=await fs.readFile(out+'/node.exe'),helper=await fs.readFile(out+'/server.mjs'),supervisor=await fs.readFile(out+'/supervisor.mjs');
+await fs.writeFile(out+'/PROVENANCE.json',JSON.stringify({nodeVersion:runtimeVersion,nodeSource:'Build-supplied Node runtime; see nodeSha256 and NODE_LICENSE.txt',nodeSha256:crypto.createHash('sha256').update(exe).digest('hex'),helperSha256:crypto.createHash('sha256').update(helper).digest('hex'),supervisorSha256:crypto.createHash('sha256').update(supervisor).digest('hex'),sdk:'@modelcontextprotocol/sdk@1.32.1',protocol:'2025-11-25 SDK v1 interoperable profile',dependencies},null,2));
 console.log(JSON.stringify({out,helperBytes:helper.length,nodeBytes:exe.length,dependencies:dependencies.length}));

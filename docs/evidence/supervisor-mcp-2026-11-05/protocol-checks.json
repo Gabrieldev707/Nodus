@@ -1,0 +1,320 @@
+{
+  "toolNames": [
+    "nodus_get_status",
+    "nodus_list_projects",
+    "nodus_get_canvas",
+    "nodus_list_flows",
+    "nodus_get_flow",
+    "nodus_read_note",
+    "nodus_list_sources",
+    "nodus_read_source",
+    "nodus_get_run_result",
+    "nodus_list_agents",
+    "nodus_get_task",
+    "nodus_get_request"
+  ],
+  "projects": [
+    {
+      "id": "e7041f4f-80fa-4547-b4ec-0a7005a71ce6",
+      "name": "Supervisor MCP real"
+    }
+  ],
+  "flow": {
+    "id": "cd0def2a-386c-4dc2-8367-8a2e77a7aec6",
+    "name": "Architecture Review — Layers and Dependencies",
+    "objective": "Revisar a validade das evidencias e a aplicacao de analises do motor de fluxos",
+    "startedAt": null,
+    "edges": [
+      {
+        "id": "aa13d1ba-c4b1-4b19-8c3b-3a3e932fe4cc",
+        "source": "a0a250ef-0e12-4faa-95a7-80eda30ccca0",
+        "target": "41204e68-8f44-46f6-9924-c0f07c7726ef"
+      },
+      {
+        "id": "11d91980-e7b9-48ed-baa7-0920115b5295",
+        "source": "41204e68-8f44-46f6-9924-c0f07c7726ef",
+        "target": "8c9b1be2-bf29-4116-ad2a-ad719fa27140"
+      },
+      {
+        "id": "455cc7b1-6985-4d85-b6ab-450bb5ff9aa3",
+        "source": "8c9b1be2-bf29-4116-ad2a-ad719fa27140",
+        "target": "7a28167f-1464-4f43-ba4a-3990391a609d"
+      },
+      {
+        "id": "06446f51-8968-4809-b7cf-ce99ad7474a3",
+        "source": "7a28167f-1464-4f43-ba4a-3990391a609d",
+        "target": "417eda44-63d0-4b8a-a440-3bb306cbb792"
+      },
+      {
+        "id": "a1d6a933-8b91-4be6-9148-9e50919c3177",
+        "source": "417eda44-63d0-4b8a-a440-3bb306cbb792",
+        "target": "fa93c3ac-c1ba-42e1-8856-cf7916aeed53"
+      },
+      {
+        "id": "fcc39414-cfbf-43c0-8b45-730b73fd8a2f",
+        "source": "fa93c3ac-c1ba-42e1-8856-cf7916aeed53",
+        "target": "12164b58-0334-48d9-88a1-376353709621"
+      },
+      {
+        "id": "db911f0d-fd28-46c2-8ae7-a5f99e01da15",
+        "source": "12164b58-0334-48d9-88a1-376353709621",
+        "target": "c19c460d-3274-4b06-a56d-f479104e9cf9"
+      },
+      {
+        "id": "e7e27790-4658-46fd-880a-745230c3bbd6",
+        "source": "41204e68-8f44-46f6-9924-c0f07c7726ef",
+        "target": "7a28167f-1464-4f43-ba4a-3990391a609d"
+      }
+    ],
+    "steps": [
+      {
+        "nodeId": "a0a250ef-0e12-4faa-95a7-80eda30ccca0",
+        "title": "Map modules and entry points",
+        "type": "FILES",
+        "mode": "AUTO",
+        "status": "PENDING",
+        "inputs": [],
+        "template": false,
+        "stale": false,
+        "qualification": null,
+        "method": {
+          "role": "ARCHITECTURE",
+          "question": {
+            "en": "Map modules and entry points: Which responsibilities, boundaries and trade-offs fit the constraints?",
+            "pt-BR": "Mapear módulos e pontos de entrada: Quais responsabilidades, limites e trade-offs atendem às restrições?"
+          },
+          "delivery": {
+            "en": "Observed/proposed structure, dependency rules, alternatives, decisions and evidence.",
+            "pt-BR": "Estrutura observada/proposta, regras de dependência, alternativas, decisões e evidências."
+          },
+          "acceptance": {
+            "en": "Ground claims in files/versions; explain costs, exceptions and how the decision will be checked.",
+            "pt-BR": "Fundamente afirmações em arquivos/versões; explique custos, exceções e como a decisão será verificada."
+          }
+        },
+        "execution": null
+      },
+      {
+        "nodeId": "41204e68-8f44-46f6-9924-c0f07c7726ef",
+        "title": "Intended architecture and dependency rules",
+        "type": "NOTE",
+        "mode": "AUTO",
+        "status": "PENDING",
+        "inputs": [
+          "a0a250ef-0e12-4faa-95a7-80eda30ccca0"
+        ],
+        "template": true,
+        "stale": false,
+        "qualification": null,
+        "method": {
+          "role": "ARCHITECTURE",
+          "question": {
+            "en": "Intended architecture and dependency rules: Which responsibilities, boundaries and trade-offs fit the constraints?",
+            "pt-BR": "Arquitetura pretendida e regras de dependência: Quais responsabilidades, limites e trade-offs atendem às restrições?"
+          },
+          "delivery": {
+            "en": "Observed/proposed structure, dependency rules, alternatives, decisions and evidence.",
+            "pt-BR": "Estrutura observada/proposta, regras de dependência, alternativas, decisões e evidências."
+          },
+          "acceptance": {
+            "en": "Ground claims in files/versions; explain costs, exceptions and how the decision will be checked.",
+            "pt-BR": "Fundamente afirmações em arquivos/versões; explique custos, exceções e como a decisão será verificada."
+          }
+        },
+        "execution": null
+      },
+      {
+        "nodeId": "8c9b1be2-bf29-4116-ad2a-ad719fa27140",
+        "title": "As-is dependency map",
+        "type": "DIAGRAM",
+        "mode": "AUTO",
+        "status": "PENDING",
+        "inputs": [
+          "41204e68-8f44-46f6-9924-c0f07c7726ef"
+        ],
+        "template": false,
+        "stale": false,
+        "qualification": null,
+        "method": {
+          "role": "ARCHITECTURE",
+          "question": {
+            "en": "As-is dependency map: Which responsibilities, boundaries and trade-offs fit the constraints?",
+            "pt-BR": "Mapa de dependências atual: Quais responsabilidades, limites e trade-offs atendem às restrições?"
+          },
+          "delivery": {
+            "en": "Observed/proposed structure, dependency rules, alternatives, decisions and evidence.",
+            "pt-BR": "Estrutura observada/proposta, regras de dependência, alternativas, decisões e evidências."
+          },
+          "acceptance": {
+            "en": "Ground claims in files/versions; explain costs, exceptions and how the decision will be checked.",
+            "pt-BR": "Fundamente afirmações em arquivos/versões; explique custos, exceções e como a decisão será verificada."
+          }
+        },
+        "execution": null
+      },
+      {
+        "nodeId": "7a28167f-1464-4f43-ba4a-3990391a609d",
+        "title": "Violations and coupling findings",
+        "type": "NOTE",
+        "mode": "AUTO",
+        "status": "PENDING",
+        "inputs": [
+          "8c9b1be2-bf29-4116-ad2a-ad719fa27140",
+          "41204e68-8f44-46f6-9924-c0f07c7726ef"
+        ],
+        "template": true,
+        "stale": false,
+        "qualification": null,
+        "method": {
+          "role": "VERIFICATION",
+          "question": {
+            "en": "Violations and coupling findings: Which responsibilities, boundaries and trade-offs fit the constraints?",
+            "pt-BR": "Violações e acoplamento encontrados: Quais responsabilidades, limites e trade-offs atendem às restrições?"
+          },
+          "delivery": {
+            "en": "Observed/proposed structure, dependency rules, alternatives, decisions and evidence.",
+            "pt-BR": "Estrutura observada/proposta, regras de dependência, alternativas, decisões e evidências."
+          },
+          "acceptance": {
+            "en": "Ground claims in files/versions; explain costs, exceptions and how the decision will be checked.",
+            "pt-BR": "Fundamente afirmações em arquivos/versões; explique custos, exceções e como a decisão será verificada."
+          }
+        },
+        "execution": null
+      },
+      {
+        "nodeId": "417eda44-63d0-4b8a-a440-3bb306cbb792",
+        "title": "Quality attributes and trade-offs",
+        "type": "NOTE",
+        "mode": "AUTO",
+        "status": "PENDING",
+        "inputs": [
+          "7a28167f-1464-4f43-ba4a-3990391a609d"
+        ],
+        "template": true,
+        "stale": false,
+        "qualification": null,
+        "method": {
+          "role": "ARCHITECTURE",
+          "question": {
+            "en": "Quality attributes and trade-offs: Which responsibilities, boundaries and trade-offs fit the constraints?",
+            "pt-BR": "Atributos de qualidade e trade-offs: Quais responsabilidades, limites e trade-offs atendem às restrições?"
+          },
+          "delivery": {
+            "en": "Observed/proposed structure, dependency rules, alternatives, decisions and evidence.",
+            "pt-BR": "Estrutura observada/proposta, regras de dependência, alternativas, decisões e evidências."
+          },
+          "acceptance": {
+            "en": "Ground claims in files/versions; explain costs, exceptions and how the decision will be checked.",
+            "pt-BR": "Fundamente afirmações em arquivos/versões; explique custos, exceções e como a decisão será verificada."
+          }
+        },
+        "execution": null
+      },
+      {
+        "nodeId": "fa93c3ac-c1ba-42e1-8856-cf7916aeed53",
+        "title": "Decision record (ADR)",
+        "type": "NOTE",
+        "mode": "AUTO",
+        "status": "PENDING",
+        "inputs": [
+          "417eda44-63d0-4b8a-a440-3bb306cbb792"
+        ],
+        "template": true,
+        "stale": false,
+        "qualification": null,
+        "method": {
+          "role": "ARCHITECTURE",
+          "question": {
+            "en": "Decision record (ADR): Which responsibilities, boundaries and trade-offs fit the constraints?",
+            "pt-BR": "Registro de decisão (ADR): Quais responsabilidades, limites e trade-offs atendem às restrições?"
+          },
+          "delivery": {
+            "en": "Observed/proposed structure, dependency rules, alternatives, decisions and evidence.",
+            "pt-BR": "Estrutura observada/proposta, regras de dependência, alternativas, decisões e evidências."
+          },
+          "acceptance": {
+            "en": "Ground claims in files/versions; explain costs, exceptions and how the decision will be checked.",
+            "pt-BR": "Fundamente afirmações em arquivos/versões; explique custos, exceções e como a decisão será verificada."
+          }
+        },
+        "execution": null
+      },
+      {
+        "nodeId": "12164b58-0334-48d9-88a1-376353709621",
+        "title": "Enforce rules with automated checks",
+        "type": "TERMINAL",
+        "mode": "APPROVAL",
+        "status": "PENDING",
+        "inputs": [
+          "fa93c3ac-c1ba-42e1-8856-cf7916aeed53"
+        ],
+        "template": false,
+        "stale": false,
+        "qualification": null,
+        "method": {
+          "role": "IMPLEMENTATION",
+          "question": {
+            "en": "Enforce rules with automated checks: Which responsibilities, boundaries and trade-offs fit the constraints?",
+            "pt-BR": "Impor regras com checagens automáticas: Quais responsabilidades, limites e trade-offs atendem às restrições?"
+          },
+          "delivery": {
+            "en": "Observed/proposed structure, dependency rules, alternatives, decisions and evidence.",
+            "pt-BR": "Estrutura observada/proposta, regras de dependência, alternativas, decisões e evidências."
+          },
+          "acceptance": {
+            "en": "Ground claims in files/versions; explain costs, exceptions and how the decision will be checked.",
+            "pt-BR": "Fundamente afirmações em arquivos/versões; explique custos, exceções e como a decisão será verificada."
+          }
+        },
+        "execution": null
+      },
+      {
+        "nodeId": "c19c460d-3274-4b06-a56d-f479104e9cf9",
+        "title": "Verify checks fail on violations and pass after the fix",
+        "type": "NOTE",
+        "mode": "AUTO",
+        "status": "PENDING",
+        "inputs": [
+          "12164b58-0334-48d9-88a1-376353709621"
+        ],
+        "template": true,
+        "stale": false,
+        "qualification": null,
+        "method": {
+          "role": "VERIFICATION",
+          "question": {
+            "en": "Verify checks fail on violations and pass after the fix: Which responsibilities, boundaries and trade-offs fit the constraints?",
+            "pt-BR": "Verificar que as checagens falham nas violações e passam após a correção: Quais responsabilidades, limites e trade-offs atendem às restrições?"
+          },
+          "delivery": {
+            "en": "Observed/proposed structure, dependency rules, alternatives, decisions and evidence.",
+            "pt-BR": "Estrutura observada/proposta, regras de dependência, alternativas, decisões e evidências."
+          },
+          "acceptance": {
+            "en": "Ground claims in files/versions; explain costs, exceptions and how the decision will be checked.",
+            "pt-BR": "Fundamente afirmações em arquivos/versões; explique custos, exceções e como a decisão será verificada."
+          }
+        },
+        "execution": null
+      }
+    ]
+  },
+  "status": {
+    "name": "Nodus",
+    "contractVersion": 1,
+    "actorId": "mcp:f77408db-afbe-4964-9379-184657af0976",
+    "connectionName": "Haiku Supervisor READ",
+    "access": "READ",
+    "projectIds": [
+      "e7041f4f-80fa-4547-b4ec-0a7005a71ce6"
+    ],
+    "execution": "LOCAL_HUMAN_REVIEW_REQUIRED"
+  },
+  "checks": {
+    "foreignProjectBlocked": true,
+    "readonlyWriteBlocked": true,
+    "pagination": true,
+    "foreignFlowBlocked": true
+  }
+}

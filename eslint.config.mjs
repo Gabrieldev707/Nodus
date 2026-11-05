@@ -9,6 +9,7 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/dist/**',
       '**/dist-electron/**',
+      'apps/desktop/mcp/**',
       '**/coverage/**',
       '**/.data/**',
       // Agent worktrees live under .claude/ and are separate checkouts.

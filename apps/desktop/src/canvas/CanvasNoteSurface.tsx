@@ -3,6 +3,7 @@ import { Check, Pencil, RefreshCw } from 'lucide-react'
 import { Button } from '../appearance/Button.js'
 import { useLocale } from '../i18n/i18n.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
+import { updateNoteDrafts } from '../navigation/note-drafts.js'
 import './canvas-content.css'
 import type { Note } from '@nodus/domain'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
@@ -12,7 +13,7 @@ export function CanvasNoteSurface({projectId,nodeId}:{projectId:string;nodeId:st
   const [conflict,setConflict]=useState<Note|null>(null),[reviewing,setReviewing]=useState(false)
   const conflictRef=useRef<Note|null>(null)
   const state=useRef({text:'',saved:'',version:null as number|null,loaded:false}),alive=useRef(true),pending=useRef<Promise<void>|null>(null)
-  const remember=useCallback(()=>{if(!state.current.loaded)return;const visual=continuity?.getVisual();if(visual)continuity?.change({noteDrafts:{...visual.noteDrafts,[nodeId]:{markdown:state.current.text,baseVersion:state.current.version}}})},[continuity,nodeId])
+  const remember=useCallback(()=>{if(!state.current.loaded)return;const visual=continuity?.getVisual();if(visual)continuity?.change({noteDrafts:updateNoteDrafts(visual.noteDrafts,nodeId,state.current.text,state.current.version,state.current.saved)})},[continuity,nodeId])
   const save=useCallback(async():Promise<void>=>{
     if(pending.current){await pending.current;return save()}
     if(!state.current.loaded||state.current.text===state.current.saved)return
