@@ -1,0 +1,2228 @@
+{
+  "date": "2026-11-04T23:38:56.414Z",
+  "revision": "9f579abbc992855240e47bf25f83f642e97a1f72",
+  "method": "Definition/code review plus disposable in-memory Core probes; not an Electron E2E, provider qualification or security certification.",
+  "code": [
+    {
+      "path": "packages/domain/src/library.ts",
+      "sha256": "56d50bd792541f3f921738f3e000e74ede644a3f77f753aa29f332b1b1df8a65"
+    },
+    {
+      "path": "packages/domain/src/flow-run.ts",
+      "sha256": "41c28d5af4960f3e822ae16a727a96415e6750da16de374067f5311f62bc4318"
+    },
+    {
+      "path": "packages/core/src/library-service.ts",
+      "sha256": "a1008e0e739aeee5daae05ed0d4b05849c28eb0b5cb4499e9a33beb8c0a64f6d"
+    },
+    {
+      "path": "packages/core/src/flow-run-service.ts",
+      "sha256": "c64faa0f38bf0b51b15cc019f7de1334ab808e9cc9f120668980342081155ffb"
+    },
+    {
+      "path": "apps/desktop/src/library/FlowRunBar.tsx",
+      "sha256": "e8bcc4618f25883e3cda53ae7260444e22b70db39d26e882b2ee42198a3e99e6"
+    }
+  ],
+  "summary": {
+    "activeCatalog": 27,
+    "applicationFlows": 22,
+    "creativePreparationFlows": 5,
+    "applicationFlowsWithAgentStep": 9
+  },
+  "catalog": [
+    {
+      "id": "market",
+      "name": "Market Research",
+      "category": "Research",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Define requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 207,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Gather references",
+          "recipeId": "research",
+          "primitive": "BROWSER",
+          "mode": "MANUAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "320e5fe13ae24ceac2547b6a72bd5b7186a1473bafb0509ca6ba6af284d42d55"
+        },
+        {
+          "title": "Discuss decisions",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Validate outcomes",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 250,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Validate outcomes",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "ux",
+      "name": "UX Research",
+      "category": "Design",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Define requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 203,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Gather references",
+          "recipeId": "research",
+          "primitive": "BROWSER",
+          "mode": "MANUAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "320e5fe13ae24ceac2547b6a72bd5b7186a1473bafb0509ca6ba6af284d42d55"
+        },
+        {
+          "title": "Discuss decisions",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Map architecture",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Validate outcomes",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 246,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Validate outcomes",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security Review",
+      "category": "Review",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Inspect existing files",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Map architecture",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Discuss decisions",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Define requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 258,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Validate outcomes",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 301,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Validate outcomes",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "name": "Codebase Onboarding",
+      "category": "Investigate",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Inspect existing files",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Discuss decisions",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Map architecture",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Define requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 211,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    },
+    {
+      "id": "refactor",
+      "name": "Refactor",
+      "category": "Build",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Inspect existing files",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Define requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 209,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Map architecture",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Implement explicitly",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Validate outcomes",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 252,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Validate outcomes",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "name": "API Development",
+      "category": "Build",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Define requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 204,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Map architecture",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Inspect existing files",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Implement explicitly",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Validate outcomes",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 247,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Validate outcomes",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "name": "Release Preparation",
+      "category": "Delivery",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Inspect existing files",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Define requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 208,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Validate outcomes",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 251,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Review evidence",
+          "recipeId": "review",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e4dc10a2f0771198b3e1383ea6cd0c9cf37f920e5c54045a9766dbda6062efef"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Validate outcomes",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        },
+        {
+          "title": "Review evidence",
+          "mode": "AUTO",
+          "primitive": "CONVERSATION"
+        }
+      ]
+    },
+    {
+      "id": "existing_system",
+      "name": "Existing System / Project Investigation",
+      "category": "Investigate",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Inspect existing files",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Discuss decisions",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Map architecture",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Define requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 216,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Implement explicitly",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Validate outcomes",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 259,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Validate outcomes",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "flow_product_discovery",
+      "name": "Idea → Product Discovery",
+      "category": "Product",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Idea",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 210,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Target audience",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 217,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Problem",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 213,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Collect market sources manually",
+          "recipeId": "research",
+          "primitive": "BROWSER",
+          "mode": "MANUAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "320e5fe13ae24ceac2547b6a72bd5b7186a1473bafb0509ca6ba6af284d42d55"
+        },
+        {
+          "title": "Competitors",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 217,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "User pain points",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 223,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Opportunities",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 218,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Requirements and features",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 233,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "MVP definition",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 221,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Next steps",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 220,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    },
+    {
+      "id": "flow_web_app",
+      "name": "Idea → Web App",
+      "category": "Build",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "App idea",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 249,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "App requirements",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 254,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Reference research with explicit Sources",
+          "recipeId": "research",
+          "primitive": "BROWSER",
+          "mode": "MANUAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "320e5fe13ae24ceac2547b6a72bd5b7186a1473bafb0509ca6ba6af284d42d55"
+        },
+        {
+          "title": "UX decisions",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "App architecture",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Implementation plan",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 252,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Implement with a Canvas agent",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Validate acceptance criteria",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 303,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Deployment readiness review",
+          "recipeId": "review",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e4dc10a2f0771198b3e1383ea6cd0c9cf37f920e5c54045a9766dbda6062efef"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Validate acceptance criteria",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        },
+        {
+          "title": "Deployment readiness review",
+          "mode": "AUTO",
+          "primitive": "CONVERSATION"
+        }
+      ]
+    },
+    {
+      "id": "flow_feature_delivery",
+      "name": "Feature Delivery",
+      "category": "Build",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Feature objective",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 247,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Project context",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Relevant files",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Feature implementation plan",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 244,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Prepare and review Handoff",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 247,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Approve then execute feature",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Feature validation",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 291,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Review feature Result",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 296,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Next iteration",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Feature validation",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        },
+        {
+          "title": "Review feature Result",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "flow_bug_fix",
+      "name": "Bug Fix",
+      "category": "Investigate",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Bug report",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 233,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Reproduction steps",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 240,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Evidence and logs",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Competing hypotheses",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Diagnosis",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 231,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Fix plan",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 237,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Approve and execute fix",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Regression test evidence",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 295,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Bug fix Result",
+          "recipeId": "review",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e4dc10a2f0771198b3e1383ea6cd0c9cf37f920e5c54045a9766dbda6062efef"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Regression test evidence",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        },
+        {
+          "title": "Bug fix Result",
+          "mode": "AUTO",
+          "primitive": "CONVERSATION"
+        }
+      ]
+    },
+    {
+      "id": "flow_ui_polish",
+      "name": "UI Polish",
+      "category": "Design",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Target surface",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 246,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Visual audit evidence",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Alignment corrections",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 255,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Spacing corrections",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 255,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Visual hierarchy",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 248,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Controls and interactions",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 253,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Themes and responsive validation",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 309,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Before and after review",
+          "recipeId": "review",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e4dc10a2f0771198b3e1383ea6cd0c9cf37f920e5c54045a9766dbda6062efef"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Themes and responsive validation",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        },
+        {
+          "title": "Before and after review",
+          "mode": "AUTO",
+          "primitive": "CONVERSATION"
+        }
+      ]
+    },
+    {
+      "id": "flow_deep_research",
+      "name": "Deep Research",
+      "category": "Research",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Research question",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 221,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Research plan",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 218,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Collect search results and Sources manually",
+          "recipeId": "research",
+          "primitive": "BROWSER",
+          "mode": "MANUAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "320e5fe13ae24ceac2547b6a72bd5b7186a1473bafb0509ca6ba6af284d42d55"
+        },
+        {
+          "title": "Traceable evidence",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 223,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Contradictions and gaps",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Research synthesis",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 220,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Evidence-based recommendation",
+          "recipeId": "review",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e4dc10a2f0771198b3e1383ea6cd0c9cf37f920e5c54045a9766dbda6062efef"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Evidence-based recommendation",
+          "mode": "AUTO",
+          "primitive": "CONVERSATION"
+        }
+      ]
+    },
+    {
+      "id": "flow_competitor_analysis",
+      "name": "Competitor Analysis Flow",
+      "category": "Research",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Market and product",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 224,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Identify competitors manually",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 243,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Collect competitor Sources",
+          "recipeId": "research",
+          "primitive": "BROWSER",
+          "mode": "MANUAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "320e5fe13ae24ceac2547b6a72bd5b7186a1473bafb0509ca6ba6af284d42d55"
+        },
+        {
+          "title": "Feature comparison",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 236,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Positioning",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 221,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Strengths and weaknesses",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 229,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Competitive opportunities",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 233,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Competitor recommendation",
+          "recipeId": "review",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e4dc10a2f0771198b3e1383ea6cd0c9cf37f920e5c54045a9766dbda6062efef"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Competitor recommendation",
+          "mode": "AUTO",
+          "primitive": "CONVERSATION"
+        }
+      ]
+    },
+    {
+      "id": "flow_conversation_execution",
+      "name": "Conversation → Handoff → Execution",
+      "category": "Build",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Conversation",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Select context explicitly",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Prepare Handoff",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 226,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Review Handoff",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Check permission before Run",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 241,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Choose executor and approve Run",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Inspect execution Result",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 283,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Continue Conversation",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": [
+        {
+          "title": "Inspect execution Result",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "flow_builder_guided_plan",
+      "name": "Start Builder → Guided Plan",
+      "category": "Product",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Builder goal",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 226,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Guided questions",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Builder context",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 226,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Optional Sources collected manually",
+          "recipeId": "research",
+          "primitive": "BROWSER",
+          "mode": "MANUAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "320e5fe13ae24ceac2547b6a72bd5b7186a1473bafb0509ca6ba6af284d42d55"
+        },
+        {
+          "title": "Choose Blueprint or flow",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 234,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Review Builder preview",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 233,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Apply explicitly in Start Builder",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 246,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Continue in Canvas",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    },
+    {
+      "id": "flow_project_intake",
+      "name": "Project Intake",
+      "category": "Investigate",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Open project goal",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 228,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Inspect project structure",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Identify stack from evidence",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 236,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Inspect key files",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Read existing documentation",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Risks and open questions",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        },
+        {
+          "title": "Initial project Notes",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 227,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Choose recommended Path",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 227,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Start project Conversation",
+          "recipeId": "discussion",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c217bad41275031f9ad46dd7f4b267e2f2baca7cd5006a45d9b2436f7ece5bcf"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    },
+    {
+      "id": "arch_layer_review",
+      "name": "Architecture Review — Layers and Dependencies",
+      "category": "Design",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Map modules and entry points",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Intended architecture and dependency rules",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 598,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "As-is dependency map",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Violations and coupling findings",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 445,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Quality attributes and trade-offs",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 341,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Decision record (ADR)",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 468,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Enforce rules with automated checks",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Verify checks fail on violations and pass after the fix",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 324,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 5,
+      "declarationOnlyReview": [
+        {
+          "title": "Violations and coupling findings",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        },
+        {
+          "title": "Verify checks fail on violations and pass after the fix",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "arch_decision",
+      "name": "Architecture Decision (ADR)",
+      "category": "Design",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Context and decision drivers",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 221,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Evidence in the code",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Options considered",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 187,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Option sketches",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Trade-off matrix",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 282,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Decision and consequences (ADR)",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 468,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Challenge the decision",
+          "recipeId": "review",
+          "primitive": "CONVERSATION",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e4dc10a2f0771198b3e1383ea6cd0c9cf37f920e5c54045a9766dbda6062efef"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 4,
+      "declarationOnlyReview": [
+        {
+          "title": "Challenge the decision",
+          "mode": "AUTO",
+          "primitive": "CONVERSATION"
+        }
+      ]
+    },
+    {
+      "id": "arch_new_system",
+      "name": "New System Architecture (C4)",
+      "category": "Design",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Goals, constraints and quality attributes",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 511,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "C4 level 1 — System context",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "C4 level 2 — Containers",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Key decisions (ADRs)",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 332,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Risks, failure modes and trust boundaries",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 276,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        },
+        {
+          "title": "Roadmap and first thin slice",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 176,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Architecture acceptance checklist",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 284,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 0,
+      "tailoredNoteTemplates": 5,
+      "declarationOnlyReview": [
+        {
+          "title": "Risks, failure modes and trust boundaries",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        },
+        {
+          "title": "Architecture acceptance checklist",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "arch_migration",
+      "name": "Incremental Migration (Strangler)",
+      "category": "Design",
+      "mediaPreparation": false,
+      "steps": [
+        {
+          "title": "Current system inventory",
+          "recipeId": "files",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c6c6d929a83a066b1b3af9b7da7569bd4b33bbc0f7600fda43e1361b130693ee"
+        },
+        {
+          "title": "Current vs target map",
+          "recipeId": "architecture",
+          "primitive": "DIAGRAM",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "c26e1b81efa3ad24f4d801cd7885eac883cf87b66a0289e2261550033cafbf38"
+        },
+        {
+          "title": "Seams and slices: what moves first",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 271,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Compatibility and rollback plan",
+          "recipeId": "requirements",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 253,
+          "guidanceSha256": "d1086913e5e05f1d3fe2a97e4834fecf25ad1d22dd098d3c526596409f525a15"
+        },
+        {
+          "title": "Move one slice",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Verify behavior parity",
+          "recipeId": "validation",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": true,
+          "initialNoteCharacters": 169,
+          "guidanceSha256": "3e0dbc9a68789c61f86455ac83420064adc88e8f8eed624315b7f87b4b3b4ad1"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 3,
+      "declarationOnlyReview": [
+        {
+          "title": "Verify behavior parity",
+          "mode": "AUTO",
+          "primitive": "NOTE"
+        }
+      ]
+    },
+    {
+      "id": "media_create_image",
+      "name": "Create image",
+      "category": "Creative",
+      "mediaPreparation": true,
+      "steps": [
+        {
+          "title": "Image brief",
+          "recipeId": "media_brief",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 362,
+          "guidanceSha256": "61026c09dc3973a7e91342c9fa8203a019b8b04b095e73bcb94a2cdb54e90af2"
+        },
+        {
+          "title": "Image references",
+          "recipeId": "media_references",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e965bc0c95196feedde526e536a4ea33b29214b573694b41216b62560f87582f"
+        },
+        {
+          "title": "Configure image generation",
+          "recipeId": "image_generation_setup",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 418,
+          "guidanceSha256": "52bfa84e19b221959fa60b047e7a3329f9d4e7cfa8b7a6b20568e137e4f2cfa1"
+        },
+        {
+          "title": "Prepare image prompt with an agent",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Inspect generated image",
+          "recipeId": "media_quality",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 458,
+          "guidanceSha256": "cffa64fc0824a47972238df62549622771cd148d865861d27ab485bec01b60e9"
+        },
+        {
+          "title": "Deliver reviewed image",
+          "recipeId": "media_delivery",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 399,
+          "guidanceSha256": "7dab036a0a643189e7afc6766a69c0ddc1472b45748e49140c1fe7f5b76a1817"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    },
+    {
+      "id": "media_edit_image",
+      "name": "Edit image",
+      "category": "Creative",
+      "mediaPreparation": true,
+      "steps": [
+        {
+          "title": "Image edit instructions",
+          "recipeId": "media_brief",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 372,
+          "guidanceSha256": "61026c09dc3973a7e91342c9fa8203a019b8b04b095e73bcb94a2cdb54e90af2"
+        },
+        {
+          "title": "Original image and edit region",
+          "recipeId": "media_references",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e965bc0c95196feedde526e536a4ea33b29214b573694b41216b62560f87582f"
+        },
+        {
+          "title": "Configure image editing",
+          "recipeId": "image_edit_setup",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 387,
+          "guidanceSha256": "38f0c92e1ebfac29991f7b20256b24352c9b7b63ef391949495e8308887ba573"
+        },
+        {
+          "title": "Prepare image edit with an agent",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Compare original and edited image",
+          "recipeId": "media_quality",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 469,
+          "guidanceSha256": "cffa64fc0824a47972238df62549622771cd148d865861d27ab485bec01b60e9"
+        },
+        {
+          "title": "Deliver image derivative",
+          "recipeId": "media_delivery",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 405,
+          "guidanceSha256": "7dab036a0a643189e7afc6766a69c0ddc1472b45748e49140c1fe7f5b76a1817"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    },
+    {
+      "id": "media_edit_photo",
+      "name": "Edit photo",
+      "category": "Creative",
+      "mediaPreparation": true,
+      "steps": [
+        {
+          "title": "Photo retouch brief",
+          "recipeId": "media_brief",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 369,
+          "guidanceSha256": "61026c09dc3973a7e91342c9fa8203a019b8b04b095e73bcb94a2cdb54e90af2"
+        },
+        {
+          "title": "Original photo and references",
+          "recipeId": "media_references",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e965bc0c95196feedde526e536a4ea33b29214b573694b41216b62560f87582f"
+        },
+        {
+          "title": "Configure photo editing",
+          "recipeId": "image_edit_setup",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 385,
+          "guidanceSha256": "38f0c92e1ebfac29991f7b20256b24352c9b7b63ef391949495e8308887ba573"
+        },
+        {
+          "title": "Prepare photo retouch with an agent",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Review photo before and after",
+          "recipeId": "media_quality",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 465,
+          "guidanceSha256": "cffa64fc0824a47972238df62549622771cd148d865861d27ab485bec01b60e9"
+        },
+        {
+          "title": "Deliver photo derivative",
+          "recipeId": "media_delivery",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 403,
+          "guidanceSha256": "7dab036a0a643189e7afc6766a69c0ddc1472b45748e49140c1fe7f5b76a1817"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    },
+    {
+      "id": "media_create_video",
+      "name": "Create video",
+      "category": "Creative",
+      "mediaPreparation": true,
+      "steps": [
+        {
+          "title": "Video brief",
+          "recipeId": "media_brief",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 361,
+          "guidanceSha256": "61026c09dc3973a7e91342c9fa8203a019b8b04b095e73bcb94a2cdb54e90af2"
+        },
+        {
+          "title": "Video references and source assets",
+          "recipeId": "media_references",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e965bc0c95196feedde526e536a4ea33b29214b573694b41216b62560f87582f"
+        },
+        {
+          "title": "Prepare script and storyboard with an agent",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Configure video generation",
+          "recipeId": "video_generation_setup",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 372,
+          "guidanceSha256": "a7eb498e42640fcb0a635d496ad38aa7a81f062de90db83f14835c1db88b8516"
+        },
+        {
+          "title": "Inspect rendered video and audio",
+          "recipeId": "media_quality",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 470,
+          "guidanceSha256": "cffa64fc0824a47972238df62549622771cd148d865861d27ab485bec01b60e9"
+        },
+        {
+          "title": "Deliver reviewed video",
+          "recipeId": "media_delivery",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 398,
+          "guidanceSha256": "7dab036a0a643189e7afc6766a69c0ddc1472b45748e49140c1fe7f5b76a1817"
+        }
+      ],
+      "explicitAgentSteps": 1,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    },
+    {
+      "id": "media_campaign",
+      "name": "Create campaign",
+      "category": "Creative",
+      "mediaPreparation": true,
+      "steps": [
+        {
+          "title": "Campaign audience and objective",
+          "recipeId": "media_brief",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 370,
+          "guidanceSha256": "61026c09dc3973a7e91342c9fa8203a019b8b04b095e73bcb94a2cdb54e90af2"
+        },
+        {
+          "title": "Brand assets and references",
+          "recipeId": "media_references",
+          "primitive": "FILES",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "e965bc0c95196feedde526e536a4ea33b29214b573694b41216b62560f87582f"
+        },
+        {
+          "title": "Prepare campaign concept and copy with an agent",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Configure campaign images",
+          "recipeId": "image_generation_setup",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 416,
+          "guidanceSha256": "52bfa84e19b221959fa60b047e7a3329f9d4e7cfa8b7a6b20568e137e4f2cfa1"
+        },
+        {
+          "title": "Prepare campaign storyboard with an agent",
+          "recipeId": "execution",
+          "primitive": "TERMINAL",
+          "mode": "APPROVAL",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 0,
+          "guidanceSha256": "12a5080d52b355523086540ccee548268d4afc6b681640dd52e8fac7e1604702"
+        },
+        {
+          "title": "Configure campaign video",
+          "recipeId": "video_generation_setup",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 369,
+          "guidanceSha256": "a7eb498e42640fcb0a635d496ad38aa7a81f062de90db83f14835c1db88b8516"
+        },
+        {
+          "title": "Review campaign assets and claims",
+          "recipeId": "media_quality",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 474,
+          "guidanceSha256": "cffa64fc0824a47972238df62549622771cd148d865861d27ab485bec01b60e9"
+        },
+        {
+          "title": "Deliver campaign package",
+          "recipeId": "media_delivery",
+          "primitive": "NOTE",
+          "mode": "AUTO",
+          "tailoredTemplate": false,
+          "initialNoteCharacters": 400,
+          "guidanceSha256": "7dab036a0a643189e7afc6766a69c0ddc1472b45748e49140c1fe7f5b76a1817"
+        }
+      ],
+      "explicitAgentSteps": 2,
+      "tailoredNoteTemplates": 0,
+      "declarationOnlyReview": []
+    }
+  ],
+  "declarationBoundary": {
+    "actions": [
+      {
+        "title": "App idea",
+        "action": "KEEP_EXISTING_TEMPLATE"
+      },
+      {
+        "title": "App requirements",
+        "action": "KEEP_EXISTING_TEMPLATE"
+      },
+      {
+        "title": "Reference research with explicit Sources",
+        "action": "EXPLICIT_SKIP"
+      },
+      {
+        "title": "UX decisions",
+        "action": "EXPLICIT_SKIP"
+      },
+      {
+        "title": "App architecture",
+        "action": "EXPLICIT_SKIP"
+      },
+      {
+        "title": "Implementation plan",
+        "action": "KEEP_EXISTING_TEMPLATE"
+      },
+      {
+        "title": "Implement with a Canvas agent",
+        "action": "DECLARED_AGENT_OUTPUT_WITHOUT_EXECUTOR"
+      },
+      {
+        "title": "Validate acceptance criteria",
+        "action": "KEEP_EXISTING_TEMPLATE"
+      },
+      {
+        "title": "Deployment readiness review",
+        "action": "EXPLICIT_SKIP"
+      }
+    ],
+    "final": [
+      {
+        "title": "App idea",
+        "status": "DONE"
+      },
+      {
+        "title": "App requirements",
+        "status": "DONE"
+      },
+      {
+        "title": "Reference research with explicit Sources",
+        "status": "SKIPPED"
+      },
+      {
+        "title": "UX decisions",
+        "status": "SKIPPED"
+      },
+      {
+        "title": "App architecture",
+        "status": "SKIPPED"
+      },
+      {
+        "title": "Implementation plan",
+        "status": "DONE"
+      },
+      {
+        "title": "Implement with a Canvas agent",
+        "status": "DONE"
+      },
+      {
+        "title": "Validate acceptance criteria",
+        "status": "DONE"
+      },
+      {
+        "title": "Deployment readiness review",
+        "status": "SKIPPED"
+      }
+    ],
+    "settled": true,
+    "runsCreated": 0,
+    "meaning": "The workflow accepts explicit user declarations/skips. This is not verified software delivery; the current UI does disclose skipped steps."
+  },
+  "staleness": {
+    "selectedPath": "fixture.ts",
+    "fileShaBefore": "ff5e8f73d0f570bfdba711415a9342b92529ad3c72bdd88c313c2b2e8d1fb870",
+    "fileShaAfter": "ceae280465b849d8c25c4337574884e59cf5ba28a1679ef019fb603176378307",
+    "beforeStale": false,
+    "afterFileEdit": false,
+    "afterNoteEdit": true,
+    "fileListOutput": "Selected files:\n- fixture.ts",
+    "runsCreated": 0
+  },
+  "truncation": {
+    "fullCharacters": 36726,
+    "uiInstructionCharacters": 32000,
+    "fullHasClosingBoundary": true,
+    "uiHasClosingBoundary": false,
+    "note": "UI cap reproduced from FlowRunBar.tsx; no model invocation. This proves incomplete serialization, not a demonstrated prompt-injection exploit."
+  },
+  "reusableTemplates": {
+    "originalTemplates": 4,
+    "savedTemplates": 0,
+    "privateContentExcludedByDesign": true,
+    "meaning": "Saving a Path preserves composition but omits its originating editorial templates. Duplicating a definition is a separate path and retains its definition fields."
+  },
+  "externalProviderCalls": 0,
+  "liveTerminals": 0
+}
