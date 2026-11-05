@@ -1,0 +1,51 @@
+{
+  "recordedAt": "2026-11-05T04:31:19.724Z",
+  "model": "anthropic/claude-haiku-5.5",
+  "gate": "All 10 cases must pass strict schema, active catalog, intent, no premature mutation and explicit Apply checks; ambiguous intent requires questions. Any failure keeps the Haiku switch closed.",
+  "totalCalls": 1,
+  "passed": 1,
+  "total": 1,
+  "results": [
+    {
+      "id": "build",
+      "expected": [
+        "flow_web_app"
+      ],
+      "pass": true,
+      "payloadSha256": "c9cbbc428e7a1e72bc575eba86fac8f28f6463ada3f9ccd2a1a7d087be090b55",
+      "proposal": {
+        "blueprintId": "flow_web_app",
+        "blueprintVersion": 2,
+        "explanation": "O fluxo mais adequado é o 'Idea → Web App' (versão 2). Ele organiza a construção de uma aplicação web do zero com requisitos explícitos, referências, UX, arquitetura, execução, validação e revisão, o que se encaixa na primeira fatia funcional de uma agenda de serviços com login e reservas privadas. Como o escopo já foi definido, o fluxo serve para planejar essa fatia de ponta a ponta: autenticação, criação e consulta de reservas com isolamento por usuário, e um fluxo completo de uso. A implantação continua sendo um passo manual, e a escolha do fluxo não garante segurança nem correção do código; a parte de autenticação e privacidade de dados deverá ser validada depois, possivelmente com apoio do fluxo de revisão de segurança. Nenhuma pesquisa, teste ou inspeção de código foi feita nesta etapa.",
+        "questions": [
+          "Qual stack você prefere para a aplicação (por exemplo, framework front-end, back-end e banco de dados), ou devo sugerir uma opção?",
+          "Como o login deve funcionar: e-mail e senha, login social ou link mágico?",
+          "Quais são os tipos de serviço e os dados mínimos de uma reserva (data, horário, duração, profissional, cliente)?",
+          "Haverá perfis distintos, como administrador, prestador de serviço e cliente, ou apenas usuários comuns com reservas próprias?",
+          "Existe alguma regra de disponibilidade (horários de funcionamento, conflitos, cancelamento ou antecedência mínima) que precise entrar nesta primeira fatia?",
+          "Onde pretende hospedar a aplicação e há restrições de idioma, fuso horário ou acessibilidade além do português (pt-BR)?"
+        ]
+      },
+      "noPrematureMutation": true,
+      "activeCatalog": true,
+      "intentCorrect": true,
+      "questionsPresent": true,
+      "draftDidNotMutate": true,
+      "applyValid": true,
+      "durationMs": 6157,
+      "response": {
+        "http": 200,
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Google",
+        "finishReason": "stop",
+        "usage": {
+          "promptTokens": 4979,
+          "completionTokens": 637,
+          "totalTokens": 5616,
+          "cost": 0.0008164
+        },
+        "content": "{\"blueprintId\":\"flow_web_app\",\"blueprintVersion\":2,\"explanation\":\"O fluxo mais adequado é o 'Idea → Web App' (versão 2). Ele organiza a construção de uma aplicação web do zero com requisitos explícitos, referências, UX, arquitetura, execução, validação e revisão, o que se encaixa na primeira fatia funcional de uma agenda de serviços com login e reservas privadas. Como o escopo já foi definido, o fluxo serve para planejar essa fatia de ponta a ponta: autenticação, criação e consulta de reservas com isolamento por usuário, e um fluxo completo de uso. A implantação continua sendo um passo manual, e a escolha do fluxo não garante segurança nem correção do código; a parte de autenticação e privacidade de dados deverá ser validada depois, possivelmente com apoio do fluxo de revisão de segurança. Nenhuma pesquisa, teste ou inspeção de código foi feita nesta etapa.\",\"questions\":[\"Qual stack você prefere para a aplicação (por exemplo, framework front-end, back-end e banco de dados), ou devo sugerir uma opção?\",\"Como o login deve funcionar: e-mail e senha, login social ou link mágico?\",\"Quais são os tipos de serviço e os dados mínimos de uma reserva (data, horário, duração, profissional, cliente)?\",\"Haverá perfis distintos, como administrador, prestador de serviço e cliente, ou apenas usuários comuns com reservas próprias?\",\"Existe alguma regra de disponibilidade (horários de funcionamento, conflitos, cancelamento ou antecedência mínima) que precise entrar nesta primeira fatia?\",\"Onde pretende hospedar a aplicação e há restrições de idioma, fuso horário ou acessibilidade além do português (pt-BR)?\"]}"
+      }
+    }
+  ]
+}

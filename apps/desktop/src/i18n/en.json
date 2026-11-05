@@ -862,11 +862,11 @@
   "ui.builder_connection_unavailable_e8a560": "Builder connection unavailable",
   "ui.connection_could_not_be_updated_check_the_credential_format__bb2d72": "Connection could not be updated. Check the credential format and OS-protected storage.",
   "ui.optional_builder_assistance_c3d99a": "Optional Builder assistance",
-  "ui.guided_builder_remains_the_default_only_the_listed_free_open_783072": "Guided Builder remains the default. Only the listed free OpenRouter models are supported; each request requires a separate payload review and Allow once.",
+  "ui.guided_builder_remains_the_default_only_the_listed_free_open_783072": "Guided Builder remains the default. Choose a listed free model or Claude Haiku with reviewed price ceilings. Each request requires a separate payload review and Allow once.",
   "ui.builder_model_provider_e7ed9a": "Builder model provider",
   "ui.none_guided_setup_3e8ade": "None · guided setup",
-  "ui.openrouter_free_models_only_37f079": "OpenRouter · free models only",
-  "ui.builder_free_model_c35ce6": "Builder free model",
+  "ui.openrouter_free_models_only_37f079": "OpenRouter",
+  "ui.builder_free_model_c35ce6": "Builder model",
   "ui.openrouter_credential_bd9bcc": "OpenRouter credential",
   "ui.openrouter_api_key_89616b": "OpenRouter API key",
   "ui.save_protected_credential_5df950": "Save protected credential",
@@ -880,7 +880,7 @@
   "ui.assistance_unavailable_d6deee": "Assistance unavailable",
   "ui.optional_remote_builder_assistance_7c2849": "Optional remote Builder assistance",
   "ui.optional_assistance_value_5a5eec": "Optional assistance · {value0}",
-  "ui.optional_assistance_configure_a_protected_free_model_connect_1309f2": "Optional assistance: configure a protected free-model connection in Connections.",
+  "ui.optional_assistance_configure_a_protected_free_model_connect_1309f2": "Optional assistance: configure a supported model and protected credential in Connections.",
   "ui.waiting_for_assistance_f92f30": "Waiting for assistance...",
   "ui.review_remote_assistance_request_edcde9": "Review remote assistance request",
   "ui.authorize_builder_assistance_2235a0": "Authorize Builder assistance",
@@ -2332,5 +2332,8 @@
   "flow.nextReviews": "Suggested next reviews",
   "flow.suggestSecurity": "The goal mentions access or sensitive data. Review the trust boundaries.",
   "flow.suggestDesign": "The execution changed interface files. Compare states, sizes and keyboard behavior.",
-  "flow.suggestRelease": "Execution completed. Review delivery evidence and remaining checks."
+  "flow.suggestRelease": "Execution completed. Review delivery evidence and remaining checks.",
+  "builder.paidPricing": "Paid model. Maximum rates per 1M tokens: US$ {prompt} input / US$ {completion} output. Conservative estimate for this request: US$ {estimate}. Final cost is reported by the provider.",
+  "builder.freePricing": "Free model. The request is blocked if the catalog no longer reports zero cost.",
+  "builder.haikuLabel": "Claude Haiku 5.5 · paid"
 }

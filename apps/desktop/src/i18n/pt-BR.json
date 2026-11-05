@@ -862,11 +862,11 @@
   "ui.builder_connection_unavailable_e8a560": "Conexão do Builder indisponível",
   "ui.connection_could_not_be_updated_check_the_credential_format__bb2d72": "Não foi possível atualizar a conexão. Verifique o formato da credencial e o armazenamento protegido pelo sistema.",
   "ui.optional_builder_assistance_c3d99a": "Assistência opcional do Builder",
-  "ui.guided_builder_remains_the_default_only_the_listed_free_open_783072": "O Builder guiado continua como padrão. Somente os modelos gratuitos listados do OpenRouter são compatíveis; cada solicitação exige revisão separada do conteúdo e Permitir uma vez.",
+  "ui.guided_builder_remains_the_default_only_the_listed_free_open_783072": "O Builder guiado continua como padrão. Escolha um modelo gratuito listado ou Claude Haiku com teto de tarifa revisado. Cada solicitação exige revisão do conteúdo e Permitir uma vez.",
   "ui.builder_model_provider_e7ed9a": "Provedor de modelo do Builder",
   "ui.none_guided_setup_3e8ade": "Nenhum · configuração guiada",
-  "ui.openrouter_free_models_only_37f079": "OpenRouter · somente modelos gratuitos",
-  "ui.builder_free_model_c35ce6": "Modelo gratuito do Builder",
+  "ui.openrouter_free_models_only_37f079": "OpenRouter",
+  "ui.builder_free_model_c35ce6": "Modelo do Builder",
   "ui.openrouter_credential_bd9bcc": "Credencial do OpenRouter",
   "ui.openrouter_api_key_89616b": "Chave de API do OpenRouter",
   "ui.save_protected_credential_5df950": "Salvar credencial protegida",
@@ -880,7 +880,7 @@
   "ui.assistance_unavailable_d6deee": "Assistência indisponível",
   "ui.optional_remote_builder_assistance_7c2849": "Assistência remota opcional do Builder",
   "ui.optional_assistance_value_5a5eec": "Assistência opcional · {value0}",
-  "ui.optional_assistance_configure_a_protected_free_model_connect_1309f2": "Assistência opcional: configure uma conexão protegida com modelo gratuito em Conexões.",
+  "ui.optional_assistance_configure_a_protected_free_model_connect_1309f2": "Assistência opcional: configure um modelo compatível e uma credencial protegida em Conexões.",
   "ui.waiting_for_assistance_f92f30": "Aguardando assistência...",
   "ui.review_remote_assistance_request_edcde9": "Revisar solicitação de assistência remota",
   "ui.authorize_builder_assistance_2235a0": "Autorizar assistência do Builder",
@@ -2332,5 +2332,8 @@
   "flow.nextReviews": "Próximas revisões sugeridas",
   "flow.suggestSecurity": "O objetivo menciona acesso ou dados sensíveis. Revise as fronteiras de confiança.",
   "flow.suggestDesign": "A execução alterou arquivos de interface. Compare estados, tamanhos e uso pelo teclado.",
-  "flow.suggestRelease": "A execução terminou. Revise as evidências da entrega e as verificações pendentes."
+  "flow.suggestRelease": "A execução terminou. Revise as evidências da entrega e as verificações pendentes.",
+  "builder.paidPricing": "Modelo pago. Tarifas máximas por 1M tokens: US$ {prompt} de entrada / US$ {completion} de saída. Estimativa conservadora desta chamada: US$ {estimate}. O custo final é informado pelo provedor.",
+  "builder.freePricing": "Modelo gratuito. A chamada é bloqueada se o catálogo deixar de informar custo zero.",
+  "builder.haikuLabel": "Claude Haiku 5.5 · pago"
 }

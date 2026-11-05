@@ -282,3 +282,13 @@ Congelados por decisão sua (só retomar quando quiser):
 - [x] Verificar no Electron a aplicação v2, prévia somente leitura e cancelamento/Enter sem dispatch; corrigir e repetir medição da barra em 1440/960/700 px.
 - [ ] Após configuração da API, qualificar autenticação, resposta real, qualidade e consumo; testes de ciclo nesta revisão usaram CLI sintética.
 - Pesquisa: `docs/product/engineering-workflows-research-2026-11-04.md`. Auditoria original: `docs/product/engineering-flow-review-2026-11-04.md`. Correções e limites: `docs/product/engineering-flow-fixes-2026-11-05.md`. Evidências novas separadas em `docs/evidence/engineering-flow-fixes-2026-11-05/`.
+
+
+## OpenRouter e validação do Builder — 05/11/2026
+
+- [x] Validar seleção de fluxos com API real: Nemotron 3.5 Super VL gratuito passou nos 10 casos sintéticos previamente definidos; explicações, perguntas, contrato e aplicação explícita registrados.
+- [x] Corrigir orçamento de raciocínio, catálogo enviado divergente da interface e geração com JSON Schema estrito; preservar rejeição de respostas inválidas.
+- [x] Verificar proposta remota e aplicação pelo Electron; chave no armazenamento protegido do perfil de teste, sem segredo nas evidências.
+- [x] Após o critério Nemotron, habilitar/selecionar Claude Haiku 5.5 com revisão de tarifa por chamada e validar uma resposta real (US$ 0,0008164 informados pelo provedor).
+- [ ] Qualificar engenharia executada sobre código real e a bateria completa de qualidade do Haiku; a validação acima cobre o Builder e um smoke do Haiku.
+- Relatório: `docs/product/nemotron-builder-validation-2026-11-05.md`. Respostas, falhas preservadas, critérios e capturas: `docs/evidence/nemotron-builder-2026-11-05/`.
