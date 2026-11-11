@@ -49,6 +49,7 @@ export function LibraryView({ projectId, onUse, onCanvas }: { projectId: string 
 
 /** The goal a flow is usually run for, so the Builder does not default a bug fix to 'Build'. */
 export function goalFor(blueprintId: string): BuilderAnswers['goal'] {
+  if (blueprintId === 'arch_new_system') return 'BUILD'
   if (/bug|existing|intake/u.test(blueprintId)) return 'INVESTIGATE'
   if (/arch_|security|refactor|release|review/u.test(blueprintId)) return 'REVIEW'
   if (/research|market|competitor|discovery|ux/u.test(blueprintId)) return 'DISCOVER'

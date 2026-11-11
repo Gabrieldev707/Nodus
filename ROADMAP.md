@@ -252,6 +252,7 @@ Congelados por decisão sua (só retomar quando quiser):
 ## P8 — Visual, idioma e acessibilidade
 
 - [ ] UX01–UX07 da revisão de usabilidade de 05/11: alinhar intenção/objetivo da Home, esclarecer primeira entrega e próxima ação, reduzir termos iniciais, orientar configuração por tarefa, modo guiado e visão de continuidade do projeto. Diagnóstico e prioridades em `docs/product/usability-review-2026-11-05.md`; percurso local no Electron com projeto fictício, sem modelo ou execução. Não substitui teste com usuários novos.
+  - 10/11: UX01 corrigido; ação do terceiro cartão explicitada como planejamento de arquitetura; rótulo de atualização de progresso e seleção inicial da revisão corrigidos (parte de UX03). Validado no Electron com três cartões, recarregamento e 960 px; 15 testes direcionados, lint, tipos e build aprovados. Detalhes e limites em `docs/product/usability-fixes-2026-11-10.md`. Primeira entrega guiada e o restante de UX02–UX07 continuam pendentes.
 - [ ] Polimento visual final (plano de 220 capturas)
 - [ ] Revisão final de textos EN/PT-BR com screenshots de todos os estados
 - [ ] Regressão dos modais e estados restantes

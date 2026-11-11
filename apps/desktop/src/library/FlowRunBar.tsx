@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { AlertTriangle, Check, ChevronDown, ChevronUp, CircleDashed, CirclePause, Loader2, Play, RotateCcw, SkipForward, UserRound } from 'lucide-react'
+import { AlertTriangle, Check, ChevronDown, ChevronUp, CircleDashed, CirclePause, Loader2, Play, RefreshCw, RotateCcw, SkipForward, UserRound } from 'lucide-react'
 import { FlowEngineeringReview } from './FlowEngineeringReview.js'
 import { Button } from '../appearance/Button.js'
 import { getLocale, productLabel, t, useLocale } from '../i18n/i18n.js'
@@ -127,6 +127,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
   const steps = state.steps, done = steps.filter(step => step.status === 'DONE' || step.status === 'SKIPPED').length
   const structuredActive = steps.some(step => step.execution && ['STARTING', 'RUNNING'].includes(step.execution.status))
   const next = steps.find(step => step.status === 'RUNNING' || step.status === 'WAITING_APPROVAL' || step.status === 'NEEDS_INPUT')
+  const reviewStep = steps.find(step => step.nodeId === selectedId) ?? next ?? steps.find(step => step.status === 'PENDING') ?? steps.at(-1) ?? null
   const configured = (step: Step) => {
     const data = editor.store.getState().nodes.find(node => node.id === step.nodeId)?.data
     return Boolean(data && 'configuration' in data && typeof data.configuration['agentSessionId'] === 'string')
@@ -163,7 +164,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
   return createPortal(<section className="flow-run flow-run--docked" style={{ left, width: `min(460px, calc(100vw - ${left + 24}px))` }} data-collapsed={collapsed} aria-label={t('flow.title')}>
     <header>
       <strong>{t('flow.progress', { done, total: steps.length })}</strong>
-      <Button variant="primary" type="button" disabled={pending || structuredActive} onClick={() => void act(() => library.flowRun(projectId, pathId))}><Play size={14} aria-hidden="true" />{state.startedAt ? t('flow.runAgain') : t('flow.run')}</Button>
+      <Button variant="primary" type="button" disabled={pending || structuredActive} onClick={() => void act(() => library.flowRun(projectId, pathId))}>{state.startedAt ? <RefreshCw size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}{state.startedAt ? t('flow.refresh') : t('flow.run')}</Button>
       {state.startedAt && !collapsed ? <Button variant="ghost" type="button" disabled={pending || structuredActive} onClick={() => void act(() => library.flowReset(projectId, pathId))}><RotateCcw size={14} aria-hidden="true" />{t('flow.reset')}</Button> : null}
       <Button variant="icon" type="button" aria-expanded={!collapsed} aria-label={collapsed ? t('flow.expand') : t('flow.collapse')} onClick={() => setCollapsed(value => !value)}>{collapsed ? <ChevronUp size={15} /> : <ChevronDown size={15} />}</Button>
     </header>
@@ -196,7 +197,7 @@ export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: s
       </div>
     </div> : state.startedAt && done === steps.length ? <p className="flow-run__done" role="status">{t('flow.finished')}</p> : null}
     {state.recommendations.length ? <details className="flow-run__engineering"><summary>{t('flow.nextReviews')}</summary>{state.recommendations.map(item => <div key={item.blueprintId}><p>{t(item.reason === 'SENSITIVE_GOAL' ? 'flow.suggestSecurity' : item.reason === 'INTERFACE_CHANGED' ? 'flow.suggestDesign' : 'flow.suggestRelease')}</p><Button variant="secondary" type="button" onClick={() => window.dispatchEvent(new CustomEvent('nodus:start-builder', { detail: { blueprintId: item.blueprintId } }))}>{stepTitle(builtInBlueprints.find(blueprint => blueprint.id === item.blueprintId)?.name ?? item.blueprintId)}</Button></div>)}</details> : null}
-    <FlowEngineeringReview key={`${projectId}:${pathId}`} projectId={projectId} pathId={pathId} step={steps.find(step => step.nodeId === selectedId) ?? next ?? steps.at(-1) ?? null} canImplement={configured} onRefresh={() => { void library.flowState(projectId, pathId).then(setState).catch(() => undefined) }} />
+    <FlowEngineeringReview key={`${projectId}:${pathId}`} projectId={projectId} pathId={pathId} step={reviewStep} canImplement={configured} onRefresh={() => { void library.flowState(projectId, pathId).then(setState).catch(() => undefined) }} />
     </>}
     {notice ? <p role="status" className="flow-run__notice">{notice}</p> : null}
     {error ? <p role="alert">{error}</p> : null}
