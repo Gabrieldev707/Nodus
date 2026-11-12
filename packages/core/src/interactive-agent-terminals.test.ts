@@ -15,6 +15,13 @@ function fixture() {
 }
 it('launches only after authorization, deduplicates repeated starts and reattaches to the same live PTY',async()=>{const f=fixture(),first=f.service.start('project','agent'),second=f.service.start('project','agent');expect(first).toBe(second);await Promise.resolve();expect(f.spawn).not.toHaveBeenCalled();f.allow();const id=await first;expect(await f.service.start('project','agent')).toBe(id);expect(f.spawn).toHaveBeenCalledTimes(1);expect(f.spawn).toHaveBeenCalledWith(expect.objectContaining({projectId:'project',cwd:'workspace',nodeId:null}),{file:'codex.exe',args:['--sandbox','read-only']})})
 it('rejects foreign project and session access without dispatch',()=>{const f=fixture();expect(()=>f.service.snapshot('foreign','agent')).toThrow('scope');expect(()=>f.service.start('project','foreign')).toThrow('scope');expect(f.spawn).not.toHaveBeenCalled()})
+it('does not join a launch started with a different approval nonce', async () => {
+  const f = fixture(), first = f.service.start('project', 'agent', 'first')
+  await expect(f.service.start('project', 'agent', 'second')).rejects.toThrow('another approval')
+  expect(f.spawn).not.toHaveBeenCalled()
+  f.allow(); await first
+  expect(f.spawn).toHaveBeenCalledOnce()
+})
 it('a denied or cancelled request cannot dispatch a process',async()=>{const f=fixture(),result=f.service.start('project','agent');const rejected=expect(result).rejects.toThrow('cancelled');await f.service.cancel('project','agent');await rejected;expect(f.spawn).not.toHaveBeenCalled();expect(f.service.snapshot('project','agent').starting).toBe(false)})
 it('rechecks scope and running state after waiting for authorization',async()=>{const f=fixture(),result=f.service.start('project','agent');f.change({activeRunId:'another-run'});f.allow();await expect(result).rejects.toThrow('settings changed');expect(f.spawn).not.toHaveBeenCalled()})
 it('does not dispatch if a launch was cancelled during executable resolution',async()=>{const f=fixture();let release!:()=>void;f.launch.mockImplementation(async()=>{await new Promise<void>(r=>{release=r});return{file:'codex.exe',args:[]}});const result=f.service.start('project','agent');f.allow();await expect.poll(()=>Boolean(release)).toBe(true);await f.service.cancel('project','agent');release();await expect(result).rejects.toThrow('cancelled');expect(f.spawn).not.toHaveBeenCalled()})

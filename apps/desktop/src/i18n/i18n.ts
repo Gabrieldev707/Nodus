@@ -1,3 +1,4 @@
+import { architectureLabelsPtBR } from './architecture-labels.js'
 import { useSyncExternalStore } from 'react'
 import en from './en.json'
 import ptBR from './pt-BR.json'
@@ -62,7 +63,7 @@ export function formatMessage(key: MessageKey, parameters: Parameters = {}, loca
 }
 export const t = formatMessage
 const keysByEnglish = new Map(Object.entries(en).map(([key, value]) => [value, key as MessageKey]))
-const canvasFlowLabels:Readonly<Record<string,string>>={"Implement with a Canvas agent":"Implementar com um agente no Canvas","Choose Codex or Claude Code and an execution profile inside this Canvas block. Select context, review the task and permissions, then start deliberately. Connections never trigger execution.":"Escolha Codex ou Claude Code e um perfil neste bloco do Canvas. Selecione o contexto, revise a tarefa e as permissões e inicie quando estiver pronto. As conexões não iniciam execução."}
+const canvasFlowLabels:Readonly<Record<string,string>>={...architectureLabelsPtBR,"Implement with a Canvas agent":"Implementar com um agente no Canvas","Choose Codex or Claude Code and an execution profile inside this Canvas block. Select context, review the task and permissions, then start deliberately. Connections never trigger execution.":"Escolha Codex ou Claude Code e um perfil neste bloco do Canvas. Selecione o contexto, revise a tarefa e as permissões e inicie quando estiver pronto. As conexões não iniciam execução."}
 
 /** For known product labels only; never apply to user content or identifiers. */
 export function productLabel(english: string | null): string {
@@ -86,3 +87,6 @@ if (typeof window !== 'undefined') {
   window.addEventListener('storage', event => { if (!nativeLocale() && (event.key === LOCALE_STORAGE_KEY || event.key === null)) { preference = readLocalePreference(storage()); persistenceError = false; changed() } })
   changed()
 }
+
+/** Notification bodies are built from parts joined by " · " (project name, short English phrases); translate each known part. */
+export function notificationText(text: string): string { return text.split(' · ').map(part => productLabel(part)).join(' · ') }

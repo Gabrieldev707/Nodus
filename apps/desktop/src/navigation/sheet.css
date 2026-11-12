@@ -1,0 +1,90 @@
+/* One sheet style for every NavigationDialog and Appearance (DESIGN.md, macOS sheets adapted for Windows).
+   Selectors carry the element type so they win over the older .navigation-dialog layers loaded later. */
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet {
+  --sheet-top: calc(var(--chrome-height, 28px) + 8px);
+  --sheet-pad: 20px;
+  display: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - var(--sheet-top) - 24px);
+  margin: 0 auto auto;
+  inset: var(--sheet-top) 0 auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 70%, transparent);
+  border-radius: 12px;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 22%), 0 22px 56px rgb(0 0 0 / 30%), 0 2px 8px rgb(0 0 0 / 12%);
+  font-size: 13px;
+  animation: sheet-in 180ms var(--motion-ease, ease-out);
+}
+dialog:is(.navigation-dialog, .appearance-dialog).sheet[open], aside:is(.navigation-dialog, .appearance-dialog).sheet { display: flex; }
+dialog:is(.navigation-dialog, .appearance-dialog).sheet[data-size="S"] { width: min(400px, calc(100vw - 32px)); }
+dialog:is(.navigation-dialog, .appearance-dialog).sheet[data-size="L"] { width: min(640px, calc(100vw - 32px)); }
+dialog:is(.navigation-dialog, .appearance-dialog).sheet[data-family="environment"], dialog:is(.navigation-dialog, .appearance-dialog).sheet:has(.environment-tabs) { width: min(960px, calc(100vw - 32px)); min-height: 0; }
+dialog:is(.navigation-dialog, .appearance-dialog).sheet::backdrop { background: rgb(0 0 0 / 18%); }
+
+/* Header: compact title row; no divider so the sheet reads as one surface. */
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__header {
+  position: static; display: flex; align-items: center; gap: 8px; flex: none;
+  margin: 0; padding: 14px 12px 6px var(--sheet-pad); border: 0; background: transparent;
+}
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__header h2 {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; margin: 0;
+  font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere;
+}
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__header h2 > svg { width: 16px; height: 16px; flex: none; color: var(--text-secondary); }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__header button.ui-button { min-width: 28px; min-height: 28px; width: 28px; height: 28px; padding: 0; border-color: transparent; background: transparent; color: var(--text-secondary); border-radius: 7px; }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__header button.ui-button:hover { background: var(--hover); color: var(--text); }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__header button.ui-button svg { width: 15px; height: 15px; }
+
+/* Body: grouped controls on a 4px rhythm; the body scrolls, header and footer stay put. */
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+  padding: 6px var(--sheet-pad) 16px; scrollbar-gutter: auto; display: flex; flex-direction: column; gap: 12px;
+}
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__body > * { margin-block: 0; }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__body > button.ui-button { margin: 0; align-self: flex-start; }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet p { font-size: 13px; line-height: 1.5; color: var(--text-secondary); }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet label { gap: 6px; margin-block: 0; font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+  min-height: 30px; padding: 5px 9px; font-size: 13px; color: var(--text); border-radius: 7px;
+  background: color-mix(in srgb, var(--background) 60%, transparent); border: 1px solid var(--border);
+}
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet :is(input, select, textarea):focus { border-color: var(--text-secondary); }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet h3 { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--text); }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet details { margin-block: 0; }
+
+/* Footer: actions aligned right, the confirming action last; a hairline separates it from scrolling content. */
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__footer {
+  flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px;
+  padding: 12px var(--sheet-pad) 14px; border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__footer button.ui-button { margin: 0; min-height: 30px; min-width: 76px; padding: 4px 14px; font-size: 13px; border-radius: 7px; justify-content: center; }
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__footer button.ui-button[data-variant="ghost"] { border-color: var(--border); }
+/* In-body action rows written by callers follow the same footer rule. */
+:is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet :is(.notification-settings-actions, .setup-actions) { justify-content: flex-end; gap: 8px; }
+
+/* Panel: the same surface docked at the right edge, non-modal, so the canvas stays visible and usable. */
+aside:is(.navigation-dialog, .appearance-dialog).sheet[data-presentation="panel"] {
+  position: fixed; z-index: 90; inset: calc(var(--chrome-height, 28px) + 8px) 8px 8px auto; margin: 0;
+  width: min(420px, calc(100vw - 32px)); max-height: none;
+  animation-name: panel-in;
+}
+
+/* Focus: rings only for keyboard users, never on the sheet, its scroll region or headings that receive focus programmatically. */
+:root body :is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet:focus, :root body :is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet :is(h1, h2, h3, h4, [tabindex="-1"]):focus { outline: none; box-shadow: none; }
+:root body :is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__body:focus-visible { outline: 2px solid color-mix(in srgb, var(--text-secondary) 60%, transparent); outline-offset: -2px; border-radius: 4px; }
+:root[data-input-modality="pointer"] body :is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet :is(button, summary, a, select, input, textarea, [tabindex]):focus-visible,
+:root[data-input-modality="pointer"] body :is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet > .sheet__body:focus-visible { outline: none; }
+
+@keyframes sheet-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes panel-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { :is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet { animation: none; } }
+@media (max-width: 760px) { :is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet { --sheet-pad: 16px; } }
+:root body :is(dialog, aside):is(.navigation-dialog, .appearance-dialog).sheet label:has(> input:is([type="checkbox"], [type="radio"])) { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; text-align: left; font-weight: 400; font-size: 13px; color: var(--text); }

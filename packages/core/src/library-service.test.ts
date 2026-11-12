@@ -15,6 +15,14 @@ async function fixture(path = ':memory:') {
   return { core, project, propose }
 }
 describe('Library Apply and durable composition', () => {
+  it('stacks each new Path below the ones already on the Canvas instead of one endless row', async () => {
+    const { core, project, propose } = await fixture()
+    const first = core.library.apply(project.id, propose().id).path, second = core.library.apply(project.id, propose().id).path
+    const nodes = core.canvasStructure.snapshot(project.id).structure.nodes
+    const of = (ids: readonly string[]) => nodes.filter(node => ids.includes(node.id))
+    expect(Math.min(...of(second.nodeIds).map(node => node.position.y))).toBeGreaterThan(Math.max(...of(first.nodeIds).map(node => node.position.y + node.size.height)))
+    expect(Math.min(...of(second.nodeIds).map(node => node.position.x))).toBe(Math.min(...of(first.nodeIds).map(node => node.position.x)))
+  })
   it('proposes without changing Canvas, then inserts exactly once with no live processes', async () => {
     const { core, project, propose } = await fixture(), before = core.canvasStructure.snapshot(project.id), draft = propose(true)
     expect(core.canvasStructure.snapshot(project.id)).toEqual(before)
@@ -73,11 +81,33 @@ describe('Library Apply and durable composition', () => {
   it('survives a real SQLite restart and idempotent migrations', async () => {
     const root = await mkdtemp(join(tmpdir(), 'nodus-library-')); cleanup.push(() => rm(root, { recursive: true, force: true }))
     const file = join(root, 'nodus.sqlite'), first = await fixture(file), draft = first.propose()
-    first.core.library.favorite('web_app', true); const { path } = first.core.library.apply(first.project.id, draft.id)
+    first.core.library.favorite('flow_web_app', true); const { path } = first.core.library.apply(first.project.id, draft.id)
     await cleanup.pop()!()
     const second = createCoreApplication({ databasePath: file }); second.start(); cleanup.push(() => second.stop()); migrate(second.database)
-    expect(second.library.catalog().favorites).toContain('web_app')
+    expect(second.library.catalog().favorites).toContain('flow_web_app')
     expect(second.library.apply(first.project.id, draft.id).path.id).toBe(path.id)
     expect(second.library.paths(first.project.id)).toHaveLength(1)
+  })
+})
+
+describe('Architecture flows applied to a real Core', () => {
+  it.each(['arch_layer_review', 'arch_decision', 'arch_new_system', 'arch_migration'])('%s seeds localized structured Notes and keeps the chain connected', async id => {
+    const { core, project } = await fixture()
+    const blueprint = builtInBlueprints.find(item => item.id === id)!
+    for (const locale of ['pt-BR', 'en'] as const) {
+      const draft = core.library.propose({ projectId: project.id, blueprintId: id, blueprintVersion: 1, answers: { idea: 'orders-service: a API importa infra direto', region: '', goal: 'REVIEW', research: false, locale, acknowledgedMissing: [] } })
+      const before = core.repositories.nodes.listByProject(project.id).length
+      const { path } = core.library.apply(project.id, draft.id)
+      expect(path.nodeIds).toHaveLength(blueprint.nodes.length)
+      expect(core.repositories.nodes.listByProject(project.id).length - before).toBe(blueprint.nodes.length)
+      const notes = path.nodeIds.map(nodeId => core.repositories.notes.getByNode(project.id, nodeId)).filter(Boolean) as Array<{ markdown: string }>
+      expect(notes.length).toBe(blueprint.nodes.filter(node => node.template).length)
+      for (const note of notes) {
+        expect(note.markdown).not.toContain('{{idea}}'); expect(note.markdown).not.toContain('Unspecified')
+      }
+      const joined = notes.map(note => note.markdown).join('\n')
+      expect(joined.includes('Region:') || joined.includes('Região:')).toBe(false)
+      expect(/Contexto|Camadas|Decisão|Fatia|Costuras|Paridade|Violações|Objetivos|Atributos/.test(joined) === (locale === 'pt-BR')).toBe(true)
+    }
   })
 })

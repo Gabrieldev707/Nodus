@@ -1,4 +1,6 @@
+import type { CanvasTrashEntry, FlowStepView } from '@nodus/core'
 import type {McpBridge} from '../electron/shared/mcp.js'
+import type { BackupBridge } from '../electron/shared/backup.js'
 import type { ChatGPTAccountStatus } from '../electron/shared/chatgpt-account.js'
 import type { CanvasAgentBindingInput } from '@nodus/domain'
 import type {NativeConversation,NativeConversationSnapshot,NativeMessage,NativeProviderStatus} from '@nodus/domain'
@@ -9,7 +11,7 @@ import type { SourceService } from '@nodus/orchestration'
 import type { WorkspaceFileView, WorkspaceFileDiff } from '@nodus/orchestration'
 
 import type { CapturePolicy, ArchiveCaptureInput, ArchiveCaptureResult, ArchiveQuery, CapturedTranscript, ArchiveEntryView, ArchiveSelectionInput } from '@nodus/domain'
-import type { Blueprint, BuilderAnswers, BuilderDraft, BuilderProposal, LibraryPath, Recipe, IntegrationCapability } from '@nodus/domain'
+import type { EngineeringRecommendation, Blueprint, BuilderAnswers, BuilderDraft, BuilderProposal, LibraryPath, Recipe, IntegrationCapability } from '@nodus/domain'
 import type { RemoteBuilderConfig, RemoteBuilderStatus, BuilderConsentPreview } from '../electron/shared/builder-remote.js'
 import type { GitHubBridge } from '../electron/shared/github.js'
 import type {
@@ -34,6 +36,7 @@ import type {
   FileSelection,
   Note,
   SaveDiagramInput,
+  DependencyDiagram,
   SaveNoteInput,
   SetFileSelectionInput,
   ToggleChecklistItemInput,
@@ -76,6 +79,8 @@ import type { ProviderGatewaySnapshot } from '../electron/shared/conversation-pr
 type ProviderFocusScope = { projectId: string; nodeId: string; provider: ProviderId; owner: string }
 type ProviderFocusBounds = { x: number; y: number; width: number; height: number }
 
+/** Flow engine view of a Library Path (see @nodus/core FlowRunService). */
+type FlowState = { startedAt: string | null; recommendations: readonly EngineeringRecommendation[]; steps: readonly FlowStepView[]; edges: ReadonlyArray<{ id: string; source: string; target: string }> }
 declare global {
   interface Window {
     readonly nodus?: {
@@ -102,6 +107,16 @@ declare global {
         apply(projectId: string, draftId: string): Promise<{ path: LibraryPath; document: CanvasDocument }>
         editPath(input: { projectId: string; pathId: string; name: string; color: LibraryPath['color']; status: LibraryPath['status'] }): Promise<LibraryPath>
         savePath(projectId: string, pathId: string, name: string): Promise<Blueprint>
+        flowState(projectId: string, pathId: string): Promise<FlowState>
+        flowRun(projectId: string, pathId: string): Promise<FlowState>
+        flowPreview(projectId: string, pathId: string, nodeId: string, profileId: string | null, locale: 'en' | 'pt-BR', purpose: 'ANALYZE' | 'IMPLEMENT'): Promise<StructuredRunPreview>
+        flowStart(projectId: string, pathId: string, nodeId: string, previewId: string): Promise<StructuredRunHandle>
+        flowApplyAnalysis(projectId: string, pathId: string, nodeId: string): Promise<void>
+        flowApprove(projectId: string, pathId: string, nodeId: string, locale: 'en' | 'pt-BR'): Promise<{ task: string; agentSessionId: string | null; executorId: string | null }>
+        flowComplete(projectId: string, pathId: string, nodeId: string, output: string): Promise<FlowState>
+        flowSkip(projectId: string, pathId: string, nodeId: string): Promise<FlowState>
+        flowReopen(projectId: string, pathId: string, nodeId: string): Promise<FlowState>
+        flowReset(projectId: string, pathId: string): Promise<FlowState>
       }
       readonly providerFocus: {
         confirmAuth(input: ProviderFocusScope & { event: 'USER_SIGNED_IN' | 'USER_SIGNED_OUT' | 'EXPIRE' | 'UNSUPPORTED' }): Promise<ProviderGatewaySnapshot>
@@ -114,6 +129,11 @@ declare global {
         reset(input: ProviderFocusScope): Promise<ProviderGatewaySnapshot>
       }
       readonly canvasStructure: { snapshot(projectId: string): Promise<CanvasDocument>; commit(input: CanvasCommitInput): Promise<CanvasDocument>; runtime(projectId: string): Promise<CanvasRuntimeItem[]>; stopNode(input: { projectId: string; nodeId: string }): Promise<void> }
+      readonly canvasTrash: {
+        list(projectId: string): Promise<CanvasTrashEntry[]>
+        restore(projectId: string, nodeId: string): Promise<CanvasDocument>
+        purge(projectId: string, nodeId: string, confirmation: 'DELETE'): Promise<void>
+      }
       readonly terminal: {
         snapshot(projectId: string, nodeId: string): Promise<{ readonly session: TerminalSession | null; readonly scrollback: string; readonly sequence?:number }>
         start(input: { projectId: string; nodeId: string; columns: number; rows: number }): Promise<TerminalSession>
@@ -190,6 +210,7 @@ snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;cre
         previewImport(authorityProjectId: string): Promise<{ readonly path: string; readonly preview: { readonly projectName: string; readonly manifest: ProjectBundleV1['manifest']; readonly relinkRequired: number } } | null>
         importProject(authorityProjectId: string, sourcePath: string): Promise<Project | null>
       }
+      readonly backup: BackupBridge
       readonly runtime: {
         readonly appName: 'Nodus'
         readonly platform: NodeJS.Platform
@@ -216,6 +237,7 @@ snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;cre
         saveNote(input: SaveNoteInput): Promise<Note>
         toggleChecklistItem(input: ToggleChecklistItemInput): Promise<Note>
         getDiagram(projectId: string, nodeId: string): Promise<Diagram | null>
+        dependencyDiagram(projectId: string, nodeId: string): Promise<DependencyDiagram>
         saveDiagram(input: SaveDiagramInput): Promise<Diagram>
         chooseDiagramImage(projectId: string, nodeId: string): Promise<DiagramAssetReference | null>
         diagramAssetData(projectId: string, nodeId: string, artifactRef: string): Promise<string>
@@ -231,7 +253,7 @@ snapshot(projectId:string,nodeId:string):Promise<NativeConversationSnapshot>;cre
       }
       readonly execution: {
         agentTerminal(projectId:string,agentId:string):Promise<{sessionId:string|null;starting:boolean}>
-        startAgentTerminal(projectId:string,agentId:string):Promise<string>
+        startAgentTerminal(projectId:string,agentId:string,approvalId?:string):Promise<string>
         cancelAgentTerminal(projectId:string,agentId:string):Promise<void>
         workspace(projectId: string): Promise<ExecutionWorkspaceSnapshot>
         updatePresentation(input: { projectId: string; id: string; title?: string | null; draft?: string; hidden?: boolean }): Promise<ExecutionPresentation>

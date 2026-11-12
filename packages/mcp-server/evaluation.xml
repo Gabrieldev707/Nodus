@@ -1,0 +1,42 @@
+<evaluation>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, confronte DOCUMENTO_A_CONFERIR com EVIDENCIA_APLICACAO. Se as entradas mudarem entre a análise e a aplicação, qual código de erro o método de aplicação lança? Responda somente o código.</question>
+    <answer>FLOW_INPUT_CHANGED</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, confronte a hipótese de validade por nomes de arquivos em DOCUMENTO_A_CONFERIR com EVIDENCIA_FINGERPRINT. Quando um ancestral FILES não pulado não fornece fingerprint, o cálculo devolve hash ou null? Responda somente null ou hash.</question>
+    <answer>null</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, consulte DOCUMENTO_A_CONFERIR e EVIDENCIA_APLICACAO. Além de COMPLETED e saída presente, qual valor de purpose é exigido para uma análise poder entrar na nota? Responda somente o valor literal.</question>
+    <answer>ANALYZE</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, compare o cálculo das evidências com a aplicação descritos nas notas EVIDENCIA_FINGERPRINT e EVIDENCIA_APLICACAO. Qual campo de execution é passado como último argumento a saveNote para controle otimista? Responda somente o nome do campo.</question>
+    <answer>noteVersion</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, contraste DOCUMENTO_A_CONFERIR com EVIDENCIA_FINGERPRINT. Qual marcador textual de versão inicia o hash que também incorpora objetivo, configuração e evidências ancestrais? Responda somente o marcador, sem o separador nulo.</question>
+    <answer>flow-evidence-v2</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, localize o fluxo de revisão de arquitetura em camadas e examine seu método. Qual código role pertence à etapa que verifica que checagens falham nas violações e passam após a correção? Responda somente o código.</question>
+    <answer>VERIFICATION</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, encontre o fluxo de arquitetura em camadas e siga as dependências da etapa Enforce rules with automated checks. Qual é o título exato em inglês de seu predecessor imediato? Responda somente o título retornado pela ferramenta.</question>
+    <answer>Decision record (ADR)</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, examine as dependências de Violations and coupling findings no fluxo de arquitetura em camadas. Retorne os títulos exatos em inglês das duas entradas, em ordem alfabética, separados por espaço, barra vertical e espaço. Somente os dois títulos.</question>
+    <answer>As-is dependency map | Intended architecture and dependency rules</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, descubra o fluxo de arquitetura em camadas e conte suas etapas. Quantas permanecem PENDING, apesar de existirem notas preenchidas no Canvas? Responda somente o número; não avance nenhuma etapa.</question>
+    <answer>8</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>No projeto Supervisor MCP real, encontre o fluxo de arquitetura em camadas. Entre as etapas com role IMPLEMENTATION, qual tipo de bloco recebe a entrada de Decision record (ADR)? Responda somente o código do tipo do bloco.</question>
+    <answer>TERMINAL</answer>
+  </qa_pair>
+</evaluation>

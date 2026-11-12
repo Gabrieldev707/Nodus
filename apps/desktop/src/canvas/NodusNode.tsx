@@ -1,5 +1,5 @@
 import { nodeDisplayTitle } from '../i18n/built-in-titles.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, useLocale, enumLabel } from '../i18n/i18n.js'
 import { Handle, NodeResizer, Position, type NodeProps } from '@xyflow/react'
 import { memo, useRef } from 'react'
 import { useStore } from 'zustand'
@@ -20,6 +20,9 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
   const { id, selected } = props; const data = props.data as NodusNodeData
   const editor = useEditor()
   const editing = useEditorSlice(state => state.mode === 'EDIT')
+  // Interactive content (conversation, terminal, editors) stops React Flow from selecting the block; a press anywhere
+  // inside it still makes it the selection, so Focus, Inspector and shortcuts act on the block being used.
+  const selectOnInteract = () => { if (!selected && !editor.store.getState().selectedIds.includes(id)) editor.changes(editor.store.getState().nodes.map(node => ({ id: node.id, type: 'select' as const, selected: node.id === id }))) }
   const emphasis = useEditorSlice(state => !state.focusedPathIds?.length || state.focusedPathIds.includes(id) ? 1 : state.edges.some(edge => edge.source === id && state.focusedPathIds?.includes(edge.target) || edge.target === id && state.focusedPathIds?.includes(edge.source)) ? .65 : .25)
   const runtime = useStore(editor.runtime, state => state[id])
   const compatible = useEditorSlice(state => Boolean(state.connectDragging && state.connectSource && canConnect(editor, state.connectSource, id)))
@@ -31,7 +34,7 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
   const agent=setup?'SETUP':data.configuration['canvasAgentKind']
   const renders = useRef(0); renders.current++
   return (
-    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={t("ui.value_node_7c57fa", { value0: nodeDisplayTitle(data) })} data-node-type={data.nodeType.toLowerCase()} data-canvas-agent={agent as string|undefined} data-path-color={typeof data.configuration['pathColor'] === 'string' ? data.configuration['pathColor'] : undefined} style={{ opacity: emphasis }} data-render-count={renders.current}>
+    <article className={`canvas-node canvas-node--${status.toLowerCase()}${compatible ? ' is-connect-target' : ''}${acquired ? ' is-connect-acquired' : ''}${editing && selected ? ' is-connect-ready' : ''}`} aria-label={t("ui.value_node_7c57fa", { value0: nodeDisplayTitle(data) })} data-node-type={data.nodeType.toLowerCase()} data-canvas-agent={agent as string|undefined} data-path-color={typeof data.configuration['pathColor'] === 'string' ? data.configuration['pathColor'] : undefined} style={{ opacity: emphasis }} data-render-count={renders.current} onPointerDownCapture={selectOnInteract}>
       <NodeResizer
         color="var(--border-strong)"
         isVisible={selected && editing}
@@ -44,7 +47,7 @@ export const NodusNode = memo(function NodusNode(props: NodeProps<NodusFlowNode>
       <header className="canvas-node__header">
         <span className="canvas-node__icon">{setup?<Bot size={16}/>:agent?<ExecutorGlyph executor={agent==='API'?'api':data.configuration['executorId']==='claude'?'claude':'codex'}/>:<NodeTypeIcon type={data.nodeType} />}</span>
         <strong>{nodeDisplayTitle(data)}</strong>
-        <span className="canvas-node__type">{agent?(agent==='API'?'API':locale==='pt-BR'?'Agente':'Agent'):data.nodeType.toLowerCase()}</span>
+        <span className="canvas-node__type">{agent?(agent==='API'?'API':locale==='pt-BR'?'Agente':'Agent'):enumLabel(data.nodeType)}</span>
       </header>
       <NodeVisualSurface nodeSize={{width:props.width ?? 0,height:props.height ?? 0}} data={data} destinations={destinations} id={id} selected={selected} status={status} />
       <footer>

@@ -1,0 +1,27 @@
+{
+  "finalRegression": {
+    "command": "pnpm exec vitest run --maxWorkers=2",
+    "passed": 1080,
+    "skipped": 3,
+    "failed": 0,
+    "passedFiles": 209,
+    "skippedFiles": 3,
+    "durationSeconds": 112.79
+  },
+  "desktopBuild": "PASS",
+  "electronTypecheck": "PASS",
+  "rendererTypecheck": "PASS",
+  "lint": "PASS",
+  "initialRegression": {
+    "passed": 1075,
+    "failed": 2,
+    "skipped": 3,
+    "notes": "Windows temporary-folder EBUSY and restart test timeout; affected files passed isolated."
+  },
+  "invalidatedSingleWorkerRun": {
+    "passed": 1079,
+    "failed": 1,
+    "skipped": 3,
+    "notes": "Runtime source changed during run; shared module snapshot was inconsistent. Fresh isolated test and final frozen-source full suite passed."
+  }
+}

@@ -1,5 +1,5 @@
 import { createServer, type Server } from 'node:http';
-import { chatgptLoginPage, chatgptLoginPageHeaders } from './chatgpt-login-page.js';
+import { chatgptLoginFailedPage, chatgptLoginPage, chatgptLoginPageHeaders } from './chatgpt-login-page.js';
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -151,7 +151,7 @@ export class ChatGPTAccount {
                 return;
             }
             pending.used = true;
-            void this.complete(url, pending).then(() => { response.writeHead(200, chatgptLoginPageHeaders).end(chatgptLoginPage); this.error = null; }, cause => { this.error = cause instanceof LoginFailure ? cause.code : 'SIGN_IN_FAILED'; response.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }).end('O login não foi concluído. Volte ao Nodus para ver o estado.'); }).finally(() => { if (this.attempt === pending) {
+            void this.complete(url, pending).then(() => { response.writeHead(200, chatgptLoginPageHeaders).end(chatgptLoginPage); this.error = null; }, cause => { this.error = cause instanceof LoginFailure ? cause.code : 'SIGN_IN_FAILED'; response.writeHead(400, chatgptLoginPageHeaders).end(chatgptLoginFailedPage); }).finally(() => { if (this.attempt === pending) {
                 this.closeAttempt();
                 this.deps.reveal();
             } });

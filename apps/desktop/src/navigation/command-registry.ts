@@ -35,3 +35,9 @@ export function profileInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean)
   return parts.length ? `${Array.from(parts[0]!)[0] ?? ''}${parts.length > 1 ? Array.from(parts.at(-1)!)[0] ?? '' : ''}`.toUpperCase() : 'NU'
 }
+
+const keyNames: Readonly<Record<string, string>> = { arrowleft: '←', arrowright: '→', arrowup: '↑', arrowdown: '↓', escape: 'Esc', delete: 'Del', backspace: '⌫', enter: 'Enter', ',': ',' }
+/** Human form of the internal shortcut notation, e.g. mod+shift+z -> Ctrl+Shift+Z (⌘ on macOS). */
+export function formatShortcut(shortcut: string, mac = typeof navigator !== 'undefined' && /Mac/u.test(navigator.platform)): string {
+  return shortcut.split('+').map(part => part === 'mod' ? (mac ? '⌘' : 'Ctrl') : part === 'shift' ? 'Shift' : part === 'alt' ? (mac ? '⌥' : 'Alt') : keyNames[part] ?? (part.length === 1 ? part.toUpperCase() : part)).join(mac ? '' : '+')
+}

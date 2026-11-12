@@ -3,7 +3,7 @@ import { IdentityGlyph, IdentityLabel } from '../appearance/IdentityLabel.js'
 import { TechnicalError } from '../appearance/TechnicalError.js'
 import { Button } from '../appearance/Button.js'
 import { enumLabel } from '../i18n/i18n.js'
-import { t, useLocale, productLabel } from '../i18n/i18n.js'
+import { t, useLocale, productLabel, plural } from '../i18n/i18n.js'
 import type { Connection, Diagram, DiagramEdge, DiagramElement, ExecutionProfile, ExecutableChecklistItem, ExecutableNoteConfig, Node, Note, SaveExecutionProfileInput, WorkspaceEntry } from '@nodus/domain'
 import {
   CheckSquare, ChevronRight, File, Folder, Play, Plus, RotateCcw, Save, SkipForward, Square, Trash2, X,
@@ -14,9 +14,12 @@ import { NodeTypeIcon } from '../icons.js'
 import { ContextHandoff } from './ContextHandoff.js'
 import { checklistItems, nextDiagramElementId, reconcileSavedDraft } from './context-model.js'
 import { useSessionContext } from '../navigation/SessionContext.js'
+import { updateNoteDrafts } from '../navigation/note-drafts.js'
 import { useDiagramFocus } from '../diagram/DiagramFocusContext.js'
 import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import { noteExecutionEntry } from '../execution/execution-entry.js'
+import { userMessage } from '../i18n/user-message.js'
+import { friendlyText } from '../i18n/user-message.js'
 
 const diagramKindOptions: readonly { readonly value: DiagramElement['kind']; readonly label: string }[] = [
   { value: 'CONCEPT', label: 'Concept' }, { value: 'PROCESS', label: 'Process' },
@@ -29,7 +32,7 @@ const diagramKindOptions: readonly { readonly value: DiagramElement['kind']; rea
 
 interface InspectorProps {
   readonly projectId: string
-  readonly node: Pick<Node, 'id' | 'type'>
+  readonly node: Pick<Node, 'id' | 'type'> & Partial<Pick<Node, 'configuration'>>
   readonly onClose: () => void
   readonly embedded?: boolean | undefined
   readonly focus?: boolean | undefined
@@ -43,9 +46,9 @@ function InspectorFrame({ node, projectId, onClose, children, embedded, focus, h
 
   if (embedded) return <>{children}{focus ? <details className="focus-context-disclosure"><summary>{t("ui.sources_and_handoff_8fc50f")}</summary><ContextHandoff availableDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} projectId={projectId} nodeId={node.id} /></details> : <ContextHandoff availableDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} projectId={projectId} nodeId={node.id} />}</>
   return (
-    <aside className="context-inspector" aria-label={t("ui.value_inspector_3243d2", { value0: node.type.toLowerCase() })}>
+    <aside className="context-inspector" aria-label={t("ui.value_inspector_3243d2", { value0: enumLabel(node.type) })}>
       <header className="context-inspector__header">
-        <span><NodeTypeIcon type={node.type} /><strong>{node.type.charAt(0) + node.type.slice(1).toLowerCase()}</strong></span>
+        <span><NodeTypeIcon type={node.type} /><strong>{enumLabel(node.type)}</strong></span>
         <Button variant="icon" aria-label={t("ui.close_inspector_5ac712")} className="inspector-icon-button" onClick={onClose} type="button"><X size={16} /></Button>
       </header>
       {children}
@@ -136,7 +139,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
     if (!window.nodus) return
     const request = ++loadRequest.current; setLoading(true)
     try { const value = await window.nodus.context.filesSnapshot(projectId, node.id, currentFolder || undefined); if (request === loadRequest.current) { setEntries(value); setError(null) } }
-    catch (cause) { if (request === loadRequest.current) setError(cause instanceof Error ? cause.message : t("ui.files_could_not_be_loaded_17a5d0")) }
+    catch (cause) { if (request === loadRequest.current) setError(cause instanceof Error ? userMessage(cause) : t("ui.files_could_not_be_loaded_17a5d0")) }
     finally { if (request === loadRequest.current) setLoading(false) }
   }, [currentFolder, node.id, projectId])
   useEffect(() => { void load(); return () => { loadRequest.current++ } }, [load])
@@ -154,7 +157,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
     try {
       if (mode === 'diff') { const result = await window.nodus.context.fileDiff(projectId, node.id, path); if (request === viewRequest.current) setDiff(result) }
       else { const result = await window.nodus.context.viewFile(projectId, node.id, path); if (request === viewRequest.current) { setActivePath(path); setPreview(result); setDiff(null) } }
-    } catch (cause) { if (request === viewRequest.current) setPreviewError(cause instanceof Error ? cause.message : t("ui.file_view_unavailable_88c30d")) }
+    } catch (cause) { if (request === viewRequest.current) setPreviewError(cause instanceof Error ? userMessage(cause) : t("ui.file_view_unavailable_88c30d")) }
     finally { if (request === viewRequest.current) setPreviewPending(false) }
   }
   const toggle = async (entry: WorkspaceEntry) => {
@@ -170,7 +173,7 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
       else if (selected) await window.nodus.context.createSource({ projectId, type: 'FILE', origin: 'workspace', locator: { path: entry.path }, metadata: { nodeId: node.id }, selected: true })
       window.dispatchEvent(new CustomEvent('nodus:sources-changed', { detail: { projectId } }))
       await load()
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.selection_could_not_be_changed_e6d3cc")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.selection_could_not_be_changed_e6d3cc")) }
     finally { setPending(null) }
   }
   return <InspectorFrame embedded={embedded} focus={focus} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} onExecute={onExecute} node={node} projectId={projectId} onClose={onClose}>
@@ -189,10 +192,10 @@ function FilesInspector({ projectId, node, onClose, embedded, focus, handoffDest
           {previewError ? <TechnicalError message={t("polish.fileUnavailable")} detail={previewError} /> : null}
         </> : <p className="inspector-empty">{t("ui.choose_a_file_in_the_tree_to_inspect_its_identity_and_source_a02fb5")}</p>}</section>
       </div>
-      {preview ? <section aria-label={t("ui.workspace_file_preview_77b49f")} className="files-focus__preview"><strong>{preview.path} · {t(`polish.file.${preview.status}`)} · {preview.byteSize ?? '?'} {t("ui.bytes_277089")}</strong>{preview.reason ? <TechnicalError message={t(preview.status === 'BINARY' ? 'polish.fileBinary' : preview.status === 'TOO_LARGE' ? 'polish.fileLarge' : 'polish.fileUnavailable')} detail={preview.reason} /> : null}{preview.redactions ? <p>{preview.redactions} {t("ui.credential_pattern_s_redacted_62181c")}</p> : null}{preview.text !== null ? <><p>{preview.text.length > 50_000 ? t("ui.display_first_50_000_characters_handoff_compilation_uses_the_c807ce") : t("ui.complete_utf_8_text_code_view_0f471e")}</p><pre>{preview.text.slice(0, 50_000)}</pre></> : null}</section> : null}
+      {preview ? <section aria-label={t("ui.workspace_file_preview_77b49f")} className="files-focus__preview"><strong>{preview.path} · {t(`polish.file.${preview.status}`)} · {preview.byteSize ?? '?'} {t("ui.bytes_277089")}</strong>{preview.reason ? <TechnicalError message={t(preview.status === 'BINARY' ? 'polish.fileBinary' : preview.status === 'TOO_LARGE' ? 'polish.fileLarge' : 'polish.fileUnavailable')} detail={friendlyText(preview.reason ?? '')} /> : null}{preview.redactions ? <p>{preview.redactions} {t("ui.credential_pattern_s_redacted_62181c")}</p> : null}{preview.text !== null ? <><p>{preview.text.length > 50_000 ? t("ui.display_first_50_000_characters_handoff_compilation_uses_the_c807ce") : t("ui.complete_utf_8_text_code_view_0f471e")}</p><pre>{preview.text.slice(0, 50_000)}</pre></> : null}</section> : null}
       {diff ? <section aria-label={t("ui.workspace_file_diff_5334b3")} className="files-focus__preview"><strong>{diff.path} · {diff.status}</strong>{diff.reason ? <p role="status">{diff.reason}</p> : null}{diff.text ? <><p>{diff.text.length > 50_000 ? t("ui.display_first_50_000_characters_this_view_is_not_added_to_ha_4909ba") : t("ui.staged_and_working_tree_diff_read_only_01310b")}</p><pre>{diff.text.slice(0, 50_000)}</pre></> : null}</section> : null}
     </section> : <>
-    <div className="inspector-meta"><span>{t("ui.workspace_files_bb2e2d")}</span><strong>{selected} {t("ui.selected_d7cbbb")}</strong></div>
+    <div className="inspector-meta"><span>{t("ui.workspace_files_bb2e2d")}</span><strong>{plural('counts.selected', selected)}</strong></div>
     {error ? <p className="inspector-error" role="status">{error}</p> : null}
     {loading ? <p role="status">{t("uc.loadingFiles")}</p> : entries.length ? <FileTree entries={entries} pending={pending} onToggle={(entry) => void toggle(entry)} />
       : <p className="inspector-empty">{t("ui.no_files_available_in_this_workspace_865b8b")}</p>}
@@ -217,14 +220,14 @@ export function ProfileEditor({ projectId, profile, catalog, onSaved, onDeleted,
     if (!window.nodus) return
     setSaving(true)
     try { onSaved(await window.nodus.execution.saveProfile(draft)) }
-    catch (cause) { onError(cause instanceof Error ? cause.message : t("ui.profile_could_not_be_saved_32379a")) }
+    catch (cause) { onError(cause instanceof Error ? userMessage(cause) : t("ui.profile_could_not_be_saved_32379a")) }
     finally { setSaving(false) }
   }
   const remove = async () => {
     if (!window.nodus || !draft.id) return
     setSaving(true)
     try { await window.nodus.execution.deleteProfile(projectId, draft.id); onDeleted() }
-    catch (cause) { onError(cause instanceof Error ? cause.message : t("ui.profile_could_not_be_deleted_4ccec4")) }
+    catch (cause) { onError(cause instanceof Error ? userMessage(cause) : t("ui.profile_could_not_be_deleted_4ccec4")) }
     finally { setSaving(false) }
   }
   const custom = () => setDraft({ projectId, id: null, name: 'Custom', kind: 'CUSTOM', executorId: 'shell', model: null, reasoningMode: null, sandboxMode: null, permissionMode: null, isDefault: false, expectedVersion: null })
@@ -261,8 +264,8 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
       setProfiles(nextProfiles); setConfig(nextNote.config); setItems(nextNote.items)
       setProfileId(nextNote.config?.profileId ?? nextProfiles.find(profile => profile.isDefault)?.id ?? nextProfiles[0]?.id ?? '')
       setEnabled(nextNote.config?.enabled ?? false); setAdvance(nextNote.config?.advancePolicy ?? 'MANUAL'); setError(null)
-      void window.nodus.execution.catalog().then(setCatalog).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.executor_availability_could_not_be_detected_5bf9f0")))
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.execution_configuration_could_not_be_loaded_41d992")) }
+      void window.nodus.execution.catalog().then(setCatalog).catch(cause => setError(cause instanceof Error ? userMessage(cause) : t("ui.executor_availability_could_not_be_detected_5bf9f0")))
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.execution_configuration_could_not_be_loaded_41d992")) }
   }, [note.id, note.version, projectId])
   useEffect(() => { void load() }, [load])
   useEffect(() => { if (preview) previewRef.current?.scrollIntoView({ block: 'nearest' }) }, [preview])
@@ -273,7 +276,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
     if (!window.nodus) return
     setBusy('config')
     try { const next = await window.nodus.execution.configureNote({ projectId, noteId: note.id, enabled, profileId: profileId || null, advancePolicy: advance }); setConfig(next.config); setItems(next.items); setPreview(null); setError(null) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.execution_configuration_could_not_be_saved_c41f0f")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.execution_configuration_could_not_be_saved_c41f0f")) }
     finally { setBusy(null) }
   }
   const act = async (item: ExecutableChecklistItem, action: 'run' | 'skip' | 'restore') => {
@@ -288,7 +291,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
         setPreview(null)
         await load()
       }
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.checklist_action_failed_ac9074")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.checklist_action_failed_ac9074")) }
     finally { setBusy(null) }
   }
   const confirm = async () => {
@@ -297,7 +300,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
     try {
       await window.nodus.execution.executeItem(projectId, note.id, preview.itemId, preview.previewId)
       setPreview(null); await load()
-    } catch (cause) { setPreview(null); setError(cause instanceof Error ? cause.message : t("ui.execution_confirmation_failed_085b2d")) }
+    } catch (cause) { setPreview(null); setError(cause instanceof Error ? userMessage(cause) : t("ui.execution_confirmation_failed_085b2d")) }
     finally { setBusy(null) }
   }
   return <section className="execution-panel" aria-label={t("ui.execution_a45cd4")}>
@@ -312,7 +315,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
       {selected.sandboxMode ? <span>{t("ui.sandbox_67fc62")}<strong>{selected.sandboxMode}</strong></span> : null}
       {selected.permissionMode ? <span>{t("ui.permissions_abccc7")}<strong>{selected.permissionMode}</strong></span> : null}
       <span>{t("ui.status_920e41")}<strong>{adapter ? (adapter.availability?.status ?? 'UNKNOWN') : t("ui.checking_aa9e78")}</strong></span>
-      {adapter?.availability?.reason ? <small className="execution-reason">{adapter.availability.reason}</small> : null}
+      {adapter?.availability?.reason ? <small className="execution-reason">{friendlyText(adapter.availability.reason)}</small> : null}
     </div> : null}
     <ProfileEditor catalog={catalog} onDeleted={() => { setPreview(null); void load() }} onError={setError} onSaved={saved => { setPreview(null); setError(null); void load().then(() => setProfileId(saved.id)) }} profile={selected} projectId={projectId} />
     <Button variant="primary" className="inspector-primary" disabled={busy !== null || !profileId} onClick={() => void apply()} type="button">{t("ui.apply_execution_c2caf8")}</Button>
@@ -334,7 +337,7 @@ function ExecutionPanel({ projectId, note }: { readonly projectId: string; reado
       <div className="execution-preview__actions"><Button variant="secondary" disabled={busy !== null} onClick={() => void confirm()} type="button">{t("ui.confirm_execution_c27abe")}</Button><Button variant="ghost" disabled={busy !== null} onClick={() => setPreview(null)} type="button">{t("ui.cancel_19766e")}</Button></div>
     </section> : null}
     {config?.enabled ? <div className="execution-items">{items.map(item => <div className="execution-item" key={item.id}>
-      <span><small>{item.status}</small>{item.text}</span>
+      <span><small>{enumLabel(item.status)}</small>{item.text}</span>
       <div>{item.status === 'TODO' || item.status === 'BLOCKED' ? <Button variant="icon" aria-label={t("ui.run_value_89c408", { value0: item.text })} disabled={busy !== null || preview !== null || !executorAvailable} onClick={() => void act(item, 'run')} type="button"><Play size={13} /></Button> : null}
         {item.status === 'TODO' || item.status === 'RUNNING' || item.status === 'BLOCKED' ? <Button variant="icon" aria-label={t("ui.skip_value_1807b4", { value0: item.text })} disabled={busy !== null || item.status === 'RUNNING'} onClick={() => void act(item, 'skip')} type="button"><SkipForward size={13} /></Button> : null}
         {item.status === 'SKIPPED' ? <Button variant="icon" aria-label={t("ui.restore_value_5bc061", { value0: item.text })} disabled={busy !== null} onClick={() => void act(item, 'restore')} type="button"><RotateCcw size={13} /></Button> : null}</div>
@@ -352,18 +355,20 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
   const [loading, setLoading] = useState(true)
   const [note, setNote] = useState<Note | null>(null)
   const [markdown, setMarkdown] = useState('')
+  const latestMarkdown = useRef(markdown)
+  latestMarkdown.current = markdown
   const [error, setError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   useEffect(() => {
     if (!window.nodus) return
     void window.nodus.context.getNote(projectId, node.id).then((value) => { setNote(value); setMarkdown(initialDraft?.markdown ?? value?.markdown ?? ''); setBaseVersion(initialDraft ? initialDraft.baseVersion : value?.version ?? null) })
-      .catch((cause: unknown) => setError(cause instanceof Error ? cause.message : t("ui.note_could_not_be_loaded_5aa5fa")))
+      .catch((cause: unknown) => setError(cause instanceof Error ? userMessage(cause) : t("ui.note_could_not_be_loaded_5aa5fa")))
       .finally(() => setLoading(false))
   }, [node.id, projectId, initialDraft])
   useEffect(()=>{const refresh=(event:Event)=>{const value=(event as CustomEvent<{projectId:string;nodeId:string}>).detail;if(value?.projectId!==projectId||value.nodeId!==node.id||markdown!==(note?.markdown??''))return;void window.nodus!.context.getNote(projectId,node.id).then(value=>{setNote(value);setMarkdown(value?.markdown??'');setBaseVersion(value?.version??null)},()=>undefined)};window.addEventListener('nodus:note-saved',refresh);return()=>window.removeEventListener('nodus:note-saved',refresh)},[projectId,node.id,markdown,note?.markdown])
-  const draft = (text: string, version: number | null = baseVersion) => {
+  const draft = (text: string, version: number | null = baseVersion, savedMarkdown = note?.markdown ?? '') => {
     const visual = continuity?.getVisual()
-    if (visual) continuity?.change({ noteDrafts: { ...visual.noteDrafts, [node.id]: { markdown: text, baseVersion: version } } })
+    if (visual) continuity?.change({ noteDrafts: updateNoteDrafts(visual.noteDrafts, node.id, text, version, savedMarkdown) })
   }
   const save = async () => {
     if (!window.nodus) return
@@ -372,10 +377,10 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
     try {
       const saved = await window.nodus.context.saveNote({ projectId, nodeId: node.id, markdown, expectedVersion: baseVersion })
       window.dispatchEvent(new CustomEvent('nodus:note-saved',{detail:{projectId,nodeId:node.id}}))
-      const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? markdown
-      draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version)
+      const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? latestMarkdown.current
+      draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version, saved.markdown)
       setBaseVersion(saved.version); setNote(saved); setMarkdown((current) => reconcileSavedDraft(markdown, current, saved.markdown)); setError(null)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.note_could_not_be_saved_6ce2ff")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.note_could_not_be_saved_6ce2ff")) }
     finally { setSaving(false); finish?.() }
   }
   const toggle = async (line: number) => {
@@ -384,10 +389,10 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
     setSaving(true)
     try {
       const saved = await window.nodus.context.toggleChecklistItem({ projectId, noteId: note.id, line, expectedVersion: note.version })
-      const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? markdown
-      setBaseVersion(saved.version); draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version)
+      const latest = continuity?.getVisual()?.noteDrafts[node.id]?.markdown ?? latestMarkdown.current
+      setBaseVersion(saved.version); draft(reconcileSavedDraft(markdown, latest, saved.markdown), saved.version, saved.markdown)
       setNote(saved); setMarkdown((current) => reconcileSavedDraft(markdown, current, saved.markdown)); setError(null)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.checklist_could_not_be_updated_65211c")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.checklist_could_not_be_updated_65211c")) }
     finally { setSaving(false); finish?.() }
   }
   const checklist = checklistItems(markdown)
@@ -400,9 +405,9 @@ function NoteInspector({ projectId, node, onClose, embedded, focus, handoffDesti
       if (source) await window.nodus.context.setSourceSelected(projectId, source.id, true)
       else await window.nodus.context.createSource({ projectId, type: 'NOTE', origin: 'note', locator: { noteId: note.id }, metadata: { nodeId: node.id }, selected: true })
       window.dispatchEvent(new CustomEvent('nodus:sources-changed', { detail: { projectId } })); setError(null)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.note_source_unavailable_2b1fb0")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.note_source_unavailable_2b1fb0")) }
   }
-  const editor = <textarea aria-label={t("ui.note_markdown_db6918")} className="note-editor" disabled={loading} onChange={(event) => { setMarkdown(event.target.value); draft(event.target.value) }} placeholder={t('placeholder.note')} spellCheck="false" value={markdown} />
+  const editor = <textarea aria-label={t("ui.note_markdown_db6918")} className="note-editor" disabled={loading} onChange={(event) => { latestMarkdown.current = event.target.value; setMarkdown(event.target.value); draft(event.target.value) }} placeholder={t('placeholder.note')} spellCheck="false" value={markdown} />
   const saveButton = <Button variant="primary" className="inspector-primary" disabled={saving || loading} onClick={() => void save()} type="button"><Save size={14} />{saving ? t("ui.saving_096b73") : t("ui.save_note_6501e1")}</Button>
   const execution = <>{note && markdown === note.markdown ? <ExecutionPanel note={note} projectId={projectId} /> : null}
     {executionEntry ? <Button variant="secondary" type="button" onClick={() => void selectSavedNote()}>{t("ui.select_saved_note_as_source_02e6dd")}</Button> : null}
@@ -435,7 +440,7 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
   const [loading, setLoading] = useState(true)
   const [loadedSuccessfully, setLoadedSuccessfully] = useState(false)
   const [diagram, setDiagram] = useState<Diagram | null>(null)
-  const [title, setTitle] = useState(initialDraft?.title ?? 'Context flow')
+  const [title, setTitle] = useState(initialDraft?.title ?? (productLabel(String(node.configuration?.['title'] ?? '')) || enumLabel('DIAGRAM')))
   const [elements, setElements] = useState<DiagramElement[]>(initialDraft?.elements ?? [])
   const [edges, setEdges] = useState<DiagramEdge[]>(initialDraft?.edges ?? [])
   const [exportText, setExportText] = useState('')
@@ -454,7 +459,7 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
       else if (value) { setTitle(value.title); setElements([...value.elements]); setEdges([...value.edges]) }
       setLoadedSuccessfully(true)
       if (value) await loadExport()
-    }).catch((cause: unknown) => setError(cause instanceof Error ? cause.message : t("ui.diagram_could_not_be_loaded_d8df29")))
+    }).catch((cause: unknown) => setError(cause instanceof Error ? userMessage(cause) : t("ui.diagram_could_not_be_loaded_d8df29")))
       .finally(() => setLoading(false))
   }, [loadExport, node.id, projectId, initialDraft])
   useEffect(() => {
@@ -479,7 +484,7 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
       const visual = continuity?.getVisual(); const latest = visual?.diagramDrafts[node.id]
       if (visual && latest) continuity?.change({ diagramDrafts: { ...visual.diagramDrafts, [node.id]: { ...latest, baseVersion: saved.version } } })
       setBaseVersion(saved.version); setDiagram(saved); await loadExport(); setError(null)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.diagram_could_not_be_saved_ecc787")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.diagram_could_not_be_saved_ecc787")) }
     finally { finish?.() }
   }
   if (loading) return <InspectorFrame embedded={embedded} handoffDestinations={handoffDestinations} onConnectionChanged={onConnectionChanged} node={node} projectId={projectId} onClose={onClose}><p className="inspector-empty">{t("ui.loading_diagram_e6267c")}</p></InspectorFrame>
@@ -500,9 +505,9 @@ function DiagramInspector({ projectId, node, onClose, embedded, handoffDestinati
     </section>
     <section className="diagram-section"><header><h3>{t("ui.relationships_85752a")}</h3><Button variant="secondary" disabled={elements.length < 2} onClick={addEdge} type="button"><Plus size={14} />{t("ui.add_9fd728")}</Button></header>
       {edges.map((edge, index) => <div className="diagram-edge-row" key={edge.id}>
-        <select aria-label={t("ui.value_source_c55986", { value0: edge.id })} onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, sourceId: event.target.value } : item))} value={edge.sourceId}>{elements.map((element) => <option key={element.id} value={element.id}>{element.id}</option>)}</select>
+        <select aria-label={t("ui.value_source_c55986", { value0: edge.id })} onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, sourceId: event.target.value } : item))} value={edge.sourceId}>{elements.map((element) => <option key={element.id} value={element.id}>{element.label || enumLabel(element.kind)}</option>)}</select>
         <span>{t("ui.to_663ea1")}</span>
-        <select aria-label={t("ui.value_target_8418d3", { value0: edge.id })} onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, targetId: event.target.value } : item))} value={edge.targetId}>{elements.map((element) => <option key={element.id} value={element.id}>{element.id}</option>)}</select>
+        <select aria-label={t("ui.value_target_8418d3", { value0: edge.id })} onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, targetId: event.target.value } : item))} value={edge.targetId}>{elements.map((element) => <option key={element.id} value={element.id}>{element.label || enumLabel(element.kind)}</option>)}</select>
         <Button variant="icon" aria-label={t("ui.remove_value_3028bf", { value0: edge.id })} onClick={() => setEdges((items) => items.filter((item) => item.id !== edge.id))} type="button"><Trash2 size={13} /></Button>
         <select aria-label={t("ui.value_relationship_kind_289377", { value0: edge.id })} className="diagram-edge-kind" onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, kind: event.target.value as DiagramEdge['kind'] } : item))} value={edge.kind ?? 'ARROW'}><option value="LINE">{t("ui.line_d7852c")}</option><option value="ARROW">{t("ui.arrow_05800e")}</option></select>
         <input aria-label={t("ui.value_relationship_label_57f694", { value0: edge.id })} className="diagram-edge-label" onChange={(event) => setEdges((items) => items.map((item, itemIndex) => itemIndex === index ? { ...item, label: event.target.value } : item))} placeholder={t("ui.relationship_label_e30c78")} value={edge.label} />

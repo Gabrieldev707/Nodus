@@ -37,6 +37,11 @@ const canvasStructure = Object.freeze({
   stopNode: (input: unknown) => ipcRenderer.invoke('nodus:canvas-structure:stop', input),
 })
 const terminalAttachments = new Map<string, number>()
+const canvasTrash = Object.freeze({
+  list: (projectId: string) => ipcRenderer.invoke('nodus:canvas-trash:list', { projectId }),
+  restore: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:canvas-trash:restore', { projectId, nodeId }),
+  purge: (projectId: string, nodeId: string, confirmation: 'DELETE') => ipcRenderer.invoke('nodus:canvas-trash:purge', { projectId, nodeId, confirmation }),
+})
 const terminal = Object.freeze({
   snapshot: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:terminal:snapshot', { projectId, nodeId }),
   start: (input: unknown) => ipcRenderer.invoke('nodus:terminal:start', input),
@@ -87,6 +92,16 @@ const library = Object.freeze({
   savePath: (projectId: string, pathId: string, name: string) => ipcRenderer.invoke('nodus:library:savePath', { projectId, pathId, name }),
   discardDraft: (projectId: string, draftId: string) => ipcRenderer.invoke('nodus:library:discardDraft', { projectId, draftId }),
   recordResearch: (input: unknown) => ipcRenderer.invoke('nodus:library:recordResearch', input),
+  flowState: (projectId: string, pathId: string) => ipcRenderer.invoke('nodus:library:flowState', { projectId, pathId }),
+  flowRun: (projectId: string, pathId: string) => ipcRenderer.invoke('nodus:library:flowRun', { projectId, pathId }),
+  flowPreview: (projectId: string, pathId: string, nodeId: string, profileId: string | null, locale: 'en' | 'pt-BR', purpose: 'ANALYZE' | 'IMPLEMENT') => ipcRenderer.invoke('nodus:library:flowPreview', { projectId, pathId, nodeId, profileId, locale, purpose }),
+  flowStart: (projectId: string, pathId: string, nodeId: string, previewId: string) => ipcRenderer.invoke('nodus:library:flowStart', { projectId, pathId, nodeId, previewId }),
+  flowApplyAnalysis: (projectId: string, pathId: string, nodeId: string) => ipcRenderer.invoke('nodus:library:flowApplyAnalysis', { projectId, pathId, nodeId }),
+  flowApprove: (projectId: string, pathId: string, nodeId: string, locale: 'en' | 'pt-BR') => ipcRenderer.invoke('nodus:library:flowApprove', { projectId, pathId, nodeId, locale }),
+  flowComplete: (projectId: string, pathId: string, nodeId: string, output: string) => ipcRenderer.invoke('nodus:library:flowComplete', { projectId, pathId, nodeId, output }),
+  flowSkip: (projectId: string, pathId: string, nodeId: string) => ipcRenderer.invoke('nodus:library:flowSkip', { projectId, pathId, nodeId }),
+  flowReopen: (projectId: string, pathId: string, nodeId: string) => ipcRenderer.invoke('nodus:library:flowReopen', { projectId, pathId, nodeId }),
+  flowReset: (projectId: string, pathId: string) => ipcRenderer.invoke('nodus:library:flowReset', { projectId, pathId }),
 })
 const conversation = Object.freeze({ timeline: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:conversation:timeline', { projectId, nodeId }), capture: (input: unknown) => ipcRenderer.invoke('nodus:conversation:capture', input),
   propose: (input: unknown) => ipcRenderer.invoke('nodus:conversation:propose', input),
@@ -123,7 +138,8 @@ const context = Object.freeze({
   getNote: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:get-note', { projectId, nodeId }),
   saveNote: (input: unknown) => ipcRenderer.invoke('nodus:context:save-note', input),
   toggleChecklistItem: (input: unknown) => ipcRenderer.invoke('nodus:context:toggle-checklist-item', input),
-  getDiagram: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:get-diagram', { projectId, nodeId }),
+    getDiagram: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:get-diagram', { projectId, nodeId }),
+    dependencyDiagram: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:dependency-diagram', { projectId, nodeId }),
   saveDiagram: (input: unknown) => ipcRenderer.invoke('nodus:context:save-diagram', input),
   chooseDiagramImage: (projectId: string, nodeId: string) => ipcRenderer.invoke('nodus:context:choose-diagram-image', { projectId, nodeId }),
   diagramAssetData: (projectId: string, nodeId: string, artifactRef: string) => ipcRenderer.invoke('nodus:context:diagram-asset-data', { projectId, nodeId, artifactRef }),
@@ -193,7 +209,7 @@ const execution = Object.freeze({
   updatePresentation: (input: unknown) => ipcRenderer.invoke('nodus:execution:update-presentation', input),
   selectSession: (projectId: string, id: string | null) => ipcRenderer.invoke('nodus:execution:select-session', { projectId, id }),
   agentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:agent-terminal',{projectId,agentId}),
-  startAgentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:start-agent-terminal',{projectId,agentId}),
+  startAgentTerminal: (projectId:string,agentId:string,approvalId?:string) => ipcRenderer.invoke('nodus:execution:start-agent-terminal',{projectId,agentId,...(approvalId ? {approvalId} : {})}),
   cancelAgentTerminal: (projectId:string,agentId:string) => ipcRenderer.invoke('nodus:execution:cancel-agent-terminal',{projectId,agentId}),
   createShellSession: (projectId: string) => ipcRenderer.invoke('nodus:execution:create-shell-session', { projectId }),
   workspaceShell: (projectId: string, id: string) => ipcRenderer.invoke('nodus:execution:workspace-shell', { projectId, id }),
@@ -224,6 +240,14 @@ const bundle = Object.freeze({
   previewImport: (authorityProjectId: string) => ipcRenderer.invoke('nodus:bundle:preview-import', { projectId: authorityProjectId }),
   importProject: (authorityProjectId: string, sourcePath: string) => ipcRenderer.invoke('nodus:bundle:import', { authorityProjectId, sourcePath }),
 })
+const backup = Object.freeze({
+  state: () => ipcRenderer.invoke('nodus:backup:state'),
+  create: () => ipcRenderer.invoke('nodus:backup:create'),
+  previewRestore: () => ipcRenderer.invoke('nodus:backup:preview-restore'),
+  scheduleRestore: () => ipcRenderer.invoke('nodus:backup:schedule-restore'),
+  cancelRestore: () => ipcRenderer.invoke('nodus:backup:cancel-restore'),
+  restart: () => ipcRenderer.invoke('nodus:backup:restart'),
+})
 const github = Object.freeze({
   open: (input: unknown) => ipcRenderer.invoke('nodus:github:open', input),
   status: () => ipcRenderer.invoke('nodus:github:status'), connect: () => ipcRenderer.invoke('nodus:github:connect'), cancel: () => ipcRenderer.invoke('nodus:github:cancel'), disconnect: () => ipcRenderer.invoke('nodus:github:disconnect'), refresh: () => ipcRenderer.invoke('nodus:github:refresh'),
@@ -240,4 +264,4 @@ const mcp = Object.freeze({
   return()=>{pending.clear();ipcRenderer.removeListener('nodus:mcp:mutation-prepare',begin);ipcRenderer.removeListener('nodus:mcp:mutation-finish',end);ipcRenderer.removeListener('nodus:mcp:project-changed',changed);release(null)}
  }
 })
-contextBridge.exposeInMainWorld('nodus', Object.freeze({ mcp, frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, appearance, navigation }))
+contextBridge.exposeInMainWorld('nodus', Object.freeze({ mcp, frontend, github, runtime, builderRemote, providerFocus, library, archive, canvas, canvasStructure, canvasTrash, terminal, nativeConversation, conversation, context, browser, execution, usage, environment, notifications, permissions, recovery, bundle, backup, appearance, navigation }))

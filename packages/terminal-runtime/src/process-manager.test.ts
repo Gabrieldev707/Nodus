@@ -116,7 +116,9 @@ describe('ProcessManager', () => {
     expect(observed).toEqual(['one\ntwo\n'])
     expect(pty.writes).toEqual(['echo hello\r'])
     expect(pty.resizes).toEqual([[120, 40]])
-    expect(readFileSync(session.logPath!, 'utf8')).toBe('one\ntwo\n')
+    // The resize is recorded as a window-size report so a replay can lay ConPTY repaints out at the right size; it is not live output.
+    expect(readFileSync(session.logPath!, 'utf8')).toBe('one\ntwo\n\u001b[8;40;120t')
+    expect(manager.getScrollback(session.id)).toBe('one\ntwo\n\u001b[8;40;120t')
     unsubscribe()
   })
 

@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { safeStorage } from 'electron'
-import { remoteBuilderConfigSchema, type RemoteBuilderConfig } from '../shared/builder-remote.js'
+import { defaultBuilderModel, remoteBuilderConfigSchema, type RemoteBuilderConfig } from '../shared/builder-remote.js'
 import type { BuilderConfigStore, BuilderCredentialStore } from './builder-remote-service.js'
 
 export function builderRemoteStorage(userData: string): { config: BuilderConfigStore; credentials: BuilderCredentialStore } {
@@ -10,7 +10,7 @@ export function builderRemoteStorage(userData: string): { config: BuilderConfigS
   const write = (path: string, content: string | Buffer) => { mkdirSync(userData, { recursive: true }); const temporary = `${path}.tmp`; writeFileSync(temporary, content, { mode: 0o600 }); renameSync(temporary, path) }
   return {
     config: {
-      read() { try { return remoteBuilderConfigSchema.parse(JSON.parse(readFileSync(configPath, 'utf8'))) } catch { return { provider: 'NONE', model: 'nvidia/nemotron-3-super-120b-a12b:free' } } },
+      read() { try { return remoteBuilderConfigSchema.parse(JSON.parse(readFileSync(configPath, 'utf8'))) } catch { return { provider: 'NONE', model: defaultBuilderModel } } },
       save(config: RemoteBuilderConfig) { write(configPath, JSON.stringify(remoteBuilderConfigSchema.parse(config))) },
     },
     credentials: {

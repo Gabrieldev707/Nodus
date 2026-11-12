@@ -6,10 +6,11 @@ import { Button } from './appearance/Button.js'
 import { StartupSurface } from './appearance/StartupSurface.js'
 import { t, useLocale } from './i18n/i18n.js'
 import { LibraryView, StartBuilder } from './library/LibraryView.js'
+import { HomeView } from './home/HomeView.js'
 import type { Blueprint, NativeProvider } from '@nodus/domain'
 import { CapturePolicyControl } from './history/CaptureControls.js'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { addFavorite, removeFavorite, spatialTargetKey, type NotificationDeepLink, type SpatialTarget } from '@nodus/domain'
+import { addFavorite, builtInBlueprints, removeFavorite, spatialTargetKey, type NotificationDeepLink, type SpatialTarget } from '@nodus/domain'
 import { Bell, Bot, Boxes, Heart, Network, Pin, Plus, Search, ShieldCheck, TerminalSquare } from 'lucide-react'
 import { CanvasWorkspace } from './canvas/CanvasWorkspace.js'
 import { useAppearance } from './appearance/useAppearance.js'
@@ -38,10 +39,12 @@ import './execution/execution.css'
 const HistoryView=lazy(()=>import('./history/HistoryView.js').then(module=>({default:module.HistoryView})))
 const UsageView=lazy(()=>import('./usage/UsageView.js').then(module=>({default:module.UsageView})))
 import { ConnectionsView } from './library/ConnectionsView.js'
+import { userMessage } from './i18n/user-message.js'
 const GitHubView=lazy(()=>import('./library/GitHubView.js').then(module=>({default:module.GitHubView})))
 const EnvironmentPanel=lazy(()=>import('./environment/EnvironmentPanel.js').then(module=>({default:module.EnvironmentPanel})))
 import { PermissionCenter } from './permissions/PermissionCenter.js'
 const ProjectTransferDialog=lazy(()=>import('./transfer/ProjectTransferDialog.js').then(module=>({default:module.ProjectTransferDialog})))
+const ProfileBackupDialog=lazy(()=>import('./transfer/ProfileBackupDialog.js').then(module=>({default:module.ProfileBackupDialog})))
 const NotificationCenter=lazy(()=>import('./notifications/NotificationCenter.js').then(module=>({default:module.NotificationCenter})))
 const NotificationSettings=lazy(()=>import('./notifications/NotificationSettings.js').then(module=>({default:module.NotificationSettings})))
 const AccountAccessDialog=lazy(()=>import('./account/AccountAccessDialog.js').then(module=>({default:module.AccountAccessDialog})))
@@ -54,7 +57,9 @@ export function App() {
   const navigation = useNavigation()
   const appearance = useAppearance()
   const [setupOpen,setSetupOpen]=useState(false),setupObserved=useRef(false)
-  useEffect(()=>{if(navigation.snapshot&&!setupObserved.current){setupObserved.current=true;setSetupOpen(shouldOfferSetup(navigation.snapshot.preferences,navigation.snapshot.projects.length))}},[navigation.snapshot])
+  // With no project yet the Home's three paths are the first-run experience; the full setup stays optional (Home link and command).
+  useEffect(()=>{if(navigation.snapshot&&!setupObserved.current){setupObserved.current=true;setSetupOpen(navigation.snapshot.projects.length>0&&shouldOfferSetup(navigation.snapshot.preferences,navigation.snapshot.projects.length))}},[navigation.snapshot])
+  useEffect(()=>{const open=()=>{void navigation.preferences({setup:setupUpdate('IN_PROGRESS',0)}).then(ok=>{if(ok)setSetupOpen(true)})};window.addEventListener('nodus:open-setup',open);return()=>window.removeEventListener('nodus:open-setup',open)},[navigation])
   const [canvasCommands, setCanvasCommands] = useState<Command[]>([])
   const latestNavigation = useRef(navigation)
   latestNavigation.current = navigation
@@ -66,9 +71,9 @@ export function App() {
     if(projectId){if(latestNavigation.current.current?.session.projectId===projectId){window.dispatchEvent(new CustomEvent('nodus:canvas-persisted'));void window.nodus!.canvas.snapshot(projectId).then(snapshot=>{for(const node of snapshot.nodes)if(node.type==='NOTE')window.dispatchEvent(new CustomEvent('nodus:note-saved',{detail:{projectId,nodeId:node.id}}))}).catch(()=>undefined);}window.dispatchEvent(new CustomEvent('nodus:sources-changed',{detail:{projectId}}))}
     else if(mcpUpdating.current){mcpUpdating.current=false;document.documentElement.inert=false}
   }),[])
-  const [view, setView] = useState<'canvas' | 'terminal' | 'agents' | 'library' | 'history' | 'usage' | 'github' | 'integrations'>('canvas')
+  const [view, setView] = useState<'home' | 'canvas' | 'terminal' | 'agents' | 'library' | 'history' | 'usage' | 'github' | 'integrations'>('canvas')
   const [builder, setBuilder] = useState<{ blueprint: Blueprint | null } | null>(null)
-  const [dialog, setDialog] = useState<'account' | 'history-settings' | 'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | 'environment' | 'notifications' | 'notification-settings' | 'permissions' | 'transfer' | 'execute' | null>(null)
+  const [dialog, setDialog] = useState<'account' | 'history-settings' | 'appearance' | 'profile' | 'session' | 'commands' | 'settings-search' | 'navigation' | 'remove' | 'environment' | 'notifications' | 'notification-settings' | 'permissions' | 'transfer' | 'backup' | 'execute' | null>(null)
   const [settingsOrigin, setSettingsOrigin] = useState(false)
   const [terminalRequest,setTerminalRequest] = useState(0)
   const [terminalSessionId,setTerminalSessionId] = useState<string | null>(null)
@@ -103,7 +108,7 @@ export function App() {
   const currentSession = navigation.current?.session ?? null
   const header = primaryHeader(view, project, currentSession?.title ?? null)
   useEffect(() => {
-    const open = () => { if (project) setBuilder({ blueprint: null }) }
+    const open = (event: Event) => { if (project) { const id = (event as CustomEvent<{ blueprintId?: string }>).detail?.blueprintId; setBuilder({ blueprint: builtInBlueprints.find(blueprint => blueprint.id === id) ?? null }) } }
     window.addEventListener('nodus:start-builder', open)
     return () => window.removeEventListener('nodus:start-builder', open)
   }, [project?.id])
@@ -114,6 +119,7 @@ export function App() {
     media.addEventListener('change', changed); return () => media.removeEventListener('change', changed)
   }, [])
   useEffect(() => { void window.nodus?.recovery.snapshot().then(setRecovery).catch(() => undefined) }, [])
+  const openedProject = useRef<string | null>(null)
   const openProject = async () => {
     if (!window.nodus || navigation.busy) return
     await navigation.flush()
@@ -121,6 +127,7 @@ export function App() {
     if (!opened) return
     await navigation.transition({ type: 'SHOW_PROJECT', id: opened.id })
     await navigation.selectProject(opened.id)
+    openedProject.current = opened.id
     setView('canvas')
   }
   const startConversation = async (projectId:string,sourceId?:string,provider?:NativeProvider) => {
@@ -155,7 +162,7 @@ export function App() {
   useEffect(() => {
     const open = (event: Event) => {
       const request = (event as CustomEvent<ExecuteWithSource & { projectId: string }>).detail
-      if (!request || !['HANDOFF', 'PROJECT'].includes(request.source?.kind) || !latestNavigation.current.snapshot?.projects.some(item => item.id === request.projectId)) return
+      if (!request || !['HANDOFF', 'PROJECT', 'NOTE'].includes(request.source?.kind) || !latestNavigation.current.snapshot?.projects.some(item => item.id === request.projectId)) return
       void (async () => { try { await latestNavigation.current.flush(); await latestNavigation.current.selectProject(request.projectId); setView('canvas'); setExecuteRequest(request); setDialog('execute') } catch { setActionError(t("ui.handoff_project_could_not_be_opened_nothing_was_executed_13ca9f")) } })()
     }
     window.addEventListener('nodus:execute-request', open)
@@ -197,12 +204,14 @@ export function App() {
     { id: 'settings.setup', title:t('fc.setupAgain'), scope:'Global', run:async()=>{if(await navigation.preferences({setup:setupUpdate('IN_PROGRESS',0)}))setSetupOpen(true)} },
     { id: 'settings.history', title: t("ui.history_capture_ae638a"), scope: 'Global', description: t("ui.off_ask_or_always_for_explicit_eligible_local_activity_a6ab40"), run: () => setDialog('history-settings') },
     { id: 'view.history', title: t("ui.history_0e7696"), scope: 'Global', description: t("ui.explicit_captured_transcripts_and_new_continuation_context_dd73ab"), run: () => setView('history') },
+    { id: 'view.home', title: t('home.nav'), scope: 'Global', description: t('home.subtitle'), run: () => setView('home') },
     { id: 'view.library', title: t("ui.library_dc20b3"), scope: 'Global', description: t("ui.versioned_blueprints_and_recipes_works_offline_d3058e"), run: () => setView('library') },
     { id: 'canvas.builder', title: t("ui.start_builder_0def73"), scope: 'Canvas', enabled: () => Boolean(project), run: () => setBuilder({ blueprint: null }) },
     { id: 'view.usage', title: t("ui.usage_8d5982"), scope: 'Global', run: () => setView('usage') },
     { id: 'project.environment', title: t("ui.project_environment_25d944"), scope: 'Project', description: t("ui.repository_managed_processes_and_durable_activity_90dbac"), enabled: () => Boolean(project), run: () => setDialog('environment') },
     structuredRunCommand(() => Boolean(project), () => openExecuteWith()),
     { id: 'project.transfer', title: t("ui.import_or_export_project_b5cdee"), scope: 'Project', description: t("ui.versioned_nodus_bundle_without_secrets_or_execution_1e4cb8"), enabled: () => Boolean(project), run: () => setDialog('transfer') },
+    { id: 'settings.backup', title: t('backup.command'), scope: 'Global', description: t('backup.commandDescription'), aliases: ['backup', 'restore', 'restaurar', 'cópia', 'dados'], run: () => setDialog('backup') },
     { id: 'view.github', title: t("ui.github_f911e4"), scope: 'Global', run: () => setView('github') },
     { id: 'view.integrations', title: t("ui.connections_dc2731"), scope: 'Global', run: () => setView('integrations') },
     { id: 'session.new', title: t("ui.new_work_session_19d9c7"), scope: 'Project', enabled: () => Boolean(project), run: async () => { if (project && await navigation.transition({ type: 'CREATE', projectId: project.id })) setView('canvas') } },
@@ -238,7 +247,7 @@ export function App() {
     window.addEventListener('keydown', handler, true); return () => window.removeEventListener('keydown', handler, true)
   })
   const sessionId = navigation.current?.session.id ?? null
-  const context = useMemo(() => ({ ...sessionBoundVisual(sessionId, () => latestNavigation.current.getSessionId(), () => latestNavigation.current.visual.current, patch => latestNavigation.current.changeVisual(patch)), beginMutation: () => latestNavigation.current.beginMutation(), registerFlush: (flush: () => Promise<void>) => latestNavigation.current.registerFlush(flush) }), [sessionId])
+  const context = useMemo(() => ({ ...sessionBoundVisual(sessionId, () => latestNavigation.current.getSessionId(), () => latestNavigation.current.visual.current, patch => latestNavigation.current.changeVisual(patch)), beginMutation: () => latestNavigation.current.beginMutation(), flush: () => latestNavigation.current.flush(), registerFlush: (flush: () => Promise<void>) => latestNavigation.current.registerFlush(flush) }), [sessionId])
   const close = () => { setSettingsOrigin(false); setDialog(null) }
   const backToSettings = settingsOrigin ? () => { setSettingsOrigin(false); setDialog('settings-search') } : undefined
   const status = navigation.error ?? actionError
@@ -267,7 +276,7 @@ export function App() {
         }
       }
       await notifications.refresh()
-    } catch (cause) { setActionError(cause instanceof Error ? cause.message : t("ui.notification_target_could_not_be_opened_safely_867abd")) }
+    } catch (cause) { setActionError(cause instanceof Error ? userMessage(cause) : t("ui.notification_target_could_not_be_opened_safely_867abd")) }
   }
   useEffect(() => window.nodus?.notifications.onDeepLink(value => { void openNotification(value.notificationId, value.deepLink) }), [navigation.snapshot])
   useEffect(() => { if (notificationDialogOpen) notifications.clearToasts() }, [notificationDialogOpen, notifications.clearToasts])
@@ -278,7 +287,7 @@ export function App() {
   return <>
     <div className="window-chrome" aria-label={t("ui.nodus_window_title_9546f6")}>{t("ui.nodus_e9fdd3")}</div>
     <main className={`workspace-shell navigation-shell${collapsed ? ' navigation-shell--rail' : ''}${focusActive ? ' navigation-shell--focus' : ''}`}>
-      <Sidebar snapshot={navigation.snapshot} collapsed={collapsed} narrow={narrow} selected={view === 'canvas' ? `session.${navigation.current?.session.id ?? ''}` : `view.${view}`} activeSessionId={view === 'canvas' ? navigation.current?.session.id ?? null : null} onCommand={execute} onCollapse={() => execute('sidebar.toggle')} />
+      <Sidebar snapshot={navigation.snapshot} collapsed={collapsed} narrow={narrow} selected={view === 'canvas' && project ? `session.${navigation.current?.session.id ?? ''}` : view === 'canvas' ? 'view.home' : `view.${view}`} activeSessionId={view === 'canvas' ? navigation.current?.session.id ?? null : null} onCommand={execute} onCollapse={() => execute('sidebar.toggle')} />
       <section className="project-space">
         <header className="project-header">
           <div className="project-title"><span className="project-path" title={header.eyebrow}>{header.eyebrow}</span><h1 title={header.title}>{header.title}</h1></div>
@@ -290,12 +299,13 @@ export function App() {
           {recovery?.summary?.recovered ? <span className="recovery-notice" role="status">{t("ui.workspace_recovered_4b1935")}{' '}{recovery.summary.runs} {t("ui.task_s_reconciled_655d3d")}{' '}<Button variant="ghost" actionIcon="preview" type="button" onClick={() => { setRecovery(null); setEnvironmentActivityId('recovery-summary'); setDialog('environment') }}>{t("ui.view_activity_9c28f5")}</Button><Button variant="secondary" type="button" aria-label={t("ui.dismiss_recovery_notice_adf15f")} onClick={() => setRecovery(null)}>{t("ui.dismiss_48845b")}</Button></span> : null}
         </div>
         <div className="navigation-content" inert={navigation.busy}>
-          {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace visible={view === 'canvas'} key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode?.projectId === project.id ? revealNode : null} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : view === 'canvas' ? <section className="project-empty"><strong>{t("ui.open_a_project_c4c61e")}</strong><span>{t("ui.a_local_folder_becomes_your_workspace_bc7afc")}</span><Button variant="ghost" type="button" onClick={() => execute('project.open')}>{t("ui.open_project_folder_703864")}</Button></section> : null}
+          {project && navigation.current ? <div className="navigation-canvas" hidden={view !== 'canvas'}><SessionContext.Provider value={context}><CanvasWorkspace visible={view === 'canvas'} key={navigation.current.session.id} project={project} onCommands={setCanvasCommands} revealNode={revealNode?.projectId === project.id ? revealNode : null} collapsed={collapsed} layouts={layouts} favorites={favorites} onPreferences={persistNavigationPreferences} onFocusChange={setFocusActive} onExecute={openExecuteWith} /></SessionContext.Provider></div> : null}
+          {view === 'home' || (view === 'canvas' && !project) ? <HomeView projectName={project?.name ?? null} onOpenProject={() => execute('project.open')} onLibrary={() => setView('library')} onStart={flowId => { void (async () => { const blueprint = builtInBlueprints.find(item => item.id === flowId) ?? null; if (!blueprint) return; if (!project) { openedProject.current = null; await openProject(); if (!openedProject.current) return }; setView('canvas'); setBuilder({ blueprint }) })() }} /> : null}
           {(view === 'terminal' || view === 'agents') && project ? <SessionContext.Provider value={context}><TerminalWorkspace key={project.id+view} project={project} mode={view === 'agents' ? 'AGENT' : 'SHELL'} completedIds={completedAgents} openSessionId={terminalSessionId} newRequest={terminalRequest} beforeSwitch={navigation.flush} /></SessionContext.Provider> : null}
           {view === 'library' ? <LibraryView projectId={project?.id ?? null} onUse={blueprint => setBuilder({ blueprint })} onCanvas={() => setView('canvas')} /> : null}
           {view === 'history' ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><HistoryView projects={navigation.snapshot?.projects ?? []} currentProjectId={project?.id ?? null} onCanvas={() => setView('canvas')} onSourceConversation={startConversation} /></Suspense> : null}
           {view === 'usage' ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><UsageView projectId={project?.id ?? null} onCanvas={() => setView('canvas')} /></Suspense> : null}
-          {view === 'integrations' ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><ConnectionsView currentProjectId={project?.id??null} onConversation={project?provider=>startConversation(project.id,undefined,provider):undefined} onGitHub={() => setView('github')} onCanvas={() => setView('canvas')} onPermissions={() => setDialog('permissions')} /></Suspense> : null}
+          {view === 'integrations' ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><ConnectionsView currentProjectId={project?.id??null} onConversation={project?provider=>startConversation(project.id,undefined,provider):undefined} onOpenProject={openProject}onGitHub={() => setView('github')} onCanvas={() => setView('canvas')} onPermissions={() => setDialog('permissions')} /></Suspense> : null}
           {view === 'github' ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><GitHubView project={project} onCanvas={() => setView('canvas')} onConnections={() => setView('integrations')} /></Suspense> : null}
         </div>
       </section>
@@ -315,6 +325,7 @@ export function App() {
     {dialog === 'notification-settings' && notifications.center ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><NotificationSettings globalSnapshot={notifications.center} projectSnapshot={notifications.project} projectId={project?.id ?? null} projectName={project?.name ?? null} onClose={close} onBack={backToSettings} onSaved={() => { void notifications.refresh(); close() }} /></Suspense> : null}
     {dialog === 'permissions' ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><PermissionCenter projectName={project?.name ?? null} projectId={project?.id ?? null} highlightId={permissionHighlight} onClose={() => { setPermissionHighlight(null); close() }} /></Suspense> : null}
     {dialog === 'transfer' && project ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><ProjectTransferDialog project={project} onClose={close} onImported={async imported => { await navigation.transition({ type: 'SHOW_PROJECT', id: imported.id }); await navigation.selectProject(imported.id); setView('canvas') }} /></Suspense> : null}
+    {dialog === 'backup' ? <Suspense fallback={<p role="status" className="deferred-view-loading">{locale==='pt-BR'?'Carregando…':'Loading…'}</p>}><ProfileBackupDialog onClose={close} onBack={backToSettings} /></Suspense> : null}
     {dialog === 'execute' && project && executeRequest ? <ExecuteWithDialog projectId={project.id} request={executeRequest} onClose={() => { setExecuteRequest(null); close() }} onStarted={handle => { executeRequest.onStarted?.(); setRunHandle(handle) }} /> : null}
     {project && runHandle ? <RunWorkspace key={`${project.id}:${runHandle.runId}`} projectId={project.id} handle={runHandle} onClose={() => setRunHandle(null)} onOpenEnvironment={() => setDialog('environment')} onOpenNode={id => { setRevealNode({ projectId: project.id, id, request: Date.now() }); setView('canvas') }} /> : null}
     <NotificationToasts toasts={notificationDialogOpen ? [] : notifications.toasts} onOpen={toast => void openNotification(toast.notificationId, toast.deepLink)} onDismiss={notifications.dismissToast} />

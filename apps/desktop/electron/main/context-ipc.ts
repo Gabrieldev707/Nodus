@@ -37,6 +37,7 @@ export const contextIpcChannels = Object.freeze({
   saveNote: 'nodus:context:save-note',
   toggleChecklistItem: 'nodus:context:toggle-checklist-item',
   getDiagram: 'nodus:context:get-diagram',
+  dependencyDiagram: 'nodus:context:dependency-diagram',
   saveDiagram: 'nodus:context:save-diagram',
   chooseDiagramImage: 'nodus:context:choose-diagram-image',
   diagramAssetData: 'nodus:context:diagram-asset-data',
@@ -74,6 +75,7 @@ export interface ContextIpcServices {
   saveNote(input: SaveNoteInput): Note | Promise<Note>
   toggleChecklistItem(input: ToggleChecklistItemInput): Note | Promise<Note>
   getDiagram(projectId: string, nodeId: string): Diagram | null | Promise<Diagram | null>
+  dependencyDiagram?: ContextSurfaceService['dependencyDiagram']
   saveDiagram(input: SaveDiagramInput): Diagram | Promise<Diagram>
   importDiagramAsset?(projectId: string, nodeId: string, sourcePath: string): DiagramAssetReference | Promise<DiagramAssetReference>
   diagramAssetData?(projectId: string, nodeId: string, artifactRef: string): string | Promise<string>
@@ -185,6 +187,11 @@ export function registerContextIpc(
     [contextIpcChannels.getDiagram, (event, input) => {
       authorize(event); const value = parse(nodeScopeSchema, input, 'Invalid context node scope')
       return services.getDiagram(value.projectId, value.nodeId)
+    }],
+    [contextIpcChannels.dependencyDiagram, (event, input) => {
+      authorize(event); const value = parse(nodeScopeSchema.strict(), input, 'Invalid dependency diagram scope')
+      if (!services.dependencyDiagram) throw new Error('Dependency map unavailable')
+      return services.dependencyDiagram(value.projectId, value.nodeId)
     }],
     [contextIpcChannels.saveDiagram, (event, input) => {
       authorize(event); return services.saveDiagram(parse(saveDiagramInputSchema, input, 'Invalid Diagram input'))

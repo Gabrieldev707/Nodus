@@ -4,6 +4,7 @@ import { normalizeBrowserOrigin } from '@nodus/domain/browser-policy'
 import type { BrowserNodeSnapshot } from '@nodus/orchestration'
 import { ExternalLink, FileText, Globe, RotateCw, Square, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { userMessage } from '../i18n/user-message.js'
 
 export function BrowserInspector({ projectId, nodeId, onClose, embedded = false, focus = false }: { readonly projectId: string; readonly nodeId: string; readonly onClose: () => void; readonly embedded?: boolean; readonly focus?: boolean }) {
   useLocale()
@@ -27,7 +28,7 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false,
   }, [nodeId, projectId])
   useEffect(() => {
     let disposed = false
-    const refresh = () => { void load().catch((cause: unknown) => { if (!disposed) setError(cause instanceof Error ? cause.message : t("ui.browser_state_unavailable_2283d1")) }) }
+    const refresh = () => { void load().catch((cause: unknown) => { if (!disposed) setError(cause instanceof Error ? userMessage(cause) : t("ui.browser_state_unavailable_2283d1")) }) }
     refresh()
     const timer = window.setInterval(refresh, 1000)
     return () => { disposed = true; window.clearInterval(timer) }
@@ -38,7 +39,7 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false,
     if (pending) return
     setPending(true); setError(null)
     try { await operation(); await load() }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.browser_action_failed_c1a5ac")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.browser_action_failed_c1a5ac")) }
     finally { setPending(false) }
   }
   const open = () => {
@@ -57,7 +58,7 @@ export function BrowserInspector({ projectId, nodeId, onClose, embedded = false,
         metadata: { title: observation.title, observedAt: observation.observedAt, actor: observation.actor }, content: observation.text, selected: true,
       })
       setError(null)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.web_source_could_not_be_added_049c38")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.web_source_could_not_be_added_049c38")) }
   }
   const Frame = embedded ? 'div' : 'aside'
   return <Frame className={`${embedded ? 'inspector-embedded' : 'context-inspector'}${focus ? ' browser-focus' : ''}`} aria-label={embedded ? undefined : t("ui.browser_inspector_514fdd")}>

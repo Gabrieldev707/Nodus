@@ -1,4 +1,5 @@
 export * from './entities.js'
+export * from './diagram-engineering.js'
 export * from './agent-session.js'
 export * from './execution.js'
 export * from './handoff-state.js'
@@ -18,6 +19,10 @@ export * from './project-bundle.js'
 
 export * from './conversation-archive.js'
 export * from './library.js'
+export * from './architecture-flows.js'
+export * from './flow-run.js'
+export * from './engineering-flows.js'
+export * from './library-pt.js'
 export * from './media-flows.js'
 export * from './builder-intelligence.js'
 

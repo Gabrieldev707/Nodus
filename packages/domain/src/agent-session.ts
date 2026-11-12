@@ -11,7 +11,8 @@ export const agentConfigurationSchema = z.object({
   sandboxMode: z.enum(['read-only', 'workspace-write']).nullable(), permissionMode: z.enum(['deny', 'ask']).nullable(),
 }).strict().superRefine((value, ctx) => {
   if (value.executorId === 'codex' && (value.reasoningMode === 'xhigh' || value.reasoningMode === 'max')) ctx.addIssue({ code: 'custom', message: 'Unsupported Codex effort' })
-  if (value.executorId === 'claude' && (value.sandboxMode !== null || value.permissionMode !== null)) ctx.addIssue({ code: 'custom', message: 'Claude sandbox/permissions are CLI managed' })
+  // Claude approvals stay CLI-managed; the reviewed sandbox decides whether it may edit project files.
+  if (value.executorId === 'claude' && value.permissionMode !== null) ctx.addIssue({ code: 'custom', message: 'Claude approvals are CLI managed' })
 })
 export type AgentConfiguration = z.infer<typeof agentConfigurationSchema>
 export const agentSessionSchema = z.object({
@@ -39,7 +40,7 @@ export const executionContractSchema = z.object({
 }).strict().superRefine((value, ctx) => {
   const executor = value.agent.configuration.executorId
   if (value.agent.type !== (executor === 'codex' ? 'CODEX' : 'CLAUDE_CODE') || value.permissions.resource !== `executor:${executor}`) ctx.addIssue({ code: 'custom', message: 'Agent and permissions mismatch' })
-  if (value.permissions.approvalPolicy !== (value.agent.configuration.permissionMode ?? 'CLI_DEFAULT') || (executor === 'claude' && value.permissions.effectiveSandbox !== 'CLI_MANAGED') || (executor === 'codex' && (value.permissions.effectiveSandbox === 'CLI_MANAGED' || value.agent.configuration.sandboxMode && value.permissions.effectiveSandbox !== value.agent.configuration.sandboxMode))) ctx.addIssue({ code: 'custom', message: 'Effective permissions differ from reviewed configuration' })
+  if (value.permissions.approvalPolicy !== (value.agent.configuration.permissionMode ?? 'CLI_DEFAULT') || (executor === 'claude' && (value.agent.configuration.sandboxMode ? value.permissions.effectiveSandbox !== value.agent.configuration.sandboxMode : false)) || (executor === 'codex' && (value.permissions.effectiveSandbox === 'CLI_MANAGED' || value.agent.configuration.sandboxMode && value.permissions.effectiveSandbox !== value.agent.configuration.sandboxMode))) ctx.addIssue({ code: 'custom', message: 'Effective permissions differ from reviewed configuration' })
   if (value.agent.continuation && executor !== value.agent.continuation.vendor) ctx.addIssue({ code: 'custom', message: 'Unsupported continuation' })
 })
 export type ExecutionContract = z.infer<typeof executionContractSchema>

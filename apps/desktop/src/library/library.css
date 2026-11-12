@@ -49,3 +49,18 @@
 
 .media-preparation-notice { display: flex; flex: none; align-items: flex-start; gap: 8px; margin: 0; padding: 10px 14px; color: var(--text-secondary); background: var(--surface); border-bottom: 1px solid var(--border); font-size: 12px; line-height: 1.5; }
 .media-preparation-notice svg { flex: none; margin-top: 2px; }
+
+.flow-run__engineering { max-height: min(34vh, 300px); overflow: auto; font-size: 12px; line-height: 1.5; }
+.flow-run__engineering summary { cursor: pointer; overflow-wrap: anywhere; }
+.flow-run__engineering dl { display: grid; gap: 4px; margin: 10px 0; }
+.flow-run__engineering dt { font-weight: 600; }
+.flow-run__engineering dd { margin: 0 0 8px; overflow-wrap: anywhere; }
+.flow-run__engineering label { display: grid; gap: 4px; margin-block: 8px; }
+.flow-run__engineering select { max-width: 100%; min-width: 0; }
+.flow-review__payload { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 44vh; overflow: auto; font-size: 12px; }
+
+.flow-run--docked > header { flex-wrap: wrap; }
+.flow-run dialog.navigation-dialog.sheet { background: var(--surface); backdrop-filter: none; }
+@media (max-width: 520px) { .flow-run--docked > header > strong { flex-basis: 100%; } }
+
+.builder-remote-assist dialog.navigation-dialog.sheet { background: var(--surface); backdrop-filter: none; }

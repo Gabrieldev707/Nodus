@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { NotificationSnapshot } from '@nodus/domain'
 import type { NotificationPresentation } from '@nodus/orchestration'
 import { boundedToasts } from './notification-model.js'
+import { userMessage } from '../i18n/user-message.js'
 
 export function useNotifications(projectId: string | null) {
   const [center, setCenter] = useState<NotificationSnapshot | null>(null)
@@ -19,7 +20,7 @@ export function useNotifications(projectId: string | null) {
         currentProject ? window.nodus.notifications.snapshot(currentProject) : Promise.resolve(null),
       ])
       setCenter(all); setProject(scoped); setError(null)
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.notifications_unavailable_163284")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.notifications_unavailable_163284")) }
   }, [])
   useEffect(() => { void refresh() }, [projectId, refresh])
   useEffect(() => {

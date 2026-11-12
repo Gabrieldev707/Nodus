@@ -1,0 +1,56 @@
+{
+  "recordedAt": "2026-11-05T04:22:11.636Z",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "gate": "All 10 cases must pass strict schema, active catalog, intent, no premature mutation and explicit Apply checks; ambiguous intent requires questions. Any failure keeps the Haiku switch closed.",
+  "totalCalls": 2,
+  "passed": 0,
+  "total": 2,
+  "results": [
+    {
+      "id": "build",
+      "expected": [
+        "flow_web_app"
+      ],
+      "pass": false,
+      "payloadSha256": "6c9f7a98486ca71cce70312047dba57b9c4c1b0bc5c0eff6f73cb9e01796ffd4",
+      "error": "Provider returned unsupported content; no tools or Canvas mutations allowed.",
+      "durationMs": 22134,
+      "response": {
+        "http": 200,
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "finishReason": "length",
+        "usage": {
+          "promptTokens": 3091,
+          "completionTokens": 1800,
+          "totalTokens": 4891,
+          "cost": 0
+        },
+        "content": null
+      }
+    },
+    {
+      "id": "feature",
+      "expected": [
+        "flow_feature_delivery"
+      ],
+      "pass": false,
+      "payloadSha256": "c4d1c051fc35a9dbc422197a7def3fd721dfc2c71478d6396a8f4821aa29851d",
+      "error": "Provider returned unsupported content; no tools or Canvas mutations allowed.",
+      "durationMs": 14853,
+      "response": {
+        "http": 200,
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "provider": "Nvidia",
+        "finishReason": "length",
+        "usage": {
+          "promptTokens": 3078,
+          "completionTokens": 1800,
+          "totalTokens": 4878,
+          "cost": 0
+        },
+        "content": null
+      }
+    }
+  ]
+}

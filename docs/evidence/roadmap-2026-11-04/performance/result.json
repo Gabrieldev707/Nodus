@@ -1,0 +1,97 @@
+{
+  "results": [
+    {
+      "nodes": 50,
+      "edges": 100,
+      "panChangesViewport": true,
+      "zoomGestureCompleted": true,
+      "dragChangesNode": true,
+      "renderedNodes": 50,
+      "renderer": {
+        "visible": "visible",
+        "focused": true
+      },
+      "fps": null,
+      "classification": "UNQUALIFIED_NATIVE_WINDOW_UNOBSERVABLE"
+    },
+    {
+      "nodes": 200,
+      "edges": 400,
+      "panChangesViewport": true,
+      "zoomGestureCompleted": true,
+      "dragChangesNode": true,
+      "renderedNodes": 200,
+      "renderer": {
+        "visible": "visible",
+        "focused": true
+      },
+      "fps": null,
+      "classification": "UNQUALIFIED_NATIVE_WINDOW_UNOBSERVABLE"
+    }
+  ],
+  "frozenPath": "docs/evidence/ev3/benchmark-2026-09-08T09-32-10.236Z/result.json",
+  "frozenSha256Before": "523365fe9bd73c8f8620348e8f49570e85ccc495bb1d7f1d5c426513e491a7f4",
+  "frozenSha256After": "523365fe9bd73c8f8620348e8f49570e85ccc495bb1d7f1d5c426513e491a7f4",
+  "baseline": [
+    {
+      "label": "normal",
+      "count": 24,
+      "edgeCount": 48,
+      "fps": [
+        {
+          "name": "pan",
+          "fps": 59.088693957115005
+        },
+        {
+          "name": "pinch-wheel-zoom",
+          "fps": 60.0037573033369
+        },
+        {
+          "name": "frame-drag-with-children",
+          "fps": 60.00368120743604
+        }
+      ]
+    },
+    {
+      "label": "reference",
+      "count": 100,
+      "edgeCount": 200,
+      "fps": [
+        {
+          "name": "pan",
+          "fps": 59.110388650805376
+        },
+        {
+          "name": "pinch-wheel-zoom",
+          "fps": 60.00306138068269
+        },
+        {
+          "name": "frame-drag-with-children",
+          "fps": 60.00130437618212
+        }
+      ]
+    },
+    {
+      "label": "stress",
+      "count": 320,
+      "edgeCount": 640,
+      "fps": [
+        {
+          "name": "pan",
+          "fps": 53.73334825926341
+        },
+        {
+          "name": "pinch-wheel-zoom",
+          "fps": 59.73557054107152
+        },
+        {
+          "name": "frame-drag-with-children",
+          "fps": 56.82233873917815
+        }
+      ]
+    }
+  ],
+  "comparison": "No performance conclusion: frozen baseline uses different counts and geometry; current test root process has MainWindowHandle=0 and is absent from native control. No FPS certified, no experimental flags or background throttling changes.",
+  "agentLatency": "Not measured: requires an authenticated provider, locked in queue.",
+  "memory30Minutes": "Not qualified: requires a valid observed native foreground session with running flow."
+}

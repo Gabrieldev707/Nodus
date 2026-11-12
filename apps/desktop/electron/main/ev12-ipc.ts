@@ -37,7 +37,7 @@ export function registerEv12Ipc(
     [ev12IpcChannels.permissionResolve, (event, input) => services.permissions.resolve(parse(event, resolvePermissionInputSchema, input))],
     [ev12IpcChannels.permissionSaveRule, (event, input) => services.permissions.saveRule(parse(event, savePermissionRuleInputSchema, input))],
     [ev12IpcChannels.permissionRemoveRule, (event, input) => services.permissions.removeRule(parse(event, idScope, input).id)],
-    [ev12IpcChannels.recoverySnapshot, event => { parse(event, z.object({}).strict(), {}); return services.recovery.snapshot() }],
+    [ev12IpcChannels.recoverySnapshot, (event, input) => { parse(event, z.undefined(), input); return services.recovery.snapshot() }],
     [ev12IpcChannels.bundleSummary, (event, input) => services.bundles.create(parse(event, projectScope, input).projectId).manifest],
     [ev12IpcChannels.bundleExport, async (event, input) => { const projectId = parse(event, projectScope, input).projectId; const path = await dialogs.exportPath(projectId); return path ? { path, preview: await services.bundles.exportFile(projectId, path) } : null }],
     [ev12IpcChannels.bundlePreviewImport, async (event, input) => { const authorityProjectId = parse(event, projectScope, input).projectId; const path = await dialogs.importPath(); return path ? { path, preview: await services.bundles.previewFile(authorityProjectId, path) } : null }],

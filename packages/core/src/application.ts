@@ -1,4 +1,9 @@
+import { FlowRunService } from './flow-run-service.js'
+import { flowFileEvidence } from './flow-file-evidence.js'
+import { CanvasTrashService } from './canvas-trash-service.js'
+import { CanvasTrashRepository } from '@nodus/persistence'
 import type { Run } from '@nodus/domain'
+import { reviewedPermissionAction } from '@nodus/domain'
 import { InteractiveAgentTerminals } from './interactive-agent-terminals.js'
 import {NativeConversationService,type ConversationApiPort} from './native-conversation-service.js'
 import { CanvasAgentBindingService } from './canvas-agent-binding-service.js'
@@ -70,6 +75,7 @@ import {
   FileSelectionRepository,
   HandoffRepository,
   migrate,
+  migrationIds,
   openNodusDatabase,
   NodeRepository,
   NoteRepository,
@@ -105,6 +111,7 @@ import {
 
 import { attachActivityProjector } from './activity-projector.js'
 import { EnvironmentService } from './environment-service.js'
+import { ProfileBackupService } from './profile-backup.js'
 import { createCoreRuntime } from './runtime.js'
 
 export interface CoreApplicationOptions {
@@ -116,6 +123,8 @@ export interface CoreApplicationOptions {
     readonly logRoot?: string
   }
   readonly artifactsRoot?: string
+  /** Product version recorded in profile backups. */
+  readonly appVersion?: string
   /** Legacy native host port retained for Gate 3/4 compatibility; delivery is invoked only by NotificationService. */
   readonly notifications?: Readonly<{ notify(input: Readonly<{ title: string; body: string; projectId: string; runId: string | null }>): void | Promise<void> }>
   readonly notificationPresentation?: NotificationPresentationPort
@@ -391,7 +400,9 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     activity: { find: (projectId, eventType, occurredAt, entityId) => repositories.activity.findProjection(projectId, eventType, occurredAt, entityId)?.id ?? null },
     presentation: notificationPresentation, capabilities: notificationCapabilities, clock, createId,
   })
+  const canvasTrashStore = new CanvasTrashRepository(database.sqlite)
   const canvasStructure = new CanvasStructureService({
+    isPurged: id => canvasTrashStore.isPurged(id),
     store: repositories.canvasDocuments, nodes: repositories.nodes, projects: repositories.projects, clock,
     runtime: projectId => {
       reconcileProject(projectId)
@@ -487,14 +498,14 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       session = updateManagedSession(session, 'STARTING', null)
       return session
     },
-    authorize: (projectId, executorId) => permissionService.authorize({
+    authorize: (projectId, executorId, previewId) => permissionService.authorize({
       projectId, workSessionId: (() => {
         const id = repositories.navigation.preferences().activeSessionId
         const active = id ? repositories.navigation.get(id) : null
         return active?.projectId === projectId ? active.id : null
       })(), nodeId: null, runId: null, terminalSessionId: null,
       capability: executorId === 'shell' ? 'PROCESS_START' : 'EXTERNAL_INTEGRATION_ACTION', resource: `executor:${executorId}`,
-      action: `Execute structured Run with ${executorId}`, reason: executorId === 'shell' ? 'Start a confirmed project-owned Terminal command' : 'Dispatch confirmed work to an external AI CLI integration',
+      action: reviewedPermissionAction(`Execute structured Run with ${executorId}`, previewId), reason: executorId === 'shell' ? 'Start a confirmed project-owned Terminal command' : 'Dispatch confirmed work to an external AI CLI integration',
     }).then(() => undefined),
     execute: async (executorId, input) => {
       const service = runServices.get(executorId)
@@ -544,7 +555,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       if (!project || !agent || agent.projectId !== projectId || agent.cwd !== project.workspacePath) throw new Error('AgentSession not found in project workspace')
       return agent
     },
-    authorize: async (projectId,agentId) => { await permissionService.authorize({projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'PROCESS_START',resource:'agent-terminal:'+agentId,action:'Start interactive CLI process',reason:'Start a project-owned coding agent process'}); await permissionService.authorize({ projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'EXTERNAL_INTEGRATION_ACTION',resource:'agent-terminal:'+agentId,action:'Open interactive agent CLI',reason:'Start the official coding CLI in this project. Prompts, model choices and action approvals are handled inside this terminal; saved Nodus tasks remain separate.' }) },
+    authorize: async (projectId,agentId,approvalId) => { await permissionService.authorize({projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'PROCESS_START',resource:'agent-terminal:'+agentId,action:approvalId ? reviewedPermissionAction('Start interactive CLI process',approvalId) : 'Start interactive CLI process',reason:'Start a project-owned coding agent process'}); await permissionService.authorize({ projectId,workSessionId:null,nodeId:null,runId:null,terminalSessionId:null,capability:'EXTERNAL_INTEGRATION_ACTION',resource:'agent-terminal:'+agentId,action:approvalId ? reviewedPermissionAction('Open interactive agent CLI',approvalId) : 'Open interactive agent CLI',reason:'Start the official coding CLI in this project. Prompts, model choices and action approvals are handled inside this terminal; saved Nodus tasks remain separate.' }) },
     cancelPermission: async (projectId,agentId) => { for (const request of permissionService.snapshot(projectId).pending) if(request.resource==='agent-terminal:'+agentId) await permissionService.resolve({requestId:request.id,decision:'DENY',persistScope:null}) },
     launch: async agent => {
       const codex = agent.configuration.executorId === 'codex'
@@ -560,7 +571,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
   const execution = {
     agentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.snapshot(projectId,agentId),
-    startAgentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.start(projectId,agentId),
+    startAgentTerminal: (projectId:string,agentId:string,approvalId?:string) => interactiveAgentTerminals.start(projectId,agentId,approvalId),
     cancelAgentTerminal: (projectId:string,agentId:string) => interactiveAgentTerminals.cancel(projectId,agentId),
     workspace: (projectId: string): ExecutionWorkspaceSnapshot => {
       if (!repositories.projects.get(projectId)) throw new Error('Project not found')
@@ -1076,9 +1087,46 @@ export function createCoreApplication(options: CoreApplicationOptions) {
   })
 
   const library = new LibraryService({ store: repositories.library, documents: repositories.canvasDocuments, canvas: canvasStructure, nodes: repositories.nodes, notes: repositories.notes, connections: repositories.connections, projects: repositories.projects, clock, listSources: projectId => [...sources.list(projectId)], saveNote: input => contextSurfaces.saveNote(input) })
+  const flows = new FlowRunService({
+    store: repositories.library, nodes: repositories.nodes, connections: repositories.connections, notes: repositories.notes, diagrams: repositories.diagrams, selections: repositories.fileSelections, conversations: repositories.nativeConversations, clock,
+    fileEvidence: (projectId, paths) => { const project = repositories.projects.get(projectId); return project ? flowFileEvidence(project.workspacePath, paths) : null },
+    execution: {
+      preview: async (projectId, node, instruction, selectedProfileId, purpose) => {
+        const agentId = node.configuration['agentSessionId']
+        const session = typeof agentId === 'string' ? repositories.agents.session(agentId) : null
+        if (purpose === 'IMPLEMENT') {
+          if (!session || session.projectId !== projectId) throw new Error('FLOW_NO_AGENT')
+          return execution.previewRun({ projectId, profileId: session.configuration.profileId, agentSessionId: session.id, source: { kind: 'PROJECT', id: projectId }, instruction })
+        }
+        let profile = (await execution.listProfiles(projectId)).find(item => item.id === selectedProfileId)
+        if (!profile || !['codex', 'claude'].includes(profile.executorId)) throw new Error('FLOW_REVIEW_PROFILE')
+        if (profile.sandboxMode !== 'read-only' || profile.executorId === 'codex' && profile.permissionMode !== 'deny') {
+          const base = profile
+          profile = (await execution.listProfiles(projectId)).find(item => item.name === ('Review · ' + base.name).slice(0, 80) && item.executorId === base.executorId && item.model === base.model && item.reasoningMode === base.reasoningMode && item.sandboxMode === 'read-only' && item.permissionMode === (base.executorId === 'codex' ? 'deny' : null))
+            ?? await execution.saveProfile({ projectId, name: ('Review · ' + base.name).slice(0, 80), kind: 'REVIEW', executorId: base.executorId as 'codex' | 'claude', model: base.model, reasoningMode: base.reasoningMode, sandboxMode: 'read-only', permissionMode: base.executorId === 'codex' ? 'deny' : null, isDefault: false })
+        }
+        return execution.previewRun({ projectId, profileId: profile.id, source: { kind: 'PROJECT', id: projectId }, instruction })
+      },
+      start: (projectId, previewId, beforeDispatch) => execution.startRun(projectId, previewId, beforeDispatch),
+      detail: (projectId, runId) => execution.runDetail(projectId, runId),
+      saveNote: (projectId, nodeId, markdown, expectedVersion) => contextSurfaces.saveNote({ projectId, nodeId, markdown, expectedVersion }),
+    },
+  })
+  let detachFlowResults: (() => void)[] = []
+  const canvasTrash = new CanvasTrashService({
+    nodes: repositories.nodes, projects: repositories.projects, canvas: canvasStructure, store: canvasTrashStore, clock,
+    isActive: node => {
+      if (canvasStructure.runtime(node.projectId).some(item => item.nodeId === node.id && item.canStop)) return true
+      const sessionId = node.configuration['agentSessionId']
+      if (typeof sessionId !== 'string') return false
+      const session = repositories.agents.session(sessionId)
+      return interactiveAgentTerminals.isLive(sessionId) || Boolean(session?.activeRunId || session?.reservationId)
+    },
+  })
   return {
     nativeConversations,
     library,
+    flows,
     agentSessions,
     runtime,
     database,
@@ -1092,6 +1140,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     conversationNodes,
     canvasService,
     canvasStructure,
+    canvasTrash,
     contextSurfaces,
     contextHandoffs,
     sources,
@@ -1110,6 +1159,7 @@ export function createCoreApplication(options: CoreApplicationOptions) {
     permissionService,
     recoveryService,
     projectBundleService,
+    profileBackup: new ProfileBackupService({ profileRoot: dirname(options.databasePath), sqlite: database.sqlite, appVersion: options.appVersion ?? 'development', knownMigrations: migrationIds, clock }),
     terminalActions,
     browserActions,
     execution,
@@ -1121,9 +1171,10 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       repositories.permissionRules.expireSessionRules()
       detachActivity = attachActivityProjector(events, repositories.activity)
       notificationService.attach()
+      detachFlowResults = ['RUN_COMPLETED', 'RUN_FAILED', 'RUN_INTERRUPTED'].map(type => events.subscribe(type as 'RUN_COMPLETED' | 'RUN_FAILED' | 'RUN_INTERRUPTED', event => flows.reconcile(event.payload.projectId)))
       recoveryService.start()
       permissionService.expirePending()
-      for (const project of repositories.projects.list()) { reconcileProject(project.id); agentSessions.reconcile(project.id) }
+      for (const project of repositories.projects.list()) { reconcileProject(project.id); agentSessions.reconcile(project.id); flows.reconcileRestart(project.id) }
       return runtime.start()
     },
     async stop() {
@@ -1132,6 +1183,8 @@ export function createCoreApplication(options: CoreApplicationOptions) {
       await browserService.shutdown()
       await Promise.all([...runServices.values()].map(service => service.shutdown()))
       notificationService.detach()
+      for (const detach of detachFlowResults) detach()
+      detachFlowResults = []
       detachActivity?.()
       detachActivity = null
       const snapshot = runtime.stop()

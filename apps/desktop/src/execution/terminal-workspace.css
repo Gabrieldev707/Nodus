@@ -59,3 +59,6 @@
 .agent-completion-mark { color: var(--running); font-size: 11px; }.agent-execution-summary { margin: 12px 0; }
 .agent-quick-review dl > div { margin: 10px 0; }.agent-quick-review dt { font-weight: 550; }.agent-quick-review dd { margin: 3px 0; color: var(--text-secondary); line-height: 1.5; }
 .agent-task-composer textarea { min-height: 64px; }.agent-session-identity details { margin: 0; }
+
+/* Ended sessions stay reachable but out of the way of live ones. */
+.terminal-session-ended{margin-top:8px;border-top:1px solid var(--border);padding-top:6px}.terminal-session-ended>summary{cursor:pointer;padding:6px 4px;font-size:11px;color:var(--text-muted);list-style-position:inside}.terminal-session-ended>summary:hover{color:var(--text-secondary)}

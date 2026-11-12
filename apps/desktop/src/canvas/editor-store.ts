@@ -30,6 +30,10 @@ class EditorHistory {
   undo() { const previous = this.past.pop(); if (previous) { this.future.push(this.current); this.current = previous } return this.current }
   redo() { const next = this.future.pop(); if (next) { this.past.push(this.current); this.current = next } return this.current }
   replaceCurrent(next: EditorSnapshot) { this.current = next }
+  forgetNode(id: string) {
+    const without = (snapshot: EditorSnapshot): EditorSnapshot => ({ structure: { ...snapshot.structure, nodes: snapshot.structure.nodes.filter(node => node.id !== id) }, edges: snapshot.edges.filter(edge => edge.source !== id && edge.target !== id) })
+    this.past = this.past.map(without); this.future = this.future.map(without); this.current = without(this.current)
+  }
 }
 
 /** Per-project instance. Geometry, selection and runtime have independent subscriptions. */
@@ -56,6 +60,7 @@ export class CanvasEditor {
     this.store.setState({ selectedIds }); this.project(this.history.current)
   }
   get structure() { return this.history.current.structure }
+  forgetPurgedNode(id: string) { this.metadata.delete(id); this.history.forgetNode(id); this.project(this.history.current) }
   adoptPersisted(document: CanvasDocument, nodes: NodusFlowNode[], edges: NodusFlowEdge[]) {
     if (this.store.getState().dirty || this.store.getState().saving) throw new Error('Save current Canvas changes before receiving a Path')
     for (const node of nodes) this.metadata.set(node.id, node.data)

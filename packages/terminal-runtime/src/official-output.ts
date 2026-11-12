@@ -29,6 +29,11 @@ export class OfficialOutputReader {
       if (typeof messageId === 'string' && messageId.length > 0 && messageId.length <= 512 && typeof text === 'string' && text.length > 0 && !this.ids.has(messageId) && this.ids.size < 10000) {
         this.ids.add(messageId); events.push({ type: 'AGENT_MESSAGE', sessionId, vendor: this.vendor, messageId, text, occurredAt })
       }
+      // A print-mode run cannot ask for approval; the final result lists what the CLI refused, so a blocked Run is not reported as plain success.
+      if (this.vendor === 'claude' && value['type'] === 'result' && Array.isArray(value['permission_denials']) && value['permission_denials'].length) {
+        const tools = value['permission_denials'].flatMap(item => item && typeof item === 'object' && typeof item.tool_name === 'string' ? [item.tool_name.slice(0, 64)] : []).slice(0, 100)
+        events.push({ type: 'PERMISSION_DENIED', sessionId, vendor: 'claude', tools, occurredAt })
+      }
       if (this.vendor === 'codex' && value['type'] === 'turn.completed' && value['usage'] && typeof value['usage'] === 'object') {
         const allowed = ['input_tokens', 'cached_input_tokens', 'cache_write_tokens', 'output_tokens', 'reasoning_output_tokens']
         const usage = Object.fromEntries(Object.entries(value['usage']).filter(([key, count]) => allowed.includes(key) && typeof count === 'number' && Number.isSafeInteger(count) && count >= 0)) as Record<string, number>

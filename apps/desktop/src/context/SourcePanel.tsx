@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { describeSource, NODUS_SOURCE_DRAG_TYPE, sourceDragPayload } from './source-model.js'
 import { ResearchFindings } from './ResearchFindings.js'
+import { userMessage } from '../i18n/user-message.js'
 
 const types: readonly SourceType[] = [
   'FILE', 'FOLDER', 'NOTE', 'DIAGRAM', 'GIT_STATUS', 'GIT_DIFF', 'GIT_COMMIT', 'RUN_RESULT',
@@ -62,7 +63,7 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
     if (!window.nodus) return
     setLoading(true)
     try { setSources(await window.nodus.context.listSources(projectId)); setError(null) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.sources_could_not_be_loaded_76c01d")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.sources_could_not_be_loaded_76c01d")) }
     finally { setLoading(false) }
   }, [projectId])
   useEffect(() => { void load() }, [load, refreshToken])
@@ -76,17 +77,17 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
     try {
       await window.nodus.context.createSource(inputFor(projectId, type, reference, content, startLine, endLine))
       setReference(''); setContent(''); setStartLine(''); setEndLine(''); setAdding(false); await load()
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.source_could_not_be_added_00aaf9")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.source_could_not_be_added_00aaf9")) }
   }
   const toggle = async (source: Source) => {
     if (!window.nodus) return
     try { await window.nodus.context.setSourceSelected(projectId, source.id, !source.selected); await load() }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.source_selection_could_not_be_changed_c2c89a")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.source_selection_could_not_be_changed_c2c89a")) }
   }
   const remove = async (source: Source) => {
     if (!window.nodus) return
     try { await window.nodus.context.removeSource(projectId, source.id); if (detail?.inspection.source.id === source.id) setDetail(null); await load() }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.source_could_not_be_removed_04cd2b")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.source_could_not_be_removed_04cd2b")) }
   }
   const inspect = async (source: Source, openOrigin = false) => {
     if (!window.nodus) return
@@ -97,7 +98,7 @@ export function SourcePanel({ projectId, onSelectionChanged, refreshToken = 0 }:
       ])
       const current = compilation?.selections[0]?.content ?? null
       setDetail({ inspection, preview: current === null ? null : current.length > 50_000 ? `${current.slice(0, 50_000)}\n… preview truncated` : current })
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.source_could_not_be_inspected_99347d")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.source_could_not_be_inspected_99347d")) }
   }
   const needsReference = !['GIT_STATUS', 'GIT_DIFF'].includes(type)
   const needsContent = ['CONVERSATION_SELECTION', 'WEB_SOURCE', 'EXTERNAL_INTEGRATION'].includes(type)

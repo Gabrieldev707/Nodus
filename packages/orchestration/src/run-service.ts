@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 const contractHashText = (value: string) => createHash('sha256').update(value).digest('hex')
-import { appendFile, mkdir, writeFile } from 'node:fs/promises'
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import type { AgentResponse, PreparedExecutionContract, Run, RunExecutionConfigSnapshot, RunResult } from '@nodus/domain'
@@ -8,6 +8,11 @@ import type { EventBus } from '@nodus/events'
 import type { RunExecutionAdapter, RunExecutionEvent } from '@nodus/terminal-runtime'
 import { redactContextContent } from './source-service.js'
 import { contractHash, canonicalContract } from './agent-session-service.js'
+
+/** Content fingerprints of the files Git reports as changed, so a Run only claims the changes it made. */
+async function fingerprint(cwd: string, paths: readonly string[]): Promise<Map<string, string | null>> {
+  return new Map(await Promise.all(paths.map(async path => [path, await readFile(join(cwd, path)).then(data => createHash('sha256').update(data).digest('hex'), () => null)] as const)))
+}
 import { executionContractSchema } from '@nodus/domain'
 
 export interface RunStore {
@@ -33,7 +38,7 @@ export interface GitObservation {
   readonly diff: string | null
 }
 
-export interface GitObserver { observe(cwd: string): Promise<GitObservation> }
+export interface GitObserver { observe(cwd: string): Promise<GitObservation>; statuses?(cwd: string): Promise<ReadonlyMap<string, string> | null> }
 export interface ExecuteRunInput {
   readonly agentSessionId?: string
   readonly executionContract?: PreparedExecutionContract
@@ -200,11 +205,17 @@ export class RunService {
     let exitCode: number | null = null
     let failureReason: string | null = null
     let deadlineExceeded = false
+    const denied: string[] = []
+    let before = new Map<string, string | null>()
     let timeout: ReturnType<typeof setTimeout> | undefined
     const deadline = new Promise<never>((_resolve, reject) => { timeout = setTimeout(() => { deadlineExceeded = true; reject(new Error('Execution timed out; adapter was stopped')) }, this.dependencies.timeoutMs ?? 600_000) })
     try {
       if (this.stopping) throw new Error('Executor closed before dispatch')
+      // The adapter stream is lazy: the CLI starts on the first next(), so this baseline precedes any change it makes.
+      const baseline = this.dependencies.git.statuses?.(input.cwd).catch(() => null)
       await input.beforeDispatch?.(run)
+      const dirty = await baseline
+      before = await fingerprint(input.cwd, dirty ? [...dirty].filter(([, status]) => status !== 'IGNORED').map(([path]) => path) : [])
       while (exitCode === null) {
         const next = await Promise.race([stream.next(), deadline])
         if (next.done) throw new Error(`Adapter output ended before Run completion: ${runId}`)
@@ -227,6 +238,8 @@ export class RunService {
             narrativeTruncated ||= redacted.content.length > remaining || messages.size >= 10000
             if (messages.size < 10000 && remaining > 0) { const text = redacted.content.slice(0, remaining); messages.set(next.value.messageId, text); narrativeCharacters += text.length + (messages.size > 1 ? 2 : 0) }
           }
+        } else if (next.value.type === 'PERMISSION_DENIED') {
+          denied.push(...next.value.tools)
         } else if (next.value.type === 'CLI_USAGE') {
           this.dependencies.runs.updateMetadata?.(runId, { cliUsage: { vendor: next.value.vendor, source: next.value.source, tokens: next.value.tokens, billing: 'NOT_INFERRED' } }, next.value.occurredAt)
         } else if (next.value.type === 'OUTPUT') {
@@ -260,7 +273,10 @@ export class RunService {
     if (failureReason) this.dependencies.runs.updateMetadata?.(runId, { failureReason, ...(userStopped ? { terminationReason: 'USER_STOP' } : deadlineExceeded ? { terminationReason: "TIMEOUT" } : {}) }, completedAt)
     const status: RunResult['status'] = userStopped ? 'INTERRUPTED' : failureReason === null && exitCode === 0 ? 'COMPLETED' : 'FAILED'
     const git = await this.dependencies.git.observe(input.cwd)
-    this.dependencies.runs.updateMetadata?.(runId, { gitObservationAvailable: git.available }, completedAt)
+    const after = await fingerprint(input.cwd, git.changedFiles)
+    // Files already dirty before dispatch count only if this Run changed (or reverted) them.
+    const changedFiles = [...new Set([...after.keys(), ...before.keys()])].filter(path => !before.has(path) || !after.has(path) || before.get(path) === null || before.get(path) !== after.get(path)).sort()
+    this.dependencies.runs.updateMetadata?.(runId, { gitObservationAvailable: git.available, ...(denied.length ? { permissionDenials: { count: denied.length, tools: [...new Set(denied)] } } : {}) }, completedAt)
     const diffArtifact = git.diff ? diffPath : null
     if (git.diff) await writeFile(diffPath, git.diff, 'utf8')
     let response: AgentResponse | null = null
@@ -272,7 +288,7 @@ export class RunService {
     }
     const result: RunResult = {
       agentResponseId: response?.id ?? null,
-      id: this.createId(), runId, status, changedFiles: [...git.changedFiles], diffArtifact,
+      id: this.createId(), runId, status, changedFiles, diffArtifact,
       testResults: null, durationMs: Math.max(0, Date.parse(completedAt) - Date.parse(startedAt)), exitCode,
       sourcesConsulted: [], artifacts: [contextPath, terminalLogPath, resultPath, ...(contractPath ? [contractPath] : []), ...(diffArtifact ? [diffArtifact] : [])],
       createdAt: completedAt,

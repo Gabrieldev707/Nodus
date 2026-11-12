@@ -85,7 +85,7 @@ button.notification-content.ui-button:hover { background: var(--hover); }
 button.executor-card.ui-button { display: grid; min-height: 120px; place-items: center; align-content: center; gap: var(--space-1); padding: var(--space-4); }
 button.executor-card.ui-button[aria-pressed="true"] { border: 1px solid var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-strong); }
 .executor-card .executor-glyph, .executor-card[aria-pressed="true"] .executor-glyph { width: 32px; height: 32px; background: transparent; box-shadow: none; }
-.library-view > header h2, .history-view > header h2, .usage-view h2 { margin-top: 0; }
+.library-view > header h2, .history-view > header h2 { margin-top: 0; }
 .library-filters { flex-wrap: wrap; gap: var(--space-3); align-items: end; }
 .library-filters input { min-height: var(--control-height); padding-inline: var(--space-2); }
 .library-view > nav { width: fit-content; padding: 3px; gap: 2px; background: var(--surface-secondary); border: 1px solid var(--border); border-radius: var(--radius-surface); }
@@ -106,10 +106,6 @@ button.executor-card.ui-button[aria-pressed="true"] { border: 1px solid var(--te
 .permission-primary-actions { padding-top: var(--space-2); }
 .permission-policy-form { align-items: end; }
 .permission-rule-list strong { font-size: var(--type-body); }
-.usage-table { border-collapse: collapse; }
-.usage-table th, .usage-table td { padding-block: var(--space-3); font-variant-numeric: tabular-nums; }
-.usage-view section { border-top: 1px solid var(--border); padding-top: var(--space-4); }
-.usage-toolbar { flex-wrap: wrap; }
 .environment-tabs button.ui-button[aria-selected="true"] { border-bottom: 2px solid var(--text-secondary); background: var(--selected); }
 .source-list > li { border-radius: var(--radius-control); padding: var(--space-2); }
 .source-list label strong { line-height: var(--line-body); }
@@ -261,3 +257,57 @@ input::placeholder, textarea::placeholder { color: var(--text-secondary); opacit
 :root :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"]), textarea, select){border-color:var(--border);border-radius:8px;box-shadow:inset 0 1px 2px color-mix(in srgb,var(--text) 3%,transparent)}
 :root body :is(input,textarea,select):focus-visible:not(:disabled){outline:2px solid var(--text-secondary);outline-offset:2px}
 :root :where(input,textarea)::placeholder{color:var(--text-secondary);opacity:1;font:inherit;letter-spacing:normal}
+
+.canvas-empty__actions { display:flex; gap:8px; margin-top:12px; justify-content:center; pointer-events:auto; }
+
+.home-view { padding: 32px clamp(16px, 4vw, 48px); display: grid; gap: 24px; max-width: 1100px; margin-inline: auto; overflow-y: auto; height: 100%; align-content: start; }
+.home-view h2 { margin: 0 0 6px; font-size: 24px; }
+.home-view header p { margin: 4px 0; max-width: 62ch; color: var(--muted, inherit); }
+.home-project { font-size: 12px; opacity: .8; }
+.home-paths { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.home-card { display: grid; gap: 10px; align-content: start; height: 100%; padding: 20px; border: 1px solid var(--border, #333); border-radius: 12px; }
+.home-card h3 { margin: 0; font-size: 17px; }
+.home-card p { margin: 0; line-height: 1.45; }
+.home-card__gets { font-size: 13px; opacity: .8; }
+.home-card .ui-button { justify-self: start; margin-top: 6px; }
+.home-view footer { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.flow-run { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--border, #333); border-radius: 10px; background: var(--surface, #1b1b1b); pointer-events: auto; }
+.flow-run--docked { position: fixed; bottom: 96px; width: min(460px, calc(100vw - 420px)); max-height: min(52vh, 460px); overflow-y: auto; z-index: 30; box-shadow: 0 12px 32px rgb(0 0 0 / .35); }
+.flow-run--docked[data-collapsed="true"] { padding-block: 6px; }
+.flow-run header { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.flow-run header .ui-button { flex: none; padding-inline: 8px; }
+.flow-run header strong { flex-basis: 100%; margin-right: auto; font-size: 13px; min-width: 0; white-space: normal; }
+.flow-run__steps { list-style: none; margin: 0; padding: 0 0 2px; display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+.flow-run__steps button { display: inline-flex; align-items: center; gap: 4px; max-width: 170px; flex: none; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border, #333); background: transparent; color: inherit; font-size: 12px; cursor: pointer; }
+.flow-run__steps button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flow-run__steps [data-status="DONE"] button { border-color: #3d8b5a; }
+.flow-run__steps [data-status="SKIPPED"] button { opacity: .55; }
+.flow-run__steps [data-status="NEEDS_INPUT"] button, .flow-run__steps [data-status="WAITING_APPROVAL"] button { border-color: #c9922e; }
+.flow-run__steps [data-status="RUNNING"] button { border-color: #4a7fd0; }
+.flow-run__next { display: grid; gap: 6px; font-size: 13px; }
+.flow-run__next p { margin: 0; }
+.flow-run__next textarea { min-height: 44px; max-height: 140px; resize: vertical; }
+.flow-run__actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.flow-run__done, .flow-run__notice { margin: 0; font-size: 12px; opacity: .85; }
+
+/* Flow progress on the Canvas: delivered connections are solid, the one feeding a working step moves, stale ones warn. */
+.react-flow__edge[data-flow="done"] .react-flow__edge-path{stroke:var(--success,#3fb37f);stroke-width:2}
+.react-flow__edge[data-flow="active"] .react-flow__edge-path{stroke:var(--accent,#7c8cff);stroke-width:2;stroke-dasharray:6 4;animation:flow-edge-run 900ms linear infinite}
+.react-flow__edge[data-flow="stale"] .react-flow__edge-path{stroke:var(--warning,#d6a23a);stroke-width:2;stroke-dasharray:3 4}
+.react-flow__edge[data-flow="pending"] .react-flow__edge-path{opacity:.55}
+@keyframes flow-edge-run{to{stroke-dashoffset:-20}}
+@media (prefers-reduced-motion:reduce){.react-flow__edge[data-flow="active"] .react-flow__edge-path{animation:none}}
+.flow-run__steps li[data-status="STALE"] button{border-color:var(--warning,#d6a23a);color:var(--warning,#d6a23a)}
+.flow-run__stale{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:8px;padding:8px 10px;border:1px solid var(--warning,#d6a23a);border-radius:8px;font-size:12px}
+.flow-run__stale p{margin:0;display:flex;gap:6px;align-items:flex-start}
+
+/* Inside a Canvas block the agent terminal gets the room: the block header already names the agent, and the
+   command hint and technical details stay available in Focus. */
+.canvas-agent-surface .agent-terminal-panel__heading,
+.canvas-agent-surface .agent-terminal-panel > footer,
+.canvas-agent-surface .shell-session-details { display: none; }
+
+/* The agent chevron sits tight against the Agent button as one split control. */
+.canvas-toolbar .canvas-toolbar__more{min-width:0;width:26px;padding:0;margin-left:-6px}
+.canvas-toolbar .canvas-toolbar__more svg{width:14px;height:14px}

@@ -13,7 +13,7 @@ describe('StatusLabel', () => {
   ])('retains the Canvas operational tone for %s', (value, tone) => {
     const markup = renderToStaticMarkup(<StatusLabel value={value} />)
     expect(markup).toContain(`data-tone="${tone}"`)
-    expect(markup).toContain(value.toLowerCase())
+    expect(markup).toContain(value === 'ORPHANED' ? 'ended when the app closed' : value.toLowerCase())
     expect(markup).toContain('ui-status__mark')
   })
 })

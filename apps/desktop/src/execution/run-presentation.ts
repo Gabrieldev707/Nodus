@@ -94,9 +94,17 @@ export function runPresentation(detail: StructuredRunDetail, currentTime = Date.
   let reason: string | null = null
   let failureKind: 'EXIT_CODE' | 'DETERMINISTIC' | 'UNKNOWN' | 'INTERRUPTED' | 'TIMEOUT' | null = null
   let metric = `${productLabel(labels[detail.run.status])} · ${durationLabel}`
+  let blocked = false
   if (detail.run.status === 'COMPLETED') {
     headline = t('presentation.message_1', { executor: detail.executorLabel })
     metric = `${durationLabel} · ${fileMetric}`
+    // The CLI exited cleanly but refused actions it could not ask about: that is a blocked Run, not a finished one.
+    const denials = detail.run.metadata['permissionDenials'] as { count?: unknown; tools?: unknown } | undefined
+    if (denials && typeof denials.count === 'number' && denials.count > 0) {
+      blocked = true
+      headline = t('presentation.blocked', { executor: detail.executorLabel })
+      reason = t('presentation.blockedReason', { count: denials.count, tools: Array.isArray(denials.tools) ? denials.tools.join(', ') : '' })
+    }
   } else if (detail.run.status === 'FAILED') {
     headline = t('presentation.message_2', { executor: detail.executorLabel })
     metric = `${durationLabel} · ${fileMetric}`
@@ -112,7 +120,7 @@ export function runPresentation(detail: StructuredRunDetail, currentTime = Date.
     headline = t('presentation.message_4', { executor: detail.executorLabel })
   }
   return {
-    status: deadlineTimeout ? "TIMEOUT" : detail.run.status,
+    status: deadlineTimeout ? "TIMEOUT" : blocked ? 'BLOCKED' : detail.run.status,
     statusLabel: deadlineTimeout ? t("uc.timeout") : productLabel(labels[detail.run.status]),
     active,
     executor: detail.executorLabel,

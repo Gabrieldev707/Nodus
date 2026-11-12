@@ -1,19 +1,19 @@
 import { randomUUID } from 'node:crypto'
-import { assessBlueprint, blueprintSchema, builderAnswersSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
+import { assessBlueprint, legacyBuiltInBlueprints, blueprintSchema, supersededBlueprints, builderAnswersSchema, builtInBlueprints, builtInRecipes, recipeNodeSize, canvasDocumentSchema, entityIdSchema, pathSchema, validateComposition, type Blueprint, type BuilderAnswers, type BuilderDraft, type CanvasDocument, type LibraryPath } from '@nodus/domain'
 import type { CanvasStructureService } from '@nodus/orchestration'
 import type { CanvasStructureRepository, ConnectionRepository, LibraryRepository, NodeRepository, NoteRepository, ProjectRepository } from '@nodus/persistence'
-import { resolveBuilderProposal, validateResearchReferences, type BuilderProposal, type Note, type Source } from '@nodus/domain'
+import { libraryText, resolveBuilderProposal, validateResearchReferences, type BuilderProposal, type Note, type Source } from '@nodus/domain'
 
 export class LibraryService {
   constructor(private readonly d: { store: LibraryRepository; documents: CanvasStructureRepository; canvas: CanvasStructureService; nodes: NodeRepository; notes: NoteRepository; connections: ConnectionRepository; projects: ProjectRepository; clock: () => string; listSources: (projectId: string) => Source[]; saveNote: (input: { projectId: string; nodeId: string; markdown: string; expectedVersion: number | null }) => Promise<Note> }) {}
   private project(id: string) { const project = this.d.projects.get(entityIdSchema.parse(id)); if (!project) throw new Error('Library project not found'); return project }
   catalog() {
     const latest = new Map<string, Blueprint>()
-    for (const blueprint of [...builtInBlueprints, ...this.d.store.definitions()]) if ((latest.get(blueprint.id)?.version ?? 0) < blueprint.version) latest.set(blueprint.id, blueprint)
+    for (const blueprint of [...builtInBlueprints.filter(item => !supersededBlueprints[item.id]), ...this.d.store.definitions()]) if ((latest.get(blueprint.id)?.version ?? 0) < blueprint.version) latest.set(blueprint.id, blueprint)
     return { blueprints: [...latest.values()], recipes: builtInRecipes, favorites: this.d.store.favorites(), capabilities: ['MANUAL_SOURCES'] as const }
   }
   definition(id: string, version: number): Blueprint {
-    const blueprint = builtInBlueprints.find(item => item.id === id && item.version === version) ?? this.d.store.definition(id, version)
+    const blueprint = builtInBlueprints.find(item => item.id === id && item.version === version) ?? legacyBuiltInBlueprints.find(item => item.id === id && item.version === version) ?? this.d.store.definition(id, version)
     if (!blueprint) throw new Error('Blueprint version not found')
     return blueprint
   }
@@ -90,21 +90,25 @@ export class LibraryService {
       const { layout } = validateComposition(draft.blueprint, builtInRecipes, ['MANUAL_SOURCES'], draft.answers.acknowledgedMissing)
       const now = this.d.clock(), pathId = randomUUID()
       const ids = new Map(draft.blueprint.nodes.map(node => [node.key, randomUUID()]))
-      const baseX = current.structure.nodes.length ? Math.max(...current.structure.nodes.map(node => node.position.x + node.size.width)) + 180 : 80
+      // Each new Path starts below what is already on the Canvas, aligned left: flows read left to right and stack
+      // downwards instead of growing one endless row.
+      const existing = current.structure.nodes
+      const baseX = existing.length ? Math.min(...existing.map(node => node.position.x)) : 80
+      const baseY = existing.length ? Math.max(...existing.map(node => node.position.y + node.size.height)) + 180 : 80
       const placed = draft.blueprint.nodes.map(node => {
         const recipe = builtInRecipes.find(recipe => recipe.id === node.recipeId && recipe.version === node.recipeVersion)!
         const position = layout.get(node.key)!, id = ids.get(node.key)!
         const size = recipeNodeSize(recipe)
-        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance, ...(assessBlueprint(draft.blueprint).missingMedia.length ? { mediaPreparationOnly: true } : {}), ...(recipe.id==='execution'?{canvasAgentSetup:true}:{}) }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
-        if (recipe.primitive === 'NOTE') this.d.notes.insert({ id: randomUUID(), projectId, nodeId: id, markdown: `# ${node.title}\n\n${recipe.guidance}\n\nGoal: ${draft.answers.idea}\nRegion: ${draft.answers.region || 'Unspecified'}\n`, version: 1, createdAt: now, updatedAt: now })
-        return { id, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + 80 }, size, frameId: null }
+        this.d.nodes.insert({ id, projectId, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + baseY }, size, configuration: { title: node.title, pathId, pathColor: draft.blueprint.color, recipeId: recipe.id, recipeVersion: recipe.version, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, blueprintNodeKey: node.key, guidance: recipe.guidance, ...(node.method ? { engineeringMethod: node.method } : {}), ...(assessBlueprint(draft.blueprint).missingMedia.length ? { mediaPreparationOnly: true } : {}), ...(recipe.id==='execution'?{canvasAgentSetup:true}:{}) }, visualState: { status: 'IDLE' }, createdAt: now, updatedAt: now })
+        if (recipe.primitive === 'NOTE') this.d.notes.insert({ id: randomUUID(), projectId, nodeId: id, markdown: noteMarkdown(node, recipe.guidance, draft.answers), version: 1, createdAt: now, updatedAt: now })
+        return { id, type: recipe.primitive, position: { x: position.x + baseX, y: position.y + baseY }, size, frameId: null }
       })
       const connectionIds = draft.blueprint.connections.map(edge => {
         const id = randomUUID()
         this.d.connections.insert({ id, projectId, sourceNodeId: ids.get(edge.source)!, targetNodeId: ids.get(edge.target)!, direction: 'FORWARD', contextPolicy: { explicit: true, semantic: edge.semantic, pathId, pathColor: draft.blueprint.color }, capabilities: ['HANDOFF'], state: 'IDLE', lastHandoffId: null, createdAt: now, updatedAt: now }); return id
       })
       const sections = [...new Set(draft.blueprint.nodes.map(node => node.section))].map(name => ({ name, nodeIds: draft.blueprint.nodes.filter(node => node.section === name).map(node => ids.get(node.key)!) }))
-      const path = pathSchema.parse({ id: pathId, projectId, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, name: draft.blueprint.name, color: draft.blueprint.color, nodeIds: [...ids.values()], connectionIds, sections, status: 'ACTIVE', createdAt: now, updatedAt: now })
+      const path = pathSchema.parse({ id: pathId, projectId, originBlueprintId: draft.blueprint.id, originBlueprintVersion: draft.blueprint.version, name: draft.blueprint.name, color: draft.blueprint.color, nodeIds: [...ids.values()], connectionIds, sections, status: 'ACTIVE', createdAt: now, updatedAt: now, ...(draft.answers.idea.trim() ? { objective: draft.answers.idea.trim().slice(0, 8000) } : {}) })
       const document = canvasDocumentSchema.parse({ ...current, version: current.version + 1, updatedAt: now, structure: { ...current.structure, nodes: [...current.structure.nodes, ...placed] } })
       this.d.documents.save(document); this.d.store.savePath(path); this.d.store.saveDraft({ ...draft, status: 'APPLIED', pathId, updatedAt: now })
       return { path, document }
@@ -125,13 +129,25 @@ export class LibraryService {
     if (!path || path.projectId !== projectId) throw new Error('Path not found in project')
     const document = this.d.canvas.snapshot(projectId)
     const visible = document.structure.nodes.filter(node => path.nodeIds.includes(node.id))
+    let origin: Blueprint | null = null
+    try { origin = this.definition(path.originBlueprintId, path.originBlueprintVersion) } catch { /* A deleted definition cannot supply editorial instructions. */ }
     const keys = new Map(visible.map((node, index) => [node.id, `step_${index}`]))
     const nodes = visible.map(node => {
       const metadata = this.d.nodes.get(node.id)!
       const recipe = builtInRecipes.find(recipe => recipe.id === (metadata.configuration['canvasAgentKind']==='CLI'||metadata.configuration['canvasAgentSetup']===true?'execution':metadata.configuration['recipeId'])) ?? builtInRecipes.find(recipe => recipe.primitive === node.type)!
-      return { key: keys.get(node.id)!, recipeId: recipe.id, recipeVersion: recipe.version, title: String(metadata.configuration['title'] ?? recipe.name).slice(0, 200), section: path.sections.find(section => section.nodeIds.includes(node.id))?.name ?? 'Work' }
+      const source = metadata.configuration['originBlueprintId'] === path.originBlueprintId && metadata.configuration['originBlueprintVersion'] === path.originBlueprintVersion ? origin?.nodes.find(item => item.key === metadata.configuration['blueprintNodeKey'] && item.recipeId === recipe.id && item.recipeVersion === recipe.version) : null
+      return { key: keys.get(node.id)!, recipeId: recipe.id, recipeVersion: recipe.version, title: String(metadata.configuration['title'] ?? recipe.name).slice(0, 200), section: path.sections.find(section => section.nodeIds.includes(node.id))?.name ?? 'Work', ...(source?.template ? { template: structuredClone(source.template) } : {}), ...(source?.method ? { method: structuredClone(source.method) } : {}) }
     })
     const connections = this.d.connections.listByProject(projectId).filter(edge => keys.has(edge.sourceNodeId) && keys.has(edge.targetNodeId)).map(edge => ({ source: keys.get(edge.sourceNodeId)!, target: keys.get(edge.targetNodeId)!, semantic: edge.contextPolicy['semantic'] ?? 'CONTEXT' }))
     return this.saveDefinition(blueprintSchema.parse({ id: `user_${randomUUID().replaceAll('-', '')}`, version: 1, name, description: `Saved composition from ${path.name}; private content and execution state are excluded.`, category: 'My Library', tags: [], builtIn: false, color: path.color, nodes, connections, requiredCapabilities: [], optionalCapabilities: [] }))
   }
+}
+
+/** Seeds a Note from the localized step template, or the generic guidance; never invents facts. */
+function noteMarkdown(node: { readonly title: string; readonly template?: Record<'en' | 'pt-BR', string> | undefined }, guidance: string, answers: { readonly idea: string; readonly region: string; readonly locale?: 'en' | 'pt-BR' | undefined }): string {
+  const pt = answers.locale === 'pt-BR'
+  const idea = answers.idea.trim() || (pt ? '_(descreva o contexto aqui)_' : '_(describe the context here)_')
+  if (node.template) return (pt ? node.template['pt-BR'] : node.template.en).replaceAll('{{idea}}', idea)
+  const region = answers.region.trim() ? `${pt ? 'Região' : 'Region'}: ${answers.region.trim()}\n` : ''
+  return `# ${libraryText(node.title, answers.locale)}\n\n${libraryText(guidance, answers.locale)}\n\n${pt ? 'Objetivo' : 'Goal'}: ${answers.idea}\n${region}`
 }

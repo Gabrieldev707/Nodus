@@ -1,0 +1,74 @@
+{
+  "checks": [
+    {
+      "name": "viewFile ../outside.txt",
+      "refused": true
+    },
+    {
+      "name": "setFileSelection ../outside.txt",
+      "refused": true
+    },
+    {
+      "name": "viewFile src/../../outside.txt",
+      "refused": true
+    },
+    {
+      "name": "setFileSelection src/../../outside.txt",
+      "refused": true
+    },
+    {
+      "name": "viewFile C:/Windows/win.ini",
+      "refused": true
+    },
+    {
+      "name": "setFileSelection C:/Windows/win.ini",
+      "refused": true
+    },
+    {
+      "name": "viewFile ..\\outside.txt",
+      "refused": true
+    },
+    {
+      "name": "setFileSelection ..\\outside.txt",
+      "refused": true
+    },
+    {
+      "name": "viewFile /outside.txt",
+      "refused": true
+    },
+    {
+      "name": "setFileSelection /outside.txt",
+      "refused": true
+    },
+    {
+      "name": "viewFile src/./main.js",
+      "refused": true
+    },
+    {
+      "name": "setFileSelection src/./main.js",
+      "refused": true
+    },
+    {
+      "name": "viewFile src/main.js:stream",
+      "refused": true
+    },
+    {
+      "name": "setFileSelection src/main.js:stream",
+      "refused": true
+    },
+    {
+      "name": "foreign project diagram",
+      "refused": true
+    },
+    {
+      "name": "diagram dependency map on FILES node",
+      "refused": true
+    },
+    {
+      "name": "invalid navigation payload",
+      "refused": true
+    }
+  ],
+  "validFileStatus": "TEXT",
+  "externalProviderCalls": 0
+}

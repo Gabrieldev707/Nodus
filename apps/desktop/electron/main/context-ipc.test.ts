@@ -28,6 +28,10 @@ describe('Gate 7 context IPC boundary', () => {
     }, (event) => event === 'trusted', vi.fn(), undefined, async () => 'C:\\fixture\\image.png', sources, history)
 
     expect([...handlers.keys()].sort()).toEqual(Object.values(contextIpcChannels).sort())
+    for (const [channel, handler] of handlers) {
+      await expect(Promise.resolve().then(() => handler('untrusted', { projectId, nodeId })), channel).rejects.toThrow('Untrusted')
+    }
+    await expect(Promise.resolve().then(() => handlers.get(contextIpcChannels.dependencyDiagram)!('trusted', { projectId, nodeId, workspacePath: 'C:/outside' }))).rejects.toThrow('Invalid dependency diagram scope')
     const select = handlers.get(contextIpcChannels.setFileSelection)!
     await expect(Promise.resolve().then(() => select('untrusted', { projectId, nodeId, path: 'src/a.ts', selected: true })))
       .rejects.toThrow('Untrusted context IPC sender')

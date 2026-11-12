@@ -31,9 +31,9 @@ describe('Creative flow readiness and intent', () => {
     ['campanha com imagem e vídeo', 'media_campaign'], ['campaign video', 'media_campaign'],
   ])('suggests %s as %s without a model request', (idea, id) => expect(suggestBlueprint(idea).id).toBe(id))
   it('preserves investigation intent when media words appear in an existing task', () => {
-    expect(suggestBlueprint('bug no upload de imagem').id).toBe('bug')
+    expect(suggestBlueprint('bug no upload de imagem').id).toBe('flow_bug_fix')
     expect(suggestBlueprint('security review of photo upload').id).toBe('security')
     expect(suggestBlueprint('refactor video module').id).toBe('refactor')
-    expect(suggestBlueprint('uma loja de fotografia').id).toBe('web_app')
+    expect(suggestBlueprint('uma loja de fotografia').id).toBe('flow_web_app')
   })
 })

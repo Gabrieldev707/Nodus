@@ -98,7 +98,7 @@ export class NativeConversationService {
             return user;
         let abortWait: (() => void) | undefined;
         try {
-            const permission = this.dependencies.authorize(thread.projectId, thread.nodeId, thread.provider, 'Send the current message, ' + history.length + ' recent messages, ' + context.length + ' selected references and ' + attachments.length + ' text attachments to this API provider. API billing is separate from web subscriptions.', thread.id);
+            const permission = this.dependencies.authorize(thread.projectId, thread.nodeId, thread.provider, 'Send the current message, ' + history.length + ' recent messages, ' + context.length + ' selected references and ' + attachments.length + ' text attachments to ' + (thread.provider === 'CHATGPT' ? 'your ChatGPT account. Usage counts against your ChatGPT plan.' : 'this API provider. API billing is separate from web subscriptions.'), thread.id);
             await Promise.race([permission, new Promise<never>((_resolve, reject) => { abortWait = () => reject(Error('CANCELLED')); controller.signal.addEventListener('abort', abortWait, { once: true }); if (controller.signal.aborted)
                     abortWait(); })]);
             if (controller.signal.aborted)

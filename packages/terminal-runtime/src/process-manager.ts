@@ -241,7 +241,15 @@ export class ProcessManager {
   }
 
   write(sessionId: string, data: string): void { this.requireLive(sessionId).pty.write(data) }
-  resize(sessionId: string, columns: number, rows: number): void { this.requireLive(sessionId).pty.resize(columns, rows) }
+  resize(sessionId: string, columns: number, rows: number): void {
+    const managed = this.requireLive(sessionId)
+    managed.pty.resize(columns, rows)
+    // ConPTY repaints with absolute positions for this size; record it (as the xterm window-size report, which
+    // terminals ignore) so a later replay of the scrollback or log can be laid out at the size it was drawn for.
+    const marker = `[8;${rows};${columns}t`
+    managed.scrollback = boundedScrollback(managed.scrollback, marker, this.maxScrollbackLines)
+    if (managed.session.logPath) managed.pendingLogWrite = managed.pendingLogWrite.then(() => appendFile(managed.session.logPath!, marker))
+  }
   interrupt(sessionId: string): void { this.requireLive(sessionId).pty.write('\u0003') }
 
   suspend(sessionId: string): void {

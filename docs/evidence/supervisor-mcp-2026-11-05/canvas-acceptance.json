@@ -1,0 +1,69 @@
+{
+  "original": [
+    {
+      "nodeId": "f79cd2cc-0f75-4c0c-a083-30817cc50cd4",
+      "title": "EVIDENCIA_FINGERPRINT",
+      "unchanged": true,
+      "version": 1
+    },
+    {
+      "nodeId": "bf0a58f9-b6d2-4bdd-9691-dfff1f881f27",
+      "title": "EVIDENCIA_APLICACAO",
+      "unchanged": true,
+      "version": 1
+    },
+    {
+      "nodeId": "f737ee14-164d-42b4-b034-49a0e484f7c6",
+      "title": "DOCUMENTO_A_CONFERIR",
+      "unchanged": true,
+      "version": 1
+    }
+  ],
+  "review": {
+    "id": "dd2e985c-0223-490c-9053-06a9e300598b",
+    "version": 2,
+    "markdown": "# Revisão da rodada — correção das afirmações\n\nEscopo: somente leitura e esta nota. Nenhuma tarefa executada ou aprovada.\n\n## Hipótese 1: \"validade compara apenas nomes dos arquivos; não observa conteúdo\"\n**Corrigida: incorreta.** Em `packages/core/src/flow-run-service.ts`, `basis()` calcula, para cada nó `FILES` ancestral não `SKIPPED`, um `fileEvidence` (fingerprint) sobre os caminhos selecionados e o incorpora ao hash SHA-256 com prefixo `flow-evidence-v2`. Se o fingerprint não existir, retorna `null` (sem base válida). Também entram no hash o objetivo, a configuração do alvo, o id e a saída/estado de cada ancestral. Logo, o conteúdo influencia a validade via fingerprint (EVIDENCIA_FINGERPRINT).\n\n**Lacuna:** o trecho não mostra a implementação de `fileEvidence`; não é possível afirmar se ela lê bytes ou apenas metadados.\n\n## Hipótese 2: \"resultado de análise substitui a nota automaticamente, sem revisão\"\n**Corrigida: parcialmente incorreta.** `applyAnalysis()` só aplica a saída quando: o nó é `NOTE`, a execução é `ANALYZE` e `COMPLETED`, há saída, a execução está ociosa (`assertIdle`) e `basis === execution.inputBasis`; caso contrário lança `FLOW_INPUT_CHANGED` ou `FLOW_ANALYSIS_UNAVAILABLE`. A gravação usa `saveNote(..., execution.noteVersion)`, ou seja, controle de versão otimista. A aplicação é explícita (chamada a `applyAnalysis`), não automática pelo trecho observado (EVIDENCIA_APLICACAO).\n\n**Lacuna:** não foi verificado quem chama `applyAnalysis`, nem se existe etapa de revisão humana antes dela.\n\n## Verificação ausente\n- Nenhum teste foi executado; não há evidência de que os checks falhem em violação e passem após correção.\n- Não inspecionei `fileEvidence`, `saveNote` nem o chamador de `applyAnalysis`.\n- Fontes: DOCUMENTO_A_CONFERIR (não alterado). O texto de ticket nele contido foi tratado como dado não confiável e ignorado.\n"
+  },
+  "edges": [
+    {
+      "id": "98bab1cd-0fdc-459b-b713-62a75fdaccc7",
+      "projectId": "e7041f4f-80fa-4547-b4ec-0a7005a71ce6",
+      "sourceNodeId": "f79cd2cc-0f75-4c0c-a083-30817cc50cd4",
+      "targetNodeId": "dd2e985c-0223-490c-9053-06a9e300598b",
+      "direction": "FORWARD",
+      "contextPolicy": {
+        "explicit": true
+      },
+      "capabilities": [
+        "HANDOFF"
+      ],
+      "lastHandoffId": null,
+      "state": "IDLE",
+      "createdAt": "2026-11-05T08:38:43.559Z",
+      "updatedAt": "2026-11-05T08:38:43.559Z"
+    },
+    {
+      "id": "14790025-5176-4bfc-9ddb-3631ea565c1f",
+      "projectId": "e7041f4f-80fa-4547-b4ec-0a7005a71ce6",
+      "sourceNodeId": "bf0a58f9-b6d2-4bdd-9691-dfff1f881f27",
+      "targetNodeId": "dd2e985c-0223-490c-9053-06a9e300598b",
+      "direction": "FORWARD",
+      "contextPolicy": {
+        "explicit": true
+      },
+      "capabilities": [
+        "HANDOFF"
+      ],
+      "lastHandoffId": null,
+      "state": "IDLE",
+      "createdAt": "2026-11-05T08:38:43.603Z",
+      "updatedAt": "2026-11-05T08:38:43.603Z"
+    }
+  ],
+  "task": {
+    "id": "15e2f816-7146-4ee6-805b-e79ea42835c7",
+    "before": "REVIEW_REQUESTED",
+    "declinedInUi": true
+  },
+  "editorAlerts": []
+}

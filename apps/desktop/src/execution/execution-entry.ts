@@ -4,7 +4,7 @@ import type { ExecuteWithSource } from './ExecuteWithDialog.js'
 
 export function noteExecutionEntry(note: Note, editorMarkdown: string): ExecuteWithSource | null {
   if (editorMarkdown !== note.markdown) return null
-  return { source: { kind: 'NOTE', id: note.id }, instruction: 'Execute the saved Note context.', label: t("ui.saved_note_105546") }
+  return { source: { kind: 'NOTE', id: note.id }, instruction: t('execution.savedNoteInstruction'), label: t("ui.saved_note_105546") }
 }
 
 export function handoffExecutionEntry(handoff: Handoff): ExecuteWithSource | null {

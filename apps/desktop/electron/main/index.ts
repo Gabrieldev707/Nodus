@@ -1,4 +1,6 @@
 import { NodusMcpService } from './mcp-service.js'
+import { startupFailureMessage } from './startup-failure.js'
+import { registerCanvasTrashIpc } from './canvas-trash-ipc.js'
 import { registerMcpIpc } from './mcp-ipc.js'
 import { randomUUID } from 'node:crypto'
 import { ChatGPTAccount } from './chatgpt-account.js'
@@ -17,7 +19,9 @@ import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { registerProviderFocusIpc } from './provider-focus-ipc.js'
 import { ProviderFocusRuntime } from './provider-focus-runtime.js'
-import { createCoreApplication, type CoreApplication } from '@nodus/core'
+import { applyPendingProfileRestore, createCoreApplication, type CoreApplication } from '@nodus/core'
+import { registerBackupIpc } from './backup-ipc.js'
+import { productVersion } from '../shared/product-version.js'
 import { app, BrowserWindow, dialog, ipcMain, Notification, shell, type IpcMainInvokeEvent } from 'electron'
 import { basename, dirname, isAbsolute, join, relative, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -89,9 +93,11 @@ function ev12FixtureDialogPath(key: 'NODUS_EV12_EXPORT_PATH' | 'NODUS_EV12_IMPOR
   return absolute
 }
 let disposeCanvasIpc: (() => void) | null = null
+let disposeCanvasTrashIpc: (() => void) | null = null
 let disposeContextIpc: (() => void) | null = null
 let disposeBrowserIpc: (() => void) | null = null
 let disposeUsageIpc: (() => void) | null = null
+let disposeBackupIpc: (() => void) | null = null
 let disposeAppearanceIpc: (() => void) | null = null
 let disposeLocaleIpc: (() => void) | null = null
 let disposeNavigationIpc: (() => void) | null = null
@@ -127,7 +133,7 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeLibraryIpc?.()
   ipcMain.removeHandler('nodus:frontend:tools'); ipcMain.removeHandler('nodus:frontend:relations'); ipcMain.removeHandler('nodus:frontend:source-handoff'); ipcMain.removeHandler('nodus:frontend:history')
   registerFrontendClosureIpc(ipcMain, requireCore(), event => trusted(event as IpcMainInvokeEvent))
-  disposeLibraryIpc = registerLibraryIpc(ipcMain, requireCore().library, event => trusted(event as IpcMainInvokeEvent))
+  disposeLibraryIpc = registerLibraryIpc(ipcMain, requireCore().library, event => trusted(event as IpcMainInvokeEvent), requireCore().flows)
   disposeBuilderRemoteIpc?.()
   const builderRemote = new BuilderRemoteService({ ...builderRemoteStorage(app.getPath('userData')), fetch, validateProject: id => { if (!requireCore().repositories.projects.get(id)) throw new Error('Builder project not found') } })
   disposeBuilderRemoteIpc = registerBuilderRemoteIpc(ipcMain, builderRemote, event => trusted(event as IpcMainInvokeEvent))
@@ -189,6 +195,8 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeAppearanceIpc?.()
   disposeLocaleIpc?.()
   disposeLocaleIpc = registerLocaleIpc(ipcMain, join(app.getPath('userData'), 'locale-preference.json'), event => trusted(event as IpcMainInvokeEvent))
+  disposeCanvasTrashIpc?.()
+  disposeCanvasTrashIpc = registerCanvasTrashIpc(ipcMain, requireCore().canvasTrash, event => trusted(event as IpcMainInvokeEvent))
   disposeAppearanceIpc = registerAppearanceIpc(ipcMain, (theme) => {
     if (window.isDestroyed()) return
     const palette = themePalettes[theme]
@@ -202,6 +210,14 @@ async function createMainWindow(): Promise<BrowserWindow> {
   disposeUsageIpc = registerUsageIpc(ipcMain, { snapshot: () => requireCore().usageService.latest() }, (event) =>
     (event as IpcMainInvokeEvent).sender === window.webContents && (event as IpcMainInvokeEvent).senderFrame === window.webContents.mainFrame,
   )
+  disposeBackupIpc?.()
+  disposeBackupIpc = registerBackupIpc(ipcMain, () => requireCore().profileBackup, {
+    destination: async () => { const selected = await dialog.showOpenDialog(window, { title: 'Choose where to save the Nodus backup', properties: ['openDirectory', 'createDirectory'] }); return selected.canceled ? null : selected.filePaths[0] ?? null },
+    source: async () => { const selected = await dialog.showOpenDialog(window, { title: 'Choose a Nodus backup folder', properties: ['openDirectory'] }); return selected.canceled ? null : selected.filePaths[0] ?? null },
+  }, () => { app.relaunch(); app.quit() }, event => {
+    const incoming = event as IpcMainInvokeEvent
+    return incoming.sender === window.webContents && incoming.senderFrame === window.webContents.mainFrame
+  })
   disposeEnvironmentIpc?.()
   disposeEnvironmentIpc = registerEnvironmentIpc(ipcMain, requireCore().environmentService, event => {
     const incoming = event as IpcMainInvokeEvent
@@ -363,12 +379,15 @@ async function createMainWindow(): Promise<BrowserWindow> {
       disposeLocaleIpc = null
       disposeCanvasIpc?.()
       disposeCanvasIpc = null
+      disposeCanvasTrashIpc?.(); disposeCanvasTrashIpc = null
       disposeContextIpc?.()
       disposeContextIpc = null
       disposeBrowserIpc?.()
       disposeBrowserIpc = null
       disposeUsageIpc?.()
       disposeUsageIpc = null
+      disposeBackupIpc?.()
+      disposeBackupIpc = null
       disposeEnvironmentIpc?.()
       disposeEnvironmentIpc = null
       disposeNotificationIpc?.()
@@ -429,9 +448,13 @@ if (ownsProfile) app.whenReady().then(async () => {
       mainWindow.webContents.send('nodus:notifications:deep-link', { notificationId, deepLink })
     },
   })
+  // A restore scheduled in the previous session swaps data in before the database is opened.
+  const restore = await applyPendingProfileRestore(dirname(databasePath))
+  if (restore.status === 'FAILED') console.error(`[nodus] Backup restore was not applied: ${restore.reason}`)
   chatgptAccount ??= new ChatGPTAccount({root:app.getPath('userData'),fetch:(input,init)=>fetch(input,init),openBrowser:url=>shell.openExternal(url),reveal:()=>{if(mainWindow&&!mainWindow.isDestroyed()){if(mainWindow.isMinimized())mainWindow.restore();mainWindow.show();mainWindow.focus()}}})
   core = createCoreApplication({
     databasePath,
+    appVersion: productVersion,
     conversationApi:new ConversationApiTransport({root:app.getPath('userData'),fetch:(input,init)=>fetch(input,init),chatgpt:chatgptAccount}),
     browser: new ElectronBrowserRuntime(),
     notificationCapabilities: {
@@ -459,9 +482,16 @@ if (ownsProfile) app.whenReady().then(async () => {
       void createMainWindow()
     }
   })
-}).catch(async () => {
-  // Never display raw database paths, SQL, credentials or provider diagnostics.
-  dialog.showErrorBox('Nodus', 'Nodus could not open local storage. Your data has not been reset. Close other instances, check storage permissions and retry.')
+}).catch(async (error: unknown) => {
+  // Never display raw database paths, SQL, credentials or provider diagnostics; stderr gets only the failure's kind.
+  const kind = error instanceof Error ? `${error.name}${typeof (error as NodeJS.ErrnoException).code === 'string' ? ` ${(error as NodeJS.ErrnoException).code}` : ''}` : typeof error
+  process.stderr.write(`[nodus] startup failed: ${kind}\n`)
+  const failureOptions = { type: 'error' as const, title: 'Nodus', message: startupFailureMessage(error, app.getLocale()), buttons: [app.getLocale().startsWith('pt') ? 'Fechar' : 'Close'], noLink: true }
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    if (mainWindow.isMinimized()) mainWindow.restore()
+    mainWindow.show(); mainWindow.focus()
+    await dialog.showMessageBox(mainWindow, failureOptions)
+  } else await dialog.showMessageBox(failureOptions)
   try { await core?.stop() } catch { /* bounded startup failure */ }
   shutdownComplete = true
   app.quit()
@@ -489,6 +519,7 @@ app.on('before-quit', (event) => {
       // closed event: renderer layout effects may still invoke it during quit.
       disposeCanvasIpc?.()
       disposeCanvasIpc = null
+      disposeCanvasTrashIpc?.(); disposeCanvasTrashIpc = null
       disposeContextIpc?.()
       disposeContextIpc = null
       disposeTerminalIpc?.()
@@ -505,6 +536,8 @@ app.on('before-quit', (event) => {
       disposeBrowserIpc = null
       disposeUsageIpc?.()
       disposeUsageIpc = null
+      disposeBackupIpc?.()
+      disposeBackupIpc = null
       disposeEnvironmentIpc?.()
       disposeEnvironmentIpc = null
       disposeNotificationIpc?.()

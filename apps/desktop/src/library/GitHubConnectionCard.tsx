@@ -4,9 +4,10 @@ import type { GitHubErrorCode, GitHubStatus } from '../../electron/shared/github
 import { Button } from '../appearance/Button.js'
 import { GitHubMark } from '../navigation/Sidebar.js'
 import { t, useLocale } from '../i18n/i18n.js'
+import { userMessage } from '../i18n/user-message.js'
 
 export function githubError(error: unknown): string {
-  const value = typeof error === 'string' ? error : error instanceof Error ? error.message : ''
+  const value = typeof error === 'string' ? error : error instanceof Error ? userMessage(error) : ''
   const codes: GitHubErrorCode[] = ['AUTH_FAILED', 'SCOPE_DENIED', 'NETWORK_ERROR', 'RATE_LIMIT', 'REPO_NOT_FOUND', 'REPO_ACCESS_DENIED', 'REMOTE_UNAVAILABLE', 'CONFIG_ERROR']
   const code = codes.find(code => value.endsWith(code)) ?? 'REMOTE_UNAVAILABLE'
   return t(`gh.error.${code}`)

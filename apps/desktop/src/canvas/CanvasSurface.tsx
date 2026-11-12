@@ -1,10 +1,10 @@
 import { Button } from '../appearance/Button.js'
 import { t, useLocale } from '../i18n/i18n.js'
 import { Background, BackgroundVariant, Controls, ReactFlow, SelectionMode, useStore, useViewport, type ReactFlowInstance, type Viewport } from '@xyflow/react'
-import { memo, useCallback, useImperativeHandle, useRef, useState, type PointerEvent, type Ref } from 'react'
+import { memo, useCallback, useImperativeHandle, useMemo, useRef, useState, type PointerEvent, type Ref } from 'react'
 import type { NodeType } from '@nodus/domain'
 import { NavigationDialog } from '../navigation/NavigationDialogs.js'
-import { canConnect, saveConnection } from './connection-actions.js'
+import { canConnect, deleteConnection, saveConnection } from './connection-actions.js'
 import { NodusNode } from './NodusNode.js'
 import { CanvasFrame } from './CanvasFrame.js'
 import { SemanticEdge } from './SemanticEdge.js'
@@ -17,6 +17,7 @@ import { NODUS_SOURCE_DRAG_TYPE, parseSourceDrag } from '../context/source-model
 import { useSpatialNavigation } from '../spatial/SpatialNavigation.js'
 import { getCanvasFlow, setCanvasFlow } from './canvas-flow.js'
 import { acquireConnectionTarget, connectionPreviewOcclusionRect, connectionPreviewPath, sameConnectionOcclusions } from './connection-gesture.js'
+import { userMessage } from '../i18n/user-message.js'
 
 const nodeTypes = { nodus: NodusNode, frame: CanvasFrame }
 const edgeTypes = { semantic: SemanticEdge }
@@ -40,6 +41,8 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
   useLocale()
 
   const editor = useEditor(); const nodes = useEditorSlice(state => state.nodes); const edges = useEditorSlice(state => state.edges); const editing = useEditorSlice(state => state.mode === 'EDIT')
+  // Connections that belong to a flow (Path) stay fixed: the Path lists them, so moving one would break the flow.
+  const reconnectableEdges = useMemo(() => edges.map(edge => ({ ...edge, reconnectable: editing && !edge.data?.connection?.contextPolicy?.pathId })), [edges, editing])
   const spatial = useSpatialNavigation()
   const surface = useRef<HTMLDivElement>(null)
   const connectMode = useEditorSlice(state => state.connectMode); const connectSource = useEditorSlice(state => state.connectSource); const connectDragging = useEditorSlice(state => state.connectDragging); const connectTarget = useEditorSlice(state => state.connectTarget)
@@ -67,7 +70,15 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     if (!window.nodus || editor.store.getState().mode !== 'EDIT') return
     try {
       await saveConnection(editor, projectId, connection.source, connection.target, flush)
-    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? cause.message : t("ui.connection_could_not_be_saved_9c569c") }); editor.clearConnection() }
+    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? userMessage(cause) : t("ui.connection_could_not_be_saved_9c569c") }); editor.clearConnection() }
+  }, [editor, projectId, flush])
+  // Dragging an end of a connection onto another block moves it: the new connection is saved, then the old one removed.
+  const reconnect = useCallback(async (old: NodusFlowEdge, next: { source: string | null; target: string | null }) => {
+    if (!window.nodus || editor.store.getState().mode !== 'EDIT' || !next.source || !next.target || (next.source === old.source && next.target === old.target)) return
+    try {
+      await saveConnection(editor, projectId, next.source, next.target, flush)
+      await deleteConnection(editor, projectId, old.id)
+    } catch (cause) { editor.store.setState({ error: cause instanceof Error ? userMessage(cause) : t("ui.connection_could_not_be_saved_9c569c") }); editor.clearConnection() }
   }, [editor, projectId, flush])
   const onNodeClick = useCallback((_event: unknown, node: EditorNode) => {
     const state = editor.store.getState()
@@ -127,10 +138,10 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
       if (id) { event.preventDefault(); event.stopPropagation(); editor.store.setState({ selectedIds: [id] }); editor.onSelection([id]); callbacks.current.onInspect(id) }
     }
   }} onPointerCancel={() => { if (!editor.store.getState().connectMode) cancelConnection() }} onPointerMove={connectDragging && connectSource ? onConnectionPointerMove : undefined}>
-    {!nodes.length ? <div className="canvas-empty"><strong>{t("ui.your_workspace_is_empty_ec6437")}</strong><span>{t("ui.switch_to_edit_and_add_a_node_14ae9a")}</span></div> : null}
-    <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onInit={onInit}
+    {!nodes.length ? <div className="canvas-empty"><strong>{t("ui.your_workspace_is_empty_ec6437")}</strong><span>{t("ui.switch_to_edit_and_add_a_node_14ae9a")}</span><div className="canvas-empty__actions"><Button variant="primary" type="button" onClick={() => window.dispatchEvent(new Event('nodus:start-builder'))}>{t('empty.startFlow')}</Button><Button variant="secondary" type="button" onClick={() => editor.setMode('EDIT')}>{t('empty.addNodes')}</Button></div></div> : null}
+    <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={reconnectableEdges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onInit={onInit}
       onNodesChange={editor.changes} onNodeDragStart={editor.beginGesture} onNodeDrag={onDrag} onNodeDragStop={editor.finishGesture}
-      onConnect={connect} isValidConnection={valid} connectionRadius={30} onNodeClick={onNodeClick} onPaneClick={onPaneClick}
+      onConnect={connect} onReconnect={(old, next) => void reconnect(old, next)} isValidConnection={valid} connectionRadius={30} onNodeClick={onNodeClick} onPaneClick={onPaneClick}
       onNodeDoubleClick={(event, node) => { if (node.type === 'nodus' && !(event.target instanceof Element && event.target.closest('input,textarea,select,button,[contenteditable="true"],.xterm'))) spatial?.enterFocus(node.id) }}
       onEdgeClick={(_event, edge) => callbacks.current.onInspect(edge.id)}
       onSelectionEnd={() => { const id = editor.store.getState().selectedIds[0]; if (id) callbacks.current.onInspect(id) }}
@@ -177,7 +188,7 @@ function DestinationDialog({ source, projectId, position, flush, onClose }: { so
       let id = target
       if (newNode) { id = crypto.randomUUID(); editor.perform(structure => ({ ...structure, nodes: [...structure.nodes, { id, type, position, size: { width: 320, height: 220 }, frameId: null }] })) }
       await saveConnection(editor, projectId, source, id, flush); onClose()
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.connection_failed_any_new_node_remains_available_on_canvas_15843c")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.connection_failed_any_new_node_remains_available_on_canvas_15843c")) }
     finally { setPending(false) }
   }
   return <NavigationDialog size="M" family="settings" title={t("ui.choose_connection_destination_600df2")} onClose={() => { if (!pending) onClose() }}><p>{t("ui.connect_to_an_existing_node_or_create_a_destination_here_98ea30")}</p><label>{t("ui.existing_destination_2bb761")}<select aria-label={t("ui.existing_destination_2bb761")} value={target} disabled={pending} onChange={event => setTarget(event.target.value)}><option value="">{t("ui.choose_a_node_8e9aff")}</option>{available.map(node => <option value={node.id} key={node.id}>{node.data.title} · {node.id.slice(0, 8)}</option>)}</select></label><Button variant="primary" actionIcon="connect" type="button" disabled={!target || pending} onClick={() => void create(false)}>{t("ui.connect_existing_node_4e5c0d")}</Button><label>{t("ui.new_destination_type_af84eb")}<select aria-label={t("ui.new_destination_type_af84eb")} value={type} disabled={pending} onChange={event => setType(event.target.value as NodeType)}>{(['NOTE', 'CONVERSATION', 'TERMINAL', 'FILES', 'DIAGRAM', 'BROWSER'] as const).map(value => <option key={value} value={value}>{value.toLowerCase()}</option>)}</select></label><Button variant="primary" type="button" disabled={pending} onClick={() => void create(true)}>{t("ui.create_and_connect_2d267b")}</Button>{error ? <p role="alert">{error}</p> : null}</NavigationDialog>

@@ -8,6 +8,9 @@ import { SourcePanel } from './SourcePanel.js'
 import { contextPreviewText, NODUS_SOURCE_DRAG_TYPE, parseSourceDrag } from './source-model.js'
 import type { ExecuteWithSource } from '../execution/ExecuteWithDialog.js'
 import { handoffExecutionEntry } from '../execution/execution-entry.js'
+import { userMessage } from '../i18n/user-message.js'
+import { enumLabel } from '../i18n/i18n.js'
+import { friendlyText } from '../i18n/user-message.js'
 
 interface ContextHandoffProps {
   readonly projectId: string
@@ -38,7 +41,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
   const loadHistory = useCallback(async () => {
     if (!window.nodus) return
     try { setHistory(await window.nodus.context.listHandoffs(projectId)) }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.handoff_history_could_not_be_loaded_06b096")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.handoff_history_could_not_be_loaded_06b096")) }
   }, [projectId])
   useEffect(() => { void loadHistory() }, [loadHistory])
   useEffect(() => {
@@ -59,7 +62,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
       }))
       const targets = snapshot.nodes.filter((node) => ids.has(node.id))
       setDestinations(targets); setDestination(targets[0]?.id ?? '')
-    }).catch((cause: unknown) => { if (active) setError(cause instanceof Error ? cause.message : t("ui.connections_unavailable_ce56d1")) })
+    }).catch((cause: unknown) => { if (active) setError(cause instanceof Error ? userMessage(cause) : t("ui.connections_unavailable_ce56d1")) })
     return () => { active = false }
   }, [availableDestinations, nodeId, projectId])
   const create = async () => {
@@ -67,7 +70,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
     setPending(true); setError(null)
     try {
       setPreview(await window.nodus.context.previewHandoff({ projectId, nodeId, destinationNodeId: destination, instruction, ...(useSources ? { sourceIds: [...sourceIds] } : {}) }))
-    } catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.handoff_could_not_be_created_820a83")) }
+    } catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.handoff_could_not_be_created_820a83")) }
     finally { setPending(false) }
   }
   const confirm = async () => {
@@ -86,7 +89,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
         } catch { setError(t("ui.local_handoff_created_but_the_connection_status_could_not_re_a026b4")) }
       }
     }
-    catch (cause) { setError(cause instanceof Error ? cause.message : t("ui.handoff_confirmation_failed_dd8246")) }
+    catch (cause) { setError(cause instanceof Error ? userMessage(cause) : t("ui.handoff_confirmation_failed_dd8246")) }
     finally { setPending(false) }
   }
   return <section className="context-handoff" aria-label={t("ui.context_handoff_95df6c")} data-source-drop-status={sourceDropStatus} onDragOver={event => {
@@ -107,7 +110,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
     {sourceDropStatus ? <p className="inspector-hint" role="status">{sourceDropStatus}</p> : null}
     {destinations.length ? <>
       <label className="field-label">{t("ui.destination_293d40")}<select value={destination} onChange={(event) => setDestination(event.target.value)}>
-        {destinations.map((node) => <option key={node.id} value={node.id}>{node.type.toLowerCase()} · {node.id.slice(0, 8)}</option>)}
+        {destinations.map((node) => <option key={node.id} value={node.id}>{enumLabel(node.type)} · {node.id.slice(0, 8)}</option>)}
       </select></label>
       <label className="field-label">{t("ui.instruction_112f3c")}<textarea placeholder={t('placeholder.ContextHandoff_112_0')} aria-label={t("ui.handoff_instruction_e53a54")} value={instruction} onChange={(event) => setInstruction(event.target.value)} /></label>
       <Button variant="primary" className="inspector-primary" disabled={pending || !instruction.trim()} onClick={() => void create()} type="button">{pending ? t("ui.preparing_preview_215803") : t("ui.handoff_preview_e5b9ad")}</Button>
@@ -119,7 +122,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
       <p>{preview.snapshot.metrics.characters.toLocaleString()} {t("ui.chars_a356f7")}{' '}{preview.snapshot.metrics.bytes.toLocaleString()} {t("ui.bytes_9ec239")}{' '}{preview.snapshot.items.length} {t("ui.items_872641")}{' '}{preview.snapshot.manifest.items.filter(item => item.sourceType === 'FILE').length} {t("ui.files_reused_unavailable_4aaeb6")}{' '}{preview.excluded.length} {t("ui.omitted_f34912")}</p>
       <h3>{t("ui.included_ba829a")}</h3><p>{t("ui.instruction_value_chars_a50e91", { value0: preview.instruction.length })}</p>
       {preview.snapshot.items.map((item, index) => { const manifest = preview.snapshot.manifest.items[index]; return <details key={item.id}><summary>✓ {manifest?.sourceType.toLowerCase().replaceAll('_', ' ') ?? item.type.toLowerCase()} · {item.bytes} {t("ui.bytes_277089")}</summary><pre>{contextPreviewText(item.content)}</pre><dl><dt>{t("ui.origin_d3e1c5")}</dt><dd>{manifest?.origin}</dd><dt>{t("ui.path_url_dd70d3")}</dt><dd>{manifest?.pathOrUrl ?? 'n/a'}</dd><dt>{t("ui.revision_2e516d")}</dt><dd>{manifest?.gitRevision ?? 'n/a'}</dd><dt>{t("ui.range_5de74a")}</dt><dd>{manifest?.selectedRange ? t("ui.lvalue_lvalue_f2e625", { value0: manifest.selectedRange.startLine, value1: manifest.selectedRange.endLine }) : t("ui.full_source_f8650f")}</dd><dt>{t("ui.captured_8a03fa")}</dt><dd>{manifest?.capturedAt ?? 'At preview'}</dd><dt>{t("ui.hash_a91069")}</dt><dd><code>{manifest?.sha256}</code></dd><dt>{t("ui.trust_ade924")}</dt><dd>{manifest?.trust === 'UNTRUSTED_DATA' ? t("ui.untrusted_data_never_executed_079171") : t("ui.trusted_local_data_e4fd44")}</dd><dt>{t("ui.included_because_2a0ca9")}</dt><dd>{manifest?.inclusionReason}</dd></dl></details> })}
-      <h3>{t("ui.excluded_context_36a116")}</h3>{preview.excluded.length ? preview.excluded.map(item => <p key={item.id}>{item.type.toLowerCase()} · {item.reason}</p>) : <p>{t("ui.no_selected_saved_items_excluded_c92641")}</p>}
+      <h3>{t("ui.excluded_context_36a116")}</h3>{preview.excluded.length ? preview.excluded.map(item => <p key={item.id}>{enumLabel(item.type)} · {friendlyText(item.reason)}</p>) : <p>{t("ui.no_selected_saved_items_excluded_c92641")}</p>}
       {preview.warnings.map(warning => <p key={warning}>{productLabel(warning)}</p>)}<p>{t("ui.instruction_value_96bf14", { value0: preview.instruction })}</p><p>{t("ui.confirmation_preserves_exactly_these_captured_bytes_nothing__d8eaf9")}</p>
       {error ? <p role="alert">{error}</p> : null}<Button variant="secondary" type="button" disabled={pending} onClick={() => setPreview(null)}>{t("ui.edit_context_3b290b")}</Button><Button variant="ghost" type="button" disabled={pending} onClick={() => setPreview(null)}>{t("ui.cancel_19766e")}</Button><Button variant="secondary" aria-label={t("ui.create_local_handoff_003119")} type="button" disabled={pending} onClick={() => void confirm()}>{t("uc.captureLocal")}</Button>
     </NavigationDialog> : null}
@@ -129,7 +132,7 @@ export function ContextHandoff({ projectId, nodeId, availableDestinations, onCon
       <Button variant="secondary" type="button" onClick={() => { setExactItem(null); setHistoryView({ handoff: result.handoff, snapshot: result.snapshot }) }}>{t("ui.inspect_captured_context_1c111e")}</Button>
       {onExecute && handoffExecutionEntry(result.handoff) ? <Button variant="primary" type="button" onClick={() => onExecute(handoffExecutionEntry(result.handoff)!)}>{t("ui.execute_with_661d5b")}</Button> : null}
     </div> : null}
-    <details className="handoff-history"><summary>{t("ui.historical_handoffs_value_bf2ff9", { value0: history.length })}</summary>{history.length ? <ul>{history.map(handoff => <li key={handoff.id}><span><code>{handoff.id.slice(0, 8)}</code><small>{handoff.createdAt} · {handoff.status.toLowerCase()}</small></span><Button variant="ghost" type="button" onClick={() => { void window.nodus!.context.handoffSnapshot(projectId, handoff.id).then(snapshot => { setExactItem(null); setHistoryView({ handoff, snapshot }) }).catch(cause => setError(cause instanceof Error ? cause.message : t("ui.historical_snapshot_could_not_be_opened_5ae157"))) }}>{t("ui.open_captured_context_0fc8ba")}</Button>{onExecute && handoffExecutionEntry(handoff) ? <Button variant="secondary" type="button" onClick={() => onExecute(handoffExecutionEntry(handoff)!)}>{t("ui.execute_with_661d5b")}</Button> : null}</li>)}</ul> : <p className="inspector-hint">{t("ui.no_captured_handoffs_in_this_project_8e2f5c")}</p>}</details>
+    <details className="handoff-history"><summary>{t("ui.historical_handoffs_value_bf2ff9", { value0: history.length })}</summary>{history.length ? <ul>{history.map(handoff => <li key={handoff.id}><span><code>{handoff.id.slice(0, 8)}</code><small>{handoff.createdAt} · {handoff.status.toLowerCase()}</small></span><Button variant="ghost" type="button" onClick={() => { void window.nodus!.context.handoffSnapshot(projectId, handoff.id).then(snapshot => { setExactItem(null); setHistoryView({ handoff, snapshot }) }).catch(cause => setError(cause instanceof Error ? userMessage(cause) : t("ui.historical_snapshot_could_not_be_opened_5ae157"))) }}>{t("ui.open_captured_context_0fc8ba")}</Button>{onExecute && handoffExecutionEntry(handoff) ? <Button variant="secondary" type="button" onClick={() => onExecute(handoffExecutionEntry(handoff)!)}>{t("ui.execute_with_661d5b")}</Button> : null}</li>)}</ul> : <p className="inspector-hint">{t("ui.no_captured_handoffs_in_this_project_8e2f5c")}</p>}</details>
     {historyView ? <NavigationDialog size="L" family="execution" title={t("ui.historical_handoff_context_099b6a")} onClose={() => { setHistoryView(null); setExactItem(null) }}>
       <p><code>{historyView.handoff.id}</code> · {historyView.handoff.status.toLowerCase()} · {historyView.handoff.createdAt}</p>
       <p>{historyView.snapshot.metrics.itemCount} {t("ui.items_872641")}{' '}{historyView.snapshot.metrics.characters.toLocaleString()} {t("ui.chars_a356f7")}{' '}{historyView.snapshot.metrics.bytes.toLocaleString()} {t("ui.bytes_abd99a")}{historyView.snapshot.metrics.estimatedTokens.toLocaleString()} {t("ui.estimatedtokens_2ef6fa")}</p>

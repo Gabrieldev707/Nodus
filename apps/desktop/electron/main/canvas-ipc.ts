@@ -59,8 +59,8 @@ export function registerCanvasIpc(
       if (!services.updateConnection) throw new Error('Connection settings unavailable')
       return services.updateConnection(parsed.data)
     }],
-    [canvasIpcChannels.listProjects, (event) => { authorize(event); return services.listProjects() }],
-    [canvasIpcChannels.openProject, (event) => { authorize(event); return services.openProject() }],
+    [canvasIpcChannels.listProjects, (event, input) => { authorize(event); if (input !== undefined) throw new Error('Project list input is not accepted'); return services.listProjects() }],
+    [canvasIpcChannels.openProject, (event, input) => { authorize(event); if (input !== undefined) throw new Error('Project folder input is not accepted'); return services.openProject() }],
     [canvasIpcChannels.snapshot, (event, input) => {
       authorize(event)
       const parsed = entityIdSchema.safeParse(input)

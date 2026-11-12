@@ -1,0 +1,14 @@
+flowchart LR
+  n0["src/domain/order.js"]
+  n1["src/infra/db.js"]
+  n2["src/main.js"]
+  n3["src/api/handler.js"]
+  n4["test/architecture.test.js"]
+  n5["src/infra/order-repository.js"]
+  n6["src/domain/order-repository.js"]
+  n3 -->|"import"| n0
+  n1 -->|"import"| n0
+  n5 -->|"import"| n1
+  n2 -->|"import"| n3
+  n5 -->|"import"| n6
+  n2 -->|"import"| n5

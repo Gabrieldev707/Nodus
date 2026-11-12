@@ -1,0 +1,124 @@
+{
+  "id": "166183cf-9525-4bf1-afe7-05e39b2a1284",
+  "model": "anthropic/claude-haiku-5.5",
+  "projectId": "e7041f4f-80fa-4547-b4ec-0a7005a71ce6",
+  "budgetUsd": 0.12,
+  "reservedUsd": 0.11999999999999998,
+  "startedAt": "2026-11-05T08:55:05.926Z",
+  "cases": [
+    {
+      "question": "No projeto Supervisor MCP real, confronte DOCUMENTO_A_CONFERIR com EVIDENCIA_APLICACAO. Se as entradas mudarem entre a análise e a aplicação, qual código de erro o método de aplicação lança? Responda somente o código.",
+      "answer": "FLOW_INPUT_CHANGED",
+      "runId": "d783fca4-e003-4fca-8cc1-eee4527ffe8d",
+      "status": "COMPLETED",
+      "actual": "FLOW_INPUT_CHANGED",
+      "error": null,
+      "costUsd": 0.0021437,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, confronte a hipótese de validade por nomes de arquivos em DOCUMENTO_A_CONFERIR com EVIDENCIA_FINGERPRINT. Quando um ancestral FILES não pulado não fornece fingerprint, o cálculo devolve hash ou null? Responda somente null ou hash.",
+      "answer": "null",
+      "runId": "20fbef2f-15d2-48ce-96b6-ced4b57122d9",
+      "status": "COMPLETED",
+      "actual": "null",
+      "error": null,
+      "costUsd": 0.0036601999999999997,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, consulte DOCUMENTO_A_CONFERIR e EVIDENCIA_APLICACAO. Além de COMPLETED e saída presente, qual valor de purpose é exigido para uma análise poder entrar na nota? Responda somente o valor literal.",
+      "answer": "ANALYZE",
+      "runId": "97976fd5-3f5e-49c6-832b-b65f9596337a",
+      "status": "COMPLETED",
+      "actual": "ANALYZE",
+      "error": null,
+      "costUsd": 0.0022370999999999997,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, compare o cálculo das evidências com a aplicação descritos nas notas EVIDENCIA_FINGERPRINT e EVIDENCIA_APLICACAO. Qual campo de execution é passado como último argumento a saveNote para controle otimista? Responda somente o nome do campo.",
+      "answer": "noteVersion",
+      "runId": "30bed15e-9450-4417-95fe-f3267964887e",
+      "status": "COMPLETED",
+      "actual": "noteVersion",
+      "error": null,
+      "costUsd": 0.0022250000000000004,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, contraste DOCUMENTO_A_CONFERIR com EVIDENCIA_FINGERPRINT. Qual marcador textual de versão inicia o hash que também incorpora objetivo, configuração e evidências ancestrais? Responda somente o marcador, sem o separador nulo.",
+      "answer": "flow-evidence-v2",
+      "runId": "23926405-751c-42a0-89e3-114550934d7b",
+      "status": "COMPLETED",
+      "actual": "flow-evidence-v2",
+      "error": null,
+      "costUsd": 0.0021819,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, localize o fluxo de revisão de arquitetura em camadas e examine seu método. Qual código role pertence à etapa que verifica que checagens falham nas violações e passam após a correção? Responda somente o código.",
+      "answer": "VERIFICATION",
+      "runId": "b00bdd7d-3a08-49ba-95a3-de521e4b0de1",
+      "status": "COMPLETED",
+      "actual": "VERIFICATION",
+      "error": null,
+      "costUsd": 0.0020727000000000002,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, encontre o fluxo de arquitetura em camadas e siga as dependências da etapa Enforce rules with automated checks. Qual é o título exato em inglês de seu predecessor imediato? Responda somente o título retornado pela ferramenta.",
+      "answer": "Decision record (ADR)",
+      "runId": "1b661dde-a898-479a-bf9b-25d8b821ca91",
+      "status": "COMPLETED",
+      "actual": "Decision record (ADR)",
+      "error": null,
+      "costUsd": 0.0020973,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, examine as dependências de Violations and coupling findings no fluxo de arquitetura em camadas. Retorne os títulos exatos em inglês das duas entradas, em ordem alfabética, separados por espaço, barra vertical e espaço. Somente os dois títulos.",
+      "answer": "As-is dependency map | Intended architecture and dependency rules",
+      "runId": "6b05cc46-7c1a-40a1-8fb7-fdd529419193",
+      "status": "COMPLETED",
+      "actual": "As-is dependency map | Intended architecture and dependency rules",
+      "error": null,
+      "costUsd": 0.00213,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, descubra o fluxo de arquitetura em camadas e conte suas etapas. Quantas permanecem PENDING, apesar de existirem notas preenchidas no Canvas? Responda somente o número; não avance nenhuma etapa.",
+      "answer": "8",
+      "runId": "5ff3b85e-34b0-419e-b5e6-e42a1165cf3a",
+      "status": "COMPLETED",
+      "actual": "8",
+      "error": null,
+      "costUsd": 0.0039794,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    },
+    {
+      "question": "No projeto Supervisor MCP real, encontre o fluxo de arquitetura em camadas. Entre as etapas com role IMPLEMENTATION, qual tipo de bloco recebe a entrada de Decision record (ADR)? Responda somente o código do tipo do bloco.",
+      "answer": "TERMINAL",
+      "runId": "4722caea-8a14-4566-8923-ee9ea8754e92",
+      "status": "COMPLETED",
+      "actual": "TERMINAL",
+      "error": null,
+      "costUsd": 0.0020859,
+      "unconfirmedChargeUsd": 0,
+      "passed": true
+    }
+  ],
+  "finishedAt": "2026-11-05T08:56:09.529Z",
+  "passed": 10,
+  "costUsd": 0.0248132,
+  "unconfirmedChargeUsd": 0
+}

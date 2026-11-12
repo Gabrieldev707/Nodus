@@ -1,4 +1,6 @@
-.terminal-viewport { height: 100%; width: 100%; min-width: 0; min-height: 0; overflow: hidden; position: relative; background: var(--background); }
-.terminal-viewport > .xterm { height: 100%; }
+.terminal-viewport { display: flex; flex-direction: column; height: 100%; width: 100%; min-width: 0; min-height: 0; overflow: hidden; position: relative; background: var(--background); }
+.terminal-viewport__screen { flex: 1; min-height: 0; overflow: hidden; }
+.terminal-viewport__screen > .xterm { height: 100%; }
+.terminal-tab-navigation.ui-button { flex: none; align-self: flex-start; min-height: 24px; padding: 2px 6px; font-size: 11px; }
 .terminal-viewport .xterm-viewport { overscroll-behavior: contain; }
 .terminal-viewport:focus-within { outline: 1px solid var(--border-strong); outline-offset: -1px; }

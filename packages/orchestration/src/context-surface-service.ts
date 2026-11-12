@@ -23,6 +23,7 @@ import type { EventBus } from '@nodus/events'
 
 import type { ContextSelection } from './context-service.js'
 import { redactContextContent } from './source-service.js'
+import { generateDependencyDiagram } from './dependency-diagram.js'
 
 export interface WorkspaceFileView {
   readonly path: string
@@ -121,6 +122,11 @@ export class ContextSurfaceService {
   }) {
     this.createId = dependencies.createId ?? randomUUID
     this.clock = dependencies.clock ?? (() => new Date().toISOString())
+  }
+
+  async dependencyDiagram(projectId: string, nodeId: string) {
+    const { project } = this.requireNode(projectId, nodeId, 'DIAGRAM')
+    return generateDependencyDiagram(project.workspacePath)
   }
 
   async filesSnapshot(projectId: string, nodeId: string, directoryPath?: string): Promise<readonly WorkspaceEntry[]> {
