@@ -16,6 +16,8 @@ export default tseslint.config(
       '.claude/**',
       // Frozen historical evidence harnesses (EV3-EV15); they are records, not maintained code.
       'docs/evidence/**',
+      // Scratch (gitignored): usability probes and captures, not maintained code.
+      '.tmp/**',
     ],
   },
   { languageOptions: { parserOptions: { tsconfigRootDir: import.meta.dirname } } },
