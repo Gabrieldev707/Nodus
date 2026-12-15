@@ -23,7 +23,7 @@ export function computeClearance(canvas: Box, topBars: readonly Box[], bottomBar
   return area(best) < width * height * MINIMUM_SHARE ? base : best
 }
 
-const rects = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].filter(element => element.offsetParent).map(element => element.getBoundingClientRect())
+const rects = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].filter(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden').map(element => element.getBoundingClientRect())
 
 /** Afastamento atual em CSS (`px`) para `fitView({ padding })`, lendo os painéis realmente visíveis. */
 export function clearOfOverlays() {
