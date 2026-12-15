@@ -30,3 +30,4 @@ export * from './execution-workspace.js'
 
 export * from './native-conversation.js'
 export * from './canvas-agent.js'
+export * from './flow-guide.js'

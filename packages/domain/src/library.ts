@@ -5,6 +5,7 @@ import { flowRunSchema } from './flow-run.js'
 import { architectureBlueprintDefinitions } from './architecture-flows.js'
 import { mediaBlueprintDefinitions, mediaRecipeDefinitions } from './media-flows.js'
 import { engineeringMethodSchema, enrichEngineeringBlueprint } from './engineering-flows.js'
+import { scoreFlows } from './flow-guide.js'
 
 export const integrationCapabilitySchema = z.enum(['WEB_RESEARCH', 'MANUAL_SOURCES', 'DRIVE_READ', 'DRIVE_SEARCH', 'CALENDAR_READ', 'MAIL_READ', 'MAIL_SEARCH', 'GITHUB_READ'])
 export type IntegrationCapability = z.infer<typeof integrationCapabilitySchema>
@@ -174,11 +175,24 @@ export const supersededBlueprints: Readonly<Record<string, string>> = {
   architecture: 'arch_layer_review',
 }
 
+// Regras diretas (alta precisão): palavras inequívocas. Ficam antes da pontuação do guia.
+const hardRules: Array<[RegExp, string]> = [[/bug|erro|defeito|crash|n[aã]o funciona|doesn'?t work|not working|broken|quebrad/u, 'bug'], [/security|seguran/u, 'security'], [/refactor|refator/u, 'refactor'], [/campaign|campanha/u, 'media_campaign'], [/video|vídeo/u, 'media_create_video'], [/(edit|retoc|retouch|editar).*(photo|foto)|(photo|foto).*(edit|retoc|retouch)/u, 'media_edit_photo'], [/(edit|editar).*(image|imagem)|(image|imagem).*(edit|editar)/u, 'media_edit_image'], [/\b(image|imagem|foto|photo)\b/u, 'media_create_image'], [/competitor|concorr/u, 'competitors'], [/market|mercado/u, 'market'], [/release|lançamento/u, 'release'], [/\badr\b|decidir entre|escolher entre|choose between|\bvs\.?\s|versus|architecture decision|decis[aã]o de arquitetura|trade-?offs?/u, 'arch_decision'], [/migra|strangler|legacy|legado/u, 'arch_migration'], [/\bc4\b|from scratch|do zero|greenfield|novo sistema|nova arquitetura|new system|new architecture/u, 'arch_new_system'], [/(review|revis|audit|analis|analy).*(architecture|arquitet|layer|camada)|(layer|camada|dependenc|depend[eê]ncia|acoplamento|coupling)/u, 'arch_layer_review'], [/existing|existente|codebase|investig/u, 'existing_system'], [/\bapi\b/u, 'api'], [/usabilidade|usability|\bux\b|experi[eê]ncia do usu[aá]rio|user experience/u, 'ux'], [/polish|polimento|espa[cç]amento|alinhamento/u, 'flow_ui_polish'], [/feature|funcionalidade|adicionar|\badd\b|implementar|implement/u, 'feature']]
+// Regras fracas: palavras genéricas demais; só valem se o guia não achou nada melhor.
+const weakRules: Array<[RegExp, string]> = [[/architecture|arquitet/u, 'architecture'], [/research|pesquisa/u, 'research'], [/\b(app|site|website|store|loja|ecommerce|landing|saas)\b/u, 'web_app']]
+const minimumGuideScore = 2
+
+/**
+ * Sugestão local (sem rede, sem chave): 1) regras diretas, 2) pontuação pelo guia de fluxos em linguagem de leigo,
+ * 3) regras fracas, 4) levantamento do projeto. A IA do Builder (quando configurada) recebe o mesmo guia.
+ */
 export function suggestBlueprint(idea: string, blueprints: readonly Blueprint[] = builtInBlueprints): Blueprint {
   const text = idea.toLocaleLowerCase()
-  const matches: Array<[RegExp, string]> = [[/bug|erro|defeito|crash|n[aã]o funciona|doesn'?t work|not working|broken|quebrad/u, 'bug'], [/security|seguran/u, 'security'], [/refactor|refator/u, 'refactor'], [/campaign|campanha/u, 'media_campaign'], [/video|vídeo/u, 'media_create_video'], [/(edit|retoc|retouch|editar).*(photo|foto)|(photo|foto).*(edit|retoc|retouch)/u, 'media_edit_photo'], [/(edit|editar).*(image|imagem)|(image|imagem).*(edit|editar)/u, 'media_edit_image'], [/\b(image|imagem|foto|photo)\b/u, 'media_create_image'], [/competitor|concorr/u, 'competitors'], [/market|mercado/u, 'market'], [/release|lançamento/u, 'release'], [/\badr\b|decidir entre|escolher entre|choose between|\bvs\.?\s|versus|architecture decision|decis[aã]o de arquitetura|trade-?offs?/u, 'arch_decision'], [/migra|strangler|legacy|legado/u, 'arch_migration'], [/\bc4\b|from scratch|do zero|greenfield|novo sistema|nova arquitetura|new system|new architecture/u, 'arch_new_system'], [/(review|revis|audit|analis|analy).*(architecture|arquitet|layer|camada)|(layer|camada|dependenc|depend[eê]ncia|acoplamento|coupling)/u, 'arch_layer_review'], [/existing|existente|codebase|investig/u, 'existing_system'], [/\bapi\b/u, 'api'], [/architecture|arquitet/u, 'architecture'], [/usabilidade|usability|\bux\b|experi[eê]ncia do usu[aá]rio|user experience/u, 'ux'], [/polish|polimento|espa[cç]amento|alinhamento/u, 'flow_ui_polish'], [/research|pesquisa/u, 'research'], [/feature|funcionalidade|adicionar|\badd\b|implementar|implement/u, 'feature'], [/\b(app|site|website|store|loja|ecommerce|landing|saas)\b/u, 'web_app']]
+  const available = new Set(blueprints.map(blueprint => blueprint.id))
+  const hard = hardRules.find(([pattern]) => pattern.test(text))?.[1]
+  const guided = hard ? undefined : scoreFlows(idea, [...available]).find(item => item.score >= minimumGuideScore)?.id
+  const weak = hard || guided ? undefined : weakRules.find(([pattern]) => pattern.test(text))?.[1]
   // With no recognizable intent, start from project intake rather than whichever flow happens to be listed first.
-  const id = matches.find(([pattern]) => pattern.test(text))?.[1] ?? (blueprints.some(blueprint => blueprint.id === 'flow_project_intake') ? 'flow_project_intake' : blueprints[0]!.id)
+  const id = hard ?? guided ?? weak ?? (available.has('flow_project_intake') ? 'flow_project_intake' : blueprints[0]!.id)
   const preferred = supersededBlueprints[id] ?? id
   return blueprints.find(blueprint => blueprint.id === preferred) ?? blueprints.find(blueprint => blueprint.id === id) ?? blueprints[0]!
 }
