@@ -1,4 +1,10 @@
-import { t } from '../i18n/i18n.js'
+import { t, getAdvancedMode, type MessageKey } from '../i18n/i18n.js'
+
+// Rótulos de seta em português simples; o modo avançado mostra o nome técnico original.
+const edgeText = (group: 'relation' | 'edgeState', value: string): string => {
+  const key = `${group}.${value.toUpperCase()}` as MessageKey
+  return getAdvancedMode() ? value.toLowerCase() : t(key) === key ? value.toLowerCase() : t(key)
+}
 import { BaseEdge, EdgeLabelRenderer, getBezierPath, getStraightPath, getSmoothStepPath, type EdgeProps } from '@xyflow/react'
 import { memo, useRef } from 'react'
 
@@ -19,7 +25,7 @@ export const SemanticEdge = memo(function SemanticEdge({
   const active = state === 'HANDOFF' || state === 'RESULT'
   const renders = useRef(0); renders.current++
   return (
-    <g data-render-count={renders.current} data-path-color={typeof pathColor === 'string' ? pathColor : undefined} data-relationship={typeof semantic === 'string' ? semantic : undefined} style={{ opacity: emphasis }} aria-label={typeof semantic === 'string' ? t("ui.value_relationship_no_automatic_execution_38f6c7", { value0: semantic.toLowerCase() }) : undefined} className={`semantic-edge semantic-edge--${state.toLowerCase()}${selected ? ' is-selected' : ''}`}>
+    <g data-render-count={renders.current} data-path-color={typeof pathColor === 'string' ? pathColor : undefined} data-relationship={typeof semantic === 'string' ? semantic : undefined} style={{ opacity: emphasis }} aria-label={typeof semantic === 'string' ? t("ui.value_relationship_no_automatic_execution_38f6c7", { value0: edgeText('relation', semantic) }) : undefined} className={`semantic-edge semantic-edge--${state.toLowerCase()}${selected ? ' is-selected' : ''}`}>
       <BaseEdge id={id} path={path} {...(markerEnd === undefined ? {} : { markerEnd })} />
       {active ? (
         <circle className="semantic-edge__pulse" r="3.5">
@@ -29,7 +35,7 @@ export const SemanticEdge = memo(function SemanticEdge({
       {state !== 'IDLE' || typeof semantic === 'string' ? (
         <EdgeLabelRenderer>
           <span className="semantic-edge__label" style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}>
-            {state !== 'IDLE' ? state.toLowerCase() : String(semantic).toLowerCase()}
+            {state !== 'IDLE' ? edgeText('edgeState', state) : edgeText('relation', String(semantic))}
           </span>
         </EdgeLabelRenderer>
       ) : null}

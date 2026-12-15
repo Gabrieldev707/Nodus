@@ -2,6 +2,7 @@ import { architectureLabelsPtBR } from './architecture-labels.js'
 import { useSyncExternalStore } from 'react'
 import en from './en.json'
 import ptBR from './pt-BR.json'
+import { ADVANCED_STORAGE_KEY, plainLanguage, readAdvancedMode } from './plain-language.js'
 
 export type Locale = 'en' | 'pt-BR'
 export type LocalePreference = Locale | 'system'
@@ -21,6 +22,14 @@ let preference = readLocalePreference(storage())
 const systemLocale = () => detectLocale(typeof window === 'undefined' || typeof navigator === 'undefined' ? ['en'] : navigator.languages)
 export const getLocale = (): Locale => preference === 'system' ? systemLocale() : preference
 export const getLocalePreference = () => preference
+let advancedMode = readAdvancedMode(storage())
+/** Modo avançado: mostra os termos técnicos originais (Handoff, Path, Blueprint…) e detalhes como hashes e plataforma. */
+export const getAdvancedMode = () => advancedMode
+export function setAdvancedMode(value: boolean): void {
+  advancedMode = value
+  try { const target = storage(); if (value) target?.setItem(ADVANCED_STORAGE_KEY, '1'); else target?.removeItem(ADVANCED_STORAGE_KEY) } catch { /* preferência só da sessão */ }
+  changed()
+}
 let persistenceError = false
 let persistencePending = false
 export const localePersistenceFailed = () => persistenceError
@@ -54,11 +63,12 @@ export async function setLocalePreference(value: LocalePreference, port: LocaleP
 export function useLocale(): Locale {
   // A preference revision also updates System vs explicit selection when the
   // resolved locale stays the same. It never remounts content/state owners.
-  useSyncExternalStore(listener => { listeners.add(listener); return () => listeners.delete(listener) }, () => `${preference}:${getLocale()}:${persistenceError}:${persistencePending}`, () => 'system:en:false:false')
+  useSyncExternalStore(listener => { listeners.add(listener); return () => listeners.delete(listener) }, () => `${preference}:${getLocale()}:${persistenceError}:${persistencePending}:${advancedMode}`, () => 'system:en:false:false:false')
   return getLocale()
 }
 export function formatMessage(key: MessageKey, parameters: Parameters = {}, locale: Locale = getLocale(), catalog: Partial<Record<MessageKey, string>> = ptBR): string {
-  const pattern = locale === 'pt-BR' ? catalog[key] ?? en[key] : en[key]
+  const raw = locale === 'pt-BR' ? catalog[key] ?? en[key] : en[key]
+  const pattern = locale === 'pt-BR' && !advancedMode && raw ? plainLanguage(raw) : raw
   return (pattern ?? key).replace(/\{(\w+)\}/g, (token, name: string) => parameters[name] === undefined ? token : String(parameters[name]))
 }
 export const t = formatMessage

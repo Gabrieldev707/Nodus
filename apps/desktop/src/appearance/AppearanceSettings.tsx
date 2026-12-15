@@ -1,6 +1,6 @@
 import { ArrowLeft, Settings } from 'lucide-react'
 import { Button } from './Button.js'
-import { t, useLocale, productLabel } from '../i18n/i18n.js'
+import { t, useLocale, productLabel, getAdvancedMode, setAdvancedMode } from '../i18n/i18n.js'
 import { useEffect, useRef } from 'react'
 import { LanguageSettings } from '../i18n/LanguageSettings.js'
 import { productVersion } from '../../electron/shared/product-version.js'
@@ -32,6 +32,8 @@ export function AppearanceSettings({ settings, onChange, error, onClose, onSearc
     </header>
     <div className="navigation-dialog__body sheet__body" role="region" aria-labelledby="appearance-title" tabIndex={0}>
     <LanguageSettings />
+    <label className="appearance-advanced"><input type="checkbox" checked={getAdvancedMode()} onChange={event => setAdvancedMode(event.target.checked)} /> <span>{t('settings.advanced.toggle')}</span></label>
+    <p className="appearance-hint">{t('settings.advanced.description')}</p>
     <p className="appearance-hint">{t('settings.version', { version: productVersion })}</p>
     <p className="appearance-intro">{t("ui.a_quieter_space_for_your_work_changes_apply_immediately_c1bf85")}</p>
     {onSearch ? <Button variant="ghost" actionIcon="search" type="button" onClick={onSearch}>{t("ui.search_settings_255b07")}</Button> : null}

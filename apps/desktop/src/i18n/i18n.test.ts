@@ -8,7 +8,7 @@ describe('interface locale boundary', () => {
   it('translates controlled Handoff warnings without changing unknown content', async () => {
     await setLocalePreference('pt-BR')
     expect(productLabel('Uses saved context only. Confirmation captures this snapshot without dispatch.')).toBe('Usa apenas contexto salvo. A confirmação captura esta prévia sem enviá-la.')
-    expect(productLabel('No executor profile is selected for this capture.')).toBe('Nenhum perfil de executor está selecionado para esta captura.')
+    expect(productLabel('No executor profile is selected for this capture.')).toBe('Nenhum perfil de agente está selecionado para esta captura.')
     expect(productLabel('User note: ação')).toBe('User note: ação')
   })
   it('hydrates the native owner and waits for confirmed writes; failures are visible', async () => {
@@ -45,7 +45,7 @@ describe('interface locale boundary', () => {
   it('falls back to English and interpolates literal content without HTML or recursive evaluation', () => {
     expect(formatMessage('settings.language', {}, 'pt-BR', {})).toBe('Language')
     const version = '<script>{version}</script>'
-    expect(formatMessage('settings.version', { version }, 'pt-BR')).toBe('Nodus ' + version + ' · produto local')
+    expect(formatMessage('settings.version', { version }, 'pt-BR')).toBe('Nodus ' + version)
   })
   it('uses locale plural rules and preserves exact identifier parameters', () => {
     setLocalePreference('pt-BR')
@@ -58,6 +58,6 @@ describe('interface locale boundary', () => {
   })
   it('keeps the product catalogs free of Unicode replacement characters and accidental control characters', () => {
     for (const [locale, catalog] of Object.entries({ en, pt })) for (const [key, value] of Object.entries(catalog)) { expect([...value].some(char => { const code = char.codePointAt(0)!; return code === 0xfffd || code < 32 && ![9,10,13].includes(code) }), locale + ':' + key).toBe(false) }
-    expect(formatMessage('uc.builderNext', {}, 'pt-BR')).toContain('Aplicar um Path não o executa')
+    expect(formatMessage('uc.builderNext', {}, 'pt-BR')).toContain('Aplicar um roteiro não o executa')
   })
 })
