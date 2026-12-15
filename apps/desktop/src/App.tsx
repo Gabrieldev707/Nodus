@@ -10,7 +10,7 @@ import { HomeView } from './home/HomeView.js'
 import type { Blueprint, NativeProvider } from '@nodus/domain'
 import { CapturePolicyControl } from './history/CaptureControls.js'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { addFavorite, builtInBlueprints, removeFavorite, spatialTargetKey, type NotificationDeepLink, type SpatialTarget } from '@nodus/domain'
+import { addFavorite, friendlySessionTitle, builtInBlueprints, removeFavorite, spatialTargetKey, type NotificationDeepLink, type SpatialTarget } from '@nodus/domain'
 import { Bell, Bot, Boxes, Heart, Network, Pin, Plus, Search, ShieldCheck, TerminalSquare } from 'lucide-react'
 import { CanvasWorkspace } from './canvas/CanvasWorkspace.js'
 import { useAppearance } from './appearance/useAppearance.js'
@@ -106,7 +106,7 @@ export function App() {
   }
   const projectFavorite = project ? favorites.some(item => spatialTargetKey(item.target) === `PROJECT:${project.id}:${project.id}`) : false
   const currentSession = navigation.current?.session ?? null
-  const header = primaryHeader(view, project, currentSession?.title ?? null)
+  const header = primaryHeader(view, project, currentSession ? friendlySessionTitle(currentSession.title) : null)
   useEffect(() => {
     const open = (event: Event) => { if (project) { const id = (event as CustomEvent<{ blueprintId?: string }>).detail?.blueprintId; setBuilder({ blueprint: builtInBlueprints.find(blueprint => blueprint.id === id) ?? null }) } }
     window.addEventListener('nodus:start-builder', open)
@@ -222,7 +222,7 @@ export function App() {
     { id: 'favorite.session', title: sessionFavorite ? t("ui.remove_current_session_from_favorites_1b809f") : t("ui.add_current_session_to_favorites_63d27e"), scope: 'Session', enabled: () => Boolean(navigation.current), run: () => { if (navigation.current) toggleFavorite({ kind: 'SESSION', projectId: navigation.current.session.projectId, entityId: navigation.current.session.id }, navigation.current.session.title) } },
     { id: 'project.hide', title: t("ui.remove_project_from_nodus_d272f2"), scope: 'Project', description: t("ui.keep_the_repository_files_and_history_46c7fa"), enabled: () => Boolean(project), run: () => setDialog('remove') },
     ...(navigation.snapshot?.projects ?? []).map(item => ({ id: `project.${item.id}`, title: item.name, description: t("ui.open_project_5e5eba"), scope: 'Project' as const, run: async () => { await navigation.selectProject(item.id); setView('canvas') } })),
-    ...(navigation.snapshot?.sessions ?? []).map(item => ({ id: `session.${item.id}`, title: item.title, description: item.pinned ? t("ui.pinned_work_session_95e139") : t("ui.recent_work_session_fc42d5"), scope: 'Session' as const, run: async () => { if (await navigation.transition({ type: 'RESTORE', id: item.id })) setView('canvas') } })),
+    ...(navigation.snapshot?.sessions ?? []).map(item => ({ id: `session.${item.id}`, title: friendlySessionTitle(item.title), description: item.pinned ? t("ui.pinned_work_session_95e139") : t("ui.recent_work_session_fc42d5"), scope: 'Session' as const, run: async () => { if (await navigation.transition({ type: 'RESTORE', id: item.id })) setView('canvas') } })),
     ...favorites.filter(item => item.target.kind === 'PROJECT').map(item => ({ id: `favorite.open.${item.id}`, title: t("ui.favorite_value_5d82df", { value0: item.label }), description: t("ui.open_existing_project_bc3661"), scope: 'Project' as const, enabled: () => Boolean(navigation.snapshot?.projects.some(project => project.id === item.target.projectId)), run: async () => { await navigation.selectProject(item.target.projectId); setView('canvas') } })),
     ...favorites.filter(item => item.target.kind === 'SESSION').map(item => ({ id: `favorite.open.${item.id}`, title: t("ui.favorite_value_5d82df", { value0: item.label }), description: navigation.snapshot?.sessions.some(session => session.id === item.target.entityId) ? t("ui.restore_existing_work_session_ca358f") : t("ui.target_is_no_longer_available_98bad7"), scope: 'Session' as const, enabled: () => Boolean(navigation.snapshot?.sessions.some(session => session.id === item.target.entityId)), run: async () => { if (await navigation.transition({ type: 'RESTORE', id: item.target.entityId })) setView('canvas') } })),
   ]

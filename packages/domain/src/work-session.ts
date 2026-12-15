@@ -60,6 +60,19 @@ export interface NavigationSnapshot { projects: Project[]; sessions: WorkSession
 export interface SessionRestore { session: WorkSession; runtime: { id: string; nodeId: string | null; kind: 'TERMINAL' | 'BROWSER'; status: string }[]; runs: Pick<Run, 'id' | 'status' | 'handoffId' | 'startedAt' | 'completedAt'>[] }
 export type NavigationResult = NavigationSnapshot | WorkSession | SessionRestore
 
+/** "15/12 17:42" no fuso do computador (nada de UTC cru para quem não é técnico). */
+export function formatSessionMoment(iso: string): string {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return iso
+  const two = (value: number) => String(value).padStart(2, '0')
+  return `${two(date.getDate())}/${two(date.getMonth() + 1)} ${two(date.getHours())}:${two(date.getMinutes())}`
+}
+
 export function sessionFallbackTitle(project: string, createdAt: string): string {
-  return `${project.slice(0, 150)} — ${createdAt.slice(0, 16).replace('T', ' ')} UTC`
+  return `${project.slice(0, 150)} · ${formatSessionMoment(createdAt)}`
+}
+
+/** Sessões criadas antes da mudança têm "projeto — 2026-12-15 20:42 UTC": exibe no formato curto local. */
+export function friendlySessionTitle(title: string): string {
+  return title.replace(/ — (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) UTC$/u, (_match, day: string, time: string) => ` · ${formatSessionMoment(`${day}T${time}:00Z`)}`)
 }

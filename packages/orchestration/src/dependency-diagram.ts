@@ -112,7 +112,7 @@ export async function generateDependencyDiagram(workspace: string): Promise<Depe
       if (target === sourceId) { unresolvedImports++; continue }
       const edgeId = id('import', `${sourceId}:${target}`)
       if (!edges.has(edgeId) && edges.size >= 1_000) throw new Error('Dependency map exceeds the 1000-relationship limit')
-      edges.set(edgeId, { id: edgeId, sourceId, targetId: target, label: 'import', kind: 'ARROW' })
+      edges.set(edgeId, { id: edgeId, sourceId, targetId: target, label: 'importa', kind: 'ARROW' })
     }
   }
   return { title: 'Dependencies', elements: layout(elements, [...edges.values()]), edges: [...edges.values()], externalImports, unresolvedImports, skippedFiles }
