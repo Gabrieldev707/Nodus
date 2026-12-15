@@ -12,6 +12,7 @@ import { NavigationDialog } from '../navigation/NavigationDialogs.js'
 import type { Command } from '../navigation/command-registry.js'
 import { useEditor, useEditorSlice } from './EditorContext.js'
 import { getCanvasFlow } from './canvas-flow.js'
+import { clearOfOverlays } from './overlay-padding.js'
 import type { CanvasEditor } from './editor-store.js'
 import { alignItems, assignFrame, createFrame, distributeItems, moveItems, removeItems, type Alignment } from './structure-commands.js'
 import { userMessage } from '../i18n/user-message.js'
@@ -55,7 +56,7 @@ export const CanvasTools = memo(function CanvasTools({ projectId, onCommands, fl
       { id: 'canvas.trash', title: t('trash.title'), scope: 'Canvas', run: () => setTrashOpen(true) },
       { id: 'canvas.view', title: t("ui.canvas_view_mode_ecb9b4"), scope: 'Canvas', shortcut: 'v', run: () => editor.setMode('VIEW') },
       { id: 'canvas.edit', title: t("ui.canvas_edit_mode_446710"), scope: 'Canvas', shortcut: 'e', run: () => editor.setMode('EDIT') },
-      { id: 'canvas.fit', title: t("ui.fit_canvas_09f433"), scope: 'Canvas', shortcut: 'f', run: () => getCanvasFlow(editor)?.fitView({ padding: .22, duration: 0 }) },
+      { id: 'canvas.fit', title: t("ui.fit_canvas_09f433"), scope: 'Canvas', shortcut: 'f', run: () => getCanvasFlow(editor)?.fitView({ padding: clearOfOverlays(), duration: 0 }) },
       { id: 'canvas.inspector', title: t("ui.toggle_inspector_1d5221"), scope: 'Canvas', shortcut: 'mod+i', run: () => onToggleInspector?.() },
       { id: 'canvas.connect', title: t("ui.connect_nodes_5096a9"), scope: 'Canvas', shortcut: 'c', enabled: editing, run: () => { if (editor.store.getState().connectMode) editor.clearConnection(); else editor.store.setState({ connectMode: true, connectSource: null, connectTarget: null, connectDragging: false }) } },
       { id: 'canvas.undo', title: t("ui.undo_canvas_change_97faee"), scope: 'Canvas', shortcut: 'mod+z', enabled: () => editing() && editor.store.getState().canUndo, run: editor.undo },

@@ -7,6 +7,7 @@ import { getLocale, productLabel, t, useLocale } from '../i18n/i18n.js'
 import { userMessage } from '../i18n/user-message.js'
 import { useEditor } from '../canvas/EditorContext.js'
 import { getCanvasFlow } from '../canvas/canvas-flow.js'
+import { clearOfOverlays } from '../canvas/overlay-padding.js'
 import { builtInBlueprints, libraryText } from '@nodus/domain'
 import { interactiveApproval, withReviewedApproval } from '../permissions/reviewed-operation.js'
 
@@ -76,15 +77,6 @@ async function currentPrompt(projectId: string, sessionId: string): Promise<'REA
 }
 
 /** Fit padding that keeps a framed step out from under the Canvas toolbars above and this bar and the dock below. */
-function clearOfOverlays() {
-  const canvas = document.querySelector('.navigation-canvas')?.getBoundingClientRect()
-  if (!canvas) return 0.4
-  const rect = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)].filter(element => element.offsetParent).map(element => element.getBoundingClientRect())
-  const top = Math.max(canvas.top, ...rect('.canvas-mode-tools, .canvas-connection-tools, .path-controls, .canvas-spatial-tools').map(box => box.bottom)) - canvas.top + 16
-  const bottom = canvas.bottom - Math.min(canvas.bottom, ...rect('.flow-run, .canvas-toolbar').map(box => box.top)) + 16
-  return { top: `${Math.round(top)}px`, bottom: `${Math.round(bottom)}px`, left: '48px', right: '48px' } as const
-}
-
 /** n8n-style run bar for a Library flow: run, see each step, approve the agent, record what it delivered. */
 export function FlowRunBar({ projectId, pathId }: { projectId: string; pathId: string }) {
   useLocale()
