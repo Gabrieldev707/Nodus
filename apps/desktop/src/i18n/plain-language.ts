@@ -35,7 +35,7 @@ const capitalize = (value: string) => value[0]!.toLocaleUpperCase() + value.slic
 /** Troca os termos internos por português simples. Idempotente: o resultado não contém os termos de origem. */
 export function plainLanguage(text: string): string {
   let result = text
-  for (const [pattern, replacement] of rules) result = result.replace(pattern, (match, offset: number, whole: string) => startsSentence(whole, offset) ? capitalize(replacement) : replacement)
+  for (const [pattern, replacement] of rules) result = result.replace(pattern, (_match, offset: number, whole: string) => startsSentence(whole, offset) ? capitalize(replacement) : replacement)
   return result
 }
 

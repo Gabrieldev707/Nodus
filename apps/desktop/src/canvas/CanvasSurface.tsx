@@ -37,6 +37,15 @@ const BackgroundLayer = memo(function BackgroundLayer() {
   return <>{preferences.background !== 'PLAIN' ? <Background variant={preferences.background === 'GRID' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={gap} size={backgroundDotSize(zoom)} style={{ opacity: preferences.intensity }} /> : null}{preferences.minimap ? <CanvasMinimap /> : null}<Guides /></>
 })
 /** Only this application component subscribes to whole geometry arrays. */
+/** Textos de acessibilidade do React Flow no idioma da interface (o padrão da biblioteca é em inglês). */
+const flowAriaLabels = () => ({
+  'node.a11yDescription.default': t('canvas.a11y.nodeDefault'), 'node.a11yDescription.keyboardDisabled': t('canvas.a11y.nodeKeyboardDisabled'),
+  'node.a11yDescription.ariaLiveMessage': ({ direction, x, y }: { direction: string; x: number; y: number }) => t('canvas.a11y.moved', { direction, x: Math.round(x), y: Math.round(y) }),
+  'edge.a11yDescription.default': t('canvas.a11y.edgeDefault'), 'controls.ariaLabel': t('canvas.a11y.controls'), 'controls.zoomIn.ariaLabel': t('canvas.a11y.zoomIn'),
+  'controls.zoomOut.ariaLabel': t('canvas.a11y.zoomOut'), 'controls.fitView.ariaLabel': t('canvas.a11y.fitView'), 'controls.interactive.ariaLabel': t('canvas.a11y.interactive'),
+  'minimap.ariaLabel': t('canvas.a11y.minimap'), 'handle.ariaLabel': t('canvas.a11y.handle'),
+})
+
 export const CanvasSurface = memo(function CanvasSurface({ projectId, initialViewport, onViewport, onInspect, flush }: { projectId: string; initialViewport: Viewport | null; onViewport: (viewport: Viewport) => void; onInspect: (id: string | null) => void; flush: () => Promise<void> }) {
   useLocale()
 
@@ -139,7 +148,7 @@ export const CanvasSurface = memo(function CanvasSurface({ projectId, initialVie
     }
   }} onPointerCancel={() => { if (!editor.store.getState().connectMode) cancelConnection() }} onPointerMove={connectDragging && connectSource ? onConnectionPointerMove : undefined}>
     {!nodes.length ? <div className="canvas-empty"><strong>{t("ui.your_workspace_is_empty_ec6437")}</strong><span>{t("ui.switch_to_edit_and_add_a_node_14ae9a")}</span><div className="canvas-empty__actions"><Button variant="primary" type="button" onClick={() => window.dispatchEvent(new Event('nodus:start-builder'))}>{t('empty.startFlow')}</Button><Button variant="secondary" type="button" onClick={() => editor.setMode('EDIT')}>{t('empty.addNodes')}</Button></div></div> : null}
-    <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={reconnectableEdges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} onInit={onInit}
+    <ReactFlow<EditorNode, NodusFlowEdge> nodes={nodes} edges={reconnectableEdges} nodeTypes={nodeTypes} edgeTypes={edgeTypes} ariaLabelConfig={flowAriaLabels()} onInit={onInit}
       onNodesChange={editor.changes} onNodeDragStart={editor.beginGesture} onNodeDrag={onDrag} onNodeDragStop={editor.finishGesture}
       onConnect={connect} onReconnect={(old, next) => void reconnect(old, next)} isValidConnection={valid} connectionRadius={30} onNodeClick={onNodeClick} onPaneClick={onPaneClick}
       onNodeDoubleClick={(event, node) => { if (node.type === 'nodus' && !(event.target instanceof Element && event.target.closest('input,textarea,select,button,[contenteditable="true"],.xterm'))) spatial?.enterFocus(node.id) }}
