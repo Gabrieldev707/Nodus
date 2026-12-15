@@ -29,3 +29,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --motion-hover: 0ms; --motion-selection: 0ms; --motion-panel: 0ms; --motion-sidebar: 0ms; }
 }
+
+/* Texto auxiliar nunca abaixo de 11px: <small> sem regra própria herdava ~10,8px. */
+small { font-size: max(var(--type-meta), 0.85em); }

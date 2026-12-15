@@ -4,7 +4,7 @@ import type { NativeProvider, NativeProviderStatus } from '@nodus/domain'
 import type { ChatGPTAccountStatus } from '../../electron/shared/chatgpt-account.js'
 import { ProviderGlyph } from '../icons.js'
 import { Button } from '../appearance/Button.js'
-import { t, useLocale } from '../i18n/i18n.js'
+import { t, useLocale, getAdvancedMode } from '../i18n/i18n.js'
 import { BuilderConnectionSettings } from './BuilderRemoteControls.js'
 import { GitHubConnectionCard } from './GitHubConnectionCard.js'
 import { NodusMcpSection } from './NodusMcpSection.js'
@@ -69,10 +69,13 @@ export function ConnectionsView({ onCanvas, onPermissions, onGitHub, setupMode =
       </div>{failure ? <p role="alert">{failure}</p> : null}
     </section>
     <section className="connections-section" aria-labelledby="connections-tools-title"><header><h3 id="connections-tools-title">{text('Ferramentas', 'Tools')}</h3><p>{text('Controle o acesso ao seu trabalho.', 'Control access to your work.')}</p></header><GitHubConnectionCard {...(!setupMode ? { onOpen: onGitHub } : {})}/></section>
+    {/* Itens que ainda não existem só aparecem no modo avançado, para não parecerem opções disponíveis. */}
+    {getAdvancedMode() ? <>
     <section className="connections-local-sources" aria-label={text('Fontes locais', 'Local Sources')}><header><IntegrationGlyph service="manual"/><h4>{text('Fontes locais', 'Local Sources')}</h4><small>{text('Disponível', 'Available')}</small></header><p>{text('Escolha e capture apenas o contexto que você quer usar no projeto.', 'Choose and capture only the context you want to use in your project.')}</p><Button variant="secondary" onClick={onCanvas}>{t('ui.use_explicit_sources_db5b0d')}</Button></section>
     <section className="connections-local-sources" aria-label={text('Pesquisa web', 'Web research')}><header><IntegrationGlyph service="search"/><h4>{text('Pesquisa web', 'Web research')}</h4><small>{t('hp.connectorNotConfigured')}</small></header><p>{text('A pesquisa automática ainda não está disponível. Você pode adicionar fontes escolhidas por você.', 'Automatic research is not available yet. You can add Sources you choose yourself.')}</p></section>
     {!setupMode ? <NodusMcpSection currentProjectId={currentProjectId}/> : null}
     {!setupMode ? <details className="connections-builder"><summary>{text('Assistência opcional do Builder', 'Optional Builder assistance')}</summary><BuilderConnectionSettings/></details> : null}
     <details className="connections-deferred"><summary><Snowflake size={16}/>{text('Para depois', 'Deferred')}<span>{deferred.length}</span></summary><p>{text('Estas integrações estão pausadas. Voltaremos a elas em uma próxima etapa.', 'These integrations are paused. We will return to them in a future stage.')}</p><ul>{deferred.map(item => <li key={item.id}><IntegrationGlyph service={item.id}/><span>{item.name}</span><small>{text('Pausado', 'Paused')}</small></li>)}</ul></details>
+    </>: null}
   </section>
 }
