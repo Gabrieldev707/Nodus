@@ -317,6 +317,7 @@ export function DiagramEditor({ projectId, nodeId, nodeTitle, onClose }: { reado
       </nav>
       <main className="diagram-stage">
         {!document.elements.length ? <p className="diagram-empty-hint">{t('diagram.emptyHint')}</p> : null}
+        {tool === 'LINE' || tool === 'ARROW' ? <p className="diagram-relation-hint" role="note">{t(relationSource ? 'diagram.relationHintTarget' : 'diagram.relationHintSource')}</p> : null}
         <svg aria-label={t("ui.diagram_whiteboard_6c0ff0")} role="group" tabIndex={0} aria-description={t('polish.diagramKeyboard')} onKeyDown={keyboardWhiteboard} data-element-count={document.elements.length} data-relationship-count={document.edges.length} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onWheel={event => { event.preventDefault(); if (!event.ctrlKey && !event.metaKey) { setViewport(current => ({ ...current, x: current.x - event.deltaX, y: current.y - event.deltaY })); return } const factor = event.deltaY < 0 ? 1.1 : 0.9; setViewport(current => ({ ...current, zoom: Math.min(3, Math.max(.2, current.zoom * factor)) })) }} ref={surface}>
           <defs><marker id="diagram-arrow" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4"><path d="M0 0 L8 4 L0 8 Z" /></marker></defs>
           <g transform={`translate(${viewport.x} ${viewport.y}) scale(${viewport.zoom})`}>
