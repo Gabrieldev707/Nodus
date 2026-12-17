@@ -6,7 +6,7 @@ import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalDistributeCenter,
   AlignStartHorizontal, AlignStartVertical, AlignVerticalDistributeCenter, ArrowRight, BringToFront, Circle,
   ArrowLeft, Copy, Diamond, Frame, Group, ImagePlus, MousePointer2, Move, Pencil, Redo2, Save, SendToBack,
-  RectangleHorizontal, ShieldCheck, Slash, Square, SquareRoundCorner, Trash2, Type, Undo2,
+  RectangleHorizontal, ShieldCheck, Slash, type Square, SquareRoundCorner, Trash2, Type, Undo2,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useModalFocus } from '../accessibility/useModalFocus.js'
