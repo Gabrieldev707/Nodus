@@ -170,7 +170,7 @@ function SavedAgentTasks({ project,entry,sources,focusAllowed,onChanged,terminal
 export function AgentSessionView(props: Parameters<typeof SavedAgentTasks>[0]) {
   const pt=useLocale()==='pt-BR', [view,setView]=useState<'CLI'|'TASKS'>('CLI')
   return <div className="agent-terminal-container nodrag nopan nowheel" onKeyDown={event=>event.stopPropagation()}>
-    <div className="agent-terminal-tabs" role="group" aria-label={pt?'Modo do agente':'Agent mode'}><Button variant="ghost" aria-pressed={view==='CLI'} onClick={()=>setView('CLI')}><SquareTerminal size={15}/>{pt?'Terminal CLI':'CLI terminal'}</Button><Button variant="ghost" aria-pressed={view==='TASKS'} onClick={()=>setView('TASKS')}><ListTodo size={15}/>{pt?'Tarefas salvas':'Saved tasks'}</Button></div>
+    <div className="agent-terminal-tabs" role="group" aria-label={pt?'Modo do agente':'Agent mode'}><Button variant="ghost" aria-pressed={view==='CLI'} onClick={()=>setView('CLI')}><SquareTerminal size={15}/>{pt?'Terminal CLI':'CLI terminal'}</Button><Button variant="ghost" aria-pressed={view==='TASKS'} onClick={()=>setView('TASKS')}><ListTodo size={15}/>{pt?'Nova tarefa':'New task'}</Button></div>
     <div className="agent-terminal-content" hidden={view!=='CLI'}>{view==='CLI'?<AgentTerminalPanel projectId={props.project.id} agentId={props.entry.id} executor={props.entry.agentType==='CLAUDE_CODE'?'claude':'codex'}/>:null}</div>
     <div className="agent-terminal-content" hidden={view!=='TASKS'}><SavedAgentTasks {...props} focusAllowed={props.focusAllowed&&view==='TASKS'}/></div>
   </div>
