@@ -6,7 +6,7 @@ import {
   AlignCenterHorizontal, AlignCenterVertical, AlignEndHorizontal, AlignEndVertical, AlignHorizontalDistributeCenter,
   AlignStartHorizontal, AlignStartVertical, AlignVerticalDistributeCenter, ArrowRight, BringToFront, Circle,
   ArrowLeft, Copy, Diamond, Frame, Group, ImagePlus, MousePointer2, Move, Pencil, Redo2, Save, SendToBack,
-  ShieldCheck, Slash, Square, Trash2, Type, Undo2,
+  RectangleHorizontal, ShieldCheck, Slash, Square, SquareRoundCorner, Trash2, Type, Undo2,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { useModalFocus } from '../accessibility/useModalFocus.js'
@@ -27,7 +27,7 @@ interface Gesture { kind: 'move' | 'pan' | 'resize' | 'rotate' | 'freehand' | 'm
 
 const toolItems: readonly { tool: Tool; label: string; icon: typeof Square }[] = [
   { tool: 'select', label: 'Select', icon: MousePointer2 }, { tool: 'pan', label: 'Pan', icon: Move },
-  { tool: 'RECTANGLE', label: 'Rectangle', icon: Square }, { tool: 'ROUNDED_RECTANGLE', label: 'Rounded rectangle', icon: Square },
+  { tool: 'RECTANGLE', label: 'Rectangle', icon: RectangleHorizontal }, { tool: 'ROUNDED_RECTANGLE', label: 'Rounded rectangle', icon: SquareRoundCorner },
   { tool: 'ELLIPSE', label: 'Ellipse', icon: Circle }, { tool: 'DIAMOND', label: 'Diamond', icon: Diamond },
   { tool: 'TEXT', label: 'Text', icon: Type }, { tool: 'FREEHAND', label: 'Freehand', icon: Pencil },
   { tool: 'FRAME', label: 'Frame', icon: Frame }, { tool: 'LINE', label: 'Line relationship', icon: Slash },
